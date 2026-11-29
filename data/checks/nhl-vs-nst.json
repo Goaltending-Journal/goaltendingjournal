@@ -1,8 +1,8 @@
 {
- "checked": "2026-11-28",
+ "checked": "2026-11-29",
  "season": "2026-27",
- "nhlAsOf": "2026-11-28",
- "nstAsOf": "2026-11-28",
+ "nhlAsOf": "2026-11-29",
+ "nstAsOf": "2026-11-29",
  "goalies": 79,
  "matched": 55,
  "minor": [
@@ -10,28 +10,28 @@
    "name": "Alex Nedeljkovic",
    "team": "SJS",
    "nhl": {
-    "gp": 10,
-    "sa": 315,
-    "ga": 35
+    "gp": 11,
+    "sa": 342,
+    "ga": 40
    },
    "nst": {
-    "gp": 11,
-    "sa": 314,
-    "ga": 35
+    "gp": 12,
+    "sa": 341,
+    "ga": 40
    }
   },
   {
    "name": "Andrei Vasilevskiy",
    "team": "TBL",
    "nhl": {
-    "gp": 18,
-    "sa": 447,
-    "ga": 46
+    "gp": 19,
+    "sa": 464,
+    "ga": 47
    },
    "nst": {
-    "gp": 18,
-    "sa": 448,
-    "ga": 46
+    "gp": 19,
+    "sa": 465,
+    "ga": 47
    }
   },
   {
@@ -52,14 +52,14 @@
    "name": "Connor Hellebuyck",
    "team": "NJD",
    "nhl": {
-    "gp": 11,
-    "sa": 268,
-    "ga": 27
+    "gp": 12,
+    "sa": 299,
+    "ga": 28
    },
    "nst": {
-    "gp": 11,
-    "sa": 269,
-    "ga": 27
+    "gp": 12,
+    "sa": 300,
+    "ga": 28
    }
   },
   {
@@ -108,28 +108,28 @@
    "name": "Devon Levi",
    "team": "EDM",
    "nhl": {
-    "gp": 14,
-    "sa": 371,
-    "ga": 41
+    "gp": 15,
+    "sa": 393,
+    "ga": 43
    },
    "nst": {
-    "gp": 15,
-    "sa": 371,
-    "ga": 41
+    "gp": 16,
+    "sa": 392,
+    "ga": 43
    }
   },
   {
    "name": "Ilya Sorokin",
    "team": "NYI",
    "nhl": {
-    "gp": 17,
-    "sa": 494,
-    "ga": 41
+    "gp": 18,
+    "sa": 516,
+    "ga": 42
    },
    "nst": {
-    "gp": 17,
-    "sa": 492,
-    "ga": 41
+    "gp": 18,
+    "sa": 514,
+    "ga": 42
    }
   },
   {
@@ -150,14 +150,14 @@
    "name": "John Gibson",
    "team": "DET",
    "nhl": {
-    "gp": 15,
-    "sa": 337,
-    "ga": 44
+    "gp": 16,
+    "sa": 358,
+    "ga": 47
    },
    "nst": {
-    "gp": 15,
-    "sa": 336,
-    "ga": 44
+    "gp": 16,
+    "sa": 357,
+    "ga": 47
    }
   },
   {
@@ -262,42 +262,42 @@
    "name": "Samuel Ersson",
    "team": "OTT",
    "nhl": {
-    "gp": 11,
-    "sa": 236,
-    "ga": 31
+    "gp": 12,
+    "sa": 273,
+    "ga": 34
    },
    "nst": {
-    "gp": 11,
-    "sa": 235,
-    "ga": 31
+    "gp": 12,
+    "sa": 272,
+    "ga": 34
    }
   },
   {
    "name": "Sebastian Cossa",
    "team": "UTA",
    "nhl": {
-    "gp": 11,
-    "sa": 251,
-    "ga": 30
+    "gp": 12,
+    "sa": 278,
+    "ga": 36
    },
    "nst": {
-    "gp": 11,
-    "sa": 250,
-    "ga": 30
+    "gp": 12,
+    "sa": 277,
+    "ga": 36
    }
   },
   {
    "name": "Sergei Bobrovsky",
    "team": "TOR",
    "nhl": {
-    "gp": 14,
-    "sa": 404,
-    "ga": 51
+    "gp": 15,
+    "sa": 445,
+    "ga": 54
    },
    "nst": {
-    "gp": 15,
-    "sa": 404,
-    "ga": 51
+    "gp": 16,
+    "sa": 445,
+    "ga": 54
    }
   },
   {
