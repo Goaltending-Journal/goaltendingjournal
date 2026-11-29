@@ -73,7 +73,10 @@
 
   const bodies = D.bodies.map((b) => {
     const iihf = /test\.rulebook/.test(b.url);
-    return `<li class="tk-org"><span class="tk-emb">${emb(b.kind)}</span>
+    // The NHL row shows the league's own shield (Goldy's call, 2026-11-29), served from the NHL's logo CDN; the drawn emblem stays as the fallback.
+    const nhl = /^NHL\b/.test(b.name), L = "https://assets.nhle.com/logos/nhl/svg/NHL_";
+    const mark = nhl ? `<span class="tk-emb logo"><img class="lg-l" src="${L}light.svg" alt="NHL" width="30" height="30" onerror="this.parentNode.classList.add('nologo')"><img class="lg-d" src="${L}dark.svg" alt="NHL" width="30" height="30" onerror="this.parentNode.classList.add('nologo')">${emb(b.kind)}</span>` : `<span class="tk-emb">${emb(b.kind)}</span>`;
+    return `<li class="tk-org">${mark}
       <div class="tk-oh"><b>${esc(b.name)}</b><span class="tk-fl">${flagsOf(b.place).map(flag).join("")}</span><small>${esc(b.kind)} · ${esc(b.place)}</small></div>
       <p>${esc(b.note)} ${iihf ? `<span class="tk-prov">Draft rule-book page, link to be confirmed</span>` : ext(b.url, "Source")}</p>
       ${dots(b.topics)}</li>`;
