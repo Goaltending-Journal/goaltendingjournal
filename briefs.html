@@ -76,15 +76,66 @@ main.wrap > .lid{margin-bottom:-24px}
 .views button[aria-current="true"]{background:color-mix(in srgb,var(--crease) 18%,transparent);font-weight:700}
 .bviews{min-width:0}
 .bviews.js>.bv:not(.on){display:none}
-/* Research Topics view (Goldy, 2026-11-25): the nine topic texts that used to sit on the homepage stops */
-.tps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.tps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:18px;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;background:var(--bg)}
-.tps .tdot{align-self:start;margin-top:7px}
-.topics-v .lead{margin:8px 0 18px;max-width:60ch;font-size:15px;line-height:1.55;color:var(--fog)}
+/* Research Topics view (Goldy, 2026-11-25; rings 2026-11-29): each topic card carries its Foundational Study and a progress ring,
+   after the ring grids in Alma and Letterboxd and the segmented ring in QUITTR on Mobbin (iOS progress indicators).
+   A topic's ring fills in two steps: open the study, then find the topic in the Oracles. Progress stays in this browser. */
 .topics-v h2{margin:0;font:600 34px/1 var(--display)}
-.tps h3{margin:0 0 6px;font:600 21px/1.15 var(--display);color:var(--chalk)}
-.tps p{margin:0 0 10px;font-size:15px;line-height:1.5;color:var(--fog)}
-.tps a{font-size:13px;font-weight:600;color:var(--c)}
+.topics-v .lead{margin:8px 0 10px;max-width:60ch;font-size:15px;line-height:1.55;color:var(--fog)}
+.tp-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin-bottom:20px}
+.tp-how{margin:0;font-size:13px;color:var(--fog)}
+.tp-reset{font:600 12px var(--f-body);color:var(--crease);background:none;border:0;padding:0 0 0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tp-sum{margin:0;position:relative;width:132px;height:132px;flex:none}
+.tp-sum svg{width:100%;height:100%;overflow:visible}
+.tp-sum .seg{fill:none;stroke-width:9;stroke-linecap:round;transition:opacity .6s ease,stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+.tp-sum figcaption{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1}
+.tp-sum b{font:600 38px/1 var(--display)}
+.tp-sum figcaption span{font:600 10px/1.4 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--fog)}
+.tps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.tps li{display:grid;grid-template-rows:auto 1fr auto auto;gap:12px;padding:18px;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;background:var(--bg);transition:border-color .3s ease,box-shadow .3s ease}
+.tps li.full{border-color:color-mix(in srgb,var(--c) 55%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 25%,transparent),0 10px 30px -18px var(--c)}
+.tp-top{display:flex;align-items:center;gap:12px}
+.tp-ring{width:46px;height:46px;flex:none}
+.tp-ring .trk{fill:none;stroke:var(--line);stroke-width:4}
+.tp-ring .arc{fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
+.tp-ring .core{fill:var(--c);transition:r .4s ease}
+.tp-ring .tick{fill:none;stroke:var(--bg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .3s ease .4s}
+.tps li.full .tp-ring .tick{opacity:1}
+.tps h3{margin:0;font:600 22px/1.1 var(--display);color:var(--chalk)}
+.tp-pct{display:block;margin-top:3px;font:600 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--fog)}
+.tps .bl{margin:0;font-size:14.5px;line-height:1.5;color:var(--fog)}
+.fs{display:grid;gap:7px;padding:13px 14px;border-radius:10px;background:color-mix(in srgb,var(--c) 9%,transparent);border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+.fs-k{display:flex;align-items:center;gap:8px;font:700 10.5px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.fs-k .prov{font-size:10px;letter-spacing:.1em;color:var(--warn);border:1px solid currentColor;border-radius:4px;padding:1px 6px}
+.fs a.st{font:600 15.5px/1.35 var(--f-body);color:var(--chalk)}
+.fs a.st:hover{color:var(--c);text-decoration:none}
+.fs small{font-size:12.5px;color:var(--fog);line-height:1.4}
+.fs p{margin:0;font-size:13.5px;line-height:1.5;color:var(--chalk)}
+.fs .who{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--fog)}
+.fs .who svg{width:14px;height:14px;fill:var(--c)}
+.tp-steps{display:flex;flex-wrap:wrap;gap:8px}
+.tp-steps a{display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 7px;border:1px solid var(--line);border-radius:8px;font:600 12.5px var(--f-body);color:var(--chalk)}
+.tp-steps a:hover{text-decoration:none;border-color:var(--c)}
+.tp-steps a i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--c);font-style:normal;font-size:10px;line-height:1;color:var(--bg);transition:background .3s ease}
+.tp-steps a.ok i{background:var(--c)}
+.tp-steps a.ok i::before{content:"✓"}
+/* Goalie Research 101 module card (Coursera-style module strip with a progress bar) */
+.r101{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--boards);color:var(--chalk)}
+.r101:hover{text-decoration:none;border-color:var(--crease)}
+.r101:hover .feat-go i{transform:translateX(5px)}
+.r101-txt{padding:clamp(22px,3.6vw,40px);display:grid;gap:12px;align-content:center}
+.r101 h2{margin:0;font:600 clamp(32px,4.2vw,46px)/1.02 var(--display)}
+.r101 p{margin:0;font:clamp(16px,1.7vw,18px)/1.55 var(--serif);color:var(--fog)}
+.r101-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.r101-bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--crease);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.r101-meta{display:flex;gap:16px;font-size:13px;color:var(--fog)}
+.r101-steps{list-style:none;margin:0;padding:clamp(18px,3vw,32px);display:grid;gap:0;align-content:center;background:color-mix(in srgb,var(--crease) 7%,var(--bg))}
+.r101-steps li{position:relative;display:flex;align-items:center;gap:14px;padding:9px 0;font:500 15px var(--f-body)}
+.r101-steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:40px;height:calc(100% - 32px);width:2px;background:var(--line)}
+.r101-steps b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);font:600 14px var(--display);color:var(--fog);background:var(--bg);flex:none;transition:all .3s ease}
+.r101-steps li.ok b{border-color:var(--crease);background:var(--crease);color:var(--bg)}
+.r101-steps li.ok::after{background:var(--crease)}
+@media (max-width:760px){.r101{grid-template-columns:minmax(0,1fr)}.tp-head{grid-template-columns:minmax(0,1fr)}.tp-sum{justify-self:center}}
+@media (prefers-reduced-motion:reduce){.tp-ring .arc,.tp-sum .seg,.r101-bar i{transition:none}}
 @media (max-width:880px){.bframe{grid-template-columns:minmax(0,1fr)}.brail{position:static}.views{display:flex;flex-wrap:wrap;gap:6px}.views button{width:auto;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}}
 @media (max-width:760px){.mods a{grid-template-columns:44px minmax(0,1fr)}.mods .num-big{font-size:34px}.mods .side{grid-column:2;display:flex;gap:6px 14px;justify-items:start}}
 </style>
@@ -111,6 +162,7 @@ main.wrap > .lid{margin-bottom:-24px}
   <div class="bframe">
   <aside class="brail" aria-label="Learning modules"><nav aria-label="Modules"><h5>Modules</h5><ul class="views" id="views">
       <li><button type="button" data-v="latest"><i></i>Featured Brief</button></li>
+      <li><button type="button" data-v="r101"><i></i>Goalie Research 101</button></li>
       <li><button type="button" data-v="briefs"><i></i>All Briefs</button></li>
       <li><button type="button" data-v="labs"><i></i>Practice Labs</button></li>
       <li><button type="button" data-v="topics"><i></i>Research Topics</button></li>
@@ -140,6 +192,26 @@ main.wrap > .lid{margin-bottom:-24px}
   </a>
   </section>
 
+  <section class="r101-v bv" id="r101" aria-labelledby="h-r101">
+    <a class="r101" href="goalie-research-101.html" aria-labelledby="h-r101">
+      <div class="r101-txt">
+        <span class="feat-k">Learning module · Start here</span>
+        <h2 id="h-r101">Goalie Research 101</h2>
+        <p>New to research? Five short lessons on what counts as evidence, how a thesis differs from a journal article, the acronyms you'll meet, and where to start reading.</p>
+        <div class="r101-bar" aria-hidden="true"><i id="r101-fill"></i></div>
+        <span class="r101-meta"><span id="r101-done">0 of 5 lessons done</span><span>About 20 min</span></span>
+        <span class="feat-go">Start the module <i>→</i></span>
+      </div>
+      <ol class="r101-steps" aria-label="Lessons">
+        <li data-l="1"><b>1</b><span>Evidence or not?</span></li>
+        <li data-l="2"><b>2</b><span>Thesis vs journal article</span></li>
+        <li data-l="3"><b>3</b><span>Acronyms, decoded</span></li>
+        <li data-l="4"><b>4</b><span>Nine foundational studies</span></li>
+        <li data-l="5"><b>5</b><span>Where to start reading</span></li>
+      </ol>
+    </a>
+  </section>
+
   <section class="all bv" id="briefs" aria-labelledby="h-all">
     <h2 id="h-all">All briefs</h2>
     <ol>
@@ -155,19 +227,18 @@ main.wrap > .lid{margin-bottom:-24px}
   </section>
 
   <section class="topics-v bv" id="topics" aria-labelledby="h-topics">
-    <h2 id="h-topics">Research Topics</h2>
-    <p class="lead">Every study in the Oracles falls within one of nine research topics, each with its own colour across the GRJ.</p>
-    <ol class="tps">
-      <li style="--c: var(--t-hip)"><i class="tdot" style="--c: var(--t-hip)"></i><div><h3>Hip &amp; Groin</h3><p>The butterfly is one of the most demanding movements in sports, and longevity is crucial to the position. This topic is one of the most important research areas in ice hockey goaltending.</p><a href="research.html">Find it in the Oracles →</a></div></li>
-      <li style="--c: var(--t-inj)"><i class="tdot" style="--c: var(--t-inj)"></i><div><h3>Injury &amp; Safety</h3><p>Which injuries goalies get, how often, and what keeps them on the ice, from youth hockey to the NHL.</p><a href="research.html">Find it in the Oracles →</a></div></li>
-      <li style="--c: var(--t-eq)"><i class="tdot" style="--c: var(--t-eq)"></i><div><h3>Equipment</h3><p>Pads, skates, nets and sizing: how equipment shapes the way goalies move and how well it protects them.</p><a href="research.html">Find it in the Oracles →</a></div></li>
-      <li style="--c: var(--t-vis)"><i class="tdot" style="--c: var(--t-vis)"></i><div><h3>Vision &amp; Anticipation</h3><p>Where goalies look, when they pick up the puck, and how they read a shooter before the release.</p><a href="research.html">Find it in the Oracles →</a></div></li>
-      <li style="--c: var(--t-phy)"><i class="tdot" style="--c: var(--t-phy)"></i><div><h3>Physiology &amp; Training</h3><p>The fitness behind the position: power, agility, recovery and how goalies train for them.</p><a href="research.html">Find it in the Oracles →</a></div></li>
-      <li style="--c: var(--t-bio)"><i class="tdot" style="--c: var(--t-bio)"></i><div><h3>Movement &amp; Biomechanics</h3><p>Stances, pushes and the butterfly, measured: how goalies move and what makes that movement efficient.</p><a href="research.html">Find it in the Oracles →</a></div></li>
-      <li style="--c: var(--t-psy)"><i class="tdot" style="--c: var(--t-psy)"></i><div><h3>Psychology &amp; Cognition</h3><p>Confidence, stress, focus and motivation: the mental side of the most pressured position on the ice.</p><a href="research.html">Find it in the Oracles →</a></div></li>
-      <li style="--c: var(--t-dev)"><i class="tdot" style="--c: var(--t-dev)"></i><div><h3>Development &amp; Coaching</h3><p>How goalies learn and how coaches teach them: pathways, practice design and coaching education.</p><a href="research.html">Find it in the Oracles →</a></div></li>
-      <li style="--c: var(--t-stats)"><i class="tdot" style="--c: var(--t-stats)"></i><div><h3>Performance Analytics</h3><p>Measuring goaltending: save percentage, expected goals and the models that try to separate the goalie from the team.</p><a href="research.html">Find it in the Oracles →</a></div></li>
-    </ol>
+    <div class="tp-head">
+      <div>
+        <h2 id="h-topics">Research Topics</h2>
+        <p class="lead">Every study in the Oracles falls within one of nine research topics, each with its own colour across the GRJ. Each topic has one Foundational Study: the place to start reading.</p>
+        <p class="tp-how">Open a study and find its topic in the Oracles to fill that topic's ring. Your progress stays in this browser. <button type="button" class="tp-reset" id="tp-reset">Reset</button></p>
+      </div>
+      <figure class="tp-sum" aria-labelledby="tp-sum-cap">
+        <svg viewBox="0 0 120 120" id="tp-ring" aria-hidden="true"></svg>
+        <figcaption id="tp-sum-cap"><b id="tp-n">0</b><span>of 9 read</span></figcaption>
+      </figure>
+    </div>
+    <ol class="tps" id="tps"></ol>
   </section>
   </div>
   </div>
@@ -184,6 +255,64 @@ main.wrap > .lid{margin-bottom:-24px}
 (function () {
   const done = learnDone();
   document.getElementById("mods").innerHTML = LEARN.map((m) => `<li><a href="${m.href}"><span class="num-big">0${m.n}</span><div><h3>${m.title}</h3><p>${m.outcome}</p></div><span class="side"><span>${m.theme}</span><span>${m.min} min</span>${done.has(m.n) ? '<span class="ok">✓ Done</span>' : ""}</span></a></li>`).join("");
+})();
+</script>
+<script src="foundational.js"></script>
+<script>
+/* Research Topics: cards with progress rings, and the nine-segment summary ring */
+(function () {
+  const KEY = "grj-topics-v1", F = window.GRJ_FOUNDATIONAL;
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
+  const save = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
+  let st = load();
+  const C = 2 * Math.PI * 19, list = document.getElementById("tps");
+  const person = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2.5 15c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5z"/></svg>';
+  list.innerHTML = F.map((t) => {
+    const study = t.brief || ("https://doi.org/" + t.doi);
+    return `<li style="--c: var(--t-${t.k})" data-k="${t.k}">
+      <div class="tp-top"><svg class="tp-ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="trk" cx="23" cy="23" r="19"/><circle class="arc" cx="23" cy="23" r="19" transform="rotate(-90 23 23)" stroke-dasharray="${C}" stroke-dashoffset="${C}"/><circle class="core" cx="23" cy="23" r="6"/><path class="tick" d="M18.5 23.2l3 3 6-6.4"/></svg>
+      <div><h3>${t.topic}</h3><span class="tp-pct">0 of 2 steps</span></div></div>
+      <p class="bl">${t.blurb}</p>
+      <div class="fs"><span class="fs-k">Foundational Study${t.provisional ? ' <span class="prov">Provisional</span>' : ""}</span>
+        <a class="st" href="https://doi.org/${t.doi}" target="_blank" rel="noopener" data-step="0">${t.title}</a>
+        <small>${t.by} · ${t.j}</small>
+        <p>${t.why}</p>
+        <span class="who">${person}${t.n}</span></div>
+      <div class="tp-steps"><a href="${study}"${t.brief ? "" : ' target="_blank" rel="noopener"'} data-step="0"><i></i>${t.brief ? "Read the Brief" : "Read the study"}</a><a href="research.html" data-step="1"><i></i>Find it in the Oracles</a></div>
+    </li>`;
+  }).join("");
+  // Summary ring: nine arcs in topic colours; dim until a topic starts, bright and glowing when it is full
+  const ring = document.getElementById("tp-ring"), R = 50, seg = 2 * Math.PI * R / 9, gap = 9;
+  ring.innerHTML = F.map((t, i) => `<circle class="seg" data-k="${t.k}" cx="60" cy="60" r="${R}" stroke="var(--t-${t.k})" stroke-dasharray="${seg - gap} ${2 * Math.PI * R}" transform="rotate(${-90 + i * 40 + 4.5} 60 60)"/>`).join("");
+  function paint() {
+    let full = 0;
+    F.forEach((t) => {
+      const s = st[t.k] || [0, 0], n = (s[0] ? 1 : 0) + (s[1] ? 1 : 0), li = list.querySelector(`li[data-k="${t.k}"]`);
+      li.querySelector(".arc").style.strokeDashoffset = C * (1 - n / 2);
+      li.querySelector(".core").setAttribute("r", n === 2 ? 15 : 6);
+      li.querySelector(".tp-pct").textContent = n === 2 ? "Read" : n + " of 2 steps";
+      li.classList.toggle("full", n === 2);
+      li.querySelectorAll(".tp-steps a").forEach((a) => a.classList.toggle("ok", !!s[+a.dataset.step]));
+      const sg = ring.querySelector(`.seg[data-k="${t.k}"]`);
+      sg.style.opacity = n === 0 ? .16 : n === 1 ? .55 : 1;
+      sg.style.filter = n === 2 ? "drop-shadow(0 0 4px var(--t-" + t.k + "))" : "none";
+      if (n === 2) full++;
+    });
+    document.getElementById("tp-n").textContent = full;
+  }
+  list.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-step]"); if (!a) return;
+    const k = a.closest("li").dataset.k; st[k] = st[k] || [0, 0]; st[k][+a.dataset.step] = 1; save(st); paint();
+  });
+  document.getElementById("tp-reset").addEventListener("click", () => { st = {}; save(st); paint(); });
+  paint();
+})();
+/* Goalie Research 101 card: lessons done in this browser */
+(function () {
+  let d = []; try { d = JSON.parse(localStorage.getItem("grj-r101-v1") || "[]"); } catch (e) {}
+  document.querySelectorAll(".r101-steps li").forEach((li) => li.classList.toggle("ok", d.includes(+li.dataset.l)));
+  document.getElementById("r101-fill").style.width = (d.length / 5 * 100) + "%";
+  document.getElementById("r101-done").textContent = d.length + " of 5 lessons done";
 })();
 </script>
 <script>
