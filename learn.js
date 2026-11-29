@@ -1,4 +1,4 @@
-// Practice Labs: the lab list (shown on briefs.html), and the page chrome shared by the five lab pages.
+// Coaching Labs: the lab list (shown on briefs.html), and the page chrome shared by the five lab pages.
 // Done marks live only in this browser (localStorage), since the site has no accounts.
 const LEARN = [
   { n: 1, href: "coaches-cla.html", theme: "Ecological dynamics", title: "What the constraints-led approach is, and isn't", short: "The constraints-led approach", min: 10, grade: "Borrowed",
@@ -55,7 +55,7 @@ function learnSave(set) { try { localStorage.setItem(LEARN_KEY, JSON.stringify([
     const box = $("path-rail");
     if (!box) return;
     const done = learnDone();
-    box.innerHTML = `<strong>Practice Labs</strong><ol>` + LEARN.map((m) =>
+    box.innerHTML = `<strong>Coaching Labs</strong><ol>` + LEARN.map((m) =>
       `<li><a href="${m.href}"${m.n === here ? ' aria-current="page"' : ""}${done.has(m.n) ? ' class="done"' : ""}><span>${done.has(m.n) ? "✓" : "0" + m.n}</span>${m.short}</a></li>`).join("") + `</ol>`;
   }
   paintRail();
@@ -79,12 +79,12 @@ function learnSave(set) { try { localStorage.setItem(LEARN_KEY, JSON.stringify([
   if (pn && here) {
     const prev = LEARN[here - 2], next = LEARN[here];
     pn.innerHTML =
-      (prev ? `<a href="${prev.href}"><span>‹ Lab ${prev.n}</span><b>${prev.short}</b></a>` : `<a href="briefs.html#labs"><span>‹ Back to</span><b>Practice Labs</b></a>`) +
-      (next ? `<a class="nx" href="${next.href}"><span>Lab ${next.n} ›</span><b>${next.short}</b></a>` : `<a class="nx" href="briefs.html#labs"><span>Finished ›</span><b>Back to Practice Labs</b></a>`);
+      (prev ? `<a href="${prev.href}"><span>‹ Lab ${prev.n}</span><b>${prev.short}</b></a>` : `<a href="briefs.html#labs"><span>‹ Back to</span><b>Coaching Labs</b></a>`) +
+      (next ? `<a class="nx" href="${next.href}"><span>Lab ${next.n} ›</span><b>${next.short}</b></a>` : `<a class="nx" href="briefs.html#labs"><span>Finished ›</span><b>Back to Coaching Labs</b></a>`);
   }
 })();
 
-// Practice Lab tools shared by the lab pages; everything saves in this browser only.
+// Coaching Lab tools shared by the lab pages; everything saves in this browser only.
 (function () {
   const get = (k) => { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } };
   const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };

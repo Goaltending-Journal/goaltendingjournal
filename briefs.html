@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Coaching Briefs · The Goaltending Research Journal</title>
-<meta name="description" content="Coaching Briefs: learning modules for goalie coaches, from study breakdowns to Practice Labs.">
+<meta name="description" content="Coaching Briefs: learning modules for goalie coaches, from Goalie Research 101 to study breakdowns and Coaching Labs.">
 <meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -21,7 +21,7 @@
 <script src="page-lid.js" defer></script>
 <style>
 /* Briefs (Goldy, 2026-11-10): coaching breakdowns of recent studies from the Evidence Oracle. The latest brief leads;
-   every brief is listed below it. The Practice Labs moved here from coaching.html (2026-11-21) until both become one set of learning modules. Tokens come from site-nav.css. */
+   every brief is listed below it. The Coaching Labs moved here from coaching.html (2026-11-21) until both become one set of learning modules. Tokens come from site-nav.css. */
 .spectrum{background:var(--word-grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:spectrum 16s linear infinite}
 @keyframes spectrum{to{background-position:300% 0}}
 @media (prefers-reduced-motion:reduce){.spectrum{animation:none}}
@@ -53,7 +53,7 @@ main.wrap > .lid{margin-bottom:-24px}
 .all li a:hover{text-decoration:none}.all li a:hover b{color:var(--crease)}
 .all li .wait b{color:var(--fog)}
 .all li small{font:13px var(--f-body);color:var(--fog)}
-/* Practice Labs */
+/* Coaching Labs */
 .labs{scroll-margin-top:84px}
 .labs h2{margin:0;font:600 34px/1 var(--display)}
 .labs .lead{margin:8px 0 18px;max-width:60ch;font-size:15px;line-height:1.55;color:var(--fog)}
@@ -172,12 +172,12 @@ main.wrap > .lid{margin-bottom:-24px}
   <header class="lid" data-vis="briefs" aria-labelledby="h-briefs-page"><canvas class="lid-vis" aria-hidden="true"></canvas><div class="tt"><div class="bar"></div><div class="eb">Learning modules</div><h1 id="h-briefs-page">Coaching <span class="spectrum">Briefs</span></h1></div></header>
 
   <div class="bframe">
-  <aside class="brail" aria-label="Learning modules"><nav aria-label="Modules"><h5>Modules</h5><ul class="views" id="views">
-      <li><button type="button" data-v="latest"><i></i>Featured Brief</button></li>
+  <aside class="brail" aria-label="Learning modules"><nav aria-label="Views"><h5>Views</h5><ul class="views" id="views">
       <li><button type="button" data-v="r101"><i></i>Goalie Research 101</button></li>
-      <li><button type="button" data-v="briefs"><i></i>All Briefs</button></li>
-      <li><button type="button" data-v="labs"><i></i>Practice Labs</button></li>
       <li><button type="button" data-v="topics"><i></i>Research Topics</button></li>
+      <li><button type="button" data-v="labs"><i></i>Coaching Labs</button></li>
+      <li><button type="button" data-v="latest"><i></i>Featured Brief</button></li>
+      <li><button type="button" data-v="briefs"><i></i>All Briefs</button></li>
     </ul></nav></aside>
   <div class="bviews" id="bviews">
   <section class="bv" id="latest" aria-label="Featured brief">
@@ -233,7 +233,7 @@ main.wrap > .lid{margin-bottom:-24px}
   </section>
 
   <section class="labs bv" id="labs" aria-labelledby="h-labs">
-    <h2 id="h-labs">Practice Labs</h2>
+    <h2 id="h-labs">Coaching Labs</h2>
     <p class="lead">Each lab takes one idea from the Coaching Oracle and ends with something to try in your next practice.</p>
     <ol class="mods" id="mods"></ol>
   </section>
@@ -263,7 +263,7 @@ main.wrap > .lid{margin-bottom:-24px}
 </div>
 <script src="learn.js"></script>
 <script>
-// Practice Labs list, with this browser's done marks
+// Coaching Labs list, with this browser's done marks
 (function () {
   const done = learnDone();
   document.getElementById("mods").innerHTML = LEARN.map((m) => `<li><a href="${m.href}"><span class="num-big">0${m.n}</span><div><h3>${m.title}</h3><p>${m.outcome}</p></div><span class="side"><span>${m.theme}</span><span>${m.min} min</span>${done.has(m.n) ? '<span class="ok">✓ Done</span>' : ""}</span></a></li>`).join("");
@@ -344,7 +344,7 @@ main.wrap > .lid{margin-bottom:-24px}
   const btns = [...list.querySelectorAll("button[data-v]")], ids = btns.map((b) => b.dataset.v);
   box.classList.add("js");
   function show(id, push) {
-    if (!ids.includes(id)) id = "latest";
+    if (!ids.includes(id)) id = "r101";   // Goalie Research 101 opens first (Goldy, 2026-11-29)
     box.querySelectorAll(":scope > .bv").forEach((s) => s.classList.toggle("on", s.id === id));
     btns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.v === id)));
     if (push) history.replaceState(null, "", "#" + id);
