@@ -32,16 +32,16 @@ A new way in.
 - Every Oracle now shares one size and pace, a light-bar rail and a study table.
 
 ## v0.7.0 · 14 November 2026
-More Oracles, new colours.
+More Oracles, new colors.
 - Scholarly and Coaching Oracles joined the Oracles page.
-- Smoke Jade colours and Fjalla One titles across the site.
+- Smoke Jade colors and Fjalla One titles across the site.
 - The homepage globe was redrawn as Lanes, one ribbon of light per study.
 - Practice Labs rebuilt in four steps; Brief 1 rebuilt in the new Brief format.
 - NHL DataViz gained the NHL Goaltending Oracle.
 
 ## v0.6.0 · 4 November 2026
-The Oracle takes shape.
-- The research page became the Oracle, with Researcher and Evidence tabs.
+The Oracles take shape.
+- The research page transforms into the Oracle, with Researcher and Evidence tabs.
 - NHL DataViz got its side rail, one view at a time, Danger zones and Brad's Goalie Panes.
 - Briefs became the learning center and Peer Reviews replaced the Coaches page.
 - About gained How the GRJ works; the sunflower logo arrived.
@@ -59,10 +59,10 @@ The Oracle takes shape.
 ## v0.3.0 · 22 October 2026
 - Natural Stat Trick data in the daily stats job, a goals heat map and a leaderboard.
 - The research tracker became the homepage; Conference got its own page.
+- Brief 1, Glove Positioning Analysis.
 
 ## v0.2.0 · 18 October 2026
 - The About page, a shared top bar and the open-access journal list.
-- Brief 1, Glove Positioning Analysis.
 
 ## v0.1.0 · 15 October 2026
-- The first site: NHL goalie stats, refreshed every morning.
+- The first site iteration is born: evidence-based research on ice hockey goaltending, refreshed monthly.
