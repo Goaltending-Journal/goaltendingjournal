@@ -84,22 +84,34 @@ main.wrap > .lid{margin-bottom:-24px}
 .tp-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin-bottom:20px}
 .tp-how{margin:0;font-size:13px;color:var(--fog)}
 .tp-reset{font:600 12px var(--f-body);color:var(--crease);background:none;border:0;padding:0 0 0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.tp-sum{margin:0;position:relative;width:132px;height:132px;flex:none}
-.tp-sum svg{width:100%;height:100%;overflow:visible}
-.tp-sum .seg{fill:none;stroke-width:9;stroke-linecap:round;transition:opacity .6s ease,stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1),filter .6s ease}
-.tp-sum figcaption{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1}
-.tp-sum b{font:600 38px/1 var(--display)}
-.tp-sum figcaption span{font:600 10px/1.4 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--fog)}
+/* Summary crease (Goldy picked "Crease Arcs", 2026-11-29): one goal crease split into nine topic wedges that paint as topics fill */
+.tp-sum{margin:0;width:min(240px,100%);flex:none}
+.tp-sum svg{display:block;width:100%;height:auto;overflow:visible}
+.tp-sum .wd{filter:saturate(1.25) brightness(1.1);transform-box:view-box;transform-origin:100px 100px;transition:opacity .6s ease,filter .6s ease}
+.tp-sum .wd.on{animation:cr-in .9s cubic-bezier(.2,.8,.2,1) backwards,cr-breathe 4.8s ease-in-out 1s infinite;animation-delay:calc(var(--i) * 70ms),calc(1s + var(--i) * 260ms)}
+.tp-sum .gl{stroke:var(--fog);stroke-width:1.5;stroke-linecap:round;opacity:.55}
+.tp-sum .sheen{animation:cr-sheen 6s ease-in-out 1.2s infinite}
+.tp-sum .n{font:400 34px var(--display);fill:var(--chalk)}
+.tp-sum .l{font:700 8.5px var(--f-body);letter-spacing:.16em;text-transform:uppercase;fill:var(--fog)}
+@keyframes cr-in{from{opacity:0;transform:scale(.72)}}
+@keyframes cr-breathe{50%{filter:drop-shadow(0 0 7px var(--wc)) saturate(1.4) brightness(1.18)}}
+@keyframes cr-sheen{0%{transform:translateX(-120px)}55%,100%{transform:translateX(220px)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
 .tps li{display:grid;grid-template-rows:auto 1fr auto auto;gap:12px;padding:18px;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;background:var(--bg);transition:border-color .3s ease,box-shadow .3s ease}
-.tps li.full{border-color:color-mix(in srgb,var(--c) 55%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 25%,transparent),0 10px 30px -18px var(--c)}
+.tps li.full{border-color:color-mix(in srgb,var(--c) 60%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent),0 12px 32px -16px var(--c)}
 .tp-top{display:flex;align-items:center;gap:12px}
-.tp-ring{width:46px;height:46px;flex:none}
-.tp-ring .trk{fill:none;stroke:var(--line);stroke-width:4}
-.tp-ring .arc{fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)}
-.tp-ring .core{fill:var(--c);transition:r .4s ease}
-.tp-ring .tick{fill:none;stroke:var(--bg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .3s ease .4s}
-.tps li.full .tp-ring .tick{opacity:1}
+/* Card crease: the left half paints when the study is opened, the right half when the topic is found in the Oracles;
+   the goal line glows and breathes when both are done. Marks run a touch brighter than the topic colours. */
+.tp-cr{width:60px;height:40px;flex:none;overflow:visible;filter:saturate(1.3) brightness(1.12)}
+.tp-cr .out{fill:none;stroke:var(--line);stroke-width:2}
+.tp-cr .rim{fill:none;stroke:var(--c);stroke-width:2.2;opacity:.35;transition:opacity .5s ease}
+.tp-cr .hf{fill:var(--c);opacity:.92;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tp-cr .hf.on{transform:none}
+.tp-cr .gl{stroke:var(--fog);stroke-width:2.6;stroke-linecap:round;opacity:.55;transition:stroke .4s ease,opacity .4s ease}
+.tps li.part .tp-cr .rim,.tps li.full .tp-cr .rim{opacity:1}
+.tps li.full .tp-cr .gl{stroke:var(--c);opacity:1;animation:cr-glow 3.6s ease-in-out infinite}
+@keyframes cr-glow{0%,100%{filter:drop-shadow(0 0 2px var(--c))}50%{filter:drop-shadow(0 0 8px var(--c))}}
 .tps h3{margin:0;font:600 22px/1.1 var(--display);color:var(--chalk)}
 .tp-pct{display:block;margin-top:3px;font:600 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--fog)}
 .tps .bl{margin:0;font-size:14.5px;line-height:1.5;color:var(--fog)}
@@ -135,7 +147,7 @@ main.wrap > .lid{margin-bottom:-24px}
 .r101-steps li.ok b{border-color:var(--crease);background:var(--crease);color:var(--bg)}
 .r101-steps li.ok::after{background:var(--crease)}
 @media (max-width:760px){.r101{grid-template-columns:minmax(0,1fr)}.tp-head{grid-template-columns:minmax(0,1fr)}.tp-sum{justify-self:center}}
-@media (prefers-reduced-motion:reduce){.tp-ring .arc,.tp-sum .seg,.r101-bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.tp-cr .hf,.tp-sum .wd,.r101-bar i{transition:none}.tp-sum .wd.on,.tp-sum .sheen,.tps li.full .tp-cr .gl{animation:none}}
 @media (max-width:880px){.bframe{grid-template-columns:minmax(0,1fr)}.brail{position:static}.views{display:flex;flex-wrap:wrap;gap:6px}.views button{width:auto;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}}
 @media (max-width:760px){.mods a{grid-template-columns:44px minmax(0,1fr)}.mods .num-big{font-size:34px}.mods .side{grid-column:2;display:flex;gap:6px 14px;justify-items:start}}
 </style>
@@ -231,11 +243,11 @@ main.wrap > .lid{margin-bottom:-24px}
       <div>
         <h2 id="h-topics">Research Topics</h2>
         <p class="lead">Every study in the Oracles falls within one of nine research topics, each with its own colour across the GRJ. Each topic has one Foundational Study: the place to start reading.</p>
-        <p class="tp-how">Open a study and find its topic in the Oracles to fill that topic's ring. Your progress stays in this browser. <button type="button" class="tp-reset" id="tp-reset">Reset</button></p>
+        <p class="tp-how">Open a study and find its topic in the Oracles to paint that topic's crease. Your progress stays in this browser. <button type="button" class="tp-reset" id="tp-reset">Reset</button></p>
       </div>
       <figure class="tp-sum" aria-labelledby="tp-sum-cap">
-        <svg viewBox="0 0 120 120" id="tp-ring" aria-hidden="true"></svg>
-        <figcaption id="tp-sum-cap"><b id="tp-n">0</b><span>of 9 read</span></figcaption>
+        <svg viewBox="0 0 200 122" id="tp-ring" aria-hidden="true"></svg>
+        <figcaption class="sr" id="tp-sum-cap"><span id="tp-n">0</span> of 9 topics read</figcaption>
       </figure>
     </div>
     <ol class="tps" id="tps"></ol>
@@ -259,18 +271,18 @@ main.wrap > .lid{margin-bottom:-24px}
 </script>
 <script src="foundational.js"></script>
 <script>
-/* Research Topics: cards with progress rings, and the nine-segment summary ring */
+/* Research Topics: cards with crease marks, and the nine-wedge summary crease (Goldy picked "Crease Arcs", 2026-11-29) */
 (function () {
   const KEY = "grj-topics-v1", F = window.GRJ_FOUNDATIONAL;
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
   const save = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
   let st = load();
-  const C = 2 * Math.PI * 19, list = document.getElementById("tps");
+  const list = document.getElementById("tps");
   const person = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2.5 15c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5z"/></svg>';
   list.innerHTML = F.map((t) => {
     const study = t.brief || ("https://doi.org/" + t.doi);
     return `<li style="--c: var(--t-${t.k})" data-k="${t.k}">
-      <div class="tp-top"><svg class="tp-ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="trk" cx="23" cy="23" r="19"/><circle class="arc" cx="23" cy="23" r="19" transform="rotate(-90 23 23)" stroke-dasharray="${C}" stroke-dashoffset="${C}"/><circle class="core" cx="23" cy="23" r="6"/><path class="tick" d="M18.5 23.2l3 3 6-6.4"/></svg>
+      <div class="tp-top"><svg class="tp-cr" viewBox="0 0 60 40" aria-hidden="true"><path class="out" d="M6 34A24 24 0 0 1 54 34"/><path class="hf" data-h="0" d="M6 34A24 24 0 0 1 30 10V34Z"/><path class="hf" data-h="1" d="M30 10A24 24 0 0 1 54 34H30Z"/><path class="rim" d="M6 34A24 24 0 0 1 54 34"/><line class="gl" x1="1" x2="59" y1="34.5" y2="34.5"/></svg>
       <div><h3>${t.topic}</h3><span class="tp-pct">0 of 2 steps</span></div></div>
       <p class="bl">${t.blurb}</p>
       <div class="fs"><span class="fs-k">Foundational Study${t.provisional ? ' <span class="prov">Provisional</span>' : ""}</span>
@@ -281,24 +293,34 @@ main.wrap > .lid{margin-bottom:-24px}
       <div class="tp-steps"><a href="${study}"${t.brief ? "" : ' target="_blank" rel="noopener"'} data-step="0"><i></i>${t.brief ? "Read the Brief" : "Read the study"}</a><a href="research.html" data-step="1"><i></i>Find it in the Oracles</a></div>
     </li>`;
   }).join("");
-  // Summary ring: nine arcs in topic colours; dim until a topic starts, bright and glowing when it is full
-  const ring = document.getElementById("tp-ring"), R = 50, seg = 2 * Math.PI * R / 9, gap = 9;
-  ring.innerHTML = F.map((t, i) => `<circle class="seg" data-k="${t.k}" cx="60" cy="60" r="${R}" stroke="var(--t-${t.k})" stroke-dasharray="${seg - gap} ${2 * Math.PI * R}" transform="rotate(${-90 + i * 40 + 4.5} 60 60)"/>`).join("");
+  // Summary crease: nine wedges in topic colours, dim until a topic starts, bright and breathing when it is full; a slow sheen crosses the painted ones
+  const ring = document.getElementById("tp-ring"), cx = 100, cy = 100, r0 = 36, r1 = 92;
+  const pt = (r, a) => `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`;
+  const wedge = (i) => { const a0 = Math.PI + i * Math.PI / 9 + .014, a1 = Math.PI + (i + 1) * Math.PI / 9 - .014;
+    return `M${pt(r0, a0)}L${pt(r1, a0)}A${r1} ${r1} 0 0 1 ${pt(r1, a1)}L${pt(r0, a1)}A${r0} ${r0} 0 0 0 ${pt(r0, a0)}Z`; };
+  ring.innerHTML = `<defs><linearGradient id="tp-sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="tp-clip"></clipPath></defs>
+    <path d="M${cx - r1} ${cy}A${r1} ${r1} 0 0 1 ${cx + r1} ${cy}" fill="none" stroke="var(--line)"/>
+    ${F.map((t, i) => `<path class="wd" data-k="${t.k}" d="${wedge(i)}" style="--i:${i};--wc:var(--t-${t.k});fill:var(--t-${t.k})"/>`).join("")}
+    <g clip-path="url(#tp-clip)"><rect class="sheen" x="0" y="0" width="70" height="${cy}" fill="url(#tp-sh)"/></g>
+    <line class="gl" x1="2" x2="198" y1="${cy + .5}" y2="${cy + .5}"/>
+    <text class="n" id="tp-big" x="${cx}" y="${cy - 6}" text-anchor="middle">0</text><text class="l" x="${cx}" y="${cy + 16}" text-anchor="middle">of 9 topics read</text>`;
+  const clip = ring.querySelector("#tp-clip");
   function paint() {
     let full = 0;
-    F.forEach((t) => {
+    F.forEach((t, i) => {
       const s = st[t.k] || [0, 0], n = (s[0] ? 1 : 0) + (s[1] ? 1 : 0), li = list.querySelector(`li[data-k="${t.k}"]`);
-      li.querySelector(".arc").style.strokeDashoffset = C * (1 - n / 2);
-      li.querySelector(".core").setAttribute("r", n === 2 ? 15 : 6);
+      li.querySelectorAll(".tp-cr .hf").forEach((h) => h.classList.toggle("on", !!s[+h.dataset.h]));
       li.querySelector(".tp-pct").textContent = n === 2 ? "Read" : n + " of 2 steps";
-      li.classList.toggle("full", n === 2);
+      li.classList.toggle("full", n === 2); li.classList.toggle("part", n === 1);
       li.querySelectorAll(".tp-steps a").forEach((a) => a.classList.toggle("ok", !!s[+a.dataset.step]));
-      const sg = ring.querySelector(`.seg[data-k="${t.k}"]`);
-      sg.style.opacity = n === 0 ? .16 : n === 1 ? .55 : 1;
-      sg.style.filter = n === 2 ? "drop-shadow(0 0 4px var(--t-" + t.k + "))" : "none";
+      const w = ring.querySelector(`.wd[data-k="${t.k}"]`);
+      w.style.opacity = n === 0 ? .14 : n === 1 ? .55 : 1;
+      w.classList.toggle("on", n === 2);
       if (n === 2) full++;
     });
+    clip.innerHTML = F.filter((t) => { const s = st[t.k] || [0, 0]; return s[0] && s[1]; }).map((t) => `<path d="${wedge(F.indexOf(t))}"/>`).join("");
     document.getElementById("tp-n").textContent = full;
+    document.getElementById("tp-big").textContent = full;
   }
   list.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-step]"); if (!a) return;
