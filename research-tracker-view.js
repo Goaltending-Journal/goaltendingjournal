@@ -63,6 +63,7 @@
       <div class="tk-lane" role="group" aria-label="Goalie papers from ${esc(l.name)}">
         ${ys.length > 1 ? `<span class="tk-span" style="left:${pos(first)}%;width:${pos(last) - pos(first)}%"></span>` : ""}
         ${l.status === "active" && last ? `<span class="tk-live" style="left:${pos(last)}%;width:${pos(NOW) - pos(last)}%"></span>` : ""}
+        ${ys.length ? "" : `<span class="tk-empty">No published goalie papers</span>`}
         ${ys.map((y) => `<button type="button" class="tk-stop" data-y="${y}" style="left:${pos(y)}%" aria-label="${y} goalie paper"><span>${y}</span></button>`).join("")}
       </div>
       <div class="tk-side">${badge(l.status)}${dots(l.topics)}</div>
