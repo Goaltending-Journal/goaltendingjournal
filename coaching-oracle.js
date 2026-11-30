@@ -19,6 +19,7 @@
   const evKey = (w) => [w.doi ? String(w.doi).split("](")[0].toLowerCase().trim() : null, String(w.t || "").toLowerCase().trim()];
   const kindOf = (w) => { const ks = evKey(w).filter(Boolean); const hit = LISTS.find(([, set]) => ks.some((k) => set.has(k))); return hit ? hit[0] : null; };
   const items = base.concat(fresh).filter((w) => w.th && w.th.length && (!LISTS || (w.ev = kindOf(w)))).sort((a, b) => a.y - b.y || (a.d || "").localeCompare(b.d || ""));
+  { const n = document.getElementById("db-n-co"); if (n) n.textContent = items.length; }   // the Study Database's count of Coaching works
   if (!items.length || !$("lo-cv")) return;
   const THEMES = [["ed", "Ecological dynamics", "--t-vis"], ["sa", "Skill acquisition", "--t-bio"], ["pd", "Practice design", "--t-eq"]];
   const TNAME = Object.fromEntries(THEMES.map(([k, n]) => [k, n]));

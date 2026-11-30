@@ -12,6 +12,7 @@
   const box = document.getElementById("sky"), cv = document.getElementById("sky-art"), tip = document.getElementById("sky-tip"), legend = document.getElementById("legend");
   if (!box || !cv || typeof NETWORK === "undefined" || typeof REC === "undefined") return;
   const cx = cv.getContext("2d"), orb = document.getElementById("sky-orb");
+  const api = { onStudy: null };   // window.GRJ_MASTER: research.html sets onStudy(id, pinned) to show the study in its card
   { const n = document.getElementById("door-n"); if (n) n.textContent = `${REC.length} studies`; }
 
   // ---------- small maths ----------
@@ -210,24 +211,32 @@
   function point(e) {
     const r = cv.getBoundingClientRect(); pointer = [e.clientX - r.left, e.clientY - r.top];
     let best = null, gap = 18; for (const o of scene.targets()) { if (!o.s || o.s.z > 0.25) continue; const d = Math.hypot(o.s.x - pointer[0], o.s.y - pointer[1]) - (o.name ? 4 : 0); if (d < gap) { gap = d; best = o; } }
-    hover = best; showTip(best); redraw();
+    const was = hover; hover = best; showTip(best); redraw();
+    if (was !== best && api.onStudy) api.onStudy(best && !best.name ? best.id : null, false);   // the page's card follows the study under the pointer
   }
-  cv.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY, performance.now()]; target = null; cv.setPointerCapture(e.pointerId); box.classList.add("grabbing"); point(e); });
+  let down = null;
+  cv.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; drag = [e.clientX, e.clientY, performance.now()]; target = null; cv.setPointerCapture(e.pointerId); box.classList.add("grabbing"); point(e); });
   cv.addEventListener("pointermove", (e) => {
     if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1], t = performance.now(), dt = Math.max(8, t - drag[2]); drag = [e.clientX, e.clientY, t];
     rotY += dx * 0.006; velY = clamp(dx * 0.006 / dt, -0.02, 0.02); rotX = clamp(rotX + dy * 0.006, -1.2, 1.2); redraw();
   });
-  const release = () => { drag = null; box.classList.remove("grabbing"); };
+  const release = (e) => {
+    drag = null; box.classList.remove("grabbing");
+    // A click (not a drag) on a study keeps it in the page's card
+    if (e && e.type === "pointerup" && down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5 && hover && !hover.name && api.onStudy) api.onStudy(hover.id, true);
+    down = null;
+  };
   cv.addEventListener("pointerup", release); cv.addEventListener("pointercancel", release);
   box.addEventListener("pointermove", point);
-  box.addEventListener("pointerleave", () => { pointer = null; hover = null; showTip(null); redraw(); });
+  box.addEventListener("pointerleave", () => { const was = hover; pointer = null; hover = null; showTip(null); redraw(); if (was && !was.name && api.onStudy) api.onStudy(null, false); });
   if (legend) {
     legend.innerHTML = TOPICS.map(([k, n]) => `<li data-k="${k}" style="--c: var(--t-${k})"><i></i>${n}</li>`).join("");
     legend.addEventListener("pointerover", (e) => { const li = e.target.closest("li"); if (li) setHot(li.dataset.k); });
     legend.addEventListener("pointerleave", () => setHot(null));
   }
   // research.html drives the globe from its rail: pointing at a topic lights it and turns the globe to it; the filters dim every other study
-  window.GRJ_MASTER = { hot: (k) => { if ((k === null ? null : KI[k]) !== hot) setHot(k); }, keep: (ids) => { keep = ids; redraw(); } };
+  window.GRJ_MASTER = api;
+  api.hot = (k) => { if ((k === null ? null : KI[k]) !== hot) setHot(k); }; api.keep = (ids) => { keep = ids; redraw(); };
   new ResizeObserver(() => { size(); draw(now); }).observe(cv);
   new MutationObserver(() => { readTheme(); draw(now); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readTheme(); draw(now); });
