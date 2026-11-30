@@ -101,6 +101,34 @@ button, input, select { font-family: var(--sans); }
 #topics .opt:has(input:checked) .tbar i { opacity: 1; box-shadow: 0 0 8px var(--c); }
 #topics:has(input:checked) .opt:not(:has(input:checked)) { opacity: .55; }
 #topics .opt:has(input:focus-visible), #scope label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* Research Topics heading at the top of the rail, like the About and Briefs rails (Goldy, 2026-11-29) */
+.rail-h { margin: 0 0 -8px; font: 500 11px var(--label, var(--sans)); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+/* Study Database: the fifth Oracle card spans the row and opens search, scope and both tables */
+.or-cards .or-db { grid-column: 1 / -1; }
+.or-cards .or-db small { white-space: normal; }
+.db { display: grid; gap: 14px; padding: 6px 0 4px; }
+.db-q { display: flex; align-items: center; gap: 12px; padding: 0 16px; border: 1px solid var(--field-line); border-radius: 12px; background: var(--bg); transition: border-color .2s ease, box-shadow .2s ease; }
+.db-q:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.db-q svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; }
+.db-q input { flex: 1; min-width: 0; height: 52px; border: 0; background: none; color: var(--fg); font: 16px var(--sans); outline: none; }
+.db-q input::placeholder { color: var(--mute); }
+.db-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; }
+.db-row #scope-set { border: 0; padding: 0; margin: 0; min-width: 240px; }
+.db-row #scope-set[hidden] { display: none; }
+.db-set { display: inline-flex; gap: 0; border: 1px solid var(--field-line); border-radius: 999px; padding: 2px; }
+.db-set button { all: unset; cursor: pointer; padding: 6px 14px; border-radius: 999px; font: 500 13px var(--sans); color: var(--muted); white-space: nowrap; }
+.db-set button b { font-weight: 500; opacity: .7; margin-left: 5px; font-variant-numeric: tabular-nums; }
+.db-set button:hover { color: var(--fg); }
+.db-set button[aria-checked="true"] { background: var(--accent); color: var(--on-accent); }
+.db-set button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.db-people { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.db-people[hidden] { display: none; }
+.db-people .lab { margin-right: 4px; }
+.db-people button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border: 1px solid var(--field-line); border-radius: 999px; background: var(--bg); color: var(--fg); font: 500 13px var(--sans); cursor: pointer; }
+.db-people button:hover, .db-people button:focus-visible { border-color: var(--c); }
+.db-people button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c); }
+.db-people button small { color: var(--mute); font-size: 12px; }
+@media (max-width: 880px) { .rail-h { display: none; } .side { grid-template-columns: minmax(0, 1fr) !important; } .side .extra > .group { grid-column: 1 / -1; } }
 /* Scope as a three-way switch */
 #scope { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--field-line); border-radius: 999px; padding: 2px; gap: 0; }
 #scope label { position: relative; text-align: center; font: 12px var(--sans); padding: 5px 2px; border-radius: 999px; color: var(--muted); cursor: pointer; white-space: nowrap; }
@@ -363,26 +391,19 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
   <div class="wrap">
   <header class="lid" data-vis="globe" aria-labelledby="h-research"><canvas class="lid-vis" aria-hidden="true"></canvas><div class="tt"><div class="bar"></div><div class="eb">The Evidence</div><h1 id="h-research">Research <span class="spectrum">Oracles</span></h1></div></header>
   <section class="tracker frame" id="articles" aria-label="Goaltending research">
-    <!-- One frame (layout C4, Goldy 2026-11-02): a side rail with the filters (topics carry their map colours) and the researcher A–Z, beside the explorer tabs and the study table. -->
-    <aside class="rail" aria-label="Filters and help">
+    <!-- One frame (layout C4, Goldy 2026-11-02): a side rail with the nine Research Topics (they carry their map colours) beside the Oracle tabs. Search, scope and the study tables live in the Study Database tab (Goldy, 2026-11-29). -->
+    <aside class="rail" aria-label="Research topics and help">
       <div class="rail-card">
-        <form class="side" id="filters" role="search" aria-label="Filter records">
-          <div class="field">
-            <label for="q">Search</label>
-            <input id="q" type="search" placeholder="Title, author, journal, DOI" autocomplete="off">
-          </div>
-          <button class="more-btn" type="button" id="filters-toggle" aria-expanded="false" aria-controls="filters-extra">Filters</button>
+        <form class="side" id="filters" aria-label="Research topics">
+          <h2 class="rail-h">Research Topics</h2>
+          <button class="more-btn" type="button" id="filters-toggle" aria-expanded="false" aria-controls="filters-extra">Research Topics</button>
           <div class="extra" id="filters-extra">
-            <fieldset class="group" id="scope-set">
-              <legend>Scope</legend>
-              <div id="scope" class="opts"></div>
-            </fieldset>
             <fieldset class="group" id="topic-set">
-              <legend>Topic</legend>
+              <legend class="vh">Topic</legend>
               <div id="topics" class="opts"></div>
             </fieldset>
             <fieldset class="group" id="theme-set" hidden>
-              <legend>Theme</legend>
+              <legend class="vh">Theme</legend>
               <ul class="lo-key" id="lo-key" aria-label="Themes"></ul>
             </fieldset>
             <button class="reset" type="button" id="reset">Clear filters</button>
@@ -392,10 +413,11 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
       <!-- How to use the open Oracle, moved from under each globe into the rail (Goldy, 2026-11-25) -->
       <div class="rail-card rail-tip" aria-live="polite">
         <h2>Using this Oracle</h2>
-        <p data-for="master">Drag the globe to spin it. Point at a topic above to turn the globe to it, or tick one to dim the rest.</p>
+        <p data-for="master">Drag the globe to spin it. Point at a study to read it, and click to keep it below. Point at a topic above to turn the globe to it, or tick one to dim the rest.</p>
         <p data-for="studies" hidden>Each seed is a study, oldest at the centre. Point at one to read it, or use the arrow keys to step through by year.</p>
         <p data-for="net" hidden>Drag to spin. Click a researcher, or a name in the A–Z, to open their profile and light their co-authors.</p>
         <p data-for="coaching" hidden>Drag to spin. Point at a work to read it, or at a theme above to light it.</p>
+        <p data-for="database" hidden>Search every study and work by title, author, researcher, journal, keyword or DOI. Tick a topic above to narrow the results.</p>
       </div>
     </aside>
     <figure class="ex" aria-label="Explore the research">
@@ -406,6 +428,7 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
           <button type="button" role="tab" id="ss-tab" aria-selected="false" aria-controls="ss-panel" data-v="studies"><svg viewBox="0 0 34 34" aria-hidden="true"><g style="fill:var(--accent)"><circle cx="17" cy="17" r="2"/><circle cx="22" cy="14" r="1.6"/><circle cx="12" cy="21" r="1.6"/><circle cx="13" cy="11" r="1.4"/><circle cx="23" cy="22" r="1.4"/><circle cx="27" cy="16" r="1.2"/><circle cx="7" cy="17" r="1.2"/><circle cx="18" cy="27" r="1.2"/><circle cx="16" cy="7" r="1.2"/></g></svg><b>Evidence Oracle</b><small>Verified studies, oldest at the centre</small></button>
           <button type="button" role="tab" id="nw-tab-net" aria-selected="false" aria-controls="nw-net" data-v="net"><svg viewBox="0 0 34 34" aria-hidden="true"><g style="stroke:var(--accent)" stroke-opacity=".6"><line x1="9" y1="12" x2="19" y2="9"/><line x1="19" y1="9" x2="25" y2="19"/><line x1="9" y1="12" x2="14" y2="24"/><line x1="14" y1="24" x2="25" y2="19"/></g><g style="fill:var(--t-vis)"><circle cx="9" cy="12" r="2.4"/><circle cx="19" cy="9" r="2.4"/><circle cx="25" cy="19" r="2.4"/><circle cx="14" cy="24" r="2.4"/></g></svg><b>Researcher Oracle</b><small>Who studies goaltending, and with whom</small></button>
           <button type="button" role="tab" id="co-tab" aria-selected="false" aria-controls="co-panel" data-v="coaching"><svg viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke-width="1.5"><ellipse cx="17" cy="17" rx="13" ry="5" style="stroke:var(--t-phy)" transform="rotate(-25 17 17)"/><ellipse cx="17" cy="17" rx="13" ry="5" style="stroke:var(--t-eq)" transform="rotate(35 17 17)"/><ellipse cx="17" cy="17" rx="13" ry="5" style="stroke:var(--t-bio)" transform="rotate(95 17 17)"/></g><circle cx="17" cy="17" r="2.2" style="fill:var(--fg)"/></svg><b>Coaching Oracle</b><small>Skill acquisition and practice design</small></button>
+          <button type="button" role="tab" id="db-tab" class="or-db" aria-selected="false" aria-controls="db-panel" data-v="database"><svg viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="15" cy="15" r="8.5" style="stroke:var(--accent)"/><path d="M21.5 21.5l6.5 6.5" style="stroke:var(--accent)"/></g><g><circle cx="12" cy="13" r="1.5" style="fill:var(--t-hip)"/><circle cx="17" cy="12" r="1.5" style="fill:var(--t-vis)"/><circle cx="14.5" cy="17.5" r="1.5" style="fill:var(--t-eq)"/></g></svg><b>Study Database</b><small>Search every study, researcher and keyword in one place</small></button>
         </div>
       </div>
       <div id="mo-panel" role="tabpanel" aria-labelledby="mo-tab">
@@ -414,6 +437,7 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
           <div class="mo-orb" id="sky-orb"></div>
           <div class="mo-tip" id="sky-tip" aria-hidden="true"></div>
         </div>
+        <div class="lr-card" id="mo-card" aria-live="polite"></div>
       </div>
       <div id="ss-panel" role="tabpanel" aria-labelledby="ss-tab" hidden>
         <div class="nw ss" id="ss">
@@ -437,9 +461,23 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
         </div>
         <div class="nw-side rz" id="nw-side" aria-live="polite"></div>
       </div>
+      <div id="db-panel" role="tabpanel" aria-labelledby="db-tab" hidden>
+        <div class="db" role="search">
+          <label class="vh" for="q">Search the Study Database</label>
+          <div class="db-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><input id="q" type="search" placeholder="Search a title, author, researcher, journal, keyword or DOI" autocomplete="off"></div>
+          <div class="db-row">
+            <div class="db-set" id="db-set" role="radiogroup" aria-label="Which records">
+              <button type="button" role="radio" aria-checked="true" data-set="evidence">Evidence studies <b id="db-n-ev"></b></button>
+              <button type="button" role="radio" aria-checked="false" data-set="coaching">Coaching works <b id="db-n-co"></b></button>
+            </div>
+            <fieldset class="group" id="scope-set"><legend class="vh">Scope</legend><div id="scope" class="opts"></div></fieldset>
+          </div>
+          <div class="db-people" id="db-people" hidden></div>
+        </div>
+      </div>
     </figure>
 
-    <div class="tr-body" id="tr-body">
+    <div class="tr-body" id="tr-body" hidden>
 
       <div class="tr-main">
         <div class="tr-bar">
@@ -610,7 +648,7 @@ $("active").addEventListener("click", (e) => {
   if (k.startsWith("topic:")) { const t = k.slice(6); state.topics.delete(t); $("topics").querySelector(`input[value="${t}"]`).checked = false; }
   render();
 });
-$("q").addEventListener("input", (e) => { state.q = e.target.value.trim(); render(); });
+$("q").addEventListener("input", (e) => { state.q = e.target.value.trim(); render(); dbPeople(); });
 $("scope").addEventListener("change", (e) => { state.scope = e.target.value; render(); });
 $("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
 $("topics").addEventListener("change", (e) => {
@@ -624,12 +662,12 @@ $("filters-toggle").addEventListener("click", () => {
   $("filters-toggle").setAttribute("aria-expanded", String(open));
 });
 function filterBadge() {
-  const n = (state.scope !== "all") + (state.year != null) + (state.span != null) + (state.person != null) + state.topics.size;
-  $("filters-toggle").textContent = n ? `Filters · ${n}` : "Filters";
+  const n = state.topics.size;
+  $("filters-toggle").textContent = n ? `Research Topics · ${n}` : "Research Topics";
 }
 $("reset").addEventListener("click", () => {
   state.q = ""; state.scope = "all"; state.year = null; state.span = null; state.person = null; state.sort = "new"; state.topics.clear();
-  $("q").value = ""; $("sort").value = "new";
+  $("q").value = ""; $("sort").value = "new"; dbPeople();
   $("scope").querySelector('input[value="all"]').checked = true;
   $("topics").querySelectorAll("input").forEach((c) => (c.checked = false));
   drawNetwork();
@@ -639,19 +677,46 @@ $("reset").addEventListener("click", () => {
 function exTabs(b, keep) {
   document.querySelectorAll(".ex-head [role=tab]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
   document.querySelectorAll(".rail-tip [data-for]").forEach((p) => (p.hidden = p.dataset.for !== b.dataset.v));
-  if (!keep) ["mo-panel", "nw-net", "ss-panel", "co-panel"].forEach((id) => ($(id).hidden = true));
+  if (!keep) ["mo-panel", "nw-net", "ss-panel", "co-panel", "db-panel"].forEach((id) => ($(id).hidden = true));
+}
+/* The rail shows the nine Research Topics, or the Coaching themes when the Coaching Oracle (or the Database's Coaching works) is open.
+   The study tables live only in the Study Database tab (Goldy, 2026-11-29); every Oracle shows its active study in a card below it. */
+const DB = { tab: "master", set: "evidence" };
+function railFor() {
+  const coRail = DB.tab === "coaching" || (DB.tab === "database" && DB.set === "coaching");
+  $("topic-set").hidden = coRail; $("theme-set").hidden = !coRail;
+  $("tr-body").hidden = !(DB.tab === "database" && DB.set === "evidence");
+  $("co-works").hidden = !(DB.tab === "database" && DB.set === "coaching");
+  $("scope-set").hidden = DB.set !== "evidence";
 }
 $("ex-tabs").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-v]"); if (!b) return;
-  exTabs(b);
-  // The Coaching Oracle has its own themes and works table; the other tabs share the topic filters and the study table
-  const co = b.dataset.v === "coaching";
-  $("scope-set").hidden = $("topic-set").hidden = $("tr-body").hidden = co;
-  $("theme-set").hidden = $("co-works").hidden = !co;
-  if (co) { $("co-panel").hidden = false; return; }
-  if (b.dataset.v === "master") { $("mo-panel").hidden = false; return; }
-  if (b.dataset.v === "net") { $("nw-net").hidden = false; drawNetwork(); return; }
-  if (b.dataset.v === "studies") { $("ss-panel").hidden = false; }
+  exTabs(b); DB.tab = b.dataset.v; railFor();
+  const panel = { master: "mo-panel", studies: "ss-panel", net: "nw-net", coaching: "co-panel", database: "db-panel" }[DB.tab];
+  $(panel).hidden = false;
+  if (DB.tab === "net") drawNetwork();
+});
+// Arrow keys move between the Oracle cards, like the tabs on the other pages
+$("ex-tabs").addEventListener("keydown", (e) => {
+  const tabs = [...$("ex-tabs").querySelectorAll("[role=tab]")], i = tabs.indexOf(document.activeElement), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (i < 0 || !d) return; e.preventDefault(); const t = tabs[(i + d + tabs.length) % tabs.length]; t.focus(); t.click();
+});
+$("db-set").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-set]"); if (!b) return;
+  DB.set = b.dataset.set; $("db-set").querySelectorAll("button").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+  railFor();
+});
+$("db-n-ev").textContent = REC.length;
+/* Researchers whose name matches the search, as quick links into the Researcher Oracle */
+function dbPeople() {
+  const q = state.q.toLowerCase(), box = $("db-people");
+  const hits = q.length < 2 ? [] : NWP.map((p, i) => i).filter((i) => q.split(/\s+/).every((w) => NWP[i].name.toLowerCase().includes(w))).sort((a, b) => NWP[b].n - NWP[a].n).slice(0, 8);
+  box.hidden = !hits.length;
+  box.innerHTML = hits.length ? `<span class="lab">Researchers</span>${hits.map((i) => `<button type="button" data-i="${i}" style="--c: var(--t-${NWK[i]})"><i></i>${esc(NWP[i].name)}<small>${NWP[i].n} ${NWP[i].n === 1 ? "study" : "studies"}</small></button>`).join("")}` : "";
+}
+$("db-people").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  NW.sel = Number(b.dataset.i); NW.hl = null; $("nw-tab-net").click(); $("nw-tab-net").scrollIntoView({ block: "nearest" });
 });
 
 /* Researcher Network: the homepage globe, brought into the Oracle. Every researcher is a point of light in the colour of their
@@ -938,6 +1003,17 @@ const SS = (() => {
   document.addEventListener("visibilitychange", () => { document.hidden ? stop() : start(); });
   return { hot(t) { if (t !== hot) { hot = t; redraw(); } } };
 })();
+/* Master Oracle card: the study under the pointer, or the one last clicked (the newest study to begin with), like the Evidence Oracle's card */
+const MO = { pin: REC.reduce((a, r) => ((r.y || 0) > (a.y || 0) ? r : a), REC[0]).i };
+function moCard(id) {
+  const s = REC.find((r) => r.i === id); if (!s) return;
+  const href = primaryLink(s), pills = (s.tp || []).map((t) => `<span style="--c:var(--t-${t})"><i></i>${esc(topicName[t] || t)}</span>`).join("");
+  $("mo-card").innerHTML = `<div class="dt">${esc(s.yl || s.y || "Undated")} · ${s.sc === "goaltending" ? "Goaltending" : "Hockey-wide"}${s.ga ? `<span class="tag ga" title="${esc(s.ga)}">Gray area</span>` : ""}</div>` +
+    `<h3>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>` : esc(s.t)}</h3>` +
+    `<div class="cite">${esc([s.a, (s.j || "").split(/\s\d/)[0]].filter(Boolean).join(" · "))}</div>` + (pills ? `<div class="pills">${pills}</div>` : "");
+}
+if (window.GRJ_MASTER) GRJ_MASTER.onStudy = (id, pinned) => { if (pinned && id != null) MO.pin = id; moCard(id ?? MO.pin); };
+moCard(MO.pin);
 // The topic filters double as the colour key for both maps: point at one to light that topic
 const nwHot = (k) => { SS.hot(k); if (window.GRJ_MASTER) GRJ_MASTER.hot(k); if (k !== NW.hot) { NW.hot = k; NWS.redraw(); } };
 $("topics").addEventListener("pointerover", (e) => { const o = e.target.closest(".opt"); nwHot(o ? o.querySelector("input").value : null); });
@@ -945,8 +1021,8 @@ $("topics").addEventListener("pointerleave", () => nwHot(null));
 drawNetwork();
 
 render();
-// Deep links from the homepage journey: #master, #researchers, #evidence, #coaching open that Oracle's tab.
-const EX_HASH = { master: "mo-tab", researchers: "nw-tab-net", evidence: "ss-tab", coaching: "co-tab" };
+// Deep links from the homepage journey: #master, #researchers, #evidence, #coaching (and #database) open that Oracle's tab.
+const EX_HASH = { master: "mo-tab", researchers: "nw-tab-net", evidence: "ss-tab", coaching: "co-tab", database: "db-tab", search: "db-tab" };
 function exFromHash() { const id = EX_HASH[location.hash.slice(1)], b = id && $(id); if (b && !b.hidden && b.getAttribute("aria-selected") !== "true") b.click(); }
 addEventListener("hashchange", exFromHash); exFromHash();
 
