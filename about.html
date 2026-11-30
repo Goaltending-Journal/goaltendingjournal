@@ -90,7 +90,6 @@ a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: 
 .seg-mode button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
 .seg-mode button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 @media (max-width: 560px) { .feat .ors { grid-template-columns: minmax(0, 1fr); } }
-.gh-note { margin: 0 0 22px; } .gh-note p { margin: 8px 0 0; font: 15.5px/1.6 var(--serif); }
 .donate { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 28px; align-items: center; margin-top: 18px; }
 .donate-cards { display: grid; gap: 14px; min-width: 0; }
 .donate-go { display: grid; justify-items: center; gap: 14px; text-align: center; padding: 26px 18px; border: 1px solid var(--rule); border-radius: 14px; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); }
@@ -175,6 +174,66 @@ td.fee { white-space: nowrap; }
 td.fee.yes { color: var(--fg); }
 td.fee.no { color: var(--muted); }
 .end { height: 40px; }
+/* Sources tabs (Goldy picked C, the Source Map, 2026-11-29): GitHub files wired to the pages they feed; reports as a reading list */
+.src-tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin:0 0 22px;overflow-x:auto}
+.src-tabs button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;padding:10px 14px 11px;font:500 15px var(--sans);color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.src-tabs button[aria-selected="true"]{color:var(--fg);border-color:var(--accent)}
+.src-tabs button:hover{color:var(--fg)}
+.src-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px}
+.src-tabs .n{font:500 12px var(--f-data);color:var(--mute)}
+.src-panel{min-width:0}
+.src-panel:focus{outline:none}
+.src-lead{margin:0 0 16px;color:var(--muted);font:15px/1.55 var(--sans)}
+.smap{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:0 64px}
+.smap svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.smap svg.lines path{fill:none;stroke:var(--field-line);stroke-width:1.3;transition:stroke .2s,opacity .2s}
+.smap.hl svg.lines path{opacity:.15}
+.smap.hl svg.lines path.on{opacity:1;stroke:var(--c);stroke-width:2}
+.sm-files,.sm-pages{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
+.sm-pages{align-content:center}
+.sm-files h4{margin:12px 0 0;font:600 11px var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.sm-files h4:first-child{margin-top:0}
+.sm-f{position:relative;z-index:1;display:grid;gap:1px;padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);transition:border-color .2s,opacity .2s}
+.sm-f b{font:600 15px var(--sans)}
+.sm-f a{font:500 12.5px var(--f-data);color:var(--accent);justify-self:start}
+.sm-f small{font:13.5px/1.45 var(--sans);color:var(--muted)}
+.sm-f.on{border-color:var(--c)}
+.smap.hl .sm-f:not(.on),.smap.hl .sm-p:not(.on){opacity:.45}
+.sm-p{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--field-line);border-radius:999px;background:var(--bg);font:500 14px var(--sans);color:var(--fg);text-decoration:none;transition:border-color .2s,color .2s,opacity .2s}
+.sm-p em{font:500 11.5px var(--f-data);font-style:normal;color:var(--mute)}
+.sm-p.on,.sm-p:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.sm-feeds{display:none}
+.sm-chip{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--sans);color:var(--muted);border:1px solid var(--field-line);border-radius:6px;padding:2px 8px}
+.sm-chip i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.sm-docs{margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.sm-docs h4{grid-column:1/-1;margin:0;font:600 11px var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.sm-docs a{display:grid;gap:2px;align-content:start;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;color:var(--fg);text-decoration:none}
+.sm-docs a:hover{border-color:var(--accent);text-decoration:none}
+.sm-docs b{font:600 14.5px var(--sans)}
+.sm-docs span{font:500 12px var(--f-data);color:var(--accent);overflow-wrap:anywhere}
+.sm-docs small{font:13px/1.45 var(--sans);color:var(--muted)}
+.src-foot{margin:18px 0 0;font:14px/1.55 var(--sans);color:var(--muted)}
+@media (max-width:700px){.smap{grid-template-columns:minmax(0,1fr)}.smap svg.lines,.sm-pages{display:none}.sm-feeds{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}}
+.rl-scale{display:flex;justify-content:space-between;font:500 11.5px var(--f-data);color:var(--mute);padding-bottom:6px}
+.rl{list-style:none;margin:0;padding:0}
+.rl>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--rule)}
+.rl .k{font:600 10.5px var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.rl h3{margin:2px 0 0;font:600 18px/1.3 var(--serif);text-wrap:balance}
+.rl h3 a{color:var(--fg);text-decoration:none}
+.rl h3 a:hover{color:var(--accent)}
+.rl p{margin:0;grid-column:1;font:14px/1.5 var(--sans);color:var(--muted)}
+.rl .side{grid-row:1/3;grid-column:2;display:grid;gap:4px;align-content:start;justify-items:end;font:500 13px var(--sans);color:var(--mute);white-space:nowrap}
+.rl .side a{font-weight:600;color:var(--accent)}
+.rl .len{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.rl .bar{height:6px;border-radius:3px;background:var(--c);width:var(--w);min-width:6px;opacity:.85;transform-origin:left;animation:rl-grow .8s cubic-bezier(.2,.7,.2,1) both}
+.rl .len span{font:500 12px var(--f-data);color:var(--mute);white-space:nowrap}
+.rl .dots{display:inline-flex;gap:3px}
+.rl .dots i{width:6px;height:6px;border-radius:50%;border:1px solid var(--c)}
+@keyframes rl-grow{from{transform:scaleX(0)}}
+.rl-wait{display:flex;gap:12px;align-items:center;border:1px dashed var(--field-line);border-radius:10px;padding:12px 14px;margin-top:14px;font:14px/1.5 var(--sans);color:var(--muted)}
+.rl-wait svg{flex:none;width:22px;height:22px;stroke:var(--mute);fill:none;stroke-width:1.6}
+@media (max-width:520px){.rl>li{grid-template-columns:minmax(0,1fr)}.rl .side{grid-row:auto;grid-column:1;justify-items:start;display:flex;gap:12px}}
+@media (prefers-reduced-motion:reduce){.rl .bar{animation:none}.smap svg.lines path,.sm-f,.sm-p{transition:none}}
 /* Patch Notes (patch-notes.md): a timeline of versions, newest first */
 .pn { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 1px solid var(--rule); display: grid; gap: 22px; }
 .pn > li { position: relative; }
@@ -383,18 +442,27 @@ td.fee.no { color: var(--muted); }
     </section>
 
     <section class="sec" id="sources" aria-labelledby="h-sources">
-      <div class="head" style="--c: var(--jade-a)"><small>Updated <span id="journals-updated"></span></small><h2 id="h-sources">Sources</h2>
-        <p>Every open-access sports journal in the Directory of Open Access Journals. A fee means authors pay an article processing charge; readers never pay.</p></div>
-      <div class="card gh-note" style="--c: var(--jade-a)"><small>The code</small><p>The whole site lives in a public <a href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener">GitHub repository</a>, so anyone can read the code and the data behind it. Developers who would like to contribute can request access to the repository: email <a href="mailto:info@goaltendingresearch.com?subject=GitHub%20access">info@goaltendingresearch.com</a> with your GitHub username and what you would like to work on.</p></div>
-      <p class="count" id="j-count" role="status" aria-live="polite" tabindex="-1"></p>
-      <div class="tablewrap">
-        <table>
-          <thead><tr><th scope="col">Journal</th><th scope="col">Publisher</th><th scope="col">Country</th><th scope="col">Author fee</th></tr></thead>
-          <tbody id="j-body"></tbody>
-        </table>
+      <div class="head" style="--c: var(--jade-a)"><small>Updated <span id="src-updated"></span></small><h2 id="h-sources">Sources</h2>
+        <p>The code and data behind every page, the open-access journals we read, and the GRJ's own research reports.</p></div>
+      <div class="src-tabs" role="tablist" aria-label="Sources">
+        <button type="button" role="tab" id="srt-gh" aria-controls="srp-gh" aria-selected="true">GitHub<span class="n" id="src-n-gh"></span></button>
+        <button type="button" role="tab" id="srt-jr" aria-controls="srp-jr" aria-selected="false" tabindex="-1">Journals<span class="n" id="src-n-jr"></span></button>
+        <button type="button" role="tab" id="srt-rp" aria-controls="srp-rp" aria-selected="false" tabindex="-1">GRJ Reports<span class="n" id="src-n-rp"></span></button>
       </div>
-      <nav class="pager" id="j-pager" aria-label="Journal pages"></nav>
-      <p class="note">From the subject "Sports" (which includes sports medicine) at <a href="https://doaj.org" rel="noopener">doaj.org</a>.</p>
+      <div class="src-panel" role="tabpanel" id="srp-gh" aria-labelledby="srt-gh" tabindex="0"></div>
+      <div class="src-panel" role="tabpanel" id="srp-jr" aria-labelledby="srt-jr" tabindex="0" hidden>
+        <p class="src-lead">Every open-access sports journal in the Directory of Open Access Journals, updated <span id="journals-updated"></span>. A fee means authors pay an article processing charge; readers never pay.</p>
+        <p class="count" id="j-count" role="status" aria-live="polite" tabindex="-1"></p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">Journal</th><th scope="col">Publisher</th><th scope="col">Country</th><th scope="col">Author fee</th></tr></thead>
+            <tbody id="j-body"></tbody>
+          </table>
+        </div>
+        <nav class="pager" id="j-pager" aria-label="Journal pages"></nav>
+        <p class="note">From the subject "Sports" (which includes sports medicine) at <a href="https://doaj.org" rel="noopener">doaj.org</a>.</p>
+      </div>
+      <div class="src-panel" role="tabpanel" id="srp-rp" aria-labelledby="srt-rp" tabindex="0" hidden></div>
     </section>
 
     <!-- Donate (Goldy, 2026-11-25): the Ko-fi tip jar moved here from the page header -->
@@ -493,6 +561,8 @@ td.fee.no { color: var(--muted); }
 })();
 </script>
 <script src="journals-data.js"></script>
+<script src="sources-data.js"></script>
+<script src="sources-view.js" defer></script>
 <script>
 /* Sources: the open-access journal list, a page at a time */
 (function sources() {
