@@ -1,10 +1,10 @@
 {
- "checked": "2026-11-29",
+ "checked": "2026-11-30",
  "season": "2026-27",
- "nhlAsOf": "2026-11-29",
- "nstAsOf": "2026-11-29",
+ "nhlAsOf": "2026-11-30",
+ "nstAsOf": "2026-11-30",
  "goalies": 79,
- "matched": 55,
+ "matched": 50,
  "minor": [
   {
    "name": "Alex Nedeljkovic",
@@ -35,6 +35,20 @@
    }
   },
   {
+   "name": "Anton Forsberg",
+   "team": "LAK",
+   "nhl": {
+    "gp": 10,
+    "sa": 258,
+    "ga": 26
+   },
+   "nst": {
+    "gp": 10,
+    "sa": 257,
+    "ga": 26
+   }
+  },
+  {
    "name": "Arsenii Sergeev",
    "team": "CGY",
    "nhl": {
@@ -49,17 +63,31 @@
    }
   },
   {
-   "name": "Connor Hellebuyck",
-   "team": "NJD",
+   "name": "Arturs Silovs",
+   "team": "PIT",
    "nhl": {
-    "gp": 12,
-    "sa": 299,
-    "ga": 28
+    "gp": 16,
+    "sa": 412,
+    "ga": 52
    },
    "nst": {
-    "gp": 12,
-    "sa": 300,
-    "ga": 28
+    "gp": 16,
+    "sa": 413,
+    "ga": 52
+   }
+  },
+  {
+   "name": "Clay Stevenson",
+   "team": "WSH",
+   "nhl": {
+    "gp": 6,
+    "sa": 139,
+    "ga": 17
+   },
+   "nst": {
+    "gp": 6,
+    "sa": 138,
+    "ga": 17
    }
   },
   {
@@ -114,7 +142,7 @@
    },
    "nst": {
     "gp": 16,
-    "sa": 392,
+    "sa": 393,
     "ga": 43
    }
   },
@@ -178,14 +206,14 @@
    "name": "Juuse Saros",
    "team": "NSH",
    "nhl": {
-    "gp": 19,
-    "sa": 558,
-    "ga": 48
+    "gp": 20,
+    "sa": 588,
+    "ga": 51
    },
    "nst": {
-    "gp": 19,
-    "sa": 559,
-    "ga": 48
+    "gp": 20,
+    "sa": 589,
+    "ga": 51
    }
   },
   {
@@ -217,6 +245,34 @@
    }
   },
   {
+   "name": "Leevi Merilainen",
+   "team": "VAN",
+   "nhl": {
+    "gp": 21,
+    "sa": 614,
+    "ga": 71
+   },
+   "nst": {
+    "gp": 21,
+    "sa": 613,
+    "ga": 71
+   }
+  },
+  {
+   "name": "Linus Ullmark",
+   "team": "OTT",
+   "nhl": {
+    "gp": 16,
+    "sa": 385,
+    "ga": 26
+   },
+   "nst": {
+    "gp": 16,
+    "sa": 384,
+    "ga": 26
+   }
+  },
+  {
    "name": "Logan Thompson",
    "team": "WSH",
    "nhl": {
@@ -234,14 +290,14 @@
    "name": "Michael DiPietro",
    "team": "BOS",
    "nhl": {
-    "gp": 7,
-    "sa": 181,
-    "ga": 14
+    "gp": 8,
+    "sa": 205,
+    "ga": 17
    },
    "nst": {
-    "gp": 7,
-    "sa": 180,
-    "ga": 14
+    "gp": 8,
+    "sa": 203,
+    "ga": 17
    }
   },
   {
@@ -263,7 +319,7 @@
    "team": "OTT",
    "nhl": {
     "gp": 12,
-    "sa": 273,
+    "sa": 274,
     "ga": 34
    },
    "nst": {
@@ -277,7 +333,7 @@
    "team": "UTA",
    "nhl": {
     "gp": 12,
-    "sa": 278,
+    "sa": 279,
     "ga": 36
    },
    "nst": {
@@ -312,6 +368,20 @@
     "gp": 10,
     "sa": 296,
     "ga": 33
+   }
+  },
+  {
+   "name": "Stuart Skinner",
+   "team": "WPG",
+   "nhl": {
+    "gp": 19,
+    "sa": 507,
+    "ga": 55
+   },
+   "nst": {
+    "gp": 19,
+    "sa": 506,
+    "ga": 55
    }
   },
   {
