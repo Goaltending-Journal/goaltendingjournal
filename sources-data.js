@@ -3,7 +3,7 @@
    github.groups: each data file, the pages it feeds, and one line on what it holds.
    reports: GRJ research reports that are cleared to show. A report with a slug is read at report.html#<slug> from reports/<slug>.md.
    topic: a topic colour where the report sits in one topic; reports that span every topic stay jade.
-   held: how many more reports are waiting on editorial review (shown as a count only). */
+   Reports Goldy chose to keep private are left out entirely (2026-11-30). */
 window.GRJ_SOURCES = {
   "updated": "30 November 2026",
   "github": {
@@ -220,6 +220,16 @@ window.GRJ_SOURCES = {
       "topic": "stats"
     },
     {
+      "title": "Quiet Eye and Decision Training for goalies",
+      "kind": "Report",
+      "date": "2026-11-10",
+      "words": 10437,
+      "notes": 8,
+      "line": "What Vickers said, what held up in goalie studies, and what happens before the shot.",
+      "slug": "quiet-eye-and-decision-training",
+      "topic": "vis"
+    },
+    {
       "title": "Sports Research 101 for goalie coaches",
       "kind": "Report",
       "date": "2026-11-29",
@@ -246,6 +256,5 @@ window.GRJ_SOURCES = {
       "line": "Each month: new goalie papers per lab, federation and event news, gap updates, link checks. Propose-only.",
       "label": "First check 1 December"
     }
-  ],
-  "held": 6
+  ]
 };
