@@ -238,6 +238,54 @@ main.wrap > .lid{margin-bottom:-24px}
 @media (prefers-reduced-motion:reduce){.tk-live,.tk-st.active::before,.tk-x{animation:none}.tk-stop{transition:none}}
 @media (max-width:880px){.bframe{grid-template-columns:minmax(0,1fr)}.brail{position:static}.views{display:flex;flex-wrap:wrap;gap:6px}.views button{width:auto;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}}
 @media (max-width:760px){.mods a{grid-template-columns:44px minmax(0,1fr)}.mods .num-big{font-size:34px}.mods .side{grid-column:2;display:flex;gap:6px 14px;justify-items:start}}
+/* Monthly Brief view (Goldy picked option A "Journal issue", 2026-12-02): publishing record, masthead, issue drawn from monthly-brief/YYYY-MM.md */
+.monthly-v{min-width:0}
+.monthly-v>h2{margin:0;font:600 34px/1 var(--display)}
+.monthly-v>.lead{margin:8px 0 20px;max-width:60ch;font-size:15px;line-height:1.55;color:var(--fog)}
+.mb-rec{margin:0 0 26px;display:grid;gap:8px}
+.mb-rec .lab{display:flex;justify-content:space-between;font:600 11px var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--fog)}
+.mb-rec .yrow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start}
+.mb-rec .y{font:500 11px/30px var(--f-data);color:var(--mute)}
+.mb-rec .yr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+.mb-rec .m{all:unset;box-sizing:border-box;display:grid;gap:5px;justify-items:center;font:500 10.5px var(--f-data);color:var(--mute)}
+.mb-rec .m i{display:block;width:100%;height:30px;border-radius:5px;border:1px dashed var(--line)}
+.mb-rec .m.pub{cursor:pointer;color:var(--chalk)}
+.mb-rec .m.pub i{border:1px solid var(--crease);background:linear-gradient(180deg,color-mix(in srgb,var(--crease) 55%,transparent),color-mix(in srgb,var(--crease) 22%,transparent));box-shadow:0 0 12px color-mix(in srgb,var(--crease) 35%,transparent)}
+.mb-rec .m.pub:hover i{box-shadow:0 0 18px color-mix(in srgb,var(--crease) 55%,transparent)}
+.mb-rec .m.on i{outline:2px solid var(--chalk);outline-offset:2px}
+.mb-rec .m.nx{color:var(--fog)}
+.mb-rec .m.nx i{border-color:var(--crease)}
+.mb-rec .m:focus-visible i{outline:2px solid var(--crease);outline-offset:2px}
+.mb-issue{min-width:0;max-width:78ch}
+.mb-mast{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:end;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.mb-no{grid-row:span 2;font:400 84px/.8 var(--display);color:var(--crease)}
+.mb-no small{display:block;font:600 10.5px var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--fog);margin-bottom:8px}
+.mb-mast .mb-mo{margin:0;font:400 clamp(30px,4.4vw,42px)/1 var(--display)}
+.mb-mast .meta{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 13.5px var(--f-body);color:var(--fog)}
+.mb-body .note{font:italic 400 16px/1.55 var(--serif);color:var(--fog);border-left:3px solid var(--crease);padding-left:14px;margin:0 0 22px;max-width:66ch}
+.mb-body h3{display:flex;gap:10px;align-items:baseline;font:400 24px/1.15 var(--display);margin:28px 0 10px}
+.mb-body h3 span{font:500 12px var(--f-data);color:var(--mute)}
+.mb-body h4{font:600 12px var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--fog);margin:20px 0 6px}
+.mb-body p,.mb-body li{font:16px/1.65 var(--serif);color:var(--chalk)}
+.mb-body p{margin:0 0 12px}
+.mb-body ul,.mb-body ol{margin:0 0 12px;padding-left:20px}
+.mb-body li{margin:6px 0}
+.mb-body li.sub{margin-left:20px;list-style-type:circle}
+.mb-body li b{font-family:var(--f-body);font-weight:600;font-size:15px}
+.mb-body a{color:inherit;text-decoration:underline;text-decoration-color:var(--crease);text-underline-offset:3px;overflow-wrap:anywhere}
+.mb-body a:hover{color:var(--crease)}
+.mb-body blockquote{margin:0 0 14px;padding:2px 0 2px 14px;border-left:3px solid var(--line);color:var(--fog)}
+.mb-body code{font:500 .85em var(--f-data)}
+.mb-body .tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:0 0 14px}
+.mb-body table{border-collapse:collapse;width:100%;min-width:560px;font:14px/1.45 var(--f-body)}
+.mb-body th,.mb-body td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.mb-body th{font-weight:500;color:var(--fog);font-size:12.5px}
+.mb-body tr:last-child td{border-bottom:0}
+.mb-body td i{font-family:var(--serif)}
+.mb-body .tp{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.mb-body .tp::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.mb-body .next{font:italic 15px var(--serif);color:var(--fog);margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+@media (max-width:620px){.mb-rec .yrow{grid-template-columns:minmax(0,1fr)}.mb-rec .y{line-height:1}.mb-rec .yr{gap:3px}.mb-rec .m{font-size:9px}.mb-no{font-size:64px}.mb-mast{gap:4px 16px}}
 </style>
 </head>
 <body>
@@ -266,6 +314,7 @@ main.wrap > .lid{margin-bottom:-24px}
       <li><button type="button" data-v="tracker"><i></i>Research Tracker</button></li>
       <li><button type="button" data-v="labs"><i></i>Coaching Labs</button></li>
       <li><button type="button" data-v="latest"><i></i>Featured Brief</button></li>
+      <li><button type="button" data-v="monthly"><i></i>Monthly Brief</button></li>
       <li><button type="button" data-v="briefs"><i></i>All Briefs</button></li>
     </ul></nav></aside>
   <div class="bviews" id="bviews">
@@ -344,6 +393,9 @@ main.wrap > .lid{margin-bottom:-24px}
 
   <!-- Research Tracker (Goldy, 2026-11-29): Research Lanes, plus Federations & Clubs and Open Gaps tabs; filled by research-tracker-view.js -->
   <section class="tracker-v bv" id="tracker" aria-labelledby="h-tracker"><h2 id="h-tracker">Research Tracker</h2></section>
+
+  <!-- Monthly Brief (Goldy, 2026-12-02): one issue a month; index monthly-brief.js, issues in monthly-brief/; filled by monthly-brief-view.js -->
+  <section class="monthly-v bv" id="monthly" aria-labelledby="h-monthly"><h2 id="h-monthly">Monthly Brief</h2></section>
   </div>
   </div>
 </main>
@@ -364,6 +416,8 @@ main.wrap > .lid{margin-bottom:-24px}
 <script src="foundational.js"></script>
 <script src="research-tracker.js"></script>
 <script src="research-tracker-view.js" defer></script>
+<script src="monthly-brief.js"></script>
+<script src="monthly-brief-view.js" defer></script>
 <script>
 /* Research Topics: cards with crease marks, and the nine-wedge summary crease (Goldy picked "Crease Arcs", 2026-11-29) */
 (function () {
