@@ -11,6 +11,15 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.20.0 · 2 December 2026
+The Monthly Brief, Goalie Research 101 and the Research Tracker.
+- **Monthly Brief:** a new Briefs view with one issue a month, covering new evidence, the researchers we follow, field news and what changed on the GRJ. Issue 1 is December 2026, and past issues stay in an archive.
+- **Goalie Research 101:** five short lessons on reading research, with one foundational study for each research topic.
+- **Research Tracker:** a new Briefs view of who is doing goalie research now, the federations and events, and the open gaps. It is checked every month; the first update added Hockey Canada's new Head of Goaltending, Rethink the Rink's goalie chest protector results, LINHAC 2027 and a new Canadian goalie mask standard.
+- **Sources:** an About tab with GitHub, Journals and eight GRJ research reports you can read.
+- **Oracles:** a new Study Database tab, and four new Evidence Oracle records (Rogerson & Hrycaiko 2002 and three theses), now 82 in all. The Researcher Oracle's links now match.
+- **NHL DataViz:** Depth Charts and NHL Teams views.
+
 ## v0.10.0 · 24 November 2026
 Evidence-only cleanup, a simpler intro and these Patch Notes.
 - **Evidence Oracle:** all-position studies stay only when they report goalies separately; abstracts, posters, preprints, a trade article and bachelor's theses left the public site.
