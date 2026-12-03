@@ -8,9 +8,8 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 | --- | --- |
 | `index.html` | The home page: a scroll journey (`journey.js`, `journey.css`) through the Mission, the Features, the Oracles, the nine topics and NHL DataViz. |
 | `research.html` | The Oracles page: the Master Oracle (`constellation.js`), the Evidence Oracle table, the Researcher Network Map and Heatmap, and the Coaching Oracle tab (`coaching-oracle.js`). |
-| `briefs.html` | Briefs: coaching breakdowns of studies, with the Practice Labs listed below (`learn.js`, `learn.css`). |
+| `briefs.html` | Briefs: Research 101, Key Goalie Topics, Research Tracker, Monthly Brief and Featured Study (with every brief listed). Base styles in `learn.css`. |
 | `glove-positioning.html` | Brief 1, Glove Positioning Analysis, with its interactive explainer. |
-| `coaches-*.html` | The five Practice Labs, listed in `learn.js`. |
 | `reviews.html` | Peer Reviews. |
 | `conference.html` | The Virtual Conference. |
 | `goalies.html` | NHL DataViz: leaders, heat map, visualizers, Impact GSAx, Archetypes and Brad's Goalie Panes (`panes/`). |
