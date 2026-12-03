@@ -6,7 +6,7 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The home page intro: a leather-bound book drawn in three.js. Scrolling opens the cover, then turns one page per chapter (Mission Statement, Bringing Research to Life, the Oracles, Key Research Topics, NHL DataViz). Topic counts come from `data.js`; plate photos are in `photos/home/`. |
+| `index.html` | The home page: a bold title with a GGR photo, a scrolling topic strip, the nine topics as full-width colour bands (study counts from `data.js`, researcher count from `researchers-data.js`), doors to Briefs (featured), the Oracles, Peer Reviews, Conferences and NHL DataViz, and a "Welcome" end. Photos are in `photos/home/` (`oracle-globe.jpg` is a still of the Master Oracle). |
 | `primer.html` | The GRJ Primer, opened from the Briefs rail: the same leather-bound book as a page of its own (scroll opens the cover, then one page turn per chapter). |
 | `research.html` | The Oracles page: the Master Oracle (`constellation.js`), the Evidence Oracle table, the Researcher Network Map and Heatmap, and the Coaching Oracle tab (`coaching-oracle.js`). |
 | `briefs.html` | Briefs: Research 101, Key Goalie Topics, Research Tracker, Monthly Brief and Featured Study (with every brief listed). Base styles in `learn.css`. |
