@@ -6,7 +6,7 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The home page: a scroll journey (`journey.js`, `journey.css`) through the Mission, the Features, the Oracles, the nine topics and NHL DataViz. |
+| `index.html` | The home page intro: a leather-bound book drawn in three.js. Scrolling opens the cover, then turns one page per chapter (Mission Statement, Bringing Research to Life, the Oracles, Key Research Topics, NHL DataViz). Topic counts come from `data.js`; plate photos are in `photos/home/`. |
 | `research.html` | The Oracles page: the Master Oracle (`constellation.js`), the Evidence Oracle table, the Researcher Network Map and Heatmap, and the Coaching Oracle tab (`coaching-oracle.js`). |
 | `briefs.html` | Briefs: Research 101, Key Goalie Topics, Research Tracker, Monthly Brief and Featured Study (with every brief listed). Base styles in `learn.css`. |
 | `glove-positioning.html` | Brief 1, Glove Positioning Analysis, with its interactive explainer. |
