@@ -157,12 +157,15 @@ html.has-sky body { background: transparent; }
 .lid h1 { margin: 2px 0 0; font: 400 clamp(26px, 3vw, 34px)/1.12 var(--display); letter-spacing: 0.01em; color: var(--fg); text-wrap: balance; }
 .lid .lid-act { position: relative; z-index: 1; flex: none; }
 .lid canvas.lid-vis { position: absolute; z-index: 0; right: -50px; top: 50%; transform: translateY(-50%); width: 220px; height: 220px; pointer-events: none; }
+/* The Oracles lid keeps its moving globe drawing but matches the photo lids' height (Goldy, 2026-12-02) */
+.lid.lid-tall { min-height: 140px; }
 /* Photo lid (Goldy, 2026-12-02, "T1 Night Glow"): the same slim lid on a GGR camp photo washed in night and jade.
    Photos are Goldy's own Goalie Guild shots (photos/), pre-toned at build time; the text stays light in both themes. */
 .lid.lid-photo { min-height: 140px; padding-right: 26px; border-color: color-mix(in srgb, #a4c7c1 18%, transparent); color-scheme: dark;
   background: linear-gradient(90deg, rgba(13,18,17,.72), rgba(13,18,17,0) 58%), var(--lid-img) center / cover no-repeat, #0d1211; }
 .lid.lid-photo .bar { background: #a4c7c1; box-shadow: 0 0 14px #a4c7c1; }
 .lid.lid-photo .eb { color: #c0d4d0; }
+.lid .eb.eb-sm { font-size: 10px; letter-spacing: 0.22em; }
 .lid.lid-photo h1 { color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.45); }
 .lid.lid-photo .spectrum { background-image: linear-gradient(90deg, #c0d4d0, #78a09a, #c0d4d0, #78a09a, #c0d4d0); text-shadow: none; }
 @media (max-width: 640px) { .lid.lid-photo { background: linear-gradient(90deg, rgba(13,18,17,.8), rgba(13,18,17,.2) 85%), var(--lid-img) var(--lid-pos, 70%) center / cover no-repeat, #0d1211; } }
