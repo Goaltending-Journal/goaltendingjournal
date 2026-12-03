@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-02",
+ "checked": "2026-12-03",
  "season": "2026-27",
- "nhlAsOf": "2026-12-02",
- "nstAsOf": "2026-12-02",
+ "nhlAsOf": "2026-12-03",
+ "nstAsOf": "2026-12-03",
  "goalies": 79,
- "matched": 50,
+ "matched": 51,
  "minor": [
   {
    "name": "Alex Nedeljkovic",
@@ -24,14 +24,14 @@
    "name": "Andrei Vasilevskiy",
    "team": "TBL",
    "nhl": {
-    "gp": 19,
-    "sa": 464,
-    "ga": 47
+    "gp": 20,
+    "sa": 487,
+    "ga": 48
    },
    "nst": {
-    "gp": 19,
-    "sa": 465,
-    "ga": 47
+    "gp": 20,
+    "sa": 488,
+    "ga": 48
    }
   },
   {
@@ -66,28 +66,14 @@
    "name": "Arturs Silovs",
    "team": "PIT",
    "nhl": {
-    "gp": 16,
-    "sa": 412,
-    "ga": 52
+    "gp": 17,
+    "sa": 434,
+    "ga": 54
    },
    "nst": {
-    "gp": 16,
-    "sa": 413,
-    "ga": 52
-   }
-  },
-  {
-   "name": "Brandon Bussi",
-   "team": "CAR",
-   "nhl": {
-    "gp": 11,
-    "sa": 277,
-    "ga": 27
-   },
-   "nst": {
-    "gp": 11,
-    "sa": 278,
-    "ga": 27
+    "gp": 17,
+    "sa": 435,
+    "ga": 54
    }
   },
   {
@@ -165,12 +151,12 @@
    "team": "NYI",
    "nhl": {
     "gp": 19,
-    "sa": 537,
+    "sa": 539,
     "ga": 47
    },
    "nst": {
     "gp": 19,
-    "sa": 535,
+    "sa": 537,
     "ga": 47
    }
   },
@@ -217,6 +203,34 @@
    }
   },
   {
+   "name": "Juuse Saros",
+   "team": "NSH",
+   "nhl": {
+    "gp": 20,
+    "sa": 589,
+    "ga": 51
+   },
+   "nst": {
+    "gp": 20,
+    "sa": 590,
+    "ga": 51
+   }
+  },
+  {
+   "name": "Karel Vejmelka",
+   "team": "UTA",
+   "nhl": {
+    "gp": 20,
+    "sa": 476,
+    "ga": 61
+   },
+   "nst": {
+    "gp": 20,
+    "sa": 477,
+    "ga": 61
+   }
+  },
+  {
    "name": "Kevin Lankinen",
    "team": "VAN",
    "nhl": {
@@ -249,12 +263,12 @@
    "team": "WSH",
    "nhl": {
     "gp": 18,
-    "sa": 453,
+    "sa": 452,
     "ga": 52
    },
    "nst": {
     "gp": 18,
-    "sa": 454,
+    "sa": 453,
     "ga": 52
    }
   },
@@ -338,7 +352,7 @@
    },
    "nst": {
     "gp": 11,
-    "sa": 325,
+    "sa": 326,
     "ga": 37
    }
   },
@@ -346,14 +360,14 @@
    "name": "Stuart Skinner",
    "team": "WPG",
    "nhl": {
-    "gp": 20,
-    "sa": 523,
-    "ga": 58
+    "gp": 21,
+    "sa": 561,
+    "ga": 63
    },
    "nst": {
-    "gp": 20,
-    "sa": 522,
-    "ga": 58
+    "gp": 21,
+    "sa": 560,
+    "ga": 63
    }
   },
   {
@@ -372,34 +386,6 @@
   }
  ],
  "flagged": [
-  {
-   "name": "Carter Hart",
-   "team": "VGK",
-   "nhl": {
-    "gp": 15,
-    "sa": 380,
-    "ga": 43
-   },
-   "nst": {
-    "gp": 16,
-    "sa": 409,
-    "ga": 46
-   }
-  },
-  {
-   "name": "Darcy Kuemper",
-   "team": "LAK",
-   "nhl": {
-    "gp": 15,
-    "sa": 405,
-    "ga": 44
-   },
-   "nst": {
-    "gp": 16,
-    "sa": 430,
-    "ga": 47
-   }
-  },
   {
    "name": "Jesper Wallstedt",
    "team": "MIN",
