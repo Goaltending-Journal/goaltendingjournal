@@ -38,6 +38,10 @@ main.wrap > .lid{margin-bottom:-24px}
 .feat-go i{display:inline-block;font-style:normal;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .feat-art{flex:1 1 320px;min-width:0;min-height:260px;box-sizing:border-box;padding:28px;display:grid;place-items:center;background:#3b5d58}
 .feat-art svg{width:100%;max-width:380px;height:auto}
+.feat-art.primer-art{padding:20px;background:#111715}
+.primer-art img{width:100%;max-width:300px;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.feat:hover .primer-art img{transform:rotate(-2deg) scale(1.03)}
+@media (prefers-reduced-motion:reduce){.primer-art img{transition:none}}
 .feat-art .rep{transform-box:fill-box;transform-origin:center;animation:rep 4.5s ease-in-out infinite}
 .feat-art .rep:nth-of-type(2){animation-delay:.5s}.feat-art .rep:nth-of-type(3){animation-delay:1s}
 @keyframes rep{0%,60%,100%{transform:scale(1)}30%{transform:scale(1.12)}}
@@ -298,12 +302,27 @@ main.wrap > .lid{margin-bottom:-24px}
   <div class="bframe">
   <aside class="brail" aria-label="Briefs"><nav aria-label="Briefs"><h5>Briefs</h5><ul class="views" id="views">
       <li><button type="button" data-v="r101"><i></i>Research 101</button></li>
+      <li><button type="button" data-v="primer"><i></i>GRJ Primer</button></li>
       <li><button type="button" data-v="topics"><i></i>Key Goalie Topics</button></li>
       <li><button type="button" data-v="tracker"><i></i>Research Tracker</button></li>
       <li><button type="button" data-v="monthly"><i></i>Monthly Brief</button></li>
       <li><button type="button" data-v="featured"><i></i>Featured Study</button></li>
     </ul></nav></aside>
   <div class="bviews" id="bviews">
+  <!-- GRJ Primer (Goldy, 2026-12-03): the leather-bound book that was briefly the homepage intro, now on its own page (primer.html) -->
+  <section class="bv" id="primer" aria-label="GRJ Primer">
+  <a class="feat" href="primer.html" aria-label="GRJ Primer: the journal as a book">
+    <div class="feat-txt">
+      <span class="feat-k">GRJ Primer</span>
+      <b>The journal, as a book</b>
+      <p>Open the cover and turn one page per chapter: our mission, Briefs and Reviews, the Oracles, the nine research topics and NHL DataViz.</p>
+      <div class="src"><span>Five chapters</span><span>Scroll or tap to turn</span></div>
+      <span class="feat-go">Open the primer <i>→</i></span>
+    </div>
+    <div class="feat-art primer-art" aria-hidden="true"><img src="photos/primer-cover.jpg" alt="" width="640" height="751"></div>
+  </a>
+  </section>
+
   <section class="bv" id="featured" aria-label="Featured Study">
   <a class="feat" href="gaze-behaviors.html" aria-label="Foundational Study: Gaze Behaviors of Goaltenders">
     <div class="feat-txt">
