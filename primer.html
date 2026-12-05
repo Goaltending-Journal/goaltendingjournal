@@ -51,11 +51,6 @@ a{color:inherit}
 .skip:hover{border-color:var(--jade);color:var(--jade)}
 @media (max-width:560px){.where span{display:none}.where i{display:none}}
 
-/* ---------- study title ticker ---------- */
-.ticker{overflow:hidden;border-bottom:1px solid #222c29;padding-block:13px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.ticker div{display:flex;width:max-content;animation:mq 110s linear infinite}
-.ticker span{font:400 26px/1 var(--italic);color:#c3d0cc;padding:0 28px;white-space:nowrap}
-.ticker small{font:500 10px/1 var(--label);letter-spacing:.18em;color:#71817c;margin-left:10px}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ---------- the book (3D) ---------- */
@@ -186,11 +181,9 @@ a{color:inherit}
   .spread::after{display:none}
   .leaf{padding:28px 22px}
   .leaf:last-child .folio{align-self:flex-start}
-  .ticker span{font-size:21px}
-  .bk-page .enter p{display:none}
+    .bk-page .enter p{display:none}
 }
-@media (prefers-reduced-motion:reduce){.ticker div,.foil{animation:none}html{scroll-behavior:auto}}
-/* ---------- 3D leather journal ---------- */
+@media (prefers-reduced-motion:reduce){/* ---------- 3D leather journal ---------- */
 .pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .pin canvas.hot{cursor:pointer}
 .toc-fallback{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -206,13 +199,11 @@ a{color:inherit}
 </head>
 <body>
 
-<header class="bar"><div class="wrap">
+<header class="bar" id="top"><div class="wrap">
   <a class="logo" href="#top">The GRJ</a>
   <div class="where" aria-live="polite"><span>GRJ Primer</span><i></i><b id="where">The cover</b></div>
   <a class="skip" href="briefs.html#primer">Back to Toolkits</a>
 </div></header>
-
-<div class="ticker" aria-hidden="true" id="top"><div id="tick"></div></div>
 
 <div class="stage" id="stage">
   <div class="pin" id="pin">
@@ -320,11 +311,9 @@ const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim
 const CNT={};REC.forEach(r=>(r.tp||[]).forEach(k=>CNT[k]=(CNT[k]||0)+1));
 const TOPICS=window.GRJ_TOPICS.map(([k,n])=>[k,n,CNT[k]||0]);
 const LIGHT={hip:'#4450b0',inj:'#d43d63',eq:'#c77a00',vis:'#0f8f89',phy:'#2e9a3f',bio:'#7a4fd6',psy:'#c2398a',dev:'#1f7fcf',stats:'#9a8a00'};
-const TITLES=REC.filter(r=>r.y).sort((p,q)=>q.y-p.y).slice(0,12).map(r=>[r.t,r.y]);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
-const tk=TITLES.map(([t,y])=>`<span>${esc(t)}<small>${y}</small></span>`).join('');document.getElementById('tick').innerHTML=tk+tk;
 document.getElementById('idx').innerHTML=TOPICS.map(([k,n,c])=>`<li style="--c:${LIGHT[k]}"><span>${esc(n)}</span><em>${c}</em></li>`).join('');
 const max=Math.max(...TOPICS.map(t=>t[2]));
 document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${LIGHT[k]};height:${(c/max*100).toFixed(1)}%"></i>`).join('');
@@ -475,7 +464,24 @@ document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${
   function orule(y, wdt) { fx.fillRect(mx - wdt, y - 1.5, wdt - 22, 3); fx.fillRect(mx + 22, y - 1.5, wdt - 22, 3); fx.beginPath(); fx.moveTo(mx - 14, y); fx.lineTo(mx, y - 10); fx.lineTo(mx + 14, y); fx.lineTo(mx, y + 10); fx.closePath(); fx.fill(); }
   fx.font = '500 28px Jost'; spaced(fx, 'OPEN SOURCED', mx, CH * 0.155, 12);
   orule(CH * 0.19, 170);
-  fx.font = '400 92px "Fjalla One"'; spaced(fx, 'THE GOALTENDING', mx, CH * 0.29, 5); spaced(fx, 'RESEARCH JOURNAL', mx, CH * 0.29 + 104, 5);
+  const COV = (new URLSearchParams(location.search).get('cover') || 'X').toUpperCase();
+  if (COV === 'A') { // four-line stack, Fjalla, wider tracking
+    fx.font = '500 26px Jost'; spaced(fx, 'THE', mx, CH * 0.245, 16);
+    fx.font = '400 84px "Fjalla One"'; spaced(fx, 'GOALTENDING', mx, CH * 0.245 + 92, 16); spaced(fx, 'RESEARCH', mx, CH * 0.245 + 186, 16); spaced(fx, 'JOURNAL', mx, CH * 0.245 + 280, 16);
+  } else if (COV === 'B') { // geometric caps, Jost bold, wide
+    fx.font = '600 30px Jost'; spaced(fx, 'THE', mx, CH * 0.255, 18);
+    fx.font = '700 66px Jost'; spaced(fx, 'GOALTENDING', mx, CH * 0.255 + 84, 8);
+    fx.font = '600 44px Jost'; spaced(fx, 'RESEARCH JOURNAL', mx, CH * 0.255 + 152, 10);
+  } else if (COV === 'C') { // one hero word: GOALTENDING large, the rest small and tracked
+    fx.font = '500 28px Jost'; spaced(fx, 'THE', mx, CH * 0.26, 20);
+    fx.font = '400 118px "Fjalla One"'; spaced(fx, 'GOALTENDING', mx, CH * 0.26 + 128, 4);
+    fx.font = '500 34px Jost'; spaced(fx, 'RESEARCH JOURNAL', mx, CH * 0.26 + 192, 20);
+  } else if (COV === 'D') { // monogram: big GRJ, full name small beneath
+    fx.font = '400 230px "Fjalla One"'; spaced(fx, 'GRJ', mx, CH * 0.37, 26);
+    fx.font = '500 24px Jost'; spaced(fx, 'THE GOALTENDING RESEARCH JOURNAL', mx, CH * 0.37 + 62, 9);
+  } else {
+    fx.font = '400 92px "Fjalla One"'; spaced(fx, 'THE GOALTENDING', mx, CH * 0.29, 5); spaced(fx, 'RESEARCH JOURNAL', mx, CH * 0.29 + 104, 5);
+  }
   orule(CH * 0.43, 120);
   // sunflower seal
   const sx0 = mx, sy0 = CH * 0.655, R = CW * 0.2;
@@ -483,7 +489,7 @@ document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${
   fx.lineWidth = 2; fx.beginPath(); fx.arc(sx0, sy0, R + 12, 0, 6.2832); fx.stroke();
   fx.lineWidth = 2.4; fx.setLineDash([3, 11]); fx.beginPath(); fx.arc(sx0, sy0, R * 0.9, 0, 6.2832); fx.stroke(); fx.setLineDash([]);
   for (let i = 0; i < 140; i++) { const r = R * 0.072 * Math.sqrt(i + .6), a = i * 2.39996; fx.beginPath(); fx.arc(sx0 + r * Math.cos(a), sy0 + r * Math.sin(a), 2.4 + i / 140 * 4, 0, 6.2832); fx.fill(); }
-  fx.font = '500 24px Jost'; spaced(fx, 'THE GRJ', mx, CH * 0.875, 12);
+  fx.font = '500 24px Jost'; spaced(fx, 'GRJ PRIMER', mx, CH * 0.875, 12);
   const coverMaps = leatherMaps(CW, CH, 1, foil, blind, LEATHER);
   const plainMaps = leatherMaps(512, 760, 0.5, null, null, LEATHER);
 
