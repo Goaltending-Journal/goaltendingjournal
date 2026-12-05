@@ -84,6 +84,12 @@
   const makers = (D.makers || []).map((m) => `<li><b>${esc(m.name)}</b><span>${esc(m.note)}</span></li>`).join("");
   const gaps = D.gaps.map((g) => `<li class="tk-gap" style="--c:var(--t-${g.topics[0]})"><span class="tk-gk">${dots(g.topics)}${g.topics.map((k) => TN[k]).join(" · ")}</span><p>${esc(g.gap)}</p><small><b>Closest:</b> ${esc(g.closest)}${g.landscape === "New" ? " · New gap" : g.landscape ? ` · Landscape gap ${esc(g.landscape)}` : ""}</small></li>`).join("");
 
+  // The Wire: the newest evidence-based studies in the Oracles (data.js), newest year first, each linking to the study
+  const REC_ = typeof REC !== "undefined" ? REC : [];
+  const wHref = (r) => r.doi ? "https://doi.org/" + r.doi : (r.link || (r.pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + r.pmid + "/" : "research.html#database"));
+  const wItems = REC_.filter((r) => r.y).sort((a, b) => b.y - a.y || b.i - a.i).slice(0, 10)
+    .map((r) => `<a href="${esc(wHref(r))}" target="_blank" rel="noopener noreferrer" style="--c:var(--t-${esc((r.tp || ["dev"])[0])})"><span></span><strong>${esc(r.t)}</strong><small>${r.y}</small></a>`).join("");
+  const wire = wItems ? `<div class="tk-wire" aria-label="Latest evidence-based studies"><div class="lab"><i></i><b>Latest</b></div><div class="tk-wr"><div class="tk-wn">${wItems}<span aria-hidden="true" style="display:contents">${wItems.replace(/<a /g, '<a tabindex="-1" ')}</span></div></div></div>` : "";
   root.innerHTML = `<div class="tk-head"><h2 id="h-tracker">Research Tracker</h2>
       <p class="lead">Who is doing goalie research now, the federations and clubs around it, and what nobody has studied yet.</p>
       <p class="tk-note">A directory, not evidence. Updated ${esc(D.updated)} from the GRJ report "Goalie research labs and equipment". Studies themselves live in the Oracles.</p></div>
@@ -92,6 +98,7 @@
       <button role="tab" id="tkt-f" aria-controls="tkp-f" aria-selected="false" tabindex="-1">Federations &amp; Clubs<b>${D.bodies.length}</b></button>
       <button role="tab" id="tkt-g" aria-controls="tkp-g" aria-selected="false" tabindex="-1">Open Gaps<b>${D.gaps.length}</b></button></div>
     <div class="tk-p" id="tkp-a" role="tabpanel" aria-labelledby="tkt-a">
+      ${wire}
       <div class="tk-axis" aria-hidden="true"><span class="tk-ax">${axis}</span></div>
       <ol class="tk-lanes">${lanes}</ol>
       <p class="tk-foot">Each stop is a goalie paper from that lab, in the lab's main topic colour. Click a stop or a lab's name to open it. A moving line runs to today for labs that are still active.</p></div>

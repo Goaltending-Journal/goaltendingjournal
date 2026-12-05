@@ -174,6 +174,22 @@ main.wrap > .lid{margin-bottom:-24px}
 .tk-st.small{color:var(--warn)}
 @keyframes tk-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--crease) 70%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
 /* lanes: name | lane | status */
+/* The Wire (Goldy, 2026-12-05, option A): newest evidence-based studies scrolling under the tabs; pauses on hover/focus */
+.tk-wire{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;border-bottom:1px solid var(--line)}
+.tk-wire .lab{display:flex;align-items:center;gap:8px;padding-right:14px;border-right:1px solid var(--line);font:500 10px/1 var(--f-data);letter-spacing:.14em;text-transform:uppercase;color:var(--fog)}
+.tk-wire .lab i{width:7px;height:7px;border-radius:50%;background:var(--crease);animation:tkLive 2s ease-in-out infinite}
+@keyframes tkLive{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--crease) 60%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+.tk-wire .tk-wr{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 92%,transparent)}
+.tk-wire .tk-wn{display:flex;width:max-content;animation:tkRun 90s linear infinite}
+.tk-wire:hover .tk-wn,.tk-wire:focus-within .tk-wn{animation-play-state:paused}
+@keyframes tkRun{to{transform:translateX(-50%)}}
+.tk-wire a{display:flex;align-items:center;gap:10px;padding:13px 24px 13px 16px;white-space:nowrap;border-right:1px solid var(--line);color:var(--chalk);text-decoration:none}
+.tk-wire a span{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.tk-wire a strong{font:400 18px/1 var(--f-display);letter-spacing:.01em}
+.tk-wire a:hover strong,.tk-wire a:focus-visible strong{color:var(--crease)}
+.tk-wire a small{font:500 10px/1 var(--f-data);letter-spacing:.1em;color:var(--mute)}
+@media (max-width:560px){.tk-wire .lab b{display:none}.tk-wire a strong{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.tk-wire .run,.tk-wire .lab i{animation:none}.tk-wire .tk-wr{overflow-x:auto}}
 .tk-axis,.tk-lab{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr) 112px;gap:6px 16px;align-items:center}
 .tk-axis{padding:12px 0 6px}
 .tk-ax{grid-column:2;position:relative;height:14px;font:600 10.5px var(--f-body);color:var(--mute)}
@@ -414,6 +430,7 @@ main.wrap > .lid{margin-bottom:-24px}
   </footer>
 </div>
 <script src="foundational.js"></script>
+<script src="data.js"></script>
 <script src="research-tracker.js"></script>
 <script src="research-tracker-view.js" defer></script>
 <script src="monthly-brief.js"></script>
