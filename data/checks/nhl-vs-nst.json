@@ -1,11 +1,25 @@
 {
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "season": "2026-27",
- "nhlAsOf": "2026-12-04",
- "nstAsOf": "2026-12-04",
+ "nhlAsOf": "2026-12-05",
+ "nstAsOf": "2026-12-05",
  "goalies": 80,
- "matched": 50,
+ "matched": 52,
  "minor": [
+  {
+   "name": "Alex Nedeljkovic",
+   "team": "SJS",
+   "nhl": {
+    "gp": 12,
+    "sa": 364,
+    "ga": 47
+   },
+   "nst": {
+    "gp": 13,
+    "sa": 363,
+    "ga": 47
+   }
+  },
   {
    "name": "Andrei Vasilevskiy",
    "team": "TBL",
@@ -81,7 +95,7 @@
    "team": "DET",
    "nhl": {
     "gp": 13,
-    "sa": 314,
+    "sa": 315,
     "ga": 25
    },
    "nst": {
@@ -130,20 +144,6 @@
     "gp": 18,
     "sa": 457,
     "ga": 47
-   }
-  },
-  {
-   "name": "Dylan Garand",
-   "team": "NYR",
-   "nhl": {
-    "gp": 18,
-    "sa": 431,
-    "ga": 41
-   },
-   "nst": {
-    "gp": 18,
-    "sa": 430,
-    "ga": 41
    }
   },
   {
@@ -254,7 +254,7 @@
    },
    "nst": {
     "gp": 17,
-    "sa": 404,
+    "sa": 405,
     "ga": 30
    }
   },
@@ -315,30 +315,16 @@
    }
   },
   {
-   "name": "Scott Wedgewood",
-   "team": "COL",
-   "nhl": {
-    "gp": 9,
-    "sa": 250,
-    "ga": 25
-   },
-   "nst": {
-    "gp": 9,
-    "sa": 249,
-    "ga": 25
-   }
-  },
-  {
    "name": "Sebastian Cossa",
    "team": "UTA",
    "nhl": {
     "gp": 13,
-    "sa": 312,
+    "sa": 311,
     "ga": 41
    },
    "nst": {
     "gp": 13,
-    "sa": 310,
+    "sa": 309,
     "ga": 41
    }
   },
@@ -400,20 +386,6 @@
   }
  ],
  "flagged": [
-  {
-   "name": "Alex Nedeljkovic",
-   "team": "SJS",
-   "nhl": {
-    "gp": 12,
-    "sa": 364,
-    "ga": 47
-   },
-   "nst": {
-    "gp": 13,
-    "sa": 361,
-    "ga": 47
-   }
-  },
   {
    "name": "Jesper Wallstedt",
    "team": "MIN",
