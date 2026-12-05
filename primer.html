@@ -775,7 +775,8 @@ document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${
     root.rotation.set(lerp(0.2, 0.04, k) + myp * 0.08 * (1 - k * .7), lerp(0.62, 0, k) + mxp * 0.14 * (1 - k * .7), lerp(-0.06, 0, k));
     root.position.set(lerp(0, spreadShift, k), Math.sin(t * 0.8) * 0.018 * (1 - k * .6), 0);
     const fovT = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const needH = lerp(Hc * 1.75, Hc * 1.22, k), needW = narrow ? lerp(Wc * 1.5, Wc * 1.1, k) : lerp(Wc * 1.9, Wc * 2.25, k);
+    // open book sits smaller so the spread breathes on the page (Goldy, 2026-12-05: "way too big after opening")
+    const needH = lerp(Hc * 1.75, Hc * 1.6, k), needW = narrow ? lerp(Wc * 1.5, Wc * 1.3, k) : lerp(Wc * 1.9, Wc * 2.9, k);
     const dist = Math.max(needH / (2 * fovT), needW / (2 * fovT * camera.aspect));
     camera.position.set(0, lerp(0.08, 0.02, k), dist); camera.lookAt(0, 0, 0);
     pin.classList.toggle('opened', k > .85); pin.classList.toggle('done', o > .985);
