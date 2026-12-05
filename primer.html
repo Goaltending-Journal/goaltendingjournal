@@ -464,24 +464,10 @@ document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${
   function orule(y, wdt) { fx.fillRect(mx - wdt, y - 1.5, wdt - 22, 3); fx.fillRect(mx + 22, y - 1.5, wdt - 22, 3); fx.beginPath(); fx.moveTo(mx - 14, y); fx.lineTo(mx, y - 10); fx.lineTo(mx + 14, y); fx.lineTo(mx, y + 10); fx.closePath(); fx.fill(); }
   fx.font = '500 28px Jost'; spaced(fx, 'OPEN SOURCED', mx, CH * 0.155, 12);
   orule(CH * 0.19, 170);
-  const COV = (new URLSearchParams(location.search).get('cover') || 'X').toUpperCase();
-  if (COV === 'A') { // four-line stack, Fjalla, wider tracking
-    fx.font = '500 26px Jost'; spaced(fx, 'THE', mx, CH * 0.245, 16);
-    fx.font = '400 84px "Fjalla One"'; spaced(fx, 'GOALTENDING', mx, CH * 0.245 + 92, 16); spaced(fx, 'RESEARCH', mx, CH * 0.245 + 186, 16); spaced(fx, 'JOURNAL', mx, CH * 0.245 + 280, 16);
-  } else if (COV === 'B') { // geometric caps, Jost bold, wide
-    fx.font = '600 30px Jost'; spaced(fx, 'THE', mx, CH * 0.255, 18);
-    fx.font = '700 66px Jost'; spaced(fx, 'GOALTENDING', mx, CH * 0.255 + 84, 8);
-    fx.font = '600 44px Jost'; spaced(fx, 'RESEARCH JOURNAL', mx, CH * 0.255 + 152, 10);
-  } else if (COV === 'C') { // one hero word: GOALTENDING large, the rest small and tracked
-    fx.font = '500 28px Jost'; spaced(fx, 'THE', mx, CH * 0.26, 20);
-    fx.font = '400 118px "Fjalla One"'; spaced(fx, 'GOALTENDING', mx, CH * 0.26 + 128, 4);
-    fx.font = '500 34px Jost'; spaced(fx, 'RESEARCH JOURNAL', mx, CH * 0.26 + 192, 20);
-  } else if (COV === 'D') { // monogram: big GRJ, full name small beneath
-    fx.font = '400 230px "Fjalla One"'; spaced(fx, 'GRJ', mx, CH * 0.37, 26);
-    fx.font = '500 24px Jost'; spaced(fx, 'THE GOALTENDING RESEARCH JOURNAL', mx, CH * 0.37 + 62, 9);
-  } else {
-    fx.font = '400 92px "Fjalla One"'; spaced(fx, 'THE GOALTENDING', mx, CH * 0.29, 5); spaced(fx, 'RESEARCH JOURNAL', mx, CH * 0.29 + 104, 5);
-  }
+  // title (Goldy, 2026-12-05, option C): one big GOALTENDING, with THE and RESEARCH JOURNAL small and widely spaced
+  fx.font = '500 28px Jost'; spaced(fx, 'THE', mx, CH * 0.26, 20);
+  fx.font = '400 118px "Fjalla One"'; spaced(fx, 'GOALTENDING', mx, CH * 0.26 + 128, 4);
+  fx.font = '500 34px Jost'; spaced(fx, 'RESEARCH JOURNAL', mx, CH * 0.26 + 192, 20);
   orule(CH * 0.43, 120);
   // sunflower seal
   const sx0 = mx, sy0 = CH * 0.655, R = CW * 0.2;
