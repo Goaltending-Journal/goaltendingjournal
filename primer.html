@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GRJ Primer · The Goaltending Research Journal</title>
-<meta name="description" content="The GRJ Primer: a leather-bound book that turns one page per chapter through the journal's mission, Briefs, Oracles, research topics and NHL DataViz.">
+<meta name="description" content="The GRJ Primer: a leather-bound book that turns one page per chapter through the journal's mission, Toolkits, Oracles, research topics and NHL DataViz.">
 <meta name="theme-color" content="#101614">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -209,7 +209,7 @@ a{color:inherit}
 <header class="bar"><div class="wrap">
   <a class="logo" href="#top">The GRJ</a>
   <div class="where" aria-live="polite"><span>GRJ Primer</span><i></i><b id="where">The cover</b></div>
-  <a class="skip" href="briefs.html#primer">Back to Briefs</a>
+  <a class="skip" href="briefs.html#primer">Back to Toolkits</a>
 </div></header>
 
 <div class="ticker" aria-hidden="true" id="top"><div id="tick"></div></div>
@@ -251,7 +251,7 @@ a{color:inherit}
     <div class="leaf"><div class="run"><span>Chapter II</span><span>For coaches and goalies</span></div>
       <span class="num">II</span><h2>Bringing Research to Life</h2>
       <div class="feat3">
-        <a href="briefs.html"><img src="photos/home/g3381.jpg" alt=""><div><b>Briefs</b><span>Simple learning modules for coaches at all levels.</span></div></a>
+        <a href="briefs.html"><img src="photos/home/g3381.jpg" alt=""><div><b>Toolkits</b><span>Simple learning modules for coaches at all levels.</span></div></a>
         <a href="reviews.html"><img src="photos/home/g3080.jpg" alt=""><div><b>Peer Reviews</b><span>Short meetings where a group of peers review the latest research.</span></div></a>
         <a href="conference.html"><img src="photos/home/g3072.jpg" alt=""><div><b>Conferences</b><span>Learn from Researchers, connect with Coaches, and discuss key topics together.</span></div></a>
       </div>
@@ -307,8 +307,8 @@ a{color:inherit}
   <small>End of the primer</small>
   <h2>Keep learning</h2>
   <p>Every chapter in the primer is one click away.</p>
-  <a class="enter-btn" href="briefs.html#primer">Back to Briefs →</a>
-  <nav><a href="briefs.html">Briefs</a><a href="research.html">Oracles</a><a href="reviews.html">Reviews</a><a href="conference.html">Conference</a><a href="goalies.html">NHL DataViz</a><a href="about.html">About</a></nav>
+  <a class="enter-btn" href="briefs.html#primer">Back to Toolkits →</a>
+  <nav><a href="briefs.html">Toolkits</a><a href="research.html">Oracles</a><a href="reviews.html">Reviews</a><a href="conference.html">Conference</a><a href="goalies.html">NHL DataViz</a><a href="about.html">About</a></nav>
 </section>
 
 <script src="data.js"></script>
@@ -612,7 +612,7 @@ document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${
   link(p1r, 'Read more', y + 36, 'about.html');
   // II
   const p2l = newPage('l'); head(p2l, 'Chapter II', 'Bringing Research to Life', 3); y = title(p2l, 'II', 'Bringing Research to Life', PH * .15);
-  for (const [im, t, d, href] of [[IM.g3381, 'Briefs', 'Simple learning modules for coaches at all levels.', 'briefs.html'], [IM.g3080, 'Peer Reviews', 'Short meetings where a group of peers review the latest research.', 'reviews.html'], [IM.g3072, 'Conferences', 'Learn from Researchers, connect with Coaches, and discuss key topics together.', 'conference.html']]) {
+  for (const [im, t, d, href] of [[IM.g3381, 'Toolkits', 'Simple learning modules for coaches at all levels.', 'briefs.html'], [IM.g3080, 'Peer Reviews', 'Short meetings where a group of peers review the latest research.', 'reviews.html'], [IM.g3072, 'Conferences', 'Learn from Researchers, connect with Coaches, and discuss key topics together.', 'conference.html']]) {
     const { x, L, R } = p2l, iw = 206; photo(x, im, L, y, iw, iw, .5); x.strokeStyle = SOFT; x.lineWidth = 1.2; x.strokeRect(L - 7, y - 7, iw + 14, iw + 14);
     x.textAlign = 'left'; x.fillStyle = INK; x.font = FB(38, true); x.fillText(t, L + iw + 38, y + 46);
     x.fillStyle = MID; x.font = FB(31); wrap(x, d, L + iw + 38, y + 98, R - L - iw - 38, 45);
@@ -648,7 +648,7 @@ document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${
   link(p5l, 'See NHL DataViz', y + 40, 'goalies.html');
   const p5r = newPage('r'); head(p5r, 'The GRJ', 'Plate 4', 10); plate(p5r, IM.g3567, .5, PH * .14, PH * .7, 'Plate 4. NHL DataViz is Ripe with Creativity');
   { const { x, L, R } = p5r; x.fillStyle = SOFT; x.fillRect(L, PH * .83, R - L, 2); x.fillStyle = MID; x.font = FB(34); x.textAlign = 'left'; x.fillText('End of the primer.', L, PH * .885); }
-  { const p = p5r, { x, R } = p, s = 'BACK TO BRIEFS  →'; x.fillStyle = '#2b3d36'; x.font = '500 24px Jost'; spacedRight(x, s, R, PH * .885, 5);
+  { const p = p5r, { x, R } = p, s = 'BACK TO TOOLKITS  →'; x.fillStyle = '#2b3d36'; x.font = '500 24px Jost'; spacedRight(x, s, R, PH * .885, 5);
     const w = [...s].reduce((a, ch) => a + x.measureText(ch).width + 5, -5); x.fillRect(R - w, PH * .885 + 12, w, 2); p.links.push({ x0: (R - w - 12) / PW, x1: (R + 12) / PW, y0: .855, y1: .905, href: 'briefs.html#primer' }); }
   const SPREADS = [[contentsPage, p1l], [p1r, p2l], [p2r, p3l], [p3r, p4l], [p4r, p5l]];
   const lastTex = tex(p5r.k, true);

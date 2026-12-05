@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Coaching Briefs · The Goaltending Research Journal</title>
-<meta name="description" content="Coaching Briefs for goalie coaches: Research 101, key goalie topics, the Research Tracker, the Monthly Brief and study breakdowns.">
+<title>Coaching Toolkits · The Goaltending Research Journal</title>
+<meta name="description" content="Coaching Toolkits for goalie coaches: Research 101, key goalie topics, the Research Tracker, the Monthly Brief and study breakdowns.">
 <meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -38,10 +38,6 @@ main.wrap > .lid{margin-bottom:-24px}
 .feat-go i{display:inline-block;font-style:normal;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .feat-art{flex:1 1 320px;min-width:0;min-height:260px;box-sizing:border-box;padding:28px;display:grid;place-items:center;background:#3b5d58}
 .feat-art svg{width:100%;max-width:380px;height:auto}
-.feat-art.primer-art{padding:20px;background:#111715}
-.primer-art img{width:100%;max-width:300px;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.feat:hover .primer-art img{transform:rotate(-2deg) scale(1.03)}
-@media (prefers-reduced-motion:reduce){.primer-art img{transition:none}}
 .feat-art .rep{transform-box:fill-box;transform-origin:center;animation:rep 4.5s ease-in-out infinite}
 .feat-art .rep:nth-of-type(2){animation-delay:.5s}.feat-art .rep:nth-of-type(3){animation-delay:1s}
 @keyframes rep{0%,60%,100%{transform:scale(1)}30%{transform:scale(1.12)}}
@@ -60,7 +56,22 @@ main.wrap > .lid{margin-bottom:-24px}
 .all li small{font:13px var(--f-body);color:var(--fog)}
 /* Side rail like NHL DataViz and About (Goldy, 2026-11-24): one module set at a time */
 .bframe{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--ice) 60%,transparent);padding:clamp(14px,2.4vw,24px)}
-.brail{position:sticky;top:76px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.railcol{position:sticky;top:76px;display:grid;gap:14px}
+.howto{margin:0;padding:0 16px;font:13px/1.5 var(--f-body);color:var(--fog)}
+.howto b{display:block;margin-bottom:4px;font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase}
+.primer-full{display:grid;place-items:center;min-height:420px;padding:clamp(24px,4vw,48px);border:1px solid var(--line);border-radius:18px;background:#111715;transition:border-color .3s ease}
+.primer-full:hover,.primer-full:focus-visible{border-color:var(--crease)}
+.primer-full{gap:22px}
+.scroll-cue{display:inline-flex;align-items:center;gap:12px;font:600 20px var(--display);color:var(--crease)}
+.scroll-cue svg{width:20px;height:30px;fill:none;stroke:currentColor;stroke-width:2}
+.scroll-cue .wheel{fill:currentColor;stroke:none;animation:wheel 1.8s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{transform:translateY(0);opacity:0}}
+.primer-full:hover .scroll-cue .wheel{animation-duration:1.1s}
+@media (prefers-reduced-motion:reduce){.scroll-cue .wheel{animation:none}}
+.primer-full img{width:100%;max-width:400px;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.primer-full:hover img{transform:rotate(-2deg) scale(1.03)}
+@media (prefers-reduced-motion:reduce){.primer-full img{transition:none}}
+.brail{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .brail h5{margin:0 0 8px;font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--fog)}
 .views{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .views button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--chalk);font:500 14px var(--f-body);text-align:left;cursor:pointer}
@@ -229,7 +240,7 @@ main.wrap > .lid{margin-bottom:-24px}
 .tk-gap small b{color:var(--chalk);font-weight:600}
 @media (max-width:760px){.tk-axis{display:none}.tk-lab{grid-template-columns:minmax(0,1fr) auto}.tk-lane{grid-column:1/-1;grid-row:2;margin:4px 6px 0}.tk-side{grid-row:1;grid-column:2;justify-items:end}.tk-org{grid-template-columns:40px minmax(0,1fr)}.tk-org>.tk-dots{display:none}.tk-makers li{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.tk-live,.tk-st.active::before,.tk-x{animation:none}.tk-stop{transition:none}}
-@media (max-width:880px){.bframe{grid-template-columns:minmax(0,1fr)}.brail{position:static}.views{display:flex;flex-wrap:wrap;gap:6px}.views button{width:auto;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}}
+@media (max-width:880px){.bframe{grid-template-columns:minmax(0,1fr)}.railcol{position:static}.views{display:flex;flex-wrap:wrap;gap:6px}.views button{width:auto;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}}
 /* Monthly Brief view (Goldy picked option A "Journal issue", 2026-12-02): publishing record, masthead, issue drawn from monthly-brief/YYYY-MM.md */
 .monthly-v{min-width:0}
 .monthly-v>h2{margin:0;font:600 34px/1 var(--display)}
@@ -286,7 +297,7 @@ main.wrap > .lid{margin-bottom:-24px}
   <div class="site-bar">
     <a class="brand" href="index.html"><svg class="brand-sun" viewBox="0 0 96 96" aria-hidden="true"><g><circle cx="54.1" cy="48.0" r="3.20" style="fill:var(--t-hip)"/><circle cx="40.2" cy="55.1" r="3.37" style="fill:var(--t-inj)"/><circle cx="49.2" cy="34.5" r="3.54" style="fill:var(--t-eq)"/><circle cx="57.8" cy="60.8" r="3.71" style="fill:var(--t-vis)"/><circle cx="30.0" cy="44.8" r="3.89" style="fill:var(--t-phy)"/><circle cx="65.0" cy="37.2" r="4.06" style="fill:var(--t-bio)"/><circle cx="42.3" cy="69.2" r="4.23" style="fill:var(--t-psy)"/><circle cx="37.1" cy="27.1" r="4.40" style="fill:var(--t-dev)"/><circle cx="71.6" cy="56.6" r="4.57" style="fill:var(--t-stats)"/><circle cx="23.5" cy="58.1" r="4.74" style="fill:var(--t-hip)"/><circle cx="59.8" cy="22.8" r="4.91" style="fill:var(--t-inj)"/><circle cx="56.7" cy="75.8" r="5.09" style="fill:var(--t-eq)"/><circle cx="21.7" cy="32.8" r="5.26" style="fill:var(--t-vis)"/><circle cx="78.9" cy="41.2" r="5.43" style="fill:var(--t-phy)"/><circle cx="29.2" cy="74.8" r="5.60" style="fill:var(--t-bio)"/><circle cx="43.6" cy="14.4" r="5.77" style="fill:var(--t-psy)"/><circle cx="74.7" cy="70.5" r="5.94" style="fill:var(--t-dev)"/><circle cx="12.1" cy="49.5" r="6.11" style="fill:var(--t-stats)"/><circle cx="74.2" cy="21.9" r="6.29" style="fill:var(--t-hip)"/><circle cx="46.2" cy="85.9" r="6.46" style="fill:var(--t-inj)"/><circle cx="23.1" cy="18.1" r="6.63" style="fill:var(--t-eq)"/></g></svg><span class="brand-text" aria-hidden="true">The GRJ</span><span class="brand-name">The Goaltending Research Journal</span></a>
     <nav aria-label="Main" id="nav">
-      <a href="briefs.html" aria-current="page">Briefs</a>
+      <a href="briefs.html" aria-current="page">Toolkits</a>
       <a href="research.html">Oracles</a>
       <a href="reviews.html">Reviews</a>
       <a href="conference.html">Conference</a>
@@ -297,29 +308,26 @@ main.wrap > .lid{margin-bottom:-24px}
 </header>
 
 <main class="wrap" id="main">
-  <header class="lid lid-photo" style="--lid-img:url(photos/briefs-header.jpg)" aria-labelledby="h-briefs-page"><div class="tt"><div class="bar"></div><div class="eb">Learning modules</div><h1 id="h-briefs-page">Coaching <span class="spectrum">Briefs</span></h1></div></header>
+  <header class="lid lid-photo" style="--lid-img:url(photos/briefs-header.jpg)" aria-labelledby="h-briefs-page"><div class="tt"><div class="bar"></div><div class="eb">Learning modules</div><h1 id="h-briefs-page">Coaching <span class="spectrum">Toolkits</span></h1></div></header>
 
   <div class="bframe">
-  <aside class="brail" aria-label="Briefs"><nav aria-label="Briefs"><h5>Briefs</h5><ul class="views" id="views">
-      <li><button type="button" data-v="r101"><i></i>Research 101</button></li>
+  <div class="railcol">
+  <aside class="brail" aria-label="Toolkits"><nav aria-label="Toolkits"><h5>Toolkits</h5><ul class="views" id="views">
       <li><button type="button" data-v="primer"><i></i>GRJ Primer</button></li>
+      <li><button type="button" data-v="r101"><i></i>Research 101</button></li>
       <li><button type="button" data-v="topics"><i></i>Key Goalie Topics</button></li>
       <li><button type="button" data-v="tracker"><i></i>Research Tracker</button></li>
       <li><button type="button" data-v="monthly"><i></i>Monthly Brief</button></li>
       <li><button type="button" data-v="featured"><i></i>Featured Study</button></li>
     </ul></nav></aside>
+  <p class="howto"><b>How to use</b>Pick a toolkit to open it. New here? Open the Primer for a tour, then start Research 101. Your lesson progress saves in this browser.</p>
+  </div>
   <div class="bviews" id="bviews">
   <!-- GRJ Primer (Goldy, 2026-12-03): the leather-bound book that was briefly the homepage intro, now on its own page (primer.html) -->
   <section class="bv" id="primer" aria-label="GRJ Primer">
-  <a class="feat" href="primer.html" aria-label="GRJ Primer: the journal as a book">
-    <div class="feat-txt">
-      <span class="feat-k">GRJ Primer</span>
-      <b>The journal, as a book</b>
-      <p>Open the cover and turn one page per chapter: our mission, Briefs and Reviews, the Oracles, the nine research topics and NHL DataViz.</p>
-      <div class="src"><span>Five chapters</span><span>Scroll or tap to turn</span></div>
-      <span class="feat-go">Open the primer <i>→</i></span>
-    </div>
-    <div class="feat-art primer-art" aria-hidden="true"><img src="photos/primer-cover.jpg" alt="" width="640" height="751"></div>
+  <a class="primer-full" href="primer.html" aria-label="Read our Primer: open the book to learn about the GRJ's features and how to use the site">
+    <img src="photos/primer-cover.jpg" alt="" width="640" height="751">
+    <span class="scroll-cue"><svg viewBox="0 0 24 36" aria-hidden="true"><rect x="2" y="2" width="20" height="32" rx="10"/><circle class="wheel" cx="12" cy="10" r="2.6"/></svg>Scroll to view</span>
   </a>
   </section>
 
@@ -357,8 +365,8 @@ main.wrap > .lid{margin-bottom:-24px}
   <section class="r101-v bv" id="r101" aria-labelledby="h-r101">
     <a class="r101" href="goalie-research-101.html" aria-labelledby="h-r101">
       <div class="r101-txt">
-        <span class="feat-k">Learning module · Start here</span>
-        <h2 id="h-r101">Goalie Research 101</h2>
+        <span class="feat-k">Start here</span>
+        <h2 id="h-r101">Research 101</h2>
         <p>New to research? Five short lessons on what counts as evidence, how a thesis differs from a journal article, the acronyms you'll meet, and where to start reading.</p>
         <div class="r101-bar" aria-hidden="true"><i id="r101-fill"></i></div>
         <span class="r101-meta"><span id="r101-done">0 of 5 lessons done</span><span>About 20 min</span></span>
@@ -485,7 +493,7 @@ main.wrap > .lid{margin-bottom:-24px}
   box.classList.add("js");
   function show(id, push) {
     if (["latest", "briefs", "labs"].includes(id)) id = "featured";
-    if (!ids.includes(id)) id = "r101";   // Goalie Research 101 opens first (Goldy, 2026-11-29)
+    if (!ids.includes(id)) id = "primer";   // GRJ Primer opens first, top of the rail (Goldy, 2026-12-05)
     box.querySelectorAll(":scope > .bv").forEach((s) => s.classList.toggle("on", s.id === id));
     btns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.v === id)));
     if (push) history.replaceState(null, "", "#" + id);

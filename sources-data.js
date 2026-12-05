@@ -43,7 +43,7 @@ window.GRJ_SOURCES = {
         ]
       },
       {
-        "group": "Briefs",
+        "group": "Toolkits",
         "items": [
           {
             "title": "Foundational Studies",
@@ -235,7 +235,7 @@ window.GRJ_SOURCES = {
       "date": "2026-11-29",
       "words": 8078,
       "notes": 3,
-      "line": "How to read research, and one foundational study per topic. Source of Goalie Research 101.",
+      "line": "How to read research, and one foundational study per topic. Source of Research 101.",
       "slug": "sports-research-101"
     },
     {
