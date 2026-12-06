@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Report · Sources · The Goaltending Research Journal</title>
-<meta name="description" content="A GRJ research report: a reading of the goaltending evidence, with every source listed.">
+<title>Report · Sources · The Goaltending Research Project</title>
+<meta name="description" content="A GRP research report: a reading of the goaltending evidence, with every source listed.">
 <meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="site-nav.css">
 <script src="theme.js"></script>
 <style>
-/* Report reader (Goldy picked it with the Source Map, 2026-11-29): draws reports/<slug>.md in GRJ type, the way About draws patch-notes.md.
+/* Report reader (Goldy picked it with the Source Map, 2026-11-29): draws reports/<slug>.md in GRP type, the way About draws patch-notes.md.
    The slug comes from the hash (report.html#goalie-research-landscape); titles and dates come from sources-data.js. */
 *{box-sizing:border-box}
 html,body{background:var(--ice);color:var(--chalk)}
@@ -60,11 +60,12 @@ article.md{min-width:0;max-width:72ch;font:17px/1.7 var(--serif);color:var(--cha
 .site-foot{max-width:1040px;margin:48px auto 0;border-top:1px solid var(--line);padding-top:24px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 @media (max-width:860px){main.rp{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:none}}
 </style>
+<link rel="stylesheet" href="brand.css">
 </head>
 <body>
 <header class="topbar">
   <div class="site-bar">
-    <a class="brand" href="index.html"><svg class="brand-sun" viewBox="0 0 96 96" aria-hidden="true"><g><circle cx="54.1" cy="48.0" r="3.20" style="fill:var(--t-hip)"/><circle cx="40.2" cy="55.1" r="3.37" style="fill:var(--t-inj)"/><circle cx="49.2" cy="34.5" r="3.54" style="fill:var(--t-eq)"/><circle cx="57.8" cy="60.8" r="3.71" style="fill:var(--t-vis)"/><circle cx="30.0" cy="44.8" r="3.89" style="fill:var(--t-phy)"/><circle cx="65.0" cy="37.2" r="4.06" style="fill:var(--t-bio)"/><circle cx="42.3" cy="69.2" r="4.23" style="fill:var(--t-psy)"/><circle cx="37.1" cy="27.1" r="4.40" style="fill:var(--t-dev)"/><circle cx="71.6" cy="56.6" r="4.57" style="fill:var(--t-stats)"/><circle cx="23.5" cy="58.1" r="4.74" style="fill:var(--t-hip)"/><circle cx="59.8" cy="22.8" r="4.91" style="fill:var(--t-inj)"/><circle cx="56.7" cy="75.8" r="5.09" style="fill:var(--t-eq)"/><circle cx="21.7" cy="32.8" r="5.26" style="fill:var(--t-vis)"/><circle cx="78.9" cy="41.2" r="5.43" style="fill:var(--t-phy)"/><circle cx="29.2" cy="74.8" r="5.60" style="fill:var(--t-bio)"/><circle cx="43.6" cy="14.4" r="5.77" style="fill:var(--t-psy)"/><circle cx="74.7" cy="70.5" r="5.94" style="fill:var(--t-dev)"/><circle cx="12.1" cy="49.5" r="6.11" style="fill:var(--t-stats)"/><circle cx="74.2" cy="21.9" r="6.29" style="fill:var(--t-hip)"/><circle cx="46.2" cy="85.9" r="6.46" style="fill:var(--t-inj)"/><circle cx="23.1" cy="18.1" r="6.63" style="fill:var(--t-eq)"/></g></svg><span class="brand-text" aria-hidden="true">The GRJ</span><span class="brand-name">The Goaltending Research Journal</span></a>
+    <a class="brand grp-brand" href="index.html"><svg class="grp-disc" viewBox="0 0 96 96" aria-hidden="true"><g><circle cx="48.00" cy="48.00" r="41.36" fill="none" stroke="currentColor" stroke-width="3.29"/><circle cx="44.81" cy="50.92" r="1.52"/><circle cx="48.53" cy="41.91" r="1.55"/><circle cx="52.56" cy="53.94" r="1.57"/><circle cx="39.48" cy="46.49" r="1.59"/><circle cx="56.16" cy="42.81" r="1.61"/><circle cx="45.25" cy="58.23" r="1.63"/><circle cx="42.73" cy="37.85" r="1.65"/><circle cx="59.49" cy="52.20" r="1.67"/><circle cx="36.01" cy="52.95" r="1.69"/><circle cx="53.80" cy="35.62" r="1.71"/><circle cx="52.29" cy="61.68" r="1.73"/><circle cx="35.04" cy="40.49" r="1.75"/><circle cx="63.23" cy="44.65" r="1.77"/><circle cx="38.70" cy="61.24" r="1.79"/><circle cx="45.85" cy="31.39" r="1.81"/><circle cx="61.23" cy="59.15" r="1.83"/><circle cx="30.19" cy="48.74" r="1.86"/><circle cx="61.00" cy="35.06" r="1.88"/><circle cx="47.13" cy="66.83" r="1.90"/><circle cx="35.61" cy="33.15" r="1.92"/><circle cx="67.64" cy="50.64" r="1.94"/><circle cx="31.35" cy="59.58" r="1.96"/><circle cx="52.55" cy="27.77" r="1.98"/><circle cx="58.53" cy="66.38" r="2.00"/><circle cx="27.40" cy="41.43" r="2.02"/><circle cx="68.01" cy="38.75" r="2.04"/><circle cx="39.33" cy="68.73" r="2.06"/><circle cx="40.25" cy="26.47" r="2.08"/><circle cx="68.61" cy="58.83" r="2.10"/><circle cx="25.10" cy="54.04" r="2.12"/><circle cx="61.02" cy="27.75" r="2.15"/><circle cx="52.15" cy="72.11" r="2.17"/><circle cx="28.36" cy="32.79" r="2.19"/><circle cx="73.13" cy="45.92" r="2.21"/><circle cx="30.63" cy="66.78" r="2.23"/><circle cx="48.12" cy="22.06" r="2.25"/><circle cx="65.67" cy="67.48" r="2.27"/><circle cx="21.46" cy="45.54" r="2.29"/><circle cx="69.51" cy="31.67" r="2.31"/><circle cx="43.11" cy="74.91" r="2.33"/><circle cx="33.25" cy="24.57" r="2.35"/><circle cx="75.03" cy="55.40" r="2.37"/><circle cx="22.78" cy="60.95" r="2.39"/><circle cx="57.97" cy="21.11" r="2.41"/><circle cx="58.94" cy="74.86" r="2.43"/><circle cx="21.50" cy="35.44" r="2.46"/><circle cx="76.33" cy="39.26" r="2.48"/><circle cx="32.86" cy="73.85" r="2.50"/><circle cx="41.64" cy="18.41" r="2.52"/><circle cx="72.93" cy="65.70" r="2.54"/><circle cx="17.36" cy="51.82" r="2.56"/><circle cx="68.21" cy="24.25" r="2.58"/><circle cx="49.15" cy="79.46" r="2.60"/><circle cx="25.69" cy="25.37" r="2.62"/><circle cx="80.03" cy="49.63" r="2.64"/><circle cx="23.06" cy="68.62" r="2.66"/><circle cx="52.51" cy="15.67" r="2.68"/><circle cx="66.68" cy="75.12" r="2.70"/><circle cx="15.63" cy="40.56" r="2.72"/><circle cx="77.14" cy="31.48" r="2.74"/><circle cx="37.59" cy="80.13" r="2.77"/><circle cx="33.86" cy="17.03" r="2.79"/><circle cx="79.60" cy="61.40" r="2.81"/><circle cx="15.40" cy="59.56" r="2.83"/><circle cx="64.36" cy="17.22" r="2.85"/><circle cx="56.80" cy="82.01" r="2.87"/><circle cx="18.32" cy="28.72" r="2.89"/><circle cx="83.17" cy="42.12" r="2.91"/><circle cx="25.88" cy="76.29" r="2.93"/></g></svg><span class="grp-word" aria-hidden="true">GRP<i class="grp-seed"></i></span><span class="grp-sr">The Goaltending Research Project</span></a>
     <nav aria-label="Main" id="nav">
       <a href="briefs.html">Toolkits</a>
       <a href="research.html">Oracles</a>
@@ -81,7 +82,7 @@ article.md{min-width:0;max-width:72ch;font:17px/1.7 var(--serif);color:var(--cha
   <article class="md" id="rp-body" aria-live="polite"></article>
 </main>
 <footer class="site-foot">
-  <span>The Goaltending Research Journal. Copyright 2027.</span>
+  <span>The Goaltending Research Project. Copyright 2027.</span>
   <span class="foot-end"><a class="foot-link" href="https://github.com/goldydev30" target="_blank" rel="noopener noreferrer">Built by GoldyDev <span aria-hidden="true">↗</span></a><a class="foot-link" href="about.html#settings"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.4"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg><span>Settings</span></a></span>
 </footer>
 <script src="sources-data.js"></script>
@@ -97,7 +98,7 @@ article.md{min-width:0;max-width:72ch;font:17px/1.7 var(--serif);color:var(--cha
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g, "$1<i>$2</i>").replace(/(^|\W)_(?!\s)(.+?)_(?!\w)/g, "$1<i>$2</i>")
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|[\w./#-]+)\)/g, (m, a, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${a}</a>`)
     .replace(/(^|[\s(])(https?:\/\/[^\s<)]+[^\s<).,;:])/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
-  // A small Markdown reader: headings, paragraphs, lists, tables, quotes and rules (what the GRJ reports use)
+  // A small Markdown reader: headings, paragraphs, lists, tables, quotes and rules (what the GRP reports use)
   function md(src) {
     const L = src.replace(/<!--[\s\S]*?-->/g, "").replace(/\r/g, "").split("\n"), out = [], toc = [];
     let i = 0, firstH1 = null;
@@ -140,12 +141,12 @@ article.md{min-width:0;max-width:72ch;font:17px/1.7 var(--serif);color:var(--cha
     const head = $("rp-head"), body = $("rp-body"), toc = $("rp-toc");
     const back = '<a class="back" href="about.html#sources">← Sources</a>';
     toc.hidden = true; toc.innerHTML = "";
-    if (!r) { head.innerHTML = back + "<h1>Report not found</h1>"; body.innerHTML = `<p>There is no GRJ report at this link. The full list is on <a href="about.html#sources">Sources</a>.</p>`; document.title = "Report not found · The Goaltending Research Journal"; return; }
+    if (!r) { head.innerHTML = back + "<h1>Report not found</h1>"; body.innerHTML = `<p>There is no GRP report at this link. The full list is on <a href="about.html#sources">Sources</a>.</p>`; document.title = "Report not found · The Goaltending Research Project"; return; }
     const c = r.topic ? `var(--t-${r.topic})` : "var(--crease)", file = `reports/${slug}.md`;
     head.style.setProperty("--c", c);
     head.innerHTML = `${back}<span class="kind">${esc(r.kind)}</span><h1>${esc(r.title)}</h1><p class="line">${esc(r.line)}</p>
       <div class="meta"><span>${day(r.date)}</span>${r.words ? `<span>${r.words.toLocaleString("en")} words</span>` : ""}${r.notes ? `<span>Built from ${r.notes} research ${r.notes === 1 ? "summary" : "summaries"}</span>` : ""}<a href="${REPO}/blob/main/${file}" target="_blank" rel="noopener">Source on GitHub</a></div>`;
-    document.title = `${r.title} · The Goaltending Research Journal`;
+    document.title = `${r.title} · The Goaltending Research Project`;
     body.innerHTML = "";
     fetch(file, { cache: "no-cache" }).then((x) => { if (!x.ok) throw 0; return x.text(); }).then((src) => {
       const d = md(src); body.innerHTML = d.html;

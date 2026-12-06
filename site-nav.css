@@ -4,7 +4,7 @@
    Brief-style pages (goalies.html, glove-positioning.html, learn.css) name the main colours --ice, --chalk, --fog, --line, --crease;
    those names are aliases of --bg, --fg, --muted, --rule, --accent so each colour is set once.
    Colour (Goldy, 2026-11-08): J8 Smoke Jade with white, a matte jade that lets the nine topic colours pop.
-   Type (Goldy, 2026-11-08): Fjalla One, the face of the GRJ logo, for titles and headings; Jost for small labels; Source Serif 4 for reading text. */
+   Type (Goldy, 2026-11-08): Fjalla One, the face of the GRP logo, for titles and headings; Jost for small labels; Source Serif 4 for reading text. */
 /* Fjalla One has one weight. Declaring it for every weight stops browsers drawing a smeared fake bold where headings ask for 600 or 700.
    Self-hosted from Google Fonts (SIL Open Font License 1.1, see fonts/README.md). */
 @font-face { font-family: "GRJ Display"; src: url(fonts/fjalla-one-latin.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap;
@@ -92,7 +92,7 @@
 .topbar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--rule); line-height: 1.6; font-family: var(--sans); }
 .site-bar { max-width: 1120px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); display: flex; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 56px; }
 .topbar .brand { font: 500 14px/1 var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg); white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
-/* The sunflower logo (Goldy, 2026-11-04): the homepage "Explore the Oracle" seed spiral in the topic colours, turning slowly beside "The GRJ" */
+/* The sunflower logo (Goldy, 2026-11-04): the homepage "Explore the Oracle" seed spiral in the topic colours, turning slowly beside "The GRP" */
 .topbar .brand-sun { width: 30px; height: 30px; flex: none; overflow: visible; transition: transform 0.35s ease; }
 .topbar .brand-sun g { transform-origin: 48px 48px; animation: brand-spin 60s linear infinite; }
 .topbar .brand-text { font: 400 21px/1 var(--display); letter-spacing: 0.02em; text-transform: none; }

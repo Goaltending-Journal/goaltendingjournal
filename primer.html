@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GRJ Primer · The Goaltending Research Journal</title>
-<meta name="description" content="The GRJ Primer: a leather-bound book that turns one page per chapter through the journal's mission, Toolkits, Oracles, research topics and NHL DataViz.">
+<title>GRP Primer · The Goaltending Research Project</title>
+<meta name="description" content="The GRP Primer: a leather-bound book that turns one page per chapter through the project's mission, Toolkits, Oracles, research topics and NHL DataViz.">
 <meta name="theme-color" content="#101614">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- GRJ Primer (Goldy, 2026-12-03): the leather-bound book, moved from the homepage to its own page, opened from the Briefs rail.
+<!-- GRP Primer (Goldy, 2026-12-03): the leather-bound book, moved from the homepage to its own page, opened from the Briefs rail.
      Scrolling opens the cover, then turns one page per chapter. Plates are GGR photos printed as jade engravings; type is Fjalla One + Jost. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Jost:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
-/* Layout: the GRJ Primer as a leather-bound book on a dark desk. The cover opens on scroll to the contents,
+/* Layout: the GRP Primer as a leather-bound book on a dark desk. The cover opens on scroll to the contents,
    then each stop is a two-page spread. A fixed bar keeps "Back to Briefs" one tap away. */
 :root{
   color-scheme:dark;
@@ -197,24 +197,25 @@ a{color:inherit}
 .ready .loading,.nogl .loading{display:none}
 .pin{overflow:visible}
 </style>
+<link rel="stylesheet" href="brand.css">
 </head>
 <body>
 
 <header class="bar" id="top"><div class="wrap">
-  <a class="logo" href="#top">The GRJ</a>
-  <div class="where" aria-live="polite"><span>GRJ Primer</span><i></i><b id="where">The cover</b></div>
+  <a class="brand grp-brand" href="index.html"><svg class="grp-disc" viewBox="0 0 96 96" aria-hidden="true"><g><circle cx="48.00" cy="48.00" r="41.36" fill="none" stroke="currentColor" stroke-width="3.29"/><circle cx="44.81" cy="50.92" r="1.52"/><circle cx="48.53" cy="41.91" r="1.55"/><circle cx="52.56" cy="53.94" r="1.57"/><circle cx="39.48" cy="46.49" r="1.59"/><circle cx="56.16" cy="42.81" r="1.61"/><circle cx="45.25" cy="58.23" r="1.63"/><circle cx="42.73" cy="37.85" r="1.65"/><circle cx="59.49" cy="52.20" r="1.67"/><circle cx="36.01" cy="52.95" r="1.69"/><circle cx="53.80" cy="35.62" r="1.71"/><circle cx="52.29" cy="61.68" r="1.73"/><circle cx="35.04" cy="40.49" r="1.75"/><circle cx="63.23" cy="44.65" r="1.77"/><circle cx="38.70" cy="61.24" r="1.79"/><circle cx="45.85" cy="31.39" r="1.81"/><circle cx="61.23" cy="59.15" r="1.83"/><circle cx="30.19" cy="48.74" r="1.86"/><circle cx="61.00" cy="35.06" r="1.88"/><circle cx="47.13" cy="66.83" r="1.90"/><circle cx="35.61" cy="33.15" r="1.92"/><circle cx="67.64" cy="50.64" r="1.94"/><circle cx="31.35" cy="59.58" r="1.96"/><circle cx="52.55" cy="27.77" r="1.98"/><circle cx="58.53" cy="66.38" r="2.00"/><circle cx="27.40" cy="41.43" r="2.02"/><circle cx="68.01" cy="38.75" r="2.04"/><circle cx="39.33" cy="68.73" r="2.06"/><circle cx="40.25" cy="26.47" r="2.08"/><circle cx="68.61" cy="58.83" r="2.10"/><circle cx="25.10" cy="54.04" r="2.12"/><circle cx="61.02" cy="27.75" r="2.15"/><circle cx="52.15" cy="72.11" r="2.17"/><circle cx="28.36" cy="32.79" r="2.19"/><circle cx="73.13" cy="45.92" r="2.21"/><circle cx="30.63" cy="66.78" r="2.23"/><circle cx="48.12" cy="22.06" r="2.25"/><circle cx="65.67" cy="67.48" r="2.27"/><circle cx="21.46" cy="45.54" r="2.29"/><circle cx="69.51" cy="31.67" r="2.31"/><circle cx="43.11" cy="74.91" r="2.33"/><circle cx="33.25" cy="24.57" r="2.35"/><circle cx="75.03" cy="55.40" r="2.37"/><circle cx="22.78" cy="60.95" r="2.39"/><circle cx="57.97" cy="21.11" r="2.41"/><circle cx="58.94" cy="74.86" r="2.43"/><circle cx="21.50" cy="35.44" r="2.46"/><circle cx="76.33" cy="39.26" r="2.48"/><circle cx="32.86" cy="73.85" r="2.50"/><circle cx="41.64" cy="18.41" r="2.52"/><circle cx="72.93" cy="65.70" r="2.54"/><circle cx="17.36" cy="51.82" r="2.56"/><circle cx="68.21" cy="24.25" r="2.58"/><circle cx="49.15" cy="79.46" r="2.60"/><circle cx="25.69" cy="25.37" r="2.62"/><circle cx="80.03" cy="49.63" r="2.64"/><circle cx="23.06" cy="68.62" r="2.66"/><circle cx="52.51" cy="15.67" r="2.68"/><circle cx="66.68" cy="75.12" r="2.70"/><circle cx="15.63" cy="40.56" r="2.72"/><circle cx="77.14" cy="31.48" r="2.74"/><circle cx="37.59" cy="80.13" r="2.77"/><circle cx="33.86" cy="17.03" r="2.79"/><circle cx="79.60" cy="61.40" r="2.81"/><circle cx="15.40" cy="59.56" r="2.83"/><circle cx="64.36" cy="17.22" r="2.85"/><circle cx="56.80" cy="82.01" r="2.87"/><circle cx="18.32" cy="28.72" r="2.89"/><circle cx="83.17" cy="42.12" r="2.91"/><circle cx="25.88" cy="76.29" r="2.93"/></g></svg><span class="grp-word" aria-hidden="true">GRP<i class="grp-seed"></i></span><span class="grp-sr">The Goaltending Research Project</span></a>
+  <div class="where" aria-live="polite"><span>GRP Primer</span><i></i><b id="where">The cover</b></div>
   <a class="skip" href="briefs.html#primer">Back to Toolkits</a>
 </div></header>
 
 <div class="stage" id="stage">
   <div class="pin" id="pin">
-    <canvas id="gl" aria-label="A leather-bound journal titled The Goaltending Research Journal. Scrolling opens the cover, then turns one page per chapter."></canvas>
+    <canvas id="gl" aria-label="A leather-bound journal titled The Goaltending Research Project. Scrolling opens the cover, then turns one page per chapter."></canvas>
     <nav class="toc-fallback" id="tocFb" aria-label="Contents">
       <h2>Contents</h2>
       <ol>
         <li><a href="#c1"><i>I</i>Mission Statement</a></li>
         <li><a href="#c2"><i>II</i>Bringing Research to Life</a></li>
-        <li><a href="#c3"><i>III</i>The GRJ Oracles</a></li>
+        <li><a href="#c3"><i>III</i>The GRP Oracles</a></li>
         <li><a href="#c4"><i>IV</i>Key Research Topics</a></li>
         <li><a href="#c5"><i>V</i>The NHL DataViz Project</a></li>
       </ol>
@@ -228,12 +229,12 @@ a{color:inherit}
 <main class="wrap">
   <article class="spread" id="c1" data-name="I. Mission Statement">
     <div class="leaf"><div class="run"><span>Chapter I</span><span>Mission</span></div>
-      <figure class="plate"><img src="photos/home/g3315.jpg" alt="A goalie in a hand-painted mask, seen up close"><figcaption>Plate 1. The GRJ Mission</figcaption></figure>
+      <figure class="plate"><img src="photos/home/g3315.jpg" alt="A goalie in a hand-painted mask, seen up close"><figcaption>Plate 1. The GRP Mission</figcaption></figure>
       <span class="folio">1</span>
     </div>
-    <div class="leaf"><div class="run"><span>The GRJ</span><span>Why we exist</span></div>
+    <div class="leaf"><div class="run"><span>The GRP</span><span>Why we exist</span></div>
       <span class="num">I</span><h2>Mission Statement</h2>
-      <p class="drop">The Goaltending Research Journal is an open-source sports journal dedicated to ice hockey goaltending. We bridge the gap between evidence-based research and the public through learning design modules, virtual conferences, and other initiatives. We also support the active researchers by giving them a platform to share and improve their important work. We promise to provide a free and accurate journal that continues to refine its knowledge base and upholds our Ethics and Standards.</p>
+      <p class="drop">The Goaltending Research Project is an open-source sports journal dedicated to ice hockey goaltending. We bridge the gap between evidence-based research and the public through learning design modules, virtual conferences, and other initiatives. We also support the active researchers by giving them a platform to share and improve their important work. We promise to provide a free and accurate journal that continues to refine its knowledge base and upholds our Ethics and Standards.</p>
       <a class="go" href="about.html">Read more</a>
       <span class="folio">2</span>
     </div>
@@ -249,19 +250,19 @@ a{color:inherit}
       </div>
       <span class="folio">3</span>
     </div>
-    <div class="leaf"><div class="run"><span>The GRJ</span><span>Plate 2</span></div>
+    <div class="leaf"><div class="run"><span>The GRP</span><span>Plate 2</span></div>
       <figure class="plate"><img src="photos/home/g3343.jpg" alt="A coach checking a goalie's glove"><figcaption>Plate 2. The Art and Science of Coaching</figcaption></figure>
       <span class="folio">4</span>
     </div>
   </article>
 
-  <article class="spread" id="c3" data-name="III. The GRJ Oracles">
+  <article class="spread" id="c3" data-name="III. The GRP Oracles">
     <div class="leaf"><div class="run"><span>Chapter III</span><span>The Oracles</span></div>
       <figure class="plate"><img src="photos/home/g3469.jpg" alt="A goalie down in the crease" style="object-position:70% 50%"><figcaption>Plate 3. Learning Happens Everywhere</figcaption></figure>
       <span class="folio">5</span>
     </div>
-    <div class="leaf"><div class="run"><span>The GRJ</span><span>Where the research lives</span></div>
-      <span class="num">III</span><h2>The GRJ Oracles</h2>
+    <div class="leaf"><div class="run"><span>The GRP</span><span>Where the research lives</span></div>
+      <span class="num">III</span><h2>The GRP Oracles</h2>
       <ul class="oracles" id="oracles"></ul>
       <a class="go" href="research.html">Open the Oracles</a>
       <span class="folio">6</span>
@@ -288,7 +289,7 @@ a{color:inherit}
       <a class="go" href="goalies.html">See NHL DataViz</a>
       <span class="folio">9</span>
     </div>
-    <div class="leaf"><div class="run"><span>The GRJ</span><span>Plate 4</span></div>
+    <div class="leaf"><div class="run"><span>The GRP</span><span>Plate 4</span></div>
       <figure class="plate"><img src="photos/home/g3567.jpg" alt="A goalie set in a ready stance in front of the net"><figcaption>Plate 4. NHL DataViz is Ripe with Creativity</figcaption></figure>
       <span class="folio">10</span>
     </div>
@@ -465,10 +466,10 @@ document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${
   function orule(y, wdt) { fx.fillRect(mx - wdt, y - 1.5, wdt - 22, 3); fx.fillRect(mx + 22, y - 1.5, wdt - 22, 3); fx.beginPath(); fx.moveTo(mx - 14, y); fx.lineTo(mx, y - 10); fx.lineTo(mx + 14, y); fx.lineTo(mx, y + 10); fx.closePath(); fx.fill(); }
   fx.font = '500 28px Jost'; spaced(fx, 'OPEN SOURCED', mx, CH * 0.155, 12);
   orule(CH * 0.19, 170);
-  // title (Goldy, 2026-12-05, option C): one big GOALTENDING, with THE and RESEARCH JOURNAL small and widely spaced
+  // title (Goldy, 2026-12-05, option C): one big GOALTENDING, with THE and RESEARCH PROJECT small and widely spaced
   fx.font = '500 28px Jost'; spaced(fx, 'THE', mx, CH * 0.26, 20);
   fx.font = '400 118px "Fjalla One"'; spaced(fx, 'GOALTENDING', mx, CH * 0.26 + 128, 4);
-  fx.font = '500 34px Jost'; spaced(fx, 'RESEARCH JOURNAL', mx, CH * 0.26 + 192, 20);
+  fx.font = '500 34px Jost'; spaced(fx, 'RESEARCH PROJECT', mx, CH * 0.26 + 192, 20);
   orule(CH * 0.43, 120);
   // sunflower seal
   const sx0 = mx, sy0 = CH * 0.655, R = CW * 0.2;
@@ -476,7 +477,7 @@ document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${
   fx.lineWidth = 2; fx.beginPath(); fx.arc(sx0, sy0, R + 12, 0, 6.2832); fx.stroke();
   fx.lineWidth = 2.4; fx.setLineDash([3, 11]); fx.beginPath(); fx.arc(sx0, sy0, R * 0.9, 0, 6.2832); fx.stroke(); fx.setLineDash([]);
   for (let i = 0; i < 140; i++) { const r = R * 0.072 * Math.sqrt(i + .6), a = i * 2.39996; fx.beginPath(); fx.arc(sx0 + r * Math.cos(a), sy0 + r * Math.sin(a), 2.4 + i / 140 * 4, 0, 6.2832); fx.fill(); }
-  fx.font = '500 24px Jost'; spaced(fx, 'GRJ PRIMER', mx, CH * 0.875, 12);
+  fx.font = '500 24px Jost'; spaced(fx, 'GRP PRIMER', mx, CH * 0.875, 12);
   const coverMaps = leatherMaps(CW, CH, 1, foil, blind, LEATHER);
   const plainMaps = leatherMaps(512, 760, 0.5, null, null, LEATHER);
 
@@ -484,8 +485,8 @@ document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${
   const SW = 256, SH = 1536, sfoil = mk(SW, SH), sf = sfoil.getContext('2d'), sblind = mk(SW, SH), sb = sblind.getContext('2d');
   sf.fillStyle = sb.fillStyle = '#000'; sf.fillRect(0, 0, SW, SH); sb.fillRect(0, 0, SW, SH);
   sf.fillStyle = '#fff'; sf.save(); sf.translate(SW / 2, SH / 2); sf.rotate(Math.PI / 2); sf.textAlign = 'center'; sf.textBaseline = 'middle';
-  sf.font = '400 50px "Fjalla One"'; sf.fillText('THE GOALTENDING RESEARCH JOURNAL', 0, 0); sf.restore();
-  sf.save(); sf.translate(SW / 2, SH * 0.105); sf.textAlign = 'center'; sf.textBaseline = 'middle'; sf.font = '400 40px "Fjalla One"'; sf.fillText('GRJ', 0, 0); sf.restore();
+  sf.font = '400 50px "Fjalla One"'; sf.fillText('THE GOALTENDING RESEARCH PROJECT', 0, 0); sf.restore();
+  sf.save(); sf.translate(SW / 2, SH * 0.105); sf.textAlign = 'center'; sf.textBaseline = 'middle'; sf.font = '400 40px "Fjalla One"'; sf.fillText('GRP', 0, 0); sf.restore();
   for (const y of [0.07, 0.14, 0.86, 0.93]) { sf.fillRect(0, SH * y - 14, SW, 3); sf.fillRect(0, SH * y + 11, SW, 3); }
   const spineMaps = leatherMaps(SW, SH, 0.6, sfoil, sblind, LEATHER);
 
@@ -509,7 +510,7 @@ document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${
   function spacedCenter(ctx, s, x, y, sp) { ctx.textAlign = 'left'; const w = [...s].reduce((a, ch) => a + ctx.measureText(ch).width + sp, -sp); spacedLeft(ctx, s, x - w / 2, y, sp); }
   function spacedLeft(ctx, s, x, y, sp) { let p = x; for (const ch of s) { ctx.fillText(ch, p, y); p += ctx.measureText(ch).width + sp; } }
   px.fillStyle = '#6b5a3c'; { const m = (L0 + R0) / 2, y = PH * 0.15; px.fillRect(m - 160, y - 1, 140, 2); px.fillRect(m + 20, y - 1, 140, 2); px.beginPath(); px.moveTo(m - 10, y); px.lineTo(m, y - 8); px.lineTo(m + 10, y); px.lineTo(m, y + 8); px.closePath(); px.fill(); }
-  const CH_ROWS = [['I', 'Mission Statement', '2', '#c1'], ['II', 'Bringing Research to Life', '4', '#c2'], ['III', 'The GRJ Oracles', '6', '#c3'], ['IV', 'Key Research Topics', '8', '#c4'], ['V', 'The NHL DataViz Project', '10', '#c5']];
+  const CH_ROWS = [['I', 'Mission Statement', '2', '#c1'], ['II', 'Bringing Research to Life', '4', '#c2'], ['III', 'The GRP Oracles', '6', '#c3'], ['IV', 'Key Research Topics', '8', '#c4'], ['V', 'The NHL DataViz Project', '10', '#c5']];
   const rows = [];
   CH_ROWS.forEach(([n, t, pg, href], i) => {
     const y = PH * (0.235 + i * 0.085);
@@ -599,9 +600,9 @@ document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${
   }
   let y;
   // I
-  const p1l = newPage('l'); head(p1l, 'Chapter I', 'Mission Statement', 1); plate(p1l, IM.g3315, .5, PH * .14, PH * .8, 'Plate 1. The GRJ Mission');
-  const p1r = newPage('r'); head(p1r, 'The GRJ', 'Mission Statement', 2); y = title(p1r, 'I', 'Mission Statement', PH * .15);
-  y = body(p1r, 'The Goaltending Research Journal is an open-source sports journal dedicated to ice hockey goaltending. We bridge the gap between evidence-based research and the public through learning design modules, virtual conferences, and other initiatives. We also support the active researchers by giving them a platform to share and improve their important work. We promise to provide a free and accurate journal that continues to refine its knowledge base and upholds our Ethics and Standards.', y + 20, true, 33, 51);
+  const p1l = newPage('l'); head(p1l, 'Chapter I', 'Mission Statement', 1); plate(p1l, IM.g3315, .5, PH * .14, PH * .8, 'Plate 1. The GRP Mission');
+  const p1r = newPage('r'); head(p1r, 'The GRP', 'Mission Statement', 2); y = title(p1r, 'I', 'Mission Statement', PH * .15);
+  y = body(p1r, 'The Goaltending Research Project is an open-source sports journal dedicated to ice hockey goaltending. We bridge the gap between evidence-based research and the public through learning design modules, virtual conferences, and other initiatives. We also support the active researchers by giving them a platform to share and improve their important work. We promise to provide a free and accurate journal that continues to refine its knowledge base and upholds our Ethics and Standards.', y + 20, true, 33, 51);
   link(p1r, 'Read more', y + 36, 'about.html');
   // II
   const p2l = newPage('l'); head(p2l, 'Chapter II', 'Bringing Research to Life', 3); y = title(p2l, 'II', 'Bringing Research to Life', PH * .15);
@@ -611,10 +612,10 @@ document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${
     x.fillStyle = MID; x.font = FB(31); wrap(x, d, L + iw + 38, y + 98, R - L - iw - 38, 45);
     p2l.links.push({ x0: (L - 8) / PW, x1: R / PW, y0: (y - 8) / PH, y1: (y + iw + 8) / PH, href }); y += iw + 58;
   }
-  const p2r = newPage('r'); head(p2r, 'The GRJ', 'Plate 2', 4); plate(p2r, IM.g3343, .5, PH * .14, PH * .8, 'Plate 2. The Art and Science of Coaching');
+  const p2r = newPage('r'); head(p2r, 'The GRP', 'Plate 2', 4); plate(p2r, IM.g3343, .5, PH * .14, PH * .8, 'Plate 2. The Art and Science of Coaching');
   // III
-  const p3l = newPage('l'); head(p3l, 'Chapter III', 'The GRJ Oracles', 5); plate(p3l, IM.g3469, .7, PH * .14, PH * .8, 'Plate 3. Learning Happens Everywhere');
-  const p3r = newPage('r'); head(p3r, 'The GRJ', 'Where the research lives', 6); y = title(p3r, 'III', 'The GRJ Oracles', PH * .15);
+  const p3l = newPage('l'); head(p3l, 'Chapter III', 'The GRP Oracles', 5); plate(p3l, IM.g3469, .7, PH * .14, PH * .8, 'Plate 3. Learning Happens Everywhere');
+  const p3r = newPage('r'); head(p3r, 'The GRP', 'Where the research lives', 6); y = title(p3r, 'III', 'The GRP Oracles', PH * .15);
   for (const [im, n, d] of ORA) {
     const { x, L, R } = p3r; if (im) x.drawImage(im, L - 6, y - 8, 96, 96);
     x.textAlign = 'left'; x.fillStyle = INK; x.font = FB(36, true); x.fillText(n, L + 122, y + 26);
@@ -639,7 +640,7 @@ document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${
   const p5l = newPage('l'); head(p5l, 'Chapter V', 'The NHL DataViz Project', 9); y = title(p5l, 'V', 'The NHL DataViz Project', PH * .15);
   y = body(p5l, 'The NHL DataViz Project is an open-source project where anyone in the hockey analytics community can share and display their goalie-related DataViz projects in a separate public repository. We have a few of our own and look forward to hosting more as time goes on!', y + 20, true);
   link(p5l, 'See NHL DataViz', y + 40, 'goalies.html');
-  const p5r = newPage('r'); head(p5r, 'The GRJ', 'Plate 4', 10); plate(p5r, IM.g3567, .5, PH * .14, PH * .7, 'Plate 4. NHL DataViz is Ripe with Creativity');
+  const p5r = newPage('r'); head(p5r, 'The GRP', 'Plate 4', 10); plate(p5r, IM.g3567, .5, PH * .14, PH * .7, 'Plate 4. NHL DataViz is Ripe with Creativity');
   { const { x, L, R } = p5r; x.fillStyle = SOFT; x.fillRect(L, PH * .83, R - L, 2); x.fillStyle = MID; x.font = FB(34); x.textAlign = 'left'; x.fillText('End of the primer.', L, PH * .885); }
   { const p = p5r, { x, R } = p, s = 'BACK TO TOOLKITS  →'; x.fillStyle = '#2b3d36'; x.font = '500 24px Jost'; spacedRight(x, s, R, PH * .885, 5);
     const w = [...s].reduce((a, ch) => a + x.measureText(ch).width + 5, -5); x.fillRect(R - w, PH * .885 + 12, w, 2); p.links.push({ x0: (R - w - 12) / PW, x1: (R + 12) / PW, y0: .855, y1: .905, href: 'briefs.html#primer' }); }
@@ -738,7 +739,7 @@ document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${
   const turnT = (P, i) => clamp((P - (A0 + i * STEP)) / TURN);
   const stopP = n => n === 0 ? A0 - .025 : A0 + (n - 1) * STEP + TURN + .035; // where chapter n lies open
   const panAt = P => { if (P < A0) return 0; const i = Math.min(NL - 1, Math.floor((P - A0) / STEP)), u = P - (A0 + i * STEP); if (u < TURN) return ease(u / TURN); return 1 - ease(clamp(((u - TURN) / (STEP - TURN) - .3) / .45)); };
-  const NAMES = ['Contents', 'I. Mission Statement', 'II. Bringing Research to Life', 'III. The GRJ Oracles', 'IV. Key Research Topics', 'V. The NHL DataViz Project'];
+  const NAMES = ['Contents', 'I. Mission Statement', 'II. Bringing Research to Life', 'III. The GRP Oracles', 'IV. Key Research Topics', 'V. The NHL DataViz Project'];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, where = document.getElementById('where'), enter = document.getElementById('enter');
   let o = 0, target = 0, mxp = 0, myp = 0, W = 1, H = 1, narrow = false;
   function resize() { const r = pin.getBoundingClientRect(); W = r.width; H = r.height; renderer.setSize(W, H, false); camera.aspect = W / H; narrow = camera.aspect < 0.85; camera.updateProjectionMatrix(); }

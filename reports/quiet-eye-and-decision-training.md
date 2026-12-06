@@ -1,6 +1,6 @@
 # Quiet Eye and Decision Training for goalies: what Vickers said, what held up, and what happens before the shot
 
-*Goaltending Research Journal (GRJ) report, 10 November 2026. Scope: ice hockey goaltenders. Built from GRJ research notes, a reading of Vickers (2007), and two earlier GRJ reports: "Goaltending research landscape and gaps" and "Learning design and CLA for goalies". The book is paraphrased with page references; it is not reproduced.*
+*Goaltending Research Project (GRP) report, 10 November 2026. Scope: ice hockey goaltenders. Built from GRP research notes, a reading of Vickers (2007), and two earlier GRP reports: "Goaltending research landscape and gaps" and "Learning design and CLA for goalies". The book is paraphrased with page references; it is not reproduced.*
 
 **How to read the tags**
 - **[V]**: citation checked against a primary record (publisher, OpenAlex, PubMed or repository) in the notes. **[V-abstract]**, **[V-record]** and similar say how much of the source was read. **[V-source]** marks an industry or blog source whose page was read but which is not peer-reviewed. **[T]**: lead only, not checked against a primary record.
@@ -15,7 +15,7 @@
 1. Joan Vickers' 2007 book rests its goalie claims on one on-ice study: 8 elite goalies facing wrist shots (Panchuk & Vickers 2006). On saves, the goalie's final steady look at the shooter's stick and puck (the Quiet Eye) started earlier and lasted longer than on goals. That look began before the shooter moved and ended within about 67 ms of release.
 2. Since 2007 the goalie evidence has grown to a handful of small studies, never more than 11 goalies each. The finding that **elite goalies look earlier, longer and at fewer places** has been repeated in an independent lab (Laukkanen et al. 2026). The finding that **gaze separates saves from goals** has not: the 2006 and 2017 studies found it, and the 2026 study did not. This is an open conflict.
 3. Nobody has run a Quiet Eye or Decision Training study with ice hockey goalies, so both are still borrowed from other sports. After bias correction, the wider motor-learning evidence behind the Decision Training tools is weaker than the book suggests.
-4. On A question from the GRJ: the goalie Quiet Eye is already a **pre-shot** skill, but it has only been measured with one stationary, unscreened shooter. In our 2026-27 NHL data, wrist and snap shots are 70% of goals and tips plus deflections are 12% [V]. No goalie study has measured gaze while the play develops: passes, cycles, screens, live tips or rebounds. This is the biggest gap, and the GRJ can help fill it.
+4. On A question from the GRP: the goalie Quiet Eye is already a **pre-shot** skill, but it has only been measured with one stationary, unscreened shooter. In our 2026-27 NHL data, wrist and snap shots are 70% of goals and tips plus deflections are 12% [V]. No goalie study has measured gaze while the play develops: passes, cycles, screens, live tips or rebounds. This is the biggest gap, and the GRP can help fill it.
 5. On vision goggles and VR: no study has trained ice hockey goalies with strobe eyewear, VR or tracking software and measured on-ice saves or long-term retention, so their value for goalies is untested, not disproven. In other sports, lab gains from these tools shrink in real play, hockey tests of screen-based tracking training are null, and transfer depends on keeping the information athletes really use.
 
 ---
@@ -77,7 +77,7 @@
 
   All 8 goalies had a longer QE on saves at both distances. The book gives no effect sizes and no per-goalie trial counts.
 
-**Reconciling the "952 vs 826 ms" figure.** The MEDLINE abstract of the same paper (read through its BVS/LILACS record) reports a **pooled** QE of **952.3 ms on saves vs 826.1 ms on goals**. The pooled QE was 80.5% vs 70.1% of the phase, and onset came at 8.6% vs 18.86% of the trial. The GRJ landscape and CLA reports quote this pooled figure. It is not a conflicting result. Our check shows it equals the simple average of the book's two distances: (935.83 + 968.75)/2 = 952.29, and (774.17 + 878.13)/2 = 826.15. Cite the per-distance numbers when citing the book, and the pooled numbers when citing the abstract.
+**Reconciling the "952 vs 826 ms" figure.** The MEDLINE abstract of the same paper (read through its BVS/LILACS record) reports a **pooled** QE of **952.3 ms on saves vs 826.1 ms on goals**. The pooled QE was 80.5% vs 70.1% of the phase, and onset came at 8.6% vs 18.86% of the trial. The GRP landscape and CLA reports quote this pooled figure. It is not a conflicting result. Our check shows it equals the simple average of the book's two distances: (935.83 + 968.75)/2 = 952.29, and (774.17 + 878.13)/2 = 826.15. Cite the per-distance numbers when citing the book, and the pooled numbers when citing the abstract.
 
 **The book's conclusion and its tension (pp. 131-133).**
 - Saves depended on holding one long, early QE on the stick-puck area from preparation until just after release. They did not depend on tracking the puck in flight, on distance, or on how long the shooter's actions took.
@@ -205,7 +205,7 @@
   - **External focus:** naïve retention g = 0.58 (Chua et al. 2021, doi:[10.1037/bul0000335](https://doi.org/10.1037/bul0000335)), which shrinks to about 0.15 after publication-bias correction (McKay et al. 2024, doi:[10.1037/bul0000451](https://doi.org/10.1037/bul0000451)). **Contested.**
   - **Questioning and video feedback:** only ever tested together, in small studies. **Emerging.**
   - **Hard-first instruction:** never tested on its own. **Untested.**
-- **Against the GRJ's CLA report.** DT's best-supported element, varied, game-like reps, is the same thing the constraints-led approach prescribes. Its distinctive elements (bandwidth feedback, hard-first instruction, a prescribed QE) have the weakest support. DT should not be presented as an evidence-based alternative *to* the constraints-led approach.
+- **Against the GRP's CLA report.** DT's best-supported element, varied, game-like reps, is the same thing the constraints-led approach prescribes. Its distinctive elements (bandwidth feedback, hard-first instruction, a prescribed QE) have the weakest support. DT should not be presented as an evidence-based alternative *to* the constraints-led approach.
 
 ### 2.5 Strength of evidence, claim by claim
 
@@ -215,7 +215,7 @@
 | QE on the stick-puck area separates saves from goals | 2006 and 2017 yes (n = 8 each); 2026 no (n = 10) | d = 0.58 in aiming tasks | **Contested** |
 | The information for a clean shot ends at release | 2006 reaction time, 2008 occlusion (abstract), 2017 | Catching (Miles 2017) | **Moderate** for unscreened wrist and slap shots |
 | QE training improves goalie saves | None | Golf, shooting, rugby; soccer keepers on video | **Untested** in goalies (Borrowed) |
-| Perceptual training transfers to on-ice saves | Pohjanvirta 2018: lab only, n = 18 | Lab-to-game ratio ≈ 0.4 (Zhu 2024) | **Untested** (GRJ gap 5) |
+| Perceptual training transfers to on-ice saves | Pohjanvirta 2018: lab only, n = 18 | Lab-to-game ratio ≈ 0.4 (Zhu 2024) | **Untested** (GRP gap 5) |
 | DT tools improve learning | None | Weak to contested after bias correction | **Borrowed, weak** |
 | Gaze while the play develops (passes, screens, tips) | 2-on-0 only (Laukkanen 2026, not split by phase) | Hockey skaters (Martell 2004) | **Almost none** (§3) |
 
@@ -223,11 +223,11 @@
 
 ## 3. Gaze off the shot: reading the play in the defensive zone
 
-> A question from the GRJ: *"One thing I want to explore is the difference in gaze demands for a shot on goal versus tracking the play in the defensive zone... What about gaze control and perception when the puck isn't being shot on goal?"*
+> A question from the GRP: *"One thing I want to explore is the difference in gaze demands for a shot on goal versus tracking the play in the defensive zone... What about gaze control and perception when the puck isn't being shot on goal?"*
 
 ### 3.1 What NHL goals look like in 2026-27 [GOALIE] [V]
 
-Source: our own NHL play-by-play pull, built from the NHL API (the same data as the GRJ goal map), computed 2026-11-10. Season 2026-27, 1 October to 5 November, 253 games. Shots on goal only, all strengths, shot types as the NHL scorer records them.
+Source: our own NHL play-by-play pull, built from the NHL API (the same data as the GRP goal map), computed 2026-11-10. Season 2026-27, 1 October to 5 November, 253 games. Shots on goal only, all strengths, shot types as the NHL scorer records them.
 
 | Shot type | Shots on goal | Goals | Share of goals | Shooting % | Goalie vision study covering this shot type? |
 |---|---:|---:|---:|---:|---|
@@ -244,7 +244,7 @@ Source: our own NHL play-by-play pull, built from the NHL API (the same data as 
 - **Wrist plus snap shots are 70% of goals** (1,059 of 1,515). The goalie QE research has studied only wrist shots, from a stationary shooter at 5-10 m with no screen or pass. Snap shots score more often than wrist shots (12.3% vs 9.6%), which fits a quicker, harder-to-read release.
 - **Tips plus deflections are 12% of goals** (185), and score at 14.4% of their shots on goal, the highest rate. The only goalie data use boards placed beside the net, which are more predictable than a live stick.
 - **The classic "fast puck from distance" case, the slap shot, is only 7% of goals.**
-- **Limitation.** The feed records shot type, not what happened before the shot: passes, screens, cycles, rebounds. It cannot show how many of these goals followed play the goalie had to track first. That is exactly GRJ landscape gap 8.
+- **Limitation.** The feed records shot type, not what happened before the shot: passes, screens, cycles, rebounds. It cannot show how many of these goals followed play the goalie had to track first. That is exactly GRP landscape gap 8.
 
 ### 3.2 The reframe: goalie QE is already pre-shot perception
 
@@ -301,7 +301,7 @@ The notes searched in English, Finnish, Swedish, Czech, Slovak, Russian, German 
 
 The only goalie-specific qualitative source is a Swedish undergraduate thesis built on interviews with SHL goalies and vision experts (Karnatz 2018, urn:nbn:se:lnu:diva-76237) [V-record]. It concludes that information gathered before the shot is key. This is practitioner opinion, not evidence.
 
-### 3.6 A testable hypothesis for the GRJ [ADAPTATION]
+### 3.6 A testable hypothesis for the GRP [ADAPTATION]
 
 **Hypothesis.** Elite goalies switch gaze modes. While the puck moves, they make more, shorter fixations spread over passer, receiver and net-front sticks. Once a shooter is chosen, they make fewer, longer fixations: the QE on the blade. Novices stay "puck-bound" in one mode throughout, the goalie version of ball-watching.
 
@@ -334,7 +334,7 @@ Everything below is **[ADAPTATION]** unless marked. No study has tested any of i
 
 ## Vision training tools: goggles, VR and transfer
 
-A question from the GRJ: do occlusion "vision goggles" (strobe eyewear) and VR training have long-term value, especially on the ice, or does their abstraction from the real game stop them transferring?
+A question from the GRP: do occlusion "vision goggles" (strobe eyewear) and VR training have long-term value, especially on the ice, or does their abstraction from the real game stop them transferring?
 
 **Short answer.** For ice hockey goalies there is **no evidence either way**. No study has trained goalies with strobe eyewear, occlusion goggles, VR, 360 video or NeuroTracker and then measured on-ice saves, game performance or retention weeks later. That is "untested", not "proven useless". The wider evidence partly supports that scepticism, but it points to a more precise version of it: what matters is whether a tool **keeps or removes the information goalies actually use**, not abstraction as such.
 
@@ -372,7 +372,7 @@ Primary outcome: a blinded on-ice shot battery with screens, deflections and sho
 
 ---
 
-## 5. Open gaps, linked to the GRJ landscape gaps
+## 5. Open gaps, linked to the GRP landscape gaps
 
 | # | Gap | Landscape gap |
 |---|---|---|
@@ -387,7 +387,7 @@ Primary outcome: a blinded on-ice shot battery with screens, deflections and sho
 
 ---
 
-## 6. Possible GRJ studies
+## 6. Possible GRP studies
 
 1. **Shot-context video coding (cheapest; directly addresses gap 8).** Hand-code a sample of NHL, PWHL or junior goals and saves. Per shot, record:
    - whether the stick blade was visible from the goalie's position at release (no screen, static, moving or layered screen);
@@ -489,7 +489,7 @@ Primary outcome: a blinded on-ice shot battery with screens, deflections and sho
 - Morris-Binelli K, Müller S, van Rens FECA, Harbaugh AG, Rosalie SM (2020). *Psychol Sport Exerc* 52:101829. doi:10.1016/j.psychsport.2020.101829
 - Tyreman HA (2008). MSc thesis, University of Calgary. doi:10.11575/PRISM/2287 (record only)
 - Zhu R, Zheng M, Liu S, Jia G, Cao C (2024). *Behav Sci* 14(10):919. doi:10.3390/bs14100919
-- GRJ NHL play-by-play pull, 2026-27 to 5 Nov 2026 (GRJ goal map data). [V; our own data]
+- GRP NHL play-by-play pull, 2026-27 to 5 Nov 2026 (GRP goal map data). [V; our own data]
 
 ### Tentative [T]
 - Bard C, Fleury M (1981). Considering eye movements as predictor of attainment. In Cockerill & MacGillvary (Eds.), *Vision and Sport*, pp. 28-41. Stanley Thornes. (As cited in Vickers 2007.)

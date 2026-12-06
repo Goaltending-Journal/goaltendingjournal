@@ -1,13 +1,13 @@
 # Sports Research 101 for goalie coaches
 
-*A GRJ research report, compiled 27 November 2026. It supports the Goalie Research 101 module on the Briefs page.*
+*A GRP research report, compiled 27 November 2026. It supports the Goalie Research 101 module on the Briefs page.*
 
 **How to read the tags.**
 - **[V]**: the record (title, authors, year, venue, DOI) and the claim were checked against OpenAlex, the publisher or the source page in the notes.
 - **[T]**: not fully verified. Usually the record was checked but the design or numbers were not (no abstract), or a page was found but not opened.
-- **[GOALIE]**: goalies only. **[SKATERS]**: an all-position ice hockey study; "goalies reported separately" means it meets GRJ Standard 1.2.
+- **[GOALIE]**: goalies only. **[SKATERS]**: an all-position ice hockey study; "goalies reported separately" means it meets GRP Standard 1.2.
 - **[NON-HOCKEY]**: research from medicine, statistics or other sports. Used here only to explain research methods, never as goaltending evidence.
-- **[ADAPTATION]**: a coaching idea we draw from a finding. The study did not test it. In a Brief this would carry the GRJ "Application" label (Standard 4.3).
+- **[ADAPTATION]**: a coaching idea we draw from a finding. The study did not test it. In a Brief this would carry the GRP "Application" label (Standard 4.3).
 
 Citation counts are OpenAlex counts from 25 to 27 November 2026. They run lower than Google Scholar and favor older papers.
 
@@ -15,7 +15,7 @@ Citation counts are OpenAlex counts from 25 to 27 November 2026. They run lower 
 
 ## Bottom line
 
-Evidence, for the GRJ, means a peer-reviewed journal article or an examined graduate thesis with a permanent record. Blogs, podcasts, preprints, magazines, bachelor's theses and coaching content are useful reading, but they are not evidence. Goalie research is small: every one of the nine foundational picks below is goalie-specific, but most tested between 5 and 44 goalies, almost all of them men. Two topics have no true landmark yet. Development & coaching has only a provisional pick, and the Performance analytics pick is foundational in method, not in age. The best way into all this for a coach is a few free, short resources (Cochrane Evidence Essentials, Greenhalgh's "How to read a paper", and the BJSM "Seven sins" paper), plus the habit of asking "how many goalies, and compared with what?"
+Evidence, for the GRP, means a peer-reviewed journal article or an examined graduate thesis with a permanent record. Blogs, podcasts, preprints, magazines, bachelor's theses and coaching content are useful reading, but they are not evidence. Goalie research is small: every one of the nine foundational picks below is goalie-specific, but most tested between 5 and 44 goalies, almost all of them men. Two topics have no true landmark yet. Development & coaching has only a provisional pick, and the Performance analytics pick is foundational in method, not in age. The best way into all this for a coach is a few free, short resources (Cochrane Evidence Essentials, Greenhalgh's "How to read a paper", and the BJSM "Seven sins" paper), plus the habit of asking "how many goalies, and compared with what?"
 
 ---
 
@@ -37,15 +37,15 @@ Three checks separate research you can lean on from everything else.
 
 One trap: **a DOI is not a quality stamp.** A DOI is a permanent link. Movies and even a fake article have been given DOIs (Crossref blog, https://www.crossref.org/blog/dois-unambiguously-and-persistently-identify-published-trustworthy-citable-online-scholarly-literature-right) [V].
 
-### Where the GRJ draws the line (Standards v0.2)
+### Where the GRP draws the line (Standards v0.2)
 
-| Category | What it includes | GRJ rule |
+| Category | What it includes | GRP rule |
 |---|---|---|
 | **Evidence** | A peer-reviewed journal article, or an examined and accepted graduate thesis (Master's or Doctoral) with a permanent record, handle or DOI | Standard 2.1. Each item shows its source type (2.2) |
 | **Not evidence** | Conference abstracts, posters, preprints, trade, gear or coaching magazines, undergraduate and bachelor's theses, unpublished data, blogs, podcasts, practitioner content, unverified records | Standard 2.3. Kept off the journal |
-| **Gray area** | A short, GRJ-reviewed list, for example Vickers' Quiet Eye book and Schuckers' save-percentage methods work | Standard 2.4. Labelled, never graded as evidence |
+| **Gray area** | A short, GRP-reviewed list, for example Vickers' Quiet Eye book and Schuckers' save-percentage methods work | Standard 2.4. Labelled, never graded as evidence |
 | **General Sports** | Peer-reviewed work from other sports or general motor learning | Standard 2.5. Coaching Oracle only, never called goaltending evidence |
-| **GRJ analysis** | The GRJ's own work on NHL data | Part 5. Never shown beside evidence |
+| **GRP analysis** | The GRP's own work on NHL data | Part 5. Never shown beside evidence |
 
 A goalie example of the line: the finding that save percentage barely repeats from season to season is well known, but most of it comes from analytics blogs, so it is not evidence under 2.3. The peer-reviewed playoff study by Ding et al. 2025 (Question 4) is.
 
@@ -55,7 +55,7 @@ A goalie example of the line: the finding that save percentage barely repeats fr
 
 **GRADE** asks "how sure are we?" rather than "what design was it?". It has four levels: high, moderate, low and very low. Evidence is rated down for risk of bias, inconsistency, indirectness, imprecision and publication bias (BMJ Best Practice, https://bestpractice.bmj.com/info/evidence/learn-ebm/what-is-grade/) [V].
 
-**The GRJ grades** sit on top of GRADE (Standard 4.1):
+**The GRP grades** sit on top of GRADE (Standard 4.1):
 - **Strong**: several good goalie studies agree (GRADE high or moderate).
 - **Emerging**: one or a few small goalie studies (GRADE low).
 - **Borrowed**: from other sports or positions; rated down for indirectness.
@@ -93,16 +93,16 @@ Both are checked by experts. The difference is **who checks, how, and for what p
 
 **What about bachelor's (honours) theses?** In the one example the notes found, an honours thesis is described as a project done "with a faculty mentor", with no committee or external examiner described (Appalachian State, https://honors.appstate.edu/academics/honors-thesis) [V]. Whether this holds everywhere is not verified [T].
 
-**What about preprints?** A preprint is a complete public draft that is "not yet certified by peer review" (NLM, https://pmc.ncbi.nlm.nih.gov/about/nihpreprints) [V]. Results may change after review. That is why the GRJ excludes preprints (2.3).
+**What about preprints?** A preprint is a complete public draft that is "not yet certified by peer review" (NLM, https://pmc.ncbi.nlm.nih.gov/about/nihpreprints) [V]. Results may change after review. That is why the GRP excludes preprints (2.3).
 
-**The GRJ rule.** Examined graduate theses with a permanent record count as evidence (2.1 [B]). Bachelor's theses do not (2.3). A thesis is labelled "Graduate thesis" so readers can see it is a different kind of check from a journal article (2.2).
+**The GRP rule.** Examined graduate theses with a permanent record count as evidence (2.1 [B]). Bachelor's theses do not (2.3). A thesis is labelled "Graduate thesis" so readers can see it is a different kind of check from a journal article (2.2).
 
 **Theses often become articles.** Goalie examples [GOALIE]:
 - Ryan Frayne's Western University thesis (2016) includes a chapter on hip kinematics in four pad styles that matches Frayne et al. 2015 in *Am J Sports Med* (doi:10.1177/0363546515588941) [V; degree level T].
 - Clark's 2015 University of Ottawa MSc thesis on goalie masks (doi:10.20381/ruor-4235) [V] started the line that led to Clark, Hoshizaki & Gilchrist 2017 (Question 4).
 - Rogerson's 1998 University of Manitoba thesis or practicum came before Rogerson & Hrycaiko 2002, the Psychology & cognition pick. When both exist, cite the article as the main version.
 
-A non-goalie hockey example of a graduate thesis with a DOI: Fletcher 2026, University of Essex, doi:10.5526/ERR-00043743 [V; degree title T]. It is all-position, so it would need to report goalies separately to appear on GRJ public pages (1.2).
+A non-goalie hockey example of a graduate thesis with a DOI: Fletcher 2026, University of Essex, doi:10.5526/ERR-00043743 [V; degree title T]. It is all-position, so it would need to report goalies separately to appear on GRP public pages (1.2).
 
 ---
 
@@ -116,7 +116,7 @@ A non-goalie hockey example of a graduate thesis with a DOI: Fletcher 2026, Univ
 | **PRISMA** | Preferred Reporting Items for Systematic reviews and Meta-Analyses | The checklist a good systematic review follows (Page et al. 2021, doi:10.1136/bmj.n71). PERSiST adapts it for sport (Ardern et al. 2022, doi:10.1136/bjsports-2021-103987) [V] |
 | **CONSORT** | Consolidated Standards of Reporting Trials | The checklist for reporting an RCT (Hopewell et al. 2025, doi:10.1136/bmj-2024-081123) [V] |
 | **STROBE** | Strengthening the Reporting of Observational Studies in Epidemiology | The checklist for cohort, case-control and cross-sectional studies, which is most goalie research (von Elm et al. 2007, doi:10.1016/S0140-6736(07)61602-X) [V] |
-| **GRADE** | Grading of Recommendations, Assessment, Development and Evaluation | Rates how sure we are: high, moderate, low, very low. The GRJ's Strong, Emerging and Borrowed sit on top of it (BMJ Best Practice) [V] |
+| **GRADE** | Grading of Recommendations, Assessment, Development and Evaluation | Rates how sure we are: high, moderate, low, very low. The GRP's Strong, Emerging and Borrowed sit on top of it (BMJ Best Practice) [V] |
 | **DOI** | Digital Object Identifier | A permanent link to a paper. Not a quality mark (Crossref blog) [V] |
 | **PMID / PMC** | PubMed ID / PubMed Central ID | PubMed's record number. Panchuk & Vickers 2006 is PMID 17050024. A "PMC" number means a free full text exists (NLM) [V] |
 | **ORCID** | Open Researcher and Contributor ID | A researcher's permanent ID. Helps tell apart two authors with the same name (info.orcid.org) [V] |
@@ -139,13 +139,13 @@ A non-goalie hockey example of a graduate thesis with a DOI: Fletcher 2026, Univ
 | **xG / GSAx** | Expected goals / goals saved above expected | xG is the chance an unblocked shot becomes a goal. GSAx is expected goals against minus goals allowed. It depends on the model used (MoneyPuck, https://moneypuck.com/about.htm) [V] |
 | **IRB / REB** | Institutional Review Board (US) / Research Ethics Board (Canada) | Must approve research on people before it starts (FDA IRB FAQ; TCPS 2, Art. 2.1) [V] |
 
-**Journal abbreviations you'll see in GRJ Briefs:** AJSM (*American Journal of Sports Medicine*), BJSM (*British Journal of Sports Medicine*), IJSPP (*International Journal of Sports Physiology and Performance*), JSCR (*Journal of Strength and Conditioning Research*), JOSPT (*Journal of Orthopaedic & Sports Physical Therapy*), MSSE (*Medicine & Science in Sports & Exercise*) and NSCA (National Strength and Conditioning Association, which publishes NSCA Coach).
+**Journal abbreviations you'll see in GRP Briefs:** AJSM (*American Journal of Sports Medicine*), BJSM (*British Journal of Sports Medicine*), IJSPP (*International Journal of Sports Physiology and Performance*), JSCR (*Journal of Strength and Conditioning Research*), JOSPT (*Journal of Orthopaedic & Sports Physical Therapy*), MSSE (*Medicine & Science in Sports & Exercise*) and NSCA (National Strength and Conditioning Association, which publishes NSCA Coach).
 
 **One term to recognize, not use:** magnitude-based inference (MBI) is a sports-science method that has been criticized (Sainani 2018, *MSSE*, doi:10.1249/MSS.0000000000001645) [V record only]. No position is taken here.
 
 ---
 
-## 4. One foundational study for each of the 9 GRJ categories
+## 4. One foundational study for each of the 9 GRP categories
 
 The bar is Panchuk & Vickers 2006: first of its kind, the most cited in its area, and goalie-specific. Each topic gets one pick and one runner-up, and no study is the pick for two topics. All nine picks are [GOALIE].
 
@@ -191,7 +191,7 @@ The bar is Panchuk & Vickers 2006: first of its kind, the most cited in its area
 - **What it found.** On saves, the quiet eye started earlier and lasted longer than on goals (952 ms vs 826 ms). The quiet eye landed on the puck or stick in about 71% of trials (70.5%) and on the shooter's body in only 2.1%. Shot distance changed movement timing but not save success.
 - **Why coaches care.** Better goalies settle their eyes early and steadily on the puck and stick, not the shooter's body. [ADAPTATION] That supports cues like "eyes on the puck early and still".
 - **Key limitation.** Only 8 male goalies and one shot type. A 2026 study of 10 goalies (Laukkanen et al.) found elites had longer quiet eye, but gaze did not separate saves from goals.
-- **Runner-up: Salmela & Fiorito 1979** [V record][GOALIE], "Visual cues in ice hockey goaltending", 87 citations, in the Evidence Oracle (PMID 498402). The earliest goalie vision study: goalies watched filmed wrist and slap shots cut off 83, 167 or 333 ms before stick-puck contact and predicted where the shot would go. Prediction was worst with the earliest cut-off, side-to-side direction was read better than height, and wrist shots better than slap shots. These details come from GRJ research notes, not the full paper, so read the paper before quoting the numbers.
+- **Runner-up: Salmela & Fiorito 1979** [V record][GOALIE], "Visual cues in ice hockey goaltending", 87 citations, in the Evidence Oracle (PMID 498402). The earliest goalie vision study: goalies watched filmed wrist and slap shots cut off 83, 167 or 333 ms before stick-puck contact and predicted where the shot would go. Prediction was worst with the earliest cut-off, side-to-side direction was read better than height, and wrist shots better than slap shots. These details come from GRP research notes, not the full paper, so read the paper before quoting the numbers.
 
 ### Equipment: Wijdicks et al. 2014 [V][GOALIE]
 
@@ -234,7 +234,7 @@ The bar is Panchuk & Vickers 2006: first of its kind, the most cited in its area
 - **What it found.** No evidence of a "hot goalie". If anything, good recent saving was linked to a slightly *lower* chance of saving the next shot.
 - **Why coaches care.** [ADAPTATION] Don't judge or start a goalie on a short hot or cold streak. Evaluate on large samples and shot quality.
 - **Key limitation.** Playoffs only, men's NHL only, and public play-by-play data that can't see screens, pre-shot movement or goalie position. It is new (4 citations): foundational in method and relevance, not in age. Its 2021 arXiv version is a preprint and would not count as evidence on its own (2.3).
-- **Why not Schuckers?** Michael Schuckers' earlier save-percentage methods work (the 2011 MIT Sloan paper and his handbook chapter, doi:10.1201/9781315166070-15) is field-defining, but the GRJ labels it Gray area, not evidence (decided 2026-11-24).
+- **Why not Schuckers?** Michael Schuckers' earlier save-percentage methods work (the 2011 MIT Sloan paper and his handbook chapter, doi:10.1201/9781315166070-15) is field-defining, but the GRP labels it Gray area, not evidence (decided 2026-11-24).
 - **Runner-up: Lopez & Schuckers 2016** [V][GOALIE + shooters]. Mixed and Bayesian hierarchical models of NHL shootouts found only marginal differences between goalies. It gives Schuckers' line a peer-reviewed place. Shootouts only, 4 citations.
 
 ---
@@ -298,7 +298,7 @@ Hockey Canada's goaltending page (https://www.hockeycanada.ca/en-ca/hockey-progr
 | Performance analytics | Ding 2025 | 93 NHL goalies, 48,431 playoff shots |
 
 **What this means.**
-- Most picks tested fewer than 25 goalies. On sample size alone, most single findings here would likely sit at the Emerging level rather than Strong. Grading is for the GRJ review process, not this report.
+- Most picks tested fewer than 25 goalies. On sample size alone, most single findings here would likely sit at the Emerging level rather than Strong. Grading is for the GRP review process, not this report.
 - Women and girls are nearly absent. Only LaPrade 2009, Wörner 2019 (16.7% female) and the physiology review (40 of 322) include them.
 - Most studies are observational (counts, case series, surveys). The only controlled designs among the picks are Wijdicks 2014 (randomized crossover, lab) and Rogerson & Hrycaiko 2002 (single-subject, no control group). No goalie RCT of a training method was found.
 - None of the eight topics outside Vision has a Panchuk-level landmark. Goalie-only papers in injury, hip, movement and equipment top out at about 60 citations. The highly cited hockey hip and injury papers (90 to 344 citations) are all-position NHL studies.
@@ -399,7 +399,7 @@ Hockey Canada's goaltending page (https://www.hockeycanada.ca/en-ca/hockey-progr
 - USA Hockey ADM paper (2009): https://cdn1.sportngin.com/attachments/document/0014/4389/ADM.LTAD_Paper_01.26.09.pdf
 - Wiley, types of peer review: https://authors.wiley.com/Reviewers/journal-reviewers/what-is-peer-review/types-of-peer-review.html
 
-### Gray area (GRJ Standard 2.4; not evidence)
+### Gray area (GRP Standard 2.4; not evidence)
 - Schuckers ME. Statistical Evaluation of Ice Hockey Goaltending (handbook chapter). doi:10.1201/9781315166070-15
 - Schuckers ME 2011. DIGR, MIT Sloan Sports Analytics Conference paper (OpenAlex W2556469742)
 
