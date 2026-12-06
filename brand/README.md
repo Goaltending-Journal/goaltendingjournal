@@ -1,15 +1,17 @@
 # GRP brand assets
 
-Logo files for The Goaltending Research Project. GRP is set in Fjalla One with 2% letter spacing and converted to outlines, so no font is needed. The lockup's second line is Jost Medium (500) in capitals.
+Logo files for The Goaltending Research Project (Goldy, 2026-12-06). The main mark is the **Seed Disc** (D1): a gold ring around 69 golden-angle seeds, the same circle as on the GRP Primer cover. The wordmark is **GRP** in Unbounded Bold (700) with -2% letter spacing, finished with a gold seed as its full stop (S2). Letters are converted to outlines, so no font is needed. The lockup's second line is Jost Medium (500) in capitals. Seed gold is #C9A45C (#9C7A2C on light pages).
+
+On the site, every page draws the same logo top left from `../brand.css` (disc 30px, wordmark 20px, served font `../fonts/unbounded-700-latin.woff2`).
 
 | File | Use |
 | --- | --- |
-| grp-wordmark.svg | Main logo on light backgrounds (#4B706A) |
-| grp-wordmark-dark.svg | Main logo on dark backgrounds (#A4C7C1) |
+| grp-wordmark.svg | Wordmark on light backgrounds (#172120 letters, gold seed) |
+| grp-wordmark-dark.svg | Wordmark on dark backgrounds (#E9F0EE letters, gold seed) |
 | grp-wordmark-mono.svg | One color, follows `currentColor` |
-| grp-lockup.svg, grp-lockup-dark.svg | GRP over "THE GOALTENDING RESEARCH PROJECT" |
-| grp-icon.svg | App and social icon, white GRP on Smoke Jade |
-| grp-favicon.svg | Small GRP tile. The site's browser-tab icon is `../favicon.svg`, the topic-colour sunflower |
+| grp-lockup.svg, grp-lockup-dark.svg | Seed Disc beside GRP and "THE GOALTENDING RESEARCH PROJECT" |
+| grp-icon.svg | App and social icon: the gold Seed Disc on night #0D1211 |
+| grp-favicon.svg | Same tile, also used as the site's browser-tab icon `../favicon.svg` |
 
 Colors (J8 Smoke Jade, Goldy 2026-11-08): Smoke Jade #4B706A with white; deep #3B5D58; tint #D9E8E5. Light pages: ground #F7F9F8, text #172120. Dark pages: ground #0D1211, panels #141C1B, text #E9F0EE, accent #A4C7C1. Moving-word gradient #C0D4D0 / #78A09A / #3B5D58. The nine topic colours are unchanged.
-Fonts (Goldy 2026-11-08): Fjalla One for the logo, titles and headings; Jost for small labels; Source Serif 4 for reading; IBM Plex Sans for the interface.
+Fonts (Goldy 2026-11-08, logo 2026-12-06): Unbounded Bold for the logo wordmark; Fjalla One for titles and headings; Jost for small labels; Source Serif 4 for reading; IBM Plex Sans for the interface.
