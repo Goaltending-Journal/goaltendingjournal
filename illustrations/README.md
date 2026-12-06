@@ -83,7 +83,7 @@ Every style tried stays here, so a restyle costs minutes. Each one has a one-sen
 | `glass` | Stained Glass | Each goalie is a cathedral window: lead lines and panes of team colour. |
 | `plate` | Research Plate | A figure from the journal: each goalie drafted in white line on a plate of team colour. |
 | `riso` | Two-Ink Print | A club-room risograph in two team inks, with halftone pads and a little misregistration. |
-| `illuminated` | Illuminated Plate | A page from the GRJ's book of keepers: flat colour in ink outline, inside a gilded frame. |
+| `illuminated` | Illuminated Plate | A page from the GRP's book of keepers: flat colour in ink outline, inside a gilded frame. |
 | `skeletons` | Skeletons | The bone crew: every goalie is a skeleton suiting up, glowing in team colour after dark. |
 | `knights` | Knights | Knights of the crease: plate armour under a team-colour tabard, with a kite shield for a blocker. |
 | `skeletons-xray` | Skeletons: Light Box | An X-ray on the light box: see-through gear in team colour, the bones showing through. |

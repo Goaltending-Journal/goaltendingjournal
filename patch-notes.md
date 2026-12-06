@@ -1,5 +1,5 @@
 <!--
-  GRJ Patch Notes. The About page reads this file and shows it under "Patch Notes".
+  GRP Patch Notes. The About page reads this file and shows it under "Patch Notes".
   Edit it right here on GitHub; the newest version goes at the top.
 
   Format:
@@ -11,12 +11,16 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.20.1 · 6 December 2026
+A new name: The Goaltending Research Project.
+- **New name:** the site is now The Goaltending Research Project, or GRP for short. It was The Goaltending Research Journal (GRJ). Every page title, the logo files and the Primer book were updated.
+
 ## v0.20.0 · 2 December 2026
 The Monthly Brief, Goalie Research 101 and the Research Tracker.
-- **Monthly Brief:** a new Briefs view with one issue a month, covering new evidence, the researchers we follow, field news and what changed on the GRJ. Issue 1 is December 2026, and past issues stay in an archive.
+- **Monthly Brief:** a new Briefs view with one issue a month, covering new evidence, the researchers we follow, field news and what changed on the GRP. Issue 1 is December 2026, and past issues stay in an archive.
 - **Goalie Research 101:** five short lessons on reading research, with one foundational study for each research topic.
 - **Research Tracker:** a new Briefs view of who is doing goalie research now, the federations and events, and the open gaps. It is checked every month; the first update added Hockey Canada's new Head of Goaltending, Rethink the Rink's goalie chest protector results, LINHAC 2027 and a new Canadian goalie mask standard.
-- **Sources:** an About tab with GitHub, Journals and eight GRJ research reports you can read.
+- **Sources:** an About tab with GitHub, Journals and eight GRP research reports you can read.
 - **Oracles:** a new Study Database tab, and four new Evidence Oracle records (Rogerson & Hrycaiko 2002 and three theses), now 82 in all. The Researcher Oracle's links now match.
 - **NHL DataViz:** Depth Charts and NHL Teams views.
 
@@ -29,7 +33,7 @@ Evidence-only cleanup, a simpler intro and these Patch Notes.
 - **About:** a new Patch Notes tab with the site's version history.
 
 ## v0.9.0 · 24 November 2026
-The GRJ covers evidence-based work only.
+The GRP covers evidence-based work only.
 - The Scholarly Oracle left the public site.
 - The Coaching Oracle moved onto the Oracles page, showing evidence-based works with Theory and Book labels; the Coaching page was retired.
 - The About page gained the NHL DataViz side rail with ten tabs, including Ethics & Standards.
@@ -53,7 +57,7 @@ The Oracles take shape.
 - The research page transforms into the Oracle, with Researcher and Evidence tabs.
 - NHL DataViz got its side rail, one view at a time, Danger zones and Brad's Goalie Panes.
 - Briefs became the learning center and Peer Reviews replaced the Coaches page.
-- About gained How the GRJ works; the sunflower logo arrived.
+- About gained How the GRP works; the sunflower logo arrived.
 
 ## v0.5.0 · 31 October 2026
 - Goalie Archetypes with Light Box illustrations on NHL DataViz.

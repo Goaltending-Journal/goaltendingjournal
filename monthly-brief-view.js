@@ -1,5 +1,5 @@
 /* Monthly Brief view on the Briefs page (Goldy picked option A, 2026-12-02): a publishing record strip,
-   a journal-style masthead, and the issue's Markdown (monthly-brief/YYYY-MM.md) drawn in GRJ type. */
+   a journal-style masthead, and the issue's Markdown (monthly-brief/YYYY-MM.md) drawn in GRP type. */
 (function () {
   const box = document.getElementById("monthly"), I = window.GRJ_MONTHLY || [];
   if (!box) return;
@@ -59,7 +59,7 @@
   }
 
   box.innerHTML = `<h2 id="h-monthly">Monthly Brief</h2>
-    <p class="lead">One issue every month: the public record of what the GRJ checked, what changed in goalie research, and what is new on the site.</p>
+    <p class="lead">One issue every month: the public record of what the GRP checked, what changed in goalie research, and what is new on the site.</p>
     <div class="mb-rec" id="mb-rec"></div>
     <article class="mb-issue" id="mb-issue" aria-live="polite"></article>`;
   const rec = document.getElementById("mb-rec"), art = document.getElementById("mb-issue");

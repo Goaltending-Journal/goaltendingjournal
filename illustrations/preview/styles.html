@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:wght@400;500&family=Jost:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <style>
-/* Layout: one band per style, the same four goalies side by side, then the same four at the real 32 px leaderboard size. My pick comes last. GRJ Periwinkle tokens. */
+/* Layout: one band per style, the same four goalies side by side, then the same four at the real 32 px leaderboard size. My pick comes last. GRP Periwinkle tokens. */
 :root {
   --bg: #f6f6fb; --surface: #ffffff; --fg: #1b1d2e; --muted: #5b5e75; --rule: #dcddea; --accent: #4450b0; --pick: #5563c4;
   --display: "Cinzel", "Trajan Pro", Georgia, serif; --serif: "EB Garamond", Georgia, serif;
@@ -427,7 +427,7 @@ figcaption b { color: var(--fg); font-weight: 500; display: block }
       ${number(A, num, `font: 600 8.5px Jost, Futura, sans-serif; fill: ${paper}`)}</g></svg>`;
   }
 
-  /* C · Illuminated plate. Conceit: a page from the GRJ's book of keepers, flat colour in ink outline inside a gilded frame.
+  /* C · Illuminated plate. Conceit: a page from the GRP's book of keepers, flat colour in ink outline inside a gilded frame.
      Round 2: a pale gilded nimbus behind the figure lifts dark jerseys off the navy field. */
   function illuminated(poseKey, t, num, opts = {}) {
     const A = G.parts(poseKey), gear = trim(t), ink = "#14152a", gold = "#C9A54A", field = "#262B63";
@@ -625,7 +625,7 @@ figcaption b { color: var(--fg); font-weight: 500; display: block }
       glass: { name: "Stained Glass", conceit: "Each goalie is a cathedral window: lead lines and panes of team colour.", draw: glass },
       plate: { name: "Research Plate", conceit: "A figure from the journal: each goalie drafted in white line on a plate of team colour.", draw: plate },
       riso: { name: "Two-Ink Print", conceit: "A club-room risograph in two team inks, with halftone pads and a little misregistration.", draw: riso },
-      illuminated: { name: "Illuminated Plate", conceit: "A page from the GRJ's book of keepers: flat colour in ink outline, inside a gilded frame.", draw: illuminated },
+      illuminated: { name: "Illuminated Plate", conceit: "A page from the GRP's book of keepers: flat colour in ink outline, inside a gilded frame.", draw: illuminated },
       skeletons: { name: "Skeletons", conceit: "The bone crew: every goalie is a skeleton suiting up, glowing in team colour after dark.", draw: skeletons("night") },
       "skeletons-xray": { name: "Skeletons: Light Box", conceit: "An X-ray on the light box: see-through gear in team colour, the bones showing through.", draw: skeletons("xray") },
       "skeletons-bold": { name: "Skeletons: Bold Bones", conceit: "Chunky one-piece bones on a light team-tint card, cut back to read at leaderboard size.", draw: skeletons("bold") },

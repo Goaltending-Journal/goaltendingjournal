@@ -1,6 +1,6 @@
 # Goalie research labs and equipment: who is doing the work now
 
-*A GRJ research report for goalie coaches, compiled 29 November 2026. It is the source of the Research Tracker on the Briefs page.*
+*A GRP research report for goalie coaches, compiled 29 November 2026. It is the source of the Research Tracker on the Briefs page.*
 
 **How to read the tags.**
 - **[V]**: checked against the publisher, OpenAlex, a repository record or an official page in the notes.
@@ -20,7 +20,7 @@ Current goalie-specific research comes from about six active university and clin
 
 "Active" means goalie-specific or goalie-reported output in 2024 to 2026. "Dormant" means the goalie line stopped earlier, even if the lab still works on hockey.
 
-| Lab or organisation | Place | Lead people | GRJ topics | Status |
+| Lab or organisation | Place | Lead people | GRP topics | Status |
 |---|---|---|---|---|
 | Goaltender biomechanics and equipment group (BEN Lab) | Dalhousie University, Halifax | Ryan Frayne; Kathleen MacLean; Michel Ladouceur | Equipment; Movement & biomechanics; Hip & groin | **Active**, the most active goalie lab. CCM-funded projects |
 | Burkhart lab (Biomechanics of Orthopaedics and Sport Medicine) | University of Toronto | Timothy Burkhart; Meg Harrington; Sam Keshen | Movement & biomechanics; Hip & groin; Injury & safety; Development & coaching | **Active** |
@@ -272,7 +272,7 @@ Lou Farah, first author on the draft papers, is now a Leafs R&D analyst.
 - **Equipment evidence is mostly industry-linked and mostly not public.** The independent mask work is 8 or more years old and does not name brands. Patents and press show design intent, not performance.
 - **Governing bodies publish rules, not studies.** Standard texts are paywalled, so we could not check whether they include collision or rotational tests.
 - **Federation and Leafs-linked work is hockey-general** [SKATERS]. It is useful context ("goalies are hockey players first") but no paper reports goalies separately. Using it for goalies is borrowing.
-- **Several items fail the GRJ evidence line** (Standard 2.3): conference abstracts (Léger 2021, SPRI 2025, Laval 2025), preprints (GoalieNet, the UQTR scale), bachelor's theses (Náhončík 2026), press and marketing. They are leads, not evidence.
+- **Several items fail the GRP evidence line** (Standard 2.3): conference abstracts (Léger 2021, SPRI 2025, Laval 2025), preprints (GoalieNet, the UQTR scale), bachelor's theses (Náhončík 2026), press and marketing. They are leads, not evidence.
 
 ---
 

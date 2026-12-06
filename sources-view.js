@@ -1,6 +1,6 @@
-/* About > Sources: three tabs (GitHub, Journals, GRJ Reports). Goldy picked layout C, the Source Map (2026-11-29).
+/* About > Sources: three tabs (GitHub, Journals, GRP Reports). Goldy picked layout C, the Source Map (2026-11-29).
    GitHub: each data file is wired to the pages it feeds; hover or focus a file to light its lines (on a phone the lines fold into chips).
-   Journals: the DOAJ table, drawn by the inline script in about.html. GRJ Reports: a reading list with a bar for length and
+   Journals: the DOAJ table, drawn by the inline script in about.html. GRP Reports: a reading list with a bar for length and
    a dot per research summary; each report opens in report.html#<slug>. Data: sources-data.js (window.GRJ_SOURCES). */
 (function sourcesView() {
   const S = window.GRJ_SOURCES, box = document.getElementById("sources");
@@ -54,10 +54,10 @@
   if (window.ResizeObserver) new ResizeObserver(draw).observe(map); else addEventListener("resize", draw);
   document.fonts && document.fonts.ready.then(draw);
 
-  /* GRJ Reports: the reading list */
+  /* GRP Reports: the reading list */
   const reps = S.reports, maxW = Math.max(...reps.map((r) => r.words || 0));
   const lock = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-  $("srp-rp").innerHTML = `<p class="src-lead">Research reports written for the GRJ. Each one is a reading of the evidence, not new evidence, and lists every source it used.</p>
+  $("srp-rp").innerHTML = `<p class="src-lead">Research reports written for the GRP. Each one is a reading of the evidence, not new evidence, and lists every source it used.</p>
     <div class="rl-scale" aria-hidden="true"><span>Length</span><span>${words(maxW)}</span></div>
     <ul class="rl">${reps.map((r) => { const c = r.topic ? `var(--t-${r.topic})` : "var(--accent)", href = r.slug ? `report.html#${r.slug}` : "";
       return `<li style="--c:${c}"><div><span class="k">${esc(r.kind)}</span><h3>${href ? `<a href="${href}">${esc(r.title)}</a>` : esc(r.title)}</h3></div>

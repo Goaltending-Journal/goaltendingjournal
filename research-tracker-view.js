@@ -92,7 +92,7 @@
   const wire = wItems ? `<div class="tk-wire" aria-label="Latest evidence-based studies"><div class="lab"><i></i><b>Latest</b></div><div class="tk-wr"><div class="tk-wn">${wItems}<span aria-hidden="true" style="display:contents">${wItems.replace(/<a /g, '<a tabindex="-1" ')}</span></div></div></div>` : "";
   root.innerHTML = `<div class="tk-head"><h2 id="h-tracker">Research Tracker</h2>
       <p class="lead">Who is doing goalie research now, the federations and clubs around it, and what nobody has studied yet.</p>
-      <p class="tk-note">A directory, not evidence. Updated ${esc(D.updated)} from the GRJ report "Goalie research labs and equipment". Studies themselves live in the Oracles.</p></div>
+      <p class="tk-note">A directory, not evidence. Updated ${esc(D.updated)} from the GRP report "Goalie research labs and equipment". Studies themselves live in the Oracles.</p></div>
     <div class="tk-tabs" role="tablist" aria-label="Research Tracker">
       <button role="tab" id="tkt-a" aria-controls="tkp-a" aria-selected="true">Active Research<b>${nActive} active</b></button>
       <button role="tab" id="tkt-f" aria-controls="tkp-f" aria-selected="false" tabindex="-1">Federations &amp; Clubs<b>${D.bodies.length}</b></button>

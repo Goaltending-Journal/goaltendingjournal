@@ -1,7 +1,7 @@
-/* About page "Sources" view (Goldy, 2026-11-29: "tab out the Sources page (GitHub, Journals, GRJ Reports)"; layout C, the Source Map).
-   Gathered by the Research Agent from this repository and the GRJ research folder; drawn by sources-view.js.
+/* About page "Sources" view (Goldy, 2026-11-29: "tab out the Sources page (GitHub, Journals, GRP Reports)"; layout C, the Source Map).
+   Gathered by the Research Agent from this repository and the GRP research folder; drawn by sources-view.js.
    github.groups: each data file, the pages it feeds, and one line on what it holds.
-   reports: GRJ research reports that are cleared to show. A report with a slug is read at report.html#<slug> from reports/<slug>.md.
+   reports: GRP research reports that are cleared to show. A report with a slug is read at report.html#<slug> from reports/<slug>.md.
    topic: a topic colour where the report sits in one topic; reports that span every topic stay jade.
    Reports Goldy chose to keep private are left out entirely (2026-11-30). */
 window.GRJ_SOURCES = {
@@ -16,7 +16,7 @@ window.GRJ_SOURCES = {
             "title": "Evidence Oracle",
             "file": "data.js",
             "feeds": "research.html, index.html",
-            "line": "79 verified goalie studies and theses: the GRJ evidence base.",
+            "line": "79 verified goalie studies and theses: the GRP evidence base.",
             "updated": "2026-11-29"
           },
           {
@@ -141,7 +141,7 @@ window.GRJ_SOURCES = {
             "title": "Patch Notes",
             "file": "patch-notes.md",
             "feeds": "about.html (Patch Notes)",
-            "line": "Version history of the GRJ.",
+            "line": "Version history of the GRP.",
             "updated": ""
           },
           {
@@ -162,7 +162,7 @@ window.GRJ_SOURCES = {
             "title": "Illustration style guide",
             "file": "illustrations/STYLE.md",
             "feeds": "",
-            "line": "How GRJ goalie art is drawn (our own art, no photos or logos).",
+            "line": "How GRP goalie art is drawn (our own art, no photos or logos).",
             "updated": ""
           }
         ]
@@ -211,7 +211,7 @@ window.GRJ_SOURCES = {
     },
     {
       "title": "Context-weighted goalie metric: first test on NHL data",
-      "kind": "GRJ analysis",
+      "kind": "GRP analysis",
       "date": "2026-10-31",
       "words": 1531,
       "notes": 0,
