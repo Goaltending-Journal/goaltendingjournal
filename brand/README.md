@@ -2,7 +2,7 @@
 
 Logo files for The Goaltending Research Project (Goldy, 2026-12-06). The main mark is the **Seed Disc** (D1): a gold ring around 69 golden-angle seeds, the same circle as on the GRP Primer cover. The wordmark is **GRP** in Unbounded Bold (700) with -2% letter spacing, finished with a gold seed as its full stop (S2). Letters are converted to outlines, so no font is needed. The lockup's second line is Jost Medium (500) in capitals. Seed gold is #C9A45C (#9C7A2C on light pages).
 
-On the site, every page draws the same logo top left from `../brand.css` (disc 30px, wordmark 20px, served font `../fonts/unbounded-700-latin.woff2`).
+On the site, every page draws the same logo top left from `../brand.css` (disc 36px, wordmark 24px; 30px and 20px on phones, served font `../fonts/unbounded-700-latin.woff2`).
 
 | File | Use |
 | --- | --- |
