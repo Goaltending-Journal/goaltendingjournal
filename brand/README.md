@@ -1,13 +1,13 @@
 # GRP brand assets
 
-Logo files for The Goaltending Research Project (Goldy, 2026-12-06). The main mark is the **Seed Disc** (D1): a gold ring around 69 golden-angle seeds, the same circle as on the GRP Primer cover. The wordmark is **GRP** in Unbounded Bold (700) with -2% letter spacing, finished with a gold seed as its full stop (S2). Letters are converted to outlines, so no font is needed. The lockup's second line is Jost Medium (500) in capitals. Seed gold is #C9A45C (#9C7A2C on light pages).
+Logo files for The Goaltending Research Project (Goldy, 2026-12-06). The main mark is the **Seed Disc** (D1): a gold ring around 69 golden-angle seeds, the same circle as on the GRP Primer cover. The wordmark is **GRP** in Unbounded Bold (700) with -2% letter spacing, with no full stop (the gold seed full stop from S2 was dropped everywhere, Goldy 2026-12-07). Letters are converted to outlines, so no font is needed. The lockup's second line is Jost Medium (500) in capitals. Seed gold is #C9A45C (#9C7A2C on light pages).
 
 On the site, every page draws the same logo top left from `../brand.css` (disc 36px, wordmark 24px; 30px and 20px on phones, served font `../fonts/unbounded-700-latin.woff2`).
 
 | File | Use |
 | --- | --- |
-| grp-wordmark.svg | Wordmark on light backgrounds (#172120 letters, gold seed) |
-| grp-wordmark-dark.svg | Wordmark on dark backgrounds (#E9F0EE letters, gold seed) |
+| grp-wordmark.svg | Wordmark on light backgrounds (#172120) |
+| grp-wordmark-dark.svg | Wordmark on dark backgrounds (#E9F0EE) |
 | grp-wordmark-mono.svg | One color, follows `currentColor` |
 | grp-lockup.svg, grp-lockup-dark.svg | Seed Disc beside GRP and "THE GOALTENDING RESEARCH PROJECT" |
 | grp-icon.svg | App and social icon: the gold Seed Disc on night #0D1211 |

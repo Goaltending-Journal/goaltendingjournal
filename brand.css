@@ -1,5 +1,5 @@
 /* The GRP logo, top left on every page (Goldy, 2026-12-06: D1 Seed Disc + S2 wordmark, "consistent from the homepage to all of the ensuing pages").
-   The disc is the gold seed circle from the GRP Primer cover; the wordmark is Unbounded Bold with a gold seed for a full stop.
+   The disc is the gold seed circle from the GRP Primer cover; the wordmark is GRP in Unbounded Bold. The gold seed full stop was dropped (Goldy, 2026-12-07: "seems out of place and isn't really that distinct").
    One file so every page draws the same logo at the same size. */
 @font-face { font-family: "GRP Wordmark"; src: url(fonts/unbounded-700-latin.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 .grp-brand { --seed: #c9a45c; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; white-space: nowrap; letter-spacing: 0; text-transform: none; }
@@ -7,7 +7,6 @@
 .grp-brand .grp-disc { width: 36px; height: 36px; flex: none; color: var(--seed); overflow: visible; transition: transform .35s ease; }
 .grp-brand .grp-disc g { fill: currentColor; transform-origin: 48px 48px; animation: grp-disc-spin 90s linear infinite; }
 .grp-brand .grp-word { font: 700 24px/1 "GRP Wordmark", "Unbounded", system-ui, sans-serif; letter-spacing: -0.02em; }
-.grp-brand .grp-seed { display: inline-block; width: .2em; height: .2em; margin-left: .06em; border-radius: 50%; background: var(--seed); }
 .grp-brand .grp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .grp-brand:hover { text-decoration: none; }
 .grp-brand:hover .grp-disc { transform: rotate(-20deg) scale(1.1); }
