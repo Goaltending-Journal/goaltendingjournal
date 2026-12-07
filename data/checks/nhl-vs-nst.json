@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-06",
+ "checked": "2026-12-07",
  "season": "2026-27",
- "nhlAsOf": "2026-12-06",
- "nstAsOf": "2026-12-06",
- "goalies": 80,
- "matched": 52,
+ "nhlAsOf": "2026-12-07",
+ "nstAsOf": "2026-12-07",
+ "goalies": 81,
+ "matched": 47,
  "minor": [
   {
    "name": "Alex Nedeljkovic",
@@ -77,6 +77,20 @@
    }
   },
   {
+   "name": "Cam Talbot",
+   "team": "CBJ",
+   "nhl": {
+    "gp": 16,
+    "sa": 425,
+    "ga": 39
+   },
+   "nst": {
+    "gp": 16,
+    "sa": 424,
+    "ga": 39
+   }
+  },
+  {
    "name": "Clay Stevenson",
    "team": "WSH",
    "nhl": {
@@ -136,28 +150,56 @@
    "name": "Devon Levi",
    "team": "EDM",
    "nhl": {
-    "gp": 17,
-    "sa": 457,
-    "ga": 47
+    "gp": 18,
+    "sa": 484,
+    "ga": 49
    },
    "nst": {
-    "gp": 18,
-    "sa": 457,
-    "ga": 47
+    "gp": 19,
+    "sa": 485,
+    "ga": 49
    }
   },
   {
    "name": "Ilya Sorokin",
    "team": "NYI",
    "nhl": {
-    "gp": 20,
-    "sa": 575,
-    "ga": 49
+    "gp": 21,
+    "sa": 611,
+    "ga": 50
    },
    "nst": {
-    "gp": 20,
-    "sa": 573,
-    "ga": 49
+    "gp": 21,
+    "sa": 609,
+    "ga": 50
+   }
+  },
+  {
+   "name": "Jake Allen",
+   "team": "NJD",
+   "nhl": {
+    "gp": 13,
+    "sa": 346,
+    "ga": 43
+   },
+   "nst": {
+    "gp": 13,
+    "sa": 345,
+    "ga": 43
+   }
+  },
+  {
+   "name": "Jakub Dobes",
+   "team": "MTL",
+   "nhl": {
+    "gp": 12,
+    "sa": 295,
+    "ga": 41
+   },
+   "nst": {
+    "gp": 12,
+    "sa": 296,
+    "ga": 41
    }
   },
   {
@@ -172,6 +214,20 @@
     "gp": 13,
     "sa": 326,
     "ga": 37
+   }
+  },
+  {
+   "name": "Joey Daccord",
+   "team": "SEA",
+   "nhl": {
+    "gp": 17,
+    "sa": 397,
+    "ga": 49
+   },
+   "nst": {
+    "gp": 17,
+    "sa": 396,
+    "ga": 49
    }
   },
   {
@@ -203,6 +259,20 @@
    }
   },
   {
+   "name": "Joonas Korpisalo",
+   "team": "NYR",
+   "nhl": {
+    "gp": 7,
+    "sa": 216,
+    "ga": 19
+   },
+   "nst": {
+    "gp": 7,
+    "sa": 217,
+    "ga": 19
+   }
+  },
+  {
    "name": "Juuse Saros",
    "team": "NSH",
    "nhl": {
@@ -214,20 +284,6 @@
     "gp": 22,
     "sa": 626,
     "ga": 53
-   }
-  },
-  {
-   "name": "Karel Vejmelka",
-   "team": "UTA",
-   "nhl": {
-    "gp": 21,
-    "sa": 513,
-    "ga": 65
-   },
-   "nst": {
-    "gp": 21,
-    "sa": 514,
-    "ga": 65
    }
   },
   {
@@ -273,6 +329,20 @@
    }
   },
   {
+   "name": "Lukas Dostal",
+   "team": "ANA",
+   "nhl": {
+    "gp": 17,
+    "sa": 402,
+    "ga": 59
+   },
+   "nst": {
+    "gp": 17,
+    "sa": 401,
+    "ga": 59
+   }
+  },
+  {
    "name": "Michael DiPietro",
    "team": "BOS",
    "nhl": {
@@ -304,14 +374,14 @@
    "name": "Samuel Ersson",
    "team": "OTT",
    "nhl": {
-    "gp": 12,
-    "sa": 274,
-    "ga": 34
+    "gp": 13,
+    "sa": 307,
+    "ga": 35
    },
    "nst": {
-    "gp": 12,
-    "sa": 272,
-    "ga": 34
+    "gp": 13,
+    "sa": 305,
+    "ga": 35
    }
   },
   {
@@ -346,28 +416,42 @@
    "name": "Sergei Murashov",
    "team": "PIT",
    "nhl": {
-    "gp": 11,
-    "sa": 327,
-    "ga": 37
+    "gp": 12,
+    "sa": 358,
+    "ga": 39
    },
    "nst": {
-    "gp": 11,
-    "sa": 326,
-    "ga": 37
+    "gp": 12,
+    "sa": 357,
+    "ga": 39
+   }
+  },
+  {
+   "name": "Spencer Knight",
+   "team": "CHI",
+   "nhl": {
+    "gp": 24,
+    "sa": 704,
+    "ga": 76
+   },
+   "nst": {
+    "gp": 24,
+    "sa": 703,
+    "ga": 76
    }
   },
   {
    "name": "Stuart Skinner",
    "team": "WPG",
    "nhl": {
-    "gp": 21,
-    "sa": 562,
-    "ga": 63
+    "gp": 22,
+    "sa": 589,
+    "ga": 67
    },
    "nst": {
-    "gp": 21,
-    "sa": 561,
-    "ga": 63
+    "gp": 22,
+    "sa": 588,
+    "ga": 67
    }
   },
   {
