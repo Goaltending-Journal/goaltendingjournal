@@ -262,6 +262,25 @@ td.fee.no { color: var(--muted); }
 .aviews.js > .sec:not(.on) { display: none; }
 .aviews .head { text-align: left; }
 .aviews .head p { margin-left: 0; }
+/* How We Work parts (Goldy, 2026-12-07): a drifting GGR photo band opens each part; cards rise in as they scroll into view */
+.hw-part { scroll-margin-top: calc(var(--nav-h) + 16px); }
+.hw-part + .hw-part { margin-top: 44px; }
+.pban { position: relative; margin: 0 0 22px; height: clamp(150px, 17vw, 210px); border-radius: 12px; overflow: hidden; background: #0d1211; isolation: isolate; }
+.pban .ph { position: absolute; inset: -6%; background: var(--img) center / cover; animation: pb-drift 28s ease-in-out infinite alternate; }
+.hw-part:nth-child(odd) .pban .ph { animation-direction: alternate-reverse; }
+.pban::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(13,18,17,.92) 0%, rgba(13,18,17,.55) 45%, rgba(13,18,17,.05) 100%); }
+.pban::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; z-index: 2; background: linear-gradient(90deg, transparent, #c0d4d0 45%, #c9a45c 55%, transparent) no-repeat; background-size: 40% 100%; animation: pb-sweep 6s ease-in-out infinite; }
+.pban figcaption { position: absolute; z-index: 2; left: clamp(18px, 3vw, 30px); bottom: 20px; display: flex; align-items: flex-end; gap: 16px; color: #e9f0ee; }
+.pban .pn-n { font: 400 clamp(44px, 5vw, 64px)/.8 var(--display); color: transparent; -webkit-text-stroke: 1px rgba(192,212,208,.7); }
+.pban small { display: block; font: 500 11px var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: #a4c7c1; margin-bottom: 6px; }
+.pban h3 { margin: 0; font: 600 clamp(26px, 3vw, 34px)/1 var(--display); letter-spacing: 0.02em; color: #e9f0ee; }
+.part-lead { margin: -6px 0 18px; font: 14.5px/1.55 var(--sans); color: var(--muted); }
+@keyframes pb-drift { from { transform: scale(1.02) translate(-2%, 1%); } to { transform: scale(1.1) translate(2%, -1%); } }
+@keyframes pb-sweep { 0% { background-position: -60% 0; } 60%, 100% { background-position: 160% 0; } }
+.aviews.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s; transition-delay: var(--d, 0s); }
+.aviews.js .rv.in { opacity: 1; transform: none; }
+.hw-part a.card:hover { border-color: var(--jade-c); box-shadow: 0 0 0 1px var(--jade-c), 0 10px 30px -12px color-mix(in srgb, var(--jade-c) 60%, transparent); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .pban .ph, .pban::after { animation: none; } .aviews.js .rv { opacity: 1; transform: none; transition: none; } }
 /* Ethics & Standards v0.2 (Goldy, 2026-11-26): twelve parts as folds, numbered rules */
 .std-by { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
 .std-by span { font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
@@ -333,10 +352,8 @@ td.fee.no { color: var(--muted); }
   <div class="wrap">
   <header class="lid lid-photo" style="--lid-img:url(photos/about-header.jpg);--lid-pos:60%" aria-labelledby="h-about"><div class="tt"><div class="bar"></div><div class="eb">Who we are</div><h1 id="h-about">About the <span class="spectrum">GRP</span></h1></div></header>
     <div class="aframe">
-    <aside class="arail" aria-label="About sections"><nav aria-label="About"><h5>About</h5><ul class="views" id="views">
-      <li><button type="button" data-v="mission"><i></i>Mission</button></li>
+    <aside class="arail" aria-label="About views"><nav aria-label="About views"><h5>Views</h5><ul class="views" id="views">
       <li><button type="button" data-v="how-it-works"><i></i>How We Work</button></li>
-      <li><button type="button" data-v="features"><i></i>Features</button></li>
       <li><button type="button" data-v="ethics"><i></i>Ethics &amp; Standards</button></li>
       <li><button type="button" data-v="patch-notes"><i></i>Patch Notes</button></li>
       <li><button type="button" data-v="sources"><i></i>Sources</button></li>
@@ -344,17 +361,22 @@ td.fee.no { color: var(--muted); }
       <li><button type="button" data-v="settings"><i></i>Settings</button></li>
     </ul></nav></aside>
     <div class="aviews" id="aviews">
-    <section class="sec" id="mission" aria-labelledby="h-mission">
-      <div class="head"><small>Why we exist</small><h2 id="h-mission">Mission</h2></div>
-      <div class="cards" style="--n: 1">
-        <div class="card says" style="--c: var(--jade-a)"><small>The Mission</small><p>The GRP is an open-sourced sports journal dedicated to bridging the gap between ice hockey goaltending research and the general public.</p></div>
-        <div class="card says" style="--c: var(--jade-a)" id="vision"><small>The Vision</small><p>To build a professional sports journal that is dedicated to supporting the researchers and the goalie coaching community at large.</p></div>
-        <div class="card says" style="--c: var(--jade-a)" id="promise"><small>The Promise</small><p>To provide a free and accurate resource that continually refines its knowledge base in order to support learning, sharing, and creativity in the goaltending community.</p></div>
-      </div>
-    </section>
-
+    <!-- How We Work (Goldy, 2026-12-07): Mission, the learning design model and Features, once three views, in one, with GGR flavor photos -->
     <section class="sec" id="how-it-works" aria-labelledby="h-how">
-      <div class="head" style="--c: var(--jade-a)"><small>Our learning design model</small><h2 id="h-how">How We Work</h2></div>
+      <div class="head" style="--c: var(--jade-a)"><small>Who we are</small><h2 id="h-how">How We Work</h2>
+        <p>Why the GRP exists, how the research moves through it, and everything it offers.</p></div>
+    <div class="hw-part" id="mission" aria-labelledby="h-mission">
+      <figure class="pban rv" style="--img: url(photos/about/why.jpg)"><div class="ph" aria-hidden="true"></div>
+        <figcaption><span class="pn-n">01</span><div><small>Why we exist</small><h3 id="h-mission">Mission</h3></div></figcaption></figure>
+      <div class="cards" style="--n: 1">
+        <div class="card says rv" style="--c: var(--jade-a)"><small>The Mission</small><p>The GRP is an open-sourced sports journal dedicated to bridging the gap between ice hockey goaltending research and the general public.</p></div>
+        <div class="card says rv" style="--c: var(--jade-a)" id="vision"><small>The Vision</small><p>To build a professional sports journal that is dedicated to supporting the researchers and the goalie coaching community at large.</p></div>
+        <div class="card says rv" style="--c: var(--jade-a)" id="promise"><small>The Promise</small><p>To provide a free and accurate resource that continually refines its knowledge base in order to support learning, sharing, and creativity in the goaltending community.</p></div>
+      </div>
+    </div>
+    <div class="hw-part" id="model" aria-labelledby="h-model">
+      <figure class="pban rv" style="--img: url(photos/about/model.jpg)"><div class="ph" aria-hidden="true"></div>
+        <figcaption><span class="pn-n">02</span><div><small>Our learning design model</small><h3 id="h-model">The Loop</h3></div></figcaption></figure>
       <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
         <symbol id="ghMark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
         <filter id="loopBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
@@ -384,19 +406,18 @@ td.fee.no { color: var(--muted); }
           <li><span class="ic"><span class="orb" style="--c: var(--t-vis)"></span></span><div><b>Peer Reviews</b><p>Monthly sessions invite coaches and researchers to discuss the work. What we learn flows back into the Oracle.</p></div></li>
         </ol>
       </div>
-    </section>
-
-    <!-- Features (Goldy, 2026-11-25): The Oracles, Briefs, Peer Reviews, Conferences, NHL DataViz and Coaching Design, once six views, in one -->
-    <section class="sec" id="features" aria-labelledby="h-features">
-      <div class="head" style="--c: var(--jade-a)"><small>What's inside</small><h2 id="h-features">Features</h2>
-        <p>Everything the GRP offers, from the research itself to the tools built on it.</p></div>
+    </div>
+    <div class="hw-part" id="features" aria-labelledby="h-features">
+      <figure class="pban rv" style="--img: url(photos/about/inside.jpg)"><div class="ph" aria-hidden="true"></div>
+        <figcaption><span class="pn-n">03</span><div><small>What's inside</small><h3 id="h-features">Features</h3></div></figcaption></figure>
+      <p class="part-lead">Everything the GRP offers, from the research itself to the tools built on it.</p>
       <div class="cards feat" style="--n: 2">
-        <a class="card wide" href="research.html" style="--c: var(--jade-a)"><b>Research Oracles</b><small>Living databases</small><p>Four connected views of ice hockey goaltending research, each a card on the Oracles page.</p>
+        <a class="card rv wide" href="research.html" style="--c: var(--jade-a)"><b>Research Oracles</b><small>Living databases</small><p>Four connected views of ice hockey goaltending research, each a card on the Oracles page.</p>
           <ul class="ors"><li><b>Master</b> Every study in one globe, coloured by the nine research topics.</li><li><b>Evidence</b> Peer-reviewed journal articles and examined graduate theses on goaltending.</li><li><b>Researchers</b> The researchers behind the studies, and how their work connects.</li><li><b>Coaching</b> Skill acquisition, ecological dynamics and practice design from across sport, labelled by type.</li></ul></a>
-        <a class="card" href="briefs.html" style="--c: var(--jade-a)"><b>Coaching Toolkits</b><small>For coaches</small><p>Easy-to-digest research breakdowns that turn theory, academia, and statistics into practice design ideas for coaches.</p></a>
-        <a class="card" href="reviews.html" style="--c: var(--jade-a)"><b>Peer Reviews</b><small>Monthly</small><p>We invite dedicated goalie coaches to join our monthly Peer Review sessions, which help build our network of evidence-based coaches and designers.</p></a>
-        <a class="card" href="conference.html" style="--c: var(--jade-a)"><b>Conferences</b><small>Virtual</small><p>Our virtual conferences not only offer deep insight into goaltending research, but support the researchers themselves.</p></a>
-        <a class="card" href="goalies.html" style="--c: var(--jade-a)"><b>NHL Goalie DataViz</b><small>Official NHL data</small><p>Explore, play with, and dig into official NHL data specific to goaltending performance. Data from the NHL and Natural Stat Trick.</p></a>
+        <a class="card rv" href="briefs.html" style="--c: var(--jade-a)"><b>Coaching Toolkits</b><small>For coaches</small><p>Easy-to-digest research breakdowns that turn theory, academia, and statistics into practice design ideas for coaches.</p></a>
+        <a class="card rv" href="reviews.html" style="--c: var(--jade-a)"><b>Peer Reviews</b><small>Monthly</small><p>We invite dedicated goalie coaches to join our monthly Peer Review sessions, which help build our network of evidence-based coaches and designers.</p></a>
+        <a class="card rv" href="conference.html" style="--c: var(--jade-a)"><b>Conferences</b><small>Virtual</small><p>Our virtual conferences not only offer deep insight into goaltending research, but support the researchers themselves.</p></a>
+        <a class="card rv" href="goalies.html" style="--c: var(--jade-a)"><b>NHL Goalie DataViz</b><small>Official NHL data</small><p>Explore, play with, and dig into official NHL data specific to goaltending performance. Data from the NHL and Natural Stat Trick.</p></a>
       </div>
       <div class="head sub" id="coaching-design" style="--c: var(--jade-a)"><small>Learning design methods</small><h3 class="h-sub">Coaching Design</h3></div>
     <section class="xl" id="extreme-learning" aria-labelledby="h-xl">
@@ -414,6 +435,7 @@ td.fee.no { color: var(--muted); }
         <p class="cite">Goldman J, Stephens J. Extreme Learning: Designing a 21st Century Coaching Education Program through a Culture of Innovation. Unpublished proposal, 2018. Diagram redrawn by the GRP. <a href="papers/goldman-stephens-2018-extreme-learning.pdf" target="_blank" rel="noopener">Read the proposal (PDF) ↗</a></p>
       </div>
     </section>
+    </div>
     </section>
 
     <section class="sec" id="ethics" aria-labelledby="h-ethics">
@@ -515,25 +537,39 @@ td.fee.no { color: var(--muted); }
 </div>
 
 <script>
+/* How We Work: cards and photo bands rise in as they scroll into view, a few at a time */
+(function reveal() {
+  const els = [...document.querySelectorAll("#how-it-works .rv")];
+  if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
+  els.forEach((e) => { const sib = [...e.parentNode.children].filter((x) => x.classList.contains("rv")); e.style.setProperty("--d", (Math.max(0, sib.indexOf(e)) % 4) * 0.08 + "s"); });
+  const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.12 });
+  els.forEach((e) => io.observe(e));
+})();
+</script>
+<script>
 /* About rail: one section at a time; the hash or the last pick decides which (like NHL DataViz) */
 (function views() {
   const box = document.getElementById("aviews"), list = document.getElementById("views");
   const btns = [...list.querySelectorAll("button[data-v]")], ids = btns.map((b) => b.dataset.v);
   // Old links: #vision and #promise live in Mission, #learning-design and #extreme-learning in Coaching Design, #whats-here in The Oracles
-  const OLD = { vision: "mission", promise: "mission", "whats-here": "features", oracles: "features", briefs: "features", "peer-reviews": "features", conferences: "features", "nhl-dataviz": "features", "coaching-design": "features", "learning-design": "features", "extreme-learning": "features" };
+  // Mission, the model and Features are now parts of How We Work (Goldy, 2026-12-07): their old links open it and scroll to the part
+  const HOW = "how-it-works";
+  const OLD = { mission: HOW, vision: HOW, promise: HOW, model: HOW, features: HOW, "whats-here": HOW, oracles: HOW, briefs: HOW, "peer-reviews": HOW, conferences: HOW, "nhl-dataviz": HOW, "coaching-design": HOW, "learning-design": HOW, "extreme-learning": HOW };
   box.classList.add("js");
   function show(id, push) {
-    id = OLD[id] || id; if (!ids.includes(id)) id = "mission";
+    const part = OLD[id] && document.getElementById(id);
+    id = OLD[id] || id; if (!ids.includes(id)) id = HOW;
     box.querySelectorAll(":scope > .sec").forEach((s) => s.classList.toggle("on", s.id === id));
     btns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.v === id)));
     try { localStorage.setItem("grj:about", id); } catch (e) {}
     if (push) history.replaceState(null, "", "#" + id);
+    if (part && !push) requestAnimationFrame(() => part.scrollIntoView({ block: "start" }));
   }
   list.addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (!b) return; show(b.dataset.v, true);
     if (matchMedia("(max-width: 880px)").matches) box.scrollIntoView({ block: "start" }); });
   addEventListener("hashchange", () => show(location.hash.slice(1), false));
   let saved = null; try { saved = localStorage.getItem("grj:about"); } catch (e) {}
-  show(location.hash.slice(1) || saved || "mission", false);
+  show(location.hash.slice(1) || saved || HOW, false);
 })();
 </script>
 <script>
