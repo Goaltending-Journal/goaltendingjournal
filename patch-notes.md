@@ -11,6 +11,12 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.21.0 · 7 December 2026
+A refreshed homepage and a tidier Oracles side rail.
+- **Homepage:** the G, R and P of The Goaltending Research Project now glow in the GRP gold, with gold accents and gentle motion across the page. A new photo of a goalie wearing vision-training goggles leads the page. The title no longer gets cut off, and "Skip intro" is gone.
+- **Oracles:** the side rail now lists the four Oracles, then the Study Database and How To Use, each with its own colour icon. One short tip explains how to use every Oracle.
+- **About:** Mission, How We Work and Features are now one How We Work view, with photos from the GGR camp, and the side rail is titled Views.
+
 ## v0.20.1 · 6 December 2026
 A new name: The Goaltending Research Project.
 - **New name:** the site is now The Goaltending Research Project, or GRP for short. It was The Goaltending Research Journal (GRJ). Every page title, the logo files and the Primer book were updated.
