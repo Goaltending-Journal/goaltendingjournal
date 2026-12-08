@@ -131,11 +131,17 @@ a{color:inherit;text-decoration:none}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .chips li{font-family:var(--m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(233,239,233,.3);padding:6px 9px;background:rgba(7,10,9,.35)}
 .door.oracle{background:#141c1b}
-.door.oracle .orb{position:absolute;left:50%;top:44px;width:min(62%,340px);aspect-ratio:1.1;margin-left:calc(min(62%,340px) / -2);background:url(photos/home/oracle-globe.jpg) center/contain no-repeat;animation:spin 140s linear infinite;-webkit-mask:radial-gradient(closest-side,#000 82%,transparent);mask:radial-gradient(closest-side,#000 82%,transparent)}
-.door.oracle:hover .orb{filter:brightness(1.25)}
+/* the four Oracles side by side, each a still of the real Oracle turning slowly (Goldy, 2026-12-08: "line up all 4 of them side by side") */
+.door.oracle .orbs{position:absolute;left:20px;right:20px;top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,20px)}
+.door.oracle .orbs figure{margin:0;display:grid;justify-items:center;gap:10px}
+.door.oracle .orbs i{display:block;width:100%;aspect-ratio:1;background:var(--img) center/cover;border-radius:50%;-webkit-mask:radial-gradient(closest-side,#000 80%,transparent);mask:radial-gradient(closest-side,#000 80%,transparent);animation:spin 160s linear infinite;transition:filter .4s,transform .4s}
+.door.oracle .orbs figure:nth-child(even) i{animation-direction:reverse}
+.door.oracle .orbs figcaption{font-family:var(--m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);transition:color .3s}
+.door.oracle:hover .orbs i{filter:brightness(1.25)}
+.door.oracle:hover .orbs figcaption{color:var(--gold)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .door.oracle .tx p{max-width:24ch}
-@media (max-width:760px){.door.oracle{min-height:400px}.door.oracle .orb{width:58%;margin-left:-29%;top:46px}.chips{display:none}.door.feature .big{display:none}}
+@media (max-width:760px){.door.oracle{min-height:360px}.door.oracle .orbs{top:60px;left:16px;right:16px;gap:8px}.door.oracle .orbs figcaption{font-size:8px;letter-spacing:.08em}.chips{display:none}.door.feature .big{display:none}}
 @media (max-width:760px){.doors{grid-template-columns:1fr}.door .big{display:none}}
 
 /* end */
@@ -173,6 +179,7 @@ a{color:inherit;text-decoration:none}
 @keyframes shine{0%{left:-40%}25%,100%{left:130%}}
 .rail a.on b{background:var(--gold);box-shadow:0 0 8px 2px rgba(201,164,92,.6)}
 .stats strong.ct{color:var(--gold);text-shadow:0 0 .3em rgba(201,164,92,.45);transition:color 1s,text-shadow 1s}
+.wordmark{pointer-events:none}   /* the giant GRP letters overlapped the links above them, so nothing in the last stop could be clicked (Goldy, 2026-12-08) */
 .wordmark span{transition:-webkit-text-stroke-color .6s,filter .6s;transition-delay:calc(var(--i)*.18s)}
 .end.lit .wordmark span{-webkit-text-stroke-color:var(--gold);filter:drop-shadow(0 0 14px rgba(201,164,92,.35))}
 .door::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
@@ -255,7 +262,7 @@ a{color:inherit;text-decoration:none}
         <div class="big"><span class="go"><span>Start learning</span><i>→</i></span></div></div>
     </a>
     <a class="door oracle" href="research.html">
-      <div class="orb"></div>
+      <div class="orbs" aria-hidden="true"><figure><i style="--img:url(photos/home/oracle-master.jpg)"></i><figcaption>Master</figcaption></figure><figure><i style="--img:url(photos/home/oracle-evidence.jpg)"></i><figcaption>Evidence</figcaption></figure><figure><i style="--img:url(photos/home/oracle-researcher.jpg)"></i><figcaption>Researcher</figcaption></figure><figure><i style="--img:url(photos/home/oracle-coaching.jpg)"></i><figcaption>Coaching</figcaption></figure></div>
       <span class="mono num">02</span><span class="tag">Unique to the GRP</span>
       <div class="tx"><div><h3>Oracles</h3><p>Every evidence-based research study as a living oracle.</p></div></div>
     </a>
