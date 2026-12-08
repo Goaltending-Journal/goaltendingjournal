@@ -77,7 +77,7 @@ article.md{min-width:0;max-width:72ch;font:17px/1.7 var(--serif);color:var(--cha
   </div>
 </header>
 <main class="rp" id="main">
-  <header class="rp-head" id="rp-head"><a class="back" href="about.html#sources">← Sources</a></header>
+  <header class="rp-head" id="rp-head"><a class="back" href="briefs.html#resources">← Resources</a></header>
   <nav class="toc" id="rp-toc" aria-label="Contents" hidden></nav>
   <article class="md" id="rp-body" aria-live="polite"></article>
 </main>
@@ -139,9 +139,9 @@ article.md{min-width:0;max-width:72ch;font:17px/1.7 var(--serif);color:var(--cha
   function load() {
     const slug = location.hash.slice(1).replace(/[^a-z0-9-]/g, ""), r = S.reports.find((x) => x.slug === slug);
     const head = $("rp-head"), body = $("rp-body"), toc = $("rp-toc");
-    const back = '<a class="back" href="about.html#sources">← Sources</a>';
+    const back = '<a class="back" href="briefs.html#resources">← Resources</a>';
     toc.hidden = true; toc.innerHTML = "";
-    if (!r) { head.innerHTML = back + "<h1>Report not found</h1>"; body.innerHTML = `<p>There is no GRP report at this link. The full list is on <a href="about.html#sources">Sources</a>.</p>`; document.title = "Report not found · The Goaltending Research Project"; return; }
+    if (!r) { head.innerHTML = back + "<h1>Report not found</h1>"; body.innerHTML = `<p>There is no GRP report at this link. The full list is on <a href="briefs.html#resources">Resources</a>.</p>`; document.title = "Report not found · The Goaltending Research Project"; return; }
     const c = r.topic ? `var(--t-${r.topic})` : "var(--crease)", file = `reports/${slug}.md`;
     head.style.setProperty("--c", c);
     head.innerHTML = `${back}<span class="kind">${esc(r.kind)}</span><h1>${esc(r.title)}</h1><p class="line">${esc(r.line)}</p>

@@ -1,9 +1,10 @@
-/* About > Sources: three tabs (GitHub, Journals, GRP Reports). Goldy picked layout C, the Source Map (2026-11-29).
-   GitHub: each data file is wired to the pages it feeds; hover or focus a file to light its lines (on a phone the lines fold into chips).
-   Journals: the DOAJ table, drawn by the inline script in about.html. GRP Reports: a reading list with a bar for length and
+/* Toolkits > Resources (was About > Sources; moved to briefs.html#resources, Goldy 2026-12-08): three stat tabs (GitHub, Journals,
+   GRP Reports) that count up, a sliding indicator and a GRP network that lights the open tab's spoke. Goldy picked layout C, the Source Map (2026-11-29).
+   GitHub: each data file is wired to the pages it feeds, with pulses flowing along the lines; hover or focus a file to light its lines
+   (on a phone the lines fold into chips). Journals: the DOAJ table, a page at a time (journalsTable below). GRP Reports: a reading list with a bar for length and
    a dot per research summary; each report opens in report.html#<slug>. Data: sources-data.js (window.GRJ_SOURCES). */
 (function sourcesView() {
-  const S = window.GRJ_SOURCES, box = document.getElementById("sources");
+  const S = window.GRJ_SOURCES, box = document.getElementById("resources");
   if (!S || !box) return;
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -19,28 +20,32 @@
   $("src-updated").textContent = S.updated;
 
   /* GitHub: the Source Map */
+  let fi = 0;
   const mapped = S.github.groups.filter((g) => GC[g.group]), docs = S.github.groups.filter((g) => !GC[g.group]);
   const pages = [...new Set(mapped.flatMap((g) => g.items.flatMap(feedsOf)))];
   const nFiles = S.github.groups.reduce((a, g) => a + g.items.length, 0);
   $("srp-gh").innerHTML = `<p class="src-lead">The whole site lives in a public <a href="${REPO}" target="_blank" rel="noopener">GitHub repository</a>. Each data file below is wired to the pages it powers.</p>
     <div class="smap"><svg class="lines" aria-hidden="true"></svg>
       <div class="sm-files">${mapped.map((g) => `<h4 style="--c:${GC[g.group]}">${esc(g.group)}</h4>${g.items.map((it) =>
-        `<div class="sm-f" style="--c:${GC[g.group]}" data-f="${esc(feedsOf(it).join(" "))}"><b>${esc(it.title)}</b><a href="${blob(it.file)}" target="_blank" rel="noopener">${esc(it.file)}</a><small>${esc(it.line)}</small>${
+        `<div class="sm-f" style="--c:${GC[g.group]};--i:${fi++}" data-f="${esc(feedsOf(it).join(" "))}"><b>${esc(it.title)}</b><a href="${blob(it.file)}" target="_blank" rel="noopener">${esc(it.file)}</a><small>${esc(it.line)}</small>${
           feedsOf(it).length ? `<span class="sm-feeds">${feedsOf(it).map((f) => `<span class="sm-chip" style="--c:${GC[g.group]}"><i></i>${esc(PAGE[f] || f)}</span>`).join("")}</span>` : ""}</div>`).join("")}`).join("")}</div>
-      <div class="sm-pages">${pages.map((p) => `<a class="sm-p" data-p="${esc(p)}" href="${p === "data/" ? `${REPO}/tree/main/data` : esc(p)}"${p === "data/" ? ' target="_blank" rel="noopener"' : ""}>${esc(PAGE[p] || p)}<em>${esc(p)}</em></a>`).join("")}</div>
+      <div class="sm-pages">${pages.map((p, i) => `<a class="sm-p" style="--i:${i + 2}" data-p="${esc(p)}" href="${p === "data/" ? `${REPO}/tree/main/data` : esc(p)}"${p === "data/" ? ' target="_blank" rel="noopener"' : ""}>${esc(PAGE[p] || p)}<em>${esc(p)}</em></a>`).join("")}</div>
     </div>
-    ${docs.map((g) => `<div class="sm-docs"><h4>${esc(g.group)}</h4>${g.items.map((it) => `<a href="${blob(it.file)}" target="_blank" rel="noopener"><b>${esc(it.title)}</b><span>${esc(it.file)}</span><small>${esc(it.line)}</small></a>`).join("")}</div>`).join("")}
+    ${docs.map((g) => `<div class="sm-docs"><h4>${esc(g.group)}</h4>${g.items.map((it) => `<a style="--i:${fi++}" href="${blob(it.file)}" target="_blank" rel="noopener"><b>${esc(it.title)}</b><span>${esc(it.file)}</span><small>${esc(it.line)}</small></a>`).join("")}</div>`).join("")}
     <p class="src-foot">Developers who would like to contribute can request access: email <a href="mailto:info@goaltendingresearch.com?subject=GitHub%20access">info@goaltendingresearch.com</a> with your GitHub username and what you would like to work on.</p>`;
 
   const map = box.querySelector(".smap"), svg = map.querySelector("svg"), files = [...map.querySelectorAll(".sm-f")];
   function draw() {
     if (map.offsetParent === null || getComputedStyle(svg).display === "none") return;
-    const R = map.getBoundingClientRect(); let h = "";
+    const R = map.getBoundingClientRect(); let h = "", fl = "", n = 0;
     files.forEach((f, fi) => { const a = f.getBoundingClientRect();
       f.dataset.f.split(" ").filter(Boolean).forEach((p) => { const pg = map.querySelector(`.sm-p[data-p="${CSS.escape(p)}"]`); if (!pg) return;
         const b = pg.getBoundingClientRect(), x1 = a.right - R.left, y1 = a.top + a.height / 2 - R.top, x2 = b.left - R.left, y2 = b.top + b.height / 2 - R.top, mx = (x1 + x2) / 2;
-        h += `<path data-fi="${fi}" style="--c:${f.style.getPropertyValue("--c")}" d="M${x1.toFixed(1)},${y1.toFixed(1)} C${mx.toFixed(1)},${y1.toFixed(1)} ${mx.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}"/>`; }); });
-    svg.innerHTML = h;
+        const d = `M${x1.toFixed(1)},${y1.toFixed(1)} C${mx.toFixed(1)},${y1.toFixed(1)} ${mx.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`, c = f.style.getPropertyValue("--c");
+        h += `<path data-fi="${fi}" style="--c:${c}" d="${d}"/>`;
+        // A data pulse runs from the file to the page; delays are spread so the map never pulses in step
+        fl += `<path class="fl" pathLength="100" data-fi="${fi}" style="--c:${c};--dl:${(-((n++ * 0.77) % 3.2)).toFixed(2)}s" d="${d}"/>`; }); });
+    svg.innerHTML = h + fl;
   }
   function light(fi) {
     map.classList.toggle("hl", fi != null);
@@ -57,22 +62,41 @@
   /* GRP Reports: the reading list */
   const reps = S.reports, maxW = Math.max(...reps.map((r) => r.words || 0));
   const lock = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  let ri = 0;
   $("srp-rp").innerHTML = `<p class="src-lead">Research reports written for the GRP. Each one is a reading of the evidence, not new evidence, and lists every source it used.</p>
     <div class="rl-scale" aria-hidden="true"><span>Length</span><span>${words(maxW)}</span></div>
     <ul class="rl">${reps.map((r) => { const c = r.topic ? `var(--t-${r.topic})` : "var(--accent)", href = r.slug ? `report.html#${r.slug}` : "";
-      return `<li style="--c:${c}"><div><span class="k">${esc(r.kind)}</span><h3>${href ? `<a href="${href}">${esc(r.title)}</a>` : esc(r.title)}</h3></div>
+      return `<li style="--c:${c};--i:${ri++}"><div><span class="k">${esc(r.kind)}</span><h3>${href ? `<a href="${href}">${esc(r.title)}</a>` : esc(r.title)}</h3></div>
         <div class="side"><span>${esc(r.label || day(r.date))}</span>${href ? `<a href="${href}">Read →</a>` : ""}</div>
         <p>${esc(r.line)}</p>
         <div class="len">${r.words ? `<span class="bar" style="--w:${(70 * r.words / maxW).toFixed(1)}%"></span><span>${words(r.words)}</span>` : `<span>Monthly</span>`}${
-          r.notes ? `<span class="dots" aria-hidden="true">${"<i></i>".repeat(r.notes)}</span><span>${notes(r.notes)}</span>` : ""}</div></li>`; }).join("")}</ul>
+          r.notes ? `<span class="dots" aria-hidden="true">${Array.from({ length: r.notes }, (_, j) => `<i style="--j:${j}"></i>`).join("")}</span><span>${notes(r.notes)}</span>` : ""}</div></li>`; }).join("")}</ul>
     ${S.held ? `<div class="rl-wait">${lock}<span>${S.held} more reports are waiting on editorial review and will appear here once approved.</span></div>` : ""}`;
 
   /* Tabs (counts, arrow keys, remembered in this browser) */
-  $("src-n-gh").textContent = nFiles; $("src-n-rp").textContent = reps.length;
-  if (typeof JOURNALS !== "undefined") $("src-n-jr").textContent = JOURNALS.length;
-  const tabs = [...box.querySelectorAll('[role="tab"]')];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const counts = { "src-n-gh": nFiles, "src-n-rp": reps.length, "src-n-jr": typeof JOURNALS !== "undefined" ? JOURNALS.length : 0 };
+  Object.entries(counts).forEach(([id, n]) => { $(id).textContent = n; });
+  let counted = false;
+  function countUp() {   // the three numbers count up the first time Resources is on screen
+    if (counted || still || box.offsetParent === null) return; counted = true;
+    const t0 = performance.now();
+    (function step(t) { const k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
+      Object.entries(counts).forEach(([id, n]) => { $(id).textContent = Math.round(n * e); });
+      if (k < 1) requestAnimationFrame(step); })(t0);
+  }
+  const tabs = [...box.querySelectorAll('[role="tab"]')], ind = box.querySelector(".src-ind"), net = box.querySelector(".res-net");
+  function slide(t) {   // the indicator glides under the open tab, in its colour
+    if (!ind || t.offsetParent === null) return;
+    ind.style.setProperty("--x", t.offsetLeft + "px"); ind.style.setProperty("--w", t.offsetWidth + "px"); ind.style.setProperty("--c", t.style.getPropertyValue("--c"));
+  }
+  function play(panel) {   // replay the cards' rise each time a tab opens
+    if (still) return; panel.classList.remove("play"); void panel.offsetWidth; panel.classList.add("play");
+  }
   function pick(t, focus) {
     tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !on; });
+    if (net) net.querySelectorAll("[data-t]").forEach((e) => e.classList.toggle("on", e.dataset.t === t.id));
+    slide(t); play($(t.getAttribute("aria-controls")));
     try { localStorage.setItem("grj:sources-tab", t.id); } catch (e) {}
     if (focus) t.focus();
     draw();
@@ -82,6 +106,47 @@
       else if (e.key === "Home" || e.key === "End") { e.preventDefault(); pick(tabs[e.key === "Home" ? 0 : tabs.length - 1], true); } }); });
   let saved = null; try { saved = localStorage.getItem("grj:sources-tab"); } catch (e) {}
   pick(tabs.find((t) => t.id === saved) || tabs[0]);
-  // The About rail shows one section at a time; redraw the lines when Sources comes into view
-  if (window.MutationObserver) new MutationObserver(draw).observe(box, { attributes: true, attributeFilter: ["class"] });
+  // The Toolkits rail shows one view at a time; when Resources comes into view, redraw the lines, place the indicator and count up
+  const shown = () => { const t = tabs.find((x) => x.getAttribute("aria-selected") === "true"); draw(); if (t) { slide(t); play($(t.getAttribute("aria-controls"))); } countUp(); };
+  if (window.MutationObserver) new MutationObserver(shown).observe(box, { attributes: true, attributeFilter: ["class"] });
+  if (window.ResizeObserver) new ResizeObserver(() => { const t = tabs.find((x) => x.getAttribute("aria-selected") === "true"); if (t) slide(t); }).observe(box.querySelector(".src-tabs"));
+  countUp();
+})();
+
+/* Journals: the open-access journal list, a page at a time */
+(function journalsTable() {
+  const $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const names = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
+  const country = (c) => { try { return (names && c && names.of(c)) || c; } catch (e) { return c; } };
+  if (typeof JOURNALS === "undefined" || !$("j-body")) return;
+  const PAGE = 15, pages = Math.ceil(JOURNALS.length / PAGE);
+  let cur = 1;
+  $("journals-updated").textContent = JOURNALS_UPDATED;
+  function pager() {
+    const keep = [...new Set([1, pages, cur - 1, cur, cur + 1])].filter((p) => p >= 1 && p <= pages).sort((a, b) => a - b);
+    let html = `<button type="button" data-p="prev" ${cur === 1 ? "disabled" : ""} aria-label="Previous page">Previous</button>`;
+    keep.forEach((p, i) => {
+      if (i > 0 && p - keep[i - 1] > 1) html += `<span class="gap" aria-hidden="true">…</span>`;
+      html += `<button type="button" data-p="${p}" ${p === cur ? 'aria-current="page"' : ""} aria-label="Page ${p}">${p}</button>`;
+    });
+    html += `<button type="button" data-p="next" ${cur === pages ? "disabled" : ""} aria-label="Next page">Next</button>`;
+    $("j-pager").innerHTML = html;
+  }
+  function paint() {
+    const from = (cur - 1) * PAGE, rows = JOURNALS.slice(from, from + PAGE);
+    $("j-body").innerHTML = rows.map(([t, p, fee, u, c], i) =>
+      `<tr style="--i:${i}"><td>${u ? `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>` : esc(t)}</td><td>${esc(p)}</td><td>${esc(country(c))}</td><td class="fee ${fee ? "yes" : "no"}">${fee ? "Fee" : "No fee"}</td></tr>`).join("");
+    $("j-count").textContent = `${from + 1}–${from + rows.length} of ${JOURNALS.length} journals`;
+    pager();
+  }
+  $("j-pager").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-p]"); if (!b || b.disabled) return;
+    const p = b.dataset.p;
+    cur = p === "prev" ? cur - 1 : p === "next" ? cur + 1 : +p;
+    paint();
+    $("j-count").focus({ preventScroll: true });
+    $("j-count").scrollIntoView({ block: "start" });
+  });
+  paint();
 })();

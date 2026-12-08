@@ -119,7 +119,7 @@ section { scroll-margin-top: calc(var(--nav-h) + 16px); }
 
 <main id="main">
   <div class="wrap">
-  <header class="lid lid-photo" style="--lid-img:url(photos/reviews-header.jpg);--lid-pos:66%" aria-labelledby="h-reviews"><div class="tt"><div class="bar"></div><div class="eb">Virtual Chats</div><h1 id="h-reviews">Peer <span class="spectrum">Reviews</span></h1></div></header>
+  <header class="lid lid-photo" style="--lid-img:url(photos/reviews-header.jpg);--lid-pos:66%" aria-labelledby="h-reviews"><div class="tt"><div class="bar"></div><div class="eb">Join the GRP</div><h1 id="h-reviews">Peer <span class="spectrum">Reviews</span></h1></div></header>
     <div class="frame">
       <aside class="rail" id="peers" aria-labelledby="h-peers">
         <h2 id="h-peers">The Peers</h2>
@@ -213,14 +213,14 @@ const SESSIONS = [
   const n = months[0];
   document.getElementById("next-card").innerHTML = `${tile(n)}
     <div>
-      <p class="kicker">${long(n.first)} · Peer Review</p>
+      <p class="kicker">${long(n.first)} · GRP Review</p>
       <h3 class="${n.study ? "" : "tba"}">${n.study ? study(n) : "Study to be announced"}</h3>
       <ul class="meta">
         <li>${ic.cal}${when(n)}</li>
         <li>${ic.vid}Video meeting</li>
         <li>${ic.clk}60 minutes</li>
       </ul>
-      <p class="tip-row"><span class="soon">Invitations open soon</span><span>The meeting link goes to everyone who signs up.</span></p>
+      <p class="tip-row"><span class="soon">Join the GRP: free sign-up opens soon</span><span>The meeting link goes to every member.</span></p>
     </div>`;
 
   // The months after the next one; the next session already has its own card above
