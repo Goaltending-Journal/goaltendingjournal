@@ -3,6 +3,7 @@
    GitHub keeps the Source Map Goldy picked (C, 2026-11-29): data files wired to the pages they feed, now with data pulses flowing along the lines.
    Drawn by sources-view.js from sources-data.js and journals-data.js. */
 #resources{--gold:#c9a45c;display:grid;gap:20px;min-width:0}
+.bviews.js>#resources:not(.on){display:none}   /* the id rule above outranks the rail's .bv hide rule, so hide it again here */
 .res-head{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;align-items:center}
 .res-head small{font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--fog)}
 .res-head h2{margin:6px 0 10px;font:600 34px/1 var(--display)}
