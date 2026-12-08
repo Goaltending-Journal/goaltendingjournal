@@ -11,6 +11,13 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.32.0 · 7 December 2026
+Resources joins the Toolkits, and a cleaner About page.
+- **Resources:** the Sources view moved from About to the Toolkits page as Resources: the GitHub Source Map, the open-access journals and the GRP research reports, now with count-up numbers and flowing data lines.
+- **Homepage:** a larger GRP mark and Enter button, every link in the final section works, the Oracles tile shows all four Oracles side by side, and the Toolkits tile has a new photo.
+- **Join the GRP:** Peer Reviews and the Conference now invite you to join the GRP, with free sign-up coming soon.
+- **About:** one new Mission statement, new camp photos framed for each part, the seed mark in the header, and Coaching Design now sits in The Loop.
+
 ## v0.31.0 · 7 December 2026
 A refreshed homepage and a tidier Oracles side rail.
 - **Homepage:** the G, R and P of The Goaltending Research Project now glow in the GRP gold, with gold accents and gentle motion across the page. A new photo of a goalie wearing vision-training goggles leads the page. The title no longer gets cut off, and "Skip intro" is gone.
