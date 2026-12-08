@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-08",
  "season": "2026-27",
- "nhlAsOf": "2026-12-07",
- "nstAsOf": "2026-12-07",
+ "nhlAsOf": "2026-12-08",
+ "nstAsOf": "2026-12-08",
  "goalies": 81,
- "matched": 47,
+ "matched": 50,
  "minor": [
   {
    "name": "Alex Nedeljkovic",
@@ -24,14 +24,14 @@
    "name": "Andrei Vasilevskiy",
    "team": "TBL",
    "nhl": {
-    "gp": 21,
-    "sa": 502,
-    "ga": 51
+    "gp": 22,
+    "sa": 523,
+    "ga": 53
    },
    "nst": {
-    "gp": 21,
-    "sa": 503,
-    "ga": 51
+    "gp": 22,
+    "sa": 524,
+    "ga": 53
    }
   },
   {
@@ -156,7 +156,7 @@
    },
    "nst": {
     "gp": 19,
-    "sa": 485,
+    "sa": 484,
     "ga": 49
    }
   },
@@ -189,31 +189,17 @@
    }
   },
   {
-   "name": "Jakub Dobes",
-   "team": "MTL",
-   "nhl": {
-    "gp": 12,
-    "sa": 295,
-    "ga": 41
-   },
-   "nst": {
-    "gp": 12,
-    "sa": 296,
-    "ga": 41
-   }
-  },
-  {
    "name": "Jet Greaves",
    "team": "CBJ",
    "nhl": {
-    "gp": 13,
-    "sa": 328,
-    "ga": 37
+    "gp": 14,
+    "sa": 364,
+    "ga": 39
    },
    "nst": {
-    "gp": 13,
-    "sa": 326,
-    "ga": 37
+    "gp": 14,
+    "sa": 363,
+    "ga": 39
    }
   },
   {
@@ -262,14 +248,14 @@
    "name": "Joonas Korpisalo",
    "team": "NYR",
    "nhl": {
-    "gp": 7,
-    "sa": 216,
-    "ga": 19
+    "gp": 8,
+    "sa": 246,
+    "ga": 26
    },
    "nst": {
-    "gp": 7,
-    "sa": 217,
-    "ga": 19
+    "gp": 8,
+    "sa": 247,
+    "ga": 26
    }
   },
   {
@@ -318,28 +304,14 @@
    "name": "Logan Thompson",
    "team": "WSH",
    "nhl": {
-    "gp": 20,
-    "sa": 507,
-    "ga": 58
+    "gp": 21,
+    "sa": 526,
+    "ga": 60
    },
    "nst": {
-    "gp": 20,
-    "sa": 508,
-    "ga": 58
-   }
-  },
-  {
-   "name": "Lukas Dostal",
-   "team": "ANA",
-   "nhl": {
-    "gp": 17,
-    "sa": 402,
-    "ga": 59
-   },
-   "nst": {
-    "gp": 17,
-    "sa": 401,
-    "ga": 59
+    "gp": 21,
+    "sa": 527,
+    "ga": 60
    }
   },
   {
@@ -424,20 +396,6 @@
     "gp": 12,
     "sa": 357,
     "ga": 39
-   }
-  },
-  {
-   "name": "Spencer Knight",
-   "team": "CHI",
-   "nhl": {
-    "gp": 24,
-    "sa": 704,
-    "ga": 76
-   },
-   "nst": {
-    "gp": 24,
-    "sa": 703,
-    "ga": 76
    }
   },
   {
