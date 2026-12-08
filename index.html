@@ -40,9 +40,7 @@ a{color:inherit;text-decoration:none}
 .brand{font-family:var(--d);font-size:19px;letter-spacing:.02em}
 .brand b{color:var(--jade);font-weight:400}
 .top nav{display:flex;align-items:center;gap:22px}
-.top nav a.skip{font-family:var(--m);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
-.top nav a.skip:hover{color:var(--ink)}
-@media (max-width:480px){.top nav a.skip{display:none}}   /* phones: the bigger logo met "Skip intro"; Enter the GRP goes to the same page */
+/* no "Skip intro": both top links went to Toolkits (Goldy, 2026-12-08) */
 .go{display:inline-flex;align-items:stretch;font-family:var(--m);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 .go span{background:var(--jade);color:#0d1211;padding:10px 14px}
 .go i{font-style:normal;background:var(--jade);color:#0d1211;padding:10px 12px;margin-left:2px;transition:transform .25s}
@@ -73,6 +71,7 @@ a{color:inherit;text-decoration:none}
 .hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
 .hero h1 .ln:nth-child(2)>span{animation-delay:.08s}
 .hero h1 .ln:nth-child(3)>span{animation-delay:.16s}
+.hero h1 .ln:nth-child(4)>span{animation-delay:.24s}   /* "The" on its own line so G, R and P always line up on the left (Goldy, 2026-12-08) */
 .hero h1 em{font-style:normal}   /* no coloured word: only the gold G, R and P stand out (Goldy, 2026-12-07) */
 @keyframes rise{to{transform:none}}
 .hero-foot{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;border-top:1px solid var(--line);padding-top:24px}
@@ -161,8 +160,8 @@ a{color:inherit;text-decoration:none}
 /* G, R and P light up in gold, one after another, then keep a slow breathing glow (Goldy, 2026-12-07: "make the G, R, and P in the main title have the glowing effect") */
 /* gold G, R and P with a very light, slow pulsing glow, like the dot above (Goldy, 2026-12-08: "really heavy, needs to be reduced") */
 .hero h1 .ini{font-weight:inherit;color:var(--gold);animation:breathe 3.6s ease-in-out infinite}
-.hero h1 .ln:nth-child(2) .ini{animation-delay:.4s}
-.hero h1 .ln:nth-child(3) .ini{animation-delay:.8s}
+.hero h1 .ln:nth-child(3) .ini{animation-delay:.4s}
+.hero h1 .ln:nth-child(4) .ini{animation-delay:.8s}
 @keyframes breathe{0%,100%{text-shadow:0 0 0 rgba(201,164,92,0)}50%{text-shadow:0 0 .1em rgba(201,164,92,.35)}}
 /* more gold light (Goldy, 2026-12-07): a spark runs along the hero rule, the Enter buttons catch a shine, the active rail dot glows, the big GRP outline lights up gold letter by letter */
 .hero-foot{position:relative}
@@ -199,7 +198,6 @@ a{color:inherit;text-decoration:none}
 <header class="top">
   <a class="brand grp-brand" href="index.html"><svg class="grp-disc" viewBox="0 0 96 96" aria-hidden="true"><g><circle cx="48.00" cy="48.00" r="41.36" fill="none" stroke="currentColor" stroke-width="3.29"/><circle cx="44.81" cy="50.92" r="1.52"/><circle cx="48.53" cy="41.91" r="1.55"/><circle cx="52.56" cy="53.94" r="1.57"/><circle cx="39.48" cy="46.49" r="1.59"/><circle cx="56.16" cy="42.81" r="1.61"/><circle cx="45.25" cy="58.23" r="1.63"/><circle cx="42.73" cy="37.85" r="1.65"/><circle cx="59.49" cy="52.20" r="1.67"/><circle cx="36.01" cy="52.95" r="1.69"/><circle cx="53.80" cy="35.62" r="1.71"/><circle cx="52.29" cy="61.68" r="1.73"/><circle cx="35.04" cy="40.49" r="1.75"/><circle cx="63.23" cy="44.65" r="1.77"/><circle cx="38.70" cy="61.24" r="1.79"/><circle cx="45.85" cy="31.39" r="1.81"/><circle cx="61.23" cy="59.15" r="1.83"/><circle cx="30.19" cy="48.74" r="1.86"/><circle cx="61.00" cy="35.06" r="1.88"/><circle cx="47.13" cy="66.83" r="1.90"/><circle cx="35.61" cy="33.15" r="1.92"/><circle cx="67.64" cy="50.64" r="1.94"/><circle cx="31.35" cy="59.58" r="1.96"/><circle cx="52.55" cy="27.77" r="1.98"/><circle cx="58.53" cy="66.38" r="2.00"/><circle cx="27.40" cy="41.43" r="2.02"/><circle cx="68.01" cy="38.75" r="2.04"/><circle cx="39.33" cy="68.73" r="2.06"/><circle cx="40.25" cy="26.47" r="2.08"/><circle cx="68.61" cy="58.83" r="2.10"/><circle cx="25.10" cy="54.04" r="2.12"/><circle cx="61.02" cy="27.75" r="2.15"/><circle cx="52.15" cy="72.11" r="2.17"/><circle cx="28.36" cy="32.79" r="2.19"/><circle cx="73.13" cy="45.92" r="2.21"/><circle cx="30.63" cy="66.78" r="2.23"/><circle cx="48.12" cy="22.06" r="2.25"/><circle cx="65.67" cy="67.48" r="2.27"/><circle cx="21.46" cy="45.54" r="2.29"/><circle cx="69.51" cy="31.67" r="2.31"/><circle cx="43.11" cy="74.91" r="2.33"/><circle cx="33.25" cy="24.57" r="2.35"/><circle cx="75.03" cy="55.40" r="2.37"/><circle cx="22.78" cy="60.95" r="2.39"/><circle cx="57.97" cy="21.11" r="2.41"/><circle cx="58.94" cy="74.86" r="2.43"/><circle cx="21.50" cy="35.44" r="2.46"/><circle cx="76.33" cy="39.26" r="2.48"/><circle cx="32.86" cy="73.85" r="2.50"/><circle cx="41.64" cy="18.41" r="2.52"/><circle cx="72.93" cy="65.70" r="2.54"/><circle cx="17.36" cy="51.82" r="2.56"/><circle cx="68.21" cy="24.25" r="2.58"/><circle cx="49.15" cy="79.46" r="2.60"/><circle cx="25.69" cy="25.37" r="2.62"/><circle cx="80.03" cy="49.63" r="2.64"/><circle cx="23.06" cy="68.62" r="2.66"/><circle cx="52.51" cy="15.67" r="2.68"/><circle cx="66.68" cy="75.12" r="2.70"/><circle cx="15.63" cy="40.56" r="2.72"/><circle cx="77.14" cy="31.48" r="2.74"/><circle cx="37.59" cy="80.13" r="2.77"/><circle cx="33.86" cy="17.03" r="2.79"/><circle cx="79.60" cy="61.40" r="2.81"/><circle cx="15.40" cy="59.56" r="2.83"/><circle cx="64.36" cy="17.22" r="2.85"/><circle cx="56.80" cy="82.01" r="2.87"/><circle cx="18.32" cy="28.72" r="2.89"/><circle cx="83.17" cy="42.12" r="2.91"/><circle cx="25.88" cy="76.29" r="2.93"/></g></svg><span class="grp-word" aria-hidden="true">GRP</span><span class="grp-sr">The Goaltending Research Project</span></a>
   <nav>
-    <a class="skip" href="briefs.html">Skip intro</a>
     <a class="go" href="briefs.html"><span>Enter the GRP</span><i>→</i></a>
   </nav>
 </header>
@@ -216,7 +214,8 @@ a{color:inherit;text-decoration:none}
   <div class="mono dot glow">Open-source · Ice hockey goaltending</div>
   <div class="hero-mid">
   <h1>
-    <span class="ln"><span>The <em><b class="ini">G</b>oaltending</em></span></span>
+    <span class="ln"><span>The</span></span>
+    <span class="ln"><span><b class="ini">G</b>oaltending</span></span>
     <span class="ln"><span><b class="ini">R</b>esearch</span></span>
     <span class="ln"><span><b class="ini">P</b>roject</span></span>
   </h1>
