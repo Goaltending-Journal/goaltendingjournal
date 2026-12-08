@@ -83,7 +83,9 @@
   }
   // Search words from the rail (title, authors, journal, year); a work is lit when it matches the search and the picked themes
   let q = [];
-  const hay = items.map((w) => [w.t, w.a, w.j, w.y, (w.by || []).join(" ")].filter(Boolean).join(" ").toLowerCase());
+  // Every author (au, the full list from learning-data.js, when present), accents and case ignored (Goldy, 2026-12-08)
+  const fold = (t) => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ß/g, "ss").replace(/[‐‑–—]/g, "-");
+  const hay = items.map((w) => fold([w.t, Array.isArray(w.au) ? w.au.join(" ") : w.au, w.a, w.j, w.y, (w.by || []).join(" ")].filter(Boolean).join(" ")));
   const keepIt = (i) => (!only.size || items[i].th.some((k) => only.has(k))) && q.every((x) => hay[i].includes(x));
   const lit = (i) => (!hot || items[i].th.includes(hot)) && keepIt(i);
   const depth = (z) => 0.25 + 0.75 * (1 - z) / 2;
@@ -187,7 +189,7 @@
   key.addEventListener("pointerleave", () => { hot = null; key.querySelectorAll("li").forEach((x) => x.classList.remove("hot")); redraw(); });
   // The search box and Clear filters are the page rail's own (#q, #reset on research.html; #lo-q, #lo-reset where the page has them)
   const qEl = $("lo-q") || $("q"), resetEl = $("lo-reset") || $("reset");
-  if (qEl) qEl.addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean); filtersChanged(); });
+  if (qEl) qEl.addEventListener("input", (e) => { q = fold(e.target.value.trim()).split(/\s+/).filter(Boolean); filtersChanged(); });
   if (resetEl) resetEl.addEventListener("click", () => { only.clear(); q = []; if (qEl) qEl.value = ""; key.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", "false")); filtersChanged(); });
 
   // The works list under the globe, in its own panel like the Oracles page's study table

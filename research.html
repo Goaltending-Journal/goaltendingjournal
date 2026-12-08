@@ -664,7 +664,7 @@ function matches(r) {
   return true;
 }
 /* Search: every author (au, the full list), not just the first; accents and case ignored (Lötscher = lotscher) */
-const norm = (t) => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const norm = (t) => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ß/g, "ss").replace(/[‐‑–—]/g, "-");
 const authorsOf = (r) => Array.isArray(r.au) ? r.au.join(", ") : (r.au || r.a || "");
 const HAY = new WeakMap();
 function hayOf(r, where) {
