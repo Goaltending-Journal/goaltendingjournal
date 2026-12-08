@@ -203,10 +203,17 @@ td.fee.no { color: var(--muted); }
 .aviews .head { text-align: left; }
 .aviews .head p { margin-left: 0; }
 /* How We Work parts (Goldy, 2026-12-07): a drifting GGR photo band opens each part; cards rise in as they scroll into view */
+/* About header (Goldy, 2026-12-08): the GGR camp photo, with the homepage seed mark glowing gold on the right */
+.lid .lid-seed { position: absolute; z-index: 1; right: clamp(20px, 3vw, 34px); top: 50%; width: 96px; height: 96px; margin-top: -48px; color: #c9a45c; overflow: visible; filter: drop-shadow(0 0 10px rgba(201,164,92,.5)); animation: seed-breathe 5s ease-in-out infinite; }
+.lid .lid-seed g { fill: currentColor; transform-origin: 48px 48px; animation: grp-disc-spin 90s linear infinite; }
+@keyframes seed-breathe { 50% { filter: drop-shadow(0 0 18px rgba(201,164,92,.75)); } }
+@media (max-width: 640px) { .lid .lid-seed { width: 64px; height: 64px; margin-top: -32px; right: 16px; } }
+@media (prefers-reduced-motion: reduce) { .lid .lid-seed, .lid .lid-seed g { animation: none; } }
+/* The photo bands are cut close to the band.s shape (1800 x 562, about 3.2 to 1), so what was framed is what shows */
 .hw-part { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .hw-part + .hw-part { margin-top: 44px; }
 .pban { position: relative; margin: 0 0 22px; height: clamp(150px, 17vw, 210px); border-radius: 12px; overflow: hidden; background: #0d1211; isolation: isolate; }
-.pban .ph { position: absolute; inset: -6%; background: var(--img) center / cover; animation: pb-drift 28s ease-in-out infinite alternate; }
+.pban .ph { position: absolute; inset: -3%; background: var(--img) center / cover; animation: pb-drift 28s ease-in-out infinite alternate; }
 .hw-part:nth-child(odd) .pban .ph { animation-direction: alternate-reverse; }
 .pban::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(13,18,17,.92) 0%, rgba(13,18,17,.55) 45%, rgba(13,18,17,.05) 100%); }
 .pban::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; z-index: 2; background: linear-gradient(90deg, transparent, #c0d4d0 45%, #c9a45c 55%, transparent) no-repeat; background-size: 40% 100%; animation: pb-sweep 6s ease-in-out infinite; }
@@ -215,7 +222,7 @@ td.fee.no { color: var(--muted); }
 .pban small { display: block; font: 500 11px var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: #a4c7c1; margin-bottom: 6px; }
 .pban h3 { margin: 0; font: 600 clamp(26px, 3vw, 34px)/1 var(--display); letter-spacing: 0.02em; color: #e9f0ee; }
 .part-lead { margin: -6px 0 18px; font: 14.5px/1.55 var(--sans); color: var(--muted); }
-@keyframes pb-drift { from { transform: scale(1.02) translate(-2%, 1%); } to { transform: scale(1.1) translate(2%, -1%); } }
+@keyframes pb-drift { from { transform: scale(1.01) translate(-1%, .5%); } to { transform: scale(1.05) translate(1%, -.5%); } }
 @keyframes pb-sweep { 0% { background-position: -60% 0; } 60%, 100% { background-position: 160% 0; } }
 .aviews.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s; transition-delay: var(--d, 0s); }
 .aviews.js .rv.in { opacity: 1; transform: none; }
@@ -283,7 +290,7 @@ td.fee.no { color: var(--muted); }
 
 <main id="main">
   <div class="wrap">
-  <header class="lid lid-photo" style="--lid-img:url(photos/about-header.jpg);--lid-pos:60%" aria-labelledby="h-about"><div class="tt"><div class="bar"></div><div class="eb">Who we are</div><h1 id="h-about">About the <span class="spectrum">GRP</span></h1></div></header>
+  <header class="lid lid-photo" style="--lid-img:url(photos/about-header.jpg);--lid-pos:50%" aria-labelledby="h-about"><div class="tt"><div class="bar"></div><div class="eb">Who we are</div><h1 id="h-about">About the <span class="spectrum">GRP</span></h1></div><svg class="lid-seed" viewBox="0 0 96 96" aria-hidden="true"><g><circle cx="48.00" cy="48.00" r="41.36" fill="none" stroke="currentColor" stroke-width="3.29"/><circle cx="44.81" cy="50.92" r="1.52"/><circle cx="48.53" cy="41.91" r="1.55"/><circle cx="52.56" cy="53.94" r="1.57"/><circle cx="39.48" cy="46.49" r="1.59"/><circle cx="56.16" cy="42.81" r="1.61"/><circle cx="45.25" cy="58.23" r="1.63"/><circle cx="42.73" cy="37.85" r="1.65"/><circle cx="59.49" cy="52.20" r="1.67"/><circle cx="36.01" cy="52.95" r="1.69"/><circle cx="53.80" cy="35.62" r="1.71"/><circle cx="52.29" cy="61.68" r="1.73"/><circle cx="35.04" cy="40.49" r="1.75"/><circle cx="63.23" cy="44.65" r="1.77"/><circle cx="38.70" cy="61.24" r="1.79"/><circle cx="45.85" cy="31.39" r="1.81"/><circle cx="61.23" cy="59.15" r="1.83"/><circle cx="30.19" cy="48.74" r="1.86"/><circle cx="61.00" cy="35.06" r="1.88"/><circle cx="47.13" cy="66.83" r="1.90"/><circle cx="35.61" cy="33.15" r="1.92"/><circle cx="67.64" cy="50.64" r="1.94"/><circle cx="31.35" cy="59.58" r="1.96"/><circle cx="52.55" cy="27.77" r="1.98"/><circle cx="58.53" cy="66.38" r="2.00"/><circle cx="27.40" cy="41.43" r="2.02"/><circle cx="68.01" cy="38.75" r="2.04"/><circle cx="39.33" cy="68.73" r="2.06"/><circle cx="40.25" cy="26.47" r="2.08"/><circle cx="68.61" cy="58.83" r="2.10"/><circle cx="25.10" cy="54.04" r="2.12"/><circle cx="61.02" cy="27.75" r="2.15"/><circle cx="52.15" cy="72.11" r="2.17"/><circle cx="28.36" cy="32.79" r="2.19"/><circle cx="73.13" cy="45.92" r="2.21"/><circle cx="30.63" cy="66.78" r="2.23"/><circle cx="48.12" cy="22.06" r="2.25"/><circle cx="65.67" cy="67.48" r="2.27"/><circle cx="21.46" cy="45.54" r="2.29"/><circle cx="69.51" cy="31.67" r="2.31"/><circle cx="43.11" cy="74.91" r="2.33"/><circle cx="33.25" cy="24.57" r="2.35"/><circle cx="75.03" cy="55.40" r="2.37"/><circle cx="22.78" cy="60.95" r="2.39"/><circle cx="57.97" cy="21.11" r="2.41"/><circle cx="58.94" cy="74.86" r="2.43"/><circle cx="21.50" cy="35.44" r="2.46"/><circle cx="76.33" cy="39.26" r="2.48"/><circle cx="32.86" cy="73.85" r="2.50"/><circle cx="41.64" cy="18.41" r="2.52"/><circle cx="72.93" cy="65.70" r="2.54"/><circle cx="17.36" cy="51.82" r="2.56"/><circle cx="68.21" cy="24.25" r="2.58"/><circle cx="49.15" cy="79.46" r="2.60"/><circle cx="25.69" cy="25.37" r="2.62"/><circle cx="80.03" cy="49.63" r="2.64"/><circle cx="23.06" cy="68.62" r="2.66"/><circle cx="52.51" cy="15.67" r="2.68"/><circle cx="66.68" cy="75.12" r="2.70"/><circle cx="15.63" cy="40.56" r="2.72"/><circle cx="77.14" cy="31.48" r="2.74"/><circle cx="37.59" cy="80.13" r="2.77"/><circle cx="33.86" cy="17.03" r="2.79"/><circle cx="79.60" cy="61.40" r="2.81"/><circle cx="15.40" cy="59.56" r="2.83"/><circle cx="64.36" cy="17.22" r="2.85"/><circle cx="56.80" cy="82.01" r="2.87"/><circle cx="18.32" cy="28.72" r="2.89"/><circle cx="83.17" cy="42.12" r="2.91"/><circle cx="25.88" cy="76.29" r="2.93"/></g></svg></header>
     <div class="aframe">
     <aside class="arail" aria-label="About views"><nav aria-label="About views"><h5>Views</h5><ul class="views" id="views">
       <li><button type="button" data-v="how-it-works"><i></i>How We Work</button></li>
@@ -295,15 +302,13 @@ td.fee.no { color: var(--muted); }
     <div class="aviews" id="aviews">
     <!-- How We Work (Goldy, 2026-12-07): Mission, the learning design model and Features, once three views, in one, with GGR flavor photos -->
     <section class="sec" id="how-it-works" aria-labelledby="h-how">
-      <div class="head" style="--c: var(--jade-a)"><small>Who we are</small><h2 id="h-how">How We Work</h2>
+      <div class="head" style="--c: var(--jade-a)"><h2 id="h-how">How We Work</h2>
         <p>Why the GRP exists, how the research moves through it, and everything it offers.</p></div>
     <div class="hw-part" id="mission" aria-labelledby="h-mission">
       <figure class="pban rv" style="--img: url(photos/about/why.jpg)"><div class="ph" aria-hidden="true"></div>
         <figcaption><span class="pn-n">01</span><div><small>Why we exist</small><h3 id="h-mission">Mission</h3></div></figcaption></figure>
       <div class="cards" style="--n: 1">
-        <div class="card says rv" style="--c: var(--jade-a)"><small>The Mission</small><p>The GRP is an open-sourced sports journal dedicated to bridging the gap between ice hockey goaltending research and the general public.</p></div>
-        <div class="card says rv" style="--c: var(--jade-a)" id="vision"><small>The Vision</small><p>To build a professional sports journal that is dedicated to supporting the researchers and the goalie coaching community at large.</p></div>
-        <div class="card says rv" style="--c: var(--jade-a)" id="promise"><small>The Promise</small><p>To provide a free and accurate resource that continually refines its knowledge base in order to support learning, sharing, and creativity in the goaltending community.</p></div>
+        <div class="card says rv" style="--c: var(--jade-a)" id="vision"><p>The GRP is dedicated to supporting evidence-based research in ice hockey goaltending. We accomplish this by hosting an open-source education platform that continually refines its knowledge base and offers goalie coaches and hockey teams practical ways to apply relevant research.</p></div>
       </div>
     </div>
     <div class="hw-part" id="model" aria-labelledby="h-model">
@@ -338,19 +343,6 @@ td.fee.no { color: var(--muted); }
           <li><span class="ic"><span class="orb" style="--c: var(--t-vis)"></span></span><div><b>Peer Reviews</b><p>Monthly sessions invite coaches and researchers to discuss the work. What we learn flows back into the Oracle.</p></div></li>
         </ol>
       </div>
-    </div>
-    <div class="hw-part" id="features" aria-labelledby="h-features">
-      <figure class="pban rv" style="--img: url(photos/about/inside.jpg)"><div class="ph" aria-hidden="true"></div>
-        <figcaption><span class="pn-n">03</span><div><small>What's inside</small><h3 id="h-features">Features</h3></div></figcaption></figure>
-      <p class="part-lead">Everything the GRP offers, from the research itself to the tools built on it.</p>
-      <div class="cards feat" style="--n: 2">
-        <a class="card rv wide" href="research.html" style="--c: var(--jade-a)"><b>Research Oracles</b><small>Living databases</small><p>Four connected views of ice hockey goaltending research, each a card on the Oracles page.</p>
-          <ul class="ors"><li><b>Master</b> Every study in one globe, coloured by the nine research topics.</li><li><b>Evidence</b> Peer-reviewed journal articles and examined graduate theses on goaltending.</li><li><b>Researchers</b> The researchers behind the studies, and how their work connects.</li><li><b>Coaching</b> Skill acquisition, ecological dynamics and practice design from across sport, labelled by type.</li></ul></a>
-        <a class="card rv" href="briefs.html" style="--c: var(--jade-a)"><b>Coaching Toolkits</b><small>For coaches</small><p>Easy-to-digest research breakdowns that turn theory, academia, and statistics into practice design ideas for coaches.</p></a>
-        <a class="card rv" href="reviews.html" style="--c: var(--jade-a)"><b>Peer Reviews</b><small>Monthly</small><p>We invite dedicated goalie coaches to join our monthly Peer Review sessions, which help build our network of evidence-based coaches and designers.</p></a>
-        <a class="card rv" href="conference.html" style="--c: var(--jade-a)"><b>Conferences</b><small>Virtual</small><p>Our virtual conferences not only offer deep insight into goaltending research, but support the researchers themselves.</p></a>
-        <a class="card rv" href="goalies.html" style="--c: var(--jade-a)"><b>NHL Goalie DataViz</b><small>Official NHL data</small><p>Explore, play with, and dig into official NHL data specific to goaltending performance. Data from the NHL and Natural Stat Trick.</p></a>
-      </div>
       <div class="head sub" id="coaching-design" style="--c: var(--jade-a)"><small>Learning design methods</small><h3 class="h-sub">Coaching Design</h3></div>
     <section class="xl" id="extreme-learning" aria-labelledby="h-xl">
       <svg id="xl-svg" viewBox="0 0 380 282" role="group" aria-label="Seven hexagons, one for each factor of an innovation culture, lighting in turn from the factors that catalyze to those that enable and sustain, with a dashed line feeding back to the start">
@@ -367,6 +359,19 @@ td.fee.no { color: var(--muted); }
         <p class="cite">Goldman J, Stephens J. Extreme Learning: Designing a 21st Century Coaching Education Program through a Culture of Innovation. Unpublished proposal, 2018. Diagram redrawn by the GRP. <a href="papers/goldman-stephens-2018-extreme-learning.pdf" target="_blank" rel="noopener">Read the proposal (PDF) ↗</a></p>
       </div>
     </section>
+    </div>
+    <div class="hw-part" id="features" aria-labelledby="h-features">
+      <figure class="pban rv" style="--img: url(photos/about/inside.jpg)"><div class="ph" aria-hidden="true"></div>
+        <figcaption><span class="pn-n">03</span><div><small>What's inside</small><h3 id="h-features">Features</h3></div></figcaption></figure>
+      <p class="part-lead">Everything the GRP offers, from the research itself to the tools built on it.</p>
+      <div class="cards feat" style="--n: 2">
+        <a class="card rv wide" href="research.html" style="--c: var(--jade-a)"><b>Research Oracles</b><small>Living databases</small><p>Four connected views of ice hockey goaltending research, each a card on the Oracles page.</p>
+          <ul class="ors"><li><b>Master</b> Every study in one globe, coloured by the nine research topics.</li><li><b>Evidence</b> Peer-reviewed journal articles and examined graduate theses on goaltending.</li><li><b>Researchers</b> The researchers behind the studies, and how their work connects.</li><li><b>Coaching</b> Skill acquisition, ecological dynamics and practice design from across sport, labelled by type.</li></ul></a>
+        <a class="card rv" href="briefs.html" style="--c: var(--jade-a)"><b>Coaching Toolkits</b><small>For coaches</small><p>Easy-to-digest research breakdowns that turn theory, academia, and statistics into practice design ideas for coaches.</p></a>
+        <a class="card rv" href="reviews.html" style="--c: var(--jade-a)"><b>Peer Reviews</b><small>Monthly</small><p>We invite dedicated goalie coaches to join our monthly Peer Review sessions, which help build our network of evidence-based coaches and designers.</p></a>
+        <a class="card rv" href="conference.html" style="--c: var(--jade-a)"><b>Conferences</b><small>Virtual</small><p>Our virtual conferences not only offer deep insight into goaltending research, but support the researchers themselves.</p></a>
+        <a class="card rv" href="goalies.html" style="--c: var(--jade-a)"><b>NHL Goalie DataViz</b><small>Official NHL data</small><p>Explore, play with, and dig into official NHL data specific to goaltending performance. Data from the NHL and Natural Stat Trick.</p></a>
+      </div>
     </div>
     </section>
 
