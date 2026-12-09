@@ -11,6 +11,13 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.33.0 · 9 December 2026
+GRP Workshops, renamed Toolkits and a new About page.
+- **GRP Workshops:** Peer Reviews are now GRP Workshops, a monthly virtual design sprint. Coaches work in small groups on one area of practice, a featured researcher shares their work, and Justin Goldman moderates. Old Reviews links still work.
+- **Toolkits:** Monthly Brief is now Monthly Briefs, Featured Study is now Study Reviews and Resources is now the Knowledge Base. Research 101 opens first.
+- **About:** the GRP Primer moved here and opens first, followed by Mission & Purpose and a new Why Open Source? view with The Loop and Coaching Design. Features is gone, since the Primer covers it, and a new Sign Up view explains the free membership coming soon.
+- **Study Database:** search now covers every author of a study, with a Search in choice, a Years range and accent-free matching.
+
 ## v0.32.0 · 7 December 2026
 Resources joins the Toolkits, and a cleaner About page.
 - **Resources:** the Sources view moved from About to the Toolkits page as Resources: the GitHub Source Map, the open-access journals and the GRP research reports, now with count-up numbers and flowing data lines.
