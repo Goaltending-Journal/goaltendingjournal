@@ -224,8 +224,6 @@ td.fee.no { color: var(--muted); }
 .primer-full img{width:100%;max-width:400px;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .primer-full:hover img{transform:rotate(-2deg) scale(1.03)}
 @media (prefers-reduced-motion:reduce){.primer-full img{transition:none}}
-/* Sign Up view (Goldy, 2026-12-09): basic details only until sign-up opens; no form */
-.soon { display: inline-flex; white-space: nowrap; font: 600 14px var(--sans); color: var(--muted); padding: 9px 16px; border-radius: 999px; border: 1px dashed var(--field-line); }
 .hw-part { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .hw-part + .hw-part { margin-top: 44px; }
 .pban { position: relative; margin: 0 0 22px; height: clamp(150px, 17vw, 210px); border-radius: 12px; overflow: hidden; background: #0d1211; isolation: isolate; }
@@ -311,12 +309,10 @@ td.fee.no { color: var(--muted); }
     <aside class="arail" aria-label="About views"><nav aria-label="About views"><h5>Views</h5><ul class="views" id="views">
       <li><button type="button" data-v="primer"><i></i>GRP Primer</button></li>
       <li><button type="button" data-v="purpose"><i></i>Mission &amp; Purpose</button></li>
-      <li><button type="button" data-v="open-source"><i></i>Why Open Source?</button></li>
       <li><button type="button" data-v="ethics"><i></i>Ethics &amp; Standards</button></li>
       <li><button type="button" data-v="patch-notes"><i></i>Patch Notes</button></li>
       <li><button type="button" data-v="donate"><i></i>Donate</button></li>
       <li><button type="button" data-v="settings"><i></i>Settings</button></li>
-      <li><button type="button" data-v="sign-up"><i></i>Sign Up</button></li>
     </ul></nav></aside>
     <div class="aviews" id="aviews">
   <!-- GRP Primer (Goldy, 2026-12-09): the first About view, moved from Toolkits. The book itself is primer.html -->
@@ -329,10 +325,10 @@ td.fee.no { color: var(--muted); }
   </a>
   </section>
 
-    <!-- Mission & Purpose (Goldy, 2026-12-09; was the Mission part of How We Work) -->
+    <!-- Mission & Purpose (Goldy, 2026-12-09; was How We Work): the Mission, then The Loop and Coaching Design -->
     <section class="sec" id="purpose" aria-labelledby="h-purpose">
       <div class="head" style="--c: var(--jade-a)"><h2 id="h-purpose">Mission &amp; Purpose</h2>
-        <p>Why the GRP exists.</p></div>
+        <p>Why the GRP exists, and why it is open source.</p></div>
     <div class="hw-part" id="mission" aria-labelledby="h-mission">
       <figure class="pban rv" style="--img: url(photos/about/why.jpg)"><div class="ph" aria-hidden="true"></div>
         <figcaption><div><small>Why we exist</small><h3 id="h-mission">Mission</h3></div></figcaption></figure>
@@ -340,15 +336,10 @@ td.fee.no { color: var(--muted); }
         <div class="card says rv" style="--c: var(--jade-a)" id="vision"><p>The GRP is dedicated to supporting evidence-based research in ice hockey goaltending. We accomplish this by hosting an open-source education platform that continually refines its knowledge base and offers goalie coaches and hockey teams practical ways to apply relevant research.</p></div>
       </div>
     </div>
-    </section>
-
-    <!-- Why Open Source? (Goldy, 2026-12-09): The Loop and the learning design methods, moved out of How We Work -->
-    <section class="sec" id="open-source" aria-labelledby="h-open">
-      <div class="head" style="--c: var(--jade-a)"><h2 id="h-open">Why Open Source?</h2>
-        <p>Everything the GRP builds is open, so the research can keep moving: from the Oracle, into Toolkits, through Workshops, and back again.</p></div>
     <div class="hw-part" id="model" aria-labelledby="h-model">
       <figure class="pban rv" style="--img: url(photos/about/model.jpg)"><div class="ph" aria-hidden="true"></div>
         <figcaption><div><small>Our learning design model</small><h3 id="h-model">The Loop</h3></div></figcaption></figure>
+      <p class="part-lead">Everything the GRP builds is open source, so the research keeps moving: from the Oracle, into Toolkits, through Workshops, and back again.</p>
       <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
         <symbol id="ghMark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
         <filter id="loopBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
@@ -460,18 +451,6 @@ td.fee.no { color: var(--muted); }
       </div>
     </section>
 
-    <!-- Sign Up (Goldy, 2026-12-09): basic details only. No form until Goldy opens sign-up -->
-    <section class="sec" id="sign-up" aria-labelledby="h-signup">
-      <div class="head" style="--c: var(--jade-a)"><small>Join the GRP</small><h2 id="h-signup">Sign Up</h2>
-        <p>Membership in the GRP will be free, with a very simple sign-up.</p></div>
-      <div class="donate">
-        <div class="donate-cards">
-          <div class="card says" style="--c: var(--jade-a)"><small>Free</small><p>Membership will always be free. Everything on the site stays open to read, with or without an account.</p></div>
-          <div class="card says" style="--c: var(--jade-a)"><small>GRP Workshops</small><p>Members will be able to join <a href="workshops.html">GRP Workshops</a>, our monthly virtual design sprints with a featured researcher.</p></div>
-        </div>
-        <div class="donate-go"><span class="soon">Free sign-up opens soon</span><p>Details will be posted here when sign-up opens.</p></div>
-      </div>
-    </section>
     </div>
     </div>
     <div class="end"></div>
@@ -499,13 +478,12 @@ td.fee.no { color: var(--muted); }
 (function views() {
   const box = document.getElementById("aviews"), list = document.getElementById("views");
   const btns = [...list.querySelectorAll("button[data-v]")], ids = btns.map((b) => b.dataset.v);
-  // Old links (Goldy, 2026-12-09): How We Work split into Mission & Purpose and Why Open Source?; Features left because the GRP Primer covers it.
+  // Old links (Goldy, 2026-12-09): How We Work became Mission & Purpose; Features left because the GRP Primer covers it.
   // Old hashes open the view that now holds them, and scroll to the part when it still exists.
   const DEF = "primer";
   const OLD = { "how-it-works": "purpose", mission: "purpose", vision: "purpose", promise: "purpose",
-    model: "open-source", "coaching-design": "open-source", "learning-design": "open-source", "extreme-learning": "open-source",
-    features: DEF, "whats-here": DEF, oracles: DEF, briefs: DEF, "peer-reviews": DEF, conferences: DEF, "nhl-dataviz": DEF,
-    signup: "sign-up", join: "sign-up", membership: "sign-up" };
+    model: "purpose", "coaching-design": "purpose", "learning-design": "purpose", "extreme-learning": "purpose", "open-source": "purpose",
+    features: DEF, "whats-here": DEF, oracles: DEF, briefs: DEF, "peer-reviews": DEF, conferences: DEF, "nhl-dataviz": DEF };
   box.classList.add("js");
   // Sources moved to the Toolkits page as Resources (Goldy, 2026-12-08)
   if (location.hash === "#sources") { location.replace("briefs.html#resources"); return; }

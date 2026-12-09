@@ -14,7 +14,7 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 | `workshops.html` | GRP Workshops: the monthly virtual design sprint. `reviews.html` forwards here. |
 | `conference.html` | The Virtual Conference. |
 | `goalies.html` | NHL DataViz: leaders, heat map, visualizers, Impact GSAx, Archetypes and Brad's Goalie Panes (`panes/`). |
-| `about.html` | About: the GRP Primer, Mission & Purpose, Why Open Source?, ethics, the Patch Notes tab (`patch-notes.md`). |
+| `about.html` | About: the GRP Primer, Mission & Purpose, ethics, the Patch Notes tab (`patch-notes.md`). |
 
 Shared by every page: `site-nav.css` (top bar and every colour), `theme.js` (light/dark switch), `page-lid.js` (page title plates and night sky), `topics.js` (the nine topics and their colours), and the favicon files.
 
