@@ -1,23 +1,23 @@
 {
- "checked": "2026-12-08",
+ "checked": "2026-12-09",
  "season": "2026-27",
- "nhlAsOf": "2026-12-08",
- "nstAsOf": "2026-12-08",
+ "nhlAsOf": "2026-12-09",
+ "nstAsOf": "2026-12-09",
  "goalies": 81,
- "matched": 50,
+ "matched": 49,
  "minor": [
   {
    "name": "Alex Nedeljkovic",
    "team": "SJS",
    "nhl": {
-    "gp": 12,
-    "sa": 364,
-    "ga": 47
+    "gp": 13,
+    "sa": 379,
+    "ga": 48
    },
    "nst": {
-    "gp": 13,
-    "sa": 363,
-    "ga": 47
+    "gp": 14,
+    "sa": 378,
+    "ga": 48
    }
   },
   {
@@ -136,26 +136,40 @@
    "name": "Devin Cooley",
    "team": "CGY",
    "nhl": {
-    "gp": 14,
-    "sa": 392,
-    "ga": 38
+    "gp": 15,
+    "sa": 426,
+    "ga": 43
    },
    "nst": {
-    "gp": 14,
-    "sa": 391,
-    "ga": 38
+    "gp": 15,
+    "sa": 425,
+    "ga": 43
    }
   },
   {
    "name": "Devon Levi",
    "team": "EDM",
    "nhl": {
-    "gp": 18,
-    "sa": 484,
+    "gp": 19,
+    "sa": 502,
+    "ga": 50
+   },
+   "nst": {
+    "gp": 20,
+    "sa": 502,
+    "ga": 50
+   }
+  },
+  {
+   "name": "Dylan Garand",
+   "team": "NYR",
+   "nhl": {
+    "gp": 20,
+    "sa": 483,
     "ga": 49
    },
    "nst": {
-    "gp": 19,
+    "gp": 20,
     "sa": 484,
     "ga": 49
    }
@@ -198,7 +212,7 @@
    },
    "nst": {
     "gp": 14,
-    "sa": 363,
+    "sa": 362,
     "ga": 39
    }
   },
@@ -262,14 +276,14 @@
    "name": "Juuse Saros",
    "team": "NSH",
    "nhl": {
-    "gp": 22,
-    "sa": 625,
-    "ga": 53
+    "gp": 23,
+    "sa": 658,
+    "ga": 59
    },
    "nst": {
-    "gp": 22,
-    "sa": 626,
-    "ga": 53
+    "gp": 23,
+    "sa": 659,
+    "ga": 59
    }
   },
   {
@@ -290,14 +304,14 @@
    "name": "Linus Ullmark",
    "team": "OTT",
    "nhl": {
-    "gp": 18,
-    "sa": 433,
-    "ga": 30
+    "gp": 19,
+    "sa": 457,
+    "ga": 31
    },
    "nst": {
-    "gp": 18,
-    "sa": 432,
-    "ga": 30
+    "gp": 19,
+    "sa": 456,
+    "ga": 31
    }
   },
   {
@@ -388,14 +402,14 @@
    "name": "Sergei Murashov",
    "team": "PIT",
    "nhl": {
-    "gp": 12,
-    "sa": 358,
-    "ga": 39
+    "gp": 13,
+    "sa": 379,
+    "ga": 42
    },
    "nst": {
-    "gp": 12,
-    "sa": 357,
-    "ga": 39
+    "gp": 13,
+    "sa": 378,
+    "ga": 42
    }
   },
   {
@@ -432,14 +446,14 @@
    "name": "Jesper Wallstedt",
    "team": "MIN",
    "nhl": {
-    "gp": 26,
-    "sa": 679,
-    "ga": 58
+    "gp": 27,
+    "sa": 711,
+    "ga": 63
    },
    "nst": {
-    "gp": 26,
-    "sa": 676,
-    "ga": 58
+    "gp": 27,
+    "sa": 708,
+    "ga": 63
    }
   }
  ]
