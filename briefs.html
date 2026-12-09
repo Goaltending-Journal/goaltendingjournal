@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Coaching Toolkits · The Goaltending Research Project</title>
-<meta name="description" content="Coaching Toolkits for goalie coaches: Research 101, key goalie topics, the Research Tracker, the Monthly Brief and study breakdowns.">
+<meta name="description" content="Coaching Toolkits for goalie coaches: Research 101, key goalie topics, the Research Tracker, Monthly Briefs, Study Reviews and the Knowledge Base.">
 <meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -20,8 +20,8 @@
 <script src="theme.js"></script>
 <script src="page-lid.js" defer></script>
 <style>
-/* Briefs (Goldy, 2026-11-10; rail reworked 2026-12-02): Research 101, Key Goalie Topics, Research Tracker, Monthly Brief and Featured Study
-   (the featured study leads, every brief is listed below it). Coaching Labs were removed for a future version (Goldy, 2026-12-02). Tokens come from site-nav.css. */
+/* Briefs (Goldy, 2026-11-10; rail reworked 2026-12-02; renamed 2026-12-09): Research 101, Key Goalie Topics, Research Tracker, Monthly Briefs, Study Reviews and Knowledge Base
+   (in Study Reviews the featured study leads, every brief is listed below it). Coaching Labs were removed for a future version (Goldy, 2026-12-02). Tokens come from site-nav.css. */
 .spectrum{background:var(--word-grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:spectrum 16s linear infinite}
 @keyframes spectrum{to{background-position:300% 0}}
 @media (prefers-reduced-motion:reduce){.spectrum{animation:none}}
@@ -59,19 +59,6 @@ main.wrap > .lid{margin-bottom:-24px}
 .railcol{position:sticky;top:76px;display:grid;gap:14px}
 .howto{margin:0;padding:0 16px;font:13px/1.5 var(--f-body);color:var(--fog)}
 .howto b{display:block;margin-bottom:4px;font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase}
-.primer-full{display:grid;place-items:center;min-height:420px;padding:clamp(24px,4vw,48px);border:1px solid var(--line);border-radius:18px;background:#111715;transition:border-color .3s ease}
-.primer-full:hover,.primer-full:focus-visible{border-color:var(--crease)}
-.primer-full{gap:22px}
-.scroll-cue{display:inline-flex;align-items:center;gap:12px;font:600 20px var(--display);color:var(--crease)}
-.scroll-cue svg{width:20px;height:30px;fill:none;stroke:currentColor;stroke-width:2}
-/* "Click to open" cue: the left mouse button pulses (Goldy, 2026-12-06: the preview image can't be scrolled) */
-.scroll-cue .tap{fill:currentColor;stroke:none;animation:tap 1.6s ease-in-out infinite}
-@keyframes tap{0%,100%{opacity:.15}45%{opacity:1}}
-.primer-full:hover .scroll-cue .tap{animation-duration:.9s}
-@media (prefers-reduced-motion:reduce){.scroll-cue .tap{animation:none;opacity:1}}
-.primer-full img{width:100%;max-width:400px;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.primer-full:hover img{transform:rotate(-2deg) scale(1.03)}
-@media (prefers-reduced-motion:reduce){.primer-full img{transition:none}}
 .brail{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .brail h5{margin:0 0 8px;font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--fog)}
 .views{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -318,7 +305,7 @@ main.wrap > .lid{margin-bottom:-24px}
     <nav aria-label="Main" id="nav">
       <a href="briefs.html" aria-current="page">Toolkits</a>
       <a href="research.html">Oracles</a>
-      <a href="reviews.html">Reviews</a>
+      <a href="workshops.html">Workshops</a>
       <a href="conference.html">Conference</a>
       <a href="goalies.html">NHL DataViz</a>
       <a href="about.html">About</a>
@@ -332,26 +319,17 @@ main.wrap > .lid{margin-bottom:-24px}
   <div class="bframe">
   <div class="railcol">
   <aside class="brail" aria-label="Toolkits"><nav aria-label="Toolkits"><h5>Toolkits</h5><ul class="views" id="views">
-      <li><button type="button" data-v="primer"><i></i>GRP Primer</button></li>
       <li><button type="button" data-v="r101"><i></i>Research 101</button></li>
       <li><button type="button" data-v="topics"><i></i>Key Goalie Topics</button></li>
       <li><button type="button" data-v="tracker"><i></i>Research Tracker</button></li>
-      <li><button type="button" data-v="monthly"><i></i>Monthly Brief</button></li>
-      <li><button type="button" data-v="featured"><i></i>Featured Study</button></li>
-      <li><button type="button" data-v="resources"><i></i>Resources</button></li>
+      <li><button type="button" data-v="monthly"><i></i>Monthly Briefs</button></li>
+      <li><button type="button" data-v="featured"><i></i>Study Reviews</button></li>
+      <li><button type="button" data-v="resources"><i></i>Knowledge Base</button></li>
     </ul></nav></aside>
-  <p class="howto"><b>How to use</b>Select a Toolkit above to view it. The Primer is a great starting point, followed by Research 101. Note: Your lesson progress saves to your local browser.</p>
+  <p class="howto"><b>How to use</b>Select a Toolkit above to view it. Research 101 is a great starting point. New to the GRP? Read the <a href="about.html#primer">GRP Primer</a> on About. Note: Your lesson progress saves to your local browser.</p>
   </div>
   <div class="bviews" id="bviews">
-  <!-- GRP Primer (Goldy, 2026-12-03): the leather-bound book that was briefly the homepage intro, now on its own page (primer.html) -->
-  <section class="bv" id="primer" aria-label="GRP Primer">
-  <a class="primer-full" href="primer.html" aria-label="Read our Primer: open the book to learn about the GRP's features and how to use the site">
-    <img src="photos/primer-cover.jpg" alt="" width="640" height="751">
-    <span class="scroll-cue"><svg viewBox="0 0 24 36" aria-hidden="true"><rect x="2" y="2" width="20" height="32" rx="10"/><path d="M2 15h20M12 2v13"/><path class="tap" d="M12 4.5A7.5 7.5 0 0 0 4.5 12v1.5H12z"/></svg>Click to open</span>
-  </a>
-  </section>
-
-  <section class="bv" id="featured" aria-label="Featured Study">
+  <section class="bv" id="featured" aria-label="Study Reviews">
   <a class="feat" href="gaze-behaviors.html" aria-label="Foundational Study: Gaze Behaviors of Goaltenders">
     <div class="feat-txt">
       <span class="feat-k">Foundational Study</span>
@@ -423,12 +401,12 @@ main.wrap > .lid{margin-bottom:-24px}
   <section class="tracker-v bv" id="tracker" aria-labelledby="h-tracker"><h2 id="h-tracker">Research Tracker</h2></section>
 
   <!-- Monthly Brief (Goldy, 2026-12-02): one issue a month; index monthly-brief.js, issues in monthly-brief/; filled by monthly-brief-view.js -->
-  <section class="monthly-v bv" id="monthly" aria-labelledby="h-monthly"><h2 id="h-monthly">Monthly Brief</h2></section>
+  <section class="monthly-v bv" id="monthly" aria-labelledby="h-monthly"><h2 id="h-monthly">Monthly Briefs</h2></section>
 
-  <!-- Resources (Goldy, 2026-12-08): was the Sources view on About, now a Toolkit. GitHub, Journals and GRP Reports, filled by sources-view.js -->
+  <!-- Knowledge Base (Goldy, 2026-12-09; was Resources, 2026-12-08, and before that the Sources view on About). GitHub, Journals and GRP Reports, filled by sources-view.js -->
   <section class="bv" id="resources" aria-labelledby="h-resources">
     <div class="res-head">
-      <div><small>Updated <span id="src-updated"></span></small><h2 id="h-resources">Resources</h2>
+      <div><small>Updated <span id="src-updated"></span></small><h2 id="h-resources">Knowledge Base</h2>
         <p>How the GRP works, in the open: the code and data behind every page, the open-access journals we read, and the GRP's own research reports.</p></div>
       <svg class="res-net" viewBox="0 0 230 150" aria-hidden="true">
         <g class="orb">
@@ -439,7 +417,7 @@ main.wrap > .lid{margin-bottom:-24px}
         <circle class="glow" cx="115" cy="75" r="34"/><circle class="hub" cx="115" cy="75" r="24"/><text x="115" y="80.5" text-anchor="middle">GRP</text>
       </svg>
     </div>
-    <div class="src-tabs" role="tablist" aria-label="Resources">
+    <div class="src-tabs" role="tablist" aria-label="Knowledge Base">
       <button type="button" role="tab" id="srt-gh" aria-controls="srp-gh" aria-selected="true" style="--c:var(--t-dev)"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="9" cy="25" r="3"/><circle cx="23" cy="11" r="3"/><path d="M9 10v12M23 14c0 6-14 3-14 8"/></svg><span class="n" id="src-n-gh">0</span><span class="lb">GitHub files</span></button>
       <button type="button" role="tab" id="srt-jr" aria-controls="srp-jr" aria-selected="false" tabindex="-1" style="--c:var(--t-vis)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7c4-2 8-2 12 1v18c-4-3-8-3-12-1zM28 7c-4-2-8-2-12 1v18c4-3 8-3 12-1z"/></svg><span class="n" id="src-n-jr">0</span><span class="lb">Journals</span></button>
       <button type="button" role="tab" id="srt-rp" aria-controls="srp-rp" aria-selected="false" tabindex="-1" style="--c:var(--jade-c)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h11l6 6v20H8z"/><path d="M19 3v6h6M12 15h9M12 19h9M12 23h6"/></svg><span class="n" id="src-n-rp">0</span><span class="lb">GRP Reports</span></button>
@@ -546,14 +524,17 @@ main.wrap > .lid{margin-bottom:-24px}
 })();
 </script>
 <script>
-/* Rail: one view at a time; hashes open their view (old #latest, #briefs and #labs links open Featured Study) */
+/* Rail: one view at a time; hashes open their view (old #latest, #briefs and #labs links open Study Reviews; #knowledge-base opens the
+   Knowledge Base, whose id stays "resources"). The GRP Primer moved to About (Goldy, 2026-12-09), so #primer forwards there. */
 (function () {
   const box = document.getElementById("bviews"), list = document.getElementById("views");
   const btns = [...list.querySelectorAll("button[data-v]")], ids = btns.map((b) => b.dataset.v);
   box.classList.add("js");
   function show(id, push) {
+    if (id === "primer") { location.replace("about.html#primer"); return; }
     if (["latest", "briefs", "labs"].includes(id)) id = "featured";
-    if (!ids.includes(id)) id = "primer";   // GRP Primer opens first, top of the rail (Goldy, 2026-12-05)
+    if (id === "knowledge-base") id = "resources";
+    if (!ids.includes(id)) id = "r101";   // Research 101 opens first now that the Primer lives on About (Goldy, 2026-12-09)
     box.querySelectorAll(":scope > .bv").forEach((s) => s.classList.toggle("on", s.id === id));
     btns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.v === id)));
     if (push) history.replaceState(null, "", "#" + id);

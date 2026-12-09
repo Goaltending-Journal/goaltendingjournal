@@ -58,7 +58,7 @@
     return out.join("\n");
   }
 
-  box.innerHTML = `<h2 id="h-monthly">Monthly Brief</h2>
+  box.innerHTML = `<h2 id="h-monthly">Monthly Briefs</h2>
     <p class="lead">One issue every month: the public record of what the GRP checked, what changed in goalie research, and what is new on the site.</p>
     <div class="mb-rec" id="mb-rec"></div>
     <article class="mb-issue" id="mb-issue" aria-live="polite"></article>`;

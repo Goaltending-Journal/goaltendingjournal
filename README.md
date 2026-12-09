@@ -7,14 +7,14 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 | File | What it is |
 | --- | --- |
 | `index.html` | The home page: a bold title with a GGR photo, a scrolling topic strip, the nine topics as full-width colour bands (study counts from `data.js`, researcher count from `researchers-data.js`), doors to Briefs (featured), the Oracles, Peer Reviews, Conferences and NHL DataViz, and a "Welcome" end. Photos are in `photos/home/` (`oracle-globe.jpg` is a still of the Master Oracle). |
-| `primer.html` | The GRP Primer, opened from the Briefs rail: the same leather-bound book as a page of its own (scroll opens the cover, then one page turn per chapter). |
+| `primer.html` | The GRP Primer, opened from the first About view: the same leather-bound book as a page of its own (scroll opens the cover, then one page turn per chapter). |
 | `research.html` | The Oracles page: the Master Oracle (`constellation.js`), the Evidence Oracle table, the Researcher Network Map and Heatmap, and the Coaching Oracle tab (`coaching-oracle.js`). |
-| `briefs.html` | Briefs: Research 101, Key Goalie Topics, Research Tracker, Monthly Brief, Featured Study (with every brief listed) and Resources (GitHub source map, open-access journals, GRP reports; `resources.css`, `sources-view.js`). Base styles in `learn.css`. |
+| `briefs.html` | Briefs: Research 101, Key Goalie Topics, Research Tracker, Monthly Briefs, Study Reviews (with every brief listed) and the Knowledge Base (GitHub source map, open-access journals, GRP reports; `resources.css`, `sources-view.js`). Base styles in `learn.css`. |
 | `glove-positioning.html` | Brief 1, Glove Positioning Analysis, with its interactive explainer. |
-| `reviews.html` | Peer Reviews. |
+| `workshops.html` | GRP Workshops: the monthly virtual design sprint. `reviews.html` forwards here. |
 | `conference.html` | The Virtual Conference. |
 | `goalies.html` | NHL DataViz: leaders, heat map, visualizers, Impact GSAx, Archetypes and Brad's Goalie Panes (`panes/`). |
-| `about.html` | About: how we work, ethics and the Patch Notes tab (`patch-notes.md`). |
+| `about.html` | About: the GRP Primer, Mission & Purpose, ethics, the Patch Notes tab (`patch-notes.md`). |
 
 Shared by every page: `site-nav.css` (top bar and every colour), `theme.js` (light/dark switch), `page-lid.js` (page title plates and night sky), `topics.js` (the nine topics and their colours), and the favicon files.
 
@@ -25,7 +25,7 @@ Shared by every page: `site-nav.css` (top bar and every colour), `theme.js` (lig
 | `data.js` | The Evidence Oracle: every study and the "last updated" date. Fields below. |
 | `researchers-data.js` | The researcher profiles for the network map and Master Oracle. |
 | `learning-data.js`, `coaching-evidence.js`, `research.js` | The Coaching Oracle works and the evidence list that screens them. |
-| `journals-data.js` | Open-access sports journals for the Resources toolkit on Toolkits (`briefs.html`). Refresh with `python build_journals_data.py`. |
+| `journals-data.js` | Open-access sports journals for the Knowledge Base toolkit on Toolkits (`briefs.html`). Refresh with `python build_journals_data.py`. |
 | `papers/` | PDFs linked from the site. |
 
 ## The morning stats run
