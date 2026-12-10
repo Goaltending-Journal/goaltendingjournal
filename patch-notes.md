@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.33.1 · 10 December 2026
+- **Ethics & Standards:** rules 5.2, 7.1 and 7.2 now match GRP Workshops. Each Brief is edited and graded by the Project Director, and the study's author is invited to check it for accuracy. Featured Workshop researchers declare their conflicts, and a study's author never sets its grades.
+
 ## v0.33.0 · 9 December 2026
 GRP Workshops, renamed Toolkits and a new About page.
 - **GRP Workshops:** Peer Reviews are now GRP Workshops, a monthly virtual design sprint. Coaches work in small groups on one area of practice, a featured researcher shares their work, and Justin Goldman moderates. Old Reviews links still work.
