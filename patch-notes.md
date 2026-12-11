@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.35.0 · 11 December 2026
+A more visual Research 101.
+- **Research 101:** a new opening line, camp photos at the top of every lesson, and three animated visualizers in Lesson 1: the fields of sports science orbiting one core, the research loop, and a study design lab where dots act out each design from a case study to a meta-analysis.
+
 ## v0.34.0 · 11 December 2026
 A Welcome for the Toolkits, and Research 101 starts from the basics.
 - **Toolkits:** the page is now toolkits.html (old briefs.html links still work). A new Welcome view opens first, with a letter from the Project Director and three Goalie Guild camp photos.
