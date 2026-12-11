@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "season": "2026-27",
- "nhlAsOf": "2026-12-09",
- "nstAsOf": "2026-12-09",
+ "nhlAsOf": "2026-12-10",
+ "nstAsOf": "2026-12-10",
  "goalies": 81,
- "matched": 49,
+ "matched": 48,
  "minor": [
   {
    "name": "Alex Nedeljkovic",
@@ -105,17 +105,31 @@
    }
   },
   {
+   "name": "Connor Hellebuyck",
+   "team": "NJD",
+   "nhl": {
+    "gp": 16,
+    "sa": 397,
+    "ga": 34
+   },
+   "nst": {
+    "gp": 16,
+    "sa": 398,
+    "ga": 34
+   }
+  },
+  {
    "name": "Daniil Tarasov",
    "team": "DET",
    "nhl": {
-    "gp": 13,
-    "sa": 315,
-    "ga": 25
+    "gp": 14,
+    "sa": 331,
+    "ga": 30
    },
    "nst": {
-    "gp": 13,
-    "sa": 313,
-    "ga": 25
+    "gp": 14,
+    "sa": 329,
+    "ga": 30
    }
   },
   {
@@ -234,14 +248,14 @@
    "name": "John Gibson",
    "team": "DET",
    "nhl": {
-    "gp": 17,
-    "sa": 378,
-    "ga": 52
+    "gp": 18,
+    "sa": 389,
+    "ga": 54
    },
    "nst": {
-    "gp": 17,
-    "sa": 377,
-    "ga": 52
+    "gp": 18,
+    "sa": 388,
+    "ga": 54
    }
   },
   {
@@ -388,14 +402,14 @@
    "name": "Sergei Bobrovsky",
    "team": "TOR",
    "nhl": {
-    "gp": 16,
-    "sa": 469,
-    "ga": 56
+    "gp": 17,
+    "sa": 490,
+    "ga": 59
    },
    "nst": {
-    "gp": 17,
-    "sa": 469,
-    "ga": 56
+    "gp": 18,
+    "sa": 490,
+    "ga": 59
    }
   },
   {
