@@ -80,6 +80,24 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{font:600 13px var(--f-body);color:var(--fog);background:transparent;border:0;padding:7px 14px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--crease);color:var(--ice)}
+/* welcome (Goldy's letter, 2026-12-10) and the basics */
+.welcome{display:grid;gap:22px;min-width:0}
+.welcome .brief{font-size:17px}
+.welcome .pull{font:400 clamp(20px,2.2vw,24px)/1.3 var(--f-display);color:var(--crease);margin:18px 0}
+.ph{position:relative;margin:0;border-radius:12px;overflow:hidden;background:var(--boards);isolation:isolate}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--ice) 55%,transparent));pointer-events:none}
+.ph.wide{max-width:1040px;aspect-ratio:1800/750}
+.ph-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:820px}
+.ph-pair .ph{aspect-ratio:3/2}
+.sig{margin-top:18px;font:600 15px var(--f-body);color:var(--chalk)}
+.sig small{display:block;font-weight:400;color:var(--fog);font-size:13px}
+.steps{list-style:none;margin:6px 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:st}
+.steps li{counter-increment:st;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--boards);font-size:14.5px;line-height:1.45}
+.steps li::before{content:counter(st);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--crease);color:var(--ice);font:600 13px var(--f-display);margin-bottom:8px}
+.steps b{display:block;margin-bottom:2px}
+.more{font-size:14.5px;color:var(--fog)}
+@media (max-width:620px){.ph-pair{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* venn */
 .venn{max-width:460px;justify-items:center;margin:0}
 .venn svg{width:100%;max-width:400px;height:auto}
@@ -230,15 +248,42 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
 </header>
 <main class="wrap" id="main">
   <header class="intro">
-    <div class="eyebrow"><span class="found">Learning module</span>Start here · 5 lessons · About 20 min</div>
+    <div class="eyebrow"><span class="found">Learning module</span>Start here · 5 lessons · About 30 min</div>
     <h1>Research 101</h1>
     <p class="question">Research won't coach your goalie for you. It tells you what tends to be true across many goalies, so you can decide what fits the one in front of you.</p>
   </header>
 
+
+  <section class="welcome" id="welcome" aria-labelledby="h-welcome">
+    <figure class="ph wide"><img src="photos/r101/welcome-coach.jpg" alt="A goalie coach kneels on the ice to work with a goalie in the butterfly at a Goalie Guild camp" width="1800" height="750" decoding="async"></figure>
+    <div class="brief">
+      <h2 id="h-welcome">Welcome to our Research 101 toolkit!</h2>
+      <p>In this section, we aim to provide goalie coaches with an effective way to learn the basics of evidence-based research in ice hockey goaltending. This toolkit is a five-part module that offers some simple exercises that will help you get a basic understanding of the fascinating and rich world of sports research.</p>
+      <p>Before we begin, we wanted to start by saying "Welcome to the GRP."</p>
+      <p>As goaltending coaches, regardless of level or experience, we are in service to some of the most dynamic and talented athletes in the world. Goaltending comes with a wide variety of unique demands, both on and off the ice. As coaches, that means we develop a highly specified set of skills as well.</p>
+      <p>For years, we've navigated through a world where resources and continuing education have been extremely limited compared to skaters. These constraints have made us wizards at improvisation and self-learning, but as we continue to march forward in the age of data science, in order to continue to find our way towards coaching mastery, we must recognize that we are limited in our scope and resources compared to other sports.</p>
+      <p class="pull">This reality is both a blessing and a curse.</p>
+      <p>The curse is that we lack the amount of relevant domain-based research to guide our craft. The blessing is that we have so much more to learn, so much more to explore, and so many more creative ways to integrate research into goalie coaching.</p>
+    </div>
+    <div class="ph-pair">
+      <figure class="ph"><img src="photos/r101/coaches-talk.jpg" alt="A coach talks with two goalies on the ice at a Goalie Guild camp" width="1200" height="800" loading="lazy" decoding="async"></figure>
+      <figure class="ph"><img src="photos/r101/filming.jpg" alt="A phone on a tripod films a goalie drill in front of the net" width="1200" height="800" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="brief">
+      <p>Along the way we will make many discoveries. On one hand we'll find that many of our most novel and useful ideas are in fact legitimately backed by evidence. On the other hand, we'll realize that we can still get way better at checking our work as goalie coaches. We can still get better at designing longer-term training programs.</p>
+      <p>Right now in the world of social media, we see way too many goalie coaches obsessed with the algorithm. Everything they do is molded and catered to get views and clients. Instead of knowledge bases and collaboration we have influencers and goalie factories that pump their own tires. We have individuals that love the spotlight, but gatekeep and paywall everything.</p>
+      <p>By opening yourself up to the world of research, you will find so much color, context, and creative opportunities to take your passion and knowledge, refine it and upscale it to a level where you're pushing the coaching community forward instead of holding it back and being like everyone else.</p>
+      <p>Most importantly, as you continue to grow your knowledge base, remember that you do not need to be a scientist to understand sports science, nor do you need to be in a lab to apply sports science to your goalie coaching.</p>
+      <p>In our position, we are lucky to explore the wonderful mixture of both the art and science of coaching. We believe this Toolkit, along with everything else the GRP has to offer, is a great place to start.</p>
+      <p>And from here, when it comes to everything you have to offer the next generation of elite goalies, there is no limit.</p>
+      <p class="sig">Goldy<small>Project Director, The Goaltending Research Project</small></p>
+    </div>
+  </section>
+
   <nav class="lessons" aria-label="Lessons">
     <div class="ls-bar" aria-hidden="true"><i id="ls-fill"></i></div>
     <ol>
-      <li><a href="#l1" data-l="1"><b>1</b><span>Evidence or not?</span></a></li>
+      <li><a href="#l1" data-l="1"><b>1</b><span>The basics</span></a></li>
       <li><a href="#l2" data-l="2"><b>2</b><span>Thesis vs article</span></a></li>
       <li><a href="#l3" data-l="3"><b>3</b><span>Acronyms</span></a></li>
       <li><a href="#l4" data-l="4"><b>4</b><span>Foundational studies</span></a></li>
@@ -252,8 +297,27 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
   <!-- Lesson 1 -->
   <section class="lesson" id="l1" aria-labelledby="h-l1">
     <span class="lnum">Lesson 1</span>
-    <h2 id="h-l1">Evidence or not?</h2>
+    <h2 id="h-l1">The basics: research, science and evidence</h2>
     <div class="brief">
+      <p>New to all of this? Start here. We'll go from the very basics to goalie research, one step at a time.</p>
+      <h3>What is sports research?</h3>
+      <p><b>Sports research</b> is a careful, step-by-step way of answering a clear question about sport. Does this drill carry over to games? What predicts injury? How do the best goalies track the puck? Instead of relying on one coach's opinion, researchers collect information in a planned way so that others can check it (Bishop 2008).</p>
+      <h3>What is sports science?</h3>
+      <p><b>Sports science</b> is the use of science to understand and improve sport performance and athlete health. It isn't one subject. It draws on several fields, including physiology (how the body produces energy and adapts to training), biomechanics (how the body moves), psychology (how athletes think, focus and learn), plus motor learning, nutrition and sports medicine (The Physiological Society; Australian Senate 2013).</p>
+      <p>Sports research is how sports science learns new things. Sports science is the whole body of knowledge that research builds.</p>
+      <h3>How is sports research conducted?</h3>
+      <ol class="steps">
+        <li><b>Ask a question</b>A clear, specific question about a group of athletes.</li>
+        <li><b>Pick a design</b>One that fits the question, the athletes and the time available.</li>
+        <li><b>Collect data</b>Measure, test, film, survey or track athletes as planned.</li>
+        <li><b>Analyse</b>Use statistics to see what the data show and how sure we can be.</li>
+        <li><b>Peer review</b>Outside experts check the work before it is published.</li>
+        <li><b>Publish and repeat</b>Others read it, test it again and build on it.</li>
+      </ol>
+      <p>Designs come in two families (Ranganathan &amp; Aggarwal 2018). In <b>observational</b> studies, researchers only watch and measure. That covers a <b>case study</b> of one athlete, a <b>cross-sectional</b> snapshot of many athletes at one moment, and a <b>cohort</b> study that follows a group forward over time. In <b>experimental</b> studies, researchers change something, such as a training method, and compare it with a group that didn't get it. The strongest version is a <b>randomized controlled trial</b>, where chance decides who gets which. A <b>systematic review</b> then gathers every study on one question, and a <b>meta-analysis</b> pools their numbers. You'll see these again in the evidence pyramid below.</p>
+      <p>For goalies, most of this work so far is observational, and many studies test only 8 to 14 goalies. That's why the rest of this toolkit teaches you how to judge what you read.</p>
+      <p class="more">Want a little more? Precision Sport Science, a youth training company, has a free plain-language page on <a href="https://precisionsportscience.com/101s/#033c8f39-520d-7" target="_blank" rel="noopener noreferrer">what sport science is</a>, plus short pieces on <a href="https://precisionsportscience.com/101s/#f81842d4-6c06-4" target="_blank" rel="noopener noreferrer">using data in training</a> and <a href="https://precisionsportscience.com/101s/#6cf63120-d04d-8" target="_blank" rel="noopener noreferrer">early vs late specialization</a>. These are learning resources, not evidence.</p>
+      <h3>From research to evidence</h3>
       <p><b>Evidence-based coaching</b> doesn't mean "do what the study says". The idea comes from medicine, where it was first defined as using the best current research together with your own expertise (Sackett et al. 1996). Strength and conditioning coaches use the same three parts. For a goalie coach, that means research, your eye, and the goalie in front of you.</p>
     </div>
 
@@ -448,6 +512,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
 
   <section class="brief" id="src" aria-labelledby="h-src">
     <h2 id="h-src">GRP Sources</h2>
+    <p class="src">Bishop D. An applied research model for the sport sciences. <i>Sports Medicine</i>. 2008;38(3):253–263. <a href="https://doi.org/10.2165/00007256-200838030-00005" rel="noopener">doi:10.2165/00007256-200838030-00005</a></p>
+    <p class="src">The Physiological Society. What is sport and exercise science? <a href="https://www.physoc.org/careers/sports-science/what-is-sport-and-exercise-science/" rel="noopener">physoc.org</a></p>
+    <p class="src">Australian Senate Rural and Regional Affairs and Transport References Committee. <i>Practice of sports science in Australia</i>. July 2013, chapter 2. <a href="https://aph.gov.au/Parliamentary_Business/Committees/Senate/Rural_and_Regional_Affairs_and_Transport/Completed_inquiries/2012-13/sportsscience/report/c02" rel="noopener">aph.gov.au</a></p>
+    <p class="src">Ranganathan P, Aggarwal R. Study designs: Part 1 – An overview and classification. <i>Perspectives in Clinical Research</i>. 2018;9(4):184–186. <a href="https://doi.org/10.4103/picr.PICR_124_18" rel="noopener">doi:10.4103/picr.PICR_124_18</a></p>
     <p class="src">Sackett DL, Rosenberg WM, Gray JAM, Haynes RB, Richardson WS. Evidence based medicine: what it is and what it isn't. <i>BMJ</i>. 1996;312:71. <a href="https://doi.org/10.1136/bmj.312.7023.71" rel="noopener">doi:10.1136/bmj.312.7023.71</a></p>
     <p class="src">Greenhalgh T. How to read a paper: assessing the methodological quality of published papers. <i>BMJ</i>. 1997;315:305. <a href="https://doi.org/10.1136/bmj.315.7103.305" rel="noopener">doi:10.1136/bmj.315.7103.305</a></p>
     <p class="src">Murad MH, Asi N, Alsawas M, Alahdab F. New evidence pyramid. <i>BMJ Evidence-Based Medicine</i>. 2016;21(4):125. <a href="https://doi.org/10.1136/ebmed-2016-110401" rel="noopener">doi:10.1136/ebmed-2016-110401</a></p>
