@@ -1,6 +1,6 @@
 /* The nine Foundational Studies, one per research topic (Goldy, 2026-11-29, from the "Sports Research 101 for coaches" report).
    Every record is in the Evidence Oracle (data.js) and was checked against OpenAlex. Shared by the Research Topics view on
-   briefs.html and Lesson 4 of goalie-research-101.html. "n" is who was studied, in plain words, for the sample-size chart:
+   toolkits.html and Lesson 4 of goalie-research-101.html. "n" is who was studied, in plain words, for the sample-size chart:
    "num" is the number of goalies that chart plots (null when the study counted injuries, not goalies). */
 window.GRJ_FOUNDATIONAL = [
   { k: "hip", topic: "Hip & Groin", blurb: "The butterfly is one of the most demanding movements in sports, and longevity is crucial to the position. This topic is one of the most important research areas in ice hockey goaltending.",

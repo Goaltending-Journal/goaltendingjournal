@@ -244,7 +244,7 @@ a{color:inherit}
     <div class="leaf"><div class="run"><span>Chapter II</span><span>For coaches and goalies</span></div>
       <span class="num">II</span><h2>Bringing Research to Life</h2>
       <div class="feat3">
-        <a href="briefs.html"><img src="photos/home/g3381.jpg" alt=""><div><b>Toolkits</b><span>Simple learning modules for coaches at all levels.</span></div></a>
+        <a href="toolkits.html"><img src="photos/home/g3381.jpg" alt=""><div><b>Toolkits</b><span>Simple learning modules for coaches at all levels.</span></div></a>
         <a href="workshops.html"><img src="photos/home/g3080.jpg" alt=""><div><b>GRP Workshops</b><span>Monthly design sprints where coaches work in small groups with a featured researcher.</span></div></a>
         <a href="conference.html"><img src="photos/home/g3072.jpg" alt=""><div><b>Conferences</b><span>Learn from Researchers, connect with Coaches, and discuss key topics together.</span></div></a>
       </div>
@@ -301,7 +301,7 @@ a{color:inherit}
   <h2>Keep learning</h2>
   <p>Every chapter in the primer is one click away.</p>
   <a class="enter-btn" href="about.html#primer">Back to About →</a>
-  <nav><a href="briefs.html">Toolkits</a><a href="research.html">Oracles</a><a href="workshops.html">Workshops</a><a href="conference.html">Conference</a><a href="goalies.html">NHL DataViz</a><a href="about.html">About</a></nav>
+  <nav><a href="toolkits.html">Toolkits</a><a href="research.html">Oracles</a><a href="workshops.html">Workshops</a><a href="conference.html">Conference</a><a href="goalies.html">NHL DataViz</a><a href="about.html">About</a></nav>
 </section>
 
 <script src="data.js"></script>
@@ -606,7 +606,7 @@ document.getElementById('bars').innerHTML=TOPICS.map(([k,,c])=>`<i style="--c:${
   link(p1r, 'Read more', y + 36, 'about.html');
   // II
   const p2l = newPage('l'); head(p2l, 'Chapter II', 'Bringing Research to Life', 3); y = title(p2l, 'II', 'Bringing Research to Life', PH * .15);
-  for (const [im, t, d, href] of [[IM.g3381, 'Toolkits', 'Simple learning modules for coaches at all levels.', 'briefs.html'], [IM.g3080, 'GRP Workshops', 'Monthly design sprints where coaches work in small groups with a featured researcher.', 'workshops.html'], [IM.g3072, 'Conferences', 'Learn from Researchers, connect with Coaches, and discuss key topics together.', 'conference.html']]) {
+  for (const [im, t, d, href] of [[IM.g3381, 'Toolkits', 'Simple learning modules for coaches at all levels.', 'toolkits.html'], [IM.g3080, 'GRP Workshops', 'Monthly design sprints where coaches work in small groups with a featured researcher.', 'workshops.html'], [IM.g3072, 'Conferences', 'Learn from Researchers, connect with Coaches, and discuss key topics together.', 'conference.html']]) {
     const { x, L, R } = p2l, iw = 206; photo(x, im, L, y, iw, iw, .5); x.strokeStyle = SOFT; x.lineWidth = 1.2; x.strokeRect(L - 7, y - 7, iw + 14, iw + 14);
     x.textAlign = 'left'; x.fillStyle = INK; x.font = FB(38, true); x.fillText(t, L + iw + 38, y + 46);
     x.fillStyle = MID; x.font = FB(31); wrap(x, d, L + iw + 38, y + 98, R - L - iw - 38, 45);

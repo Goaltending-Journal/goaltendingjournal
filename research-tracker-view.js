@@ -1,4 +1,4 @@
-/* Research Tracker view on briefs.html (Goldy, 2026-11-29: one view, three tabs; layout B "Research Lanes").
+/* Research Tracker view on toolkits.html (Goldy, 2026-11-29: one view, three tabs; layout B "Research Lanes").
    Data: research-tracker.js (window.GRJ_TRACKER, kept by the Research Agent from "Goalie research labs and equipment", 29 Nov 2026).
    A directory of who is researching what, not evidence. Flags and emblems are drawn here; no logos or maker branding.
    Active Research: one lane per lab from 2017 to today; each goalie paper is a stop in the lab's topic colour. Clicking a stop
