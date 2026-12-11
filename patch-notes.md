@@ -11,6 +11,11 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.34.0 · 11 December 2026
+A Welcome for the Toolkits, and Research 101 starts from the basics.
+- **Toolkits:** the page is now toolkits.html (old briefs.html links still work). A new Welcome view opens first, with a letter from the Project Director and three Goalie Guild camp photos.
+- **Research 101:** Lesson 1 is now The basics: what sports research and sports science are, how a study is done, and the main study designs, before moving on to evidence.
+
 ## v0.33.1 · 10 December 2026
 - **Ethics & Standards:** rules 5.2, 7.1 and 7.2 now match GRP Workshops. Each Brief is edited and graded by the Project Director, and the study's author is invited to check it for accuracy. Featured Workshop researchers declare their conflicts, and a study's author never sets its grades.
 

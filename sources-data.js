@@ -48,14 +48,14 @@ window.GRJ_SOURCES = {
           {
             "title": "Foundational Studies",
             "file": "foundational.js",
-            "feeds": "briefs.html, goalie-research-101.html",
+            "feeds": "toolkits.html, goalie-research-101.html",
             "line": "One starting study per research topic.",
             "updated": "2026-11-29"
           },
           {
             "title": "Research Tracker",
             "file": "research-tracker.js",
-            "feeds": "briefs.html",
+            "feeds": "toolkits.html",
             "line": "Labs, federations, events and open gaps; a directory, not evidence.",
             "updated": "2026-11-29"
           }

@@ -1,4 +1,4 @@
-/* Toolkits > Resources (was About > Sources; moved to briefs.html#resources, Goldy 2026-12-08): three stat tabs (GitHub, Journals,
+/* Toolkits > Resources (was About > Sources; moved to toolkits.html#resources, Goldy 2026-12-08): three stat tabs (GitHub, Journals,
    GRP Reports) that count up, a sliding indicator and a GRP network that lights the open tab's spoke. Goldy picked layout C, the Source Map (2026-11-29).
    GitHub: each data file is wired to the pages it feeds, with pulses flowing along the lines; hover or focus a file to light its lines
    (on a phone the lines fold into chips). Journals: the DOAJ table, a page at a time (journalsTable below). GRP Reports: a reading list with a bar for length and
@@ -10,7 +10,7 @@
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const REPO = S.github.repo, blob = (f) => `${REPO}/blob/main/${f.split("/").map(encodeURIComponent).join("/")}`;
   const GC = { Oracles: "var(--t-hip)", Toolkits: "var(--t-dev)", "NHL DataViz": "var(--t-stats)", Journals: "var(--t-vis)" };
-  const PAGE = { "research.html": "Oracles", "index.html": "Home", "briefs.html": "Toolkits", "goalie-research-101.html": "Research 101",
+  const PAGE = { "research.html": "Oracles", "index.html": "Home", "toolkits.html": "Toolkits", "goalie-research-101.html": "Research 101",
     "goalies.html": "NHL DataViz", "about.html": "About", "data/": "Data folder" };
   const feedsOf = (it) => (it.feeds || "").split(",").map((s) => s.trim().split(" ")[0]).filter(Boolean);
   const day = (d) => { const m = String(d || "").match(/(\d{4})-(\d\d)-(\d\d)/); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""; };
