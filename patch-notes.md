@@ -11,7 +11,7 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
-## v0.35.0 · 10 December 2026
+## v0.35.0 · 11 December 2026
 A more visual Research 101.
 - **Research 101:** a new opening line, camp photos at the top of every lesson, and three animated visualizers in Lesson 1: the fields of sports science orbiting one core, the research loop, and a study design lab where dots act out each design from a case study to a meta-analysis.
 
