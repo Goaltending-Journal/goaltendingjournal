@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-10",
+ "checked": "2026-12-11",
  "season": "2026-27",
- "nhlAsOf": "2026-12-10",
- "nstAsOf": "2026-12-10",
+ "nhlAsOf": "2026-12-11",
+ "nstAsOf": "2026-12-11",
  "goalies": 81,
  "matched": 48,
  "minor": [
@@ -24,14 +24,14 @@
    "name": "Andrei Vasilevskiy",
    "team": "TBL",
    "nhl": {
-    "gp": 22,
-    "sa": 523,
-    "ga": 53
+    "gp": 23,
+    "sa": 553,
+    "ga": 57
    },
    "nst": {
-    "gp": 22,
-    "sa": 524,
-    "ga": 53
+    "gp": 23,
+    "sa": 554,
+    "ga": 57
    }
   },
   {
@@ -66,14 +66,14 @@
    "name": "Arturs Silovs",
    "team": "PIT",
    "nhl": {
-    "gp": 18,
-    "sa": 467,
-    "ga": 59
+    "gp": 19,
+    "sa": 494,
+    "ga": 60
    },
    "nst": {
-    "gp": 18,
-    "sa": 468,
-    "ga": 59
+    "gp": 19,
+    "sa": 495,
+    "ga": 60
    }
   },
   {
@@ -102,20 +102,6 @@
     "gp": 6,
     "sa": 138,
     "ga": 17
-   }
-  },
-  {
-   "name": "Connor Hellebuyck",
-   "team": "NJD",
-   "nhl": {
-    "gp": 16,
-    "sa": 397,
-    "ga": 34
-   },
-   "nst": {
-    "gp": 16,
-    "sa": 398,
-    "ga": 34
    }
   },
   {
@@ -189,17 +175,17 @@
    }
   },
   {
-   "name": "Ilya Sorokin",
-   "team": "NYI",
+   "name": "Filip Gustavsson",
+   "team": "MIN",
    "nhl": {
-    "gp": 21,
-    "sa": 611,
-    "ga": 50
+    "gp": 4,
+    "sa": 74,
+    "ga": 10
    },
    "nst": {
-    "gp": 21,
-    "sa": 609,
-    "ga": 50
+    "gp": 4,
+    "sa": 73,
+    "ga": 10
    }
   },
   {
@@ -217,31 +203,17 @@
    }
   },
   {
-   "name": "Jet Greaves",
-   "team": "CBJ",
-   "nhl": {
-    "gp": 14,
-    "sa": 364,
-    "ga": 39
-   },
-   "nst": {
-    "gp": 14,
-    "sa": 362,
-    "ga": 39
-   }
-  },
-  {
    "name": "Joey Daccord",
    "team": "SEA",
    "nhl": {
-    "gp": 17,
-    "sa": 397,
-    "ga": 49
+    "gp": 18,
+    "sa": 428,
+    "ga": 54
    },
    "nst": {
-    "gp": 17,
-    "sa": 396,
-    "ga": 49
+    "gp": 18,
+    "sa": 427,
+    "ga": 54
    }
   },
   {
@@ -290,70 +262,70 @@
    "name": "Juuse Saros",
    "team": "NSH",
    "nhl": {
-    "gp": 23,
-    "sa": 658,
-    "ga": 59
+    "gp": 24,
+    "sa": 686,
+    "ga": 60
    },
    "nst": {
-    "gp": 23,
-    "sa": 659,
-    "ga": 59
+    "gp": 24,
+    "sa": 687,
+    "ga": 60
    }
   },
   {
    "name": "Kevin Lankinen",
    "team": "VAN",
    "nhl": {
-    "gp": 12,
-    "sa": 288,
-    "ga": 51
+    "gp": 13,
+    "sa": 301,
+    "ga": 52
    },
    "nst": {
-    "gp": 12,
-    "sa": 289,
-    "ga": 51
+    "gp": 13,
+    "sa": 302,
+    "ga": 52
    }
   },
   {
    "name": "Linus Ullmark",
    "team": "OTT",
    "nhl": {
-    "gp": 19,
-    "sa": 457,
-    "ga": 31
+    "gp": 20,
+    "sa": 474,
+    "ga": 33
    },
    "nst": {
-    "gp": 19,
-    "sa": 456,
-    "ga": 31
+    "gp": 20,
+    "sa": 473,
+    "ga": 33
    }
   },
   {
    "name": "Logan Thompson",
    "team": "WSH",
    "nhl": {
-    "gp": 21,
-    "sa": 526,
-    "ga": 60
+    "gp": 22,
+    "sa": 538,
+    "ga": 63
    },
    "nst": {
-    "gp": 21,
-    "sa": 527,
-    "ga": 60
+    "gp": 22,
+    "sa": 539,
+    "ga": 63
    }
   },
   {
    "name": "Michael DiPietro",
    "team": "BOS",
    "nhl": {
-    "gp": 8,
-    "sa": 205,
-    "ga": 17
+    "gp": 9,
+    "sa": 240,
+    "ga": 18
    },
    "nst": {
-    "gp": 8,
-    "sa": 204,
-    "ga": 17
+    "gp": 9,
+    "sa": 239,
+    "ga": 18
    }
   },
   {
@@ -444,30 +416,58 @@
    "name": "Tristan Jarry",
    "team": "EDM",
    "nhl": {
-    "gp": 12,
-    "sa": 332,
-    "ga": 32
+    "gp": 13,
+    "sa": 358,
+    "ga": 33
    },
    "nst": {
-    "gp": 12,
-    "sa": 333,
-    "ga": 32
+    "gp": 13,
+    "sa": 359,
+    "ga": 33
    }
   }
  ],
  "flagged": [
   {
+   "name": "Ilya Sorokin",
+   "team": "NYI",
+   "nhl": {
+    "gp": 22,
+    "sa": 636,
+    "ga": 53
+   },
+   "nst": {
+    "gp": 22,
+    "sa": 633,
+    "ga": 53
+   }
+  },
+  {
    "name": "Jesper Wallstedt",
    "team": "MIN",
    "nhl": {
-    "gp": 27,
-    "sa": 711,
-    "ga": 63
+    "gp": 28,
+    "sa": 722,
+    "ga": 65
    },
    "nst": {
-    "gp": 27,
-    "sa": 708,
-    "ga": 63
+    "gp": 28,
+    "sa": 719,
+    "ga": 65
+   }
+  },
+  {
+   "name": "Jet Greaves",
+   "team": "CBJ",
+   "nhl": {
+    "gp": 15,
+    "sa": 401,
+    "ga": 43
+   },
+   "nst": {
+    "gp": 15,
+    "sa": 398,
+    "ga": 43
    }
   }
  ]
