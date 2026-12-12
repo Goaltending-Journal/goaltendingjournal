@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Coaching Toolkits · The Goaltending Research Project</title>
-<meta name="description" content="Coaching Toolkits for goalie coaches: Research 101, key goalie topics, Active Research, Monthly Briefs and Study Reviews.">
+<meta name="description" content="Coaching Toolkits for goalie coaches: Research 101, Key Topics &amp; Gaps, Active Research, Monthly Briefs and Study Reviews.">
 <meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -57,9 +57,9 @@ main.wrap > .lid{margin-bottom:-24px}
 /* Side rail like NHL DataViz and About (Goldy, 2026-11-24): one module set at a time */
 .bframe{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--ice) 60%,transparent);padding:clamp(14px,2.4vw,24px)}
 .railcol{position:sticky;top:76px;display:grid;gap:14px}
+.brail{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .howto{margin:0;padding:0 16px;font:13px/1.5 var(--f-body);color:var(--fog)}
 .howto b{display:block;margin-bottom:4px;font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase}
-.brail{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .brail h5{margin:0 0 8px;font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--fog)}
 .views{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .views button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--chalk);font:500 14px var(--f-body);text-align:left;cursor:pointer}
@@ -136,6 +136,9 @@ main.wrap > .lid{margin-bottom:-24px}
 .welcome .brief p{margin:0 0 14px}
 .welcome h2{margin:4px 0 14px;font:600 clamp(30px,3.8vw,42px)/1.05 var(--display)}
 .welcome .pull{font:400 clamp(20px,2.2vw,24px)/1.3 var(--display);color:var(--crease);margin:18px 0}
+.welcome .brief .tk{font-weight:700;color:var(--chalk);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--crease) 55%,transparent);text-underline-offset:3px}
+.welcome .brief .tk:hover,.welcome .brief .tk:focus-visible{color:var(--crease)}
+.welcome .note-h{margin:6px 0 14px;font:700 12px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--crease)}
 .welcome .go{font:600 18px var(--display);letter-spacing:.02em;color:var(--crease)}
 .ph{position:relative;margin:0;border-radius:12px;overflow:hidden;background:var(--boards);isolation:isolate}
 .ph img{display:block;width:100%;height:100%;object-fit:cover}
@@ -281,40 +284,52 @@ main.wrap > .lid{margin-bottom:-24px}
 </header>
 
 <main class="wrap" id="main">
-  <header class="lid lid-photo" style="--lid-img:url(photos/briefs-header.jpg)" aria-labelledby="h-briefs-page"><div class="tt"><div class="bar"></div><div class="eb">Learning modules</div><h1 id="h-briefs-page">Coaching <span class="spectrum">Toolkits</span></h1></div></header>
+  <header class="lid lid-photo" style="--lid-img:url(photos/toolkits-header.jpg);--lid-pos:72%" aria-labelledby="h-briefs-page"><div class="tt"><div class="bar"></div><div class="eb">Learning modules</div><h1 id="h-briefs-page">Coaching <span class="spectrum">Toolkits</span></h1></div></header>
 
   <div class="bframe">
   <div class="railcol">
   <aside class="brail" aria-label="Toolkits"><nav aria-label="Toolkits"><h5>Toolkits</h5><ul class="views" id="views">
-      <li><button type="button" data-v="welcome"><i></i>Welcome</button></li>
+      <li><button type="button" data-v="welcome"><i></i>Introduction</button></li>
       <li><button type="button" data-v="r101"><i></i>Research 101</button></li>
-      <li><button type="button" data-v="topics"><i></i>Key Goalie Topics</button></li>
+      <li><button type="button" data-v="topics"><i></i>Key Topics &amp; Gaps</button></li>
       <li><button type="button" data-v="tracker"><i></i>Active Research</button></li>
       <li><button type="button" data-v="monthly"><i></i>Monthly Briefs</button></li>
       <li><button type="button" data-v="featured"><i></i>Study Reviews</button></li>
     </ul></nav></aside>
-  <p class="howto"><b>How to use</b>Select a Toolkit above to view it. Start with the Welcome, then Research 101. New to the GRP? Read the <a href="about.html#primer">GRP Primer</a> on About. Note: Your lesson progress saves to your local browser.</p>
+  <p class="howto"><b>How to use</b>Select a Toolkit above to view it. Start with the Introduction, then Research 101. New to the GRP? Read the <a href="about.html#primer">GRP Primer</a> on About. Note: Your lesson progress saves to your local browser.</p>
   </div>
   <div class="bviews" id="bviews">
   <section class="bv welcome" id="welcome" aria-labelledby="h-welcome">
-    <figure class="ph wide"><img src="photos/r101/welcome-coach.jpg" alt="A goalie and a goalie coach stand arm in arm, smiling, at a Goalie Guild camp" width="1800" height="750" decoding="async"></figure>
+    <!-- Introduction (Goldy's text, 2026-12-12; was the Welcome letter): toolkit names link to their views -->
     <div class="brief">
-      <h2 id="h-welcome">Welcome to the GRP Toolkits section!</h2>
-      <p>Our Toolkits are designed to give goalie coaches an easy way to learn about the basics of sports science and evidence-based research into ice hockey goaltending. Each one includes a variety of exercises and visualizers that will help you get familiar with the fascinating world of sports research.</p>
-      <p>As goalie coaches, regardless of age or level, we are in service to some of the most dynamic and talented athletes in the world. Goaltending comes with many complex layers of unique demands both on and off the ice, which can be both a blessing and a curse.</p>
+      <h2 id="h-welcome">GRP Toolkits: An Introduction</h2>
+      <p>Welcome to our <b>Coaching Toolkits</b> section!</p>
+      <p>These simple learning modules are designed to help goalie coaches of all levels gain a basic understanding of evidence-based research into ice hockey goaltending.</p>
+      <p>We recommend starting with the <a class="tk" href="#r101">Research 101</a> toolkit. This five-part module gives you the essentials for how sports research works, along with the most common acronyms and terms you'll encounter. It also includes a launchpad for how to use research in your coaching.</p>
+      <p>From there, get familiar with our nine goaltending research categories with the <a class="tk" href="#topics">Key Topics &amp; Gaps</a> toolkit. As you can see, all nine of these fields are still full of limitations, voids, and unknowns.</p>
+      <p>That's where our <a class="tk" href="#featured">Study Reviews</a> also come in handy. We take the complex literature of a relevant research study and break it down in a way that is easy for coaches to digest and apply!</p>
+      <p>Another key GRP feature is our unique <a class="tk" href="research.html">Oracles</a> section, which houses the entirety of our project's deep <a class="tk" href="about.html#knowledge-base">Knowledge Base</a>. This is like a living, breathing library of evidence-based goaltending research. Easy to navigate and plenty of rabbit holes to go down.</p>
+      <p>We think you will enjoy our <a class="tk" href="#tracker">Active Research</a> map as well. This toolkit is constantly being updated with new studies, advancements, and emerging partnerships in goaltending research. This is one of the most important features in the GRP, as the research world continues to grow.</p>
+      <p>Lastly, our <a class="tk" href="#monthly">Monthly Briefs</a> provide a consistent published report that includes new evidence, updates on all of the active research, any new verifiable findings, field news, corrections, and more.</p>
+      <p>As part of our mission, we're always looking to refine our offerings, so look for more Toolkits being added as time goes on.</p>
     </div>
     <div class="ph-pair">
       <figure class="ph"><img src="photos/r101/coaches-talk.jpg" alt="A coach talks with two goalies on the ice at a Goalie Guild camp" width="1200" height="800" loading="lazy" decoding="async"></figure>
       <figure class="ph"><img src="photos/r101/filming.jpg" alt="A phone on a tripod films a goalie drill in front of the net" width="1200" height="800" loading="lazy" decoding="async"></figure>
     </div>
     <div class="brief">
-      <p>As coaches, that means we also develop a highly specified set of skills. We aren't just specialized coaches in a team sport; we're facilitators of movement and designers of practice environments. We are masters of weaving both art and science together in ways that allow skill and confidence to grow and flourish.</p>
-      <p>The purpose of the GRP, including these Toolkits, is to help upskill your knowledge base and refine your creative personalized approach to coaching.</p>
-      <p>As you enjoy what our project has to offer, we want you to know one thing:</p>
-      <p class="pull"><b>You do not need to be a scientist to understand sports science, and you do not need a Master's degree to apply evidence-based research to your goalie coaching.</b></p>
-      <p>If you are committed to coaching at a higher level and designing with purpose and intent, we believe the Toolkits, along with everything else the GRP has to offer, is a great place to start.</p>
+      <h3 class="note-h">A note from the Director</h3>
+      <p>As goalie coaches, regardless of our age or experience, we are in service to some of the most dynamic and talented athletes in the world. That means we are also constantly developing our own skillsets, methods, and philosophies.</p>
+      <p>In fact, some of the best goalie coaches I've ever met were also some of the best learners. The quest for knowledge, the pursuit of improving methods, and the lack of ego were traits and behaviors consistently shared between all of them.</p>
+      <p>While we have become true masters of weaving the art and science of coaching together with one of the most complex positions in sports, we must realize that studying and integrating evidence-based research can take us to all-new heights.</p>
+      <p>Unfortunately, even in today's world, very few coaches are willing to take that leap.</p>
+      <p>That's why the purpose of the GRP, along with these Toolkits, is to help coaches do exactly that.</p>
+      <p>Push yourself to get uncomfortable. Commit to reading a full research paper from Abstract to References at your own pace. Consider the evidence, get familiar with the researchers and their previous work, and share your findings with other coaches!</p>
+      <p>Most importantly, just remember:</p>
+      <p class="pull"><b><i>You do not need to be a scientist to understand sports science, and you do not need a Master's degree to apply evidence-based research to your goalie coaching.</i></b></p>
+      <p>If you are committed to excellence and improving the lives of the goalies you train, I believe the GRP and our Toolkits are a great place to start. And if you see the value in what we're building and you're ready to collaborate with a strong community of coaches that have similar mindsets and aspirations, then we hope to see you join one of our Workshops or Conferences very soon!</p>
+      <p class="sig">Justin Goldman<small>GRP Director</small></p>
       <p><a class="go" href="#r101">Start with Research 101 →</a></p>
-      <p class="sig">Goldy<small>Project Director, The Goaltending Research Project</small></p>
     </div>
   </section>
   <section class="bv" id="featured" aria-label="Study Reviews">
@@ -373,7 +388,7 @@ main.wrap > .lid{margin-bottom:-24px}
   <section class="topics-v bv" id="topics" aria-labelledby="h-topics">
     <div class="tp-head">
       <div>
-        <h2 id="h-topics">Key Goalie Topics</h2>
+        <h2 id="h-topics">Key Topics &amp; Gaps</h2>
         <p class="tp-how">Open a study and find its topic in the Oracles to paint that topic's crease. Your progress stays in this browser. <button type="button" class="tp-reset" id="tp-reset">Reset</button></p>
       </div>
       <figure class="tp-sum" aria-labelledby="tp-sum-cap">
