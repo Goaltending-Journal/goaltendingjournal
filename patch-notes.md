@@ -3,7 +3,11 @@
   Edit it right here on GitHub; the newest version goes at the top.
 
   Format:
-    ## v1.2.3 · 24 November 2026      <- version, a middle dot, then the date
+    ## v0.35.1 · 12 December 2026
+- **Homepage:** new wording for Nine Key Topics and Bringing Research to Life. The Oracle stills now rest and drift gently as you scroll instead of spinning, and the gold spark stays on the hero line.
+- **About:** the Mission now adds how we help goalie coaches use research through our Toolkits, Workshops and Conferences.
+
+## v1.2.3 · 24 November 2026      <- version, a middle dot, then the date
     A one-line summary of the release (optional).
     - One bullet per change. **Bold** and [links](https://example.com) work.
 

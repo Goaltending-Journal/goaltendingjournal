@@ -134,13 +134,15 @@ a{color:inherit;text-decoration:none}
 /* the four Oracles side by side, each a still of the real Oracle turning slowly (Goldy, 2026-12-08: "line up all 4 of them side by side") */
 .door.oracle .orbs{position:absolute;left:20px;right:20px;top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,20px)}
 .door.oracle .orbs figure{margin:0;display:grid;justify-items:center;gap:10px}
-.door.oracle .orbs i{display:block;width:100%;aspect-ratio:1;background:var(--img) center/cover;border-radius:50%;-webkit-mask:radial-gradient(closest-side,#000 80%,transparent);mask:radial-gradient(closest-side,#000 80%,transparent);animation:spin 160s linear infinite;transition:filter .4s,transform .4s}
-.door.oracle .orbs figure:nth-child(even) i{animation-direction:reverse}
+.door.oracle .orbs i{display:block;width:100%;aspect-ratio:1;background:var(--img) center/cover;border-radius:50%;-webkit-mask:radial-gradient(closest-side,#000 80%,transparent);mask:radial-gradient(closest-side,#000 80%,transparent);transform:translateY(var(--py,0px)) scale(var(--ps,1));transition:filter .4s;will-change:transform}
 .door.oracle .orbs figcaption{font-family:var(--m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);transition:color .3s}
 .door.oracle:hover .orbs i{filter:brightness(1.25)}
 .door.oracle:hover .orbs figcaption{color:var(--gold)}
-@keyframes spin{to{transform:rotate(360deg)}}
 .door.oracle .tx p{max-width:24ch}
+/* the Oracle stills rest and drift a little as the page scrolls, each at its own depth (Goldy, 2026-12-11: the whole image spinning "looks off") */
+.door.oracle .orbs i{transition:filter .4s,transform .25s linear;background-size:112%}
+.sec.head p a{color:var(--gold);border-bottom:1px solid var(--gold-d)}
+.sec.head p a:hover{color:#f0d79a}
 @media (max-width:760px){.door.oracle{min-height:360px}.door.oracle .orbs{top:60px;left:16px;right:16px;gap:8px}.door.oracle .orbs figcaption{font-size:8px;letter-spacing:.08em}.chips{display:none}.door.feature .big{display:none}}
 @media (max-width:760px){.doors{grid-template-columns:1fr}.door .big{display:none}}
 
@@ -170,7 +172,7 @@ a{color:inherit;text-decoration:none}
 .hero h1 .ln:nth-child(4) .ini{animation-delay:.8s}
 @keyframes breathe{0%,100%{text-shadow:0 0 0 rgba(201,164,92,0)}50%{text-shadow:0 0 .1em rgba(201,164,92,.35)}}
 /* more gold light (Goldy, 2026-12-07): a spark runs along the hero rule, the Enter buttons catch a shine, the active rail dot glows, the big GRP outline lights up gold letter by letter */
-.hero-foot{position:relative}
+.hero-foot{position:relative;clip-path:inset(-14px 0 0 0)}
 .hero-foot::before{content:"";position:absolute;top:-1px;left:0;width:22%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),#f0d79a,transparent);box-shadow:0 0 8px 1px rgba(201,164,92,.55);animation:spark 7s 2.4s ease-in-out infinite both;opacity:0}
 @keyframes spark{0%{left:-22%;opacity:0}8%{opacity:1}45%{left:100%;opacity:1}46%,100%{left:100%;opacity:0}}
 .go{position:relative;overflow:hidden}
@@ -252,16 +254,16 @@ a{color:inherit;text-decoration:none}
 
 <section id="topics" data-sec>
   <div class="sec head reveal">
-    <div><div class="mono dot">01 · Key research topics</div><h2>Nine topics<br>covered.</h2></div>
-    <p>Goaltending research falls into one (or more) of nine key categories that we track meticulously. Click a topic to learn more.</p>
+    <div><div class="mono dot">01 · Key research topics</div><h2>Nine key<br>topics.</h2></div>
+    <p>We organize all goaltending research into nine key topics. Get familiar with them and their foundational studies in our <a href="toolkits.html#topics">Toolkits</a> section.</p>
   </div>
   <div class="bands" id="bands"></div>
 </section>
 
 <section id="doors" data-sec>
   <div class="sec head reveal">
-    <div><div class="mono dot">02 · Bringing research to life</div><h2>Research made<br>practical.</h2></div>
-    <p>Check out our learning modules for goalie coaches, monthly workshops with researchers, virtual conferences, and more.</p>
+    <div><div class="mono dot">02 · Learning modules</div><h2>Bringing research<br>to life.</h2></div>
+    <p>We help goalie coaches create practical uses for evidence-based research and invite them to share ideas and experiences through our Toolkits, Workshops, and Conferences.</p>
   </div>
   <div class="doors">
     <a class="door wide feature" href="toolkits.html">
@@ -376,6 +378,18 @@ a{color:inherit;text-decoration:none}
   requestAnimationFrame(frame);
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.2});
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+})();
+</script>
+<script>
+/* Oracle tile: parallax drift on scroll instead of spinning the whole still */
+(function(){
+  const orbs=[...document.querySelectorAll(".door.oracle .orbs i")];
+  if(!orbs.length||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const depth=[18,-12,14,-16];let raf=0;
+  function upd(){raf=0;const r=orbs[0].closest(".door").getBoundingClientRect(),vh=innerHeight;
+    const p=Math.max(-1,Math.min(1,((r.top+r.height/2)-vh/2)/(vh/2+r.height/2)));
+    orbs.forEach((o,i)=>{o.style.setProperty("--py",(p*depth[i%4]).toFixed(1)+"px");o.style.setProperty("--ps",(1.04-Math.abs(p)*.04+(i%2?.01:0)).toFixed(3));o.style.backgroundPosition=`${50+p*(i%2?-4:4)}% ${50+p*3}%`;});}
+  addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);upd();
 })();
 </script>
 </body>
