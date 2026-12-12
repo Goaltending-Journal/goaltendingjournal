@@ -3,17 +3,20 @@
   Edit it right here on GitHub; the newest version goes at the top.
 
   Format:
-    ## v0.35.1 · 12 December 2026
-- **Homepage:** new wording for Nine Key Topics and Bringing Research to Life. The Oracle stills now rest and drift gently as you scroll instead of spinning, and the gold spark stays on the hero line.
-- **About:** the Mission now adds how we help coaches and teams design practical uses for research through our Toolkits, Workshops and Conferences.
-
-## v1.2.3 · 24 November 2026      <- version, a middle dot, then the date
+    ## v1.2.3 · 24 November 2026      <- version, a middle dot, then the date
     A one-line summary of the release (optional).
     - One bullet per change. **Bold** and [links](https://example.com) work.
 
   Versions: 0.x until launch. 1.0.0 is the January launch. After that,
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
+
+## v0.35.2 · 12 December 2026
+- **Toolkits:** a shorter, more direct Welcome letter, with a new camp photo at the top.
+
+## v0.35.1 · 12 December 2026
+- **Homepage:** new wording for Nine Key Topics and Bringing Research to Life. The Oracle stills now rest and drift gently as you scroll instead of spinning, and the gold spark stays on the hero line.
+- **About:** the Mission now adds how we help coaches and teams design practical uses for research through our Toolkits, Workshops and Conferences.
 
 ## v0.35.0 · 11 December 2026
 A more visual Research 101.
