@@ -1,0 +1,142 @@
+/* Research Map on Toolkits > Research Tracker (Goldy, 2026-12-11): an old-school flat world map with glowing pins in the topic colours.
+   Drawn by research-tracker-view.js; land from tracker-land.js. Colours come from site-nav.css. */
+.rm{display:grid;gap:12px;margin-top:14px;min-width:0}
+.rm-wrap{position:relative;min-width:0}
+.rm-stage{position:relative;aspect-ratio:1000/520;min-height:300px;overflow:hidden;overflow:clip;border-radius:14px;border:1px solid var(--line);
+  background:var(--bg);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+  --sea0:color-mix(in srgb,var(--crease) 10%,var(--bg));--sea1:color-mix(in srgb,#000 22%,var(--bg))}
+.rm-stage.drag{cursor:grabbing}
+/* an engraved double rule just inside the frame, like an old atlas plate */
+.rm-stage::after{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--chalk) 14%,transparent);border-radius:9px;
+  box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px color-mix(in srgb,var(--chalk) 7%,transparent),inset 0 0 60px rgba(0,0,0,.35);pointer-events:none}
+.rm-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rm-svg .s0{stop-color:var(--sea0)}.rm-svg .s1{stop-color:var(--sea1)}
+.rm-svg .grat line{stroke:color-mix(in srgb,var(--chalk) 9%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:2 5}
+.rm-svg .grat line.eq{stroke:color-mix(in srgb,var(--gold,#c9a45c) 30%,transparent);stroke-dasharray:6 6}
+.rm-svg .land{fill:color-mix(in srgb,var(--crease) 24%,var(--bg));stroke:color-mix(in srgb,var(--crease) 45%,transparent);stroke-width:.7;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.rm-svg .land.dots{fill:url(#rm-dots);stroke:none}
+.rm-svg .dt{fill:color-mix(in srgb,var(--chalk) 13%,transparent)}
+.rm-svg .tie{fill:none;stroke:var(--c);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-dasharray:2 5;stroke-linecap:round;opacity:.55;animation:rm-flow 2.2s linear infinite}
+.rm-svg .tie.on{stroke-width:2.4;opacity:1;filter:drop-shadow(0 0 4px var(--c))}
+.rm-svg .arc{fill:none;stroke:var(--c);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:5 6;filter:drop-shadow(0 0 3px var(--c));animation:rm-flow 1.4s linear infinite}
+@keyframes rm-flow{to{stroke-dashoffset:-22}}
+.rm-pins{position:absolute;inset:0;pointer-events:none}
+.rm-pins>*{position:absolute;pointer-events:auto}
+
+/* Pins: a bright core in the topic colour with a soft glow; active places send out a slow ring */
+.rm-pin{width:26px;height:26px;margin:-13px 0 0 -13px;padding:0;border:0;background:none;cursor:pointer;z-index:2}
+.rm-pin i{position:absolute;left:6px;top:6px;width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 35% 32%,color-mix(in srgb,#fff 70%,var(--c)) 0 18%,var(--c) 46%);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--bg) 70%,transparent),0 0 12px 2px var(--c),0 0 26px 4px color-mix(in srgb,var(--c) 45%,transparent);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.rm-pin.body i{border-radius:3px;transform:rotate(45deg) scale(.92)}
+.rm-pin.active i::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--c);animation:rm-ping 2.6s ease-out infinite}
+.rm-pin.dormant i{opacity:.55;box-shadow:0 0 0 2px color-mix(in srgb,var(--bg) 70%,transparent),0 0 6px var(--c)}
+.rm-pin.small i{box-shadow:0 0 0 2px color-mix(in srgb,var(--bg) 70%,transparent),0 0 0 4px color-mix(in srgb,var(--c) 30%,transparent),0 0 12px 2px var(--c)}
+@keyframes rm-ping{0%{opacity:.9;transform:scale(1)}80%,100%{opacity:0;transform:scale(2.6)}}
+.rm-pin span{position:absolute;left:25px;top:2px;padding:3px 8px;border-radius:6px;white-space:nowrap;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));font:600 11.5px/1.3 var(--f-body);color:var(--chalk);opacity:0;transform:translateX(-4px);
+  transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.rm-pin:hover,.rm-pin:focus-visible,.rm-pin.sel{z-index:4}
+.rm-pin:hover i,.rm-pin:focus-visible i{transform:scale(1.35)}
+.rm-pin.body:hover i,.rm-pin.body:focus-visible i{transform:rotate(45deg) scale(1.25)}
+.rm-pin:hover span,.rm-pin:focus-visible span,.rm-pin.sel span{opacity:1;transform:none}
+.rm-pin.sel i{transform:scale(1.5);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c),0 0 22px 6px var(--c)}
+.rm-pin.body.sel i{transform:rotate(45deg) scale(1.35)}
+.rm-pin:focus-visible{outline:none}
+/* Bubbles: a count ringed in the colours of the places inside */
+.rm-cl{width:34px;height:34px;margin:-17px 0 0 -17px;padding:3px;border:0;border-radius:50%;background:var(--ring);cursor:pointer;z-index:3;
+  box-shadow:0 0 16px 2px color-mix(in srgb,var(--c) 55%,transparent);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.rm-cl b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:color-mix(in srgb,var(--bg) 92%,transparent);font:400 16px/1 var(--display);color:var(--chalk)}
+.rm-cl:hover,.rm-cl:focus-visible{transform:scale(1.12);outline:none}
+.rm-cl::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);animation:rm-ping 3.2s ease-out infinite}
+.rm-leg-l{height:1px;transform-origin:0 0;background:linear-gradient(90deg,color-mix(in srgb,var(--chalk) 40%,transparent),transparent);pointer-events:none!important}
+.rm-hub{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--chalk);box-shadow:0 0 8px var(--chalk);pointer-events:none!important}
+.rm-sat{width:0;height:0;pointer-events:none!important}
+.rm-sat i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;border:2px solid var(--c);background:var(--bg);box-shadow:0 0 8px var(--c)}
+.rm-sat span{position:absolute;left:9px;top:-9px;white-space:nowrap;font:600 10.5px var(--f-body);color:var(--fog);text-shadow:0 1px 3px var(--bg)}
+
+/* Compass rose and controls */
+.rm-rose{position:absolute;left:18px;bottom:16px;width:58px;height:58px;overflow:visible;pointer-events:none;opacity:.75}
+.rm-rose circle{fill:none;stroke:color-mix(in srgb,var(--chalk) 25%,transparent)}
+.rm-rose circle.in{stroke-dasharray:1.5 2.5}
+.rm-rose .pt{fill:color-mix(in srgb,var(--chalk) 14%,transparent);stroke:color-mix(in srgb,var(--chalk) 35%,transparent);stroke-width:.6}
+.rm-rose .n{fill:var(--gold,#c9a45c)}
+.rm-rose text{font:400 10px var(--display);fill:var(--gold,#c9a45c)}
+.rm-ctl{position:absolute;left:16px;top:14px;display:flex;gap:8px;align-items:center;z-index:5}
+.rm-reg,.rm-zm{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(6px)}
+.rm-ctl button{padding:7px 11px;border:0;background:none;color:var(--fog);font:600 12px var(--f-body);cursor:pointer}
+.rm-ctl button+button{border-left:1px solid var(--line)}
+.rm-ctl button:hover,.rm-ctl button:focus-visible{color:var(--chalk);background:color-mix(in srgb,var(--crease) 12%,transparent);outline:none}
+.rm-zm button{width:32px;padding:5px 0;font:400 18px/1 var(--f-body)}
+
+/* The card */
+.rm-card{position:absolute;right:14px;top:14px;bottom:14px;width:310px;overflow:auto;z-index:6;display:grid;align-content:start;gap:9px;padding:16px 16px 18px;
+  border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));border-top:3px solid var(--c);
+  background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(10px);box-shadow:0 18px 50px -20px var(--c),0 10px 30px rgba(0,0,0,.4);cursor:auto}
+.rm-card[hidden]{display:none}
+.rm-card.in{animation:rm-in .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes rm-in{from{opacity:0;transform:translateX(12px)}}
+.rm-x{position:absolute;right:8px;top:6px;width:28px;height:28px;border:0;border-radius:7px;background:none;color:var(--fog);font:400 20px/1 var(--f-body);cursor:pointer}
+.rm-x:hover,.rm-x:focus-visible{color:var(--chalk);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.rm-ch{display:flex;align-items:center;gap:10px;padding-right:30px}
+.rm-card h3{margin:0;display:flex;gap:8px;align-items:flex-start;font:600 21px/1.12 var(--display);color:var(--chalk)}
+.rm-card h3 .emb{flex:none;width:20px;height:20px;margin-top:1px;stroke:var(--c)}
+.rm-card h3 .tk-emb{grid-row:auto;width:24px;height:24px;border:0;background:none;flex:none}
+.rm-card h3 .tk-emb.logo img{width:22px;height:22px}
+.rm-pl{font-size:12px;color:var(--fog);margin-top:-4px}
+.rm-tp{display:flex;flex-wrap:wrap;gap:5px}
+.rm-tp span{display:inline-flex;align-items:center;gap:6px;padding:3px 8px 3px 6px;border-radius:6px;font:600 11px var(--f-body);color:var(--chalk);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.rm-tp i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}
+.rm-card p{margin:0;font-size:13.5px;line-height:1.5;color:var(--chalk)}
+.rm-card p.rm-none{font-size:12px;font-style:italic;color:var(--mute)}
+.rm-ld{font-size:12px;line-height:1.45;color:var(--fog)}
+.rm-with{display:grid;gap:5px}
+.rm-with>span{font:700 9.5px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.rm-with button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 8px;align-items:center;padding:7px 9px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--c) 8%,transparent);text-align:left;cursor:pointer;color:var(--chalk)}
+.rm-with button i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}
+.rm-with button b{font:600 12.5px/1.3 var(--f-body)}
+.rm-with button small{grid-column:2;font-size:11.5px;color:var(--fog)}
+.rm-with button:hover,.rm-with button:focus-visible{background:color-mix(in srgb,var(--c) 16%,transparent);outline:none}
+.rm-lk{font-size:12.5px;line-height:1.45}
+.rm-lk a{color:var(--c);font-weight:600}
+/* the lab's goalie papers, one stop per year from 2017 to 2026 */
+.rm-lane{position:relative;display:grid;grid-template-columns:repeat(10,1fr);align-items:center;padding:16px 0 2px}
+.rm-lane::before{content:"";position:absolute;left:5%;right:5%;top:22px;height:2px;background:var(--line);border-radius:2px}
+.rm-lane>*{position:relative;display:grid;justify-items:center;gap:3px;text-decoration:none}
+.rm-lane span i{width:5px;height:5px;margin-top:4px;border-radius:50%;background:var(--line)}
+.rm-lane a i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--bg),0 0 10px var(--c);transition:transform .2s}
+.rm-lane a b{position:absolute;top:-15px;font:600 9.5px var(--f-data);color:var(--fog)}
+.rm-lane a:hover i,.rm-lane a:focus-visible i{transform:scale(1.35)}
+
+/* Under the map: topic filters and the key */
+.rm-key{display:grid;gap:8px}
+.rm-tk{display:flex;flex-wrap:wrap;gap:6px}
+.rm-tk button{display:inline-flex;align-items:center;gap:7px;padding:5px 10px 5px 8px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));border-radius:8px;
+  background:color-mix(in srgb,var(--c) 9%,transparent);color:var(--chalk);font:600 12px var(--f-body);cursor:pointer;transition:opacity .2s,background .2s}
+.rm-tk button i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.rm-tk.some button[aria-pressed="false"]{opacity:.42;background:none}
+.rm-tk button:hover,.rm-tk button:focus-visible{background:color-mix(in srgb,var(--c) 18%,transparent);outline:none}
+.rm-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;font-size:11.5px;color:var(--mute)}
+.rm-leg span{display:inline-flex;align-items:center;gap:6px}
+.rm-leg i{width:9px;height:9px;border-radius:50%;background:var(--crease);box-shadow:0 0 6px var(--crease)}
+.rm-leg i.body{border-radius:2px;transform:rotate(45deg) scale(.85)}
+.rm-leg i.pulse{background:none;border:2px solid var(--crease)}
+.rm-leg i.dim{opacity:.45;box-shadow:none}
+.rm-leg i.tie{width:18px;height:0;border-radius:0;background:none;border-top:2px dotted var(--crease);box-shadow:none}
+.rm-roam{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-top:10px;border-top:1px solid var(--line)}
+.rm-roam>span{font:700 10px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.rm-roam button{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px dashed color-mix(in srgb,var(--c) 50%,var(--line));border-radius:8px;background:none;color:var(--chalk);font:600 12px var(--f-body);cursor:pointer}
+.rm-roam button .emb{width:16px;height:16px;stroke:var(--c)}
+.rm-roam button:hover,.rm-roam button:focus-visible{background:color-mix(in srgb,var(--c) 12%,transparent);outline:none}
+.rm-mk summary{cursor:pointer;font:600 13px var(--f-body);color:var(--fog)}
+.rm-mk summary small{margin-left:8px;font-weight:400;color:var(--mute)}
+
+@media (max-width:700px){
+  .rm-stage{aspect-ratio:auto;height:430px}
+  .rm-card{position:static;width:auto;margin-top:-4px;backdrop-filter:none;background:color-mix(in srgb,var(--c) 6%,var(--bg))}
+  .rm-ctl{left:12px;right:12px;top:12px;justify-content:space-between}
+  .rm-ctl button{padding:7px 9px}
+  .rm-rose{width:44px;height:44px;left:14px;bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){.rm-pin.active i::after,.rm-cl::after,.rm-svg .arc{animation:none}.rm-card.in{animation:none}}
