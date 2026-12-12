@@ -12,7 +12,7 @@
 -->
 
 ## v0.35.2 · 12 December 2026
-- **Toolkits:** a shorter, more direct Welcome letter.
+- **Toolkits:** a shorter, more direct Welcome letter, with a new camp photo at the top.
 
 ## v0.35.1 · 12 December 2026
 - **Homepage:** new wording for Nine Key Topics and Bringing Research to Life. The Oracle stills now rest and drift gently as you scroll instead of spinning, and the gold spark stays on the hero line.
