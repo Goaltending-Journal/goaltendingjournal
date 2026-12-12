@@ -53,7 +53,7 @@ window.GRJ_SOURCES = {
             "updated": "2026-11-29"
           },
           {
-            "title": "Research Tracker",
+            "title": "Active Research",
             "file": "research-tracker.js",
             "feeds": "toolkits.html",
             "line": "Labs, federations, events and open gaps; a directory, not evidence.",
@@ -244,7 +244,7 @@ window.GRJ_SOURCES = {
       "date": "2026-11-29",
       "words": 8817,
       "notes": 4,
-      "line": "Current labs, governing bodies, equipment makers, federations and analytics events. Source of the Research Tracker.",
+      "line": "Current labs, governing bodies, equipment makers, federations and analytics events. Source of the Active Research map.",
       "slug": "research-labs-and-equipment"
     },
     {

@@ -9,7 +9,7 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 | `index.html` | The home page: a bold title with a GGR photo, a scrolling topic strip, the nine topics as full-width colour bands (study counts from `data.js`, researcher count from `researchers-data.js`), doors to Briefs (featured), the Oracles, Peer Reviews, Conferences and NHL DataViz, and a "Welcome" end. Photos are in `photos/home/` (`oracle-globe.jpg` is a still of the Master Oracle). |
 | `primer.html` | The GRP Primer, opened from the first About view: the same leather-bound book as a page of its own (scroll opens the cover, then one page turn per chapter). |
 | `research.html` | The Oracles page: the Master Oracle (`constellation.js`), the Evidence Oracle table, the Researcher Network Map and Heatmap, and the Coaching Oracle tab (`coaching-oracle.js`). |
-| `toolkits.html` | Briefs: Research 101, Key Goalie Topics, Research Tracker, Monthly Briefs, Study Reviews (with every brief listed) and the Knowledge Base (GitHub source map, open-access journals, GRP reports; `resources.css`, `sources-view.js`). Base styles in `learn.css`. |
+| `toolkits.html` | Briefs: Research 101, Key Goalie Topics, Active Research, Monthly Briefs, Study Reviews (with every brief listed) and the Knowledge Base (GitHub source map, open-access journals, GRP reports; `resources.css`, `sources-view.js`). Base styles in `learn.css`. |
 | `glove-positioning.html` | Brief 1, Glove Positioning Analysis, with its interactive explainer. |
 | `workshops.html` | GRP Workshops: the monthly virtual design sprint. `reviews.html` forwards here. |
 | `conference.html` | The Virtual Conference. |

@@ -89,7 +89,7 @@ window.GRJ_TRACKER = {
       note: "Talent, draft accuracy and long-term projection in all players. Shared a 2025 talent webinar with Maple Leafs and MLSE research staff. Goalies largely excluded from the draft data.",
       url: "https://kpe.utoronto.ca/node/5124" }
   ],
-  /* Equipment makers: no maker publishes independent goalie test data. Shown as one honest row each. */
+  /* Equipment makers: no maker publishes independent goalie test data. Shown as bubbles on the map; add logo: "brand/makers/<file>" to show a logo instead of the name. A comma-separated name gives one bubble each. */
   makers: [
     { name: "CCM", note: "Funds the Dalhousie goalie lab (and Western before it). Results not public. Mask marketing numbers come from bike and ski helmet tests." },
     { name: "Bauer", note: "Funds McGill's IHRG; partner in Rethink the Rink Year 9 (goalie chest protectors). No goalie test data published." },

@@ -129,8 +129,22 @@
 .rm-roam button{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px dashed color-mix(in srgb,var(--c) 50%,var(--line));border-radius:8px;background:none;color:var(--chalk);font:600 12px var(--f-body);cursor:pointer}
 .rm-roam button .emb{width:16px;height:16px;stroke:var(--c)}
 .rm-roam button:hover,.rm-roam button:focus-visible{background:color-mix(in srgb,var(--c) 12%,transparent);outline:none}
-.rm-mk summary{cursor:pointer;font:600 13px var(--f-body);color:var(--fog)}
-.rm-mk summary small{margin-left:8px;font-weight:400;color:var(--mute)}
+/* Equipment maker bubbles (Goldy, 2026-12-12): click one to read its note */
+.rm-mk{padding-top:12px;border-top:1px solid var(--line)}
+.rm-mh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 10px}
+.rm-mh span{font:700 10px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.rm-mh small{font-size:12px;color:var(--mute)}
+.rm-mbs{display:flex;flex-wrap:wrap;gap:10px}
+.rm-mb{display:grid;place-items:center;width:76px;height:76px;padding:12px;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--chalk) 9%,transparent),color-mix(in srgb,var(--chalk) 3%,transparent) 70%);color:var(--chalk);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.rm-mb span{font:600 12px/1.1 var(--display);letter-spacing:-.01em;text-align:center;overflow-wrap:anywhere}
+.rm-mb img{max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1) brightness(1.6)}
+.rm-mb:hover,.rm-mb:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb,var(--crease) 60%,var(--line));outline:none}
+.rm-mb[aria-expanded="true"]{border-color:var(--crease);box-shadow:0 0 0 3px color-mix(in srgb,var(--crease) 22%,transparent),0 0 18px color-mix(in srgb,var(--crease) 30%,transparent)}
+.rm-mb[aria-expanded="true"] img{filter:none}
+.rm-mn{margin:12px 0 0;max-width:68ch;font-size:13.5px;line-height:1.55;color:var(--fog)}
+.rm-mn b{color:var(--chalk);margin-right:4px}
+@media (max-width:560px){.rm-mb{width:64px;height:64px;padding:10px}.rm-mb span{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.rm-mb{transition:none}}
 
 @media (max-width:700px){
   .rm-stage{aspect-ratio:auto;height:430px}

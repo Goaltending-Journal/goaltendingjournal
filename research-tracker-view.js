@@ -1,4 +1,4 @@
-/* Research Tracker view on toolkits.html (Goldy, 2026-11-29; the Research Lanes and the Federations & Clubs list became one Research Map, 2026-12-11).
+/* Active Research view on toolkits.html (was Research Tracker, renamed 2026-12-12; Latest ticker removed) (Goldy, 2026-11-29; the Research Lanes and the Federations & Clubs list became one Research Map, 2026-12-11).
    Data: research-tracker.js (window.GRJ_TRACKER, kept by the Research Agent from "Goalie research labs and equipment", 29 Nov 2026).
    A directory of who is researching what, not evidence. Flags and emblems are drawn here; no logos or maker branding.
    Tabs: Research Map (labs, federations and clubs as pins; styles in research-map.css, land in tracker-land.js) and Open Gaps. */
@@ -56,20 +56,14 @@
   const placed = all.filter((x) => x.at), roam = all.filter((x) => !x.at);
   // ties the report names between two places (research-tracker.js "with"), drawn as lines on the map
   const ties = all.flatMap((x) => (x.with || []).map((w) => ({ a: x, b: all.find((y) => y.name.startsWith(w.to)), why: w.why }))).filter((t) => t.b);
-  const makers = (D.makers || []).map((m) => `<li><b>${esc(m.name)}</b><span>${esc(m.note)}</span></li>`).join("");
+  // Equipment makers as bubbles (Goldy, 2026-12-12): a logo when research-tracker.js names a "logo" file, else the maker's name set in type
+  const mk = (D.makers || []).flatMap((m) => m.name.split(/,\s*/).map((n) => ({ ...m, name: n })));
+  const makers = mk.map((m, i) => `<button type="button" class="rm-mb" data-m="${i}" aria-expanded="false">${m.logo ? `<img src="${esc(m.logo)}" alt="${esc(m.name)}">` : `<span>${esc(m.name)}</span>`}</button>`).join("");
 
-  // The Wire: the newest evidence-based studies in the Oracles (data.js), newest year first, each linking to the study
-  const REC_ = typeof REC !== "undefined" ? REC : [];
-  const wHref = (r) => r.doi ? "https://doi.org/" + r.doi : (r.link || (r.pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + r.pmid + "/" : "research.html#database"));
-  const wItems = REC_.filter((r) => r.y).sort((a, b) => b.y - a.y || b.i - a.i).slice(0, 10)
-    .map((r) => `<a href="${esc(wHref(r))}" target="_blank" rel="noopener noreferrer" style="--c:var(--t-${esc((r.tp || ["dev"])[0])})"><span></span><strong>${esc(r.t)}</strong><small>${r.y}</small></a>`).join("");
-  const wire = wItems ? `<div class="tk-wire" aria-label="Latest evidence-based studies"><div class="lab"><i></i><b>Latest</b></div><div class="tk-wr"><div class="tk-wn">${wItems}<span aria-hidden="true" style="display:contents">${wItems.replace(/<a /g, '<a tabindex="-1" ')}</span></div></div></div>` : "";
   const usedT = Object.keys(TN).filter((k) => placed.some((x) => x.topics.includes(k)));
-  root.innerHTML = `<div class="tk-head"><h2 id="h-tracker">Research Tracker</h2>
-      <p class="lead">Where goalie research happens: the labs, and the federations and clubs around them.</p>
-      <p class="tk-note">A directory, not evidence. Updated ${esc(D.updated)}. Studies themselves live in the Oracles.</p></div>
+  root.innerHTML = `<div class="tk-head"><h2 id="h-tracker">Active Research</h2>
+      <p class="lead">An interactive map featuring active goaltending research</p></div>
     <div class="tk-p" id="tkp-a">
-      ${wire}
       <div class="rm" id="rm">
         <div class="rm-wrap"><div class="rm-stage" id="rm-stage">
           <svg class="rm-svg" id="rm-svg" aria-hidden="true"><defs>
@@ -87,7 +81,7 @@
         <div class="rm-key"><div class="rm-tk" role="group" aria-label="Show topics">${usedT.map((k) => `<button type="button" data-k="${k}" aria-pressed="true" style="--c:var(--t-${k})"><i></i>${TN[k]}</button>`).join("")}</div>
           <p class="rm-leg"><span><i class="lab"></i>Lab</span><span><i class="body"></i>Federation or club</span><span><i class="pulse"></i>Active</span><span><i class="dim"></i>Dormant</span><span><i class="tie"></i>Working together</span><span>Drag to move, click a pin to open it</span></p></div>
         <div class="rm-roam"><span>No single home</span>${roam.map((x) => `<button type="button" data-id="${x.id}" style="--c:var(--t-${x.topics[0]})">${emb(x.kind)}${esc(x.name)}</button>`).join("")}</div>
-        ${makers ? `<details class="rm-mk"><summary>Equipment makers <small>No maker publishes independent goalie test data.</small></summary><ul class="tk-makers">${makers}</ul></details>` : ""}
+        ${makers ? `<div class="rm-mk"><p class="rm-mh"><span>Equipment makers</span><small>No maker publishes independent goalie test data.</small></p><div class="rm-mbs">${makers}</div><p class="rm-mn" id="rm-mn" aria-live="polite" hidden></p></div>` : ""}
       </div></div>`;
 
   /* Research Map (Goldy, 2026-12-11): an old-school flat world map with glowing pins in each place's main topic colour.
@@ -199,6 +193,14 @@
     const [x, y, zz] = fit([bb[0] - 2, bb[1] - 2, bb[2] + 2, bb[3] + 2], 60);
     if (z < zMax() * .97 && (bb[2] - bb[0] > .3 || bb[3] - bb[1] > .3)) { fan = null; go(x, y, Math.min(zMax(), zz)); }
     else { fan = c.dataset.g; draw(); }
+  });
+  const mn = $("rm-mn");
+  root.querySelector(".rm-mbs")?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-m]"); if (!b) return;
+    const on = b.getAttribute("aria-expanded") !== "true";
+    root.querySelectorAll(".rm-mb").forEach((x) => x.setAttribute("aria-expanded", "false"));
+    b.setAttribute("aria-expanded", String(on));
+    mn.hidden = !on; if (on) { const m = mk[+b.dataset.m]; mn.innerHTML = `<b>${esc(m.name)}</b> ${esc(m.note)}`; }
   });
   root.querySelector(".rm-roam").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) openCard(+b.dataset.id); });
   root.querySelector(".rm-ctl").addEventListener("click", (e) => {
