@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.36.1 · 12 December 2026
+- **Type:** titles and headings across the site now use Geist, a clean, modern face made for data and science products. It replaces Fjalla One.
+
 ## v0.36.0 · 12 December 2026
 A cleaner Toolkits page, and the Knowledge Base moves to About.
 - **Key Goalie Topics:** less text on every card, and the coloured crease is now something you can play with: point at a slice to lift it out and light its topic, or click it to jump to that topic's card.
