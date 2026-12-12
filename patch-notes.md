@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.36.3 · 12 December 2026
+- **Toolkits:** the Welcome view is now the Introduction, with a new letter and a note from the Director. The header now shows the goalie and coach photo, and Key Goalie Topics is renamed Key Topics & Gaps.
+
 ## v0.36.2 · 12 December 2026
 - **Toolkits:** the Research Tracker is now called Active Research. Its header is one short line, the Latest ticker is gone, and the equipment makers now show as bubbles you can click.
 
