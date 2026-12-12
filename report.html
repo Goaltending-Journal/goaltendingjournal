@@ -77,7 +77,7 @@ article.md{min-width:0;max-width:72ch;font:17px/1.7 var(--serif);color:var(--cha
   </div>
 </header>
 <main class="rp" id="main">
-  <header class="rp-head" id="rp-head"><a class="back" href="toolkits.html#knowledge-base">← Knowledge Base</a></header>
+  <header class="rp-head" id="rp-head"><a class="back" href="about.html#knowledge-base">← Knowledge Base</a></header>
   <nav class="toc" id="rp-toc" aria-label="Contents" hidden></nav>
   <article class="md" id="rp-body" aria-live="polite"></article>
 </main>
@@ -139,19 +139,15 @@ article.md{min-width:0;max-width:72ch;font:17px/1.7 var(--serif);color:var(--cha
   function load() {
     const slug = location.hash.slice(1).replace(/[^a-z0-9-]/g, ""), r = S.reports.find((x) => x.slug === slug);
     const head = $("rp-head"), body = $("rp-body"), toc = $("rp-toc");
-    const back = '<a class="back" href="toolkits.html#knowledge-base">← Knowledge Base</a>';
+    const back = '<a class="back" href="about.html#knowledge-base">← Knowledge Base</a>';
     toc.hidden = true; toc.innerHTML = "";
-    if (!r) { head.innerHTML = back + "<h1>Report not found</h1>"; body.innerHTML = `<p>There is no GRP report at this link. The full list is in the <a href="toolkits.html#knowledge-base">Knowledge Base</a>.</p>`; document.title = "Report not found · The Goaltending Research Project"; return; }
-    const c = r.topic ? `var(--t-${r.topic})` : "var(--crease)", file = `reports/${slug}.md`;
+    if (!r) { head.innerHTML = back + "<h1>Report not found</h1>"; body.innerHTML = `<p>There is no GRP report at this link. The full list is in the <a href="about.html#knowledge-base">Knowledge Base</a>.</p>`; document.title = "Report not found · The Goaltending Research Project"; return; }
+    // Reports are held back until Goldy has reviewed and edited each one (2026-12-11): the files are off the site, so every report shows Coming soon
+    const c = r.topic ? `var(--t-${r.topic})` : "var(--crease)";
     head.style.setProperty("--c", c);
-    head.innerHTML = `${back}<span class="kind">${esc(r.kind)}</span><h1>${esc(r.title)}</h1><p class="line">${esc(r.line)}</p>
-      <div class="meta"><span>${day(r.date)}</span>${r.words ? `<span>${r.words.toLocaleString("en")} words</span>` : ""}${r.notes ? `<span>Built from ${r.notes} research ${r.notes === 1 ? "summary" : "summaries"}</span>` : ""}<a href="${REPO}/blob/main/${file}" target="_blank" rel="noopener">Source on GitHub</a></div>`;
+    head.innerHTML = `${back}<span class="kind">${esc(r.kind)}</span><h1>${esc(r.title)}</h1>`;
     document.title = `${r.title} · The Goaltending Research Project`;
-    body.innerHTML = "";
-    fetch(file, { cache: "no-cache" }).then((x) => { if (!x.ok) throw 0; return x.text(); }).then((src) => {
-      const d = md(src); body.innerHTML = d.html;
-      if (d.toc.length > 1) { toc.innerHTML = "<h5>Contents</h5>" + d.toc.map(([id, t]) => `<a href="#${slug}" data-to="${id}">${inline(t)}</a>`).join(""); toc.hidden = false; }
-    }).catch(() => { body.innerHTML = ""; head.insertAdjacentHTML("afterend", ""); body.innerHTML = `<div class="empty">This report is being prepared for the site and will be here soon.</div>`; });
+    body.innerHTML = `<div class="empty">Coming soon. This report is being reviewed and edited before it is published.</div>`;
   }
   // Contents links scroll inside the page without changing the hash (the hash names the report)
   $("rp-toc").addEventListener("click", (e) => { const a = e.target.closest("a[data-to]"); if (!a) return; e.preventDefault();

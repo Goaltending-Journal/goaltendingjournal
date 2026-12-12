@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Coaching Toolkits · The Goaltending Research Project</title>
-<meta name="description" content="Coaching Toolkits for goalie coaches: Research 101, key goalie topics, the Research Tracker, Monthly Briefs, Study Reviews and the Knowledge Base.">
+<meta name="description" content="Coaching Toolkits for goalie coaches: Research 101, key goalie topics, the Research Tracker, Monthly Briefs and Study Reviews.">
 <meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -74,13 +74,21 @@ main.wrap > .lid{margin-bottom:-24px}
 .topics-v h2{margin:0;font:600 34px/1 var(--display)}
 .topics-v .lead{margin:8px 0 10px;max-width:60ch;font-size:15px;line-height:1.55;color:var(--fog)}
 .tp-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin-bottom:20px}
-.tp-how{margin:0;font-size:13px;color:var(--fog)}
+.tp-how{margin:10px 0 0;font-size:13px;color:var(--fog)}
 .tp-reset{font:600 12px var(--f-body);color:var(--crease);background:none;border:0;padding:0 0 0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 /* Summary crease (Goldy picked "Crease Arcs", 2026-11-29): one goal crease split into nine topic wedges that paint as topics fill */
-.tp-sum{margin:0;width:min(240px,100%);flex:none}
+.tp-sum{margin:0;width:min(300px,100%);flex:none}
 .tp-sum svg{display:block;width:100%;height:auto;overflow:visible}
 .tp-sum .wd{filter:saturate(1.25) brightness(1.1);transform-box:view-box;transform-origin:100px 100px;transition:opacity .6s ease,filter .6s ease}
 .tp-sum .wd.on{animation:cr-in .9s cubic-bezier(.2,.8,.2,1) backwards,cr-breathe 4.8s ease-in-out 1s infinite;animation-delay:calc(var(--i) * 70ms),calc(1s + var(--i) * 260ms)}
+.tp-sum .wd{cursor:pointer;outline:none;transition:opacity .6s ease,filter .4s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.tp-sum .wd.hot{opacity:1!important;transform:translate(var(--dx),var(--dy));filter:drop-shadow(0 0 9px var(--wc)) saturate(1.45) brightness(1.2)}
+.tp-sum svg.focus .wd:not(.hot){opacity:.18!important}
+.tp-sum .l{transition:fill .3s ease}
+.tps.focus li:not(.hot){opacity:.5}
+.tps li.hot{border-color:color-mix(in srgb,var(--c) 70%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent),0 14px 36px -16px var(--c)}
+.tps li.ping{animation:tp-ping 1.1s ease}
+@keyframes tp-ping{30%{box-shadow:0 0 0 3px var(--c),0 0 40px -6px var(--c)}}
 .tp-sum .gl{stroke:var(--fog);stroke-width:1.5;stroke-linecap:round;opacity:.55}
 .tp-sum .sheen{animation:cr-sheen 6s ease-in-out 1.2s infinite}
 .tp-sum .n{font:400 34px var(--display);fill:var(--chalk)}
@@ -90,7 +98,7 @@ main.wrap > .lid{margin-bottom:-24px}
 @keyframes cr-sheen{0%{transform:translateX(-120px)}55%,100%{transform:translateX(220px)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-.tps li{display:grid;grid-template-rows:auto 1fr auto auto;gap:12px;padding:18px;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;background:var(--bg);transition:border-color .3s ease,box-shadow .3s ease}
+.tps li{display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:18px;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;background:var(--bg);transition:border-color .3s ease,box-shadow .3s ease,opacity .3s ease}
 .tps li.full{border-color:color-mix(in srgb,var(--c) 60%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent),0 12px 32px -16px var(--c)}
 .tp-top{display:flex;align-items:center;gap:12px}
 /* Card crease: the left half paints when the study is opened, the right half when the topic is found in the Oracles;
@@ -310,7 +318,6 @@ main.wrap > .lid{margin-bottom:-24px}
 .mb-body .next{font:italic 15px var(--serif);color:var(--fog);margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
 @media (max-width:620px){.mb-rec .yrow{grid-template-columns:minmax(0,1fr)}.mb-rec .y{line-height:1}.mb-rec .yr{gap:3px}.mb-rec .m{font-size:9px}.mb-no{font-size:64px}.mb-mast{gap:4px 16px}}
 </style>
-<link rel="stylesheet" href="resources.css">
 <link rel="stylesheet" href="brand.css">
 </head>
 <body>
@@ -341,7 +348,6 @@ main.wrap > .lid{margin-bottom:-24px}
       <li><button type="button" data-v="tracker"><i></i>Research Tracker</button></li>
       <li><button type="button" data-v="monthly"><i></i>Monthly Briefs</button></li>
       <li><button type="button" data-v="featured"><i></i>Study Reviews</button></li>
-      <li><button type="button" data-v="resources"><i></i>Knowledge Base</button></li>
     </ul></nav></aside>
   <p class="howto"><b>How to use</b>Select a Toolkit above to view it. Start with the Welcome, then Research 101. New to the GRP? Read the <a href="about.html#primer">GRP Primer</a> on About. Note: Your lesson progress saves to your local browser.</p>
   </div>
@@ -424,11 +430,10 @@ main.wrap > .lid{margin-bottom:-24px}
     <div class="tp-head">
       <div>
         <h2 id="h-topics">Key Goalie Topics</h2>
-        <p class="lead">Every study in the Oracles falls within one of nine research topics, each with its own colour across the GRP. Each topic has one Foundational Study: the place to start reading.</p>
         <p class="tp-how">Open a study and find its topic in the Oracles to paint that topic's crease. Your progress stays in this browser. <button type="button" class="tp-reset" id="tp-reset">Reset</button></p>
       </div>
       <figure class="tp-sum" aria-labelledby="tp-sum-cap">
-        <svg viewBox="0 0 200 122" id="tp-ring" aria-hidden="true"></svg>
+        <svg viewBox="0 0 200 122" id="tp-ring" role="group" aria-label="The nine topics"></svg>
         <figcaption class="sr" id="tp-sum-cap"><span id="tp-n">0</span> of 9 topics read</figcaption>
       </figure>
     </div>
@@ -441,41 +446,6 @@ main.wrap > .lid{margin-bottom:-24px}
   <!-- Monthly Brief (Goldy, 2026-12-02): one issue a month; index monthly-brief.js, issues in monthly-brief/; filled by monthly-brief-view.js -->
   <section class="monthly-v bv" id="monthly" aria-labelledby="h-monthly"><h2 id="h-monthly">Monthly Briefs</h2></section>
 
-  <!-- Knowledge Base (Goldy, 2026-12-09; was Resources, 2026-12-08, and before that the Sources view on About). GitHub, Journals and GRP Reports, filled by sources-view.js -->
-  <section class="bv" id="resources" aria-labelledby="h-resources">
-    <div class="res-head">
-      <div><small>Updated <span id="src-updated"></span></small><h2 id="h-resources">Knowledge Base</h2>
-        <p>How the GRP works, in the open: the code and data behind every page, the open-access journals we read, and the GRP's own research reports.</p></div>
-      <svg class="res-net" viewBox="0 0 230 150" aria-hidden="true">
-        <g class="orb">
-          <g style="--c:var(--t-dev)"><path class="sp" data-t="srt-gh" id="res-sp-gh" d="M44 45L115 75"/><circle class="sat" data-t="srt-gh" cx="44" cy="45" r="9"/><circle class="pulse" r="3"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#res-sp-gh"/></animateMotion></circle></g>
-          <g style="--c:var(--t-vis)"><path class="sp" data-t="srt-jr" id="res-sp-jr" d="M190 34L115 75"/><circle class="sat" data-t="srt-jr" cx="190" cy="34" r="9"/><circle class="pulse" r="3"><animateMotion dur="3.1s" begin="-1s" repeatCount="indefinite"><mpath href="#res-sp-jr"/></animateMotion></circle></g>
-          <g style="--c:var(--jade-c)"><path class="sp" data-t="srt-rp" id="res-sp-rp" d="M128 140L115 75"/><circle class="sat" data-t="srt-rp" cx="128" cy="140" r="9"/><circle class="pulse" r="3"><animateMotion dur="2.2s" begin="-.6s" repeatCount="indefinite"><mpath href="#res-sp-rp"/></animateMotion></circle></g>
-        </g>
-        <circle class="glow" cx="115" cy="75" r="34"/><circle class="hub" cx="115" cy="75" r="24"/><text x="115" y="80.5" text-anchor="middle">GRP</text>
-      </svg>
-    </div>
-    <div class="src-tabs" role="tablist" aria-label="Knowledge Base">
-      <button type="button" role="tab" id="srt-gh" aria-controls="srp-gh" aria-selected="true" style="--c:var(--t-dev)"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="9" cy="25" r="3"/><circle cx="23" cy="11" r="3"/><path d="M9 10v12M23 14c0 6-14 3-14 8"/></svg><span class="n" id="src-n-gh">0</span><span class="lb">GitHub files</span></button>
-      <button type="button" role="tab" id="srt-jr" aria-controls="srp-jr" aria-selected="false" tabindex="-1" style="--c:var(--t-vis)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7c4-2 8-2 12 1v18c-4-3-8-3-12-1zM28 7c-4-2-8-2-12 1v18c4-3 8-3 12-1z"/></svg><span class="n" id="src-n-jr">0</span><span class="lb">Journals</span></button>
-      <button type="button" role="tab" id="srt-rp" aria-controls="srp-rp" aria-selected="false" tabindex="-1" style="--c:var(--jade-c)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h11l6 6v20H8z"/><path d="M19 3v6h6M12 15h9M12 19h9M12 23h6"/></svg><span class="n" id="src-n-rp">0</span><span class="lb">GRP Reports</span></button>
-      <i class="src-ind" aria-hidden="true"></i>
-    </div>
-    <div class="src-panel" role="tabpanel" id="srp-gh" aria-labelledby="srt-gh" tabindex="0"></div>
-    <div class="src-panel" role="tabpanel" id="srp-jr" aria-labelledby="srt-jr" tabindex="0" hidden>
-          <p class="src-lead">Every open-access sports journal in the Directory of Open Access Journals, updated <span id="journals-updated"></span>. A fee means authors pay an article processing charge; readers never pay.</p>
-          <p class="count" id="j-count" role="status" aria-live="polite" tabindex="-1"></p>
-          <div class="tablewrap">
-            <table>
-              <thead><tr><th scope="col">Journal</th><th scope="col">Publisher</th><th scope="col">Country</th><th scope="col">Author fee</th></tr></thead>
-              <tbody id="j-body"></tbody>
-            </table>
-          </div>
-          <nav class="pager" id="j-pager" aria-label="Journal pages"></nav>
-          <p class="note">From the subject "Sports" (which includes sports medicine) at <a href="https://doaj.org" rel="noopener">doaj.org</a>.</p>
-    </div>
-    <div class="src-panel" role="tabpanel" id="srp-rp" aria-labelledby="srt-rp" tabindex="0" hidden></div>
-  </section>
   </div>
   </div>
 </main>
@@ -491,9 +461,6 @@ main.wrap > .lid{margin-bottom:-24px}
 <script src="research-tracker-view.js" defer></script>
 <script src="monthly-brief.js"></script>
 <script src="monthly-brief-view.js" defer></script>
-<script src="journals-data.js"></script>
-<script src="sources-data.js"></script>
-<script src="sources-view.js" defer></script>
 <script>
 /* Research Topics: cards with crease marks, and the nine-wedge summary crease (Goldy picked "Crease Arcs", 2026-11-29) */
 (function () {
@@ -502,18 +469,14 @@ main.wrap > .lid{margin-bottom:-24px}
   const save = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
   let st = load();
   const list = document.getElementById("tps");
-  const person = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2.5 15c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5z"/></svg>';
   list.innerHTML = F.map((t) => {
     const study = t.brief || ("https://doi.org/" + t.doi);
     return `<li style="--c: var(--t-${t.k})" data-k="${t.k}">
       <div class="tp-top"><svg class="tp-cr" viewBox="0 0 60 40" aria-hidden="true"><path class="out" d="M6 34A24 24 0 0 1 54 34"/><path class="hf" data-h="0" d="M6 34A24 24 0 0 1 30 10V34Z"/><path class="hf" data-h="1" d="M30 10A24 24 0 0 1 54 34H30Z"/><path class="rim" d="M6 34A24 24 0 0 1 54 34"/><line class="gl" x1="1" x2="59" y1="34.5" y2="34.5"/></svg>
       <div><h3>${t.topic}</h3><span class="tp-pct">0 of 2 steps</span></div></div>
-      <p class="bl">${t.blurb}</p>
       <div class="fs"><span class="fs-k">Foundational Study${t.provisional ? ' <span class="prov">Provisional</span>' : ""}</span>
         <a class="st" href="https://doi.org/${t.doi}" target="_blank" rel="noopener" data-step="0">${t.title}</a>
-        <small>${t.by} · ${t.j}</small>
-        <p>${t.why}</p>
-        <span class="who">${person}${t.n}</span></div>
+        <small>${t.by}</small></div>
       <div class="tp-steps"><a href="${study}"${t.brief ? "" : ' target="_blank" rel="noopener"'} data-step="0"><i></i>${t.brief ? "Read the Brief" : "Read the study"}</a><a href="research.html" data-step="1"><i></i>Find it in the Oracles</a></div>
     </li>`;
   }).join("");
@@ -524,10 +487,11 @@ main.wrap > .lid{margin-bottom:-24px}
     return `M${pt(r0, a0)}L${pt(r1, a0)}A${r1} ${r1} 0 0 1 ${pt(r1, a1)}L${pt(r0, a1)}A${r0} ${r0} 0 0 0 ${pt(r0, a0)}Z`; };
   ring.innerHTML = `<defs><linearGradient id="tp-sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="tp-clip"></clipPath></defs>
     <path d="M${cx - r1} ${cy}A${r1} ${r1} 0 0 1 ${cx + r1} ${cy}" fill="none" stroke="var(--line)"/>
-    ${F.map((t, i) => `<path class="wd" data-k="${t.k}" d="${wedge(i)}" style="--i:${i};--wc:var(--t-${t.k});fill:var(--t-${t.k})"/>`).join("")}
+    ${F.map((t, i) => { const m = Math.PI + (i + .5) * Math.PI / 9;
+      return `<path class="wd" data-k="${t.k}" d="${wedge(i)}" tabindex="0" role="button" aria-label="${t.topic}" style="--i:${i};--wc:var(--t-${t.k});fill:var(--t-${t.k});--dx:${(7 * Math.cos(m)).toFixed(2)}px;--dy:${(7 * Math.sin(m)).toFixed(2)}px"/>`; }).join("")}
     <g clip-path="url(#tp-clip)"><rect class="sheen" x="0" y="0" width="70" height="${cy}" fill="url(#tp-sh)"/></g>
     <line class="gl" x1="2" x2="198" y1="${cy + .5}" y2="${cy + .5}"/>
-    <text class="n" id="tp-big" x="${cx}" y="${cy - 6}" text-anchor="middle">0</text><text class="l" x="${cx}" y="${cy + 16}" text-anchor="middle">of 9 topics read</text>`;
+    <text class="n" id="tp-big" x="${cx}" y="${cy - 6}" text-anchor="middle">0</text><text class="l" id="tp-lb" x="${cx}" y="${cy + 16}" text-anchor="middle">of 9 topics read</text>`;
   const clip = ring.querySelector("#tp-clip");
   function paint() {
     let full = 0;
@@ -538,7 +502,7 @@ main.wrap > .lid{margin-bottom:-24px}
       li.classList.toggle("full", n === 2); li.classList.toggle("part", n === 1);
       li.querySelectorAll(".tp-steps a").forEach((a) => a.classList.toggle("ok", !!s[+a.dataset.step]));
       const w = ring.querySelector(`.wd[data-k="${t.k}"]`);
-      w.style.opacity = n === 0 ? .14 : n === 1 ? .55 : 1;
+      w.style.opacity = n === 0 ? .32 : n === 1 ? .66 : 1;
       w.classList.toggle("on", n === 2);
       if (n === 2) full++;
     });
@@ -550,6 +514,31 @@ main.wrap > .lid{margin-bottom:-24px}
     const a = e.target.closest("a[data-step]"); if (!a) return;
     const k = a.closest("li").dataset.k; st[k] = st[k] || [0, 0]; st[k][+a.dataset.step] = 1; save(st); paint();
   });
+  // The crease and the cards answer each other (Goldy, 2026-12-11): point at a slice and it lifts out, the centre names its topic and
+  // its card lights while the rest dim; point at a card and its slice lifts and the centre names it; click or press Enter on a slice to jump to its card.
+  const big = document.getElementById("tp-big"), lb = document.getElementById("tp-lb");
+  function hot(k, dim) {
+    ring.querySelectorAll(".wd").forEach((w) => w.classList.toggle("hot", w.dataset.k === k));
+    list.querySelectorAll("li").forEach((li) => li.classList.toggle("hot", li.dataset.k === k));
+    list.classList.toggle("focus", !!k && !!dim); ring.classList.toggle("focus", !!k);
+    const t = k && F.find((x) => x.k === k);
+    if (t) { const s = st[k] || [0, 0], n = (s[0] ? 1 : 0) + (s[1] ? 1 : 0);
+      big.textContent = n === 2 ? "✓" : n + "/2"; lb.textContent = t.topic; lb.style.fill = `var(--t-${k})`; }
+    else { paint(); lb.textContent = "of 9 topics read"; lb.style.fill = ""; }
+  }
+  function jump(k) {
+    const li = list.querySelector(`li[data-k="${k}"]`); if (!li) return;
+    li.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    li.classList.remove("ping"); void li.offsetWidth; li.classList.add("ping");
+  }
+  ring.addEventListener("pointerover", (e) => { const w = e.target.closest(".wd"); if (w) hot(w.dataset.k, true); });
+  ring.addEventListener("pointerleave", () => hot(null));
+  ring.addEventListener("focusin", (e) => { const w = e.target.closest(".wd"); if (w) hot(w.dataset.k, true); });
+  ring.addEventListener("focusout", () => hot(null));
+  ring.addEventListener("click", (e) => { const w = e.target.closest(".wd"); if (w) jump(w.dataset.k); });
+  ring.addEventListener("keydown", (e) => { const w = e.target.closest(".wd"); if (w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); jump(w.dataset.k); } });
+  list.addEventListener("pointerover", (e) => { const li = e.target.closest("li[data-k]"); if (li && !li.classList.contains("hot")) hot(li.dataset.k); });
+  list.addEventListener("pointerleave", () => hot(null));
   document.getElementById("tp-reset").addEventListener("click", () => { st = {}; save(st); paint(); });
   paint();
 })();
@@ -562,8 +551,8 @@ main.wrap > .lid{margin-bottom:-24px}
 })();
 </script>
 <script>
-/* Rail: one view at a time; hashes open their view (old #latest, #briefs and #labs links open Study Reviews; #knowledge-base opens the
-   Knowledge Base, whose id stays "resources"). The GRP Primer moved to About (Goldy, 2026-12-09), so #primer forwards there. */
+/* Rail: one view at a time; hashes open their view (old #latest, #briefs and #labs links open Study Reviews; #knowledge-base and
+   #resources forward to the Knowledge Base, now on About under Ethics & Standards (Goldy, 2026-12-11)). The GRP Primer moved to About (Goldy, 2026-12-09), so #primer forwards there. */
 (function () {
   const box = document.getElementById("bviews"), list = document.getElementById("views");
   const btns = [...list.querySelectorAll("button[data-v]")], ids = btns.map((b) => b.dataset.v);
@@ -571,7 +560,7 @@ main.wrap > .lid{margin-bottom:-24px}
   function show(id, push) {
     if (id === "primer") { location.replace("about.html#primer"); return; }
     if (["latest", "briefs", "labs"].includes(id)) id = "featured";
-    if (id === "knowledge-base") id = "resources";
+    if (id === "knowledge-base" || id === "resources") { location.replace("about.html#knowledge-base"); return; }   // moved to About (Goldy, 2026-12-11)
     if (!ids.includes(id)) id = "welcome";   // the Welcome opens first (Goldy, 2026-12-10); Research 101 is next
     box.querySelectorAll(":scope > .bv").forEach((s) => s.classList.toggle("on", s.id === id));
     btns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.v === id)));

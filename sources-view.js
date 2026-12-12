@@ -1,8 +1,8 @@
-/* Toolkits > Resources (was About > Sources; moved to toolkits.html#resources, Goldy 2026-12-08): three stat tabs (GitHub, Journals,
+/* About > Knowledge Base (about.html#knowledge-base, under Ethics & Standards since 2026-12-11; was Toolkits > Resources and About > Sources): three stat tabs (GitHub, Journals,
    GRP Reports) that count up, a sliding indicator and a GRP network that lights the open tab's spoke. Goldy picked layout C, the Source Map (2026-11-29).
    GitHub: each data file is wired to the pages it feeds, with pulses flowing along the lines; hover or focus a file to light its lines
    (on a phone the lines fold into chips). Journals: the DOAJ table, a page at a time (journalsTable below). GRP Reports: a reading list with a bar for length and
-   a dot per research summary; each report opens in report.html#<slug>. Data: sources-data.js (window.GRJ_SOURCES). */
+   a dot per research summary; reports show "Coming soon" and do not open until Goldy has reviewed and edited each one (2026-12-11). Data: sources-data.js (window.GRJ_SOURCES). */
 (function sourcesView() {
   const S = window.GRJ_SOURCES, box = document.getElementById("resources");
   if (!S || !box) return;
@@ -65,9 +65,9 @@
   let ri = 0;
   $("srp-rp").innerHTML = `<p class="src-lead">Research reports written for the GRP. Each one is a reading of the evidence, not new evidence, and lists every source it used.</p>
     <div class="rl-scale" aria-hidden="true"><span>Length</span><span>${words(maxW)}</span></div>
-    <ul class="rl">${reps.map((r) => { const c = r.topic ? `var(--t-${r.topic})` : "var(--accent)", href = r.slug ? `report.html#${r.slug}` : "";
-      return `<li style="--c:${c};--i:${ri++}"><div><span class="k">${esc(r.kind)}</span><h3>${href ? `<a href="${href}">${esc(r.title)}</a>` : esc(r.title)}</h3></div>
-        <div class="side"><span>${esc(r.label || day(r.date))}</span>${href ? `<a href="${href}">Read →</a>` : ""}</div>
+    <ul class="rl">${reps.map((r) => { const c = r.topic ? `var(--t-${r.topic})` : "var(--accent)";
+      return `<li style="--c:${c};--i:${ri++}"><div><span class="k">${esc(r.kind)}</span><h3>${esc(r.title)}</h3></div>
+        <div class="side"><span>${esc(r.label || day(r.date))}</span><span class="soon">Coming soon</span></div>
         <p>${esc(r.line)}</p>
         <div class="len">${r.words ? `<span class="bar" style="--w:${(70 * r.words / maxW).toFixed(1)}%"></span><span>${words(r.words)}</span>` : `<span>Monthly</span>`}${
           r.notes ? `<span class="dots" aria-hidden="true">${Array.from({ length: r.notes }, (_, j) => `<i style="--j:${j}"></i>`).join("")}</span><span>${notes(r.notes)}</span>` : ""}</div></li>`; }).join("")}</ul>

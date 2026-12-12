@@ -3,7 +3,7 @@
    GitHub keeps the Source Map Goldy picked (C, 2026-11-29): data files wired to the pages they feed, now with data pulses flowing along the lines.
    Drawn by sources-view.js from sources-data.js and journals-data.js. */
 #resources{--gold:#c9a45c;display:grid;gap:20px;min-width:0}
-.bviews.js>#resources:not(.on){display:none}   /* the id rule above outranks the rail's .bv hide rule, so hide it again here */
+.aviews.js>#resources:not(.on){display:none}   /* the id rule above outranks About's .sec hide rule, so hide it again here */
 .res-head{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;align-items:center}
 .res-head small{font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--fog)}
 .res-head h2{margin:6px 0 10px;font:600 34px/1 var(--display)}
@@ -106,6 +106,7 @@
 .rl p{margin:0;grid-column:1;font:14px/1.5 var(--sans);color:var(--muted)}
 .rl .side{grid-row:1/3;grid-column:2;display:grid;gap:4px;align-content:start;justify-items:end;font:500 13px var(--sans);color:var(--mute);white-space:nowrap}
 .rl .side a{font-weight:600;color:var(--accent)}
+.rl .side .soon{font:700 10.5px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
 .rl .len{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .rl .bar{height:6px;border-radius:3px;background:var(--c);width:var(--w);min-width:6px;opacity:.85;transform-origin:left}
 .rl .len span{font:500 12px var(--f-data);color:var(--mute);white-space:nowrap}
