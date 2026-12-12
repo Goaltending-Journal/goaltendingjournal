@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Coaching Toolkits · The Goaltending Research Project</title>
-<meta name="description" content="Coaching Toolkits for goalie coaches: Research 101, key goalie topics, the Research Tracker, Monthly Briefs and Study Reviews.">
+<meta name="description" content="Coaching Toolkits for goalie coaches: Research 101, key goalie topics, Active Research, Monthly Briefs and Study Reviews.">
 <meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -20,7 +20,7 @@
 <script src="theme.js"></script>
 <script src="page-lid.js" defer></script>
 <style>
-/* Briefs (Goldy, 2026-11-10; rail reworked 2026-12-02; renamed 2026-12-09): Research 101, Key Goalie Topics, Research Tracker, Monthly Briefs, Study Reviews and Knowledge Base
+/* Briefs (Goldy, 2026-11-10; rail reworked 2026-12-02; renamed 2026-12-09): Research 101, Key Goalie Topics, Active Research (was Research Tracker), Monthly Briefs, Study Reviews and Knowledge Base
    (in Study Reviews the featured study leads, every brief is listed below it). Coaching Labs were removed for a future version (Goldy, 2026-12-02). Tokens come from site-nav.css. */
 .spectrum{background:var(--word-grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:spectrum 16s linear infinite}
 @keyframes spectrum{to{background-position:300% 0}}
@@ -186,22 +186,9 @@ main.wrap > .lid{margin-bottom:-24px}
 .tk-st.small{color:var(--warn)}
 @keyframes tk-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--crease) 70%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
 /* The Wire (Goldy, 2026-12-05, option A): newest evidence-based studies scrolling under the tabs; pauses on hover/focus */
-.tk-wire{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;border-bottom:1px solid var(--line)}
-.tk-wire .lab{display:flex;align-items:center;gap:8px;padding-right:14px;border-right:1px solid var(--line);font:500 10px/1 var(--f-data);letter-spacing:.14em;text-transform:uppercase;color:var(--fog)}
-.tk-wire .lab i{width:7px;height:7px;border-radius:50%;background:var(--crease);animation:tkLive 2s ease-in-out infinite}
 @keyframes tkLive{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--crease) 60%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
-.tk-wire .tk-wr{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 92%,transparent)}
-.tk-wire .tk-wn{display:flex;width:max-content;animation:tkRun 90s linear infinite}
-.tk-wire:hover .tk-wn,.tk-wire:focus-within .tk-wn{animation-play-state:paused}
 @keyframes tkRun{to{transform:translateX(-50%)}}
-.tk-wire a{display:flex;align-items:center;gap:10px;padding:13px 24px 13px 16px;white-space:nowrap;border-right:1px solid var(--line);color:var(--chalk);text-decoration:none}
-.tk-wire a span{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
-.tk-wire a strong{font:400 18px/1 var(--f-display);letter-spacing:.01em}
-.tk-wire a:hover strong,.tk-wire a:focus-visible strong{color:var(--crease)}
-.tk-wire a small{font:500 10px/1 var(--f-data);letter-spacing:.1em;color:var(--mute)}
-@media (max-width:560px){.tk-wire .lab b{display:none}.tk-wire a strong{font-size:16px}}
-@media (prefers-reduced-motion:reduce){.tk-wire .run,.tk-wire .lab i{animation:none}.tk-wire .tk-wr{overflow-x:auto}}
-.tk-makers,.tk-gaps{list-style:none;margin:0;padding:0}
+.tk-gaps{list-style:none;margin:0;padding:0}
 .tk-emb{grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--crease) 10%,transparent);border:1px solid color-mix(in srgb,var(--crease) 28%,var(--line))}
 .tk-emb.logo img{width:30px;height:30px;object-fit:contain}
 .tk-emb.logo .emb,.tk-emb .lg-d{display:none}
@@ -210,10 +197,6 @@ main.wrap > .lid{margin-bottom:-24px}
 .tk-emb.nologo img{display:none!important}.tk-emb.nologo .emb{display:block}
 .emb{width:24px;height:24px;fill:none;stroke:var(--crease);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tk-prov{font-size:11.5px;color:var(--warn)}
-.tk-makers{display:grid;gap:0;margin-top:6px}
-.tk-makers li{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:4px 16px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
-.tk-makers b{font-weight:600;color:var(--chalk)}
-.tk-makers span{color:var(--fog)}
 /* gaps */
 .tk-gaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .tp-gaps{margin-top:34px}
@@ -306,7 +289,7 @@ main.wrap > .lid{margin-bottom:-24px}
       <li><button type="button" data-v="welcome"><i></i>Welcome</button></li>
       <li><button type="button" data-v="r101"><i></i>Research 101</button></li>
       <li><button type="button" data-v="topics"><i></i>Key Goalie Topics</button></li>
-      <li><button type="button" data-v="tracker"><i></i>Research Tracker</button></li>
+      <li><button type="button" data-v="tracker"><i></i>Active Research</button></li>
       <li><button type="button" data-v="monthly"><i></i>Monthly Briefs</button></li>
       <li><button type="button" data-v="featured"><i></i>Study Reviews</button></li>
     </ul></nav></aside>
@@ -404,7 +387,7 @@ main.wrap > .lid{margin-bottom:-24px}
   </section>
 
   <!-- Research Tracker (Goldy, 2026-11-29; Research Map since 2026-12-11): Research Map and Open Gaps tabs; filled by research-tracker-view.js -->
-  <section class="tracker-v bv" id="tracker" aria-labelledby="h-tracker"><h2 id="h-tracker">Research Tracker</h2></section>
+  <section class="tracker-v bv" id="tracker" aria-labelledby="h-tracker"><h2 id="h-tracker">Active Research</h2></section>
 
   <!-- Monthly Brief (Goldy, 2026-12-02): one issue a month; index monthly-brief.js, issues in monthly-brief/; filled by monthly-brief-view.js -->
   <section class="monthly-v bv" id="monthly" aria-labelledby="h-monthly"><h2 id="h-monthly">Monthly Briefs</h2></section>

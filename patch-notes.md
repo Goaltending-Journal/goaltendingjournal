@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.36.2 · 12 December 2026
+- **Toolkits:** the Research Tracker is now called Active Research. Its header is one short line, the Latest ticker is gone, and the equipment makers now show as bubbles you can click.
+
 ## v0.36.1 · 12 December 2026
 - **Type:** titles and headings across the site now use Geist, a clean, modern face made for data and science products. It replaces Fjalla One.
 
