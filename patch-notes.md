@@ -11,6 +11,14 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.36.0 · 12 December 2026
+A cleaner Toolkits page, and the Knowledge Base moves to About.
+- **Key Goalie Topics:** less text on every card, and the coloured crease is now something you can play with: point at a slice to lift it out and light its topic, or click it to jump to that topic's card.
+- **About:** the Knowledge Base now sits under Ethics & Standards (old Toolkits links still work).
+- **GRP Reports:** each report now shows "Coming soon" while it is reviewed and edited before publishing.
+- **Research Tracker:** now an interactive Research Map. Labs, federations and clubs glow on a flat world map in their topic colours; click a pin to open it, follow the lines between groups that work together, and filter by topic.
+- **Key Goalie Topics:** the Open Gaps moved here, under the topic cards, and light up with the crease.
+
 ## v0.35.2 · 12 December 2026
 - **Toolkits:** a shorter, more direct Welcome letter, with a new camp photo at the top.
 

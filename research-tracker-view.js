@@ -1,12 +1,12 @@
-/* Research Tracker view on toolkits.html (Goldy, 2026-11-29: one view, three tabs; layout B "Research Lanes").
+/* Research Tracker view on toolkits.html (Goldy, 2026-11-29; the Research Lanes and the Federations & Clubs list became one Research Map, 2026-12-11).
    Data: research-tracker.js (window.GRJ_TRACKER, kept by the Research Agent from "Goalie research labs and equipment", 29 Nov 2026).
    A directory of who is researching what, not evidence. Flags and emblems are drawn here; no logos or maker branding.
-   Active Research: one lane per lab from 2017 to today; each goalie paper is a stop in the lab's topic colour. Clicking a stop
-   (or the lab's name) opens a strip under the lane with the paper, the lab's note and its leads. */
+   Tabs: Research Map (labs, federations and clubs as pins; styles in research-map.css, land in tracker-land.js) and Open Gaps. */
 (function () {
   const D = window.GRJ_TRACKER, root = document.getElementById("tracker");
   if (!D || !root) return;
   const TN = { hip: "Hip & Groin", inj: "Injury & Safety", eq: "Equipment", vis: "Vision & Anticipation", phy: "Physiology & Training", bio: "Movement & Biomechanics", psy: "Psychology & Cognition", dev: "Development & Coaching", stats: "Performance Analytics" };
+  const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t} <span aria-hidden="true">↗</span></a>`;
 
@@ -50,39 +50,13 @@
   const SL = { active: "Active", small: "Small line", dormant: "Dormant", rules: "Rules and standards" };
   const badge = (s) => `<span class="tk-st ${s}">${SL[s] || s}</span>`;
 
-  // Lanes
-  const Y0 = 2017, Y1 = 2027.5, NOW = 2026.92, pos = (y) => ((y + .5 - Y0) / (Y1 - Y0)) * 100;
-  const labs = D.active;
-  const paperFor = (l, y) => (l.papers || []).find((p) => p.year === y) || (l.latest && new RegExp(`\\b${y}\\b`).test(l.latest.cite) ? { year: y, cite: l.latest.cite, url: l.latest.url } : null);
-  const nActive = labs.filter((l) => l.status === "active").length;
-  const axis = [2018, 2020, 2022, 2024, 2026].map((y) => `<span style="left:${pos(y)}%">${y}</span>`).join("");
-  const lanes = labs.map((l, i) => {
-    const c = `var(--t-${l.topics[0]})`, ys = [...l.years].sort(), first = ys[0], last = ys[ys.length - 1];
-    return `<li class="tk-lab ${l.status}" style="--c:${c}" data-i="${i}">
-      <button type="button" class="tk-nm" aria-expanded="false" aria-controls="tk-x${i}"><span class="tk-fl">${flagsOf(l.place).map(flag).join("")}</span><span><b>${esc(l.name)}</b><small>${esc(l.place)}</small></span></button>
-      <div class="tk-lane" role="group" aria-label="Goalie papers from ${esc(l.name)}">
-        ${ys.length > 1 ? `<span class="tk-span" style="left:${pos(first)}%;width:${pos(last) - pos(first)}%"></span>` : ""}
-        ${l.status === "active" && last ? `<span class="tk-live" style="left:${pos(last)}%;width:${pos(NOW) - pos(last)}%"></span>` : ""}
-        ${ys.length ? "" : `<span class="tk-empty">No published goalie papers</span>`}
-        ${ys.map((y) => `<button type="button" class="tk-stop" data-y="${y}" style="left:${pos(y)}%" aria-label="${y} goalie paper"><span>${y}</span></button>`).join("")}
-      </div>
-      <div class="tk-side">${badge(l.status)}${dots(l.topics)}</div>
-      <div class="tk-x" id="tk-x${i}" hidden></div>
-    </li>`;
-  }).join("");
-
-  const bodies = D.bodies.map((b) => {
-    const iihf = /test\.rulebook/.test(b.url);
-    // The NHL row shows the league's own shield (Goldy's call, 2026-11-29), served from the NHL's logo CDN; the drawn emblem stays as the fallback.
-    const nhl = /^NHL\b/.test(b.name), L = "https://assets.nhle.com/logos/nhl/svg/NHL_";
-    const mark = nhl ? `<span class="tk-emb logo"><img class="lg-l" src="${L}light.svg" alt="NHL" width="30" height="30" onerror="this.parentNode.classList.add('nologo')"><img class="lg-d" src="${L}dark.svg" alt="NHL" width="30" height="30" onerror="this.parentNode.classList.add('nologo')">${emb(b.kind)}</span>` : `<span class="tk-emb">${emb(b.kind)}</span>`;
-    return `<li class="tk-org">${mark}
-      <div class="tk-oh"><b>${esc(b.name)}</b><span class="tk-fl">${flagsOf(b.place).map(flag).join("")}</span><small>${esc(b.kind)} · ${esc(b.place)}</small></div>
-      <p>${esc(b.note)} ${iihf ? `<span class="tk-prov">Draft rule-book page, link to be confirmed</span>` : ext(b.url, "Source")}</p>
-      ${dots(b.topics)}</li>`;
-  }).join("");
+  const K = 1000 / 360, H = (84 + 58) * K, P = (at) => [(at[1] + 180) * K, (84 - at[0]) * K];
+  const labs = D.active.map((x) => ({ ...x, type: "lab" })), bodies = D.bodies.map((x) => ({ ...x, type: "body" }));
+  const all = [...labs, ...bodies].map((x, i) => ({ ...x, id: i }));
+  const placed = all.filter((x) => x.at), roam = all.filter((x) => !x.at);
+  // ties the report names between two places (research-tracker.js "with"), drawn as lines on the map
+  const ties = all.flatMap((x) => (x.with || []).map((w) => ({ a: x, b: all.find((y) => y.name.startsWith(w.to)), why: w.why }))).filter((t) => t.b);
   const makers = (D.makers || []).map((m) => `<li><b>${esc(m.name)}</b><span>${esc(m.note)}</span></li>`).join("");
-  const gaps = D.gaps.map((g) => `<li class="tk-gap" style="--c:var(--t-${g.topics[0]})"><span class="tk-gk">${dots(g.topics)}${g.topics.map((k) => TN[k]).join(" · ")}</span><p>${esc(g.gap)}</p><small><b>Closest:</b> ${esc(g.closest)}${g.landscape === "New" ? " · New gap" : g.landscape ? ` · Landscape gap ${esc(g.landscape)}` : ""}</small></li>`).join("");
 
   // The Wire: the newest evidence-based studies in the Oracles (data.js), newest year first, each linking to the study
   const REC_ = typeof REC !== "undefined" ? REC : [];
@@ -90,48 +64,170 @@
   const wItems = REC_.filter((r) => r.y).sort((a, b) => b.y - a.y || b.i - a.i).slice(0, 10)
     .map((r) => `<a href="${esc(wHref(r))}" target="_blank" rel="noopener noreferrer" style="--c:var(--t-${esc((r.tp || ["dev"])[0])})"><span></span><strong>${esc(r.t)}</strong><small>${r.y}</small></a>`).join("");
   const wire = wItems ? `<div class="tk-wire" aria-label="Latest evidence-based studies"><div class="lab"><i></i><b>Latest</b></div><div class="tk-wr"><div class="tk-wn">${wItems}<span aria-hidden="true" style="display:contents">${wItems.replace(/<a /g, '<a tabindex="-1" ')}</span></div></div></div>` : "";
+  const usedT = Object.keys(TN).filter((k) => placed.some((x) => x.topics.includes(k)));
   root.innerHTML = `<div class="tk-head"><h2 id="h-tracker">Research Tracker</h2>
-      <p class="lead">Who is doing goalie research now, the federations and clubs around it, and what nobody has studied yet.</p>
-      <p class="tk-note">A directory, not evidence. Updated ${esc(D.updated)} from the GRP report "Goalie research labs and equipment". Studies themselves live in the Oracles.</p></div>
-    <div class="tk-tabs" role="tablist" aria-label="Research Tracker">
-      <button role="tab" id="tkt-a" aria-controls="tkp-a" aria-selected="true">Active Research<b>${nActive} active</b></button>
-      <button role="tab" id="tkt-f" aria-controls="tkp-f" aria-selected="false" tabindex="-1">Federations &amp; Clubs<b>${D.bodies.length}</b></button>
-      <button role="tab" id="tkt-g" aria-controls="tkp-g" aria-selected="false" tabindex="-1">Open Gaps<b>${D.gaps.length}</b></button></div>
-    <div class="tk-p" id="tkp-a" role="tabpanel" aria-labelledby="tkt-a">
+      <p class="lead">Where goalie research happens: the labs, and the federations and clubs around them.</p>
+      <p class="tk-note">A directory, not evidence. Updated ${esc(D.updated)}. Studies themselves live in the Oracles.</p></div>
+    <div class="tk-p" id="tkp-a">
       ${wire}
-      <div class="tk-axis" aria-hidden="true"><span class="tk-ax">${axis}</span></div>
-      <ol class="tk-lanes">${lanes}</ol>
-      <p class="tk-foot">Each stop is a goalie paper from that lab, in the lab's main topic colour. Click a stop or a lab's name to open it. A moving line runs to today for labs that are still active.</p></div>
-    <div class="tk-p" id="tkp-f" role="tabpanel" aria-labelledby="tkt-f" hidden><ul class="tk-orgs">${bodies}</ul>
-      ${makers ? `<h3 class="tk-sub">Equipment makers</h3><p class="tk-foot">No maker publishes independent goalie test data.</p><ul class="tk-makers">${makers}</ul>` : ""}</div>
-    <div class="tk-p" id="tkp-g" role="tabpanel" aria-labelledby="tkt-g" hidden><ol class="tk-gaps">${gaps}</ol></div>`;
+      <div class="rm" id="rm">
+        <div class="rm-wrap"><div class="rm-stage" id="rm-stage">
+          <svg class="rm-svg" id="rm-svg" aria-hidden="true"><defs>
+            <radialGradient id="rm-sea" cx="50%" cy="45%" r="70%"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></radialGradient>
+            <pattern id="rm-dots" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".42" class="dt"/></pattern></defs>
+            <rect x="-500" y="-300" width="2000" height="1000" fill="url(#rm-sea)"/>
+            <g class="grat">${[-165, -150, -135, -120, -105, -90, -75, -60, -45, -30, -15, 0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165].map((l) => `<line x1="${(l + 180) * K}" x2="${(l + 180) * K}" y1="0" y2="${H}"/>`).join("")}${[75, 60, 45, 30, 15, 0, -15, -30, -45].map((l) => `<line class="${l === 0 ? "eq" : ""}" x1="0" x2="1000" y1="${(84 - l) * K}" y2="${(84 - l) * K}"/>`).join("")}</g>
+            <path class="land" d="${window.GRJ_LAND || ""}"/><path class="land dots" d="${window.GRJ_LAND || ""}"/>
+            <g id="rm-arcs"></g></svg>
+          <div class="rm-pins" id="rm-pins" role="group" aria-label="Map of goalie research places"></div>
+          <svg class="rm-rose" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="21"/><circle cx="30" cy="30" r="16" class="in"/><path class="pt" d="M30 4l4 26-4 26-4-26z"/><path class="pt e" d="M4 30l26-4 26 4-26 4z"/><path class="n" d="M30 4l4 26h-8z"/><text x="30" y="-1" text-anchor="middle">N</text></svg>
+          <div class="rm-ctl"><div class="rm-reg" role="group" aria-label="Jump to">${[["all", "All"], ["na", "North America"], ["eu", "Europe"]].map(([k, t]) => `<button type="button" data-r="${k}">${t}</button>`).join("")}</div>
+            <div class="rm-zm"><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-z="-1" aria-label="Zoom out">−</button></div></div>
+        </div><aside class="rm-card" id="rm-card" hidden aria-live="polite"></aside></div>
+        <div class="rm-key"><div class="rm-tk" role="group" aria-label="Show topics">${usedT.map((k) => `<button type="button" data-k="${k}" aria-pressed="true" style="--c:var(--t-${k})"><i></i>${TN[k]}</button>`).join("")}</div>
+          <p class="rm-leg"><span><i class="lab"></i>Lab</span><span><i class="body"></i>Federation or club</span><span><i class="pulse"></i>Active</span><span><i class="dim"></i>Dormant</span><span><i class="tie"></i>Working together</span><span>Drag to move, click a pin to open it</span></p></div>
+        <div class="rm-roam"><span>No single home</span>${roam.map((x) => `<button type="button" data-id="${x.id}" style="--c:var(--t-${x.topics[0]})">${emb(x.kind)}${esc(x.name)}</button>`).join("")}</div>
+        ${makers ? `<details class="rm-mk"><summary>Equipment makers <small>No maker publishes independent goalie test data.</small></summary><ul class="tk-makers">${makers}</ul></details>` : ""}
+      </div></div>`;
 
-  // Tabs
-  const tabs = [...root.querySelectorAll('[role="tab"]')];
-  const pick = (t) => { tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; }); };
-  root.querySelector(".tk-tabs").addEventListener("click", (e) => { const t = e.target.closest('[role="tab"]'); if (t) pick(t); });
-  root.querySelector(".tk-tabs").addEventListener("keydown", (e) => {
-    const i = tabs.indexOf(document.activeElement); if (i < 0 || !/Arrow(Left|Right)/.test(e.key)) return;
-    const t = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; pick(t); t.focus();
-  });
+  /* Research Map (Goldy, 2026-12-11): an old-school flat world map with glowing pins in each place's main topic colour.
+     Pins near each other gather into a numbered bubble ringed in their topic colours; click it to zoom in, or, at the closest zoom,
+     to fan its pins out. Click a pin to open its card; partner sites are drawn as arcs. Labs are round pins, federations and clubs diamonds;
+     active places pulse, dormant ones are dim. Drag to move; +/- or double-click to zoom; ctrl + scroll zooms too. */
+  const stage = $("rm-stage"), svg = $("rm-svg"), pinsEl = $("rm-pins"), card = $("rm-card"), arcsEl = $("rm-arcs");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const off = new Set();
+  let W = 0, Ht = 0, cx = 500, cy = 140, z = 1, sel = null, fan = null, anim = 0;
+  const pts = Object.fromEntries(placed.map((x) => [x.id, P(x.at)]));
+  const zMin = () => Math.max(W / 1000, Ht / H), zMax = () => W / 30;   // closest zoom: about 11 degrees of longitude across
+  const clampV = () => { z = Math.min(zMax(), Math.max(zMin(), z));
+    const hw = W / 2 / z, hh = Ht / 2 / z; cx = Math.min(1000 - hw, Math.max(hw, cx)); cy = Math.min(H - hh, Math.max(hh, cy)); };
+  const toS = ([x, y]) => [(x - cx) * z + W / 2, (y - cy) * z + Ht / 2];
+  const fit = (bb, pad = 40) => { const [x0, y0, x1, y1] = bb, zz = Math.min((W - pad * 2) / Math.max(x1 - x0, 1), (Ht - pad * 2) / Math.max(y1 - y0, 1));
+    return [(x0 + x1) / 2, (y0 + y1) / 2, zz]; };
+  const bbOf = (ids) => { const xs = ids.map((i) => pts[i][0]), ys = ids.map((i) => pts[i][1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+  const REG = { all: () => bbOf(placed.map((x) => x.id)), na: () => [P([62, -126])[0], P([62, -126])[1], P([30, -58])[0], P([30, -58])[1]], eu: () => [P([67, -11])[0], P([67, -11])[1], P([43, 33])[0], P([43, 33])[1]] };
+  const shown = (x) => x.topics.some((k) => !off.has(k));
 
-  // Stops: open a strip under the lane with the paper and the lab
-  function open(li, y) {
-    const l = labs[+li.dataset.i], x = li.querySelector(".tk-x"), nm = li.querySelector(".tk-nm");
-    const same = !x.hidden && x.dataset.y === String(y ?? "");
-    root.querySelectorAll(".tk-lab").forEach((o) => { o.classList.remove("open"); o.querySelector(".tk-x").hidden = true; o.querySelector(".tk-nm").setAttribute("aria-expanded", "false"); o.querySelectorAll(".tk-stop").forEach((s) => s.setAttribute("aria-pressed", "false")); });
-    if (same) return;
-    const p = y ? paperFor(l, y) : (l.latest ? { cite: l.latest.cite, url: l.latest.url, year: null } : null);
-    x.dataset.y = y ?? "";
-    x.innerHTML = `${y ? `<span class="tk-yr">${y}</span>` : ""}<div class="tk-xb">
-        ${p ? `<p class="tk-paper">${y ? "" : "<em>Latest:</em> "}${esc(p.cite)} · ${ext(p.url, /doi\.org/.test(p.url) ? "Open the paper" : "Open the page")}</p>` : `<p class="tk-paper">A goalie paper from this lab in ${y}. <a href="research.html">Find it in the Oracles →</a></p>`}
-        <p>${esc(l.note)}</p><small>${esc(l.leads)}${l.funding ? ` · Funding: ${esc(l.funding)}` : ""}</small></div>`;
-    x.hidden = false; li.classList.add("open"); nm.setAttribute("aria-expanded", "true");
-    if (y) li.querySelector(`.tk-stop[data-y="${y}"]`).setAttribute("aria-pressed", "true");
+  function draw() {
+    stage.scrollLeft = stage.scrollTop = 0;   // a focused pin near the edge must never scroll the frame
+    svg.setAttribute("viewBox", `${cx - W / 2 / z} ${cy - Ht / 2 / z} ${W / z} ${Ht / z}`);
+    // gather pins that sit within 30px of each other
+    const vis = placed.filter(shown), groups = [];
+    vis.forEach((x) => { const [sx, sy] = toS(pts[x.id]);
+      const g = groups.find((g) => Math.hypot(g.sx - sx, g.sy - sy) < 30);
+      if (g) { g.m.push(x); g.sx = (g.sx * (g.m.length - 1) + sx) / g.m.length; g.sy = (g.sy * (g.m.length - 1) + sy) / g.m.length; } else groups.push({ sx, sy, m: [x] }); });
+    let html = "";
+    const pin = (x, sx, sy, extra = "") => `<button type="button" class="rm-pin ${x.type} ${x.status}${sel === x.id ? " sel" : ""}" data-id="${x.id}" style="--c:var(--t-${x.topics[0]});left:${sx.toFixed(1)}px;top:${sy.toFixed(1)}px${extra}" aria-label="${esc(x.name)}, ${esc(x.place)}" aria-pressed="${sel === x.id}"><i></i><span>${esc(x.name.replace(/\s*\(.*\)$/, ""))}</span></button>`;
+    groups.forEach((g) => {
+      const key = g.m.map((x) => x.id).sort().join(",");
+      if (g.m.length === 1) { const [sx, sy] = toS(pts[g.m[0].id]); html += pin(g.m[0], sx, sy); return; }
+      if (fan === key || g.m.some((x) => x.id === sel) && fan === key) {
+        const r = 30 + g.m.length * 4;
+        g.m.forEach((x, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / g.m.length, px = g.sx + r * Math.cos(a), py = g.sy + r * Math.sin(a);
+          html += `<span class="rm-leg-l" style="left:${g.sx}px;top:${g.sy}px;width:${r}px;transform:rotate(${a}rad)"></span>` + pin(x, px, py); });
+        html += `<span class="rm-hub" style="left:${g.sx}px;top:${g.sy}px"></span>`; return;
+      }
+      const cs = g.m.map((x) => `var(--t-${x.topics[0]})`), step = 100 / cs.length;
+      const ring = cs.map((c, i) => `${c} ${(i * step).toFixed(1)}% ${((i + 1) * step).toFixed(1)}%`).join(",");
+      html += `<button type="button" class="rm-cl" data-g="${key}" style="left:${g.sx.toFixed(1)}px;top:${g.sy.toFixed(1)}px;--ring:conic-gradient(${ring});--c:${cs[0]}" aria-label="${g.m.length} places: ${esc(g.m.map((x) => x.name).join("; "))}"><b>${g.m.length}</b></button>`;
+    });
+    // partner sites of the open place
+    const s = sel != null && all[sel];
+    if (s && s.at && s.also) {
+      const [x0, y0] = pts[s.id];
+      arcsEl.innerHTML = s.also.map(([la, lo]) => { const [x1, y1] = P([la, lo]), mx = (x0 + x1) / 2, my = Math.min(y0, y1) - Math.hypot(x1 - x0, y1 - y0) * .35;
+        return `<path class="arc" style="--c:var(--t-${s.topics[0]})" d="M${x0} ${y0}Q${mx} ${my} ${x1} ${y1}"/>`; }).join("");
+      s.also.forEach(([la, lo, lb]) => { const [sx, sy] = toS(P([la, lo])); html += `<span class="rm-sat" style="--c:var(--t-${s.topics[0]});left:${sx}px;top:${sy}px"><i></i><span>${esc(lb)}</span></span>`; });
+    } else arcsEl.innerHTML = "";
+    arcsEl.innerHTML += ties.filter((t) => t.a.at && t.b.at && shown(t.a) && shown(t.b)).map((t) => { const [x0, y0] = pts[t.a.id], [x1, y1] = pts[t.b.id];
+      const d = Math.hypot(x1 - x0, y1 - y0), bend = Math.max(d * .3, 14 / z), mx = (x0 + x1) / 2, my = (y0 + y1) / 2 - bend;
+      return `<path class="tie${sel === t.a.id || sel === t.b.id ? " on" : ""}" style="--c:var(--t-${t.a.topics[0]});--c2:var(--t-${t.b.topics[0]})" d="M${x0} ${y0}Q${mx} ${my} ${x1} ${y1}"/>`; }).join("");
+    const dp = svg.querySelector("#rm-dots"), u = 5 / z; dp.setAttribute("width", u); dp.setAttribute("height", u);
+    const dc = dp.firstElementChild; dc.setAttribute("cx", u / 2); dc.setAttribute("cy", u / 2); dc.setAttribute("r", .7 / z);
+    pinsEl.innerHTML = html;
   }
-  root.querySelector(".tk-lanes").addEventListener("click", (e) => {
-    const li = e.target.closest(".tk-lab"); if (!li) return;
-    const s = e.target.closest(".tk-stop"); if (s) { open(li, +s.dataset.y); return; }
-    if (e.target.closest(".tk-nm")) open(li, null);
+  function go(tcx, tcy, tz, fast) {
+    cancelAnimationFrame(anim);
+    const a = [cx, cy, z], t0 = performance.now(), d = still || fast ? 0 : 650;
+    (function step(t) { const k = d ? Math.min(1, (t - t0) / d) : 1, e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      // zoom moves on a log scale so it feels even
+      z = Math.exp(Math.log(a[2]) + (Math.log(tz) - Math.log(a[2])) * e); cx = a[0] + (tcx - a[0]) * e; cy = a[1] + (tcy - a[1]) * e;
+      const keepZ = z; clampV(); if (k < 1) z = keepZ; draw(); if (k < 1) anim = requestAnimationFrame(step); })(t0);
+  }
+  const goFit = (bb, pad) => { const [x, y, zz] = fit(bb, pad); const zc = Math.min(zMax(), Math.max(zMin(), zz)); go(x, y, zc); };
+  function size() { const r = stage.getBoundingClientRect(); const fw = W ? W : 0; W = r.width; Ht = r.height; if (!fw) { const [x, y, zz] = fit(REG.all(), 46); cx = x; cy = y; z = zz; } clampV(); draw(); }
+
+  // The card
+  const years = (x) => { const ps = (x.papers || []).slice().sort((a, b) => a.year - b.year); return ps; };
+  // The NHL card shows the league's own shield (Goldy's call, 2026-11-29), from the NHL's logo CDN, with the drawn emblem as the fallback
+  const NL = "https://assets.nhle.com/logos/nhl/svg/NHL_";
+  const NHLMARK = `<span class="tk-emb logo rm-nhl"><img class="lg-l" src="${NL}light.svg" alt="NHL" width="22" height="22" onerror="this.parentNode.classList.add('nologo')"><img class="lg-d" src="${NL}dark.svg" alt="NHL" width="22" height="22" onerror="this.parentNode.classList.add('nologo')">${emb("League")}</span>`;
+  const tieHtml = (id) => { const ts = ties.filter((t) => t.a.id === id || t.b.id === id); if (!ts.length) return "";
+    return `<div class="rm-with"><span>Works with</span>${ts.map((t) => { const o = t.a.id === id ? t.b : t.a;
+      return `<button type="button" data-id="${o.id}" style="--c:var(--t-${o.topics[0]})"><i></i><b>${esc(o.name.replace(/\s*\(.*\)$/, ""))}</b><small>${esc(t.why)}</small></button>`; }).join("")}</div>`; };
+  function openCard(id) {
+    const x = all[id]; sel = id; fan = fan && x.at ? fan : null;
+    const ps = years(x), c = `var(--t-${x.topics[0]})`;
+    const lane = x.type === "lab" ? (ps.length ? `<div class="rm-lane" aria-label="Goalie papers by year">${[2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].map((y) => {
+        const p = ps.find((q) => q.year === y); return p ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" title="${esc(p.cite)}"><i></i><b>${y}</b></a>` : `<span><i></i></span>`; }).join("")}</div>`
+        : `<p class="rm-none">No published goalie papers yet.</p>`) : "";
+    const link = x.type === "lab" ? (x.latest ? ext(x.latest.url, `Latest: ${esc(x.latest.cite)}`) : "") : (/test\.rulebook/.test(x.url) ? `<span class="tk-prov">Draft rule-book page, link to be confirmed</span>` : ext(x.url, "Source"));
+    card.style.setProperty("--c", c);
+    card.innerHTML = `<button type="button" class="rm-x" aria-label="Close">×</button>
+      <div class="rm-ch"><span class="tk-fl">${flagsOf(x.place).map(flag).join("")}</span>${badge(x.status)}</div>
+      <h3>${/^NHL\b/.test(x.name) ? NHLMARK : x.type === "body" ? emb(x.kind) : ""}${esc(x.name)}</h3><small class="rm-pl">${x.type === "body" ? esc(x.kind) + " · " : ""}${esc(x.place)}</small>
+      <div class="rm-tp">${x.topics.map((k) => `<span style="--c:var(--t-${k})"><i></i>${TN[k]}</span>`).join("")}</div>
+      ${lane}<p>${esc(x.note)}</p>
+      ${tieHtml(id)}
+      ${x.leads ? `<small class="rm-ld">${esc(x.leads)}${x.funding ? ` · Funding: ${esc(x.funding)}` : ""}</small>` : ""}
+      <div class="rm-lk">${link}</div>`;
+    card.hidden = false; card.classList.remove("in"); void card.offsetWidth; card.classList.add("in");
+    if (x.at) {   // bring the pin into view, clear of the card on wide screens
+      const [px, py] = pts[id], wide = W > 700, room = wide ? W - 340 : W;
+      const [sx, sy] = toS([px, py]);
+      if (sx < 30 || sx > room - 30 || sy < 30 || sy > Ht - 30) go(px + (wide ? 170 / z : 0), py, z); else draw();
+    } else draw();
+  }
+  function closeCard() { sel = null; card.hidden = true; draw(); }
+  card.addEventListener("click", (e) => { if (e.target.closest(".rm-x")) { closeCard(); return; } const b = e.target.closest(".rm-with [data-id]"); if (b) openCard(+b.dataset.id); });
+
+  pinsEl.addEventListener("click", (e) => {
+    const p = e.target.closest(".rm-pin"); if (p) { openCard(+p.dataset.id); return; }
+    const c = e.target.closest(".rm-cl"); if (!c) return;
+    const ids = c.dataset.g.split(",").map(Number), bb = bbOf(ids);
+    const [x, y, zz] = fit([bb[0] - 2, bb[1] - 2, bb[2] + 2, bb[3] + 2], 60);
+    if (z < zMax() * .97 && (bb[2] - bb[0] > .3 || bb[3] - bb[1] > .3)) { fan = null; go(x, y, Math.min(zMax(), zz)); }
+    else { fan = c.dataset.g; draw(); }
   });
+  root.querySelector(".rm-roam").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) openCard(+b.dataset.id); });
+  root.querySelector(".rm-ctl").addEventListener("click", (e) => {
+    const r = e.target.closest("[data-r]"); if (r) { fan = null; goFit(REG[r.dataset.r](), r.dataset.r === "all" ? 46 : 20); return; }
+    const b = e.target.closest("[data-z]"); if (b) { fan = null; go(cx, cy, Math.min(zMax(), Math.max(zMin(), z * (b.dataset.z > 0 ? 1.8 : 1 / 1.8)))); }
+  });
+  root.querySelector(".rm-tk").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-k]"); if (!b) return; const k = b.dataset.k;
+    // the first click shows only that topic; later clicks add or remove topics; turning the last one off shows them all again
+    if (!off.size) { usedT.forEach((t) => t !== k && off.add(t)); } else if (off.has(k)) off.delete(k); else off.add(k);
+    if (off.size >= usedT.length) off.clear();
+    root.querySelectorAll(".rm-tk button").forEach((x) => x.setAttribute("aria-pressed", String(!off.has(x.dataset.k))));
+    root.querySelector(".rm-tk").classList.toggle("some", off.size > 0);
+    if (sel != null && !shown(all[sel])) closeCard(); fan = null; draw();
+  });
+  // Drag, pinch, double-click and ctrl + scroll
+  const ptrs = new Map(); let last = null, moved = 0;
+  stage.addEventListener("pointerdown", (e) => { if (e.target.closest("button,a,.rm-card")) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]); stage.setPointerCapture(e.pointerId); moved = 0; last = null; cancelAnimationFrame(anim); stage.classList.add("drag"); });
+  stage.addEventListener("pointermove", (e) => { if (!ptrs.has(e.pointerId)) return; const p0 = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (last) { z *= d / last; } last = d; }
+    else { cx -= (e.clientX - p0[0]) / z; cy -= (e.clientY - p0[1]) / z; moved += Math.abs(e.clientX - p0[0]) + Math.abs(e.clientY - p0[1]); }
+    if (moved > 3) fan = null; clampV(); draw(); });
+  const up = (e) => { ptrs.delete(e.pointerId); last = null; if (!ptrs.size) stage.classList.remove("drag"); };
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+  const zoomAt = (f, ex, ey) => { const r = stage.getBoundingClientRect(), mx = cx + (ex - r.left - W / 2) / z, my = cy + (ey - r.top - Ht / 2) / z;
+    const nz = Math.min(zMax(), Math.max(zMin(), z * f)); go(mx - (ex - r.left - W / 2) / nz, my - (ey - r.top - Ht / 2) / nz, nz, true); };
+  stage.addEventListener("dblclick", (e) => { if (e.target.closest("button,.rm-card")) return; fan = null; zoomAt(2, e.clientX, e.clientY); });
+  stage.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); fan = null; zoomAt(Math.exp(-e.deltaY * .004), e.clientX, e.clientY); }, { passive: false });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !card.hidden) closeCard(); });
+  // Draw once the Tracker is on screen (the view starts hidden)
+  if (window.ResizeObserver) new ResizeObserver(() => { if (stage.offsetParent) size(); }).observe(stage); else addEventListener("resize", size);
 })();
