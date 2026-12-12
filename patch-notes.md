@@ -3,7 +3,10 @@
   Edit it right here on GitHub; the newest version goes at the top.
 
   Format:
-    ## v0.35.1 · 12 December 2026
+    ## v0.35.2 · 12 December 2026
+- **Toolkits:** a shorter, more direct Welcome letter.
+
+## v0.35.1 · 12 December 2026
 - **Homepage:** new wording for Nine Key Topics and Bringing Research to Life. The Oracle stills now rest and drift gently as you scroll instead of spinning, and the gold spark stays on the hero line.
 - **About:** the Mission now adds how we help coaches and teams design practical uses for research through our Toolkits, Workshops and Conferences.
 
