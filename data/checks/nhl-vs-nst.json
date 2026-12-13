@@ -1,37 +1,37 @@
 {
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "season": "2026-27",
- "nhlAsOf": "2026-12-11",
- "nstAsOf": "2026-12-11",
+ "nhlAsOf": "2026-12-12",
+ "nstAsOf": "2026-12-12",
  "goalies": 81,
- "matched": 48,
+ "matched": 47,
  "minor": [
   {
    "name": "Alex Nedeljkovic",
    "team": "SJS",
    "nhl": {
-    "gp": 13,
-    "sa": 379,
-    "ga": 48
+    "gp": 14,
+    "sa": 409,
+    "ga": 50
    },
    "nst": {
-    "gp": 14,
-    "sa": 378,
-    "ga": 48
+    "gp": 15,
+    "sa": 408,
+    "ga": 50
    }
   },
   {
    "name": "Andrei Vasilevskiy",
    "team": "TBL",
    "nhl": {
-    "gp": 23,
-    "sa": 553,
-    "ga": 57
+    "gp": 24,
+    "sa": 575,
+    "ga": 58
    },
    "nst": {
-    "gp": 23,
-    "sa": 554,
-    "ga": 57
+    "gp": 24,
+    "sa": 576,
+    "ga": 58
    }
   },
   {
@@ -80,14 +80,14 @@
    "name": "Cam Talbot",
    "team": "CBJ",
    "nhl": {
-    "gp": 16,
-    "sa": 425,
-    "ga": 39
+    "gp": 17,
+    "sa": 446,
+    "ga": 43
    },
    "nst": {
-    "gp": 16,
-    "sa": 424,
-    "ga": 39
+    "gp": 17,
+    "sa": 445,
+    "ga": 43
    }
   },
   {
@@ -108,14 +108,14 @@
    "name": "Daniil Tarasov",
    "team": "DET",
    "nhl": {
-    "gp": 14,
-    "sa": 331,
-    "ga": 30
+    "gp": 15,
+    "sa": 351,
+    "ga": 35
    },
    "nst": {
-    "gp": 14,
-    "sa": 329,
-    "ga": 30
+    "gp": 15,
+    "sa": 350,
+    "ga": 35
    }
   },
   {
@@ -136,14 +136,14 @@
    "name": "Devin Cooley",
    "team": "CGY",
    "nhl": {
-    "gp": 15,
-    "sa": 426,
-    "ga": 43
+    "gp": 16,
+    "sa": 459,
+    "ga": 47
    },
    "nst": {
-    "gp": 15,
-    "sa": 425,
-    "ga": 43
+    "gp": 16,
+    "sa": 458,
+    "ga": 47
    }
   },
   {
@@ -175,17 +175,17 @@
    }
   },
   {
-   "name": "Filip Gustavsson",
-   "team": "MIN",
+   "name": "Ilya Sorokin",
+   "team": "NYI",
    "nhl": {
-    "gp": 4,
-    "sa": 74,
-    "ga": 10
+    "gp": 22,
+    "sa": 636,
+    "ga": 53
    },
    "nst": {
-    "gp": 4,
-    "sa": 73,
-    "ga": 10
+    "gp": 22,
+    "sa": 634,
+    "ga": 53
    }
   },
   {
@@ -199,6 +199,34 @@
    "nst": {
     "gp": 13,
     "sa": 345,
+    "ga": 43
+   }
+  },
+  {
+   "name": "Jakub Dobes",
+   "team": "MTL",
+   "nhl": {
+    "gp": 13,
+    "sa": 322,
+    "ga": 43
+   },
+   "nst": {
+    "gp": 13,
+    "sa": 321,
+    "ga": 43
+   }
+  },
+  {
+   "name": "Jet Greaves",
+   "team": "CBJ",
+   "nhl": {
+    "gp": 15,
+    "sa": 401,
+    "ga": 43
+   },
+   "nst": {
+    "gp": 15,
+    "sa": 399,
     "ga": 43
    }
   },
@@ -248,14 +276,14 @@
    "name": "Joonas Korpisalo",
    "team": "NYR",
    "nhl": {
-    "gp": 8,
-    "sa": 246,
-    "ga": 26
+    "gp": 9,
+    "sa": 277,
+    "ga": 30
    },
    "nst": {
-    "gp": 8,
-    "sa": 247,
-    "ga": 26
+    "gp": 9,
+    "sa": 278,
+    "ga": 30
    }
   },
   {
@@ -343,6 +371,20 @@
    }
   },
   {
+   "name": "Pyotr Kochetkov",
+   "team": "CAR",
+   "nhl": {
+    "gp": 18,
+    "sa": 369,
+    "ga": 32
+   },
+   "nst": {
+    "gp": 19,
+    "sa": 369,
+    "ga": 32
+   }
+  },
+  {
    "name": "Samuel Ersson",
    "team": "OTT",
    "nhl": {
@@ -388,14 +430,14 @@
    "name": "Sergei Murashov",
    "team": "PIT",
    "nhl": {
-    "gp": 13,
-    "sa": 379,
-    "ga": 42
+    "gp": 14,
+    "sa": 402,
+    "ga": 43
    },
    "nst": {
-    "gp": 13,
-    "sa": 378,
-    "ga": 42
+    "gp": 14,
+    "sa": 401,
+    "ga": 43
    }
   },
   {
@@ -429,45 +471,17 @@
  ],
  "flagged": [
   {
-   "name": "Ilya Sorokin",
-   "team": "NYI",
-   "nhl": {
-    "gp": 22,
-    "sa": 636,
-    "ga": 53
-   },
-   "nst": {
-    "gp": 22,
-    "sa": 633,
-    "ga": 53
-   }
-  },
-  {
    "name": "Jesper Wallstedt",
    "team": "MIN",
    "nhl": {
-    "gp": 28,
-    "sa": 722,
-    "ga": 65
+    "gp": 29,
+    "sa": 743,
+    "ga": 66
    },
    "nst": {
-    "gp": 28,
-    "sa": 719,
-    "ga": 65
-   }
-  },
-  {
-   "name": "Jet Greaves",
-   "team": "CBJ",
-   "nhl": {
-    "gp": 15,
-    "sa": 401,
-    "ga": 43
-   },
-   "nst": {
-    "gp": 15,
-    "sa": 398,
-    "ga": 43
+    "gp": 29,
+    "sa": 740,
+    "ga": 66
    }
   }
  ]
