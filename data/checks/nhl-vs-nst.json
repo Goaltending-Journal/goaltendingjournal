@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-12",
+ "checked": "2026-12-13",
  "season": "2026-27",
- "nhlAsOf": "2026-12-12",
- "nstAsOf": "2026-12-12",
+ "nhlAsOf": "2026-12-13",
+ "nstAsOf": "2026-12-13",
  "goalies": 81,
- "matched": 47,
+ "matched": 48,
  "minor": [
   {
    "name": "Alex Nedeljkovic",
@@ -38,14 +38,14 @@
    "name": "Anton Forsberg",
    "team": "LAK",
    "nhl": {
-    "gp": 11,
-    "sa": 282,
-    "ga": 27
+    "gp": 12,
+    "sa": 314,
+    "ga": 30
    },
    "nst": {
-    "gp": 11,
-    "sa": 281,
-    "ga": 27
+    "gp": 12,
+    "sa": 313,
+    "ga": 30
    }
   },
   {
@@ -108,14 +108,14 @@
    "name": "Daniil Tarasov",
    "team": "DET",
    "nhl": {
-    "gp": 15,
-    "sa": 351,
-    "ga": 35
+    "gp": 16,
+    "sa": 367,
+    "ga": 39
    },
    "nst": {
-    "gp": 15,
-    "sa": 350,
-    "ga": 35
+    "gp": 16,
+    "sa": 365,
+    "ga": 39
    }
   },
   {
@@ -150,13 +150,13 @@
    "name": "Devon Levi",
    "team": "EDM",
    "nhl": {
-    "gp": 19,
-    "sa": 502,
+    "gp": 20,
+    "sa": 526,
     "ga": 50
    },
    "nst": {
-    "gp": 20,
-    "sa": 502,
+    "gp": 21,
+    "sa": 526,
     "ga": 50
    }
   },
@@ -199,20 +199,6 @@
    "nst": {
     "gp": 13,
     "sa": 345,
-    "ga": 43
-   }
-  },
-  {
-   "name": "Jakub Dobes",
-   "team": "MTL",
-   "nhl": {
-    "gp": 13,
-    "sa": 322,
-    "ga": 43
-   },
-   "nst": {
-    "gp": 13,
-    "sa": 321,
     "ga": 43
    }
   },
@@ -290,55 +276,55 @@
    "name": "Juuse Saros",
    "team": "NSH",
    "nhl": {
-    "gp": 24,
-    "sa": 686,
-    "ga": 60
+    "gp": 25,
+    "sa": 712,
+    "ga": 62
    },
    "nst": {
-    "gp": 24,
-    "sa": 687,
-    "ga": 60
+    "gp": 25,
+    "sa": 713,
+    "ga": 62
    }
   },
   {
    "name": "Kevin Lankinen",
    "team": "VAN",
    "nhl": {
-    "gp": 13,
-    "sa": 301,
-    "ga": 52
+    "gp": 14,
+    "sa": 326,
+    "ga": 54
    },
    "nst": {
-    "gp": 13,
-    "sa": 302,
-    "ga": 52
+    "gp": 14,
+    "sa": 327,
+    "ga": 54
    }
   },
   {
    "name": "Linus Ullmark",
    "team": "OTT",
    "nhl": {
-    "gp": 20,
-    "sa": 474,
-    "ga": 33
+    "gp": 21,
+    "sa": 497,
+    "ga": 34
    },
    "nst": {
-    "gp": 20,
-    "sa": 473,
-    "ga": 33
+    "gp": 21,
+    "sa": 496,
+    "ga": 34
    }
   },
   {
    "name": "Logan Thompson",
    "team": "WSH",
    "nhl": {
-    "gp": 22,
-    "sa": 538,
+    "gp": 23,
+    "sa": 562,
     "ga": 63
    },
    "nst": {
-    "gp": 22,
-    "sa": 539,
+    "gp": 23,
+    "sa": 563,
     "ga": 63
    }
   },
@@ -346,42 +332,28 @@
    "name": "Michael DiPietro",
    "team": "BOS",
    "nhl": {
-    "gp": 9,
-    "sa": 240,
-    "ga": 18
+    "gp": 10,
+    "sa": 276,
+    "ga": 22
    },
    "nst": {
-    "gp": 9,
-    "sa": 239,
-    "ga": 18
-   }
-  },
-  {
-   "name": "Philipp Grubauer",
-   "team": "SEA",
-   "nhl": {
-    "gp": 15,
-    "sa": 367,
-    "ga": 39
-   },
-   "nst": {
-    "gp": 15,
-    "sa": 365,
-    "ga": 39
+    "gp": 10,
+    "sa": 275,
+    "ga": 22
    }
   },
   {
    "name": "Pyotr Kochetkov",
    "team": "CAR",
    "nhl": {
-    "gp": 18,
-    "sa": 369,
-    "ga": 32
+    "gp": 19,
+    "sa": 386,
+    "ga": 33
    },
    "nst": {
-    "gp": 19,
-    "sa": 369,
-    "ga": 32
+    "gp": 20,
+    "sa": 386,
+    "ga": 33
    }
   },
   {
@@ -482,6 +454,20 @@
     "gp": 29,
     "sa": 740,
     "ga": 66
+   }
+  },
+  {
+   "name": "Philipp Grubauer",
+   "team": "SEA",
+   "nhl": {
+    "gp": 16,
+    "sa": 400,
+    "ga": 42
+   },
+   "nst": {
+    "gp": 16,
+    "sa": 397,
+    "ga": 42
    }
   }
  ]
