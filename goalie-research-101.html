@@ -585,6 +585,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
 </footer>
 <script src="r101-viz.js" defer></script>
 <script src="foundational.js"></script>
+<script src="glossary-data.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
@@ -727,37 +728,9 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
 
 // Lesson 3: acronym flashcards
 (function () {
-  const G = ["Study designs", "Reporting checklists", "Finding papers", "Reading the numbers", "Training and testing", "Coaching and analytics"];
-  const A = [
-    [0, "RCT", "Randomized controlled trial", "Goalies are randomly put in a training group or a control group. The best single design for \"does this drill work?\""],
-    [0, "SR", "Systematic review", "Finds and appraises every study on a question using set rules. Example: Marcotte-L'Heureux et al. 2021 on goalie physiology."],
-    [0, "MA", "Meta-analysis", "Pools results from several studies into one estimate, drawn as a diamond in a \"forest plot\"."],
-    [1, "PRISMA", "Preferred Reporting Items for Systematic reviews and Meta-Analyses", "The checklist a good systematic review follows. PERSiST adapts it for sport."],
-    [1, "CONSORT", "Consolidated Standards of Reporting Trials", "The checklist for reporting a randomized trial."],
-    [1, "STROBE", "Strengthening the Reporting of Observational Studies in Epidemiology", "The checklist for cohort, case-control and cross-sectional studies, which is most goalie research."],
-    [1, "GRADE", "Grading of Recommendations, Assessment, Development and Evaluation", "Rates how sure we are: high, moderate, low or very low. The GRP's Strong, Emerging and Borrowed sit on top of it."],
-    [2, "DOI", "Digital Object Identifier", "A permanent link to a paper. Not a mark of quality."],
-    [2, "PMID / PMC", "PubMed ID / PubMed Central ID", "PubMed's record number. A PMC number means a free full text exists."],
-    [2, "ORCID", "Open Researcher and Contributor ID", "A researcher's permanent ID. Helps tell apart two authors with the same name."],
-    [2, "IF / JIF", "(Journal) Impact Factor", "Average recent citations to a journal. It describes the journal, not the quality of one paper."],
-    [2, "OA", "Open access", "Free to read online. Many goalie papers are."],
-    [3, "n", "Sample size", "How many goalies or observations. Panchuk & Vickers 2006 had n = 8. Always check it first."],
-    [3, "SD", "Standard deviation", "How spread out individual goalies are. It doesn't shrink with bigger samples."],
-    [3, "SEM", "Standard error of the mean, or of measurement", "Two meanings: how precise an average is, or how noisy a test is. Check which one a paper means."],
-    [3, "CI", "Confidence interval", "The range where the true value likely sits, usually 95%. A wide CI means \"we're not sure\"."],
-    [3, "p", "p-value", "How surprising the data would be if there were no effect. Not the size of the effect, and not the chance the idea is true."],
-    [3, "ES / d", "Effect size / Cohen's d", "How big a difference is. Cohen: 0.2 small, 0.5 medium, 0.8 large. Hopkins uses 0.2, 0.6 and 1.2 for sport."],
-    [3, "OR", "Odds ratio", "How much more likely an outcome is in one group. Goalies had an OR of 1.68 for losing more than 10 days to an injury in McKay et al. 2014."],
-    [3, "ICC", "Intraclass correlation coefficient", "How reliable a test is. Under 0.5 is poor, 0.75 to 0.9 good, over 0.9 excellent."],
-    [3, "SWC / MDC", "Smallest worthwhile change / minimal detectable change", "SWC: the smallest change that matters. MDC: the smallest change bigger than the test's noise."],
-    [4, "RPE", "Rating of perceived exertion", "How hard a goalie feels they are working, often on the Borg scale."],
-    [4, "VO2max", "Maximal oxygen uptake", "Aerobic fitness. Professional male goalies average about 49.9 ml/kg/min."],
-    [4, "EMG / IMU", "Electromyography / inertial measurement unit", "EMG records muscle signals. An IMU is a wearable motion sensor, used on ice under goalie gear."],
-    [4, "QE", "Quiet Eye", "The final steady gaze on a target before a movement, at least 100 ms. Studied in goalies by Panchuk & Vickers 2006."],
-    [5, "CLA / ED", "Constraints-led approach / ecological dynamics", "ED is the theory. CLA is the coaching method: shape the task and environment, and let solutions emerge."],
-    [5, "xG / GSAx", "Expected goals / goals saved above expected", "xG is the chance an unblocked shot becomes a goal. GSAx is expected goals against minus goals allowed. It depends on the model."],
-    [5, "IRB / REB", "Institutional Review Board / Research Ethics Board", "Must approve research on people before it starts (US / Canada)."]
-  ];
+  const G = GRP_GLOSSARY.acGroups;
+  const A = GRP_GLOSSARY.acronyms;
+
   const KEY = "grj-r101-ac-v1"; let known = new Set(store.get(KEY, []));
   let grp = -1, deck = A, i = 0;
   const card = $("card"), C = 2 * Math.PI * 14;
