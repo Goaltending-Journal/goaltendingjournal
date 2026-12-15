@@ -160,16 +160,32 @@ html.has-sky body { background: transparent; }
 .lid canvas.lid-vis { position: absolute; z-index: 0; right: -50px; top: 50%; transform: translateY(-50%); width: 220px; height: 220px; pointer-events: none; }
 /* The Oracles lid keeps its moving globe drawing but matches the photo lids' height (Goldy, 2026-12-02) */
 .lid.lid-tall { min-height: 140px; }
-/* Photo lid (Goldy, 2026-12-02, "T1 Night Glow"): the same slim lid on a GGR camp photo washed in night and jade.
-   Photos are Goldy's own Goalie Guild shots (photos/), pre-toned at build time; the text stays light in both themes. */
-.lid.lid-photo { min-height: 140px; padding-right: 26px; border-color: color-mix(in srgb, #a4c7c1 18%, transparent); color-scheme: dark;
-  background: linear-gradient(90deg, rgba(13,18,17,.72), rgba(13,18,17,0) 58%), var(--lid-img) center / cover no-repeat, #0d1211; }
+/* Photo lid (Goldy, 2026-12-02, "T1 Night Glow"): GGR camp photos pre-toned in night and jade; the text stays light in both themes.
+   Full-bleed band (Goldy, 2026-12-14, header A): the photo runs edge to edge under the nav with no box, fades into the page
+   at the bottom, and the title sits bottom left on the content edge. The same header on every page. */
+html, body { overflow-x: clip; }
+.lid.lid-photo { --lid-fade: rgba(13,18,17,.55); width: 100vw; margin: 0 0 clamp(22px, 3vw, 34px) calc(50% - 50vw); min-height: 240px;
+  align-items: flex-end; padding: 0 calc(50vw - 50%) 30px; border: 0; border-radius: 0; color-scheme: dark;
+  background: linear-gradient(0deg, var(--lid-fade) 0%, rgba(13,18,17,0) 58%), linear-gradient(90deg, rgba(13,18,17,.85), rgba(13,18,17,0) 62%),
+    var(--lid-img) var(--lid-pos, 60%) 50% / cover no-repeat, #0d1211; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lid.lid-photo { --lid-fade: var(--bg); } }
+:root[data-theme="dark"] .lid.lid-photo { --lid-fade: var(--bg); }
 .lid.lid-photo .bar { background: #a4c7c1; box-shadow: 0 0 14px #a4c7c1; }
 .lid.lid-photo .eb { color: #c0d4d0; }
 .lid .eb.eb-sm { font-size: 10px; letter-spacing: 0.22em; }
-.lid.lid-photo h1 { color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.45); }
+.lid.lid-photo h1 { font-size: clamp(32px, 4.2vw, 46px); color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.45); }
 .lid.lid-photo .spectrum { background-image: linear-gradient(90deg, #c0d4d0, #78a09a, #c0d4d0, #78a09a, #c0d4d0); text-shadow: none; }
-@media (max-width: 640px) { .lid.lid-photo { background: linear-gradient(90deg, rgba(13,18,17,.8), rgba(13,18,17,.2) 85%), var(--lid-img) var(--lid-pos, 70%) center / cover no-repeat, #0d1211; } }
+@media (max-width: 640px) { .lid.lid-photo { min-height: 190px; padding-bottom: 22px; } }
+
+/* Open rail (Goldy, 2026-12-14, frame A): pages drop the framed panel and the boxed rail card. The rail is a plain column with
+   one hairline beside it, the open view gets a jade edge, and content sits on the page ground. Pages use .frame-open helpers below. */
+.rail-open { border-right: 1px solid var(--rule); padding: 2px 20px 2px 0; align-self: stretch; align-content: start; }
+.rail-open .views button { border-radius: 0; }
+.rail-open .views button i { box-shadow: none; }
+.rail-open .views button:hover { background: none; color: var(--fg); }
+.rail-open .views button[aria-current="true"] { background: none; color: var(--accent); box-shadow: inset 2px 0 0 var(--accent); }
+@media (max-width: 880px) { .rail-open { border-right: 0; border-bottom: 1px solid var(--rule); padding: 0 0 14px; } }
+.spectrum { background-image: linear-gradient(90deg, #c0d4d0, #78a09a, #c0d4d0, #78a09a, #c0d4d0); text-shadow: none; }
 .spectrum { background: var(--word-grad); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: spectrum 16s linear infinite; }
 @keyframes spectrum { to { background-position: 300% 0; } }
 @media (prefers-reduced-motion: reduce) { .spectrum { animation: none; } }

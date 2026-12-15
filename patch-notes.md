@@ -11,6 +11,13 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.37.0 · 14 December 2026
+A cleaner, more open look across the whole site, and a new Toolkit.
+- **Headers:** every main page now opens with the same full-width photo band from GGR camp, with the title at the bottom left. About, Oracles, Toolkits, Workshops and Conference all have new photos. The Oracles globe now lives only on the page itself.
+- **Side rails:** the framed boxes are gone. Each rail is now a plain column with a thin line beside it, and the open view is marked with a jade edge.
+- **Open layout:** content sits right on the page instead of inside rounded panels. The Key Topics cards, the Workshops session and practice areas, and the Conference details are open too.
+- **Video Analysis Guide:** a new Toolkit that walks coaches step by step through building their own goalie video-tracking model. It includes the GRP drop definition, which is a living definition that will keep being refined.
+
 ## v0.36.3 · 12 December 2026
 - **Toolkits:** the Welcome view is now the Introduction, with a new letter and a note from the Director. The header now shows the goalie and coach photo, and Key Goalie Topics is renamed Key Topics & Gaps.
 

@@ -53,8 +53,8 @@ button,input,select{font:inherit;color:inherit}
 .wrap > .lid{margin-bottom:-18px}
 /* a clean rule between the stats and each visualizer */
 /* One frame: a side rail (season leader, season, views) beside one section at a time (Goldy picked layout B, 2026-11-02) */
-.gframe{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--ice) 60%,transparent);padding:clamp(14px,2.4vw,24px)}
-.grail{position:sticky;top:76px;display:grid;gap:18px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}   /* framed rail again, like the other pages (Goldy, 2026-11-27) */
+.gframe{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+.grail{position:sticky;top:76px;display:grid;gap:18px}   /* open rail, no box (Goldy, 2026-12-14, frame A) */
 .grail h5{margin:0 0 8px;font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--fog)}
 .grail .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:12px}
 .grail .seg button{padding-inline:4px;font-size:12.5px;border-radius:9px}
@@ -529,7 +529,7 @@ tbody tr:last-child td{border-bottom:0}
 <main class="wrap" id="main">
   <header class="lid lid-photo" style="--lid-img:url(photos/dataviz-header.jpg);--lid-pos:88%" aria-labelledby="h-goalies"><div class="tt"><div class="bar"></div><div class="eb eb-sm">A Project Powered by TRUE</div><h1 id="h-goalies"><span class="spectrum">NHL Goalie</span> DataViz</h1></div></header>
   <div class="gframe">
-  <aside class="grail" aria-label="Views">
+  <aside class="grail rail-open" aria-label="Views">
     <div id="seasonSeg" hidden></div><!-- Season switch removed (Goldy, 2026-11-24): the page shows 2026-27 only -->
     <nav aria-label="Views"><h5>Views</h5><ul class="views" id="views">
       <li><button type="button" data-v="orSec" style="--c:var(--jade-a)"><i></i>Goalie Oracle</button></li>
