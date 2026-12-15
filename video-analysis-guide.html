@@ -19,7 +19,7 @@
 <script src="theme.js"></script>
 <style>
 /* Video Analysis Guide (Goldy, 2026-12-15): a step-by-step Toolkit for coaches building their own goalie tracking model on an RTX card,
-   designed from Goldy's "Goalie Movement & Posture Tracking Blueprint". Same reading column, lesson strip and done marks as Research 101
+   designed from the "Goalie Movement & Posture Tracking Blueprint" (written by a friend of Goldy's; credit TBC by Goldy; the PDF is not public). Same reading column, lesson strip and done marks as Research 101
    (goalie-research-101.html); done marks stay in this browser (grj-vag-v1), shared with the card on toolkits.html.
    Every figure is our own drawing. No footage, model or code from the GRP's private model is on this page. */
 :root{--r:10px}
@@ -212,7 +212,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
         <path class="ar" d="M380 350V364"/>
         <rect class="dk" x="170" y="366" width="420" height="30" rx="8"/><text x="380" y="386" style="fill:var(--ice);font:600 12.5px var(--f-body);text-anchor:middle">Overlay video (.mp4) + numbers per frame (.csv)</text>
       </svg>
-      <figcaption>Our drawing of the system in the GRP blueprint. The puck and rink branches are optional at first: the goalie branch alone already measures posture, drops and recovery.</figcaption>
+      <figcaption>Our drawing of the system in the Goalie Movement &amp; Posture Tracking Blueprint. The puck and rink branches are optional at first: the goalie branch alone already measures posture, drops and recovery.</figcaption>
     </figure>
     <div class="brief">
       <h3>What you will have at the end</h3>
@@ -231,7 +231,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
     <div class="sband"><span class="lnum">Step 2</span><h2 id="h-s2">Set up your RTX machine</h2><span class="meta">One evening</span></div>
     <div class="brief">
       <h3>The hardware</h3>
-      <p>The model runs on the graphics card (GPU), not the main processor. The blueprint is built around an <b>NVIDIA RTX 3090 with 24 GB of video memory</b>, enough to run the pose, puck and rink branches at the same time and to train your own puck detector, all on your desk with no cloud rental.</p>
+      <p>The model runs on the graphics card (GPU), not the main processor. The Goalie Movement &amp; Posture Tracking Blueprint this guide is based on is built around an <b>NVIDIA RTX 3090 with 24 GB of video memory</b>, enough to run the pose, puck and rink branches at the same time and to train your own puck detector, all on your desk with no cloud rental.</p>
     </div>
     <div class="brief hscroll">
       <table class="tbl">
@@ -313,7 +313,7 @@ source goalie-env/bin/activate     (Mac/Linux)</code></pre></li>
         <text class="lb" x="330" y="30" style="fill:var(--fog)">Upright (0°)</text>
         <text class="lb" x="334" y="140" style="fill:#d99a1e">Torso lean</text>
       </svg>
-      <figcaption>Our drawing, after Figure 2 of the GRP blueprint. Points are numbered as in COCO.</figcaption>
+      <figcaption>Our drawing, after Figure 2 of the Goalie Movement &amp; Posture Tracking Blueprint. Points are numbered as in COCO.</figcaption>
     </figure>
     <div class="brief">
       <h3>Pick a pose model</h3>
@@ -371,7 +371,7 @@ source goalie-env/bin/activate     (Mac/Linux)</code></pre></li>
         <div><small>Angle error</small><b id="r-e">–</b></div>
       </div>
       <div class="flags" id="r-flags"></div>
-      <figcaption>Our drawing, after Figure 3 of the GRP blueprint. Thresholds are the blueprint's starting values from Step 7. Keys: select the puck or goalie with Tab, then move it with the arrow keys.</figcaption>
+      <figcaption>Our drawing, after Figure 3 of the Goalie Movement &amp; Posture Tracking Blueprint. Thresholds are the blueprint's starting values from Step 7. Keys: select the puck or goalie with Tab, then move it with the arrow keys.</figcaption>
     </figure>
     <div class="brief">
       <p class="tip"><b>Camera angle note.</b> Torso lean, hand height and depth come out well from any raised camera. Shoulder squareness to the puck is a 3D question, though. For that, film from high behind the net, or add a 2D-to-3D pose lifter such as MotionBERT after the smoothing step.</p>
@@ -448,7 +448,7 @@ source goalie-env/bin/activate     (Mac/Linux)</code></pre></li>
 
   <section class="brief" id="src" aria-labelledby="h-src">
     <h2 id="h-src">GRP Sources</h2>
-    <p class="src">The GRP. <i>Goalie Movement &amp; Posture Tracking Blueprint</i>: system architecture, COCO keypoint map, ice-plane geometry, hardware and fault thresholds. 2026. Figures on this page are our own drawings after it.</p>
+    <p class="src">[credit TBC by Goldy]. <i>Goalie Movement &amp; Posture Tracking Blueprint</i>: system architecture, COCO keypoint map, ice-plane geometry, hardware and fault thresholds. 2026. Figures on this page are our own drawings after it.</p>
     <p class="src">Lin T-Y, et al. Microsoft COCO: Common Objects in Context. <i>ECCV</i> 2014. <a href="https://doi.org/10.1007/978-3-319-10602-1_48" rel="noopener">doi:10.1007/978-3-319-10602-1_48</a></p>
     <p class="src">Casiez G, Roussel N, Vogel D. 1€ Filter: a simple speed-based low-pass filter for noisy input in interactive systems. <i>CHI</i> 2012. <a href="https://doi.org/10.1145/2207676.2208639" rel="noopener">doi:10.1145/2207676.2208639</a></p>
     <p class="src">Zhang Y, et al. ByteTrack: multi-object tracking by associating every detection box. <i>ECCV</i> 2022. <a href="https://arxiv.org/abs/2110.06864" rel="noopener">arXiv:2110.06864</a></p>
