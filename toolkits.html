@@ -55,9 +55,9 @@ main.wrap > .lid{margin-bottom:-24px}
 .all li .wait b{color:var(--fog)}
 .all li small{font:13px var(--f-body);color:var(--fog)}
 /* Side rail like NHL DataViz and About (Goldy, 2026-11-24): one module set at a time */
-.bframe{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--ice) 60%,transparent);padding:clamp(14px,2.4vw,24px)}
+.bframe{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
 .railcol{position:sticky;top:76px;display:grid;gap:14px}
-.brail{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.brail{padding:2px 0}
 .howto{margin:0;padding:0 16px;font:13px/1.5 var(--f-body);color:var(--fog)}
 .howto b{display:block;margin-bottom:4px;font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase}
 .brail h5{margin:0 0 8px;font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--fog)}
@@ -287,7 +287,7 @@ main.wrap > .lid{margin-bottom:-24px}
   <header class="lid lid-photo" style="--lid-img:url(photos/toolkits-header.jpg);--lid-pos:72%" aria-labelledby="h-briefs-page"><div class="tt"><div class="bar"></div><div class="eb">Learning modules</div><h1 id="h-briefs-page">Coaching <span class="spectrum">Toolkits</span></h1></div></header>
 
   <div class="bframe">
-  <div class="railcol">
+  <div class="railcol rail-open">
   <aside class="brail" aria-label="Toolkits"><nav aria-label="Toolkits"><h5>Toolkits</h5><ul class="views" id="views">
       <li><button type="button" data-v="welcome"><i></i>Introduction</button></li>
       <li><button type="button" data-v="r101"><i></i>Research 101</button></li>

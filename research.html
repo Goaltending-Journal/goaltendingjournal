@@ -55,14 +55,14 @@ button, input, select { font-family: var(--sans); }
 @media (prefers-reduced-motion: reduce) { .spectrum { animation: none; } }
 
 /* One frame holds everything: explorer tabs and panels on top, a rule, then the filters and the study table */
-.frame { border: 1px solid var(--rule); border-radius: 16px; background: var(--surface); padding: clamp(16px, 3vw, 28px); margin-bottom: 72px; }
+.frame { margin-bottom: 72px; }
 .frame .ex { margin: 0 0 24px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
 .frame .tablewrap { border-radius: 10px; }
 /* Side rail (C4): a lighter card with the filters, then the researcher A–Z (or a selected researcher's profile).
    The topic filters carry their map colour as an orb, so they are also the network map's colour key. */
 .frame { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-areas: "rail ex" "rail body"; grid-template-rows: auto 1fr; column-gap: 28px; align-items: start; }
 .frame > .rail { grid-area: rail; display: grid; gap: 18px; align-content: start; min-width: 0; }
-.rail-card { display: grid; gap: 22px; align-content: start; min-width: 0; padding: 18px; background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; }
+.rail-card { display: grid; gap: 22px; align-content: start; min-width: 0; }
 .rail-tip { margin: 0 6px; }
 .rail-tip p { margin: 0; font: 13px/1.5 var(--sans); color: var(--muted); }
 .rail-tip p[hidden] { display: none; }
@@ -425,12 +425,12 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
 
 <main id="main">
   <div class="wrap">
-  <header class="lid lid-tall" data-vis="globe" aria-labelledby="h-research"><canvas class="lid-vis" aria-hidden="true"></canvas><div class="tt"><div class="bar"></div><div class="eb">The Evidence</div><h1 id="h-research">Research <span class="spectrum">Oracles</span></h1></div></header>
+  <header class="lid lid-photo" style="--lid-img:url(photos/research-header.jpg);--lid-pos:50%" aria-labelledby="h-research"><div class="tt"><div class="bar"></div><div class="eb">The Evidence</div><h1 id="h-research">Research <span class="spectrum">Oracles</span></h1></div></header>
   <section class="tracker frame" id="articles" aria-label="Goaltending research">
     <!-- One frame (layout C4, Goldy 2026-11-02): a side rail with the nine Research Topics (they carry their map colours) beside the Oracle tabs. Search, scope and the study tables live in the Study Database tab (Goldy, 2026-11-29). -->
     <!-- One rail card (Goldy picked V3, 2026-12-02): the four Oracles, the Research Topics, a line on using the open Oracle,
          then the Study Database at the bottom (D4). The Master Oracle icon is the nine-topic ring (M1). No Clear filters: each topic toggles. -->
-    <aside class="rail" aria-label="The Oracles and research topics">
+    <aside class="rail rail-open" aria-label="The Oracles and research topics">
       <div class="rail-card or-rail">
         <h2 class="rail-h">The Oracles</h2>
         <div class="or-list" id="ex-tabs" role="tablist" aria-label="The Oracles, the Study Database and How To Use" aria-orientation="vertical">

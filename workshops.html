@@ -37,8 +37,8 @@ h1, h2, h3 { font-weight: 600; line-height: 1.2; text-wrap: balance; margin: 0; 
 @keyframes spectrum { to { background-position: 300% 0; } }
 
 /* One frame: the workshop rail beside the sessions */
-.frame { display: grid; grid-template-columns: 270px minmax(0, 1fr); column-gap: 32px; align-items: start; border: 1px solid var(--rule); border-radius: 16px; background: var(--surface); padding: clamp(16px, 3vw, 28px); margin-bottom: 72px; }
-.rail { display: grid; gap: 18px; padding: 20px; background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; font-family: var(--sans); position: sticky; top: calc(var(--nav-h) + 20px); }
+.frame { display: grid; grid-template-columns: 270px minmax(0, 1fr); column-gap: 32px; align-items: start; margin-bottom: 72px; }
+.rail { display: grid; gap: 18px; font-family: var(--sans); position: sticky; top: calc(var(--nav-h) + 20px); }
 .rail h2 { font: 600 24px/1.1 var(--display); }
 .rail .who { margin: -8px 0 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
 .lab { font: 500 12.5px var(--sans); color: var(--muted); }
@@ -54,7 +54,7 @@ h1, h2, h3 { font-weight: 600; line-height: 1.2; text-wrap: balance; margin: 0; 
 section { scroll-margin-top: calc(var(--nav-h) + 16px); }
 
 /* Next session: a month tile beside the details */
-.next { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px 28px; padding: 28px; border: 1px solid var(--rule); border-radius: 12px; background: var(--bg); }
+.next { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px 28px; padding: 26px 0; border-block: 1px solid var(--rule); }
 .tile { display: grid; place-content: center; text-align: center; aspect-ratio: 1; border-radius: 8px; background: var(--surface); border: 1px solid var(--rule); font-family: var(--sans); }
 .tile .m { font: 600 12px/1 var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
 .tile .d { font: 600 34px/1.1 var(--display); color: var(--fg); }
@@ -70,14 +70,14 @@ section { scroll-margin-top: calc(var(--nav-h) + 16px); }
 
 /* Areas of practice: one per month */
 .areas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: area; }
-.areas li { counter-increment: area; display: grid; gap: 8px; align-content: start; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 12px; background: var(--bg); }
+.areas li { counter-increment: area; display: grid; gap: 8px; align-content: start; padding: 16px 0 0; border-top: 2px solid var(--accent); }
 .areas li::before { content: counter(area, decimal-leading-zero); font: 600 14px/1 var(--label); letter-spacing: 0.06em; color: var(--accent); }
 .areas b { font: 600 19px/1.25 var(--serif); }
 .areas-more { margin: 12px 0 0; font: 14px var(--sans); color: var(--muted); }
 
 /* Upcoming: one row per month */
-.sched { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rule); border-radius: 12px; background: var(--bg); }
-.sched li { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 4px 18px; padding: 14px 18px; border-top: 1px solid var(--rule); }
+.sched { list-style: none; margin: 0; padding: 0; border-block: 1px solid var(--rule); }
+.sched li { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 4px 18px; padding: 14px 0; border-top: 1px solid var(--rule); }
 .sched li:first-child { border-top: 0; }
 .sched .tile { width: 56px; }
 .sched .tile .d { font-size: 20px; }
@@ -93,7 +93,7 @@ section { scroll-margin-top: calc(var(--nav-h) + 16px); }
 @media (max-width: 640px) {
   .next { grid-template-columns: minmax(0, 1fr); padding: 20px; }
   .next .tile { width: 88px; }
-  .sched li { padding: 12px 14px; }
+  .sched li { padding: 12px 0; }
   .areas { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .spectrum { animation: none; } }
@@ -120,7 +120,7 @@ section { scroll-margin-top: calc(var(--nav-h) + 16px); }
   <div class="wrap">
   <header class="lid lid-photo" style="--lid-img:url(photos/reviews-header.jpg);--lid-pos:66%" aria-labelledby="h-workshops"><div class="tt"><div class="bar"></div><div class="eb">Join the GRP</div><h1 id="h-workshops">GRP <span class="spectrum">Workshops</span></h1></div></header>
     <div class="frame">
-      <aside class="rail" id="about-workshops" aria-labelledby="h-about-ws">
+      <aside class="rail rail-open" id="about-workshops" aria-labelledby="h-about-ws">
         <h2 id="h-about-ws">The Workshop</h2>
         <p class="who">A monthly virtual design sprint. Coaches work together in small groups on one area of practice, and a featured researcher shares their work.</p>
         <ul class="facts">

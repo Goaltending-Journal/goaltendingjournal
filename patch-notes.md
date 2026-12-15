@@ -11,6 +11,11 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.37.0 · 14 December 2026
+A lighter, more open look across the site.
+- **Headers:** every main page now opens with the same full-width photo band from GGR camp, with the title at the bottom left. About, Oracles, Toolkits, Workshops and Conference have new photos.
+- **Side rails:** the framed boxes are gone. Each rail is a plain column with a thin line beside it, and the open view is marked with a jade edge. Workshops and Conference cards are open too.
+
 ## v0.36.3 · 12 December 2026
 - **Toolkits:** the Welcome view is now the Introduction, with a new letter and a note from the Director. The header now shows the goalie and coach photo, and Key Goalie Topics is renamed Key Topics & Gaps.
 
