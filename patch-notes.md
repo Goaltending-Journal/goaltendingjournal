@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.38.1 · 14 December 2026
+- **Toolkits:** Coaching Toolkits is now simply Toolkits, because they're for everyone. The header photo is reframed so the camera sits clear of the title.
+- **Headers:** the photo band now reaches both edges of the screen on wide desktop monitors.
+
 ## v0.38.0 · 14 December 2026
 - **Glossary:** a new Toolkit, last in the rail, with every term and acronym used across the GRP from A to Z. Search it, filter it by group (goalie movement, research basics, video analysis, Oracle topics, acronyms) or jump to a letter. The Research 101 acronyms and the Glossary now share one list.
 
