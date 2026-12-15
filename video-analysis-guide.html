@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video Analysis Guide · Toolkits · The Goaltending Research Project</title>
+<meta name="description" content="A step-by-step guide for goalie coaches who want to build their own goalie tracking model on an NVIDIA RTX graphics card: pose tracking, rink calibration, puck tracking, posture faults and checking the model against your own eye.">
+<meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Jost:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site-nav.css">
+<script src="theme.js"></script>
+<style>
+/* Video Analysis Guide (Goldy, 2026-12-15): a step-by-step Toolkit for coaches building their own goalie tracking model on an RTX card,
+   designed from Goldy's "Goalie Movement & Posture Tracking Blueprint". Same reading column, lesson strip and done marks as Research 101
+   (goalie-research-101.html); done marks stay in this browser (grj-vag-v1), shared with the card on toolkits.html.
+   Every figure is our own drawing. No footage, model or code from the GRP's private model is on this page. */
+:root{--r:10px}
+*{box-sizing:border-box}
+html,body{background:var(--ice);color:var(--chalk)}
+body{margin:0;font-family:var(--f-body);font-size:14px;line-height:1.5;padding-inline:clamp(16px,4vw,40px);padding-block:0 48px;-webkit-font-smoothing:antialiased}
+a{color:var(--crease);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{margin-inline:calc(-1*clamp(16px,4vw,40px))}
+header.intro{padding-top:28px}
+main.wrap{max-width:1040px;margin:0 auto;display:grid;gap:32px}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--fog)}
+.found{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--crease);border:1px solid var(--crease);border-radius:4px;padding:2px 8px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(38px,5.4vw,60px);line-height:.95;margin:8px 0 10px;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,3.4vw,36px);line-height:1.05;margin:2px 0 14px}
+h3{font:400 21px/1.2 var(--f-display);margin:0 0 8px}
+.question{margin:14px 0 0;max-width:56ch;font-size:clamp(18px,2vw,21px);line-height:1.45;color:var(--chalk);border-left:3px solid var(--crease);padding-left:16px}
+article{display:grid;gap:64px;min-width:0}
+section[id]{scroll-margin-top:140px}
+.brief{max-width:720px;font-size:16px;line-height:1.65}
+.brief p{margin:0 0 12px}.brief p:last-child{margin-bottom:0}
+.brief h3{margin-top:18px}
+.brief ul,.brief ol{margin:6px 0 12px;padding-left:22px;display:grid;gap:6px}
+.brief li::marker{color:var(--crease);font-weight:700}
+.lesson{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
+.lesson>.brief,.lesson>.viz{min-width:0}
+.tip{border-left:3px solid var(--crease);background:var(--glass);border-radius:0 8px 8px 0;padding:10px 14px}
+.warn{border-left:3px solid var(--warn);background:var(--glass);border-radius:0 8px 8px 0;padding:10px 14px}
+.src{font-size:13.5px;color:var(--fog);margin:0 0 6px}
+.src a{overflow-wrap:anywhere}
+code,pre{font-family:var(--f-mono,"JetBrains Mono",ui-monospace,monospace);font-size:13px}
+code{background:var(--glass);border-radius:4px;padding:1px 5px}
+pre{background:var(--boards);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:6px 0 12px;line-height:1.55}
+pre code{background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-offset:2px}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--crease);z-index:40;transition:width .1s linear}
+/* step strip (same as the Research 101 lesson strip) */
+.lessons{position:sticky;top:58px;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--ice) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lessons ol{grid-column:1/-1;grid-row:2;list-style:none;margin:0;padding:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.lessons a{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border:1px solid var(--line);border-radius:999px;color:var(--chalk);font-size:13px;font-weight:500;white-space:nowrap}
+.lessons a:hover{text-decoration:none;border-color:var(--crease)}
+.lessons a b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);font:600 12px var(--f-display);color:var(--fog);transition:all .3s ease}
+.lessons a.ok b{background:var(--crease);border-color:var(--crease);color:var(--ice)}
+.lessons a.here{border-color:var(--crease);background:var(--crease-dim)}
+.ls-bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.ls-bar i{display:block;height:100%;width:0;background:var(--crease);border-radius:inherit;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.ls-count{font-size:12px;font-weight:600;color:var(--fog);white-space:nowrap}
+.done{justify-self:start;display:inline-flex;align-items:center;gap:10px;font:600 14px var(--f-body);color:var(--chalk);background:none;border:1px solid var(--line);border-radius:10px;padding:10px 16px 10px 12px;cursor:pointer}
+.done:hover{border-color:var(--crease)}
+.done i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:2px solid var(--crease);font-style:normal;font-size:12px;color:var(--ice)}
+.done[aria-pressed="true"]{border-color:var(--crease);background:var(--crease-dim)}
+.done[aria-pressed="true"] i{background:var(--crease)}
+.done[aria-pressed="true"] i::before{content:"✓"}
+/* step heading band: no photo, a rink-line band in the night/jade palette */
+.sband{position:relative;margin:0;max-width:820px;padding:clamp(18px,3vw,26px) clamp(16px,3vw,28px);border-radius:14px;overflow:hidden;background:#0d1211;isolation:isolate}
+.sband::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(circle at 92% 50%,transparent 0 58px,rgba(192,212,208,.16) 58px 60px,transparent 60px),
+  linear-gradient(90deg,transparent 0 78%,rgba(255,93,108,.28) 78% calc(78% + 2px),transparent calc(78% + 2px)),
+  linear-gradient(135deg,#0d1211 30%,#16302b)}
+.sband::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#c0d4d0 45%,#c9a45c 55%,transparent)}
+.sband .lnum{display:block;font:700 11px var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:#a4c7c1;margin:0 0 6px}
+.sband h2{margin:0;color:#e9f0ee;max-width:24ch}
+.sband .meta{display:block;margin-top:8px;font-size:13px;color:#a4c7c1}
+/* shared figure panel */
+.viz{background:var(--boards);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.4vw,22px);display:grid;gap:12px;max-width:820px;margin:0}
+.viz svg{width:100%;height:auto;display:block}
+.viz figcaption{font-size:13.5px;color:var(--fog)}
+.viz-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.viz-top h3{margin:0}
+/* architecture figure */
+.arch .bx{fill:var(--ice);stroke:var(--line);stroke-width:1.2}
+.arch .hd{fill:var(--chalk);font:600 12.5px var(--f-body);text-anchor:middle}
+.arch .it{fill:var(--fog);font:12px var(--f-body);text-anchor:middle}
+.arch .br{fill:none;stroke-width:1.8}
+.arch .ar{stroke:var(--fog);stroke-width:1.4;fill:none;marker-end:url(#ah)}
+.arch .k{fill:var(--chalk);font:600 12px var(--f-body);text-anchor:middle}
+.arch .dk{fill:var(--chalk)}
+.arch .dk+text{fill:var(--ice)}
+/* skeleton figure */
+.skel .bone{stroke-width:4;stroke-linecap:round}
+.skel .j{fill:var(--chalk)}
+.skel .lb{fill:var(--chalk);font:13.5px var(--f-body)}
+.skel .lb.r{text-anchor:end}
+.skel .axis{stroke:var(--fog);stroke-dasharray:4 4}
+.skel .hip{stroke:var(--warn);stroke-dasharray:5 4}
+.skel .anchor{fill:var(--t-eq,#c9a45c)}
+/* rink geometry lab */
+.rink{touch-action:none;user-select:none;-webkit-user-select:none}
+.rink .ice{fill:var(--ice);stroke:var(--line);stroke-width:1.5}
+.rink .gl{stroke:#e5484d;stroke-width:2}
+.rink .crease{fill:color-mix(in srgb,#3b82f6 18%,transparent);stroke:#3b82f6;stroke-width:1.2}
+.rink .net{fill:none;stroke:#e5484d;stroke-width:2}
+.rink .dot{fill:#e5484d}
+.rink .zone{fill:none;stroke:var(--line);stroke-dasharray:4 5}
+.rink .bis{stroke:var(--crease);stroke-width:2}
+.rink .cone{fill:color-mix(in srgb,var(--warn) 18%,transparent)}
+.rink .err{stroke:var(--warn);stroke-width:2}
+.rink .puck{fill:var(--chalk);cursor:grab}
+.rink .goalie{fill:var(--t-bio);cursor:grab;stroke:var(--ice);stroke-width:2}
+.rink .hit{fill:transparent;cursor:grab}
+.rink text{fill:var(--fog);font:11px var(--f-body)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.readout div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--ice)}
+.readout small{display:block;font:700 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--fog)}
+.readout b{font:400 22px var(--f-display);font-variant-numeric:tabular-nums}
+.flags{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
+.flag{font:600 12px var(--f-body);letter-spacing:.06em;border-radius:6px;padding:4px 9px;border:1px solid var(--line);color:var(--fog)}
+.flag.on{border-color:var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 12px}
+.tbl th{text-align:left;font:700 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--fog);border-bottom:1px solid var(--line);padding:8px 10px 8px 0}
+.tbl td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+.tbl td:first-child{font-weight:600}
+.tbl code{white-space:nowrap}
+.hscroll{overflow-x:auto;contain:inline-size}
+.checklist{list-style:none;padding-left:0 !important}
+.checklist li{position:relative;padding-left:26px}
+.checklist li::before{content:"";position:absolute;left:0;top:.3em;width:14px;height:14px;border:2px solid var(--crease);border-radius:4px}
+.site-foot{max-width:1040px;margin:40px auto 0;border-top:1px solid var(--line);padding-top:24px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+@media (max-width:640px){.lessons{top:52px}}
+@media (prefers-reduced-motion:reduce){.ls-bar i{transition:none}}
+</style>
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="site-bar">
+    <a class="brand grp-brand" href="index.html"><svg class="grp-disc" viewBox="0 0 96 96" aria-hidden="true"><g><circle cx="48.00" cy="48.00" r="41.36" fill="none" stroke="currentColor" stroke-width="3.29"/><circle cx="44.81" cy="50.92" r="1.52"/><circle cx="48.53" cy="41.91" r="1.55"/><circle cx="52.56" cy="53.94" r="1.57"/><circle cx="39.48" cy="46.49" r="1.59"/><circle cx="56.16" cy="42.81" r="1.61"/><circle cx="45.25" cy="58.23" r="1.63"/><circle cx="42.73" cy="37.85" r="1.65"/><circle cx="59.49" cy="52.20" r="1.67"/><circle cx="36.01" cy="52.95" r="1.69"/><circle cx="53.80" cy="35.62" r="1.71"/><circle cx="52.29" cy="61.68" r="1.73"/><circle cx="35.04" cy="40.49" r="1.75"/><circle cx="63.23" cy="44.65" r="1.77"/><circle cx="38.70" cy="61.24" r="1.79"/><circle cx="45.85" cy="31.39" r="1.81"/><circle cx="61.23" cy="59.15" r="1.83"/><circle cx="30.19" cy="48.74" r="1.86"/><circle cx="61.00" cy="35.06" r="1.88"/><circle cx="47.13" cy="66.83" r="1.90"/><circle cx="35.61" cy="33.15" r="1.92"/><circle cx="67.64" cy="50.64" r="1.94"/><circle cx="31.35" cy="59.58" r="1.96"/><circle cx="52.55" cy="27.77" r="1.98"/><circle cx="58.53" cy="66.38" r="2.00"/><circle cx="27.40" cy="41.43" r="2.02"/><circle cx="68.01" cy="38.75" r="2.04"/><circle cx="39.33" cy="68.73" r="2.06"/><circle cx="40.25" cy="26.47" r="2.08"/><circle cx="68.61" cy="58.83" r="2.10"/><circle cx="25.10" cy="54.04" r="2.12"/><circle cx="61.02" cy="27.75" r="2.15"/><circle cx="52.15" cy="72.11" r="2.17"/><circle cx="28.36" cy="32.79" r="2.19"/><circle cx="73.13" cy="45.92" r="2.21"/><circle cx="30.63" cy="66.78" r="2.23"/><circle cx="48.12" cy="22.06" r="2.25"/><circle cx="65.67" cy="67.48" r="2.27"/><circle cx="21.46" cy="45.54" r="2.29"/><circle cx="69.51" cy="31.67" r="2.31"/><circle cx="43.11" cy="74.91" r="2.33"/><circle cx="33.25" cy="24.57" r="2.35"/><circle cx="75.03" cy="55.40" r="2.37"/><circle cx="22.78" cy="60.95" r="2.39"/><circle cx="57.97" cy="21.11" r="2.41"/><circle cx="58.94" cy="74.86" r="2.43"/><circle cx="21.50" cy="35.44" r="2.46"/><circle cx="76.33" cy="39.26" r="2.48"/><circle cx="32.86" cy="73.85" r="2.50"/><circle cx="41.64" cy="18.41" r="2.52"/><circle cx="72.93" cy="65.70" r="2.54"/><circle cx="17.36" cy="51.82" r="2.56"/><circle cx="68.21" cy="24.25" r="2.58"/><circle cx="49.15" cy="79.46" r="2.60"/><circle cx="25.69" cy="25.37" r="2.62"/><circle cx="80.03" cy="49.63" r="2.64"/><circle cx="23.06" cy="68.62" r="2.66"/><circle cx="52.51" cy="15.67" r="2.68"/><circle cx="66.68" cy="75.12" r="2.70"/><circle cx="15.63" cy="40.56" r="2.72"/><circle cx="77.14" cy="31.48" r="2.74"/><circle cx="37.59" cy="80.13" r="2.77"/><circle cx="33.86" cy="17.03" r="2.79"/><circle cx="79.60" cy="61.40" r="2.81"/><circle cx="15.40" cy="59.56" r="2.83"/><circle cx="64.36" cy="17.22" r="2.85"/><circle cx="56.80" cy="82.01" r="2.87"/><circle cx="18.32" cy="28.72" r="2.89"/><circle cx="83.17" cy="42.12" r="2.91"/><circle cx="25.88" cy="76.29" r="2.93"/></g></svg><span class="grp-word" aria-hidden="true">GRP</span><span class="grp-sr">The Goaltending Research Project</span></a>
+    <nav aria-label="Main" id="nav">
+      <a href="toolkits.html" aria-current="page">Toolkits</a>
+      <a href="research.html">Oracles</a>
+      <a href="workshops.html">Workshops</a>
+      <a href="conference.html">Conference</a>
+      <a href="goalies.html">NHL DataViz</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <header class="intro">
+    <div class="eyebrow"><span class="found">Learning module</span>Advanced · 8 steps · A few weekends of work</div>
+    <h1>Video Analysis Guide</h1>
+    <p class="question">A step-by-step guide to building your own goalie tracking model: a system that watches your goalies' video frame by frame, tracks their joints, and flags posture and positioning faults. Everything runs on your own computer, with your own footage.</p>
+  </header>
+
+  <nav class="lessons" aria-label="Steps">
+    <div class="ls-bar" aria-hidden="true"><i id="ls-fill"></i></div>
+    <ol>
+      <li><a href="#s1" data-l="1"><b>1</b><span>The big picture</span></a></li>
+      <li><a href="#s2" data-l="2"><b>2</b><span>Your RTX machine</span></a></li>
+      <li><a href="#s3" data-l="3"><b>3</b><span>Film for the model</span></a></li>
+      <li><a href="#s4" data-l="4"><b>4</b><span>Track the goalie</span></a></li>
+      <li><a href="#s5" data-l="5"><b>5</b><span>Calibrate the rink</span></a></li>
+      <li><a href="#s6" data-l="6"><b>6</b><span>Track the puck</span></a></li>
+      <li><a href="#s7" data-l="7"><b>7</b><span>Define the faults</span></a></li>
+      <li><a href="#s8" data-l="8"><b>8</b><span>Check it against your eye</span></a></li>
+    </ol>
+    <span class="ls-count" id="ls-count">0 of 8 done</span>
+  </nav>
+
+  <article>
+
+  <!-- Step 1 -->
+  <section class="lesson" id="s1" aria-labelledby="h-s1">
+    <div class="sband"><span class="lnum">Step 1</span><h2 id="h-s1">The big picture</h2><span class="meta">Read first · 10 min</span></div>
+    <div class="brief">
+      <p>Most video analysis tools give every coach the same black box. This guide is different. You build the system yourself, you train it on your own goalies, and you decide what it measures. That is what makes it yours.</p>
+      <p>It is also a real commitment. You will need a dedicated NVIDIA RTX graphics card, some comfort with installing software, and the patience to check the model against your own coaching eye. Dedicated coaches who invest in that get something no off-the-shelf app gives them.</p>
+      <h3>How the system works</h3>
+      <p>Every frame of video goes through three branches at the same time. Each branch answers one question: <b>where is the goalie's body</b>, <b>where is the puck</b>, and <b>where on the ice are they</b>. The answers are joined on a top-down map of the ice, where the posture and positioning checks run.</p>
+    </div>
+    <figure class="viz arch">
+      <svg viewBox="0 0 760 400" role="img" aria-labelledby="arch-t">
+        <title id="arch-t">Video goes into three branches (goalie pose, puck tracking, rink geometry) that join on a top-down ice map, then a posture and positioning check, then an overlay video and a spreadsheet of numbers for every frame.</title>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" style="color:var(--fog)"/></marker></defs>
+        <rect class="dk" x="250" y="10" width="260" height="36" rx="8"/><text x="380" y="33" style="fill:var(--ice);font:600 13px var(--f-body);text-anchor:middle">Your video (1080p, 60 fps)</text>
+        <path class="ar" d="M380 46V64H130V84M380 64V84M380 64H630V84"/>
+        <g><rect class="bx br" x="20" y="88" width="220" height="134" rx="10" style="stroke:#3b82f6"/><text class="hd" x="130" y="112">1. Goalie pose</text>
+          <text class="it" x="130" y="140">Pose model + tracker</text><text class="it" x="130" y="166">17 body points per frame</text><text class="it" x="130" y="192">Jitter smoothing</text></g>
+        <g><rect class="bx br" x="270" y="88" width="220" height="134" rx="10" style="stroke:#d99a1e"/><text class="hd" x="380" y="112">2. Puck</text>
+          <text class="it" x="380" y="140">Small-object detector</text><text class="it" x="380" y="166">Tiled over the frame</text><text class="it" x="380" y="192">Smoothed puck path</text></g>
+        <g><rect class="bx br" x="520" y="88" width="220" height="134" rx="10" style="stroke:#22a06b"/><text class="hd" x="630" y="112">3. Rink geometry</text>
+          <text class="it" x="630" y="140">4+ known ice markings</text><text class="it" x="630" y="166">Camera-to-ice map</text><text class="it" x="630" y="192">Pixels become feet</text></g>
+        <path class="ar" d="M130 222V246H380V262M380 222V262M630 222V246H380"/>
+        <rect class="bx" x="140" y="266" width="480" height="34" rx="8"/><text class="k" x="380" y="288">Top-down ice map (feet) + body angles</text>
+        <path class="ar" d="M380 300V316"/>
+        <rect class="bx" x="140" y="320" width="480" height="30" rx="8" style="stroke:#e5484d"/><text class="k" x="380" y="340">Posture and positioning checks</text>
+        <path class="ar" d="M380 350V364"/>
+        <rect class="dk" x="170" y="366" width="420" height="30" rx="8"/><text x="380" y="386" style="fill:var(--ice);font:600 12.5px var(--f-body);text-anchor:middle">Overlay video (.mp4) + numbers per frame (.csv)</text>
+      </svg>
+      <figcaption>Our drawing of the system in the GRP blueprint. The puck and rink branches are optional at first: the goalie branch alone already measures posture, drops and recovery.</figcaption>
+    </figure>
+    <div class="brief">
+      <h3>What you will have at the end</h3>
+      <ul>
+        <li>An <b>overlay video</b> of each clip, with the goalie's skeleton drawn on and colour-coded by fault.</li>
+        <li>A <b>spreadsheet with one row per frame</b>: joint positions, torso lean, hand height, depth, angle to the puck and any fault flags.</li>
+        <li>A way to <b>check the model against your own frame-by-frame marks</b>, so you know how far to trust it.</li>
+      </ul>
+      <p class="tip"><b>Build it in this order.</b> Get the goalie branch working first (Steps 2 to 4). Add rink calibration (Step 5) and the puck (Step 6) once the skeleton looks right on your footage.</p>
+    </div>
+    <button type="button" class="done" data-l="1"><i></i><span>Mark step 1 done</span></button>
+  </section>
+
+  <!-- Step 2 -->
+  <section class="lesson" id="s2" aria-labelledby="h-s2">
+    <div class="sband"><span class="lnum">Step 2</span><h2 id="h-s2">Set up your RTX machine</h2><span class="meta">One evening</span></div>
+    <div class="brief">
+      <h3>The hardware</h3>
+      <p>The model runs on the graphics card (GPU), not the main processor. The blueprint is built around an <b>NVIDIA RTX 3090 with 24 GB of video memory</b>, enough to run the pose, puck and rink branches at the same time and to train your own puck detector, all on your desk with no cloud rental.</p>
+    </div>
+    <div class="brief hscroll">
+      <table class="tbl">
+        <thead><tr><th>Part</th><th>Recommended</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Graphics card</td><td>NVIDIA RTX with 24 GB (RTX 3090, 4090 or newer)</td><td>Runs all three branches at once and trains the puck detector. Cards with 12 to 16 GB can run the goalie branch alone with smaller models.</td></tr>
+          <tr><td>Memory</td><td>32 GB RAM</td><td>Long clips and training data.</td></tr>
+          <tr><td>Storage</td><td>1 TB SSD or more</td><td>60 fps video is large, and every run writes an overlay video.</td></tr>
+          <tr><td>System</td><td>Windows 11 or Linux</td><td>Both work. Install the latest NVIDIA driver first.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="brief">
+      <h3>The software</h3>
+      <ol>
+        <li>Install <b>Python 3.11 or newer</b> from python.org.</li>
+        <li>Make a folder for the project and a <b>virtual environment</b> inside it, so this project's packages don't clash with anything else:
+<pre><code>python -m venv goalie-env
+goalie-env\Scripts\activate        (Windows)
+source goalie-env/bin/activate     (Mac/Linux)</code></pre></li>
+        <li>Install <b>PyTorch with CUDA</b>, the part that talks to the graphics card. Use the selector on <a href="https://pytorch.org/get-started/locally/" target="_blank" rel="noopener">pytorch.org</a> to get the right command for your system.</li>
+        <li>Install the rest:
+<pre><code>pip install ultralytics supervision opencv-python pandas pyyaml OneEuroFilter</code></pre>
+        For the RTMPose option in Step 4, also <code>pip install rtmlib onnxruntime-gpu</code>.</li>
+        <li>Check that Python can see the card:
+<pre><code>python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"</code></pre>
+        It should print <code>True</code> and your card's name. If it prints <code>False</code>, PyTorch was installed without CUDA. Reinstall it from the pytorch.org selector.</li>
+      </ol>
+      <p class="tip"><b>Tip.</b> Keep a short text file of every command you ran. When something breaks in three weeks, it will save you an evening.</p>
+    </div>
+    <button type="button" class="done" data-l="2"><i></i><span>Mark step 2 done</span></button>
+  </section>
+
+  <!-- Step 3 -->
+  <section class="lesson" id="s3" aria-labelledby="h-s3">
+    <div class="sband"><span class="lnum">Step 3</span><h2 id="h-s3">Film for the model</h2><span class="meta">Before your next session</span></div>
+    <div class="brief">
+      <p>The model can only measure what the camera sees clearly. Good footage matters more than any setting in the software.</p>
+      <ul class="checklist">
+        <li><b>60 frames per second, 1080p.</b> A butterfly drop takes a fraction of a second. At 30 fps you get only a handful of frames of it; at 60 fps you get twice as many.</li>
+        <li><b>A fixed, elevated camera.</b> A tripod high in the stands or on a pole, not handheld, and no zooming mid-clip. Rink calibration (Step 5) assumes the camera does not move.</li>
+        <li><b>The whole goalie in frame</b>, skates to helmet, through every save. Cropped skates mean lost knees and ankles.</li>
+        <li><b>The goal line and posts in view</b>, plus two more ice markings such as the faceoff dots, so you can calibrate.</li>
+        <li><b>One camera position per rink, written down.</b> Same spot each time means one calibration per rink.</li>
+        <li><b>Tag every clip practice or game.</b> Practice reps and live game play are different movements. Never pool their numbers without saying so.</li>
+      </ul>
+      <p class="warn"><b>Consent and privacy first.</b> Film only goalies who have agreed to it, with a parent's or guardian's consent for minors. Keep the footage on your own machine. Never put video, frames or a goalie's results in a public code repository or a shared drive by mistake: set up an ignore list for video files from day one.</p>
+    </div>
+    <button type="button" class="done" data-l="3"><i></i><span>Mark step 3 done</span></button>
+  </section>
+
+  <!-- Step 4 -->
+  <section class="lesson" id="s4" aria-labelledby="h-s4">
+    <div class="sband"><span class="lnum">Step 4</span><h2 id="h-s4">Track the goalie's body</h2><span class="meta">A weekend</span></div>
+    <div class="brief">
+      <p>This is the heart of the system. A <b>pose model</b> finds people in each frame and places <b>17 points</b> on each one: nose, eyes, ears, shoulders, elbows, wrists, hips, knees and ankles. This 17-point layout is called <b>COCO</b>, after the image set it comes from, and almost every pose model uses it.</p>
+    </div>
+    <figure class="viz skel">
+      <svg viewBox="0 0 640 330" role="img" aria-labelledby="sk-t">
+        <title id="sk-t">A goalie skeleton in stance: shoulders 5 and 6, wrists 9 and 10, hips 11 and 12, knees 13 and 14, and ankles 15 and 16. A dashed vertical line measures torso lean. A dashed hip line is the hand-drop threshold. The point between the ankles anchors the goalie to the ice.</title>
+        <line class="axis" x1="320" y1="20" x2="320" y2="300"/>
+        <line class="hip" x1="170" y1="176" x2="470" y2="176"/>
+        <path class="bone" d="M280 96L360 96M280 96L292 176M360 96L348 176M292 176L348 176" stroke="#3b82f6" fill="none"/>
+        <path class="bone" d="M280 96L236 130L196 140" stroke="#22a06b" fill="none"/>
+        <path class="bone" d="M360 96L398 140L414 196" stroke="#e5484d" fill="none"/>
+        <path class="bone" d="M292 176L262 230L250 286M348 176L382 230L392 286" stroke="var(--chalk)" fill="none"/>
+        <path d="M320 176L326 96" stroke="#d99a1e" stroke-width="3"/>
+        <circle cx="320" cy="62" r="18" fill="none" stroke="var(--chalk)" stroke-width="3"/>
+        <g class="j"><circle cx="280" cy="96" r="6"/><circle cx="360" cy="96" r="6"/><circle cx="292" cy="176" r="6"/><circle cx="348" cy="176" r="6"/><circle cx="262" cy="230" r="6"/><circle cx="382" cy="230" r="6"/><circle cx="250" cy="286" r="6"/><circle cx="392" cy="286" r="6"/></g>
+        <circle cx="196" cy="140" r="7" fill="#22a06b"/><circle cx="414" cy="196" r="7" fill="#e5484d"/>
+        <line x1="250" y1="286" x2="392" y2="286" stroke="var(--fog)" stroke-dasharray="3 4"/>
+        <circle class="anchor" cx="321" cy="286" r="7"/>
+        <text class="lb r" x="270" y="88">Shoulders 5, 6</text>
+        <text class="lb r" x="186" y="136">Glove wrist 9: in ready position</text>
+        <text class="lb" x="424" y="200" style="fill:#e5484d">Blocker wrist 10: dropped</text>
+        <text class="lb" x="476" y="172" style="fill:var(--warn)">Hip line</text>
+        <text class="lb r" x="250" y="234">Knees 13, 14</text>
+        <text class="lb" x="332" y="312">Ankle midpoint: the goalie's spot on the ice</text>
+        <text class="lb" x="330" y="30" style="fill:var(--fog)">Upright (0°)</text>
+        <text class="lb" x="334" y="140" style="fill:#d99a1e">Torso lean</text>
+      </svg>
+      <figcaption>Our drawing, after Figure 2 of the GRP blueprint. Points are numbered as in COCO.</figcaption>
+    </figure>
+    <div class="brief">
+      <h3>Pick a pose model</h3>
+    </div>
+    <div class="brief hscroll">
+      <table class="tbl">
+        <thead><tr><th>Option</th><th>Strengths</th><th>Licence</th></tr></thead>
+        <tbody>
+          <tr><td>RTMPose (with a YOLOX person detector), via <code>rtmlib</code></td><td>Very accurate joints, holds up well in deep butterflies and when pads hide the knees.</td><td>Code is Apache-2.0. Check the terms of the image sets the weights were trained on before any commercial use.</td></tr>
+          <tr><td>YOLO26-Pose, via <code>ultralytics</code></td><td>One package does detection, pose and tracking. Easiest to start with.</td><td>AGPL-3.0: free for personal and open-source use, a paid licence for closed commercial products.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="brief">
+      <p>Try both on a few of your clips and keep the one whose skeleton sticks to your goalie best. Running a second one as a backup is cheap and makes a good cross-check.</p>
+      <h3>Three things that make it work on goalies</h3>
+      <ol>
+        <li><b>Follow one person.</b> Shooters skate in front of the net. A tracker such as <b>ByteTrack</b> gives each person an ID from frame to frame. Pick the goalie's ID (the person closest to the crease most of the clip) and ignore everyone else. When the ID switches after a screen, link the two tracks back together.</li>
+        <li><b>Smooth the jitter.</b> Raw points shake by a few pixels every frame. A <b>One Euro filter</b> smooths slow movement but lets fast movement through, so a quick drop is not blurred.</li>
+        <li><b>Measure in body sizes, not pixels.</b> A goalie far from the camera is smaller on screen. Divide distances by the goalie's own standing height so the numbers mean the same thing on every clip and every rink.</li>
+      </ol>
+      <p class="tip"><b>Check before moving on.</b> Watch the overlay video at slow speed. If the skeleton stays on the goalie through drops, recoveries and screens, Step 4 is done. If it jumps to a shooter or loses the knees in the butterfly, fix that first: everything later depends on it.</p>
+    </div>
+    <button type="button" class="done" data-l="4"><i></i><span>Mark step 4 done</span></button>
+  </section>
+
+  <!-- Step 5 -->
+  <section class="lesson" id="s5" aria-labelledby="h-s5">
+    <div class="sband"><span class="lnum">Step 5</span><h2 id="h-s5">Calibrate the rink</h2><span class="meta">10 minutes per camera position</span></div>
+    <div class="brief">
+      <p>A camera sees the ice at a slant, so pixels lie about distance and angle. To measure depth and angle in feet, you need a <b>homography</b>: a map from the camera image to a top-down view of the ice.</p>
+      <ol>
+        <li>Take one still frame from the camera position.</li>
+        <li>Click at least <b>four ice markings whose real positions you know</b>: the left post, the right post, and the two end-zone faceoff dots.</li>
+        <li>OpenCV's <code>findHomography</code> with <b>RANSAC</b> works out the map and quietly ignores a badly placed click. Save it to a file, such as <code>homography.npy</code>.</li>
+        <li>From then on, every point is converted to feet, with the <b>centre of the goal line at (0, 0)</b>.</li>
+      </ol>
+      <p>Which point stands for the goalie? Use the <b>midpoint between the ankles</b>, the point on the ice under the goalie. Hips and shoulders are in the air, and the map only holds for points on the ice.</p>
+      <h3>Angle and depth on the ice</h3>
+      <p>Once the goalie and puck are in feet, two positioning numbers follow:</p>
+      <ul>
+        <li><b>Depth</b>: how far out from the goal line the goalie stands, X<sub>g</sub>.</li>
+        <li><b>Angle error</b>: how far the goalie is from the line between the net's centre and the puck, the shot line. With the puck at (X<sub>p</sub>, Y<sub>p</sub>) and puck distance d = √(X<sub>p</sub>² + Y<sub>p</sub>²), it is e = |X<sub>p</sub>·Y<sub>g</sub> − Y<sub>p</sub>·X<sub>g</sub>| / d.</li>
+      </ul>
+      <p>Try it. Drag the puck and the goalie.</p>
+    </div>
+    <figure class="viz">
+      <div class="viz-top"><h3>Try it: angle and depth</h3></div>
+      <svg class="rink" id="rink" viewBox="0 0 640 430" role="img" aria-labelledby="rk-t">
+        <title id="rk-t">Top-down view of one end of the rink with the net at the top. Drag the puck and the goalie; the shot line, angle error and depth update below.</title>
+      </svg>
+      <div class="readout" aria-live="polite">
+        <div><small>Puck distance</small><b id="r-d">–</b></div>
+        <div><small>Depth</small><b id="r-x">–</b></div>
+        <div><small>Angle error</small><b id="r-e">–</b></div>
+      </div>
+      <div class="flags" id="r-flags"></div>
+      <figcaption>Our drawing, after Figure 3 of the GRP blueprint. Thresholds are the blueprint's starting values from Step 7. Keys: select the puck or goalie with Tab, then move it with the arrow keys.</figcaption>
+    </figure>
+    <div class="brief">
+      <p class="tip"><b>Camera angle note.</b> Torso lean, hand height and depth come out well from any raised camera. Shoulder squareness to the puck is a 3D question, though. For that, film from high behind the net, or add a 2D-to-3D pose lifter such as MotionBERT after the smoothing step.</p>
+    </div>
+    <button type="button" class="done" data-l="5"><i></i><span>Mark step 5 done</span></button>
+  </section>
+
+  <!-- Step 6 -->
+  <section class="lesson" id="s6" aria-labelledby="h-s6">
+    <div class="sband"><span class="lnum">Step 6</span><h2 id="h-s6">Track the puck</h2><span class="meta">The hardest step · Optional at first</span></div>
+    <div class="brief">
+      <p>The puck is tiny, fast and often hidden. Off-the-shelf detectors don't know what a puck is, so you train your own. This is where the 24 GB card earns its keep.</p>
+      <ol>
+        <li><b>Label about 1,500 frames</b> from your own camera angle: draw a small box around the puck in each. Free labelling tools such as CVAT or Label Studio work well. Include frames with no puck visible, and frames with the puck near sticks and pads.</li>
+        <li><b>Fine-tune a small detector</b> (YOLO26s in the blueprint; RT-DETR or YOLOX if you need an Apache-2.0 licence) on those frames. Save the weights as <code>weights/puck_detector.pt</code>.</li>
+        <li><b>Slice each frame into tiles</b> with SAHI so the detector sees the puck at a usable size, then join the results.</li>
+        <li><b>Smooth the path</b> with a constant-velocity Kalman filter, which also fills the frames where the puck is hidden for a moment.</li>
+      </ol>
+      <p class="tip"><b>Skip this at first.</b> Body posture, drops and recovery need no puck. Add the puck when you are ready to measure angle and depth against live shots.</p>
+    </div>
+    <button type="button" class="done" data-l="6"><i></i><span>Mark step 6 done</span></button>
+  </section>
+
+  <!-- Step 7 -->
+  <section class="lesson" id="s7" aria-labelledby="h-s7">
+    <div class="sband"><span class="lnum">Step 7</span><h2 id="h-s7">Define the faults</h2><span class="meta">Your coaching, written as rules</span></div>
+    <div class="brief">
+      <p>This is where your coaching goes into the model. A fault is a plain rule on the numbers from Steps 4 to 6. The blueprint starts with four:</p>
+    </div>
+    <div class="brief hscroll">
+      <table class="tbl">
+        <thead><tr><th>Flag</th><th>Triggers when</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td><code>OFF_ANGLE</code></td><td>Angle error over 0.85 ft</td><td>Off the shot line, opening the short or far side.</td></tr>
+          <tr><td><code>TORSO_COLLAPSE</code></td><td>Hip-to-shoulder lean over 28°</td><td>Folding forward or tilting sideways, opening the top of the net.</td></tr>
+          <tr><td><code>HAND_DROP</code></td><td>A wrist below the hip line</td><td>Glove or blocker out of the ready position.</td></tr>
+          <tr><td><code>PASSIVE_DEPTH</code></td><td>Depth under 3.5 ft with the puck over 14 ft out</td><td>Sitting deep in the paint against an uncontested shot.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="brief">
+      <h3>Two rules that stop false alarms</h3>
+      <ul>
+        <li><b>Hold for 6 frames.</b> A fault must last at least 6 frames in a row (about 0.1 s at 60 fps) before it counts. A lean during a push is normal for an instant.</li>
+        <li><b>Only when the puck is a threat.</b> Check faults only while the puck is within 32 ft of the net.</li>
+      </ul>
+      <p>The blueprint's hand-drop rule is "more than 12 pixels below the hip line". Pixels change with distance from the camera, so scale it to the goalie's size instead, for example a fraction of standing height, as in Step 4.</p>
+      <p class="tip"><b>These are starting values, not truths.</b> Treat every threshold as a draft. Tune it on your own goalies in Step 8, write down why, and remember that a "fault" is often an adaptation to the play. The numbers describe; you still coach.</p>
+      <h3>Define your movements before you count them</h3>
+      <p>If you want to count drops, time recoveries or classify save types, first write down exactly where each one starts and ends, in words another coach could follow. Research has no agreed frame-by-frame definition of a butterfly drop yet, so yours has to be explicit. Without it, two coaches will mark the same clip differently and the model will learn the disagreement.</p>
+    </div>
+    <button type="button" class="done" data-l="7"><i></i><span>Mark step 7 done</span></button>
+  </section>
+
+  <!-- Step 8 -->
+  <section class="lesson" id="s8" aria-labelledby="h-s8">
+    <div class="sband"><span class="lnum">Step 8</span><h2 id="h-s8">Check it against your eye</h2><span class="meta">Ongoing · this never really ends</span></div>
+    <div class="brief">
+      <p>A model you haven't checked is a guess with nice graphics. This step turns it into a tool you can trust, and it is the step most people skip.</p>
+      <ol>
+        <li><b>Run the batch.</b> Process a set of clips to get the overlay videos and the per-frame spreadsheets.</li>
+        <li><b>Mark clips by hand.</b> Step frame by frame and mark the exact frame each event happens, using your Step 7 definitions. A simple page with frame-step buttons and slow-motion playback makes this much faster.</li>
+        <li><b>Hold some clips back.</b> Tune your thresholds (or train a small model) on most of your marked clips, then test on clips it has never seen. Testing on the clips you tuned on flatters the model.</li>
+        <li><b>Score it in frames.</b> For each event, count matched, missed and extra, and how many frames the model's timing is from yours. Report the typical error, not just the best case.</li>
+        <li><b>Keep adding clips.</b> More goalies, rinks, camera angles and save types make the model sturdier. Mark the hard cases on purpose: quick drops, screens and scrambles.</li>
+        <li><b>Have a second coach mark a few of the same clips.</b> How closely two coaches agree is the best the model can hope to do.</li>
+      </ol>
+      <p class="warn"><b>Know the limits.</b> One camera gives a flat 2D view. Pads hide knees, players block the view, and broadcast cameras pan and zoom. Report how many frames the goalie was actually tracked, and don't trust a number from a clip where tracking was patchy.</p>
+      <h3>You built it</h3>
+      <p>At this point you have something few goalie coaches anywhere have: a tracking system trained on your own goalies and your own definitions, and you know exactly how accurate it is. Bring what you learn to a <a href="workshops.html">GRP Workshop</a>. This is exactly the kind of work the goaltending research community needs more of.</p>
+    </div>
+    <button type="button" class="done" data-l="8"><i></i><span>Mark step 8 done</span></button>
+  </section>
+
+  <section class="brief" id="src" aria-labelledby="h-src">
+    <h2 id="h-src">GRP Sources</h2>
+    <p class="src">The GRP. <i>Goalie Movement &amp; Posture Tracking Blueprint</i>: system architecture, COCO keypoint map, ice-plane geometry, hardware and fault thresholds. 2026. Figures on this page are our own drawings after it.</p>
+    <p class="src">Lin T-Y, et al. Microsoft COCO: Common Objects in Context. <i>ECCV</i> 2014. <a href="https://doi.org/10.1007/978-3-319-10602-1_48" rel="noopener">doi:10.1007/978-3-319-10602-1_48</a></p>
+    <p class="src">Casiez G, Roussel N, Vogel D. 1€ Filter: a simple speed-based low-pass filter for noisy input in interactive systems. <i>CHI</i> 2012. <a href="https://doi.org/10.1145/2207676.2208639" rel="noopener">doi:10.1145/2207676.2208639</a></p>
+    <p class="src">Zhang Y, et al. ByteTrack: multi-object tracking by associating every detection box. <i>ECCV</i> 2022. <a href="https://arxiv.org/abs/2110.06864" rel="noopener">arXiv:2110.06864</a></p>
+    <p class="src">Jiang T, et al. RTMPose: real-time multi-person pose estimation based on MMPose. 2023. <a href="https://arxiv.org/abs/2303.07399" rel="noopener">arXiv:2303.07399</a></p>
+    <p class="src">Akyon FC, Altinuc SO, Temizel A. Slicing aided hyper inference and fine-tuning for small object detection (SAHI). <i>IEEE ICIP</i> 2022. <a href="https://arxiv.org/abs/2202.06934" rel="noopener">arXiv:2202.06934</a></p>
+    <p class="src">Fischler MA, Bolles RC. Random sample consensus (RANSAC). <i>Communications of the ACM</i>. 1981;24(6):381–395. <a href="https://doi.org/10.1145/358669.358692" rel="noopener">doi:10.1145/358669.358692</a></p>
+    <p class="src">Software: <a href="https://docs.ultralytics.com/" rel="noopener">Ultralytics</a> (AGPL-3.0), <a href="https://github.com/Tau-J/rtmlib" rel="noopener">rtmlib</a>, <a href="https://github.com/roboflow/supervision" rel="noopener">Supervision</a>, <a href="https://opencv.org/" rel="noopener">OpenCV</a>, <a href="https://pytorch.org/" rel="noopener">PyTorch</a>.</p>
+  </section>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <span>The Goaltending Research Project. Copyright 2027.</span>
+  <span class="foot-end"><a class="foot-link" href="https://github.com/goldydev30" target="_blank" rel="noopener noreferrer">Built by GoldyDev <span aria-hidden="true">↗</span></a><a class="foot-link" href="about.html#settings"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.4"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg><span>Settings</span></a></span>
+</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const svgEl = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const N = 8;
+
+// Reading progress bar
+(function () {
+  const bar = $("progress");
+  const on = () => { const max = document.documentElement.scrollHeight - innerHeight; bar.style.width = (max > 0 ? Math.min(1, scrollY / max) * 100 : 0) + "%"; };
+  addEventListener("scroll", on, { passive: true }); on();
+})();
+
+// Steps: done marks (shared with the card on toolkits.html) and the current step in the strip
+(function () {
+  const KEY = "grj-vag-v1"; let done = store.get(KEY, []);
+  const links = [...document.querySelectorAll(".lessons a")], btns = [...document.querySelectorAll(".done")];
+  function paint() {
+    links.forEach((a) => a.classList.toggle("ok", done.includes(+a.dataset.l)));
+    btns.forEach((b) => { const on = done.includes(+b.dataset.l); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "Step " + b.dataset.l + " done" : "Mark step " + b.dataset.l + " done"; });
+    $("ls-fill").style.width = (done.length / N * 100) + "%";
+    $("ls-count").textContent = done.length + " of " + N + " done";
+  }
+  btns.forEach((b) => b.addEventListener("click", () => {
+    const n = +b.dataset.l; done = done.includes(n) ? done.filter((x) => x !== n) : [...done, n].sort((x, y) => x - y); store.set(KEY, done); paint();
+  }));
+  paint();
+  const secs = [...document.querySelectorAll("section.lesson")];
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const i = secs.indexOf(e.target); links.forEach((a, j) => { a.classList.toggle("here", j === i); }); const a = links[i]; a && a.scrollIntoView({ block: "nearest", inline: "nearest" }); } }), { rootMargin: "-40% 0px -55% 0px" });
+  secs.forEach((s) => io.observe(s));
+})();
+
+// Rink geometry lab: one end of the ice, top-down, net at the top. Goal line centre is (0, 0) in feet;
+// X runs out from the goal line (down the screen), Y across (positive to the viewer's left, as seen from the net).
+(function () {
+  const svg = $("rink"), W = 640, H = 430, YMAX = 42.5, XTOP = -6, XBOT = 52;
+  const s = Math.min((W - 24) / (2 * YMAX), (H - 16) / (XBOT - XTOP)), cx = W / 2, top = 8 - XTOP * s;
+  const P = (x, y) => [cx - y * s, top + x * s], inv = (u, v) => ({ x: (v - top) / s, y: (cx - u) / s });
+  const OFF_ANGLE = 0.85, DEPTH = 3.5, DEPTH_PUCK = 14, ZONE = 32;
+  let puck = { x: 26, y: -16 }, goalie = { x: 4.5, y: -0.4 };
+  const pt = (x, y) => P(x, y).join(" ");
+  const [rx0, ry0] = P(XTOP, YMAX), [rx1, ry1] = P(XBOT, -YMAX);
+  const R = 6 * s, Z = ZONE * s;
+  svg.append(
+    svgEl("rect", { class: "ice", x: rx0, y: ry0, width: rx1 - rx0, height: ry1 - ry0, rx: 14 * s }),
+    svgEl("path", { class: "zone", d: `M${pt(0, ZONE)}A${Z} ${Z} 0 0 0 ${pt(0, -ZONE)}` }),
+    svgEl("text", { x: P(ZONE * 0.94, 0)[0] + 6, y: P(ZONE, 0)[1] - 6 }, "32 ft threat zone"),
+    svgEl("line", { class: "gl", x1: rx0, y1: P(0, 0)[1], x2: rx1, y2: P(0, 0)[1] }),
+    svgEl("path", { class: "crease", d: `M${pt(0, 4)}L${pt(4.5, 4)}A${R} ${R} 0 0 0 ${pt(4.5, -4)}L${pt(0, -4)}Z` }),
+    svgEl("rect", { class: "net", x: P(0, 3)[0], y: P(-3.3, 0)[1], width: 6 * s, height: 3.3 * s }),
+    svgEl("circle", { class: "dot", cx: P(20, 22)[0], cy: P(20, 22)[1], r: 4 }), svgEl("circle", { class: "dot", cx: P(20, -22)[0], cy: P(20, -22)[1], r: 4 }),
+    svgEl("text", { x: P(0, -24)[0], y: P(0, 0)[1] - 6 }, "Goal line, (0, 0) at its centre"),
+    svgEl("text", { x: P(20, 22)[0] + 8, y: P(20, 22)[1] + 4 }, "Faceoff dot"));
+  const cone = svgEl("path", { class: "cone" }), bis = svgEl("line", { class: "bis" }), err = svgEl("line", { class: "err" });
+  const gC = svgEl("circle", { class: "goalie", r: 9, tabindex: 0, role: "button", "aria-label": "Goalie: arrow keys move it" });
+  const pC = svgEl("circle", { class: "puck", r: 7, tabindex: 0, role: "button", "aria-label": "Puck: arrow keys move it" });
+  svg.append(cone, bis, err, gC, pC);
+  const fmt = (v) => v.toFixed(1) + " ft", set = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
+  function draw() {
+    const d = Math.hypot(puck.x, puck.y), e = d ? Math.abs(puck.x * goalie.y - puck.y * goalie.x) / d : 0;
+    const t = d ? (goalie.x * puck.x + goalie.y * puck.y) / (d * d) : 0;   // foot of the perpendicular on the shot line
+    const [pu, pv] = P(puck.x, puck.y), [gu, gv] = P(goalie.x, goalie.y), [fu, fv] = P(t * puck.x, t * puck.y), [ou, ov] = P(0, 0);
+    cone.setAttribute("d", `M${pu} ${pv}L${pt(0, 3)}L${pt(0, -3)}Z`);
+    set(bis, { x1: ou, y1: ov, x2: pu, y2: pv }); set(err, { x1: gu, y1: gv, x2: fu, y2: fv });
+    set(gC, { cx: gu, cy: gv }); set(pC, { cx: pu, cy: pv });
+    $("r-d").textContent = fmt(d); $("r-x").textContent = fmt(goalie.x); $("r-e").textContent = fmt(e);
+    const live = d <= ZONE, flags = [
+      ["OFF_ANGLE", live && e > OFF_ANGLE, "angle error over 0.85 ft"],
+      ["PASSIVE_DEPTH", live && goalie.x < DEPTH && d > DEPTH_PUCK, "depth under 3.5 ft, puck over 14 ft out"]];
+    $("r-flags").replaceChildren(...flags.map(([n, on, why]) => { const f = document.createElement("span"); f.className = "flag" + (on ? " on" : ""); f.textContent = n + (on ? " · " + why : ""); return f; }),
+      Object.assign(document.createElement("span"), { className: "flag", textContent: live ? "Puck in the threat zone" : "Puck outside 32 ft: no checks" }));
+  }
+  const clamp = (o) => { o.x = Math.max(0.3, Math.min(XBOT - 2, o.x)); o.y = Math.max(-YMAX + 1, Math.min(YMAX - 1, o.y)); };
+  let drag = null;
+  const at = (ev) => { const r = svg.getBoundingClientRect(); return inv((ev.clientX - r.left) * W / r.width, (ev.clientY - r.top) * H / r.height); };
+  [[gC, goalie], [pC, puck]].forEach(([c, o]) => {
+    c.addEventListener("pointerdown", (ev) => { drag = o; c.setPointerCapture(ev.pointerId); ev.preventDefault(); });
+    // arrows move the dot on screen: up is toward the net, left is toward the viewer's left
+    c.addEventListener("keydown", (ev) => { const st = ev.shiftKey ? 2 : 0.5, k = { ArrowUp: [-st, 0], ArrowDown: [st, 0], ArrowLeft: [0, st], ArrowRight: [0, -st] }[ev.key]; if (k) { ev.preventDefault(); o.x += k[0]; o.y += k[1]; clamp(o); draw(); } });
+  });
+  svg.addEventListener("pointermove", (ev) => { if (!drag) return; Object.assign(drag, at(ev)); clamp(drag); draw(); });
+  svg.addEventListener("pointerup", () => { drag = null; });
+  svg.addEventListener("pointercancel", () => { drag = null; });
+  draw();
+})();</script>
+<script src="foundational.js"></script>
+</body>
+</html>

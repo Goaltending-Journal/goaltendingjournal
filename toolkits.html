@@ -295,6 +295,7 @@ main.wrap > .lid{margin-bottom:-24px}
       <li><button type="button" data-v="tracker"><i></i>Active Research</button></li>
       <li><button type="button" data-v="monthly"><i></i>Monthly Briefs</button></li>
       <li><button type="button" data-v="featured"><i></i>Study Reviews</button></li>
+      <li><button type="button" data-v="video"><i></i>Video Analysis Guide</button></li>
     </ul></nav></aside>
   <p class="howto"><b>How to use</b>Select a Toolkit above to view it. Start with the Introduction, then Research 101. New to the GRP? Read the <a href="about.html#primer">GRP Primer</a> on About. Note: Your lesson progress saves to your local browser.</p>
   </div>
@@ -311,6 +312,7 @@ main.wrap > .lid{margin-bottom:-24px}
       <p>Another key GRP feature is our unique <a class="tk" href="research.html">Oracles</a> section, which houses the entirety of our project's deep <a class="tk" href="about.html#knowledge-base">Knowledge Base</a>. This is like a living, breathing library of evidence-based goaltending research. Easy to navigate and plenty of rabbit holes to go down.</p>
       <p>We think you will enjoy our <a class="tk" href="#tracker">Active Research</a> map as well. This toolkit is constantly being updated with new studies, advancements, and emerging partnerships in goaltending research. This is one of the most important features in the GRP, as the research world continues to grow.</p>
       <p>Lastly, our <a class="tk" href="#monthly">Monthly Briefs</a> provide a consistent published report that includes new evidence, updates on all of the active research, any new verifiable findings, field news, corrections, and more.</p>
+      <p>Ready to go further? The <a class="tk" href="#video">Video Analysis Guide</a> walks you step by step through building your own goalie tracking model on an NVIDIA RTX graphics card.</p>
       <p>As part of our mission, we're always looking to refine our offerings, so look for more Toolkits being added as time goes on.</p>
     </div>
     <div class="ph-pair">
@@ -384,6 +386,30 @@ main.wrap > .lid{margin-bottom:-24px}
   </section>
 
 
+
+  <!-- Video Analysis Guide (Goldy, 2026-12-15): step-by-step guide to building your own goalie tracking model on an RTX card; the module is video-analysis-guide.html -->
+  <section class="r101-v bv" id="video" aria-labelledby="h-video">
+    <a class="r101" href="video-analysis-guide.html" aria-labelledby="h-video">
+      <div class="r101-txt">
+        <span class="feat-k">Advanced</span>
+        <h2 id="h-video">Video Analysis Guide</h2>
+        <p>Build your own goalie tracking model on an NVIDIA RTX graphics card. Eight steps from setting up the machine to tracking the goalie's joints, mapping the rink, flagging posture and positioning faults, and checking the model against your own eye.</p>
+        <div class="r101-bar" aria-hidden="true"><i id="vag-fill"></i></div>
+        <span class="r101-meta"><span id="vag-done">0 of 8 steps done</span><span>A few weekends</span></span>
+        <span class="feat-go">Start the guide <i>→</i></span>
+      </div>
+      <ol class="r101-steps vag-steps" aria-label="Steps">
+        <li data-l="1"><b>1</b><span>The big picture</span></li>
+        <li data-l="2"><b>2</b><span>Your RTX machine</span></li>
+        <li data-l="3"><b>3</b><span>Film for the model</span></li>
+        <li data-l="4"><b>4</b><span>Track the goalie</span></li>
+        <li data-l="5"><b>5</b><span>Calibrate the rink</span></li>
+        <li data-l="6"><b>6</b><span>Track the puck</span></li>
+        <li data-l="7"><b>7</b><span>Define the faults</span></li>
+        <li data-l="8"><b>8</b><span>Check it against your eye</span></li>
+      </ol>
+    </a>
+  </section>
 
   <section class="topics-v bv" id="topics" aria-labelledby="h-topics">
     <div class="tp-head">
@@ -513,9 +539,16 @@ main.wrap > .lid{margin-bottom:-24px}
 /* Goalie Research 101 card: lessons done in this browser */
 (function () {
   let d = []; try { d = JSON.parse(localStorage.getItem("grj-r101-v1") || "[]"); } catch (e) {}
-  document.querySelectorAll(".r101-steps li").forEach((li) => li.classList.toggle("ok", d.includes(+li.dataset.l)));
+  document.querySelectorAll(".r101-steps:not(.vag-steps) li").forEach((li) => li.classList.toggle("ok", d.includes(+li.dataset.l)));
   document.getElementById("r101-fill").style.width = (d.length / 5 * 100) + "%";
   document.getElementById("r101-done").textContent = d.length + " of 5 lessons done";
+})();
+/* Video Analysis Guide card: steps done in this browser */
+(function () {
+  let d = []; try { d = JSON.parse(localStorage.getItem("grj-vag-v1") || "[]"); } catch (e) {}
+  document.querySelectorAll(".vag-steps li").forEach((li) => li.classList.toggle("ok", d.includes(+li.dataset.l)));
+  document.getElementById("vag-fill").style.width = (d.length / 8 * 100) + "%";
+  document.getElementById("vag-done").textContent = d.length + " of 8 steps done";
 })();
 </script>
 <script>
