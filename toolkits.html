@@ -217,6 +217,42 @@ main.wrap > .lid{margin-bottom:-24px}
 @media (max-width:880px){.bframe{grid-template-columns:minmax(0,1fr)}.railcol{position:static}.views{display:flex;flex-wrap:wrap;gap:6px}.views button{width:auto;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}}
 /* Monthly Brief view (Goldy picked option A "Journal issue", 2026-12-02): publishing record, masthead, issue drawn from monthly-brief/YYYY-MM.md */
 .monthly-v{min-width:0}
+/* Glossary Toolkit (Goldy, 2026-12-15): every GRP term A to Z, last in the rail. Terms and the Research 101 acronyms come from
+   glossary-data.js (one list for both pages). Open layout: hairline rows, no boxes. */
+.gl-v h2{margin:0;font:600 34px/1 var(--display)}
+.gl-v .lead{margin:8px 0 18px;max-width:60ch;font-size:15px;line-height:1.55;color:var(--fog)}
+.gl-tools{display:grid;gap:12px;margin:0 0 6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.gl-q{display:flex;align-items:center;gap:10px;border-bottom:1px solid color-mix(in srgb,var(--crease) 55%,var(--line));padding:6px 0}
+.gl-q svg{flex:none;color:var(--fog)}
+.gl-q input{flex:1;min-width:0;border:0;background:none;color:var(--chalk);font:500 16px var(--f-body);padding:4px 0;outline:none}
+.gl-q input::placeholder{color:var(--fog)}
+.gl-n{font:500 12px var(--f-data);color:var(--fog);white-space:nowrap}
+.gl-gs{display:flex;flex-wrap:wrap;gap:4px 18px}
+.gl-gs button{display:inline-flex;align-items:center;gap:7px;padding:4px 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--fog);font:500 13.5px var(--f-body);cursor:pointer}
+.gl-gs button i{width:7px;height:7px;border-radius:50%;background:var(--c,var(--jade-c))}
+.gl-gs button:hover{color:var(--chalk)}
+.gl-gs button[aria-pressed="true"]{color:var(--chalk);border-bottom-color:var(--crease)}
+.gl-az{display:flex;flex-wrap:wrap;gap:2px}
+.gl-az a{display:grid;place-items:center;width:26px;height:26px;font:500 12px var(--f-data);color:var(--chalk);text-decoration:none;border-radius:4px}
+.gl-az a:hover{background:color-mix(in srgb,var(--crease) 14%,transparent)}
+.gl-az a.off{color:color-mix(in srgb,var(--fog) 45%,transparent);pointer-events:none}
+.gl-list{margin:0}
+.gl-sec{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 18px;padding-top:22px;scroll-margin-top:84px}
+.gl-sec>h3{margin:0;font:600 34px/1 var(--display);color:var(--crease);position:sticky;top:80px;align-self:start}
+.gl-sec dl{margin:0}
+.gl-row{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:4px 22px;padding:14px 0;border-top:1px solid var(--line)}
+.gl-row:first-child{border-top:0;padding-top:4px}
+.gl-row dt{margin:0;font:600 16px/1.3 var(--display);color:var(--chalk)}
+.gl-row dt small{display:block;margin-top:3px;font:400 12.5px/1.35 var(--f-body);color:var(--fog)}
+.gl-row dd{margin:0;font:15px/1.6 var(--f-body);color:var(--chalk)}
+.gl-tags{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px}
+.gl-tags span{display:inline-flex;align-items:center;gap:5px;font:500 10.5px/1 var(--f-data);letter-spacing:.06em;text-transform:uppercase;color:var(--fog)}
+.gl-tags span i{width:6px;height:6px;border-radius:50%;background:var(--c,var(--jade-c))}
+.gl-tags .grp{color:var(--crease)}
+.gl-tags a{font:500 10.5px/1 var(--f-data);letter-spacing:.06em;text-transform:uppercase;color:var(--crease)}
+.gl-none{padding:28px 0;color:var(--fog)}
+.gl-v mark{background:color-mix(in srgb,var(--crease) 30%,transparent);color:inherit;border-radius:2px}
+@media (max-width:640px){.gl-sec{grid-template-columns:minmax(0,1fr)}.gl-sec>h3{position:static;font-size:28px;margin-bottom:6px}.gl-row{grid-template-columns:minmax(0,1fr)}}
 .monthly-v>h2{margin:0;font:600 34px/1 var(--display)}
 .monthly-v>.lead{margin:8px 0 20px;max-width:60ch;font-size:15px;line-height:1.55;color:var(--fog)}
 .mb-rec{margin:0 0 26px;display:grid;gap:8px}
@@ -296,6 +332,7 @@ main.wrap > .lid{margin-bottom:-24px}
       <li><button type="button" data-v="monthly"><i></i>Monthly Briefs</button></li>
       <li><button type="button" data-v="featured"><i></i>Study Reviews</button></li>
       <li><button type="button" data-v="video"><i></i>Video Analysis Guide</button></li>
+      <li><button type="button" data-v="glossary"><i></i>Glossary</button></li>
     </ul></nav></aside>
   <p class="howto"><b>How to use</b>Select a Toolkit above to view it. Start with the Introduction, then Research 101. New to the GRP? Read the <a href="about.html#primer">GRP Primer</a> on About. Note: Your lesson progress saves to your local browser.</p>
   </div>
@@ -433,6 +470,18 @@ main.wrap > .lid{margin-bottom:-24px}
   <!-- Monthly Brief (Goldy, 2026-12-02): one issue a month; index monthly-brief.js, issues in monthly-brief/; filled by monthly-brief-view.js -->
   <section class="monthly-v bv" id="monthly" aria-labelledby="h-monthly"><h2 id="h-monthly">Monthly Briefs</h2></section>
 
+  <!-- Glossary (Goldy, 2026-12-15): every GRP term A to Z; data in glossary-data.js, filled below -->
+  <section class="gl-v bv" id="glossary" aria-labelledby="h-glossary">
+    <h2 id="h-glossary">Glossary</h2>
+    <p class="lead">Every term and acronym you'll meet across the GRP, from A to Z. Terms marked GRP are our own working definitions.</p>
+    <div class="gl-tools">
+      <label class="gl-q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="gl-q" placeholder="Search terms" aria-label="Search the glossary" autocomplete="off"><span class="gl-n" id="gl-n"></span></label>
+      <div class="gl-gs" id="gl-gs" role="group" aria-label="Show a group"></div>
+      <nav class="gl-az" id="gl-az" aria-label="Jump to a letter"></nav>
+    </div>
+    <div class="gl-list" id="gl-list"></div>
+  </section>
+
   </div>
   </div>
 </main>
@@ -449,6 +498,7 @@ main.wrap > .lid{margin-bottom:-24px}
 <script src="research-tracker-view.js" defer></script>
 <script src="monthly-brief.js"></script>
 <script src="monthly-brief-view.js" defer></script>
+<script src="glossary-data.js"></script>
 <script>
 /* Research Topics: cards with crease marks, and the nine-wedge summary crease (Goldy picked "Crease Arcs", 2026-11-29) */
 (function () {
@@ -570,6 +620,38 @@ main.wrap > .lid{margin-bottom:-24px}
   list.addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b) show(b.dataset.v, true); });
   addEventListener("hashchange", () => show(location.hash.slice(1), false));
   show(location.hash.slice(1), false);
+})();
+</script>
+<script>
+/* Glossary view: one A to Z list from glossary-data.js. Acronyms that already have a full entry show once, on that entry. */
+(function () {
+  const G = window.GRP_GLOSSARY; if (!G) return;
+  const $ = (id) => document.getElementById(id);
+  const hue = { move: "var(--jade-a)", basics: "var(--jade-c)", video: "var(--jade-b)", topics: "var(--crease)", ac: "var(--fog)" };
+  const merged = {}; Object.entries(G.same).forEach(([ac, t]) => { merged[t] = ac; });
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const items = G.terms.map(([t, g, d]) => ({ t, g, d: d.charAt(0).toUpperCase() + d.slice(1), sub: "", grp: /\((GRP|GRP v1)\)/.test(t), r101: merged[t] || "" }))
+    .concat(G.acronyms.filter((a) => !G.same[a[1]]).map(([k, ac, full, d]) => ({ t: ac, g: "ac", d, sub: full, grp: false, r101: ac })));
+  items.forEach((it) => { it.key = it.t.replace(/^[^A-Za-z0-9]+/, "").toLowerCase(); it.L = /[a-z]/.test(it.key[0]) ? it.key[0].toUpperCase() : "#"; it.hay = (it.t + " " + it.sub + " " + it.d).toLowerCase(); });
+  items.sort((a, b) => a.key.localeCompare(b.key));
+  let grp = "all";
+  $("gl-gs").innerHTML = [["all", "All terms"]].concat(Object.entries(G.groups)).map(([k, v]) => `<button type="button" data-g="${k}" aria-pressed="${k === "all"}" style="--c:${hue[k] || "var(--crease)"}">${k === "all" ? "" : "<i></i>"}${esc(v)}</button>`).join("");
+  function hl(text, q) { const h = esc(text); if (!q) return h; const i = h.toLowerCase().indexOf(esc(q).toLowerCase()); return i < 0 ? h : h.slice(0, i) + "<mark>" + h.slice(i, i + q.length) + "</mark>" + h.slice(i + q.length); }
+  function draw() {
+    const q = $("gl-q").value.trim().toLowerCase();
+    const show = items.filter((it) => (grp === "all" || it.g === grp) && (!q || it.hay.includes(q)));
+    const by = {}; show.forEach((it) => (by[it.L] = by[it.L] || []).push(it));
+    const letters = Object.keys(by);
+    $("gl-n").textContent = show.length + (show.length === 1 ? " term" : " terms");
+    $("gl-az").innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((L) => `<a href="#gl-${L}" class="${by[L] ? "" : "off"}" ${by[L] ? "" : 'aria-disabled="true" tabindex="-1"'}>${L}</a>`).join("");
+    $("gl-list").innerHTML = letters.length ? letters.map((L) => `<section class="gl-sec" id="gl-${L}" aria-label="${L}"><h3 aria-hidden="true">${L}</h3><dl>` + by[L].map((it) =>
+      `<div class="gl-row"><dt>${hl(it.t, q)}${it.sub ? `<small>${hl(it.sub, q)}</small>` : ""}<div class="gl-tags"><span style="--c:${hue[it.g]}"><i></i>${esc(it.g === "ac" ? "Acronym" : G.groups[it.g])}</span>${it.grp ? '<span class="grp">GRP</span>' : ""}${it.r101 ? '<a href="goalie-research-101.html">Research 101</a>' : ""}</div></dt><dd>${hl(it.d, q)}</dd></div>`).join("") + "</dl></section>").join("")
+      : '<p class="gl-none">No terms match that search.</p>';
+  }
+  $("gl-q").addEventListener("input", draw);
+  $("gl-gs").addEventListener("click", (e) => { const b = e.target.closest("button[data-g]"); if (!b) return; grp = b.dataset.g; $("gl-gs").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); });
+  $("gl-az").addEventListener("click", (e) => { const a = e.target.closest("a[href^='#gl-']"); if (!a) return; e.preventDefault(); const t = document.getElementById(a.getAttribute("href").slice(1)); if (t) t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+  draw();
 })();
 </script>
 </body>

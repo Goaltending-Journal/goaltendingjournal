@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.38.0 · 14 December 2026
+- **Glossary:** a new Toolkit, last in the rail, with every term and acronym used across the GRP from A to Z. Search it, filter it by group (goalie movement, research basics, video analysis, Oracle topics, acronyms) or jump to a letter. The Research 101 acronyms and the Glossary now share one list.
+
 ## v0.37.0 · 14 December 2026
 A cleaner, more open look across the whole site, and a new Toolkit.
 - **Headers:** every main page now opens with the same full-width photo band from GGR camp, with the title at the bottom left. About, Oracles, Toolkits, Workshops and Conference all have new photos. The Oracles globe now lives only on the page itself.
