@@ -19,7 +19,7 @@
 <script src="theme.js"></script>
 <style>
 /* Video Analysis Guide (Goldy, 2026-12-15): a step-by-step Toolkit for coaches building their own goalie tracking model on an RTX card,
-   designed from the "Goalie Movement & Posture Tracking Blueprint" (written by a friend of Goldy's; credit TBC by Goldy; the PDF is not public). Same reading column, lesson strip and done marks as Research 101
+   designed from the "Goalie Movement & Posture Tracking Blueprint" (by Justin Goldman, GRP Director, written up with an engineer collaborator; the PDF itself is not public). Same reading column, lesson strip and done marks as Research 101
    (goalie-research-101.html); done marks stay in this browser (grj-vag-v1), shared with the card on toolkits.html.
    Every figure is our own drawing. No footage, model or code from the GRP's private model is on this page. */
 :root{--r:10px}
@@ -46,6 +46,7 @@ section[id]{scroll-margin-top:140px}
 .brief li::marker{color:var(--crease);font-weight:700}
 .lesson{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
 .lesson>.brief,.lesson>.viz{min-width:0}
+blockquote.tip{margin:6px 0 12px;font:italic 18px/1.5 var(--f-serif,"Source Serif 4",serif)}blockquote.tip p{margin:0}
 .tip{border-left:3px solid var(--crease);background:var(--glass);border-radius:0 8px 8px 0;padding:10px 14px}
 .warn{border-left:3px solid var(--warn);background:var(--glass);border-radius:0 8px 8px 0;padding:10px 14px}
 .src{font-size:13.5px;color:var(--fog);margin:0 0 6px}
@@ -164,7 +165,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
   <header class="intro">
     <div class="eyebrow"><span class="found">Learning module</span>Advanced · 8 steps · A few weekends of work</div>
     <h1>Video Analysis Guide</h1>
-    <p class="question">A step-by-step guide to building your own goalie tracking model: a system that watches your goalies' video frame by frame, tracks their joints, and flags posture and positioning faults. Everything runs on your own computer, with your own footage.</p>
+    <p class="question">A step-by-step guide to building your own goalie tracking model, based on the <i>Goalie Movement &amp; Posture Tracking Blueprint</i> by Justin Goldman, GRP Director: a system that watches your goalies' video frame by frame, tracks their joints, and flags posture and positioning faults. Everything runs on your own computer, with your own footage.</p>
   </header>
 
   <nav class="lessons" aria-label="Steps">
@@ -422,6 +423,39 @@ source goalie-env/bin/activate     (Mac/Linux)</code></pre></li>
       <p class="tip"><b>These are starting values, not truths.</b> Treat every threshold as a draft. Tune it on your own goalies in Step 8, write down why, and remember that a "fault" is often an adaptation to the play. The numbers describe; you still coach.</p>
       <h3>Define your movements before you count them</h3>
       <p>If you want to count drops, time recoveries or classify save types, first write down exactly where each one starts and ends, in words another coach could follow. Research has no agreed frame-by-frame definition of a butterfly drop yet, so yours has to be explicit. Without it, two coaches will mark the same clip differently and the model will learn the disagreement.</p>
+      <p>Here is the definition the GRP model uses. Start from it, or write your own the same way.</p>
+      <h3>The GRP drop definition (v1)</h3>
+      <p>In the words of Justin Goldman, GRP Director, a drop is:</p>
+      <blockquote class="tip"><p>"the entire sequence of driving the knees towards the ice until the kneepad and the integrated knee lock on pads like Bauer and TRUE make contact with the ice."</p></blockquote>
+      <p>A drop is a sequence, not one instant: the hips, knees and other joints move together from the knee drive to ice contact. The downward movement is the <b>Drop</b>. The upward movement back into stance is the <b>Recovery</b>.</p>
+    </div>
+    <div class="brief hscroll">
+      <table class="tbl">
+        <thead><tr><th>Moment</th><th>The frame where</th></tr></thead>
+        <tbody>
+          <tr><td>Start</td><td>The knee drive toward the ice begins.</td></tr>
+          <tr><td>Contact</td><td>The kneepad or knee lock first touches the ice.</td></tr>
+          <tr><td>Recovery start</td><td>The goalie first starts coming up: a knee lifts off the ice or a skate plants to push up.</td></tr>
+          <tr><td>Set</td><td>The goalie is back in their stance.</td></tr>
+        </tbody>
+      </table>
+      <table class="tbl">
+        <thead><tr><th>Time</th><th>From</th><th>To</th></tr></thead>
+        <tbody>
+          <tr><td>Drop time</td><td>Start</td><td>Contact</td></tr>
+          <tr><td>Time down</td><td>Contact</td><td>Recovery start</td></tr>
+          <tr><td>Recovery</td><td>Recovery start</td><td>Set</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="brief">
+      <p><b>Three types, all counted as drops</b>, and each also counted on its own:</p>
+      <ul>
+        <li><b>Butterfly:</b> both knees on the ice.</li>
+        <li><b>Half butterfly:</b> one knee on the ice, the other up.</li>
+        <li><b>RVH / post play:</b> any post-integration play with one knee along the ice.</li>
+      </ul>
+      <p class="warn"><b>A living definition.</b> This definition and the GRP model built on it are being refined all the time, with input from goalie researchers, and they will change. Gray areas remain, such as a knee held just off the ice for mobility. Treat it as a working definition, not a research standard, and note which version you used.</p>
     </div>
     <button type="button" class="done" data-l="7"><i></i><span>Mark step 7 done</span></button>
   </section>
@@ -448,7 +482,8 @@ source goalie-env/bin/activate     (Mac/Linux)</code></pre></li>
 
   <section class="brief" id="src" aria-labelledby="h-src">
     <h2 id="h-src">GRP Sources</h2>
-    <p class="src">[credit TBC by Goldy]. <i>Goalie Movement &amp; Posture Tracking Blueprint</i>: system architecture, COCO keypoint map, ice-plane geometry, hardware and fault thresholds. 2026. Figures on this page are our own drawings after it.</p>
+    <p class="src">Goldman J. <i>Goalie Movement &amp; Posture Tracking Blueprint</i>: system architecture, COCO keypoint map, ice-plane geometry, hardware and fault thresholds. The GRP, 2026. Developed with an engineer collaborator who wrote the process up after Goldy found that an RTX 3090 could run it. Figures on this page are our own drawings after it.</p>
+    <p class="src">GRP drop definition v1 (Step 7): Goldman J, GRP Director, 2026. A working definition, not a research standard. For a lab study that sets its own drop and recovery events, see Dunne, Holmes &amp; Lockwood. <i>Sports</i>. 2022;10(6):96.</p>
     <p class="src">Lin T-Y, et al. Microsoft COCO: Common Objects in Context. <i>ECCV</i> 2014. <a href="https://doi.org/10.1007/978-3-319-10602-1_48" rel="noopener">doi:10.1007/978-3-319-10602-1_48</a></p>
     <p class="src">Casiez G, Roussel N, Vogel D. 1€ Filter: a simple speed-based low-pass filter for noisy input in interactive systems. <i>CHI</i> 2012. <a href="https://doi.org/10.1145/2207676.2208639" rel="noopener">doi:10.1145/2207676.2208639</a></p>
     <p class="src">Zhang Y, et al. ByteTrack: multi-object tracking by associating every detection box. <i>ECCV</i> 2022. <a href="https://arxiv.org/abs/2110.06864" rel="noopener">arXiv:2110.06864</a></p>
