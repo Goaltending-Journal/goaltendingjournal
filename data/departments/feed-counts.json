@@ -1,11 +1,11 @@
 {
- "as_of": "2026-11-04",
+ "as_of": "2026-12-16",
  "season": "20262027",
  "clubs": {
   "ANA": {
-   "roster": 3,
+   "roster": 2,
    "prospects": 4,
-   "listed": 7
+   "listed": 6
   },
   "BOS": {
    "roster": 2,
@@ -28,19 +28,19 @@
    "listed": 4
   },
   "CGY": {
-   "roster": 3,
+   "roster": 2,
    "prospects": 3,
    "listed": 5
   },
   "CHI": {
    "roster": 2,
    "prospects": 4,
-   "listed": 6
+   "listed": 5
   },
   "COL": {
-   "roster": 2,
+   "roster": 3,
    "prospects": 1,
-   "listed": 3
+   "listed": 4
   },
   "DAL": {
    "roster": 2,
@@ -48,14 +48,14 @@
    "listed": 4
   },
   "DET": {
-   "roster": 2,
+   "roster": 4,
    "prospects": 0,
-   "listed": 2
+   "listed": 4
   },
   "EDM": {
-   "roster": 4,
+   "roster": 3,
    "prospects": 2,
-   "listed": 6
+   "listed": 5
   },
   "FLA": {
    "roster": 2,
@@ -68,14 +68,14 @@
    "listed": 2
   },
   "MIN": {
-   "roster": 3,
+   "roster": 2,
    "prospects": 3,
-   "listed": 6
+   "listed": 5
   },
   "MTL": {
-   "roster": 3,
+   "roster": 2,
    "prospects": 7,
-   "listed": 9
+   "listed": 8
   },
   "NJD": {
    "roster": 2,
@@ -93,17 +93,17 @@
    "listed": 2
   },
   "NYR": {
-   "roster": 4,
-   "prospects": 3,
-   "listed": 7
+   "roster": 3,
+   "prospects": 2,
+   "listed": 5
   },
   "OTT": {
-   "roster": 3,
+   "roster": 2,
    "prospects": 6,
-   "listed": 9
+   "listed": 8
   },
   "PHI": {
-   "roster": 2,
+   "roster": 3,
    "prospects": 3,
    "listed": 5
   },
@@ -153,9 +153,9 @@
    "listed": 4
   },
   "WPG": {
-   "roster": 3,
+   "roster": 2,
    "prospects": 3,
-   "listed": 6
+   "listed": 5
   },
   "WSH": {
    "roster": 3,
