@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.40.0 · 16 December 2026
+- **Toolkits Introduction:** a new look. The welcome text sits beside a photo collage, and every Toolkit is listed in one index grouped into Learn, Explore and Build. Each row links straight to its Toolkit.
+- **Welcome to the GRP:** the note from the Director moved to About as its first view, "Welcome to the GRP". It replaces the GRP Primer book, which has been retired.
+
 ## v0.39.0 · 15 December 2026
 - **Watch & Listen:** a new Toolkit for coaches who would rather watch or listen than read. It features Rob Gray's talk on ecological dynamics and goaltending practice design, commissioned by The Goalie Guild, which plays right on the page. It also links Rob's Perception & Action podcast episodes on goaltending and practice design.
 - **Video Analysis Guide:** step 2 now shows the GRP's own RTX 3090 machine next to the card it runs on, a ZOTAC RTX 3090 Trinity OC, with the machine's specs.

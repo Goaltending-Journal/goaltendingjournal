@@ -210,20 +210,34 @@ td.fee.no { color: var(--muted); }
 @media (max-width: 640px) { .lid .lid-seed { width: 64px; height: 64px; margin-top: -32px; right: 16px; } }
 @media (prefers-reduced-motion: reduce) { .lid .lid-seed, .lid .lid-seed g { animation: none; } }
 /* The photo bands are cut close to the band.s shape (1800 x 562, about 3.2 to 1), so what was framed is what shows */
-/* GRP Primer view (moved from Toolkits, Goldy 2026-12-09): the full-width book with its "Click to open" cue */
-.primer-full{display:grid;place-items:center;min-height:420px;padding:clamp(24px,4vw,48px);border:1px solid var(--line);border-radius:18px;background:#111715;transition:border-color .3s ease}
-.primer-full:hover,.primer-full:focus-visible{border-color:var(--crease)}
-.primer-full{gap:22px}
-.scroll-cue{display:inline-flex;align-items:center;gap:12px;font:600 20px var(--display);color:var(--crease)}
-.scroll-cue svg{width:20px;height:30px;fill:none;stroke:currentColor;stroke-width:2}
-/* "Click to open" cue: the left mouse button pulses (Goldy, 2026-12-06: the preview image can't be scrolled) */
-.scroll-cue .tap{fill:currentColor;stroke:none;animation:tap 1.6s ease-in-out infinite}
-@keyframes tap{0%,100%{opacity:.15}45%{opacity:1}}
-.primer-full:hover .scroll-cue .tap{animation-duration:.9s}
-@media (prefers-reduced-motion:reduce){.scroll-cue .tap{animation:none;opacity:1}}
-.primer-full img{width:100%;max-width:400px;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.primer-full:hover img{transform:rotate(-2deg) scale(1.03)}
-@media (prefers-reduced-motion:reduce){.primer-full img{transition:none}}
+/* Welcome to the GRP (Goldy, 2026-12-16): the note from the Director on its own card */
+.note-card{position:relative;max-width:760px;padding:clamp(56px,6vw,72px) clamp(20px,3.4vw,40px) clamp(22px,3.4vw,36px);border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--crease) 9%,var(--boards)),var(--boards) 60%);overflow:hidden;font:17px/1.65 var(--f-body);color:var(--chalk)}
+.note-card::before{content:"\201C";position:absolute;right:clamp(14px,3vw,30px);top:-18px;font:600 150px/1 var(--display);color:color-mix(in srgb,var(--crease) 22%,transparent);pointer-events:none}
+.note-card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--crease),transparent)}
+.note-card p{margin:0 0 14px;position:relative}
+.note-card .hello{font:600 clamp(19px,2vw,22px)/1.3 var(--display);color:var(--chalk);margin-bottom:18px}
+.note-card .pull{font:400 clamp(20px,2.2vw,24px)/1.3 var(--display);color:var(--crease);margin:18px 0}
+.note-card .sig{margin-top:18px;font:600 15px var(--f-body);color:var(--chalk)}
+.note-card .sig small{display:block;font-weight:400;color:var(--fog);font-size:13px}
+.nc-band{margin:calc(-1*clamp(56px,6vw,72px)) calc(-1*clamp(20px,3.4vw,40px)) 26px;height:clamp(180px,26vw,300px);position:relative;overflow:hidden}
+.nc-band img{width:100%;height:100%;object-fit:cover;object-position:55% 30%;display:block}
+.nc-band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--crease) 9%,var(--boards)))}
+.wl-wrap .note-card::before{display:none}
+.wl-wrap .note-card::after{z-index:2}
+.note-card .hello::first-letter{color:var(--crease)}
+.wl-wrap .pull{border-left:3px solid var(--crease);padding-left:18px}
+.nc-sign{display:flex;align-items:center;gap:14px;margin-top:22px}
+.nc-sign img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid color-mix(in srgb,var(--crease) 55%,transparent)}
+.nc-sign .sig{margin:0}
+.wl-side{display:none;margin:0}
+.wl-wrap[data-l="b"]{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start}
+.wl-wrap[data-l="b"] .nc-band{display:none}
+.wl-wrap[data-l="b"] .note-card{padding-top:clamp(56px,6vw,72px)}
+.wl-wrap[data-l="b"] .wl-side{display:block;position:sticky;top:90px}
+.wl-side img{width:100%;height:auto;border-radius:12px;display:block;border:1px solid var(--line)}
+.wl-side figcaption{font:12px var(--f-data);color:var(--fog);margin-top:8px}
+@media (max-width:760px){.wl-wrap[data-l="b"]{grid-template-columns:1fr}.wl-wrap[data-l="b"] .wl-side{position:static}}
+.note-card .go{font:600 18px var(--display);letter-spacing:.02em;color:var(--crease)}
 .hw-part { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .hw-part + .hw-part { margin-top: 44px; }
 .pban { position: relative; margin: 0 0 22px; height: clamp(150px, 17vw, 210px); border-radius: 12px; overflow: hidden; background: #0d1211; isolation: isolate; }
@@ -308,7 +322,7 @@ td.fee.no { color: var(--muted); }
   <header class="lid lid-photo" style="--lid-img:url(photos/about-header.jpg);--lid-pos:50%" aria-labelledby="h-about"><div class="tt"><div class="bar"></div><div class="eb">Who we are</div><h1 id="h-about">About the <span class="spectrum">GRP</span></h1></div></header>
     <div class="aframe">
     <aside class="arail rail-open" aria-label="About views"><nav aria-label="About views"><h5>Views</h5><ul class="views" id="views">
-      <li><button type="button" data-v="primer"><i></i>GRP Primer</button></li>
+      <li><button type="button" data-v="welcome"><i></i>Welcome to the GRP</button></li>
       <li><button type="button" data-v="purpose"><i></i>Mission &amp; Purpose</button></li>
       <li><button type="button" data-v="ethics"><i></i>Ethics &amp; Standards</button></li>
       <li><button type="button" data-v="resources"><i></i>Knowledge Base</button></li>
@@ -317,14 +331,29 @@ td.fee.no { color: var(--muted); }
       <li><button type="button" data-v="settings"><i></i>Settings</button></li>
     </ul></nav></aside>
     <div class="aviews" id="aviews">
-  <!-- GRP Primer (Goldy, 2026-12-09): the first About view, moved from Toolkits. The book itself is primer.html -->
-  <section class="sec" id="primer" aria-labelledby="h-primer">
-      <div class="head" style="--c: var(--jade-a)"><h2 id="h-primer">GRP Primer</h2>
-        <p>A short book about the project: our mission, the Toolkits, the Oracles, the research topics and NHL DataViz. A great place to start.</p></div>
-  <a class="primer-full" href="primer.html" aria-label="Read our Primer: open the book to learn about the GRP's features and how to use the site">
-    <img src="photos/primer-cover.jpg" alt="" width="640" height="751">
-    <span class="scroll-cue"><svg viewBox="0 0 24 36" aria-hidden="true"><rect x="2" y="2" width="20" height="32" rx="10"/><path d="M2 15h20M12 2v13"/><path class="tap" d="M12 4.5A7.5 7.5 0 0 0 4.5 12v1.5H12z"/></svg>Click to open</span>
-  </a>
+  <!-- Welcome to the GRP (Goldy, 2026-12-16): the first About view. Goldy's note from the Director, moved from the Toolkits Introduction; it replaced the GRP Primer book -->
+  <section class="sec" id="welcome" aria-labelledby="h-welcome">
+      <div class="head" style="--c: var(--jade-a)"><h2 id="h-welcome">Welcome to the GRP</h2></div>
+  <div class="wl-wrap" data-l="a">
+  <div class="note-card">
+      <figure class="nc-band"><img src="photos/about/goldy-band.jpg" alt="Justin Goldman, in an Avalanche practice jersey, smiling in net at a Global Goaltending Retreat" width="1600" height="667" decoding="async"></figure>
+      <p class="hello">Goalie Nation,</p>
+      <p>Hello and welcome to the Goaltending Research Project! I'm so excited to share this new open-source platform with the hockey community.</p>
+      <p>Due to its rarity and impact on the most beautiful position in sports, I strongly believe that evidence-based research in goaltending deserves its own home and spotlight.</p>
+      <p>Studying this field has been a long-time passion of mine.</p>
+      <p>From directing the old NetWork coaching symposiums to hosting my private Global Goaltending Retreats, since 2014, I'm constantly inspired by connecting researchers and coaches so we can learn, share, and evolve together.</p>
+      <p>Unfortunately, the opportunities to do this, especially in person, are meager, to say the least. On the flip side, with the robust tools now available to us, new learning experiences are on the horizon.</p>
+      <p>As you explore everything this new project has to offer, I urge you to push yourself and get a little uncomfortable with the research. I know it's not easy at first, but even considering one study and its implications on your coaching can make a massive difference.</p>
+      <p>It's also important to remember:</p>
+      <p class="pull"><b><i>You do not need to be a scientist to understand sports science, and you do not need a Master's degree to apply evidence-based research to your goalie coaching.</i></b></p>
+      <p>If you are committed to excellence and improving the lives of the goalies you coach, I believe the GRP is a great place to upgrade your knowledge base.</p>
+      <p>If you're a researcher and you are tired of having your work get overlooked by the typical influencer-based trends on social media, I hope you know that your work is truly valued. My hope is that the GRP can be a platform with real impact on the research world.</p>
+      <p>Lastly, if you like what you see and you want to collaborate with other coaches that have similar mindsets and aspirations, then I hope to see you at one of our Workshops or Conferences very soon!</p>
+      <div class="nc-sign"><img src="photos/about/goldy-portrait.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"><p class="sig">~Justin Goldman<small>GRP Director</small></p></div>
+      <p><a class="go" href="toolkits.html#r101">Start with Research 101 →</a></p>
+  </div>
+  <figure class="wl-side"><img src="photos/about/goldy-boards.jpg" alt="Justin Goldman leaning on the boards between drills" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Global Goaltending Retreat, Breckenridge</figcaption></figure>
+  </div>
   </section>
 
     <!-- Mission & Purpose (Goldy, 2026-12-09; was How We Work): the Mission, then The Loop and Coaching Design -->
@@ -518,12 +547,14 @@ td.fee.no { color: var(--muted); }
   const btns = [...list.querySelectorAll("button[data-v]")], ids = btns.map((b) => b.dataset.v);
   // Old links (Goldy, 2026-12-09): How We Work became Mission & Purpose; Features left because the GRP Primer covers it.
   // Old hashes open the view that now holds them, and scroll to the part when it still exists.
-  const DEF = "primer";
+  const DEF = "welcome";
   const OLD = { "how-it-works": "purpose", mission: "purpose", vision: "purpose", promise: "purpose",
     model: "purpose", "coaching-design": "purpose", "learning-design": "purpose", "extreme-learning": "purpose", "open-source": "purpose",
     features: DEF, "whats-here": DEF, oracles: DEF, briefs: DEF, "peer-reviews": DEF, conferences: DEF, "nhl-dataviz": DEF,
     // The Knowledge Base (was Sources, then Toolkits > Resources) is back on About under Ethics & Standards (Goldy, 2026-12-11); its id stays "resources"
-    "knowledge-base": "resources", sources: "resources" };
+    "knowledge-base": "resources", sources: "resources",
+    // The GRP Primer book was retired for Welcome to the GRP (Goldy, 2026-12-16)
+    primer: DEF };
   box.classList.add("js");
   function show(id, push) {
     const part = OLD[id] && document.getElementById(id);
@@ -538,7 +569,7 @@ td.fee.no { color: var(--muted); }
     if (matchMedia("(max-width: 880px)").matches) box.scrollIntoView({ block: "start" }); });
   addEventListener("hashchange", () => show(location.hash.slice(1), false));
   let saved = null; try { saved = localStorage.getItem("grj:about"); } catch (e) {}
-  if (saved && !ids.includes(saved)) saved = null;   // a pick saved before the 2026-12-09 views opens the Primer
+  if (saved && !ids.includes(saved)) saved = null;   // a pick saved before the current views opens Welcome to the GRP
   show(location.hash.slice(1) || saved || DEF, false);
 })();
 </script>

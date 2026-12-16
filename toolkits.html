@@ -130,6 +130,57 @@ main.wrap > .lid{margin-bottom:-24px}
 .tp-steps a i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--c);font-style:normal;font-size:10px;line-height:1;color:var(--bg);transition:background .3s ease}
 .tp-steps a.ok i{background:var(--c)}
 .tp-steps a.ok i::before{content:"✓"}
+/* Introduction hero (Goldy, 2026-12-16): the welcome text over one GGR photo, duotoned like the page headers in brass, a warm accent against the jade (Goldy, 2026-12-16) */
+.tk-hero{display:grid;gap:clamp(16px,2.4vw,24px);max-width:none}
+.tk-photo{height:clamp(170px,24vw,280px);border-radius:12px}
+.tk-photo img{object-position:62% 45%}
+.tk-hero .brief{max-width:none}
+/* Toolkit index on the Introduction (Goldy, 2026-12-16): Learn / Explore / Build groups; data-s picks the layout */
+.tkx{display:grid;gap:26px;max-width:860px;min-width:0}
+.tkx .tkg{min-width:0}
+.tkx h3{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font:700 11.5px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--crease)}
+.tkx h3 small{font:600 11px var(--f-body);letter-spacing:.08em;color:var(--fog)}
+.tkx ol{list-style:none;margin:0;padding:0}
+.tkx a{position:relative;color:var(--chalk);text-decoration:none;min-width:0}
+.tkx a:hover{text-decoration:none}
+.tkx .n{font:500 12.5px var(--f-data);color:var(--fog);transition:color .3s}
+.tkx svg{width:26px;height:26px;fill:none;stroke:var(--crease);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.tkx .tx{display:grid;gap:4px;min-width:0}
+.tkx .tx b{font:600 19px/1.2 var(--display);letter-spacing:-.005em;color:var(--chalk);transition:color .3s}
+.tkx .tx span{font:15px/1.55 var(--f-body);color:var(--fog)}
+.tkx .ar{font-style:normal;color:var(--crease);opacity:.45;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.tkx a:hover .tx b,.tkx a:focus-visible .tx b{color:var(--crease)}
+.tkx a:hover .ar,.tkx a:focus-visible .ar{opacity:1;transform:translateX(5px)}
+.tkx a:hover svg,.tkx a:focus-visible svg{transform:scale(1.12) rotate(-4deg)}
+.tkx a:hover .n{color:var(--crease)}
+/* A: index rows */
+.tkx[data-s="a"] a{display:grid;grid-template-columns:34px 30px minmax(0,1fr) 20px;gap:14px;align-items:start;padding:16px 8px 16px 6px;border-top:1px solid var(--line)}
+.tkx[data-s="a"] li:last-child a{border-bottom:1px solid var(--line)}
+.tkx[data-s="a"] .n{padding-top:4px}
+.tkx[data-s="a"] .ar{padding-top:2px}
+.tkx[data-s="a"] a::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:2px;background:var(--crease);transform:scaleY(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.tkx[data-s="a"] a::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--crease) 12%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tkx[data-s="a"] a:hover::before,.tkx[data-s="a"] a:focus-visible::before{transform:scaleY(1)}
+.tkx[data-s="a"] a:hover::after,.tkx[data-s="a"] a:focus-visible::after{opacity:1}
+/* B: three columns */
+.tkx[data-s="b"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tkx[data-s="b"] h3{padding-top:12px;border-top:2px solid var(--crease);margin-bottom:4px}
+.tkx[data-s="b"] a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tkx[data-s="b"] .n,.tkx[data-s="b"] .ar{display:none}
+.tkx[data-s="b"] .tx b{font-size:17px}
+.tkx[data-s="b"] .tx span{font-size:14px}
+/* C: tiles */
+.tkx[data-s="c"] ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tkx[data-s="c"] a{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:12px 10px;height:100%;padding:18px 18px 20px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--boards) 70%,transparent);transition:border-color .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.tkx[data-s="c"] a:hover,.tkx[data-s="c"] a:focus-visible{border-color:var(--crease);transform:translateY(-2px)}
+.tkx[data-s="c"] svg{grid-row:1;grid-column:1}
+.tkx[data-s="c"] .n{grid-row:1;grid-column:2;justify-self:end}
+.tkx[data-s="c"] .tx{grid-column:1/-1}
+.tkx[data-s="c"] .ar{display:none}
+.tkx[data-s="c"] li:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:760px){.tkx[data-s="b"]{grid-template-columns:minmax(0,1fr)}.tkx[data-s="c"] ol{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.tkx[data-s="a"] a{grid-template-columns:26px minmax(0,1fr) 16px;gap:12px}.tkx[data-s="a"] .n{display:none}}
+@media (prefers-reduced-motion:reduce){.tkx *,.tkx a::before,.tkx a::after{transition:none!important}}
 /* Welcome (Goldy's letter, 2026-12-10): the first Toolkits view */
 .welcome{display:grid;gap:22px;min-width:0}
 .welcome .brief{max-width:720px;font:17px/1.65 var(--f-body);color:var(--chalk)}
@@ -369,42 +420,34 @@ main.wrap > .lid{margin-bottom:-24px}
       <li><button type="button" data-v="watch"><i></i>Watch &amp; Listen</button></li>
       <li><button type="button" data-v="glossary"><i></i>Glossary</button></li>
     </ul></nav></aside>
-  <p class="howto"><b>How to use</b>Select a Toolkit above to view it. Start with the Introduction, then Research 101. New to the GRP? Read the <a href="about.html#primer">GRP Primer</a> on About. Note: Your lesson progress saves to your local browser.</p>
+  <p class="howto"><b>How to use</b>Select a Toolkit above to view it. Start with the Introduction, then Research 101. New to the GRP? Read <a href="about.html#welcome">Welcome to the GRP</a> on About. Note: Your lesson progress saves to your local browser.</p>
   </div>
   <div class="bviews" id="bviews">
   <section class="bv welcome" id="welcome" aria-labelledby="h-welcome">
-    <!-- Introduction (Goldy's text, 2026-12-12; was the Welcome letter): toolkit names link to their views -->
-    <div class="brief">
-      <h2 id="h-welcome">GRP Toolkits: An Introduction</h2>
-      <p>Welcome to our <b>Toolkits</b> section!</p>
-      <p>These simple learning modules are designed to help goalie coaches of all levels gain a basic understanding of evidence-based research into ice hockey goaltending.</p>
-      <p>We recommend starting with the <a class="tk" href="#r101">Research 101</a> toolkit. This five-part module gives you the essentials for how sports research works, along with the most common acronyms and terms you'll encounter. It also includes a launchpad for how to use research in your coaching.</p>
-      <p>From there, get familiar with our nine goaltending research categories with the <a class="tk" href="#topics">Key Topics &amp; Gaps</a> toolkit. As you can see, all nine of these fields are still full of limitations, voids, and unknowns.</p>
-      <p>That's where our <a class="tk" href="#featured">Study Reviews</a> also come in handy. We take the complex literature of a relevant research study and break it down in a way that is easy for coaches to digest and apply!</p>
-      <p>Another key GRP feature is our unique <a class="tk" href="research.html">Oracles</a> section, which houses the entirety of our project's deep <a class="tk" href="about.html#knowledge-base">Knowledge Base</a>. This is like a living, breathing library of evidence-based goaltending research. Easy to navigate and plenty of rabbit holes to go down.</p>
-      <p>We think you will enjoy our <a class="tk" href="#tracker">Active Research</a> map as well. This toolkit is constantly being updated with new studies, advancements, and emerging partnerships in goaltending research. This is one of the most important features in the GRP, as the research world continues to grow.</p>
-      <p>Lastly, our <a class="tk" href="#monthly">Monthly Briefs</a> provide a consistent published report that includes new evidence, updates on all of the active research, any new verifiable findings, field news, corrections, and more.</p>
-      <p>Ready to go further? The <a class="tk" href="#video">Video Analysis Guide</a> walks you step by step through building your own goalie tracking model on an NVIDIA RTX graphics card.</p>
-      <p>As part of our mission, we're always looking to refine our offerings, so look for more Toolkits being added as time goes on.</p>
+    <!-- Introduction (Goldy's text, 2026-12-16): hero text + photo collage, then the toolkit index. The Director's note moved to About as "Welcome to the GRP" -->
+    <div class="tk-hero">
+      <div class="brief">
+        <h2 id="h-welcome">GRP Toolkits: An Introduction</h2>
+        <p>Welcome to our <b>Toolkits</b> section!</p>
+        <p>These learning modules are designed to help coaches of all levels gain a stronger understanding of evidence-based ice hockey goaltending research. Here's what we currently have to offer:</p>
+      </div>
+      <figure class="ph tk-photo"><img src="photos/r101/intro-brass.jpg" alt="A coach talks one-on-one with a young goalie at a Goalie Guild camp" width="1200" height="461" loading="lazy" decoding="async"></figure>
     </div>
-    <div class="ph-pair">
-      <figure class="ph"><img src="photos/r101/coaches-talk.jpg" alt="A coach talks with two goalies on the ice at a Goalie Guild camp" width="1200" height="800" loading="lazy" decoding="async"></figure>
-      <figure class="ph"><img src="photos/r101/filming.jpg" alt="A phone on a tripod films a goalie drill in front of the net" width="1200" height="800" loading="lazy" decoding="async"></figure>
-    </div>
-    <div class="brief">
-      <h3 class="note-h">A note from the Director</h3>
-      <p>As goalie coaches, regardless of our age or experience, we are in service to some of the most dynamic and talented athletes in the world. That means we are also constantly developing our own skillsets, methods, and philosophies.</p>
-      <p>In fact, some of the best goalie coaches I've ever met were also some of the best learners. The quest for knowledge, the pursuit of improving methods, and the lack of ego were traits and behaviors consistently shared between all of them.</p>
-      <p>While we have become true masters of weaving the art and science of coaching together with one of the most complex positions in sports, we must realize that studying and integrating evidence-based research can take us to all-new heights.</p>
-      <p>Unfortunately, even in today's world, very few coaches are willing to take that leap.</p>
-      <p>That's why the purpose of the GRP, along with these Toolkits, is to help coaches do exactly that.</p>
-      <p>Push yourself to get uncomfortable. Commit to reading a full research paper from Abstract to References at your own pace. Consider the evidence, get familiar with the researchers and their previous work, and share your findings with other coaches!</p>
-      <p>Most importantly, just remember:</p>
-      <p class="pull"><b><i>You do not need to be a scientist to understand sports science, and you do not need a Master's degree to apply evidence-based research to your goalie coaching.</i></b></p>
-      <p>If you are committed to excellence and improving the lives of the goalies you train, I believe the GRP and our Toolkits are a great place to start. And if you see the value in what we're building and you're ready to collaborate with a strong community of coaches that have similar mindsets and aspirations, then we hope to see you join one of our Workshops or Conferences very soon!</p>
-      <p class="sig">Justin Goldman<small>GRP Director</small></p>
-      <p><a class="go" href="#r101">Start with Research 101 →</a></p>
-    </div>
+    <div class="tkx" data-s="a">
+        <section class="tkg tkg-learn" aria-label="Learn"><h3>Learn<small>Start here</small></h3><ol>
+          <li><a href="#r101"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C7 4 9.5 4 12 5.5 14.5 4 17 4 20 5.5V19c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0z"/><path d="M12 5.5V19"/></svg><span class="tx"><b>Research 101</b><span>This five-part module gives you the essentials for how sports research works, along with the most common acronyms and terms you'll encounter.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#topics"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M3 18h18"/></svg><span class="tx"><b>Key Topics &amp; Gaps</b><span>Learn about the nine research topics and what limitations currently exist.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#featured"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/><path d="M8 10.5h5M10.5 8v5"/></svg><span class="tx"><b>Study Reviews</b><span>Simple breakdowns and visualizers that take the complex research and make it easy for coaches to digest.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+        </ol></section>
+        <section class="tkg tkg-explore" aria-label="Explore"><h3>Explore<small>Go deeper</small></h3><ol>
+          <li><a href="research.html"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg><span class="tx"><b>Research Oracles</b><span>A separate feature that houses the entirety of our project's deep Knowledge Base. This is like a living, breathing library of evidence-based goaltending research.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#tracker"><span class="n">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span class="tx"><b>Research Map</b><span>This toolkit is constantly being updated with new studies, advancements, and emerging partnerships in goaltending research.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#monthly"><span class="n">06</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 14h3"/></svg><span class="tx"><b>Monthly Briefs</b><span>A consistent monthly published report that includes new evidence, updates on all of the active research, any new verifiable findings, field news, corrections, and more.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+        </ol></section>
+        <section class="tkg tkg-build" aria-label="Build"><h3>Build<small>Advanced</small></h3><ol>
+          <li><a href="#video"><span class="n">07</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/></svg><span class="tx"><b>Video Analysis Guide</b><span>A step-by-step guide to building your own goalie tracking model on an NVIDIA RTX graphics card.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+        </ol></section>
+      </div>
   </section>
   <section class="bv" id="featured" aria-label="Study Reviews">
   <a class="feat" href="gaze-behaviors.html" aria-label="Foundational Study: Gaze Behaviors of Goaltenders">
@@ -655,7 +698,7 @@ main.wrap > .lid{margin-bottom:-24px}
   const btns = [...list.querySelectorAll("button[data-v]")], ids = btns.map((b) => b.dataset.v);
   box.classList.add("js");
   function show(id, push) {
-    if (id === "primer") { location.replace("about.html#primer"); return; }
+    if (id === "primer") { location.replace("about.html#welcome"); return; }
     if (["latest", "briefs", "labs"].includes(id)) id = "featured";
     if (id === "knowledge-base" || id === "resources") { location.replace("about.html#knowledge-base"); return; }   // moved to About (Goldy, 2026-12-11)
     if (!ids.includes(id)) id = "welcome";   // the Welcome opens first (Goldy, 2026-12-10); Research 101 is next
