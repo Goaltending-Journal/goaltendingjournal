@@ -219,6 +219,24 @@ td.fee.no { color: var(--muted); }
 .note-card .pull{font:400 clamp(20px,2.2vw,24px)/1.3 var(--display);color:var(--crease);margin:18px 0}
 .note-card .sig{margin-top:18px;font:600 15px var(--f-body);color:var(--chalk)}
 .note-card .sig small{display:block;font-weight:400;color:var(--fog);font-size:13px}
+.nc-band{margin:calc(-1*clamp(56px,6vw,72px)) calc(-1*clamp(20px,3.4vw,40px)) 26px;height:clamp(180px,26vw,300px);position:relative;overflow:hidden}
+.nc-band img{width:100%;height:100%;object-fit:cover;object-position:55% 30%;display:block}
+.nc-band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--crease) 9%,var(--boards)))}
+.wl-wrap .note-card::before{display:none}
+.wl-wrap .note-card::after{z-index:2}
+.note-card .hello::first-letter{color:var(--crease)}
+.wl-wrap .pull{border-left:3px solid var(--crease);padding-left:18px}
+.nc-sign{display:flex;align-items:center;gap:14px;margin-top:22px}
+.nc-sign img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid color-mix(in srgb,var(--crease) 55%,transparent)}
+.nc-sign .sig{margin:0}
+.wl-side{display:none;margin:0}
+.wl-wrap[data-l="b"]{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start}
+.wl-wrap[data-l="b"] .nc-band{display:none}
+.wl-wrap[data-l="b"] .note-card{padding-top:clamp(56px,6vw,72px)}
+.wl-wrap[data-l="b"] .wl-side{display:block;position:sticky;top:90px}
+.wl-side img{width:100%;height:auto;border-radius:12px;display:block;border:1px solid var(--line)}
+.wl-side figcaption{font:12px var(--f-data);color:var(--fog);margin-top:8px}
+@media (max-width:760px){.wl-wrap[data-l="b"]{grid-template-columns:1fr}.wl-wrap[data-l="b"] .wl-side{position:static}}
 .note-card .go{font:600 18px var(--display);letter-spacing:.02em;color:var(--crease)}
 .hw-part { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .hw-part + .hw-part { margin-top: 44px; }
@@ -316,7 +334,9 @@ td.fee.no { color: var(--muted); }
   <!-- Welcome to the GRP (Goldy, 2026-12-16): the first About view. Goldy's note from the Director, moved from the Toolkits Introduction; it replaced the GRP Primer book -->
   <section class="sec" id="welcome" aria-labelledby="h-welcome">
       <div class="head" style="--c: var(--jade-a)"><h2 id="h-welcome">Welcome to the GRP</h2></div>
+  <div class="wl-wrap" data-l="a">
   <div class="note-card">
+      <figure class="nc-band"><img src="photos/about/goldy-band.jpg" alt="Justin Goldman, in an Avalanche practice jersey, smiling in net at a Global Goaltending Retreat" width="1600" height="667" decoding="async"></figure>
       <p class="hello">Goalie Nation,</p>
       <p>Hello and welcome to the Goaltending Research Project! I'm so excited to share this new open-source platform with the hockey community.</p>
       <p>Due to its rarity and impact on the most beautiful position in sports, I strongly believe that evidence-based research in goaltending deserves its own home and spotlight.</p>
@@ -329,8 +349,10 @@ td.fee.no { color: var(--muted); }
       <p>If you are committed to excellence and improving the lives of the goalies you coach, I believe the GRP is a great place to upgrade your knowledge base.</p>
       <p>If you're a researcher and you are tired of having your work get overlooked by the typical influencer-based trends on social media, I hope you know that your work is truly valued. My hope is that the GRP can be a platform with real impact on the research world.</p>
       <p>Lastly, if you like what you see and you want to collaborate with other coaches that have similar mindsets and aspirations, then I hope to see you at one of our Workshops or Conferences very soon!</p>
-      <p class="sig">~Justin Goldman<small>GRP Director</small></p>
+      <div class="nc-sign"><img src="photos/about/goldy-portrait.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"><p class="sig">~Justin Goldman<small>GRP Director</small></p></div>
       <p><a class="go" href="toolkits.html#r101">Start with Research 101 →</a></p>
+  </div>
+  <figure class="wl-side"><img src="photos/about/goldy-boards.jpg" alt="Justin Goldman leaning on the boards between drills" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Global Goaltending Retreat, Breckenridge</figcaption></figure>
   </div>
   </section>
 
