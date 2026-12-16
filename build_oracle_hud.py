@@ -1,0 +1,148 @@
+"""Goalie Oracle HUD data (Goldy's League Strip pick, 2026-12-16) -> oracle-hud-data.js.
+
+Reads this season's Natural Stat Trick all-situations file (data/nst/, saved each morning by fetch_nst.py) and the NHL
+snapshot in goalies-data.js (ids, records, catches), and writes one row per goalie with 150+ shots faced:
+GSAx (expected goals against minus goals against), GSAA, GSAR, high- and medium-danger save %, plus percentiles.
+
+GSAR, goals saved above replacement, is our own construction (NST has no WAR): replacement level is the pooled save %
+of every goalie outside the top 64 by shots faced; wins above replacement = GSAR / 6.
+
+Movers: each run adds today's line per goalie to data/oracle/gsax-history.csv, and hot/cold streaks, climbers and fallers
+(among the goalies shown, ranked by GSAx) compare today with the newest day at least seven days back. Gear comes from data/oracle/gear.csv, our own list
+(Goldy 2026-12-16: never copied from GearGeek or other sites whose terms forbid it), one row per goalie and item with a
+source note. Data courtesy of Natural Stat Trick.
+"""
+import csv
+import json
+import os
+import re
+from datetime import date, datetime, timedelta
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+MIN_SA = 150
+REPLACEMENT_RANK = 64      # goalies outside the top 64 by shots faced set replacement level
+GOALS_PER_WIN = 6
+KEEP_DAYS = 60
+HIST = os.path.join(ROOT, "data", "oracle", "gsax-history.csv")
+GEAR = os.path.join(ROOT, "data", "oracle", "gear.csv")
+HIST_COLS = ["date", "name", "team", "gp", "sa", "ga", "xga"]
+
+
+def num(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def load_nst():
+    summ = json.load(open(os.path.join(ROOT, "data", "nst", "summary.json")))
+    path = os.path.join(ROOT, "data", "nst", summ["files"]["all"]["file"])
+    rows = list(csv.DictReader(open(path, encoding="utf-8")))
+    day = summ["fetched_at"][:10]
+    return rows, summ["season"].replace("-", ""), day
+
+
+def load_nhl():
+    src = open(os.path.join(ROOT, "goalies-data.js"), encoding="utf-8").read()
+    data = json.loads(src[src.index("{"):src.rindex("}") + 1])
+    norm = lambda s: re.sub(r"[^a-z]", "", s.lower())
+    return {norm(g["name"]): g for g in data["goalies"]}, norm
+
+
+def pct_ranks(goalies, key):
+    vals = sorted(g[key] for g in goalies if g[key] is not None)
+    for g in goalies:
+        g["p_" + key] = round(100 * sum(v <= g[key] for v in vals) / len(vals)) if g[key] is not None else None
+
+
+def update_history(rows, day):
+    hist = list(csv.DictReader(open(HIST, encoding="utf-8"))) if os.path.exists(HIST) else []
+    hist = [h for h in hist if h["date"] != day]
+    for r in rows:
+        hist.append({"date": day, "name": r["Player"], "team": r["Team"], "gp": r["GP"], "sa": r["Shots Against"],
+                     "ga": r["Goals Against"], "xga": r["xG Against"]})
+    cutoff = (date.fromisoformat(day) - timedelta(days=KEEP_DAYS)).isoformat()
+    hist = sorted((h for h in hist if h["date"] >= cutoff), key=lambda h: (h["date"], h["name"]))
+    os.makedirs(os.path.dirname(HIST), exist_ok=True)
+    with open(HIST, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=HIST_COLS)
+        w.writeheader()
+        w.writerows(hist)
+    return hist
+
+
+def movers(hist, day, names):
+    days = sorted({h["date"] for h in hist})
+    back = [d for d in days if d <= (date.fromisoformat(day) - timedelta(days=7)).isoformat()]
+    if not back:
+        return None
+    since = back[-1]
+    at = lambda d: {h["name"]: h for h in hist if h["date"] == d}
+    now, then = at(day), at(since)
+    gsax = lambda h: num(h["xga"]) - num(h["ga"])
+    rank = lambda snap: {n: i + 1 for i, n in enumerate(sorted((n for n in names if n in snap), key=lambda n: -gsax(snap[n])))}
+    rn, ro = rank(now), rank(then)
+    out = []
+    for n in names:
+        if n in now and n in then:
+            out.append({"n": n, "t": now[n]["team"], "d": round(gsax(now[n]) - gsax(then[n]), 2),
+                        "gp": int(num(now[n]["gp"]) - num(then[n]["gp"])), "rk": ro[n] - rn[n]})
+    played = [o for o in out if o["gp"] >= 2]
+    return {"since": since,
+            "hot": sorted(played, key=lambda o: -o["d"])[:3], "cold": sorted(played, key=lambda o: o["d"])[:3],
+            "up": [o for o in sorted(out, key=lambda o: -o["rk"]) if o["rk"] > 0][:3],
+            "down": [o for o in sorted(out, key=lambda o: o["rk"]) if o["rk"] < 0][:3]}
+
+
+def load_gear():
+    gear = {}
+    if os.path.exists(GEAR):
+        for r in csv.DictReader(open(GEAR, encoding="utf-8")):
+            if r.get("name") and r.get("item") and r.get("gear"):
+                gear.setdefault(r["name"], {"items": [], "src": r.get("source", ""), "checked": r.get("checked", "")})
+                gear[r["name"]]["items"].append([r["item"], r["gear"]])
+    return gear
+
+
+def main():
+    rows, season, day = load_nst()
+    nhl, norm = load_nhl()
+    sk = f"{season[:4]}-{season[6:]}"
+    srt = sorted(rows, key=lambda r: -num(r["Shots Against"]))
+    league_sv = 1 - sum(num(r["Goals Against"]) for r in rows) / sum(num(r["Shots Against"]) for r in rows)
+    rep = srt[REPLACEMENT_RANK:]
+    rep_sa = sum(num(r["Shots Against"]) for r in rep)
+    rep_sv = 1 - sum(num(r["Goals Against"]) for r in rep) / rep_sa if rep_sa >= 200 else league_sv - 0.008
+    gear = load_gear()
+    goalies = []
+    for r in rows:
+        sa = num(r["Shots Against"])
+        if sa is None or sa < MIN_SA:
+            continue
+        ga, xga = num(r["Goals Against"]), num(r["xG Against"])
+        b = nhl.get(norm(r["Player"]), {})
+        s = b.get("seasons", {}).get(sk, {})
+        g = {"n": r["Player"], "id": b.get("id"), "t": r["Team"], "c": b.get("catches"), "gp": int(r["GP"]), "sa": int(sa),
+             "w": s.get("w"), "l": s.get("l"), "otl": s.get("otl"),
+             "gsax": round(xga - ga, 2), "gsaa": num(r["GSAA"]), "gsar": round(sa * (1 - rep_sv) - ga, 2),
+             "hd": num(r["HDSV%"]), "md": num(r["MDSV%"])}
+        if r["Player"] in gear:
+            g["gear"] = gear[r["Player"]]
+        goalies.append(g)
+    for k in ("gsax", "gsaa", "gsar", "hd", "md"):
+        pct_ranks(goalies, k)
+    goalies.sort(key=lambda g: -g["gsax"])
+    hist = update_history(rows, day)
+    out = {"asOf": day, "season": season, "lg": round(league_sv, 4), "rep": round(rep_sv, 4), "minSA": MIN_SA,
+           "goalies": goalies, "movers": movers(hist, day, [g["n"] for g in goalies])}
+    with open(os.path.join(ROOT, "oracle-hud-data.js"), "w", encoding="utf-8") as f:
+        f.write("/* Goalie Oracle HUD data, built by build_oracle_hud.py from data/nst (Data courtesy of Natural Stat Trick),\n"
+                "   goalies-data.js and data/oracle/. GSAR is our own construction. */\n")
+        f.write("window.ORACLE_HUD = " + json.dumps(out, separators=(",", ":")) + ";\n")
+    print(f"Oracle HUD: {len(goalies)} goalies, replacement save % {rep_sv:.3f}, movers since "
+          f"{out['movers']['since'] if out['movers'] else 'none yet'}")
+
+
+if __name__ == "__main__":
+    main()
