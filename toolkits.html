@@ -130,30 +130,11 @@ main.wrap > .lid{margin-bottom:-24px}
 .tp-steps a i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--c);font-style:normal;font-size:10px;line-height:1;color:var(--bg);transition:background .3s ease}
 .tp-steps a.ok i{background:var(--c)}
 .tp-steps a.ok i::before{content:"✓"}
-/* Introduction hero (Goldy, 2026-12-16): text left, the two GGR photos overlapped on the right */
-.tk-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center;max-width:860px}
+/* Introduction hero (Goldy, 2026-12-16): the welcome text over one GGR photo, duotoned like the page headers in a brighter shade */
+.tk-hero{display:grid;gap:clamp(16px,2.4vw,24px);max-width:none}
+.tk-photo{height:clamp(170px,24vw,280px);border-radius:12px}
+.tk-photo img{object-position:30% 40%}
 .tk-hero .brief{max-width:none}
-.tk-collage{position:relative;aspect-ratio:1/1;min-width:0}
-.tk-collage .ph{position:absolute;margin:0;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.tk-collage .c1{left:0;top:0;width:82%;aspect-ratio:3/2}
-.tk-collage .c2{right:0;bottom:4%;width:64%;aspect-ratio:3/2;outline:4px solid var(--bg)}
-.tk-collage .c1{animation:tkc 9s ease-in-out infinite alternate}
-.tk-collage .c2{animation:tkc 9s ease-in-out infinite alternate-reverse}
-@keyframes tkc{to{transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.tk-collage .ph{animation:none}}
-/* Photo arrangements for the hero (data-p): 1 diptych strip under the text, 2 stacked column, 3 banner with inset */
-.tk-hero[data-p="1"]{grid-template-columns:minmax(0,1fr)}
-.tk-hero[data-p="1"] .tk-collage{aspect-ratio:auto;display:grid;grid-template-columns:1.45fr 1fr;gap:12px}
-.tk-hero[data-p="1"] .ph{position:relative;inset:auto;width:100%;aspect-ratio:auto;height:clamp(180px,22vw,250px);outline:0;box-shadow:none;animation:none}
-.tk-hero[data-p="2"]{align-items:stretch}
-.tk-hero[data-p="2"] .tk-collage{aspect-ratio:auto;display:grid;grid-template-rows:1fr 1fr;gap:12px}
-.tk-hero[data-p="2"] .ph{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:auto;outline:0;box-shadow:none;animation:none}
-.tk-hero[data-p="3"]{grid-template-columns:minmax(0,1fr);margin-bottom:26px}
-.tk-hero[data-p="3"] .tk-collage{aspect-ratio:auto;height:clamp(200px,26vw,290px)}
-.tk-hero[data-p="3"] .c1{inset:0;width:100%;height:100%;aspect-ratio:auto;animation:none}
-.tk-hero[data-p="3"] .c1 img{object-position:50% 35%}
-.tk-hero[data-p="3"] .c2{width:34%;right:18px;bottom:-22px;aspect-ratio:3/2;animation:none;outline:4px solid var(--bg)}
-@media (max-width:760px){.tk-hero{grid-template-columns:minmax(0,1fr)}.tk-collage{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}.tk-collage .ph{position:relative;inset:auto;width:auto;outline:0;animation:none}.tk-collage .c1,.tk-collage .c2{width:auto;left:auto;right:auto;top:auto;bottom:auto}}
 /* Toolkit index on the Introduction (Goldy, 2026-12-16): Learn / Explore / Build groups; data-s picks the layout */
 .tkx{display:grid;gap:26px;max-width:860px;min-width:0}
 .tkx .tkg{min-width:0}
@@ -444,16 +425,13 @@ main.wrap > .lid{margin-bottom:-24px}
   <div class="bviews" id="bviews">
   <section class="bv welcome" id="welcome" aria-labelledby="h-welcome">
     <!-- Introduction (Goldy's text, 2026-12-16): hero text + photo collage, then the toolkit index. The Director's note moved to About as "Welcome to the GRP" -->
-    <div class="tk-hero" data-p="1">
+    <div class="tk-hero">
       <div class="brief">
         <h2 id="h-welcome">GRP Toolkits: An Introduction</h2>
         <p>Welcome to our <b>Toolkits</b> section!</p>
         <p>These learning modules are designed to help coaches of all levels gain a stronger understanding of evidence-based ice hockey goaltending research. Here's what we currently have to offer:</p>
       </div>
-      <div class="tk-collage" aria-hidden="false">
-        <figure class="ph c1"><img src="photos/r101/coaches-talk.jpg" alt="A coach talks with two goalies on the ice at a Goalie Guild camp" width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <figure class="ph c2"><img src="photos/r101/filming.jpg" alt="A phone on a tripod films a goalie drill in front of the net" width="1200" height="800" loading="lazy" decoding="async"></figure>
-      </div>
+      <figure class="ph tk-photo"><img src="photos/r101/intro-S4-emerald.jpg" alt="A coach talks with two goalies on the ice at a Goalie Guild camp" width="1200" height="461" loading="lazy" decoding="async"></figure>
     </div>
     <div class="tkx" data-s="a">
         <section class="tkg tkg-learn" aria-label="Learn"><h3>Learn<small>Start here</small></h3><ol>
