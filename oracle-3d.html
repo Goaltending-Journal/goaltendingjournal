@@ -70,9 +70,13 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg)}
 #dialsvg circle{fill:none;stroke:color-mix(in srgb,var(--crease) 30%,transparent);stroke-width:1;stroke-dasharray:2 5}
 #dialsvg line{stroke-width:1.5}
 /* Rail (b, d, e): the Oracles' open left rail, beside the globe, not over it */
-[data-rail]{--rw:260px}
+[data-rail]{--rw:280px}
 [data-rail] #o3-canvas{left:var(--rw);width:calc(100% - var(--rw))}
-[data-rail] .scrub{left:calc(var(--rw) + 24px)}
+.side .scrub{position:relative;left:auto;right:auto;bottom:auto;height:auto;margin:0 4px 6px}
+.side .scrub .lab{font-size:11px}
+.side .scrub input::-webkit-slider-thumb{width:4px;border-radius:2px}
+.side .scrub input::-moz-range-thumb{width:4px;border-radius:2px}
+.side .scrub .lab span:nth-child(2){display:none}
 .side{position:absolute;left:0;top:0;bottom:0;width:var(--rw);box-sizing:border-box;padding:22px 18px 22px clamp(16px,2.4vw,26px);border-right:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,transparent);display:flex;flex-direction:column;gap:12px}
 .side h4{margin:6px 0 0;font:600 11px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--fog)}
 .side input{width:100%;box-sizing:border-box;padding:8px 2px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--fg);font:14px "Source Serif 4",serif;outline:none}
@@ -105,7 +109,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg)}
 .bug .b-grp{background:var(--crease);color:var(--bg);font-weight:700}
 .bug .b-t{background:var(--c);color:#0d1211;padding-left:18px;transition:background .4s}
 .bug .b-y{background:color-mix(in srgb,var(--fg) 10%,var(--bg));color:var(--fg);font:500 12px "IBM Plex Mono",monospace;padding-left:18px}
-[data-hud="e"] .card{left:calc(var(--rw) + 24px);right:clamp(64px,6vw,84px);width:auto;max-width:760px;bottom:86px;padding:0;border:0;background:none;backdrop-filter:none;display:grid;grid-template-columns:118px 1fr;transform:translateX(-18px);transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
+[data-hud="e"] .card{left:calc(var(--rw) + 24px);right:clamp(64px,6vw,84px);width:auto;max-width:760px;bottom:26px;padding:0;border:0;background:none;backdrop-filter:none;display:grid;grid-template-columns:118px 1fr;transform:translateX(-18px);transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
 [data-hud="e"] .card.on{transform:none}
 .lt-y{background:var(--rc);color:#0d1211;display:flex;flex-direction:column;justify-content:center;padding:10px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
 .lt-y small{font:700 9.5px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
@@ -122,17 +126,16 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg)}
   #hud .hints,#hud .head{display:none}
   .o3-top{flex-wrap:wrap}.o3-top .sw a{padding:4px 8px}.o3-top .sw a span{display:none}
   .card{max-height:38%;overflow:auto;bottom:84px}.card h3{font-size:15px}
-  [data-rail]{--rw:0px;--rh:152px}
+  [data-rail]{--rw:0px;--rh:212px}
   [data-rail] #o3-canvas{top:var(--rh);height:calc(100% - var(--rh))}
-  [data-rail] .scrub{left:12px}
   .side{right:0;bottom:auto;height:var(--rh);width:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:6px}
-  .side h4{display:none}.side ul.topics{display:flex;flex-wrap:wrap;gap:0 2px}.side ul.topics li button{padding:3px 6px;font-size:12px;gap:6px}.side ul.topics li button i{width:7px;height:7px}
+  .side h4{display:none}.side .scrub{margin:2px 2px 0}.side .scrub svg{height:40px}.side ul.topics{display:flex;flex-wrap:wrap;gap:0 2px}.side ul.topics li button{padding:3px 6px;font-size:12px;gap:6px}.side ul.topics li button i{width:7px;height:7px}
   .side .res{display:none}
   [data-hud="b"] .card,[data-hud="d"] .card{top:auto;bottom:84px;right:12px;left:12px;width:auto}
   [data-hud="d"] .card.on~.crease{opacity:0}
   .crease{width:86%;bottom:66px}
   .bug{left:12px;top:calc(var(--rh) + 10px)}.bug span{height:26px;font-size:11px}
-  [data-hud="e"] .card{left:10px;right:10px;grid-template-columns:84px 1fr}.lt-y b{font-size:24px}
+  [data-hud="e"] .card{left:10px;right:10px;bottom:14px;grid-template-columns:84px 1fr}.lt-y b{font-size:24px}
   .zoom{top:calc(var(--rh,0px) + 12px);bottom:auto;transform:none;right:12px}.zoom .bar{display:none}
   [data-hud="e"] .zoom{top:calc(var(--rh) + 48px)}
   .lt-y small{display:none}
@@ -145,7 +148,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg)}
 <div class="o3">
   <div class="o3-top"><b>Master Oracle</b><span style="color:var(--fog)">3D preview</span>
     <nav class="sw" aria-label="HUD style"><a href="?hud=b">B<span> · Glass rail</span></a><a href="?hud=d">D<span> · Crease</span></a><a href="?hud=e">E<span> · Broadcast</span></a></nav></div>
-  <div id="o3-stage" data-hud="d">
+  <div id="o3-stage" data-hud="e">
     <canvas id="o3-canvas" aria-label="The Master Oracle: every study in the Evidence Oracle as a light on a turning globe. Drag to turn, scroll to zoom."></canvas>
     <div id="hud">
       <svg id="leader"><path d=""/></svg>

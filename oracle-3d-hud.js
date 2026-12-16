@@ -7,10 +7,15 @@
    Shared: lock-on reticle with a leader line to the card, a year bar (studies before 2000 share one slot so the
    recent years get room), zoom controls. No text ever sits on the globe itself. */
 const O = window.GRP_ORACLE3D, $ = (id) => document.getElementById(id), stage = $("o3-stage"), cv = $("o3-canvas");
-const hud = new URLSearchParams(location.search).get("hud") || "d";
-stage.dataset.hud = /^[abcde]$/.test(hud) ? hud : "d";
+const hud = new URLSearchParams(location.search).get("hud") || "e";
+stage.dataset.hud = /^[abcde]$/.test(hud) ? hud : "e";
 const RAIL = /[bde]/.test(stage.dataset.hud);
-if (RAIL) stage.dataset.rail = "";
+if (RAIL) {
+  stage.dataset.rail = "";
+  // the year bar lives in the rail, under Research Topics
+  const side = document.querySelector(".side"), h = document.createElement("h4"); h.textContent = "Years";
+  side.insertBefore(h, $("res")); side.insertBefore(document.querySelector(".scrub"), $("res"));
+}
 document.querySelectorAll(".sw a").forEach((a) => { if (a.getAttribute("href") === "?hud=" + stage.dataset.hud) a.setAttribute("aria-current", "page"); });
 const NAME = Object.fromEntries(O.TOPICS), SHORT = { hip: "Hip & Groin", inj: "Injury", eq: "Equipment", vis: "Vision", phy: "Physiology", bio: "Movement", psy: "Psychology", dev: "Coaching", stats: "Analytics" };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -49,7 +54,7 @@ function drawTicks() {
   const w = ticks.clientWidth || 600, n = SLOTS.length, xs = (i) => (i + 0.5) / n * w, by = SLOTS.map(() => []);
   O.studies.forEach((s) => by[slotOf(s.y)].push(s));
   let h = `<line x1="0" x2="${w}" y1="29" y2="29" stroke="var(--line)"/>`;
-  SLOTS.forEach((sl, i) => { if (i === 0 || (sl[0] % 5 === 0 && sl[0] > CUT)) h += `<text x="${xs(i)}" y="41" text-anchor="middle" font-size="9.5" fill="var(--fog)">${i === 0 ? "PRE-2000" : sl[0]}</text>`; });
+  SLOTS.forEach((sl, i) => { if (i === 0 || (sl[0] % (RAIL ? 10 : 5) === 0 && sl[0] > CUT)) h += `<text x="${xs(i)}" y="41" text-anchor="${i === 0 ? "start" : "middle"}" font-size="9.5" fill="var(--fog)">${i === 0 ? (RAIL ? "PRE" : "PRE-2000") : sl[0]}</text>`; });
   h += `<line x1="${(xs(0) + xs(1)) / 2}" x2="${(xs(0) + xs(1)) / 2}" y1="4" y2="31" stroke="var(--line)" stroke-dasharray="2 3"/>`;
   const a = +y0.value, b = +y1.value;
   by.forEach((list, i) => { const on = i >= a && i <= b, x = xs(i); list.forEach((s, j) => { const col = j % 3, row = Math.floor(j / (i === 0 ? 3 : 1)); h += `<circle cx="${i === 0 ? x - 5 + col * 5 : x}" cy="${25 - row * 4.4}" r="1.9" fill="${O.colour(s.tp[0])}" opacity="${on ? 1 : 0.16}"/>`; }); });
