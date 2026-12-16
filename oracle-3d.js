@@ -185,6 +185,7 @@ const api = {
   reset() { S.sel = null; S.hotTopic = null; S.q = ""; S.yr = [Y0, Y1]; distTo = HOME; paint(); ev.dispatchEvent(new CustomEvent("select", { detail: null })); ev.dispatchEvent(new CustomEvent("topic", { detail: null })); },
   step(n) { const list = studies.filter(visible); if (!list.length) return; const i = S.sel ? list.indexOf(S.sel) : -1; api.select(list[(i + n + list.length) % list.length]); },
   get state() { return S; },
+  isOn: (s) => visible(s),
   // screen positions for the HUD
   screen(v) { const p = v.clone().applyQuaternion(world.quaternion); const facing = p.clone().normalize().dot(V(0, 0, 1).sub(V(0, 0, 0))) ; p.project(cam); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, facing: v.clone().normalize().applyQuaternion(world.quaternion).z }; },
   globe() { const ang = Math.asin(1 / dist), r = Math.tan(ang) / Math.tan(cam.fov * Math.PI / 360) * H / 2; return { x: W / 2, y: H / 2 - H * liftY, r, dist }; },

@@ -13,8 +13,10 @@ const RAIL = /[bde]/.test(stage.dataset.hud);
 if (RAIL) {
   stage.dataset.rail = "";
   // the year bar lives in the rail, under Research Topics
-  const side = document.querySelector(".side"), h = document.createElement("h4"); h.textContent = "Years";
-  side.insertBefore(h, $("res")); side.insertBefore(document.querySelector(".scrub"), $("res"));
+  // search results sit under the search box; the years run down the rail under Research Topics
+  const side = document.querySelector(".side"), h = document.createElement("h4"); h.innerHTML = `Years <button id="vall" hidden>All years</button>`;
+  side.insertBefore($("res"), side.querySelector("h4")); side.append(h, document.querySelector(".scrub"));
+  const vt = document.createElement("div"); vt.id = "vt"; side.append(vt);
 }
 document.querySelectorAll(".sw a").forEach((a) => { if (a.getAttribute("href") === "?hud=" + stage.dataset.hud) a.setAttribute("aria-current", "page"); });
 const NAME = Object.fromEntries(O.TOPICS), SHORT = { hip: "Hip & Groin", inj: "Injury", eq: "Equipment", vis: "Vision", phy: "Physiology", bio: "Movement", psy: "Psychology", dev: "Coaching", stats: "Analytics" };
@@ -60,6 +62,35 @@ function drawTicks() {
   by.forEach((list, i) => { const on = i >= a && i <= b, x = xs(i); list.forEach((s, j) => { const col = j % 3, row = Math.floor(j / (i === 0 ? 3 : 1)); h += `<circle cx="${i === 0 ? x - 5 + col * 5 : x}" cy="${25 - row * 4.4}" r="1.9" fill="${O.colour(s.tp[0])}" opacity="${on ? 1 : 0.16}"/>`; }); });
   ticks.innerHTML = h;
   $("ly0").textContent = lbl(a); $("ly1").textContent = String(SLOTS[b][1]);
+  drawV();
+}
+// ---------- vertical year column (rail): newest at the top, one row per year, a dot per study ----------
+function drawV() {
+  const vt = $("vt"); if (!vt) return;
+  const a = +y0.value, b = +y1.value, full = a === 0 && b === SLOTS.length - 1, by = SLOTS.map(() => []);
+  O.studies.forEach((s) => by[slotOf(s.y)].push(s));
+  vt.classList.toggle("ranged", !full); $("vall").hidden = full;
+  vt.innerHTML = SLOTS.map((_, i) => SLOTS.length - 1 - i).map((i) => {
+    const n = by[i].length, lab = i === 0 ? "Pre-2000" : SLOTS[i][0];
+    return `<div class="vr${i >= a && i <= b ? " on" : ""}${n ? "" : " empty"}" data-i="${i}"><span class="vy">${n || SLOTS[i][0] % 5 === 0 ? lab : ""}</span><span class="vd">${by[i].map((s) => `<button class="dt${O.isOn(s) ? "" : " off"}${s === O.state.sel ? " sel" : ""}" data-s="${O.studies.indexOf(s)}" style="--c:${O.colour(s.tp[0])}" aria-label="${esc(s.yl + ", " + s.t)}"></button>`).join("")}</span></div>`;
+  }).join("");
+}
+{
+  let drag = null;
+  const setRange = (i, j) => { y0.value = Math.min(i, j); y1.value = Math.max(i, j); onYears(); drawBug(); };
+  document.addEventListener("pointerdown", (e) => {
+    const dt = e.target.closest("#vt .dt"); if (dt) { O.select(O.studies[+dt.dataset.s]); return; }
+    const r = e.target.closest("#vt .vr"); if (!r) return;
+    const i = +r.dataset.i, single = +y0.value === i && +y1.value === i;
+    drag = { i, moved: false, single }; setRange(i, i); e.preventDefault();
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!drag) { const dt = e.target.closest && e.target.closest("#vt .dt"); if (dt && !O.state.sel) showCard(O.studies[+dt.dataset.s]); return; }
+    const r = document.elementFromPoint(e.clientX, e.clientY)?.closest("#vt .vr"); if (r && +r.dataset.i !== drag.i) { drag.moved = true; setRange(drag.i, +r.dataset.i); }
+  });
+  document.addEventListener("pointerup", () => { if (drag && !drag.moved && drag.single) setRange(0, SLOTS.length - 1); drag = null; });
+  document.addEventListener("click", (e) => { if (e.target.id === "vall") setRange(0, SLOTS.length - 1); });
+  O.ev.addEventListener("select", drawV);
 }
 function onYears() { if (+y0.value > +y1.value) { const t = y0.value; y0.value = y1.value; y1.value = t; } O.years(SLOTS[+y0.value][0], SLOTS[+y1.value][1]); drawTicks(); }
 y0.addEventListener("input", onYears); y1.addEventListener("input", onYears);
@@ -71,7 +102,7 @@ $("zin").onclick = () => O.zoom(0.8); $("zout").onclick = () => O.zoom(1.25);
 const tlist = $("tlist"), res = $("res"), q = $("q");
 const listBtn = O.KEYS.map((k) => { const li = document.createElement("li"), b = document.createElement("button"); b.style.setProperty("--c", O.colour(k)); b.innerHTML = `<i></i>${esc(NAME[k])}`; b.onclick = () => O.topic(k); li.appendChild(b); tlist.appendChild(li); return b; });
 function results() {
-  const hits = O.search(q.value), any = q.value.trim() || O.state.hotTopic;
+  const hits = O.search(q.value), any = q.value.trim();
   res.innerHTML = any ? hits.slice().reverse().slice(0, 40).map((s) => `<li><button data-i="${O.studies.indexOf(s)}" style="--c:${O.colour(s.tp[0])}"><em>${esc(s.yl)}</em>${esc(s.t)}</button></li>`).join("") : "";
   drawTicks();
 }
