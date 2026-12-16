@@ -75,7 +75,7 @@
 
   /* Tabs (counts, arrow keys, remembered in this browser) */
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const counts = { "src-n-gh": nFiles, "src-n-rp": reps.length, "src-n-jr": typeof JOURNALS !== "undefined" ? JOURNALS.length : 0 };
+  const counts = { "src-n-gh": nFiles, "src-n-rp": reps.length, "src-n-jr": (typeof JOURNALS !== "undefined" ? JOURNALS.length : 0) + (typeof JOURNALS_GOALIE !== "undefined" ? JOURNALS_GOALIE.length : 0) };
   Object.entries(counts).forEach(([id, n]) => { $(id).textContent = n; });
   let counted = false;
   function countUp() {   // the three numbers count up the first time Resources is on screen
@@ -119,6 +119,10 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const names = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
   const country = (c) => { try { return (names && c && names.of(c)) || c; } catch (e) { return c; } };
+  // Subscription journals with goalie studies, hand-kept in journals-picks.js
+  if (typeof JOURNALS_GOALIE !== "undefined" && $("j-goalie")) $("j-goalie").innerHTML = JOURNALS_GOALIE.map((j) =>
+    `<tr><td><a href="${esc(j.url)}" rel="noopener">${esc(j.title)}</a></td><td>${esc(j.publisher)}</td><td><ul class="j-st">${j.studies.map(([t, y, d]) =>
+      `<li><a href="https://doi.org/${esc(d)}" rel="noopener">${esc(t)}</a> (${y})</li>`).join("")}</ul></td></tr>`).join("");
   if (typeof JOURNALS === "undefined" || !$("j-body")) return;
   const PAGE = 15, pages = Math.ceil(JOURNALS.length / PAGE);
   let cur = 1;

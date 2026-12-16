@@ -83,6 +83,13 @@
 #resources td a{color:var(--fg)}
 #resources td a:hover{color:var(--accent)}
 #resources td.fee{white-space:nowrap}
+/* Journals tab: its three parts, the goalie studies in a journal row, and the free-paper links */
+.j-h{margin:44px 0 6px;font:600 22px/1.3 var(--serif);text-wrap:balance}
+.j-h:first-child{margin-top:0}
+.j-st,.j-free{list-style:none;margin:0;padding:0}
+.j-st li+li{margin-top:6px}
+.j-free li{padding:12px 0;border-top:1px solid var(--rule);font:15px/1.5 var(--sans)}
+.j-free span{display:block;color:var(--muted);font-size:14px}
 #resources td.fee.yes{color:var(--fg)}
 #resources td.fee.no{color:var(--muted)}
 #resources .note{font:13px var(--sans);color:var(--muted);margin:16px 0 0;text-align:center}

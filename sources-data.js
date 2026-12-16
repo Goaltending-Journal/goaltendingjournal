@@ -124,6 +124,13 @@ window.GRJ_SOURCES = {
             "feeds": "about.html (Sources)",
             "line": "Every DOAJ journal under the subject Sports.",
             "updated": "2026-11-01"
+          },
+          {
+            "title": "Journal picks",
+            "file": "journals-picks.js",
+            "feeds": "about.html (Sources)",
+            "line": "Journals and corrections added by hand, including the goalie studies.",
+            "updated": "2026-12-16"
           }
         ]
       },

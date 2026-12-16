@@ -443,7 +443,7 @@ td.fee.no { color: var(--muted); }
     <section class="sec" id="resources" aria-labelledby="h-resources">
       <div class="res-head">
         <div><small>Updated <span id="src-updated"></span></small><h2 id="h-resources">Knowledge Base</h2>
-          <p>How the GRP works, in the open: the code and data behind every page, the open-access journals we read, and the GRP's own research reports.</p></div>
+          <p>How the GRP works, in the open: the code and data behind every page, journals for goaltending research, and the GRP's own research reports.</p></div>
         <svg class="res-net" viewBox="0 0 230 150" aria-hidden="true">
           <g class="orb">
             <g style="--c:var(--t-dev)"><path class="sp" data-t="srt-gh" id="res-sp-gh" d="M44 45L115 75"/><circle class="sat" data-t="srt-gh" cx="44" cy="45" r="9"/><circle class="pulse" r="3"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#res-sp-gh"/></animateMotion></circle></g>
@@ -461,7 +461,8 @@ td.fee.no { color: var(--muted); }
       </div>
       <div class="src-panel" role="tabpanel" id="srp-gh" aria-labelledby="srt-gh" tabindex="0"></div>
       <div class="src-panel" role="tabpanel" id="srp-jr" aria-labelledby="srt-jr" tabindex="0" hidden>
-            <p class="src-lead">Every open-access sports journal in the Directory of Open Access Journals, updated <span id="journals-updated"></span>. A fee means authors pay an article processing charge; readers never pay.</p>
+            <h3 class="j-h">Open-access sports journals</h3>
+            <p class="src-lead">Free to read. Listed automatically from the Directory of Open Access Journals, updated <span id="journals-updated"></span>, with additions by the GRP. A fee means authors pay an article processing charge; readers never pay.</p>
             <p class="count" id="j-count" role="status" aria-live="polite" tabindex="-1"></p>
             <div class="tablewrap">
               <table>
@@ -471,6 +472,20 @@ td.fee.no { color: var(--muted); }
             </div>
             <nav class="pager" id="j-pager" aria-label="Journal pages"></nav>
             <p class="note">From the subject "Sports" (which includes sports medicine) at <a href="https://doaj.org" rel="noopener">doaj.org</a>.</p>
+            <h3 class="j-h">Subscription journals with goalie studies</h3>
+            <p class="src-lead">These journals have published studies of ice hockey goaltenders. Many of their articles need a subscription, but the abstracts are free to read.</p>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th scope="col">Journal</th><th scope="col">Publisher</th><th scope="col">Goalie studies</th></tr></thead>
+                <tbody id="j-goalie"></tbody>
+              </table>
+            </div>
+            <h3 class="j-h">Finding free papers</h3>
+            <p class="src-lead">Many paywalled papers have a free copy in a university repository. Open Access Australasia, which promotes open access in Australia and New Zealand, has two good places to start.</p>
+            <ul class="j-free">
+              <li><a href="https://oaaustralasia.org/directory-type/open-repositories/" target="_blank" rel="noopener">Open repositories directory</a><span>Links to repositories where free copies of papers are shared.</span></li>
+              <li><a href="https://oaaustralasia.org/faqs/" target="_blank" rel="noopener">Open access FAQs</a><span>What open access means, the versions of a paper, and how to spot predatory journals.</span></li>
+            </ul>
       </div>
       <div class="src-panel" role="tabpanel" id="srp-rp" aria-labelledby="srt-rp" tabindex="0" hidden></div>
     </section>
@@ -625,6 +640,7 @@ td.fee.no { color: var(--muted); }
 })();
 </script>
 <script src="journals-data.js"></script>
+<script src="journals-picks.js"></script>
 <script src="sources-data.js"></script>
 <script src="sources-view.js" defer></script>
 </body>
