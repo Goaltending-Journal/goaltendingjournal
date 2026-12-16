@@ -21,7 +21,7 @@
 /* Video Analysis Guide (Goldy, 2026-12-15): a step-by-step Toolkit for coaches building their own goalie tracking model on an RTX card,
    designed from the "Goalie Movement & Posture Tracking Blueprint" (by Justin Goldman, GRP Director, written up with an engineer collaborator; the PDF itself is not public). Layout: Option A "build path" (Goldy, 2026-12-15): numbered stops joined by moving lines in the strip, a lit path down the page with a node per step. Done marks as Research 101
    (goalie-research-101.html); done marks stay in this browser (grj-vag-v1), shared with the card on toolkits.html.
-   Every figure is our own drawing. No footage, model or code from the GRP's private model is on this page. */
+   Every diagram is our own drawing; the two photos in step 2 are Goldy's. No footage, model or code from the GRP's private model is on this page. */
 :root{--r:10px}
 *{box-sizing:border-box}
 html,body{background:var(--ice);color:var(--chalk)}
@@ -117,6 +117,20 @@ article{position:relative;padding-left:56px}
 .arch .k{fill:var(--chalk);font:600 12px var(--f-body);text-anchor:middle}
 .arch .dk{fill:var(--chalk)}
 .arch .dk+text{fill:var(--ice)}
+/* RTX rig figure (Goldy, 2026-12-16): Goldy's own machine beside a stock RTX 3090 photo Goldy supplied */
+.rig{grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);align-items:center;gap:clamp(14px,2.4vw,24px)}
+.rig .ph{margin:0;display:grid;gap:8px}
+.rig .ph img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;border:1px solid var(--line)}
+.rig .cap-k{font:700 11px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--crease)}
+.rig .dr{display:grid;gap:8px;min-width:0;justify-items:center;background:radial-gradient(closest-side,rgba(120,160,154,.18),transparent);padding:8px 0}
+.rig .dr .card{width:min(100%,440px);height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.rig .dr .sp{margin:0;font-size:12.5px;color:var(--fog);text-align:center}
+.rig figcaption{grid-column:1/-1}
+.rig .spec{margin:0;display:grid;gap:0;font-size:13px}
+.rig .spec div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line)}
+.rig .spec dt{color:var(--fog)}
+.rig .spec dd{margin:0;color:var(--chalk);text-align:right}
+@media (prefers-reduced-motion:reduce){@media (max-width:640px){.rig{grid-template-columns:minmax(0,1fr)}.rig .ph img{aspect-ratio:4/3}}
 /* skeleton figure */
 .skel .bone{stroke-width:4;stroke-linecap:round}
 .skel .j{fill:var(--chalk)}
@@ -254,6 +268,25 @@ article{position:relative;padding-left:56px}
       <h3>The hardware</h3>
       <p>The model runs on the graphics card (GPU), not the main processor. The Goalie Movement &amp; Posture Tracking Blueprint this guide is based on is built around an <b>NVIDIA RTX 3090 with 24 GB of video memory</b>, enough to run the pose, puck and rink branches at the same time and to train your own puck detector, all on your desk with no cloud rental.</p>
     </div>
+    <figure class="viz rig">
+      <figure class="ph">
+        <img src="photos/vag/rtx-rig.jpg" alt="Inside Goldy's computer through the glass side panel: the RTX 3090 graphics card, memory and liquid cooler lit in blue and violet." loading="lazy" width="900" height="1207">
+        <span class="cap-k">Our machine</span>
+        <dl class="spec">
+          <div><dt>Graphics</dt><dd>ZOTAC RTX 3090 Trinity OC</dd></div>
+          <div><dt>Processor</dt><dd>AMD Ryzen 9 3900X, 12 cores</dd></div>
+          <div><dt>Memory</dt><dd>32 GB RAM</dd></div>
+          <div><dt>Board</dt><dd>ASRock X570 Phantom Gaming 4</dd></div>
+          <div><dt>Storage</dt><dd>NVMe SSD</dd></div>
+        </dl>
+      </figure>
+      <div class="dr">
+        <img class="card" src="photos/vag/rtx3090-stock.png" alt="A ZOTAC Gaming RTX 3090 Trinity OC graphics card with three fans and a lit ZOTAC GAMING strip along its side." loading="lazy" width="611" height="447">
+        <p class="sp">24 GB GDDR6X memory · 10,496 CUDA cores · 350 W</p>
+        <span class="cap-k">The same card model</span>
+      </div>
+      <figcaption>Left: Our precious GEFORCE rig. Right: The ZOTAC RTX 3090 Trinity OC. The 24 GB of video memory allows for three branches to run together.</figcaption>
+    </figure>
     <div class="brief hscroll">
       <table class="tbl">
         <thead><tr><th>Part</th><th>Recommended</th><th>Why</th></tr></thead>
