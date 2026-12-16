@@ -26,6 +26,7 @@ Shared by every page: `site-nav.css` (top bar and every colour), `theme.js` (lig
 | `researchers-data.js` | The researcher profiles for the network map and Master Oracle. |
 | `learning-data.js`, `coaching-evidence.js`, `research.js` | The Coaching Oracle works and the evidence list that screens them. |
 | `journals-data.js` | Open-access sports journals for the Knowledge Base toolkit on Toolkits (`toolkits.html`). Refresh with `python build_journals_data.py`. |
+| `journals-picks.js` | Journals and corrections added by hand, kept apart so a refresh never overwrites them: open-access additions, publisher fixes, and subscription journals with goalie studies. |
 | `papers/` | PDFs linked from the site. |
 
 ## The morning stats run

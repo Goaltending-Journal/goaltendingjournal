@@ -6,7 +6,8 @@ Run by hand whenever you want the Sources list on about.html refreshed:
 
 Downloads every journal DOAJ files under the subject "Sports" (which includes Sports medicine)
 from its public search API (doaj.org/api/search/journals), sorted by title. Uses only the
-standard library.
+standard library. Journals and corrections added by hand live in journals-picks.js, which this
+script never touches.
 
   --file FILE   read a saved API page (JSON) instead of downloading (for testing)
 """
