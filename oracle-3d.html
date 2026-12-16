@@ -75,9 +75,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg)}
 .zoom .bar{width:2px;height:90px;background:var(--line);position:relative}.zoom .bar i{position:absolute;left:-3px;width:8px;height:2px;background:var(--crease)}
 /* score bug */
 .bug{position:absolute;left:calc(var(--rw) + 22px);top:18px;display:flex;font:600 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
-.bug{border-radius:3px;overflow:hidden}
-.bug span{display:flex;align-items:center;height:30px;padding:0 14px}
-.bug span+span{box-shadow:inset 1px 0 0 rgba(0,0,0,.25)}
+.bug span{display:flex;align-items:center;height:30px;padding:0 18px 0 20px;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);margin-right:-6px}
+.bug span:first-child{padding-left:14px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}
 .bug .b-grp{background:var(--crease);color:var(--bg);font-weight:700}
 .bug .b-t{background:var(--c);color:#0d1211;transition:background .4s}
 .bug .b-y{background:color-mix(in srgb,var(--fg) 10%,var(--bg));color:var(--fg);font:500 12px "IBM Plex Mono",monospace}
@@ -87,7 +86,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg)}
 .lt-y{background:var(--rc);color:#0d1211;display:flex;flex-direction:column;justify-content:center;padding:10px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
 .lt-y small{font:700 9.5px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
 .lt-y b{font:600 34px/1 var(--display,Jost),sans-serif;letter-spacing:.01em}
-.lt-b{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);padding:12px 16px 11px 22px;margin-left:-12px;border-top:2px solid var(--rc);border-bottom:1px solid var(--line)}
+.lt-b{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);padding:12px 16px 11px 26px;margin-left:-9px;clip-path:polygon(12px 0,100% 0,100% 100%,0 100%);border-top:2px solid var(--rc);border-bottom:1px solid var(--line)}
 .lt-b h3{margin:0 0 4px;font:600 16px/1.3 "Source Serif 4",serif;color:var(--fg)}
 .lt-b .by{font:13px "Source Serif 4",serif;color:var(--fog)}
 .lt-b .tg{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
