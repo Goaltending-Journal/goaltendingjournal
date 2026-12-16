@@ -219,6 +219,40 @@ main.wrap > .lid{margin-bottom:-24px}
 .monthly-v{min-width:0}
 /* Glossary Toolkit (Goldy, 2026-12-15): every GRP term A to Z, last in the rail. Terms and the Research 101 acronyms come from
    glossary-data.js (one list for both pages). Open layout: hairline rows, no boxes. */
+/* Watch & Listen Toolkit (Goldy, 2026-12-15, layout A "Featured screen"): one featured talk that plays on the page after a
+   click, then podcast episodes as hairline rows. Data in media-data.js. Drawn cover, no YouTube thumbnail. */
+.wl-v h2{margin:0;font:600 34px/1 var(--display)}
+.wl-v .lead{margin:8px 0 22px;max-width:60ch;font-size:15px;line-height:1.55;color:var(--fog)}
+.wl-k{font:500 11px var(--f-data);letter-spacing:.14em;text-transform:uppercase;color:var(--crease)}
+.wl-feat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:30px}
+.wl-screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0d1211}
+.wl-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wl-cover{position:absolute;inset:0;display:grid;place-items:center;width:100%;border:0;padding:0;cursor:pointer;color:#e9f0ee;text-align:left;
+  background:radial-gradient(80% 90% at 70% 40%,#3b5d58,#1a2826 60%,#0d1211)}
+.wl-cover::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(192,212,208,.06) 0 1px,transparent 1px 22px)}
+.wl-cover .pl{position:relative;width:70px;height:70px;border-radius:50%;border:1.5px solid #c0d4d0;display:grid;place-items:center;box-shadow:0 0 30px rgba(164,199,193,.35);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+.wl-cover .pl::after{content:"";border-left:19px solid #e9f0ee;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.wl-cover:hover .pl,.wl-cover:focus-visible .pl{transform:scale(1.08);box-shadow:0 0 44px rgba(164,199,193,.6)}
+.wl-cover .ct{position:absolute;left:20px;right:20px;bottom:16px;font:600 clamp(16px,2vw,20px)/1.2 var(--display)}
+.wl-cover .ct small{display:block;margin-bottom:6px;font:500 11px var(--f-data);letter-spacing:.12em;text-transform:uppercase;color:#a4c7c1}
+.wl-feat h3{margin:6px 0 0;font:600 22px/1.2 var(--display)}
+.wl-feat p{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--fog)}
+.wl-feat .yt{display:inline-block;margin-top:10px;font-size:13px;color:var(--crease)}
+.wl-eps{margin:0;padding:0;list-style:none}
+.wl-eps li{border-top:1px solid var(--line)}
+.wl-eps a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;color:var(--chalk);text-decoration:none}
+.wl-eps a:hover b{color:var(--crease)}
+.wl-eps .n{width:36px;height:36px;border-radius:50%;border:1px solid var(--crease);display:grid;place-items:center;font:500 11px var(--f-data);color:var(--crease)}
+.wl-eps b{display:block;font:600 16px/1.3 var(--display);transition:color .2s ease}
+.wl-eps span{font-size:13px;color:var(--fog)}
+.wl-wave{display:flex;gap:2px;align-items:center;height:22px}
+.wl-wave i{width:2px;border-radius:1px;background:var(--crease);opacity:.6;transform-origin:center}
+.wl-eps a:hover .wl-wave i{animation:wl-b 1s ease-in-out infinite;animation-delay:calc(var(--k) * -70ms)}
+@keyframes wl-b{50%{transform:scaleY(.4)}}
+.wl-more{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--fog)}
+.wl-more a{color:var(--crease)}
+@media (max-width:760px){.wl-feat{grid-template-columns:minmax(0,1fr);gap:14px}.wl-wave{display:none}.wl-eps a{grid-template-columns:40px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.wl-eps a:hover .wl-wave i{animation:none}.wl-cover .pl{transition:none}}
 .gl-v h2{margin:0;font:600 34px/1 var(--display)}
 .gl-v .lead{margin:8px 0 18px;max-width:60ch;font-size:15px;line-height:1.55;color:var(--fog)}
 .gl-tools{display:grid;gap:12px;margin:0 0 6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
@@ -332,6 +366,7 @@ main.wrap > .lid{margin-bottom:-24px}
       <li><button type="button" data-v="monthly"><i></i>Monthly Briefs</button></li>
       <li><button type="button" data-v="featured"><i></i>Study Reviews</button></li>
       <li><button type="button" data-v="video"><i></i>Video Analysis Guide</button></li>
+      <li><button type="button" data-v="watch"><i></i>Watch &amp; Listen</button></li>
       <li><button type="button" data-v="glossary"><i></i>Glossary</button></li>
     </ul></nav></aside>
   <p class="howto"><b>How to use</b>Select a Toolkit above to view it. Start with the Introduction, then Research 101. New to the GRP? Read the <a href="about.html#primer">GRP Primer</a> on About. Note: Your lesson progress saves to your local browser.</p>
@@ -471,6 +506,16 @@ main.wrap > .lid{margin-bottom:-24px}
   <section class="monthly-v bv" id="monthly" aria-labelledby="h-monthly"><h2 id="h-monthly">Monthly Briefs</h2></section>
 
   <!-- Glossary (Goldy, 2026-12-15): every GRP term A to Z; data in glossary-data.js, filled below -->
+  <!-- Watch & Listen (Goldy, 2026-12-15): "Coaches don't read, but they'll listen to podcasts and watch videos." Data in media-data.js -->
+  <section class="wl-v bv" id="watch" aria-labelledby="h-watch">
+    <h2 id="h-watch">Watch &amp; Listen</h2>
+    <p class="lead">Talks and podcast episodes on goaltending research, for when you'd rather watch or listen than read.</p>
+    <div class="wl-feat" id="wl-feat"></div>
+    <div class="wl-k">Podcast episodes</div>
+    <ol class="wl-eps" id="wl-eps"></ol>
+    <p class="wl-more" id="wl-more"></p>
+  </section>
+
   <section class="gl-v bv" id="glossary" aria-labelledby="h-glossary">
     <h2 id="h-glossary">Glossary</h2>
     <p class="lead">Every term and acronym you'll meet across the GRP, from A to Z. Terms marked GRP are our own working definitions.</p>
@@ -499,6 +544,7 @@ main.wrap > .lid{margin-bottom:-24px}
 <script src="monthly-brief.js"></script>
 <script src="monthly-brief-view.js" defer></script>
 <script src="glossary-data.js"></script>
+<script src="media-data.js"></script>
 <script>
 /* Research Topics: cards with crease marks, and the nine-wedge summary crease (Goldy picked "Crease Arcs", 2026-11-29) */
 (function () {
@@ -652,6 +698,22 @@ main.wrap > .lid{margin-bottom:-24px}
   $("gl-gs").addEventListener("click", (e) => { const b = e.target.closest("button[data-g]"); if (!b) return; grp = b.dataset.g; $("gl-gs").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); });
   $("gl-az").addEventListener("click", (e) => { const a = e.target.closest("a[href^='#gl-']"); if (!a) return; e.preventDefault(); const t = document.getElementById(a.getAttribute("href").slice(1)); if (t) t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
   draw();
+})();
+</script>
+<script>
+/* Watch & Listen: the featured talk loads YouTube only when the reader presses play (privacy-enhanced embed). */
+(function () {
+  const M = window.GRP_MEDIA; if (!M) return;
+  const $ = (id) => document.getElementById(id), f = M.featured;
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  $("wl-feat").innerHTML = `<div class="wl-screen" id="wl-screen"><button type="button" class="wl-cover" id="wl-play" aria-label="Play the video: ${esc(f.title)}"><span class="pl"></span><span class="ct"><small>Video · ${esc(f.who)}</small>${esc(f.title)}</span></button></div>
+    <div><div class="wl-k">Featured talk</div><h3>${esc(f.title)}</h3><p>${esc(f.note)}</p><a class="yt" href="https://youtu.be/${f.youtube}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>`;
+  $("wl-play").addEventListener("click", () => {
+    $("wl-screen").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${f.youtube}?autoplay=1&rel=0" title="${esc(f.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  });
+  const wave = (s) => '<span class="wl-wave" aria-hidden="true">' + Array.from({ length: 24 }, (_, i) => `<i style="--k:${i};height:${Math.round(22 + 70 * Math.abs(Math.sin(i * 0.7 + s) * Math.cos(i * 0.23)))}%"></i>`).join("") + "</span>";
+  $("wl-eps").innerHTML = M.episodes.map(([n, t, d, topic, url], i) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer"><span class="n">${esc(n)}</span><span><b>${esc(t)}</b><span>${esc(M.podcast.name)} · Ep. ${esc(n)} · ${esc(d)} · ${esc(topic)}</span></span>${wave(i)}</a></li>`).join("");
+  $("wl-more").innerHTML = `More from ${esc(M.podcast.host)}: <a href="${M.podcast.url}" target="_blank" rel="noopener noreferrer">${esc(M.podcast.name)} ↗</a>`;
 })();
 </script>
 </body>
