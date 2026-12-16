@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.39.0 · 15 December 2026
+- **Watch & Listen:** a new Toolkit for coaches who would rather watch or listen than read. It features Rob Gray's talk on ecological dynamics and goaltending practice design, commissioned by The Goalie Guild, which plays right on the page. It also links Rob's Perception & Action podcast episodes on goaltending and practice design.
+- **Video Analysis Guide:** step 2 now shows the GRP's own RTX 3090 machine next to the card it runs on, a ZOTAC RTX 3090 Trinity OC, with the machine's specs.
+
 ## v0.38.1 · 14 December 2026
 - **Toolkits:** Coaching Toolkits is now simply Toolkits, because they're for everyone. The header photo is reframed so the camera sits clear of the title.
 - **Headers:** the photo band now reaches both edges of the screen on wide desktop monitors.
