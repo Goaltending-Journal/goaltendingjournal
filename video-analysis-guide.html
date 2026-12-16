@@ -117,6 +117,32 @@ article{position:relative;padding-left:56px}
 .arch .k{fill:var(--chalk);font:600 12px var(--f-body);text-anchor:middle}
 .arch .dk{fill:var(--chalk)}
 .arch .dk+text{fill:var(--ice)}
+/* RTX rig figure (Goldy, 2026-12-16): Goldy's own machine beside our drawing of a stock RTX 3090 */
+.rig{grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);align-items:center;gap:clamp(14px,2.4vw,24px)}
+.rig .ph{margin:0;display:grid;gap:8px}
+.rig .ph img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;border:1px solid var(--line)}
+.rig .cap-k{font:700 11px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--crease)}
+.rig .dr{display:grid;gap:8px;min-width:0}
+.rig figcaption{grid-column:1/-1}
+.gpu .bd{fill:#1c2826;stroke:#3b5d58;stroke-width:1.5}
+.gpu .fr{fill:none;stroke:#b9cbc7;stroke-width:7;stroke-linejoin:round}
+.gpu .fin{stroke:#3b5d58;stroke-width:2}
+.gpu .hs{fill:#c0d4d0}
+.gpu .br{fill:#9fb3ae}
+.gpu .port{fill:#0d1211}
+.gpu .au{fill:#c9a24a}
+.gpu .pw{fill:#0d1211;stroke:#78a09a}
+.gpu .ring{fill:#0d1211;stroke:#78a09a;stroke-width:2}
+.gpu .bl{fill:#2c403c;stroke:#4b706a;stroke-width:1}
+.gpu .hub{fill:#c0d4d0}
+.gpu .ld{stroke:var(--fog);stroke-width:1;fill:none}
+.gpu .dot{fill:var(--crease)}
+.gpu .lb{fill:var(--chalk);font:600 12.5px var(--f-body)}
+.gpu .ls{fill:var(--fog);font:12px var(--f-body)}
+.gpu .spin{transform-origin:398px 150px;animation:gspin 6s linear infinite}
+@keyframes gspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.gpu .spin{animation:none}}
+@media (max-width:640px){.rig{grid-template-columns:minmax(0,1fr)}.rig .ph img{aspect-ratio:4/3}}
 /* skeleton figure */
 .skel .bone{stroke-width:4;stroke-linecap:round}
 .skel .j{fill:var(--chalk)}
@@ -254,6 +280,39 @@ article{position:relative;padding-left:56px}
       <h3>The hardware</h3>
       <p>The model runs on the graphics card (GPU), not the main processor. The Goalie Movement &amp; Posture Tracking Blueprint this guide is based on is built around an <b>NVIDIA RTX 3090 with 24 GB of video memory</b>, enough to run the pose, puck and rink branches at the same time and to train your own puck detector, all on your desk with no cloud rental.</p>
     </div>
+    <figure class="viz rig">
+      <figure class="ph">
+        <img src="photos/vag/rtx-rig.jpg" alt="Inside Goldy's computer through the glass side panel: the RTX 3090 graphics card, memory and liquid cooler lit in blue and violet." loading="lazy" width="900" height="1207">
+        <span class="cap-k">Our machine</span>
+      </figure>
+      <div class="dr">
+        <svg class="gpu" viewBox="0 0 560 330" role="img" aria-labelledby="gpu-t">
+          <title id="gpu-t">Drawing of a stock NVIDIA RTX 3090: a long dual-slot card with a metal frame, a large cooling fan, a finned heatsink, display outputs on the bracket, a 12-pin power plug on top and the PCIe connector underneath.</title>
+          <rect class="br" x="22" y="46" width="22" height="210" rx="2"/>
+          <rect class="port" x="28" y="70" width="10" height="26" rx="2"/><rect class="port" x="28" y="104" width="10" height="26" rx="2"/><rect class="port" x="28" y="138" width="10" height="26" rx="2"/><rect class="port" x="28" y="172" width="10" height="34" rx="2"/>
+          <rect class="bd" x="44" y="62" width="460" height="176" rx="10"/>
+          <rect class="hs" x="86" y="86" width="208" height="128" rx="4" opacity=".12"/>
+          <line class="fin" x1="96" y1="92" x2="96" y2="208"/><line class="fin" x1="105" y1="92" x2="105" y2="208"/><line class="fin" x1="114" y1="92" x2="114" y2="208"/><line class="fin" x1="123" y1="92" x2="123" y2="208"/><line class="fin" x1="132" y1="92" x2="132" y2="208"/><line class="fin" x1="141" y1="92" x2="141" y2="208"/><line class="fin" x1="150" y1="92" x2="150" y2="208"/><line class="fin" x1="159" y1="92" x2="159" y2="208"/><line class="fin" x1="168" y1="92" x2="168" y2="208"/><line class="fin" x1="177" y1="92" x2="177" y2="208"/><line class="fin" x1="186" y1="92" x2="186" y2="208"/><line class="fin" x1="195" y1="92" x2="195" y2="208"/><line class="fin" x1="204" y1="92" x2="204" y2="208"/><line class="fin" x1="213" y1="92" x2="213" y2="208"/><line class="fin" x1="222" y1="92" x2="222" y2="208"/><line class="fin" x1="231" y1="92" x2="231" y2="208"/><line class="fin" x1="240" y1="92" x2="240" y2="208"/><line class="fin" x1="249" y1="92" x2="249" y2="208"/><line class="fin" x1="258" y1="92" x2="258" y2="208"/><line class="fin" x1="267" y1="92" x2="267" y2="208"/><line class="fin" x1="276" y1="92" x2="276" y2="208"/><line class="fin" x1="285" y1="92" x2="285" y2="208"/>
+          <path class="fr" d="M58 74 H490 V226 H58 Z M58 74 L300 150 L58 226 M490 74 L300 150 L490 226"/>
+          <circle class="ring" cx="398" cy="150" r="66"/>
+          <g class="spin"><path class="bl" d="M398 150 C 404 128, 420 112, 440 104 C 432 122, 418 138, 398 150Z" transform="rotate(0.0 398 150)"/><path class="bl" d="M398 150 C 404 128, 420 112, 440 104 C 432 122, 418 138, 398 150Z" transform="rotate(32.7 398 150)"/><path class="bl" d="M398 150 C 404 128, 420 112, 440 104 C 432 122, 418 138, 398 150Z" transform="rotate(65.5 398 150)"/><path class="bl" d="M398 150 C 404 128, 420 112, 440 104 C 432 122, 418 138, 398 150Z" transform="rotate(98.2 398 150)"/><path class="bl" d="M398 150 C 404 128, 420 112, 440 104 C 432 122, 418 138, 398 150Z" transform="rotate(130.9 398 150)"/><path class="bl" d="M398 150 C 404 128, 420 112, 440 104 C 432 122, 418 138, 398 150Z" transform="rotate(163.6 398 150)"/><path class="bl" d="M398 150 C 404 128, 420 112, 440 104 C 432 122, 418 138, 398 150Z" transform="rotate(196.4 398 150)"/><path class="bl" d="M398 150 C 404 128, 420 112, 440 104 C 432 122, 418 138, 398 150Z" transform="rotate(229.1 398 150)"/><path class="bl" d="M398 150 C 404 128, 420 112, 440 104 C 432 122, 418 138, 398 150Z" transform="rotate(261.8 398 150)"/><path class="bl" d="M398 150 C 404 128, 420 112, 440 104 C 432 122, 418 138, 398 150Z" transform="rotate(294.5 398 150)"/><path class="bl" d="M398 150 C 404 128, 420 112, 440 104 C 432 122, 418 138, 398 150Z" transform="rotate(327.3 398 150)"/></g>
+          <circle class="hub" cx="398" cy="150" r="14"/>
+          <rect class="pw" x="292" y="54" width="34" height="10" rx="2"/>
+          <rect class="au" x="112" y="238" width="250" height="10" rx="1"/>
+          <path class="ld" d="M309 54 V26 H340"/><circle class="dot" cx="309" cy="54" r="3"/>
+          <text class="lb" x="346" y="30">12-pin power</text>
+          <path class="ld" d="M440 104 L474 40 H488"/><circle class="dot" cx="440" cy="104" r="3"/>
+          <text class="lb" x="494" y="44" text-anchor="start">Fan</text>
+          <path class="ld" d="M33 256 V290 H60"/><circle class="dot" cx="33" cy="256" r="3"/>
+          <text class="lb" x="66" y="294">Display outputs</text>
+          <path class="ld" d="M300 248 V290 H330"/><circle class="dot" cx="300" cy="248" r="3"/>
+          <text class="lb" x="336" y="294">PCIe slot</text>
+          <text class="ls" x="44" y="322">24 GB GDDR6X memory · 10,496 CUDA cores · 350 W</text>
+        </svg>
+        <span class="cap-k">A stock RTX 3090 (drawing)</span>
+      </div>
+      <figcaption>Left: the RTX 3090 machine the GRP uses for video analysis. Right: our drawing of a stock RTX 3090. The 24 GB of video memory is what lets one card run the pose, puck and rink branches together.</figcaption>
+    </figure>
     <div class="brief hscroll">
       <table class="tbl">
         <thead><tr><th>Part</th><th>Recommended</th><th>Why</th></tr></thead>
