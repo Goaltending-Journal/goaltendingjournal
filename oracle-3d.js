@@ -155,16 +155,16 @@ function paint() {
 
 // ---------- view: free rotation, zoom, fly-to ----------
 const BASE = 0.0000667;   // radians per millisecond at rest: the Oracle family's pace (one turn in about 94 seconds)
-let HOME = 4.7, dist = 4.7, distTo = 4.7, W = 1, H = 1, idleAt = 0, fly = null, drag = null, vel = { x: 0, y: 0 };
+let liftY = 0, HOME = 4.7, dist = 4.7, distTo = 4.7, W = 1, H = 1, idleAt = 0, fly = null, drag = null, vel = { x: 0, y: 0 };
 world.quaternion.setFromEuler(new THREE.Euler(0.28, -0.6, 0));
 function size() {
-  const r = stage.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
-  renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
+  const r = cv.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
+  renderer.setSize(W, H, false); cam.aspect = W / H; if (liftY) cam.setViewOffset(W, H, 0, H * liftY, W, H); else cam.clearViewOffset(); cam.updateProjectionMatrix();
   const fit = cam.aspect < 1 ? 4.7 / Math.max(0.5, cam.aspect) * 0.8 : 4.7; if (Math.abs(distTo - HOME) < 1e-3) { distTo = dist = fit; } HOME = fit;
   const s = H / (2 * Math.tan(cam.fov * Math.PI / 360)) * renderer.getPixelRatio();
   beads.material.uniforms.uScale.value = s; lights.material.uniforms.uScale.value = s;
 }
-new ResizeObserver(size).observe(stage);
+new ResizeObserver(size).observe(cv);
 const turn = (ax, ay) => { const q = new THREE.Quaternion(); q.setFromAxisAngle(V(0, 1, 0), ax); world.quaternion.premultiply(q); q.setFromAxisAngle(V(1, 0, 0), ay); world.quaternion.premultiply(q); };
 function flyTo(dirLocal, zoom) {
   const now = world.quaternion.clone(), d = dirLocal.clone().normalize().applyQuaternion(now);
@@ -176,17 +176,18 @@ function flyTo(dirLocal, zoom) {
 const api = {
   ev, studies, people, REG, KEYS, TOPICS, span: [Y0, Y1],
   colour: (k) => "#" + colour[KI[k]].getHexString(),
-  select(s, fly = true) { S.sel = s; paint(); if (s && fly) flyTo(s.dir, Math.min(distTo, HOME * 0.5)); ev.dispatchEvent(new CustomEvent("select", { detail: s })); },
-  topic(k, fly = true) { S.hotTopic = S.hotTopic === k ? null : k; paint(); if (S.hotTopic && fly) flyTo(REG[KI[k]].c, HOME * 0.6); ev.dispatchEvent(new CustomEvent("topic", { detail: S.hotTopic })); },
+  select(s, fly = true) { S.sel = s; paint(); if (s && fly) flyTo(s.dir, Math.min(distTo, HOME * 0.62)); ev.dispatchEvent(new CustomEvent("select", { detail: s })); },
+  topic(k, fly = true) { S.hotTopic = S.hotTopic === k ? null : k; paint(); if (S.hotTopic && fly) flyTo(REG[KI[k]].c, HOME * 0.72); ev.dispatchEvent(new CustomEvent("topic", { detail: S.hotTopic })); },
   years(a, b) { S.yr = [a, b]; paint(); },
   search(q) { S.q = q.trim(); paint(); return studies.filter(visible); },
+  lift(f) { liftY = f; size(); },
   zoom(f) { distTo = clamp(distTo * f, 1.55, 7.5); idleAt = performance.now() + 6000; },
   reset() { S.sel = null; S.hotTopic = null; S.q = ""; S.yr = [Y0, Y1]; distTo = HOME; paint(); ev.dispatchEvent(new CustomEvent("select", { detail: null })); ev.dispatchEvent(new CustomEvent("topic", { detail: null })); },
   step(n) { const list = studies.filter(visible); if (!list.length) return; const i = S.sel ? list.indexOf(S.sel) : -1; api.select(list[(i + n + list.length) % list.length]); },
   get state() { return S; },
   // screen positions for the HUD
   screen(v) { const p = v.clone().applyQuaternion(world.quaternion); const facing = p.clone().normalize().dot(V(0, 0, 1).sub(V(0, 0, 0))) ; p.project(cam); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, facing: v.clone().normalize().applyQuaternion(world.quaternion).z }; },
-  globe() { const ang = Math.asin(1 / dist), r = Math.tan(ang) / Math.tan(cam.fov * Math.PI / 360) * H / 2; return { x: W / 2, y: H / 2, r, dist }; },
+  globe() { const ang = Math.asin(1 / dist), r = Math.tan(ang) / Math.tan(cam.fov * Math.PI / 360) * H / 2; return { x: W / 2, y: H / 2 - H * liftY, r, dist }; },
   heading() { const f = V(0, 0, 1).applyQuaternion(world.quaternion.clone().invert()); return { lat: Math.asin(clamp(f.y, -1, 1)) * 180 / Math.PI, lon: Math.atan2(f.x, f.z) * 180 / Math.PI }; },
 };
 window.GRP_ORACLE3D = api;
