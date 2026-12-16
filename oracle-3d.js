@@ -41,6 +41,29 @@ REG.forEach((R) => {
   pp.forEach((p, j) => { p.pos = capP(R.c, R.t1, R.t2, R.r * 1.08 * Math.sqrt((j + 0.6) / pp.length), j * 2.399963 + 1.3).multiplyScalar(1.004); });
 });
 
+// Semantic layout (oracle-3d-layout.js, built on Goldy's RTX 3090 by tools/build_oracle_layout.py): a local text model read each
+// study's abstract (or title and journal) and placed similar studies near each other. Where it is loaded it replaces the topic
+// regions above; each topic's region becomes wherever its studies landed, and every study keeps its five closest matches (near).
+const LAY = window.GRP_ORACLE3D_LAYOUT, byId = Object.fromEntries(studies.map((s) => [String(s.id), s]));
+const SEM = !!(LAY && LAY.dirs);
+if (SEM) {
+  studies.forEach((s) => { const d = LAY.dirs[String(s.id)]; if (d) { s.dir = V(d[0], d[1], d[2]).normalize(); s.pos = s.dir.clone().multiplyScalar(s.h); } });
+  studies.forEach((s) => { s.near = ((LAY.near || {})[String(s.id)] || []).map((i) => byId[String(i)]).filter(Boolean); });
+  REG.forEach((R) => {
+    const mine = studies.filter((s) => s.tp[0] === R.k); if (!mine.length) return;
+    const c = mine.reduce((v, s) => v.add(s.dir), V(0, 0, 0)).normalize(); R.c = c; [R.t1, R.t2] = basis(c);
+    const d = mine.map((s) => s.dir.distanceTo(c)).sort((a, b) => a - b); R.r = Math.max(0.12, d[Math.floor(d.length * 0.7)] || 0.2);
+  });
+  // researchers sit among their own studies
+  const tkey = (t) => t.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 60), sIdx = {};
+  REC.forEach((r) => { const s = byId[String(r.i)]; if (!s) return; if (r.doi) sIdx[r.doi.toLowerCase()] = s; sIdx[tkey(r.t)] = s; });
+  NETWORK.people.forEach((np, i) => {
+    const p = people[i], mine = (np.home || []).map((h) => sIdx[String(h).toLowerCase()] || sIdx[h]).filter(Boolean);
+    const base = mine.length ? mine.reduce((v, s) => v.add(s.dir), V(0, 0, 0)).normalize() : REG[KI[p.k]].c;
+    const [t1, t2] = basis(base); p.pos = capP(base, t1, t2, 0.03 + 0.04 * ((i * 0.618) % 1), i * 2.399963).multiplyScalar(1.004);
+  });
+}
+
 // ---------- scene ----------
 const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
@@ -116,7 +139,8 @@ function arcPts(a, b, lift, n = 40) {
 }
 const stemSegs = studies.map((s) => ({ s, p: [s.dir.x * 1.001, s.dir.y * 1.001, s.dir.z * 1.001, s.pos.x, s.pos.y, s.pos.z] }));
 const arcSegs = [];
-studies.forEach((s) => s.tp.slice(1).forEach((k) => { const R = REG[KI[k]]; const tgt = capP(R.c, R.t1, R.t2, R.r * 0.5, s.id * 1.7).multiplyScalar(1.01); arcSegs.push({ s, k, p: arcPts(s.pos, tgt, 0.07) }); }));
+if (SEM) { const seen = new Set(); studies.forEach((s) => s.near.forEach((t) => { const key = [s.id, t.id].sort((x, y) => x - y).join("-"); if (seen.has(key)) return; seen.add(key); arcSegs.push({ s, t, k: s.tp[0], p: arcPts(s.pos, t.pos, 0.05, 28) }); })); }
+else studies.forEach((s) => s.tp.slice(1).forEach((k) => { const R = REG[KI[k]]; const tgt = capP(R.c, R.t1, R.t2, R.r * 0.5, s.id * 1.7).multiplyScalar(1.01); arcSegs.push({ s, k, p: arcPts(s.pos, tgt, 0.07) }); }));
 const pAt = Object.fromEntries(people.map((p) => [p.id, p]));
 const tieSegs = NETWORK.links.map(([a, b]) => [pAt[a], pAt[b]]).filter(([a, b]) => a && b && a.pos && b.pos).map(([a, b]) => ({ a, b, p: arcPts(a.pos, b.pos, 0.06, 24) }));
 const stems = lineSet(stemSegs, 0.5), arcs = lineSet(arcSegs, 0.42), ties = lineSet(tieSegs, 0.16);
@@ -131,14 +155,15 @@ function visible(s) {
 }
 function paint() {
   readTheme();
+  const focus = S.sel || S.hover;
   glassMat.uniforms.uCol.value = jade; glassMat.uniforms.uBody.value = dark ? 0.025 : 0.06;
   [beads, lights].forEach((p) => { p.material.blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending; });
   [stems, arcs, ties].forEach((l) => { l.material.blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending; });
-  REG.forEach((R) => { rimMat[R.i].color = colour[R.i]; rimMat[R.i].opacity = S.hotTopic === R.k ? 0.7 : 0.22; });
+  REG.forEach((R) => { rimMat[R.i].color = colour[R.i]; rimMat[R.i].opacity = S.hotTopic === R.k ? 0.7 : SEM ? 0 : 0.22; });
   const bc = beads.geometry.attributes.aCol.array, ba = beads.geometry.attributes.aAlpha.array, bs = beads.geometry.attributes.aSize.array;
   studies.forEach((s, i) => {
     const c = colour[KI[s.tp[0]]], on = visible(s), me = S.sel === s || S.hover === s;
-    bc.set([c.r, c.g, c.b], i * 3); ba[i] = on ? 1 : 0.09; bs[i] = me ? 0.17 : 0.085;
+    const rel = SEM && focus && focus.near && focus.near.includes(s); bc.set([c.r, c.g, c.b], i * 3); ba[i] = on || rel ? 1 : 0.09; bs[i] = me ? 0.17 : rel ? 0.12 : 0.085;
   });
   const lc = lights.geometry.attributes.aCol.array, la = lights.geometry.attributes.aAlpha.array;
   people.forEach((p, i) => { const c = colour[KI[p.k]]; lc.set([c.r, c.g, c.b], i * 3); la[i] = S.hotTopic && S.hotTopic !== p.k ? 0.12 : 0.55; });
@@ -148,7 +173,10 @@ function paint() {
     line.geometry.attributes.color.needsUpdate = true;
   };
   fill(stems, stemSegs, (g) => colour[KI[g.s.tp[0]]], (g) => visible(g.s) ? (S.sel === g.s ? 1 : 0.55) : 0.05);
-  fill(arcs, arcSegs, (g) => colour[KI[g.k]], (g) => visible(g.s) ? (S.sel === g.s || S.hover === g.s ? 1.6 : S.hotTopic ? 0.6 : 0.22) : 0.03);
+  fill(arcs, arcSegs, (g) => colour[KI[g.k]], (g) => {
+    if (SEM) { const mine = focus && (g.s === focus || g.t === focus); return mine ? 1.8 : focus ? 0.04 : (visible(g.s) && visible(g.t) ? 0.11 : 0.02); }
+    return visible(g.s) ? (S.sel === g.s || S.hover === g.s ? 1.6 : S.hotTopic ? 0.6 : 0.22) : 0.03;
+  });
   fill(ties, tieSegs, (g) => colour[KI[g.a.k]], (g) => S.hotTopic && S.hotTopic !== g.a.k ? 0.15 : 0.7);
   ["aCol", "aAlpha", "aSize"].forEach((k) => { beads.geometry.attributes[k].needsUpdate = true; lights.geometry.attributes[k].needsUpdate = true; });
 }
@@ -185,6 +213,7 @@ const api = {
   reset() { S.sel = null; S.hotTopic = null; S.q = ""; S.yr = [Y0, Y1]; distTo = HOME; paint(); ev.dispatchEvent(new CustomEvent("select", { detail: null })); ev.dispatchEvent(new CustomEvent("topic", { detail: null })); },
   step(n) { const list = studies.filter(visible); if (!list.length) return; const i = S.sel ? list.indexOf(S.sel) : -1; api.select(list[(i + n + list.length) % list.length]); },
   get state() { return S; },
+  semantic: SEM, layout: LAY || null,
   isOn: (s) => visible(s),
   // screen positions for the HUD
   screen(v) { const p = v.clone().applyQuaternion(world.quaternion); const facing = p.clone().normalize().dot(V(0, 0, 1).sub(V(0, 0, 0))) ; p.project(cam); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, facing: v.clone().normalize().applyQuaternion(world.quaternion).z }; },
