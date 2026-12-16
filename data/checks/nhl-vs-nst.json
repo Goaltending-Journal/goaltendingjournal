@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "season": "2026-27",
- "nhlAsOf": "2026-12-15",
- "nstAsOf": "2026-12-15",
+ "nhlAsOf": "2026-12-16",
+ "nstAsOf": "2026-12-16",
  "goalies": 81,
- "matched": 41,
+ "matched": 46,
  "minor": [
   {
    "name": "Alex Nedeljkovic",
@@ -91,20 +91,6 @@
    }
   },
   {
-   "name": "Colten Ellis",
-   "team": "BUF",
-   "nhl": {
-    "gp": 12,
-    "sa": 281,
-    "ga": 35
-   },
-   "nst": {
-    "gp": 12,
-    "sa": 279,
-    "ga": 35
-   }
-  },
-  {
    "name": "Daniil Tarasov",
    "team": "DET",
    "nhl": {
@@ -130,6 +116,20 @@
     "gp": 15,
     "sa": 392,
     "ga": 48
+   }
+  },
+  {
+   "name": "Dennis Hildeby",
+   "team": "TBL",
+   "nhl": {
+    "gp": 9,
+    "sa": 211,
+    "ga": 28
+   },
+   "nst": {
+    "gp": 9,
+    "sa": 210,
+    "ga": 28
    }
   },
   {
@@ -178,14 +178,14 @@
    "name": "Ilya Sorokin",
    "team": "NYI",
    "nhl": {
-    "gp": 22,
-    "sa": 636,
-    "ga": 53
+    "gp": 23,
+    "sa": 665,
+    "ga": 55
    },
    "nst": {
-    "gp": 22,
-    "sa": 634,
-    "ga": 53
+    "gp": 23,
+    "sa": 663,
+    "ga": 55
    }
   },
   {
@@ -203,20 +203,6 @@
    }
   },
   {
-   "name": "Jakub Dobes",
-   "team": "MTL",
-   "nhl": {
-    "gp": 14,
-    "sa": 343,
-    "ga": 44
-   },
-   "nst": {
-    "gp": 14,
-    "sa": 342,
-    "ga": 44
-   }
-  },
-  {
    "name": "Jet Greaves",
    "team": "CBJ",
    "nhl": {
@@ -228,6 +214,20 @@
     "gp": 17,
     "sa": 444,
     "ga": 49
+   }
+  },
+  {
+   "name": "Joel Hofer",
+   "team": "STL",
+   "nhl": {
+    "gp": 25,
+    "sa": 734,
+    "ga": 60
+   },
+   "nst": {
+    "gp": 25,
+    "sa": 733,
+    "ga": 60
    }
   },
   {
@@ -301,6 +301,20 @@
    }
   },
   {
+   "name": "Juuse Saros",
+   "team": "NSH",
+   "nhl": {
+    "gp": 26,
+    "sa": 739,
+    "ga": 69
+   },
+   "nst": {
+    "gp": 26,
+    "sa": 740,
+    "ga": 69
+   }
+  },
+  {
    "name": "Linus Ullmark",
    "team": "OTT",
    "nhl": {
@@ -318,14 +332,14 @@
    "name": "Logan Thompson",
    "team": "WSH",
    "nhl": {
-    "gp": 23,
-    "sa": 562,
-    "ga": 63
+    "gp": 24,
+    "sa": 586,
+    "ga": 64
    },
    "nst": {
-    "gp": 23,
-    "sa": 563,
-    "ga": 63
+    "gp": 24,
+    "sa": 587,
+    "ga": 64
    }
   },
   {
@@ -347,7 +361,7 @@
    "team": "CAR",
    "nhl": {
     "gp": 20,
-    "sa": 401,
+    "sa": 402,
     "ga": 35
    },
    "nst": {
@@ -357,17 +371,31 @@
    }
   },
   {
+   "name": "Samuel Ersson",
+   "team": "OTT",
+   "nhl": {
+    "gp": 14,
+    "sa": 327,
+    "ga": 39
+   },
+   "nst": {
+    "gp": 14,
+    "sa": 325,
+    "ga": 39
+   }
+  },
+  {
    "name": "Sebastian Cossa",
    "team": "UTA",
    "nhl": {
-    "gp": 13,
-    "sa": 311,
-    "ga": 41
+    "gp": 14,
+    "sa": 338,
+    "ga": 44
    },
    "nst": {
-    "gp": 13,
-    "sa": 309,
-    "ga": 41
+    "gp": 14,
+    "sa": 336,
+    "ga": 44
    }
   },
   {
@@ -399,6 +427,20 @@
    }
   },
   {
+   "name": "Stuart Skinner",
+   "team": "WPG",
+   "nhl": {
+    "gp": 23,
+    "sa": 624,
+    "ga": 68
+   },
+   "nst": {
+    "gp": 23,
+    "sa": 623,
+    "ga": 68
+   }
+  },
+  {
    "name": "Tristan Jarry",
    "team": "EDM",
    "nhl": {
@@ -415,54 +457,26 @@
  ],
  "flagged": [
   {
-   "name": "Anthony Stolarz",
-   "team": "TOR",
-   "nhl": {
-    "gp": 16,
-    "sa": 462,
-    "ga": 43
-   },
-   "nst": {
-    "gp": 17,
-    "sa": 506,
-    "ga": 46
-   }
-  },
-  {
    "name": "Cam Talbot",
    "team": "CBJ",
    "nhl": {
     "gp": 18,
-    "sa": 462,
+    "sa": 463,
     "ga": 47
    },
    "nst": {
     "gp": 18,
-    "sa": 459,
+    "sa": 460,
     "ga": 47
-   }
-  },
-  {
-   "name": "Dustin Wolf",
-   "team": "CGY",
-   "nhl": {
-    "gp": 19,
-    "sa": 520,
-    "ga": 63
-   },
-   "nst": {
-    "gp": 20,
-    "sa": 550,
-    "ga": 67
    }
   },
   {
    "name": "Jesper Wallstedt",
    "team": "MIN",
    "nhl": {
-    "gp": 29,
-    "sa": 743,
-    "ga": 66
+    "gp": 30,
+    "sa": 757,
+    "ga": 68
    },
    "nst": {
     "gp": 30,
@@ -471,101 +485,17 @@
    }
   },
   {
-   "name": "Joel Hofer",
-   "team": "STL",
-   "nhl": {
-    "gp": 24,
-    "sa": 701,
-    "ga": 59
-   },
-   "nst": {
-    "gp": 25,
-    "sa": 733,
-    "ga": 60
-   }
-  },
-  {
-   "name": "Justus Annunen",
-   "team": "NSH",
-   "nhl": {
-    "gp": 9,
-    "sa": 224,
-    "ga": 29
-   },
-   "nst": {
-    "gp": 10,
-    "sa": 228,
-    "ga": 30
-   }
-  },
-  {
-   "name": "Juuse Saros",
-   "team": "NSH",
-   "nhl": {
-    "gp": 25,
-    "sa": 712,
-    "ga": 62
-   },
-   "nst": {
-    "gp": 26,
-    "sa": 740,
-    "ga": 69
-   }
-  },
-  {
    "name": "Philipp Grubauer",
    "team": "SEA",
    "nhl": {
-    "gp": 16,
-    "sa": 400,
-    "ga": 42
+    "gp": 17,
+    "sa": 433,
+    "ga": 44
    },
    "nst": {
     "gp": 17,
     "sa": 430,
     "ga": 44
-   }
-  },
-  {
-   "name": "Samuel Ersson",
-   "team": "OTT",
-   "nhl": {
-    "gp": 14,
-    "sa": 327,
-    "ga": 39
-   },
-   "nst": {
-    "gp": 14,
-    "sa": 324,
-    "ga": 39
-   }
-  },
-  {
-   "name": "Stuart Skinner",
-   "team": "WPG",
-   "nhl": {
-    "gp": 22,
-    "sa": 589,
-    "ga": 67
-   },
-   "nst": {
-    "gp": 23,
-    "sa": 622,
-    "ga": 68
-   }
-  },
-  {
-   "name": "Ukko-Pekka Luukkonen",
-   "team": "BUF",
-   "nhl": {
-    "gp": 19,
-    "sa": 487,
-    "ga": 56
-   },
-   "nst": {
-    "gp": 20,
-    "sa": 517,
-    "ga": 59
    }
   }
  ]
