@@ -472,5 +472,5 @@ let nstRz; addEventListener("resize",()=>{ clearTimeout(nstRz); nstRz=setTimeout
     if(!nstRows().some(r=>r.key===nst.id)) nst.id="";
   }catch(err){ nst.failed=true; }
   renderNst();
-  dispatchEvent(new Event("grj-nst"));   // nhl-oracle.js draws its globe from the same rows
+  dispatchEvent(new Event("grj-nst"));   // other views listen for this; the Goalie Oracle reads oracle-hud-data.js
 })();

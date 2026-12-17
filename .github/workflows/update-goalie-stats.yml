@@ -66,11 +66,15 @@ jobs:
         continue-on-error: true
         run: python3 build_goalie_types.py
 
+      - name: Build the Goalie Oracle HUD data
+        continue-on-error: true
+        run: python3 build_oracle_hud.py
+
       - name: Commit if anything changed
         run: |
           git config user.name "goalie-stats-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in goalies-data.js goalies-uncertainty-data.js data/nst goal-map-data.js data/goal-map impact-data.js data/impact goalie-types-data.js data/checks panes/index.html data/panes; do
+          for f in goalies-data.js goalies-uncertainty-data.js data/nst goal-map-data.js data/goal-map impact-data.js data/impact goalie-types-data.js data/checks panes/index.html data/panes oracle-hud-data.js data/oracle; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then
