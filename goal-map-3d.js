@@ -1,6 +1,9 @@
 /* 3D view of the Scoring Heat Map on goalies.html, drawn with three.js (loaded from jsDelivr when the 3D view is shown).
    Same data and filters as the flat map: each hexagon becomes a column whose height follows its goals (or shots),
-   and each goal is a puck resting on top of the column it was shot from. Drag to orbit, scroll or pinch to zoom.
+   and each goal is a thin pin standing on top of the column it was shot from, in its Broadcast Steel shot-type colour
+   (Goldy 2026-12-16: sharper than the old glowing orbs). One free view: drag to orbit, scroll or pinch to zoom. Click a pin
+   to lock on: a reticle marks it and a broadcast lower third names the shooter, like the Master Oracle's HUD; a score bug
+   shows the goalie and situation.
    Units are feet, in the flat map's coordinates: x across the ice (0-85), y down from the end boards,
    goal line at y=11, blue line at y=75. In 3D, X = x - 42.5, Z = y - 40, Y is up. */
 import * as THREE from "three";
@@ -10,7 +13,7 @@ const CX = 42.5, CZ = 40;                       // map point that sits at the sc
 const P = (x, y, h = 0) => new THREE.Vector3(x - CX, h, y - CZ);
 const NET = P(42.5, 10);                        // centre of the goal mouth
 const MAX_H = 12;                               // tallest column, in feet
-const ORB_R = 0.5;                              // each goal is a glowing orb in its shot type colour, like the homepage sphere
+const PIN_H = 1.8, PIN_R = 0.045, HEAD_R = 0.2;   // each goal is a pin: a needle with a small round head
 export const VIEWS = [
   ["point", "From the point", P(42.5, 92, 26), P(42.5, 34, 0)],
   ["over", "Overhead", P(42.5, 38.5, 112), P(42.5, 38, 0)],
@@ -34,7 +37,7 @@ const onIce = (x, y) => x >= 0 && x <= 85 && y >= 0 && y <= 75 &&
 const arc = (cx, cy, r, a0, a1, n = 48) => [...Array(n + 1)].map((_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
 
 export function create(host, api) {
-  const cs = () => getComputedStyle(document.documentElement);
+  const cs = () => getComputedStyle(host); // host inherits the page tokens plus the heat map's --gs-* palette
   const tok = (n) => cs().getPropertyValue(n).trim();
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
@@ -85,7 +88,7 @@ export function create(host, api) {
   }
 
   // Data layers: one InstancedMesh for the hex columns and one for the pucks.
-  let cols = null, pucks = null, halos = null, cells = [], goals = [];
+  let cols = null, pucks = null, halos = null, cells = [], goals = [], pinAt = [], locked = -1;
   const tmp = new THREE.Object3D(), col = new THREE.Color();
   function update(c, opts) {
     if (cols) { scene.remove(cols); cols.geometry.dispose(); cols.material.dispose(); cols = null; }
@@ -108,40 +111,71 @@ export function create(host, api) {
     });
     cols.count = cells.length; cols.instanceMatrix.needsUpdate = true; if (cols.instanceColor) cols.instanceColor.needsUpdate = true;
     scene.add(cols);
-    goals = opts.dots ? c.shots.filter((s) => s[3] && s[1] >= 25) : [];
+    goals = opts.dots ? c.shots.filter((s) => s[3] && s[1] >= 25) : []; pinAt = [];
     if (goals.length) {
-      const pg = new THREE.SphereGeometry(ORB_R, 18, 12); pg.translate(0, ORB_R, 0);
-      pucks = new THREE.InstancedMesh(pg, new THREE.MeshBasicMaterial({ color: 0xffffff }), goals.length);
-      // a soft, additive halo around each orb gives the glow
-      const hg = new THREE.SphereGeometry(ORB_R * 1.8, 14, 10); hg.translate(0, ORB_R, 0);
-      halos = new THREE.InstancedMesh(hg, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false }), goals.length);
-      halos.raycast = () => {};
+      const sg = new THREE.CylinderGeometry(PIN_R, PIN_R, PIN_H, 6); sg.translate(0, PIN_H / 2, 0);
+      const hg = new THREE.SphereGeometry(HEAD_R, 14, 10); hg.translate(0, PIN_H, 0);
+      pucks = new THREE.InstancedMesh(hg, new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.1 }), goals.length);
+      halos = new THREE.InstancedMesh(sg, new THREE.MeshStandardMaterial({ roughness: 0.5 }), goals.length);   // the needles
       const oc = new THREE.Color(), cache = new Map();
       const colourOf = (s) => { const k = api.goalTok ? api.goalTok(s) : "--chalk"; if (!cache.has(k)) cache.set(k, new THREE.Color(tok(k) || tok("--chalk"))); return cache.get(k); };
-      const stack = new Map();   // pucks from the same spot stack up instead of overlapping
+      pinAt = [];
       goals.forEach((s, i) => {
-        const k = api.binKey(s, c.r), h = (top.get(k) || 0) + 0.02, x = api.mapX(s), y = api.mapY(s);
-        const sk = Math.round(x) + "," + Math.round(y), n = stack.get(sk) || 0; stack.set(sk, n + 1);
-        tmp.position.copy(P(x, y, h + n * (ORB_R * 2 + 0.06))); tmp.scale.set(1, 1, 1); tmp.updateMatrix();
-        pucks.setMatrixAt(i, tmp.matrix); halos.setMatrixAt(i, tmp.matrix);
+        const k = api.binKey(s, c.r), h = (top.get(k) || 0) + 0.02;
+        // NHL locations are whole feet: spread each pin a little so goals from one spot stand side by side
+        const j1 = ((i * 9301 + 49297) % 233280) / 233280 - 0.5, j2 = ((i * 4096 + 150889) % 714025) / 714025 - 0.5;
+        const x = api.mapX(s) + j1 * 0.9, y = api.mapY(s) + j2 * 0.9;
+        tmp.position.copy(P(x, y, h)); tmp.scale.set(1, 1, 1); tmp.updateMatrix();
+        pucks.setMatrixAt(i, tmp.matrix); halos.setMatrixAt(i, tmp.matrix); pinAt.push(P(x, y, h + PIN_H));
         oc.copy(colourOf(s)); pucks.setColorAt(i, oc); halos.setColorAt(i, oc);
       });
       pucks.instanceMatrix.needsUpdate = true; halos.instanceMatrix.needsUpdate = true;
       pucks.instanceColor.needsUpdate = true; halos.instanceColor.needsUpdate = true;
       scene.add(pucks); scene.add(halos);
     }
-    renderer.domElement.setAttribute("aria-label", `3D ${opts.view === "goals" ? "goals" : opts.view === "shots" ? "shots" : "save %"} map: ${cells.length} spots, ${goals.length} goals shown as orbs. Drag to turn, scroll to zoom.`);
+    lock(null); bugEl.innerHTML = api.bug ? `<span>GRP</span>${api.bug().map((t) => `<span>${esc(t)}</span>`).join("")}<span>${goals.length} goals</span>` : "";
+    renderer.domElement.setAttribute("aria-label", `3D ${opts.view === "goals" ? "goals" : opts.view === "shots" ? "shots" : "save %"} map: ${cells.length} spots, ${goals.length} goals shown as pins. Drag to turn, scroll to zoom, click a pin for who scored.`);
     dirty = true;
   }
 
-  // Hover: pucks first (who scored), then columns (goals on shots).
+  // Broadcast HUD over the canvas: score bug, lock-on reticle and lower third (same look as the Goalie Oracle and Master Oracle)
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  host.classList.add("gm3d-host");
+  const bugEl = document.createElement("div"), retEl = document.createElement("div"), ltEl = document.createElement("div");
+  bugEl.className = "gm3d-bug"; retEl.className = "gm3d-ret"; ltEl.className = "gm3d-lt"; ltEl.setAttribute("aria-live", "polite");
+  host.append(bugEl, retEl, ltEl);
+  function lock(i) {
+    locked = i == null ? -1 : i; dirty = true;
+    if (locked < 0) { ltEl.classList.remove("on"); retEl.classList.remove("on"); return; }
+    const s = goals[locked], g = api.goalInfo(s), c = tok(api.goalTok(s)) || tok("--chalk");
+    ltEl.style.setProperty("--c", c);
+    ltEl.innerHTML = `<div><span class="ty">${esc(g.type)}</span><span class="nm"><b>${esc(g.who)}</b><span>${esc(g.line)}</span></span></div>`;
+    ltEl.classList.add("on"); retEl.classList.remove("on"); void retEl.offsetWidth; retEl.classList.add("on");
+  }
+  const pv = new THREE.Vector3();
+  function placeRet() {
+    if (locked < 0 || !pinAt[locked]) return;
+    pv.copy(pinAt[locked]).project(camera);
+    retEl.style.left = ((pv.x + 1) / 2 * renderer.domElement.clientWidth) + "px"; retEl.style.top = ((1 - pv.y) / 2 * renderer.domElement.clientHeight) + "px";
+  }
+  let down = null;
+  renderer.domElement.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener("pointerup", (e) => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) { down = null; return; } down = null;
+    const r = renderer.domElement.getBoundingClientRect();
+    ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
+    const hit = [pucks, halos].filter(Boolean).flatMap((m) => ray.intersectObject(m)).sort((a, b) => a.distance - b.distance)[0];
+    lock(hit ? hit.instanceId : null);
+  });
+
+  // Hover: pins first (who scored), then columns (goals on shots).
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
   renderer.domElement.addEventListener("pointermove", (e) => {
     if (e.buttons) { api.hideTip(); return; }
     const r = renderer.domElement.getBoundingClientRect();
     ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ptr, camera);
-    const hp = pucks && ray.intersectObject(pucks)[0];
+    const hp = [pucks, halos].filter(Boolean).flatMap((m) => ray.intersectObject(m)).sort((a, b) => a.distance - b.distance)[0];
     if (hp) return api.puckTip(e, goals[hp.instanceId]);
     const hc = cols && ray.intersectObject(cols)[0];
     if (hc) return api.cellTip(e, cells[hc.instanceId]);
@@ -170,7 +204,7 @@ export function create(host, api) {
       dirty = true;
     }
     controls.update();
-    if (dirty) { renderer.render(scene, camera); dirty = false; }
+    if (dirty) { renderer.render(scene, camera); placeRet(); dirty = false; }
   }
   function size() {
     const w = Math.max(240, host.clientWidth), h = Math.round(Math.min(w * 0.82, innerHeight * 0.72));
@@ -184,6 +218,6 @@ export function create(host, api) {
   return {
     update, view,
     theme() { buildRink(); dirty = true; },
-    destroy() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); controls.dispose(); renderer.dispose(); renderer.domElement.remove(); },
+    destroy() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); controls.dispose(); renderer.dispose(); renderer.domElement.remove(); bugEl.remove(); retEl.remove(); ltEl.remove(); host.classList.remove("gm3d-host"); },
   };
 }
