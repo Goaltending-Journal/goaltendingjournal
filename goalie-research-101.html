@@ -369,7 +369,28 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
       <p class="tip"><b>A DOI is not a quality stamp.</b> A DOI is only a permanent link. Movies, and even a fake article, have been given one.</p>
 
       <h3>How is research done?</h3>
-      <p>Every study runs the same loop: ask, design, collect, analyse, review and publish. The answer then feeds the next question. Designs come in two families (Ranganathan &amp; Aggarwal 2018). In <b>observational</b> studies, researchers only watch and measure. In <b>experimental</b> studies, they change something and compare. Reviews then bring many studies together. Most goalie research so far is observational, and many studies test only 8 to 14 goalies.</p>
+      <p>Every study runs the same loop, and the last step feeds the next question. Tap a step.</p>
+    </div>
+
+    <!-- The research loop (Goldy, 2026-12-17: back in Lesson 1); r101-viz.js -->
+    <div class="viz cycle" id="cycle">
+      <svg viewBox="-20 0 360 320" id="cycle-svg" role="group" aria-label="The six steps of a study, in a loop"></svg>
+      <div class="cycle-read" id="cycle-read" aria-live="polite"></div>
+    </div>
+
+    <div class="brief">
+      <p>Designs come in two families (Ranganathan &amp; Aggarwal 2018). In <b>observational</b> studies, researchers only watch and measure. In <b>experimental</b> studies, they change something and compare. Reviews then bring many studies together. Pick a design to watch how it works.</p>
+    </div>
+
+    <!-- Study design lab (back in Lesson 1); r101-viz.js -->
+    <div class="viz lab" id="lab">
+      <div class="lab-tabs" role="tablist" aria-label="Study designs" id="lab-tabs"></div>
+      <svg viewBox="0 0 520 230" id="lab-svg" role="img" aria-labelledby="lab-read"></svg>
+      <div class="lab-foot"><p class="lab-read" id="lab-read" aria-live="polite"></p><button type="button" class="play" id="lab-play">↻ Replay</button></div>
+    </div>
+
+    <div class="brief">
+      <p>Most goalie research so far is observational, and many studies test only 8 to 14 goalies.</p>
       <h3>Not all evidence is equally strong</h3>
       <p>Study designs are often drawn as a pyramid: the higher the design, the lower its risk of bias. A well-run study can move up a level and a flawed one can move down (Murad et al. 2016). <b>GRADE</b> then asks how sure we are, from high to very low certainty. The GRP grades sit on top of it. <b>Strong</b> means several good goalie studies agree. <b>Emerging</b> means one or a few small goalie studies. <b>Borrowed</b> means the finding comes from another sport or position. A coaching idea the study didn't test is labelled an <b>Application</b>, never a finding.</p>
       <h3>Two habits when you read</h3>
@@ -427,9 +448,22 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
   <section class="lesson" id="l3" aria-labelledby="h-l3">
     <figure class="lband"><img src="photos/r101/lesson-l3.jpg" alt="A goalie's eyes behind the cage of a white mask" width="1800" height="450" loading="lazy" decoding="async">
       <figcaption><h2 id="h-l3">Lesson 3: Acronyms</h2></figcaption></figure>
-    <div class="brief"><p>Sports science papers lean on short forms. These are the ones you'll meet most often. To drill them, use the flashcards in <a href="#l6">Lesson 6</a>.</p></div>
+    <div class="brief"><p>Sports science papers lean on short forms. These are the ones you'll meet most often. Flip each card, then mark it "Got it" or "Still learning".</p></div>
 
-    <dl class="aclist" id="ac-list"></dl>
+    <div class="viz deck" id="deck">
+      <div class="chips" id="chips" role="group" aria-label="Filter by group"></div>
+      <div class="deck-main">
+        <button type="button" class="nav" id="d-prev" aria-label="Previous card">←</button>
+        <button type="button" class="card" id="card" aria-label="Flip card"><span class="face front"><small id="c-grp"></small><b id="c-ac"></b><em>Tap to flip</em></span><span class="face back"><b id="c-st"></b><span id="c-mn"></span></span></button>
+        <button type="button" class="nav" id="d-next" aria-label="Next card">→</button>
+      </div>
+      <div class="deck-foot">
+        <span id="d-pos"></span>
+        <div class="know"><button type="button" id="k-no">Still learning</button><button type="button" id="k-yes">Got it</button></div>
+        <span class="mini"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" class="mt"/><circle cx="18" cy="18" r="14" class="ma" id="k-arc" transform="rotate(-90 18 18)"/></svg><span id="k-txt">0 known</span></span>
+      </div>
+      <details class="all-ac"><summary>See all acronyms as a list</summary><dl id="ac-list"></dl></details>
+    </div>
     <div class="brief">
       <p><b>Journal names you'll see in GRP Briefs:</b> AJSM (<i>American Journal of Sports Medicine</i>), BJSM (<i>British Journal of Sports Medicine</i>), IJSPP (<i>International Journal of Sports Physiology and Performance</i>), JSCR (<i>Journal of Strength and Conditioning Research</i>), JOSPT (<i>Journal of Orthopaedic &amp; Sports Physical Therapy</i>) and MSSE (<i>Medicine &amp; Science in Sports &amp; Exercise</i>).</p>
     </div>
@@ -494,25 +528,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
   <section class="lesson" id="l6" aria-labelledby="h-l6">
     <figure class="lband"><img src="photos/r101/lesson-l6.jpg" alt="A phone on a tripod films a goalie drill" width="1800" height="450" loading="lazy" decoding="async">
       <figcaption><h2 id="h-l6">Lesson 6: Learning Tools</h2></figcaption></figure>
-    <div class="brief"><p>Hands-on versions of the ideas in Lessons 1 to 3. Pick a tool.</p></div>
+    <div class="brief"><p>Hands-on versions of the ideas in Lesson 1. Pick a tool.</p></div>
     <div class="tools">
-      <div class="tool-tabs" role="tablist" aria-label="Learning tools"><button type="button" role="tab" id="tab-t-loop" aria-controls="t-loop" aria-selected="true">Loop</button><button type="button" role="tab" id="tab-t-lab" aria-controls="t-lab" aria-selected="false">Designs</button><button type="button" role="tab" id="tab-t-sort" aria-controls="t-sort" aria-selected="false">Evidence or not?</button><button type="button" role="tab" id="tab-t-pyr" aria-controls="t-pyr" aria-selected="false">Pyramid</button><button type="button" role="tab" id="tab-t-per" aria-controls="t-per" aria-selected="false">Per what?</button><button type="button" role="tab" id="tab-t-venn" aria-controls="t-venn" aria-selected="false">Three parts</button><button type="button" role="tab" id="tab-t-deck" aria-controls="t-deck" aria-selected="false">Acronyms</button></div>
-      <div class="tool" role="tabpanel" id="t-loop" aria-labelledby="tab-t-loop">
-        <p class="tool-sub">Follow a study around its six steps.</p>
-        <div class="viz cycle" id="cycle">
-      <svg viewBox="-20 0 360 320" id="cycle-svg" role="group" aria-label="The six steps of a study, in a loop"></svg>
-      <div class="cycle-read" id="cycle-read" aria-live="polite"></div>
-    </div>
-      </div>
-      <div class="tool" role="tabpanel" id="t-lab" aria-labelledby="tab-t-lab" hidden>
-        <p class="tool-sub">Pick a design and watch how it works.</p>
-        <div class="viz lab" id="lab">
-      <div class="lab-tabs" role="tablist" aria-label="Study designs" id="lab-tabs"></div>
-      <svg viewBox="0 0 520 230" id="lab-svg" role="img" aria-labelledby="lab-read"></svg>
-      <div class="lab-foot"><p class="lab-read" id="lab-read" aria-live="polite"></p><button type="button" class="play" id="lab-play">↻ Replay</button></div>
-    </div>
-      </div>
-      <div class="tool" role="tabpanel" id="t-sort" aria-labelledby="tab-t-sort" hidden>
+      <div class="tool-tabs" role="tablist" aria-label="Learning tools"><button type="button" role="tab" id="tab-t-sort" aria-controls="t-sort" aria-selected="true">Evidence or not?</button><button type="button" role="tab" id="tab-t-pyr" aria-controls="t-pyr" aria-selected="false">Pyramid</button><button type="button" role="tab" id="tab-t-per" aria-controls="t-per" aria-selected="false">Per what?</button><button type="button" role="tab" id="tab-t-venn" aria-controls="t-venn" aria-selected="false">Three parts</button></div>
+      <div class="tool" role="tabpanel" id="t-sort" aria-labelledby="tab-t-sort">
         
         <div class="viz sorter" id="sorter">
       <div class="viz-top"><span class="score" id="sort-score">0 of 9</span></div>
@@ -560,22 +579,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
       </svg>
       <figcaption id="venn-cap">The decision you make sits where all three overlap.</figcaption>
     </figure>
-      </div>
-      <div class="tool" role="tabpanel" id="t-deck" aria-labelledby="tab-t-deck" hidden>
-        <p class="tool-sub">Flip each card, then mark it "Got it" or "Still learning".</p>
-        <div class="viz deck" id="deck">
-      <div class="chips" id="chips" role="group" aria-label="Filter by group"></div>
-      <div class="deck-main">
-        <button type="button" class="nav" id="d-prev" aria-label="Previous card">←</button>
-        <button type="button" class="card" id="card" aria-label="Flip card"><span class="face front"><small id="c-grp"></small><b id="c-ac"></b><em>Tap to flip</em></span><span class="face back"><b id="c-st"></b><span id="c-mn"></span></span></button>
-        <button type="button" class="nav" id="d-next" aria-label="Next card">→</button>
-      </div>
-      <div class="deck-foot">
-        <span id="d-pos"></span>
-        <div class="know"><button type="button" id="k-no">Still learning</button><button type="button" id="k-yes">Got it</button></div>
-        <span class="mini"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" class="mt"/><circle cx="18" cy="18" r="14" class="ma" id="k-arc" transform="rotate(-90 18 18)"/></svg><span id="k-txt">0 known</span></span>
-      </div>
-    </div>
       </div>
     </div>
   </section>
