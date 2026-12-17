@@ -282,6 +282,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
 .res-col a span{font-size:13px;color:var(--fog);line-height:1.45}
 .site-foot{max-width:1040px;margin:40px auto 0;border-top:1px solid var(--line);padding-top:24px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 @media (max-width:640px){.lessons{top:52px}}
+.aclist{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:0;max-width:820px;font-size:15px}
+.aclist dt{font-weight:700;color:var(--fg)}.aclist dd{margin:0;color:var(--fog)}
+.tools{display:grid;gap:14px;max-width:820px}
+.tool-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line)}
+.tool-tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 14px;font:600 13.5px var(--f-body);color:var(--fog);cursor:pointer}
+.tool-tabs button:hover{color:var(--fg)}
+.tool-tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--crease)}
+.tool{display:grid;gap:12px}.tool[hidden]{display:none}
+.tool-sub{margin:0;color:var(--fog);font-size:15px}
+.lband h2{max-width:none}
 </style>
 <link rel="stylesheet" href="brand.css">
 </head>
@@ -304,9 +314,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
 </header>
 <main class="wrap" id="main">
   <header class="intro">
-    <div class="eyebrow"><span class="found">Learning module</span>Start here · 5 lessons · About 30 min</div>
+    <div class="eyebrow"><span class="found">Learning module</span>Start here · 5 lessons + learning tools · About 30 min</div>
     <h1>Research 101</h1>
-    <p class="question">This Toolkit is a simple introduction to sports science and research, along with a breakdown of what "evidence-based" truly means. Let's dive into a world that is colorful, complex, and valuable for goalie coaches of all levels.</p>
+    <p class="question">A five-part introduction to sports science and research, including common terms, real-world examples, and foundational studies in ice hockey goaltending.</p>
   </header>
 
 
@@ -319,125 +329,55 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
       <li><a href="#l3" data-l="3"><b>3</b><span>Acronyms</span></a></li>
       <li><a href="#l4" data-l="4"><b>4</b><span>Foundational studies</span></a></li>
       <li><a href="#l5" data-l="5"><b>5</b><span>Where to start</span></a></li>
+      <li><a href="#l6" data-l="6" class="tools-link"><b>6</b><span>Learning tools</span></a></li>
     </ol>
     <span class="ls-count" id="ls-count">0 of 5 done</span>
   </nav>
 
   <article>
 
-  <!-- Lesson 1 -->
+  <!-- Lesson 1 (Goldy, 2026-12-17: one clean read; the hands-on tools live in Lesson 6) -->
   <section class="lesson" id="l1" aria-labelledby="h-l1">
     <figure class="lband"><img src="photos/r101/lesson-l1.jpg" alt="A coach points the way for a young goalie at a Goalie Guild camp" width="1800" height="450">
-      <figcaption><span class="lnum">Lesson 1</span><h2 id="h-l1">The basics: research, science and evidence</h2></figcaption></figure>
+      <figcaption><h2 id="h-l1">Lesson 1: The Basics</h2></figcaption></figure>
     <div class="brief">
-      <p>New to all of this? Start here. We'll go from the very basics to goalie research, one step at a time.</p>
-      <h3>What is sports research?</h3>
+      <p>New to the world of evidence-based sports research? Start here. We'll go from the very basics to high-level goalie research, one step at a time.</p>
+      <h3>What is Sports Research?</h3>
       <p><b>Sports research</b> is a careful, step-by-step way of answering a clear question about sport. Does this drill carry over to games? What predicts injury? How do the best goalies track the puck? Instead of relying on one coach's opinion, researchers collect information in a planned way so that others can check it (Bishop 2008).</p>
-      <h3>What is sports science?</h3>
-      <p><b>Sports science</b> is the use of science to understand and improve sport performance and athlete health. It isn't one subject. It draws on several fields (The Physiological Society; Australian Senate 2013). Tap one to see what it studies.</p>
+      <h3>What is Sports Science?</h3>
+      <p>If sports research is how sports science learns new things, then you can define <b>sports science</b> as the whole body of knowledge that research builds. It is the use of science to understand and improve sport performance and athlete health. It draws on several fields, which you can explore below.</p>
     </div>
 
-    <!-- Fields of sports science (Goldy, 2026-12-10: visuals to break up the text): six fields orbit the core; r101-viz.js -->
+    <!-- Fields of sports science: six fields orbit the core; r101-viz.js -->
     <div class="viz fields" id="fields">
       <svg viewBox="0 0 360 300" id="fields-svg" role="group" aria-label="The fields of sports science, orbiting one core"></svg>
       <div class="fields-read" id="fields-read" aria-live="polite"></div>
     </div>
 
     <div class="brief">
-      <p>Sports research is how sports science learns new things. Sports science is the whole body of knowledge that research builds.</p>
-      <h3>How is sports research conducted?</h3>
-      <p>Every study runs the same loop, and the last step feeds the next question.</p>
-    </div>
-
-    <!-- The research loop: six steps on a ring, a puck carries the work around it; r101-viz.js -->
-    <div class="viz cycle" id="cycle">
-      <svg viewBox="-20 0 360 320" id="cycle-svg" role="group" aria-label="The six steps of a study, in a loop"></svg>
-      <div class="cycle-read" id="cycle-read" aria-live="polite"></div>
-    </div>
-    <div class="brief">
-      <p>Designs come in two families (Ranganathan &amp; Aggarwal 2018). In <b>observational</b> studies, researchers only watch and measure. In <b>experimental</b> studies, researchers change something and compare. Reviews then bring many studies together. Pick a design to watch how it works.</p>
-    </div>
-
-    <!-- Study design lab: dots act out each design; r101-viz.js -->
-    <div class="viz lab" id="lab">
-      <div class="lab-tabs" role="tablist" aria-label="Study designs" id="lab-tabs"></div>
-      <svg viewBox="0 0 520 230" id="lab-svg" role="img" aria-labelledby="lab-read"></svg>
-      <div class="lab-foot"><p class="lab-read" id="lab-read" aria-live="polite"></p><button type="button" class="play" id="lab-play">↻ Replay</button></div>
-    </div>
-
-    <div class="brief">
-      <p>You'll see these designs again in the evidence pyramid below.</p>
-      <p>For goalies, most of this work so far is observational, and many studies test only 8 to 14 goalies. That's why the rest of this toolkit teaches you how to judge what you read.</p>
-      <p class="more">Want a little more? Precision Sport Science, a youth training company, has a free plain-language page on <a href="https://precisionsportscience.com/101s/#033c8f39-520d-7" target="_blank" rel="noopener noreferrer">what sport science is</a>, plus short pieces on <a href="https://precisionsportscience.com/101s/#f81842d4-6c06-4" target="_blank" rel="noopener noreferrer">using data in training</a> and <a href="https://precisionsportscience.com/101s/#6cf63120-d04d-8" target="_blank" rel="noopener noreferrer">early vs late specialization</a>. These are learning resources, not evidence.</p>
-      <h3>From research to evidence</h3>
-      <p><b>Evidence-based coaching</b> doesn't mean "do what the study says". The idea comes from medicine, where it was first defined as using the best current research together with your own expertise (Sackett et al. 1996). Strength and conditioning coaches use the same three parts. For a goalie coach, that means research, your eye, and the goalie in front of you.</p>
-    </div>
-
-    <figure class="viz venn" aria-labelledby="venn-cap">
-      <svg viewBox="0 0 360 250" role="img" aria-label="Three overlapping circles: best research, your coaching eye, and this goalie. Good decisions sit where all three overlap.">
-        <circle class="v1" cx="130" cy="95" r="78"/><circle class="v2" cx="230" cy="95" r="78"/><circle class="v3" cx="180" cy="170" r="78"/>
-        <text x="100" y="78" class="vt">Best</text><text x="100" y="96" class="vt">research</text>
-        <text x="262" y="78" class="vt">Your</text><text x="262" y="96" class="vt">coaching eye</text>
-        <text x="180" y="212" class="vt">This goalie</text>
-        <circle cx="180" cy="122" r="5" class="vdot"/>
-      </svg>
-      <figcaption id="venn-cap">The decision you make sits where all three overlap.</figcaption>
-    </figure>
-
-    <div class="brief">
-      <h3>Three checks that make research "evidence"</h3>
+      <h3>What makes research "evidence-based"?</h3>
+      <p>The term comes from medicine. Sackett and colleagues defined evidence-based medicine as "the conscientious, explicit, and judicious use of current best evidence in making decisions about the care of individual patients" (Sackett et al. 1996). In plain words, being evidence-based means your decisions start from the best research available, not from habit or one expert's opinion, and you then weigh that research with your own expertise and the person in front of you.</p>
+      <p>A single study only counts as evidence when it passes three checks:</p>
       <ol class="checks">
         <li><b>Outsiders checked it before it was published.</b> In peer review, an editor screens the paper, then usually sends it to at least two independent experts.</li>
-        <li><b>You can see how it was done.</b> Good papers report their methods so others can check them and repeat them.</li>
+        <li><b>It reports real data, openly.</b> Good papers show their methods and results so others can check them and repeat them.</li>
         <li><b>The design fits the question.</b> Ask who was studied, how many, compared with what, and for how long.</li>
       </ol>
+      <h3>Evidence-based goaltending</h3>
+      <p>For ice hockey goaltending, evidence is research that passes those checks <i>and</i> studies goalies. That line drives the Oracles. The Evidence Oracle holds only peer-reviewed goalie studies and examined graduate theses. Research from other sports stays in the Coaching Oracle, labelled General Sports, and is never called goaltending evidence.</p>
+      <p>So when a method is called "evidence-based", the fair questions are: which goalie study, how many goalies, and how strong is it? For a goalie coach, being evidence-based means using that research together with your own eye and the goalie in front of you.</p>
       <p class="tip"><b>A DOI is not a quality stamp.</b> A DOI is only a permanent link. Movies, and even a fake article, have been given one.</p>
-    </div>
 
-    <div class="viz sorter" id="sorter">
-      <div class="viz-top"><h3>Try it: where does it go?</h3><span class="score" id="sort-score">0 of 9</span></div>
-      <p class="viz-sub">The GRP's line (Standards 2.1 to 2.5). Pick a bin for each source.</p>
-      <div class="sort-card" id="sort-card" aria-live="polite"></div>
-      <div class="sort-btns" id="sort-btns">
-        <button type="button" data-b="E">Evidence</button>
-        <button type="button" data-b="G">Gray area</button>
-        <button type="button" data-b="N">Not evidence</button>
-      </div>
-      <div class="bins" aria-hidden="true">
-        <div class="bin" data-b="E"><b>Evidence</b><ul></ul></div>
-        <div class="bin" data-b="G"><b>Gray area</b><ul></ul></div>
-        <div class="bin" data-b="N"><b>Not evidence</b><ul></ul></div>
-      </div>
-    </div>
-
-    <div class="brief">
+      <h3>How is research done?</h3>
+      <p>Every study runs the same loop: ask, design, collect, analyse, review and publish. The answer then feeds the next question. Designs come in two families (Ranganathan &amp; Aggarwal 2018). In <b>observational</b> studies, researchers only watch and measure. In <b>experimental</b> studies, they change something and compare. Reviews then bring many studies together. Most goalie research so far is observational, and many studies test only 8 to 14 goalies.</p>
       <h3>Not all evidence is equally strong</h3>
-      <p>Study designs are often drawn as a pyramid: the higher the design, the lower its risk of bias. The newer version draws wavy lines between the levels, because a well-run study can move up and a flawed one can move down (Murad et al. 2016). Tap a level.</p>
-    </div>
-    <div class="viz pyr">
-      <svg viewBox="0 0 400 260" id="pyr" role="group" aria-label="The evidence pyramid"></svg>
-      <div class="pyr-read" id="pyr-read" aria-live="polite"></div>
-    </div>
-    <div class="brief">
-      <p><b>GRADE</b> asks a different question: how sure are we? It rates a body of evidence as high, moderate, low or very low certainty. The GRP grades sit on top of it. <b>Strong</b> means several good goalie studies agree. <b>Emerging</b> means one or a few small goalie studies. <b>Borrowed</b> means the finding comes from another sport or position. A coaching idea the study didn't test is labelled an <b>Application</b>, never a finding.</p>
-    </div>
-
-    <div class="viz per" id="per">
-      <div class="viz-top"><h3>Always ask: per what?</h3>
-        <div class="seg" role="group" aria-label="Count injuries"><button type="button" data-u="game" aria-pressed="true">Per game</button><button type="button" data-u="hour" aria-pressed="false">Per hour played</button></div></div>
-      <p class="viz-sub" id="per-sub">Hip joint injuries in the NHL, 2006 to 2010, per 1,000 game appearances.</p>
-      <div class="hscroll"><svg viewBox="0 0 520 170" id="per-svg" role="img" aria-labelledby="per-sub per-note"></svg></div>
-      <p class="per-note" id="per-note"></p>
-      <p class="src">Epstein, McHugh, Yorio &amp; Neri 2013, <i>Am J Sports Med</i>. All-position study that reports goalies separately.</p>
-    </div>
-    <div class="brief">
-      <p>Goalies play the whole game; skaters play shifts. Same injuries, different "out of how many". Per game, per hour, per 1,000 exposures and per season can't be swapped for one another, which is why two injury studies that count in different units can't be compared directly.</p>
-      <h3>"Significant" doesn't mean "big"</h3>
+      <p>Study designs are often drawn as a pyramid: the higher the design, the lower its risk of bias. A well-run study can move up a level and a flawed one can move down (Murad et al. 2016). <b>GRADE</b> then asks how sure we are, from high to very low certainty. The GRP grades sit on top of it. <b>Strong</b> means several good goalie studies agree. <b>Emerging</b> means one or a few small goalie studies. <b>Borrowed</b> means the finding comes from another sport or position. A coaching idea the study didn't test is labelled an <b>Application</b>, never a finding.</p>
+      <h3>Two habits when you read</h3>
       <ul class="checks plain">
-        <li>A p-value doesn't tell you how big or how important a result is.</li>
-        <li>Look for the <b>effect size</b> (how big the difference is) and the <b>confidence interval</b> (the range where the true value likely sits).</li>
-        <li>Small samples are a real problem, not a detail. Many goalie studies test 8 to 14 goalies.</li>
+        <li><b>Ask "per what?"</b> Goalies play the whole game and skaters play shifts, so per game, per hour and per 1,000 exposures can't be swapped for one another.</li>
+        <li><b>"Significant" doesn't mean "big".</b> A p-value doesn't tell you how big a result is. Look for the <b>effect size</b> and the <b>confidence interval</b>.</li>
       </ul>
+      <p><a class="go" href="#l6">Try each idea hands-on in Lesson 6: Learning Tools →</a></p>
     </div>
     <button type="button" class="done" data-l="1"><i></i><span>Mark lesson 1 done</span></button>
   </section>
@@ -445,7 +385,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
   <!-- Lesson 2 -->
   <section class="lesson" id="l2" aria-labelledby="h-l2">
     <figure class="lband"><img src="photos/r101/lesson-l2.jpg" alt="Coaches gather around goalies on one knee during a camp session" width="1800" height="450" loading="lazy" decoding="async">
-      <figcaption><span class="lnum">Lesson 2</span><h2 id="h-l2">Thesis vs journal article</h2></figcaption></figure>
+      <figcaption><h2 id="h-l2">Lesson 2: Thesis vs Article</h2></figcaption></figure>
     <div class="brief"><p>Both are checked by experts. The difference is who checks, how, and for what purpose. Press play to walk both paths.</p></div>
 
     <div class="viz paths" id="paths">
@@ -486,23 +426,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
   <!-- Lesson 3 -->
   <section class="lesson" id="l3" aria-labelledby="h-l3">
     <figure class="lband"><img src="photos/r101/lesson-l3.jpg" alt="A goalie's eyes behind the cage of a white mask" width="1800" height="450" loading="lazy" decoding="async">
-      <figcaption><span class="lnum">Lesson 3</span><h2 id="h-l3">Acronyms, decoded</h2></figcaption></figure>
-    <div class="brief"><p>Sports science papers lean on short forms. These are the ones you'll meet most often. Flip each card, then mark it "Got it" or "Still learning".</p></div>
+      <figcaption><h2 id="h-l3">Lesson 3: Acronyms</h2></figcaption></figure>
+    <div class="brief"><p>Sports science papers lean on short forms. These are the ones you'll meet most often. To drill them, use the flashcards in <a href="#l6">Lesson 6</a>.</p></div>
 
-    <div class="viz deck" id="deck">
-      <div class="chips" id="chips" role="group" aria-label="Filter by group"></div>
-      <div class="deck-main">
-        <button type="button" class="nav" id="d-prev" aria-label="Previous card">←</button>
-        <button type="button" class="card" id="card" aria-label="Flip card"><span class="face front"><small id="c-grp"></small><b id="c-ac"></b><em>Tap to flip</em></span><span class="face back"><b id="c-st"></b><span id="c-mn"></span></span></button>
-        <button type="button" class="nav" id="d-next" aria-label="Next card">→</button>
-      </div>
-      <div class="deck-foot">
-        <span id="d-pos"></span>
-        <div class="know"><button type="button" id="k-no">Still learning</button><button type="button" id="k-yes">Got it</button></div>
-        <span class="mini"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" class="mt"/><circle cx="18" cy="18" r="14" class="ma" id="k-arc" transform="rotate(-90 18 18)"/></svg><span id="k-txt">0 known</span></span>
-      </div>
-      <details class="all-ac"><summary>See all acronyms as a list</summary><dl id="ac-list"></dl></details>
-    </div>
+    <dl class="aclist" id="ac-list"></dl>
     <div class="brief">
       <p><b>Journal names you'll see in GRP Briefs:</b> AJSM (<i>American Journal of Sports Medicine</i>), BJSM (<i>British Journal of Sports Medicine</i>), IJSPP (<i>International Journal of Sports Physiology and Performance</i>), JSCR (<i>Journal of Strength and Conditioning Research</i>), JOSPT (<i>Journal of Orthopaedic &amp; Sports Physical Therapy</i>) and MSSE (<i>Medicine &amp; Science in Sports &amp; Exercise</i>).</p>
     </div>
@@ -512,7 +439,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
   <!-- Lesson 4 -->
   <section class="lesson" id="l4" aria-labelledby="h-l4">
     <figure class="lband"><img src="photos/r101/lesson-l4.jpg" alt="A puck flies toward a goalie in the butterfly in front of the net" width="1800" height="450" loading="lazy" decoding="async">
-      <figcaption><span class="lnum">Lesson 4</span><h2 id="h-l4">Nine foundational studies</h2></figcaption></figure>
+      <figcaption><h2 id="h-l4">Lesson 4: Foundational Studies</h2></figcaption></figure>
     <div class="brief"><p>Each GRP research topic has one Foundational Study: the place to start reading. The bar is set by Panchuk &amp; Vickers 2006: first of its kind, widely cited, and about goalies only. All nine are goalie studies, and all nine are in the Evidence Oracle.</p></div>
 
     <div class="viz nchart" id="nchart">
@@ -536,13 +463,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
   <!-- Lesson 5 -->
   <section class="lesson" id="l5" aria-labelledby="h-l5">
     <figure class="lband"><img src="photos/r101/lesson-l5.jpg" alt="Goalies warm up across the ice at a Goalie Guild camp" width="1800" height="450" loading="lazy" decoding="async">
-      <figcaption><span class="lnum">Lesson 5</span><h2 id="h-l5">Where to start reading</h2></figcaption></figure>
+      <figcaption><h2 id="h-l5">Lesson 5: Where to Start</h2></figcaption></figure>
     <div class="brief"><p>These are learning resources, not evidence. All are free unless noted.</p></div>
     <div class="res">
       <div class="res-col"><h3>Start here</h3>
         <a href="https://www.cochrane.org/learn/courses-and-resources/evidence-essentials" target="_blank" rel="noopener"><b>Cochrane Evidence Essentials</b><span>Six short modules, about 4 hours, for non-specialists. Free account needed.</span></a>
         <a href="https://doi.org/10.1136/bmj.315.7103.305" target="_blank" rel="noopener"><b>Greenhalgh, "How to read a paper"</b><span>The classic BMJ series, free in PubMed Central. Start with "Assessing the methodological quality".</span></a>
         <a href="https://pure.amsterdamumc.nl/ws/files/158379104/Seven-sins-when-interpreting-statistics-in-sports-injury-science.pdf" target="_blank" rel="noopener"><b>Seven sins in sports injury statistics</b><span>Short and sports-specific (Nielsen et al., BJSM). Free accepted manuscript.</span></a>
+        <a href="https://precisionsportscience.com/101s/#033c8f39-520d-7" target="_blank" rel="noopener noreferrer"><b>Precision Sport Science 101s</b><span>Plain-language pages on what sport science is, using data in training, and early vs late specialization.</span></a>
         <a href="https://www.ncbi.nlm.nih.gov/books/NBK66204/" target="_blank" rel="noopener"><b>Testing Treatments</b><span>A free, plain-language book on how to tell a fair test from an unfair one.</span></a>
       </div>
       <div class="res-col"><h3>Tools for reading a paper</h3>
@@ -560,6 +488,96 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
       <p class="tip"><b>Goalie search tip.</b> Pair "ice hockey" with goaltender*, goalie* or goalkeeper*, because Nordic authors often write "goalkeeper". Many goalie studies are graduate theses, so search university repositories too.</p>
     </div>
     <button type="button" class="done" data-l="5"><i></i><span>Mark lesson 5 done</span></button>
+  </section>
+
+  <!-- Lesson 6: Learning Tools (Goldy, 2026-12-17): every hands-on visualizer in one place, one at a time -->
+  <section class="lesson" id="l6" aria-labelledby="h-l6">
+    <figure class="lband"><img src="photos/r101/lesson-l6.jpg" alt="A phone on a tripod films a goalie drill" width="1800" height="450" loading="lazy" decoding="async">
+      <figcaption><h2 id="h-l6">Lesson 6: Learning Tools</h2></figcaption></figure>
+    <div class="brief"><p>Hands-on versions of the ideas in Lessons 1 to 3. Pick a tool.</p></div>
+    <div class="tools">
+      <div class="tool-tabs" role="tablist" aria-label="Learning tools"><button type="button" role="tab" id="tab-t-loop" aria-controls="t-loop" aria-selected="true">Loop</button><button type="button" role="tab" id="tab-t-lab" aria-controls="t-lab" aria-selected="false">Designs</button><button type="button" role="tab" id="tab-t-sort" aria-controls="t-sort" aria-selected="false">Evidence or not?</button><button type="button" role="tab" id="tab-t-pyr" aria-controls="t-pyr" aria-selected="false">Pyramid</button><button type="button" role="tab" id="tab-t-per" aria-controls="t-per" aria-selected="false">Per what?</button><button type="button" role="tab" id="tab-t-venn" aria-controls="t-venn" aria-selected="false">Three parts</button><button type="button" role="tab" id="tab-t-deck" aria-controls="t-deck" aria-selected="false">Acronyms</button></div>
+      <div class="tool" role="tabpanel" id="t-loop" aria-labelledby="tab-t-loop">
+        <p class="tool-sub">Follow a study around its six steps.</p>
+        <div class="viz cycle" id="cycle">
+      <svg viewBox="-20 0 360 320" id="cycle-svg" role="group" aria-label="The six steps of a study, in a loop"></svg>
+      <div class="cycle-read" id="cycle-read" aria-live="polite"></div>
+    </div>
+      </div>
+      <div class="tool" role="tabpanel" id="t-lab" aria-labelledby="tab-t-lab" hidden>
+        <p class="tool-sub">Pick a design and watch how it works.</p>
+        <div class="viz lab" id="lab">
+      <div class="lab-tabs" role="tablist" aria-label="Study designs" id="lab-tabs"></div>
+      <svg viewBox="0 0 520 230" id="lab-svg" role="img" aria-labelledby="lab-read"></svg>
+      <div class="lab-foot"><p class="lab-read" id="lab-read" aria-live="polite"></p><button type="button" class="play" id="lab-play">↻ Replay</button></div>
+    </div>
+      </div>
+      <div class="tool" role="tabpanel" id="t-sort" aria-labelledby="tab-t-sort" hidden>
+        
+        <div class="viz sorter" id="sorter">
+      <div class="viz-top"><span class="score" id="sort-score">0 of 9</span></div>
+      <p class="viz-sub">The GRP's line (Standards 2.1 to 2.5). Pick a bin for each source.</p>
+      <div class="sort-card" id="sort-card" aria-live="polite"></div>
+      <div class="sort-btns" id="sort-btns">
+        <button type="button" data-b="E">Evidence</button>
+        <button type="button" data-b="G">Gray area</button>
+        <button type="button" data-b="N">Not evidence</button>
+      </div>
+      <div class="bins" aria-hidden="true">
+        <div class="bin" data-b="E"><b>Evidence</b><ul></ul></div>
+        <div class="bin" data-b="G"><b>Gray area</b><ul></ul></div>
+        <div class="bin" data-b="N"><b>Not evidence</b><ul></ul></div>
+      </div>
+    </div>
+      </div>
+      <div class="tool" role="tabpanel" id="t-pyr" aria-labelledby="tab-t-pyr" hidden>
+        <p class="tool-sub">Tap a level to see what sits there.</p>
+        <div class="viz pyr">
+      <svg viewBox="0 0 400 260" id="pyr" role="group" aria-label="The evidence pyramid"></svg>
+      <div class="pyr-read" id="pyr-read" aria-live="polite"></div>
+    </div>
+      </div>
+      <div class="tool" role="tabpanel" id="t-per" aria-labelledby="tab-t-per" hidden>
+        
+        <div class="viz per" id="per">
+      <div class="viz-top">
+        <div class="seg" role="group" aria-label="Count injuries"><button type="button" data-u="game" aria-pressed="true">Per game</button><button type="button" data-u="hour" aria-pressed="false">Per hour played</button></div></div>
+      <p class="viz-sub" id="per-sub">Hip joint injuries in the NHL, 2006 to 2010, per 1,000 game appearances.</p>
+      <div class="hscroll"><svg viewBox="0 0 520 170" id="per-svg" role="img" aria-labelledby="per-sub per-note"></svg></div>
+      <p class="per-note" id="per-note"></p>
+      <p class="src">Epstein, McHugh, Yorio &amp; Neri 2013, <i>Am J Sports Med</i>. All-position study that reports goalies separately.</p>
+    </div>
+      </div>
+      <div class="tool" role="tabpanel" id="t-venn" aria-labelledby="tab-t-venn" hidden>
+        <p class="tool-sub">Good coaching decisions sit where all three overlap.</p>
+        <figure class="viz venn" aria-labelledby="venn-cap">
+      <svg viewBox="0 0 360 250" role="img" aria-label="Three overlapping circles: best research, your coaching eye, and this goalie. Good decisions sit where all three overlap.">
+        <circle class="v1" cx="130" cy="95" r="78"/><circle class="v2" cx="230" cy="95" r="78"/><circle class="v3" cx="180" cy="170" r="78"/>
+        <text x="100" y="78" class="vt">Best</text><text x="100" y="96" class="vt">research</text>
+        <text x="262" y="78" class="vt">Your</text><text x="262" y="96" class="vt">coaching eye</text>
+        <text x="180" y="212" class="vt">This goalie</text>
+        <circle cx="180" cy="122" r="5" class="vdot"/>
+      </svg>
+      <figcaption id="venn-cap">The decision you make sits where all three overlap.</figcaption>
+    </figure>
+      </div>
+      <div class="tool" role="tabpanel" id="t-deck" aria-labelledby="tab-t-deck" hidden>
+        <p class="tool-sub">Flip each card, then mark it "Got it" or "Still learning".</p>
+        <div class="viz deck" id="deck">
+      <div class="chips" id="chips" role="group" aria-label="Filter by group"></div>
+      <div class="deck-main">
+        <button type="button" class="nav" id="d-prev" aria-label="Previous card">←</button>
+        <button type="button" class="card" id="card" aria-label="Flip card"><span class="face front"><small id="c-grp"></small><b id="c-ac"></b><em>Tap to flip</em></span><span class="face back"><b id="c-st"></b><span id="c-mn"></span></span></button>
+        <button type="button" class="nav" id="d-next" aria-label="Next card">→</button>
+      </div>
+      <div class="deck-foot">
+        <span id="d-pos"></span>
+        <div class="know"><button type="button" id="k-no">Still learning</button><button type="button" id="k-yes">Got it</button></div>
+        <span class="mini"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" class="mt"/><circle cx="18" cy="18" r="14" class="ma" id="k-arc" transform="rotate(-90 18 18)"/></svg><span id="k-txt">0 known</span></span>
+      </div>
+    </div>
+      </div>
+    </div>
   </section>
 
   <section class="brief" id="src" aria-labelledby="h-src">
@@ -779,6 +797,13 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
     const name = f.by.split(/[ ,&]/)[0] + " " + f.by.match(/\d{4}/)[0];
     svg.appendChild(svgEl("text", { x, y: ly, "text-anchor": x > 560 ? "end" : x < 90 ? "start" : "middle" }, name + " · " + f.num));
   });
+})();
+
+// Lesson 6: learning tools, one at a time
+(function () {
+  const tabs = [...document.querySelectorAll(".tool-tabs [role=tab]")];
+  const pick = (t) => tabs.forEach((b) => { const on = b === t; b.setAttribute("aria-selected", on); document.getElementById(b.getAttribute("aria-controls")).hidden = !on; });
+  tabs.forEach((b) => b.addEventListener("click", () => pick(b)));
 })();
 </script>
 </body>
