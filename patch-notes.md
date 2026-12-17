@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.41.0 · 16 December 2026
+- **Key Topics & Gaps:** every topic tile now shows two studies on a small timeline, its Foundational Study and its Latest Study, and a "Why it matters" button opens a short summary of the topic. Each topic's Open Gaps now fold into its own tile, so the separate Open Gaps list is gone. Reading both studies paints the topic's crease (saved progress starts fresh).
+
 ## v0.40.1 · 16 December 2026
 - **Knowledge Base:** the Journals tab now has a section for subscription journals that have published goalie studies, with links to each study, and a short guide to finding free papers. Sports Medicine and Health Science joins the open-access list, and Arthroscopy, Sports Medicine, and Rehabilitation now shows its new publisher, Wiley.
 
