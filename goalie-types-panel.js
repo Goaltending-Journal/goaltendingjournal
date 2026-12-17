@@ -23,7 +23,7 @@
   $("#tyNote").innerHTML = `As of ${esc(D.asOf)} · Data: <a href="https://www.naturalstattrick.com">Natural Stat Trick</a>`;
   $("#tyGrid").innerHTML = types.map((t) => {
     const gs = members(t), g = gs[0];
-    return `<li class="ty-card" data-k="${t.key}" tabindex="-1"><div class="ty-art">${draw(t.key, colours(g), "", { size: SIZE, topY: top(t.key), label: `${t.name}, drawn as an X-ray skeleton` })}</div>
+    return `<li class="ty-card" data-k="${t.key}" tabindex="-1" title="${esc(t.trait)}"><div class="ty-art">${draw(t.key, colours(g), "", { size: SIZE, topY: top(t.key), label: `${t.name}, drawn as an X-ray skeleton` })}</div>
       <div class="ty-txt"><h3>${esc(t.name)}</h3><p>${esc(t.trait)}</p>
       ${g ? `<div class="ty-row"><button type="button" class="ty-lead" data-id="${g.id ?? ""}"${byId.has(g.id) ? "" : " disabled"} title="${esc(g.name)}">${esc(g.name)}</button>${gs.length > 1 ? `<button type="button" class="ty-more" data-k="${t.key}" aria-label="All ${gs.length} ${esc(t.name)} goalies">+${gs.length - 1}</button>` : ""}</div>`
         : `<p>None yet</p>`}</div></li>`;

@@ -439,7 +439,7 @@ function nstSelect(key){ nst.id = nst.id===key ? "" : key; store.set("nst:goalie
   if(e.target.closest("#dzHide")){ nst.hidden = nst.hidden.includes("dmap") ? nst.hidden.filter(k=>k!=="dmap") : [...nst.hidden,"dmap"]; store.set("nst:hidden",nst.hidden); renderNst(); return; }
   const th=e.target.closest("#nstTbl th"); if(th){ const k=th.dataset.k; nst.sort = nst.sort.k===k ? {k,dir:-nst.sort.dir} : {k,dir:(NST_COLS.find(c=>c.k===k).l?1:-1)}; nstTable(); return; }
   // Picking a goalie in Advanced stats opens their danger zones (their own view on the rail)
-  const r=e.target.closest("[data-nk]"); if(r){ const wasOn=nst.id===r.dataset.nk; nstSelect(r.dataset.nk); if(!r.closest("#dzSec") && !wasOn && window.grjShowView) window.grjShowView("dzSec"); }
+  const r=e.target.closest("[data-nk]"); if(r){ const wasOn=nst.id===r.dataset.nk; nstSelect(r.dataset.nk); if(!r.closest("#dzSec") && !wasOn && window.grjShowView){ window.grjShowView("dzSec"); $("#dzSec").scrollIntoView({block:"start"}); } }
 }));
 $("#nstMetric").addEventListener("change",e=>{ nst.metric=e.target.value; store.set("nst:metric",nst.metric); renderNst(); });
 $("#nstMin").addEventListener("input",e=>{ nst.min=+e.target.value; store.set("nst:min",nst.min); renderNst(); });
