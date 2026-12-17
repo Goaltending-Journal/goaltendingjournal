@@ -19,8 +19,9 @@ const GM_VIEWS = [["goals","Goals"],["shots","Shots"],["sv","Save %"]];
 const GM_STR = [["all","All"],["0","5v5"],["1","Power play against"],["2","Short-handed"]];
 const GM_SIZE = {goals:3.2, shots:3.2, sv:4.6};   // hex radius in feet
 const GM_MIN = {goalie:6, league:25};             // fewest shots in a hex to colour it by save %
-// Each shot type gets a topic colour (site-nav.css --t-*), so goal orbs on the map match the bars under "How the goals went in"
-const SHOT_TOK = {wrist:"--t-vis",snap:"--t-psy",slap:"--t-bio",backhand:"--t-eq","tip-in":"--t-phy",deflected:"--t-stats","wrap-around":"--t-inj",poke:"--t-dev",bat:"--t-hip"};
+// Each shot type gets a Broadcast Steel colour (Goldy's pick 2026-12-16, --gs-* in goalies.html), so goal marks on the map
+// match the bars under "How the goals went in"
+const SHOT_TOK = {wrist:"--gs-wrist",snap:"--gs-snap",slap:"--gs-slap",backhand:"--gs-back","tip-in":"--gs-tip",deflected:"--gs-tip","wrap-around":"--gs-wrap",poke:"--gs-other",bat:"--gs-other"};
 const shotTok = s => SHOT_TOK[GM.shotTypes[s[5]]] || "--fog";
 const SHOT_NAMES = {wrist:"Wrist",snap:"Snap",slap:"Slap",backhand:"Backhand","tip-in":"Tip-in",deflected:"Deflection","wrap-around":"Wrap-around",poke:"Poke",bat:"Batted","between-legs":"Between the legs",cradle:"Lacrosse"};
 const gm = {
@@ -111,8 +112,7 @@ function gmMap(c){
   if(gm.dots && gm.view!=="sv"){
     const goals=c.shots.filter(s=>s[3] && s[1]>=25);
     const big = goals.length<=250;
-    s += `<defs><filter id="gmGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="${big?.9:.6}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`
-      + `<g class="gdots" filter="url(#gmGlow)">` + goals.map(s=>`<circle class="gd" data-gi="${s.i}" cx="${gmX(s[2]).toFixed(1)}" cy="${gmY(s[1]).toFixed(1)}" r="${big?.95:.6}" style="fill:var(${shotTok(s)})"/>`).join("") + `</g>`;
+    s += `<g class="gdots">` + goals.map(s=>`<circle class="gd" data-gi="${s.i}" cx="${gmX(s[2]).toFixed(1)}" cy="${gmY(s[1]).toFixed(1)}" r="${big?.75:.48}" style="fill:var(${shotTok(s)})"/>`).join("") + `</g>`;
   }
   const long=c.shots.filter(s=>s[1]<25), lg=long.reduce((a,s)=>a+s[3],0);
   s += `<text x="42.5" y="83" font-size="3" fill="var(--fog)">${long.length} shots from outside the zone · ${lg} goal${lg===1?"":"s"}</text>`;
@@ -126,7 +126,7 @@ function gmLegend(c){
     return;
   }
   const what = gm.view==="goals" ? "goals" : "shots";
-  $("#gmLegend").innerHTML = `<div class="ramp" style="background:linear-gradient(90deg,${mix(ZSEQ[0],ZSEQ[1],.18)},${ZSEQ[1]})"></div><div class="ends"><span>1 ${what.slice(0,-1)}</span><span>Each hexagon is about ${Math.round(GM_SIZE[gm.view]*1.73)} ft across</span><span>${c.maxN} ${what}</span></div>${gm.dots&&gm.view!=="sv"?`<span><i class="orb" style="--c:var(--t-vis)"></i><i class="orb" style="--c:var(--t-psy)"></i><i class="orb" style="--c:var(--t-inj)"></i>${gm.dim==="3d"?"Each orb is one goal, resting where the shot was taken and coloured by shot type. Drag to turn, scroll or pinch to zoom, hover for who scored.":"Each orb is one goal, placed where the shot was taken and coloured by shot type. Hover for who scored."}</span>`:""}`;
+  $("#gmLegend").innerHTML = `<div class="ramp" style="background:linear-gradient(90deg,${mix(ZSEQ[0],ZSEQ[1],.18)},${ZSEQ[1]})"></div><div class="ends"><span>1 ${what.slice(0,-1)}</span><span>Each hexagon is about ${Math.round(GM_SIZE[gm.view]*1.73)} ft across</span><span>${c.maxN} ${what}</span></div>${gm.dots&&gm.view!=="sv"?`<span><i class="orb" style="--c:var(--gs-wrist)"></i><i class="orb" style="--c:var(--gs-snap)"></i><i class="orb" style="--c:var(--gs-back)"></i>${gm.dim==="3d"?"Each pin is one goal, standing where the shot was taken and coloured by shot type. Drag to turn, scroll or pinch to zoom, click a pin to lock on.":"Each dot is one goal, placed where the shot was taken and coloured by shot type. Hover for who scored."}</span>`:""}`;
 }
 function gmStats(c){
   const n=c.shots.length, gl=c.shots.filter(s=>s[3]), sv=n?1-gl.length/n:null;
@@ -163,8 +163,7 @@ function renderGoalMap(){
   $("#gmMapWrap").hidden=!map; $("#gmGrid").classList.toggle("nomap",!map); $("#gmGrid").classList.toggle("is3d",map&&gm.dim==="3d");
   $("#gmHide").hidden=!state.gfx; $("#gmHide").textContent = gm.hidden?"Show map":"Hide map";
   $("#gmDim").innerHTML = segBtns([["2d","2D"],["3d","3D"]], gm.dim); $("#gmDim").hidden=!map;
-  $("#gm3dViews").hidden = !map || gm.dim!=="3d";
-  $("#gm3dViews").innerHTML = segBtns(GM3D_VIEWS, gm.cam);
+  $("#gm3dViews").hidden = true;   // one free view (Goldy 2026-12-16): drag and zoom, no camera presets
   if(map){
     if(gm.dim==="3d") gm3dShow(c); else { gm3dHide(); $("#c-goalmap").innerHTML=gmMap(c); }
     gmLegend(c);
@@ -173,10 +172,12 @@ function renderGoalMap(){
 }
 
 /* ---- 3D view: goal-map-3d.js and three.js load only when 3D is picked ---- */
-const GM3D_VIEWS = [["point","From the point"],["over","Overhead"],["goalie","Goalie's eye"]];
 let gm3d=null, gm3dLoading=null;
 function gm3dApi(){
   return {
+    goalInfo: s=>{ const g=GM.goalies[s[0]]; return { type: SHOT_NAMES[GM.shotTypes[s[5]]]||"Goal", who: GM.shooters[s[6]]||"Goal",
+      line: `${gmDist(s).toFixed(0)} ft · ${s[8]>3?"OT":["","1st","2nd","3rd"][s[8]]} ${s[9]} · ${GM.dates[s[7]]||""} · on ${g[1]} (${g[2]}) · ${GM.strengths[s[4]]||""}` }; },
+    bug: ()=>{ const g=gmGoalie(); return [g?g[1]:"League", ({all:"All situations","0":"5v5","1":"Power play against","2":"Short-handed"})[gm.str]||"All situations"]; },
     binKey: (s,r)=>hexQR(s,r).join(","), mapX: s=>gmX(s[2]), mapY: s=>gmY(s[1]), hideTip, goalTok: shotTok,
     puckTip: (e,s)=>{ const g=GM.goalies[s[0]]; showTip(e,`<b>${esc(GM.shooters[s[6]]||"Goal")}</b>${esc(GM.dates[s[7]]||"")} · ${s[8]>3?"OT":"Period "+s[8]} · ${esc(s[9])}<br>${esc(SHOT_NAMES[GM.shotTypes[s[5]]]||"Shot")} from ${gmDist(s).toFixed(0)} ft · ${esc(GM.strengths[s[4]]||"")}<br>On ${esc(g[1])}`); },
     cellTip: (e,b)=>showTip(e,`<b>${b.g} goal${b.g===1?"":"s"} on ${b.n} shot${b.n===1?"":"s"}</b>Save % ${fmtSv(b.sv)}${gm.view==="sv"&&b.lsv!=null?`<br>League here ${fmtSv(b.lsv)}`:""}`)
@@ -193,7 +194,7 @@ function gm3dShow(c){
     host.innerHTML="";
     try { gm3d=mod.create(host, gm3dApi()); }
     catch(err){ host.innerHTML=`<p class="gm3d-msg">3D needs WebGL, which this browser has turned off. Showing the flat map.</p>`; gm.dim="2d"; setTimeout(renderGoalMap,1500); return; }
-    gm3d.view(gm.cam, true);
+    gm3d.view("point", true);
     gm3d.update(gmLast,{view:gm.view,dots:gm.dots&&gm.view!=="sv"});
   }).catch(()=>{ gm3dLoading=null; host.innerHTML=`<p class="gm3d-msg">The 3D view couldn't load. Check your connection and pick 3D again.</p>`; });
 }
@@ -210,7 +211,6 @@ $("#gmView").addEventListener("click",e=>{ const b=e.target.closest("button"); i
 $("#gmStr").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; gm.str=b.dataset.v; store.set("gm:str",gm.str); renderGoalMap(); });
 $("#gmDots").addEventListener("change",e=>{ gm.dots=e.target.checked; store.set("gm:dots",gm.dots); renderGoalMap(); });
 $("#gmDim").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||b.dataset.v===gm.dim) return; gm.dim=b.dataset.v; store.set("gm:dim",gm.dim); renderGoalMap(); });
-$("#gm3dViews").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; gm.cam=b.dataset.v; $("#gm3dViews").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); if(gm3d) gm3d.view(gm.cam); });
 $("#gmHide").addEventListener("click",()=>{ gm.hidden=!gm.hidden; store.set("gm:hidden",gm.hidden); renderGoalMap(); });
 $("#gmSec").addEventListener("click",e=>{ const a=e.target.closest("[data-open]"); if(a){ e.preventDefault(); openGoalie(+a.dataset.open); } });
 $("#gmSec").addEventListener("mousemove",e=>{
