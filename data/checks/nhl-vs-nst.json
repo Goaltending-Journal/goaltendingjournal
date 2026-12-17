@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "season": "2026-27",
- "nhlAsOf": "2026-12-16",
- "nstAsOf": "2026-12-16",
+ "nhlAsOf": "2026-12-17",
+ "nstAsOf": "2026-12-17",
  "goalies": 81,
- "matched": 46,
+ "matched": 47,
  "minor": [
   {
    "name": "Alex Nedeljkovic",
@@ -77,6 +77,20 @@
    }
   },
   {
+   "name": "Cam Talbot",
+   "team": "CBJ",
+   "nhl": {
+    "gp": 18,
+    "sa": 463,
+    "ga": 47
+   },
+   "nst": {
+    "gp": 18,
+    "sa": 461,
+    "ga": 47
+   }
+  },
+  {
    "name": "Clay Stevenson",
    "team": "WSH",
    "nhl": {
@@ -119,20 +133,6 @@
    }
   },
   {
-   "name": "Dennis Hildeby",
-   "team": "TBL",
-   "nhl": {
-    "gp": 9,
-    "sa": 211,
-    "ga": 28
-   },
-   "nst": {
-    "gp": 9,
-    "sa": 210,
-    "ga": 28
-   }
-  },
-  {
    "name": "Devin Cooley",
    "team": "CGY",
    "nhl": {
@@ -164,28 +164,28 @@
    "name": "Dylan Garand",
    "team": "NYR",
    "nhl": {
-    "gp": 21,
-    "sa": 506,
-    "ga": 50
+    "gp": 22,
+    "sa": 535,
+    "ga": 53
    },
    "nst": {
-    "gp": 21,
-    "sa": 507,
-    "ga": 50
+    "gp": 22,
+    "sa": 536,
+    "ga": 53
    }
   },
   {
    "name": "Ilya Sorokin",
    "team": "NYI",
    "nhl": {
-    "gp": 23,
-    "sa": 665,
-    "ga": 55
+    "gp": 24,
+    "sa": 675,
+    "ga": 56
    },
    "nst": {
-    "gp": 23,
-    "sa": 663,
-    "ga": 55
+    "gp": 24,
+    "sa": 673,
+    "ga": 56
    }
   },
   {
@@ -214,20 +214,6 @@
     "gp": 17,
     "sa": 444,
     "ga": 49
-   }
-  },
-  {
-   "name": "Joel Hofer",
-   "team": "STL",
-   "nhl": {
-    "gp": 25,
-    "sa": 734,
-    "ga": 60
-   },
-   "nst": {
-    "gp": 25,
-    "sa": 733,
-    "ga": 60
    }
   },
   {
@@ -357,6 +343,20 @@
    }
   },
   {
+   "name": "Philipp Grubauer",
+   "team": "SEA",
+   "nhl": {
+    "gp": 17,
+    "sa": 434,
+    "ga": 44
+   },
+   "nst": {
+    "gp": 17,
+    "sa": 432,
+    "ga": 44
+   }
+  },
+  {
    "name": "Pyotr Kochetkov",
    "team": "CAR",
    "nhl": {
@@ -366,7 +366,7 @@
    },
    "nst": {
     "gp": 21,
-    "sa": 401,
+    "sa": 402,
     "ga": 35
    }
   },
@@ -396,6 +396,20 @@
     "gp": 14,
     "sa": 336,
     "ga": 44
+   }
+  },
+  {
+   "name": "Semyon Varlamov",
+   "team": "NYI",
+   "nhl": {
+    "gp": 12,
+    "sa": 319,
+    "ga": 33
+   },
+   "nst": {
+    "gp": 12,
+    "sa": 318,
+    "ga": 33
    }
   },
   {
@@ -457,20 +471,6 @@
  ],
  "flagged": [
   {
-   "name": "Cam Talbot",
-   "team": "CBJ",
-   "nhl": {
-    "gp": 18,
-    "sa": 463,
-    "ga": 47
-   },
-   "nst": {
-    "gp": 18,
-    "sa": 460,
-    "ga": 47
-   }
-  },
-  {
    "name": "Jesper Wallstedt",
    "team": "MIN",
    "nhl": {
@@ -482,20 +482,6 @@
     "gp": 30,
     "sa": 754,
     "ga": 68
-   }
-  },
-  {
-   "name": "Philipp Grubauer",
-   "team": "SEA",
-   "nhl": {
-    "gp": 17,
-    "sa": 433,
-    "ga": 44
-   },
-   "nst": {
-    "gp": 17,
-    "sa": 430,
-    "ga": 44
    }
   }
  ]
