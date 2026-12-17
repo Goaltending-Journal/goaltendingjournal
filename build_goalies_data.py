@@ -36,14 +36,30 @@ def current_season(today):
 
 
 def fetch(table, season_id):
-    query = urllib.parse.urlencode({
-        "limit": -1,
-        "cayenneExp": f"seasonId={season_id} and gameTypeId=2",
-    })
-    req = urllib.request.Request(FEED.format(table=table) + "?" + query,
-                                 headers={"User-Agent": "goaltendingjournal-stats-bot"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return json.load(resp)["data"]
+    """One season's regular-season rows, page by page.
+
+    Since 2026-12-17 the feed refuses `seasonId=X` ("Unsupported request
+    (SEASON)") and queries without a sort; it wants the season as a range and
+    an explicit sort, the way NHL.com's own stats pages ask.
+    """
+    rows, start, page = [], 0, 100
+    while True:
+        query = urllib.parse.urlencode({
+            "isAggregate": "false",
+            "isGame": "false",
+            "sort": json.dumps([{"property": "playerId", "direction": "ASC"}], separators=(",", ":")),
+            "start": start,
+            "limit": page,
+            "cayenneExp": f"gameTypeId=2 and seasonId<={season_id} and seasonId>={season_id}",
+        })
+        req = urllib.request.Request(FEED.format(table=table) + "?" + query,
+                                     headers={"User-Agent": "goaltendingjournal-stats-bot"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            body = json.load(resp)
+        rows += body["data"]
+        start += page
+        if not body["data"] or start >= body.get("total", 0):
+            return rows
 
 
 def load_rows(path):
