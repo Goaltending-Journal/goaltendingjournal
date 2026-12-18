@@ -61,7 +61,7 @@
   const makers = mk.map((m, i) => `<button type="button" class="rm-mb" data-m="${i}" aria-expanded="false">${m.logo ? `<img src="${esc(m.logo)}" alt="${esc(m.name)}">` : `<span>${esc(m.name)}</span>`}</button>`).join("");
 
   const usedT = Object.keys(TN).filter((k) => placed.some((x) => x.topics.includes(k)));
-  root.innerHTML = `<div class="tk-head"><h2 id="h-tracker">Active Research</h2>
+  root.innerHTML = `<div class="tk-head"><h2 id="h-tracker">Research Map</h2>
       <p class="lead">An interactive map featuring active goaltending research</p></div>
     <div class="tk-p" id="tkp-a">
       <div class="rm" id="rm">
