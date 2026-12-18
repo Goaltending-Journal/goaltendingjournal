@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-17",
+ "checked": "2026-12-18",
  "season": "2026-27",
- "nhlAsOf": "2026-12-17",
- "nstAsOf": "2026-12-17",
+ "nhlAsOf": "2026-12-18",
+ "nstAsOf": "2026-12-18",
  "goalies": 81,
- "matched": 47,
+ "matched": 48,
  "minor": [
   {
    "name": "Alex Nedeljkovic",
@@ -38,13 +38,13 @@
    "name": "Anton Forsberg",
    "team": "LAK",
    "nhl": {
-    "gp": 12,
-    "sa": 314,
+    "gp": 13,
+    "sa": 320,
     "ga": 30
    },
    "nst": {
-    "gp": 12,
-    "sa": 313,
+    "gp": 13,
+    "sa": 319,
     "ga": 30
    }
   },
@@ -80,14 +80,14 @@
    "name": "Cam Talbot",
    "team": "CBJ",
    "nhl": {
-    "gp": 18,
-    "sa": 463,
-    "ga": 47
+    "gp": 19,
+    "sa": 489,
+    "ga": 50
    },
    "nst": {
-    "gp": 18,
-    "sa": 461,
-    "ga": 47
+    "gp": 19,
+    "sa": 487,
+    "ga": 50
    }
   },
   {
@@ -150,14 +150,14 @@
    "name": "Devon Levi",
    "team": "EDM",
    "nhl": {
-    "gp": 21,
-    "sa": 546,
-    "ga": 54
+    "gp": 22,
+    "sa": 568,
+    "ga": 55
    },
    "nst": {
-    "gp": 22,
-    "sa": 546,
-    "ga": 54
+    "gp": 23,
+    "sa": 568,
+    "ga": 55
    }
   },
   {
@@ -318,27 +318,27 @@
    "name": "Logan Thompson",
    "team": "WSH",
    "nhl": {
-    "gp": 24,
-    "sa": 586,
-    "ga": 64
+    "gp": 25,
+    "sa": 608,
+    "ga": 67
    },
    "nst": {
-    "gp": 24,
-    "sa": 587,
-    "ga": 64
+    "gp": 25,
+    "sa": 609,
+    "ga": 67
    }
   },
   {
    "name": "Michael DiPietro",
    "team": "BOS",
    "nhl": {
-    "gp": 10,
-    "sa": 276,
+    "gp": 11,
+    "sa": 287,
     "ga": 22
    },
    "nst": {
-    "gp": 10,
-    "sa": 275,
+    "gp": 11,
+    "sa": 286,
     "ga": 22
    }
   },
@@ -346,14 +346,14 @@
    "name": "Philipp Grubauer",
    "team": "SEA",
    "nhl": {
-    "gp": 17,
-    "sa": 434,
-    "ga": 44
+    "gp": 18,
+    "sa": 471,
+    "ga": 48
    },
    "nst": {
-    "gp": 17,
-    "sa": 432,
-    "ga": 44
+    "gp": 18,
+    "sa": 469,
+    "ga": 48
    }
   },
   {
@@ -399,20 +399,6 @@
    }
   },
   {
-   "name": "Semyon Varlamov",
-   "team": "NYI",
-   "nhl": {
-    "gp": 12,
-    "sa": 319,
-    "ga": 33
-   },
-   "nst": {
-    "gp": 12,
-    "sa": 318,
-    "ga": 33
-   }
-  },
-  {
    "name": "Sergei Bobrovsky",
    "team": "TOR",
    "nhl": {
@@ -430,14 +416,14 @@
    "name": "Sergei Murashov",
    "team": "PIT",
    "nhl": {
-    "gp": 14,
-    "sa": 402,
-    "ga": 43
+    "gp": 15,
+    "sa": 448,
+    "ga": 46
    },
    "nst": {
-    "gp": 14,
-    "sa": 401,
-    "ga": 43
+    "gp": 15,
+    "sa": 447,
+    "ga": 46
    }
   },
   {
