@@ -202,18 +202,34 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
 .per-note small{display:block;font:13px var(--f-body);color:var(--fog);margin-top:4px}
 /* two paths */
 .play{font:600 13px var(--f-body);color:var(--ice);background:var(--crease);border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
-.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.track h4{margin:0 0 10px;font:600 14px var(--f-body);color:var(--crease)}
-.track ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.track li{position:relative;padding:0 0 16px 34px;opacity:.38;transition:opacity .4s ease}
-.track li.lit{opacity:1}
-.track li::before{content:"";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;border:2px solid var(--crease);background:var(--boards);transition:background .4s ease}
-.track li.lit::before{background:var(--crease)}
-.track li:not(:last-child)::after{content:"";position:absolute;left:10px;top:21px;bottom:1px;width:2px;background:var(--line)}
-.track li.lit:not(:last-child)::after{background:var(--crease)}
-.track li b{display:block;font-size:15px}
-.track li span{font-size:13.5px;color:var(--fog)}
-@media (max-width:640px){.tracks{grid-template-columns:minmax(0,1fr)}}
+.pv-steps{display:flex;flex-wrap:wrap;gap:6px}
+.pv-steps button{font:600 12.5px var(--f-body);color:var(--fog);background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.pv-steps button[aria-selected="true"]{color:var(--chalk);border-color:var(--crease);background:var(--glass)}
+#pv-svg{width:100%;height:auto;overflow:visible}
+#pv-svg text{font:12px var(--f-body);fill:var(--fog)}
+#pv-svg .ln{font:700 10.5px var(--f-body);letter-spacing:.14em;text-transform:uppercase}
+#pv-svg .road{fill:none;stroke:var(--line);stroke-width:2}
+#pv-svg .done{fill:none;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.2,.7,.2,1)}
+#pv-svg .st{fill:var(--boards);stroke:var(--line);stroke-width:2;transition:stroke .4s,fill .4s}
+#pv-svg .on .st{stroke:var(--c)}
+#pv-svg .cur .st{fill:var(--glass)}
+#pv-svg .ic{fill:none;stroke:var(--fog);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
+#pv-svg .on .ic{stroke:var(--chalk)}
+#pv-svg .icf{fill:var(--fog);transition:fill .4s}#pv-svg .on .icf{fill:var(--chalk)}
+#pv-svg .on text{fill:var(--chalk)}
+#pv-svg .loop{fill:none;stroke:var(--c);stroke-width:1.6;stroke-dasharray:4 4;opacity:0;transition:opacity .4s}
+#pv-svg .loop.show{opacity:.8}
+#pv-svg .tok{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+#pv-svg .tok rect{fill:var(--chalk);stroke:var(--c);stroke-width:2}
+#pv-svg .tok line{stroke:var(--c);stroke-width:1.4}
+.pv-read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pv-read>div{border:1px solid var(--line);border-top:2px solid var(--c);border-radius:8px;padding:12px 14px;background:var(--boards)}
+.pv-read small{display:block;font:700 11px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.pv-read b{display:block;font-size:16px;margin:6px 0 4px}
+.pv-read span{font-size:14px;color:var(--fog);line-height:1.5}
+.pv-read .key{grid-column:1/-1;border:0;background:none;padding:0;font-size:15px;color:var(--chalk)}
+.pv-read .key i{font-style:normal;font-weight:600;color:var(--crease)}
+@media (max-width:640px){.pv-read{grid-template-columns:minmax(0,1fr)}#pv-svg text{font-size:14px}}
 /* thesis to article timeline */
 .tl{gap:0;max-width:720px}
 .tl-row{display:grid;grid-template-columns:48px 22px minmax(0,1fr);gap:12px;align-items:start;padding:8px 0;position:relative}
@@ -361,16 +377,24 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
         <li><b>What predicts injury?</b><span>Risk factors and workload.</span></li>
         <li><b>How do the best goalies track the puck?</b><span>Vision and anticipation.</span></li>
       </ul>
-      <p>Every study runs the same loop, and the last step feeds the next question. Tap a step.</p>
+      <p>Every study runs the same loop, and the last step feeds the next question.</p>
       <div class="viz cycle" id="cycle">
       <svg viewBox="-20 0 360 320" id="cycle-svg" role="group" aria-label="The six steps of a study, in a loop"></svg>
       <div class="cycle-read" id="cycle-read" aria-live="polite"></div>
     </div>
-      <p>Designs come in two families, and reviews pool many studies together (Ranganathan &amp; Aggarwal 2018):</p>
+    </div>
+    <div class="qa">
+      <h3 class="q">How is Research Designed?</h3>
+      <p>A study's <b>design</b> is its plan for answering the question: who takes part, what gets measured, and whether the researchers change anything or only watch. The design decides what a study can and can't tell you. Designs come in two families, and reviews pool many studies together (Ranganathan &amp; Aggarwal 2018):</p>
       <ul class="tiles q3">
         <li><b>Observational</b><span>Researchers only watch and measure. Most goalie research so far is this kind.</span></li>
         <li><b>Experimental</b><span>Researchers change something and compare, such as a training group against a control group.</span></li>
         <li><b>Reviews</b><span>Bring many studies on one question together.</span></li>
+      </ul>
+      <ul class="checks plain">
+        <li><b>Watching</b> can show that two things go together, such as experience and save percentage, but not that one causes the other.</li>
+        <li><b>Changing something</b> and comparing against a control group is how a study tests cause and effect.</li>
+        <li><b>Pooling</b> many studies gives a steadier answer than any single one, as long as the studies were sound.</li>
       </ul>
       <p>Pick a design to watch how it works.</p>
       <div class="viz lab" id="lab">
@@ -399,7 +423,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
       </svg>
       <figcaption id="venn-cap">The decision you make sits where all three overlap.</figcaption>
     </figure>
-      <p class="tip"><b>A DOI is not a quality stamp.</b> A DOI is only a permanent link. Movies, and even a fake article, have been given one.</p>
     </div>
     <div class="qa">
       <h3 class="q">How does it apply to Goaltending?</h3>
@@ -419,23 +442,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
     <header class="lhead"><span class="lnum">Lesson 2</span><h2 id="h-l2">Thesis vs Article</h2></header>
     <div class="qa">
       <h3 class="q">What's the difference?</h3>
-      <p>Both are checked by experts. The difference is who checks, how, and for what purpose. Press play to walk both paths.</p>
+      <p>Both are checked by experts. The difference is who checks, how, and for what purpose. Follow one piece of work down each road.</p>
       <div class="viz paths" id="paths">
-      <div class="viz-top"><h3>Two ways research gets checked</h3><button type="button" class="play" id="paths-play">▶ Play</button></div>
-      <div class="tracks">
-        <div class="track" data-t="a"><h4>Peer-reviewed journal article</h4><ol>
-          <li><b>Written</b><span>A focused paper on one finding.</span></li>
-          <li><b>Editor screens it</b><span>The journal's editor decides if it's worth review.</span></li>
-          <li><b>Usually two or more reviewers</b><span>Independent experts, chosen by the editor, usually anonymous.</span></li>
-          <li><b>Revise or reject</b><span>Minor or major revisions, often over two rounds. Few papers are accepted outright.</span></li>
-          <li><b>Published</b><span>Purpose: share a finding with the field.</span></li></ol></div>
-        <div class="track" data-t="b"><h4>Graduate thesis (Master's or PhD)</h4><ol>
-          <li><b>Written</b><span>Long, often several studies, with full methods and data.</span></li>
-          <li><b>Supervisor guides it</b><span>At universities such as McGill, a supervisor may not examine their own student.</span></li>
-          <li><b>University examiners</b><span>Appointed by the university, and not anonymous. At McGill and Ontario Tech, a PhD adds an outside examiner and an oral defense.</span></li>
-          <li><b>Revise or fail</b><span>Acceptable, minor revisions, major revisions, or fail.</span></li>
-          <li><b>Accepted, permanent record</b><span>Purpose: show the student can do research and earn the degree.</span></li></ol></div>
-      </div>
+      <div class="viz-top"><div class="pv-steps" id="pv-steps" role="tablist" aria-label="Stages"></div><button type="button" class="play" id="paths-play">▶ Play</button></div>
+      <svg viewBox="0 0 640 245" id="pv-svg" role="img" aria-labelledby="pv-key"></svg>
+      <div class="pv-read" id="pv-read" aria-live="polite"></div>
     </div>
     </div>
     <div class="qa">
@@ -754,19 +765,93 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
   draw("game");
 })();
 
-// Lesson 2: walk both paths step by step
+// Lesson 2: follow a piece of work down two roads
 (function () {
-  const steps = [...document.querySelectorAll(".track")].map((t) => [...t.querySelectorAll("li")]);
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let timer;
-  function play() {
-    clearInterval(timer); steps.flat().forEach((li) => li.classList.remove("lit"));
-    if (reduce) { steps.flat().forEach((li) => li.classList.add("lit")); return; }
-    let s = 0; timer = setInterval(() => { steps.forEach((t) => t[s] && t[s].classList.add("lit")); if (++s >= 5) clearInterval(timer); }, 650);
+  const svg = $("pv-svg"), read = $("pv-read"), tabs = $("pv-steps");
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+  const STAGES = ["Write", "First gate", "The checkers", "The verdict", "The finish"];
+  const X = [60, 190, 320, 450, 580];
+  const LANES = [
+    { y: 70, c: "var(--crease)", name: "Peer-reviewed journal article", steps: [
+      ["Written", "A focused paper on one finding."],
+      ["Editor screens it", "The journal's editor decides if it's worth review."],
+      ["Usually two or more reviewers", "Independent experts, chosen by the editor, usually anonymous."],
+      ["Revise or reject", "Minor or major revisions, often over two rounds. Few papers are accepted outright."],
+      ["Published", "Purpose: share a finding with the field."]] },
+    { y: 190, c: "var(--t-dev)", name: "Graduate thesis (Master's or PhD)", steps: [
+      ["Written", "Long, often several studies, with full methods and data."],
+      ["Supervisor guides it", "At universities such as McGill, a supervisor may not examine their own student."],
+      ["University examiners", "Appointed by the university, and not anonymous. At McGill and Ontario Tech, a PhD adds an outside examiner and an oral defense."],
+      ["Revise or fail", "Acceptable, minor revisions, major revisions, or fail."],
+      ["Accepted, permanent record", "Purpose: show the student can do research and earn the degree."]] }
+  ];
+  const KEY = [
+    "<i>Size.</i> An article reports one finding. A thesis is often several studies in one document.",
+    "<i>Who opens the gate.</i> An editor decides if an article is worth reviewing. A thesis is shaped by a supervisor first.",
+    "<i>Who checks.</i> Article reviewers are usually anonymous. Thesis examiners are named and appointed by the university.",
+    "<i>Sent back.</i> Both can be returned for changes, and an article often goes around more than once.",
+    "<i>Why it exists.</i> An article shares a finding with the field. A thesis earns a degree."
+  ];
+  // icons, drawn around (0,0)
+  function icon(g, k, lane) {
+    if (k === 0) { el("rect", { class: "ic", x: -7, y: -9, width: 14, height: 18, rx: 2 }, g); [-4, 0, 4].forEach((y) => el("line", { class: "ic", x1: -3.5, x2: 3.5, y1: y, y2: y }, g)); }
+    if (k === 1) { el("circle", { class: "ic", cx: 0, cy: -4, r: 4 }, g); el("path", { class: "ic", d: "M-7 9c0-5 3-7 7-7s7 2 7 7" }, g); }
+    if (k === 2) {
+      const xs = lane === 0 ? [-7, 7] : [-9, 0, 9];
+      xs.forEach((x, i) => { el("circle", { class: "ic", cx: x, cy: -4, r: 3.4 }, g); el("path", { class: "ic", d: `M${x - 5} 8c0-4 2-6 5-6s5 2 5 6` }, g);
+        if (lane === 0) el("line", { class: "ic", x1: x - 4, x2: x + 4, y1: -4.5, y2: -4.5 }, g); });
+    }
+    if (k === 3) { el("path", { class: "ic", d: "M0 -9L9 0L0 9L-9 0Z" }, g); }
+    if (k === 4) { if (lane === 0) { el("rect", { class: "ic", x: -8, y: -6, width: 16, height: 13, rx: 1.5 }, g); el("line", { class: "ic", x1: -8, x2: 8, y1: -2, y2: -2 }, g); el("line", { class: "ic", x1: 0, x2: 0, y1: -6, y2: 7 }, g); }
+      else { el("path", { class: "ic", d: "M-9 -3L0 -8L9 -3L0 2Z" }, g); el("path", { class: "ic", d: "M-5 0v5c3 2 7 2 10 0v-5" }, g); } }
   }
-  $("paths-play").addEventListener("click", play);
-  // Complete at rest: every step shows; Play replays the walk.
-  steps.flat().forEach((li) => li.classList.add("lit"));
+  const lanes = LANES.map((L, li) => {
+    const lane = { st: [], seg: null, tok: null, loop: null };
+    el("text", { class: "ln", x: X[0] - 22, y: L.y - 50, fill: L.c, style: `fill:${L.c}` }).textContent = L.name;
+    el("line", { class: "road", x1: X[0], x2: X[4], y1: L.y, y2: L.y });
+    const len = X[4] - X[0];
+    lane.seg = el("line", { class: "done", x1: X[0], x2: X[4], y1: L.y, y2: L.y, stroke: L.c, "stroke-dasharray": len, "stroke-dashoffset": len });
+    lane.len = len;
+    // revise loop: verdict back to checkers, arcing away from the other lane
+    const dy = -34;
+    lane.loop = el("path", { class: "loop", d: `M${X[3] - 14} ${L.y - 15} C ${X[3] - 20} ${L.y + dy * 1.5}, ${X[2] + 20} ${L.y + dy * 1.5}, ${X[2] + 14} ${L.y - 15}`, style: `--c:${L.c}` });
+    const lt = el("text", { x: (X[2] + X[3]) / 2, y: L.y - 49, "text-anchor": "middle" }); lt.textContent = "revise"; lane.loopTxt = lt; lt.style.opacity = 0; lt.style.transition = "opacity .4s";
+    X.forEach((x, k) => {
+      const g = el("g", { transform: `translate(${x} ${L.y})`, style: `--c:${L.c}` });
+      el("circle", { class: "st", r: 20 }, g); icon(g, k, li);
+      const t = el("text", { y: 38, "text-anchor": "middle" }, g); t.textContent = L.steps[k][0].replace("Usually two or more reviewers", "Reviewers").replace("Accepted, permanent record", "Accepted").replace("University examiners", "Examiners");
+      lane.st.push(g);
+    });
+    const tok = el("g", { class: "tok", style: `--c:${L.c}` });
+    el("rect", { x: -6, y: -8, width: 12, height: 15, rx: 1.5 }, tok); el("line", { x1: -3, x2: 3, y1: -3, y2: -3 }, tok); el("line", { x1: -3, x2: 3, y1: 1, y2: 1 }, tok);
+    lane.tok = tok; lane.y = L.y;
+    return lane;
+  });
+  let cur = 0, timer;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function place(lane, k, dy) { lane.tok.style.transform = `translate(${X[k]}px, ${lane.y - 30 + (dy || 0)}px)`; }
+  function show(k, anim) {
+    cur = k;
+    [...tabs.children].forEach((b, i) => b.setAttribute("aria-selected", i === k));
+    lanes.forEach((lane, li) => {
+      lane.st.forEach((g, i) => { g.classList.toggle("on", i <= k); g.classList.toggle("cur", i === k); });
+      lane.seg.setAttribute("stroke-dashoffset", lane.len * (1 - k / 4));
+      const lp = k >= 3; lane.loop.classList.toggle("show", lp); lane.loopTxt.style.opacity = lp ? .9 : 0;
+      place(lane, k);
+      if (k === 3 && anim && !reduce) { // one trip around the revise loop
+        setTimeout(() => place(lane, 2), 700);
+        setTimeout(() => place(lane, 3), 1400);
+      }
+    });
+    read.innerHTML = LANES.map((L) => `<div style="--c:${L.c}"><small>${L.name}</small><b>${L.steps[k][0]}</b><span>${L.steps[k][1]}</span></div>`).join("") + `<p class="key" id="pv-key">${KEY[k]}</p>`;
+  }
+  STAGES.forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = `${i + 1}. ${n}`; b.addEventListener("click", () => { clearInterval(timer); show(i, true); }); tabs.appendChild(b); });
+  $("paths-play").addEventListener("click", () => {
+    clearInterval(timer); show(0); let k = 0;
+    timer = setInterval(() => { k++; show(k, true); if (k === 3) { clearInterval(timer); setTimeout(() => { show(4, true); }, 2300); } }, 1500);
+  });
+  show(0);
 })();
 
 // Lesson 3: acronym flashcards
