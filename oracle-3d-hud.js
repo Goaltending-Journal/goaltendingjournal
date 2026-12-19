@@ -4,14 +4,14 @@
    view (GRP | topic | years), a lock-on reticle with a leader line, zoom controls, and the study as a broadcast lower third
    with its closest related studies (from the 3090 layout) as links to follow. No text ever sits on the globe itself.
    On phones the rail sits on top and the years become a compact horizontal bar. */
-const O = window.GRP_ORACLE3D, $ = (id) => document.getElementById(id), stage = $("o3-stage"), cv = $("o3-canvas");
+const O = window.GRP_ORACLE3D, $ = (id) => document.getElementById(id.startsWith("o3-") ? id : "o3-" + id) || document.getElementById(id), stage = $("o3-stage"), cv = $("o3-canvas");
 const NAME = Object.fromEntries(O.TOPICS);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // canvas coordinates -> stage coordinates
 const scr = (v) => { const p = O.screen(v); p.x += cv.offsetLeft; p.y += cv.offsetTop; return p; };
 
 // ---------- lower third + reticle ----------
-const card = $("card"), ret = $("ret"), leader = document.querySelector("#leader path");
+const card = $("card"), ret = $("ret"), leader = document.querySelector("#o3-leader path, #leader path");
 let shown = null;
 const hrefOf = (s) => s.doi ? "https://doi.org/" + s.doi : s.link || (s.pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + s.pmid + "/" : null);
 const short = (t, n = 64) => t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : t;
@@ -62,8 +62,8 @@ $("vall").addEventListener("click", () => setRange(0, SLOTS.length - 1));
     const i = +r.dataset.i; drag = { i, moved: false, single: +y0.value === i && +y1.value === i }; setRange(i, i); e.preventDefault();
   });
   addEventListener("pointermove", (e) => {
-    if (!drag) { const dt = e.target.closest && e.target.closest("#vt .dt"); if (dt && !O.state.sel) showCard(O.studies[+dt.dataset.s]); return; }
-    const r = document.elementFromPoint(e.clientX, e.clientY)?.closest("#vt .vr"); if (r && +r.dataset.i !== drag.i) { drag.moved = true; setRange(drag.i, +r.dataset.i); }
+    if (!drag) { const dt = e.target.closest && e.target.closest(".dt"); if (dt && !O.state.sel) showCard(O.studies[+dt.dataset.s]); return; }
+    const r = document.elementFromPoint(e.clientX, e.clientY)?.closest(".vr"); if (r && +r.dataset.i !== drag.i) { drag.moved = true; setRange(drag.i, +r.dataset.i); }
   });
   addEventListener("pointerup", () => { if (drag && !drag.moved && drag.single) setRange(0, SLOTS.length - 1); drag = null; });
 }
@@ -79,12 +79,23 @@ q.addEventListener("input", () => {
 });
 res.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) O.select(O.studies[+b.dataset.s]); });
 
-// ---------- score bug ----------
-const bug = $("bug");
+// ---------- filter chip (Goldy, 2026-12-18: the always-on score bug had no function) ----------
+// Hidden until something is filtered; then the slanted chip names the topic, years and search, and its × puts the whole globe back.
+const bug = $("bug"); bug.classList.add("pe");
 function drawBug() {
-  const k = O.state.hotTopic, a = +y0.value, b = +y1.value;
-  bug.innerHTML = `<span class="b-grp">GRP</span><span class="b-t" style="--c:${k ? O.colour(k) : "var(--crease)"}">${k ? esc(NAME[k]) : "All topics"}</span><span class="b-y">${a === 0 ? "To " + SLOTS[b][1] : SLOTS[a][0] + "–" + SLOTS[b][1]}</span>`;
+  const k = O.state.hotTopic, a = +y0.value, b = +y1.value, full = a === 0 && b === SLOTS.length - 1, term = q.value.trim();
+  const segs = [];
+  if (k) segs.push(`<span class="b-t" style="--c:${O.colour(k)}">${esc(NAME[k])}</span>`);
+  if (!full) segs.push(`<span class="b-y">${a === b ? SLOTS[a][0] : SLOTS[a][0] + "–" + SLOTS[b][1]}</span>`);
+  if (term) segs.push(`<span class="b-y">“${esc(term.length > 24 ? term.slice(0, 23) + "…" : term)}”</span>`);
+  bug.hidden = !segs.length;
+  bug.innerHTML = segs.length ? segs.join("") + `<button type="button" class="b-x" aria-label="Clear filters and show every study">× Clear</button>` : "";
 }
+bug.addEventListener("click", (e) => {
+  if (!e.target.closest(".b-x")) return;
+  q.value = ""; res.innerHTML = ""; O.reset(); setRange(0, SLOTS.length - 1); drawYears(); drawBug();
+});
+q.addEventListener("input", drawBug);
 O.ev.addEventListener("topic", (e) => { O.KEYS.forEach((kk, i) => listBtn[i].classList.toggle("hot", kk === e.detail)); drawYears(); drawBug(); });
 O.ev.addEventListener("select", drawYears);
 $("zin").onclick = () => O.zoom(0.8); $("zout").onclick = () => O.zoom(1.25);
