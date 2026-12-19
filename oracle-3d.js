@@ -247,9 +247,16 @@ const up = (e) => {
 };
 cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
 cv.addEventListener("pointerleave", () => { if (S.hover) { S.hover = null; paint(); ev.dispatchEvent(new CustomEvent("hover", { detail: null })); } });
-cv.addEventListener("wheel", (e) => { e.preventDefault(); api.zoom(Math.exp(e.deltaY * 0.0012)); }, { passive: false });
+// On a scrolling page (the Oracles page) the wheel only zooms once the globe is in hand (clicked or dragged), or with Ctrl/Cmd held,
+// so scrolling past the globe still scrolls the page. On the full-screen preview it always zooms.
+const paged = document.documentElement.scrollHeight > innerHeight + 4 || !!stage.closest(".o3m");
+let held = false;
+cv.addEventListener("pointerdown", () => { held = true; });
+stage.addEventListener("pointerleave", () => { held = false; });
+cv.addEventListener("wheel", (e) => { if (paged && !held && !e.ctrlKey && !e.metaKey) return; e.preventDefault(); api.zoom(Math.exp(e.deltaY * 0.0012)); }, { passive: false });
 addEventListener("keydown", (e) => {
-  if (e.target.closest && e.target.closest("input,textarea")) return;
+  if (e.target.closest && e.target.closest("input,textarea,select")) return;
+  if (stage.closest(".o3m") && !stage.matches(":hover") && !stage.contains(document.activeElement)) return;   // on the Oracles page, keys only steer the globe while you're on it
   const k = e.key, step = 0.12;
   if (k === "ArrowLeft") turn(-step, 0); else if (k === "ArrowRight") turn(step, 0); else if (k === "ArrowUp") turn(0, -step); else if (k === "ArrowDown") turn(0, step);
   else if (k === "+" || k === "=") api.zoom(0.85); else if (k === "-" || k === "_") api.zoom(1.18);

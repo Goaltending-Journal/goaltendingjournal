@@ -4,14 +4,14 @@
    view (GRP | topic | years), a lock-on reticle with a leader line, zoom controls, and the study as a broadcast lower third
    with its closest related studies (from the 3090 layout) as links to follow. No text ever sits on the globe itself.
    On phones the rail sits on top and the years become a compact horizontal bar. */
-const O = window.GRP_ORACLE3D, $ = (id) => document.getElementById(id), stage = $("o3-stage"), cv = $("o3-canvas");
+const O = window.GRP_ORACLE3D, $ = (id) => document.getElementById(id.startsWith("o3-") ? id : "o3-" + id) || document.getElementById(id), stage = $("o3-stage"), cv = $("o3-canvas");
 const NAME = Object.fromEntries(O.TOPICS);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // canvas coordinates -> stage coordinates
 const scr = (v) => { const p = O.screen(v); p.x += cv.offsetLeft; p.y += cv.offsetTop; return p; };
 
 // ---------- lower third + reticle ----------
-const card = $("card"), ret = $("ret"), leader = document.querySelector("#leader path");
+const card = $("card"), ret = $("ret"), leader = document.querySelector("#o3-leader path, #leader path");
 let shown = null;
 const hrefOf = (s) => s.doi ? "https://doi.org/" + s.doi : s.link || (s.pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + s.pmid + "/" : null);
 const short = (t, n = 64) => t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : t;
@@ -62,8 +62,8 @@ $("vall").addEventListener("click", () => setRange(0, SLOTS.length - 1));
     const i = +r.dataset.i; drag = { i, moved: false, single: +y0.value === i && +y1.value === i }; setRange(i, i); e.preventDefault();
   });
   addEventListener("pointermove", (e) => {
-    if (!drag) { const dt = e.target.closest && e.target.closest("#vt .dt"); if (dt && !O.state.sel) showCard(O.studies[+dt.dataset.s]); return; }
-    const r = document.elementFromPoint(e.clientX, e.clientY)?.closest("#vt .vr"); if (r && +r.dataset.i !== drag.i) { drag.moved = true; setRange(drag.i, +r.dataset.i); }
+    if (!drag) { const dt = e.target.closest && e.target.closest(".dt"); if (dt && !O.state.sel) showCard(O.studies[+dt.dataset.s]); return; }
+    const r = document.elementFromPoint(e.clientX, e.clientY)?.closest(".vr"); if (r && +r.dataset.i !== drag.i) { drag.moved = true; setRange(drag.i, +r.dataset.i); }
   });
   addEventListener("pointerup", () => { if (drag && !drag.moved && drag.single) setRange(0, SLOTS.length - 1); drag = null; });
 }

@@ -1,0 +1,102 @@
+/* Master Oracle 3D on the Oracles page (Goldy, 2026-12-18): the Broadcast HUD from oracle-3d.html, scoped under .o3m so it sits
+   inside the page as the first frame, with the other Oracles as a dashboard below it. */
+.o3m{position:relative;height:clamp(600px,80svh,820px);margin:0 0 40px;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--bg)}
+.o3m #o3-stage{position:absolute;inset:0}
+.o3m .o3-fb{position:absolute;left:var(--rw,280px);right:0;top:0;bottom:0;overflow:auto;padding:24px;margin:0;list-style:none;font:14px/1.45 var(--serif)}
+.o3m .o3-fb[hidden]{display:none}
+.o3m .o3-fb li{padding:8px 0;border-top:1px solid var(--rule)}
+
+.o3m #o3-stage{--rw:280px;position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 58% 46%,color-mix(in srgb,var(--crease) 10%,var(--bg)),var(--bg) 62%)}
+.o3m #o3-canvas{position:absolute;top:0;bottom:0;left:var(--rw);width:calc(100% - var(--rw));height:100%;display:block;cursor:grab;touch-action:none}
+.o3m #o3-hud{position:absolute;inset:0;pointer-events:none;font:12px "IBM Plex Mono",ui-monospace,monospace;color:var(--fog)}
+.o3m #o3-hud .pe{pointer-events:auto}
+/* reticle + leader */
+.o3m .ret{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;opacity:0;transition:opacity .2s}
+.o3m .ret i{position:absolute;width:9px;height:9px;border:1.5px solid var(--rc,var(--crease))}
+.o3m .ret i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.o3m .ret i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.o3m .ret i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.o3m .ret i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.o3m .ret.on{opacity:1;animation:lock .35s ease-out}
+@keyframes lock{from{transform:scale(1.8);opacity:0}}
+.o3m #o3-leader{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.o3m #o3-leader path{fill:none;stroke:var(--rc,var(--crease));stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+/* rail */
+.o3m .o3-side{position:absolute;left:0;top:0;bottom:0;width:var(--rw);box-sizing:border-box;padding:18px 18px 16px clamp(16px,2.4vw,26px);border-right:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,transparent);display:flex;flex-direction:column;gap:10px}
+.o3m .o3-side h4{display:flex;align-items:baseline;justify-content:space-between;margin:6px 0 0;font:600 11px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--fog)}
+.o3m .o3-side h4 button{border:0;background:none;padding:0;color:var(--crease);font:600 11px Jost,sans-serif;letter-spacing:.06em;text-transform:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.o3m .o3-side input{width:100%;box-sizing:border-box;padding:8px 2px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--fg);font:14px "Source Serif 4",serif;outline:none}
+.o3m .o3-side input:focus{border-bottom-color:var(--crease)}
+.o3m .o3-side ul{list-style:none;margin:0;padding:0}
+.o3m .o3-side li button{display:flex;align-items:center;gap:10px;width:100%;padding:4px 8px;border:0;background:none;color:var(--fg);font:14px Jost,sans-serif;text-align:left;cursor:pointer}
+.o3m .o3-side li button i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.o3m .o3-side li button:hover{color:var(--c)}
+.o3m .o3-side li button.hot{color:var(--crease);box-shadow:inset 2px 0 0 var(--crease);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,transparent),transparent)}
+.o3m #o3-res{flex:none;max-height:34%;overflow:auto}.o3m #o3-res:empty{display:none}
+.o3m #o3-res li button{display:block;font:13px/1.35 "Source Serif 4",serif;color:var(--fog);padding:6px 8px;border-left:2px solid color-mix(in srgb,var(--c) 60%,transparent)}
+.o3m #o3-res li button em{display:block;font:500 10.5px "IBM Plex Mono",monospace;font-style:normal;color:var(--c);letter-spacing:.06em}
+.o3m #o3-res li button:hover{color:var(--fg)}
+/* vertical years */
+.o3m #o3-vt{flex:1;min-height:0;overflow:auto;margin:0 -8px 0 0;padding:2px 8px 2px 0;user-select:none;scrollbar-width:thin}
+.o3m .vr{display:grid;grid-template-columns:64px 1fr;align-items:center;min-height:15px;padding-left:8px;border-left:2px solid transparent;cursor:pointer;transition:background .2s}
+.o3m .vr.empty{min-height:4px}
+.o3m .vr:hover{background:color-mix(in srgb,var(--crease) 7%,transparent)}
+.o3m .vy{font:500 10.5px/1 "IBM Plex Mono",monospace;letter-spacing:.04em;color:var(--fog)}
+.o3m .vd{display:flex;flex-wrap:wrap;gap:3px;padding:2.5px 0}
+.o3m .dt{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:var(--c);box-shadow:0 0 6px color-mix(in srgb,var(--c) 70%,transparent);cursor:pointer;transition:transform .15s,opacity .2s}
+.o3m .dt:hover{transform:scale(1.5)}
+.o3m .dt.off{opacity:.16;box-shadow:none}
+.o3m .dt.sel{outline:1.5px solid var(--fg);outline-offset:2px}
+.o3m #o3-vt.ranged .vr.on{border-left-color:var(--crease);background:color-mix(in srgb,var(--crease) 6%,transparent)}
+.o3m #o3-vt.ranged .vr.on .vy{color:var(--fg)}
+.o3m #o3-vt.ranged .vr:not(.on) .dt{opacity:.12;box-shadow:none}
+.o3m #o3-vt.ranged .vr:not(.on) .vy{opacity:.5}
+/* phone year bar (hidden on desktop) */
+.o3m .scrub{display:none;position:relative;margin:2px 2px 0}
+.o3m .scrub svg{width:100%;height:40px;display:block;overflow:visible}
+.o3m .scrub .o3-lab{display:flex;justify-content:space-between;letter-spacing:.06em}.o3m .scrub .o3-lab b{color:var(--fg);font-weight:500}
+.o3m .scrub input{position:absolute;left:0;right:0;top:0;width:100%;height:30px;margin:0;padding:0;border:0;background:none;-webkit-appearance:none;appearance:none;pointer-events:none}
+.o3m .scrub input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:4px;height:30px;border-radius:2px;background:var(--crease);border:0;cursor:ew-resize}
+.o3m .scrub input::-moz-range-thumb{pointer-events:auto;width:4px;height:30px;border-radius:2px;background:var(--crease);border:0;cursor:ew-resize}
+.o3m .scrub input::-webkit-slider-runnable-track{background:none}.o3m .scrub input::-moz-range-track{background:none}
+/* zoom */
+.o3m .zoom{position:absolute;right:clamp(12px,3vw,28px);top:50%;transform:translateY(-50%);display:grid;gap:6px;justify-items:center}
+.o3m .zoom button{width:30px;height:30px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,transparent);color:var(--fg);font:500 16px "IBM Plex Mono",monospace;cursor:pointer}
+.o3m .zoom button:hover{border-color:var(--crease);color:var(--crease)}
+.o3m .zoom .bar{width:2px;height:90px;background:var(--line);position:relative}.o3m .zoom .bar i{position:absolute;left:-3px;width:8px;height:2px;background:var(--crease)}
+/* score bug */
+.o3m .bug{position:absolute;left:calc(var(--rw) + 22px);top:18px;display:flex;font:600 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+.o3m .bug span{display:flex;align-items:center;height:30px;padding:0 18px 0 20px;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);margin-right:-6px}
+.o3m .bug span:first-child{padding-left:14px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.o3m .bug .b-grp{background:var(--crease);color:var(--bg);font-weight:700}
+.o3m .bug .b-t{background:var(--c);color:#0d1211;transition:background .4s}
+.o3m .bug .b-y{background:color-mix(in srgb,var(--fg) 10%,var(--bg));color:var(--fg);font:500 12px "IBM Plex Mono",monospace}
+/* lower third */
+.o3m .card{position:absolute;left:calc(var(--rw) + 24px);right:clamp(64px,6vw,84px);max-width:780px;bottom:26px;display:grid;grid-template-columns:118px 1fr;opacity:0;transform:translateX(-18px);transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.o3m .card.on{opacity:1;transform:none}
+.o3m .lt-y{background:var(--rc);color:#0d1211;display:flex;flex-direction:column;justify-content:center;padding:10px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.o3m .lt-y small{font:700 9.5px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.o3m .lt-y b{font:600 34px/1 var(--display,Jost),sans-serif;letter-spacing:.01em}
+.o3m .lt-b{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);padding:12px 16px 11px 26px;margin-left:-9px;clip-path:polygon(12px 0,100% 0,100% 100%,0 100%);border-top:2px solid var(--rc);border-bottom:1px solid var(--line)}
+.o3m .lt-b h3{margin:0 0 4px;font:600 16px/1.3 "Source Serif 4",serif;color:var(--fg)}
+.o3m .lt-b .by{font:13px "Source Serif 4",serif;color:var(--fog)}
+.o3m .lt-b .tg{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.o3m .lt-b .tg span{display:inline-flex;align-items:center;gap:5px}.o3m .lt-b .tg span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.o3m .lt-b a{color:var(--crease);font-weight:500}
+.o3m .rel{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
+.o3m .rel .rh{font:700 9.5px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--fog)}
+.o3m .rl{border:0;background:none;padding:0;color:var(--fg);font:12.5px "Source Serif 4",serif;cursor:pointer;text-align:left}
+.o3m .rl em{font:500 10.5px "IBM Plex Mono",monospace;font-style:normal;color:var(--c);margin-right:6px}
+.o3m .rl:hover{color:var(--c);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){
+.o3m #o3-stage{--rw:0px;--rh:212px}
+.o3m #o3-canvas{left:0;width:100%;top:var(--rh);height:calc(100% - var(--rh))}
+.o3m .o3-side{right:0;bottom:auto;height:var(--rh);width:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:6px}
+.o3m .o3-side h4,.o3m #o3-vt,.o3m #o3-res{display:none}
+.o3m .o3-side ul.topics{display:flex;flex-wrap:wrap;gap:0 2px}.o3m .o3-side ul.topics li button{padding:3px 6px;font-size:12px;gap:6px}.o3m .o3-side ul.topics li button i{width:7px;height:7px}
+.o3m .scrub{display:block}
+.o3m .bug{left:12px;top:calc(var(--rh) + 10px)}.o3m .bug span{height:26px;font-size:11px}
+.o3m .card{left:10px;right:10px;bottom:14px;grid-template-columns:84px 1fr;max-height:46%;overflow:auto}.o3m .lt-y b{font-size:24px}.o3m .lt-y small{display:none}.o3m .lt-b h3{font-size:15px}
+.o3m .rel .rl:nth-of-type(n+3){display:none}
+.o3m .zoom{top:calc(var(--rh) + 48px);transform:none;right:12px}.o3m .zoom .bar{display:none}
+}
+@media (prefers-reduced-motion:reduce){.o3m .ret.on{animation:none}.o3m .card{transition:opacity .2s}}
+
