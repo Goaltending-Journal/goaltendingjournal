@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Workshops · The Goaltending Research Project</title>
-<meta name="description" content="GRP Workshops: a monthly virtual design sprint where goalie coaches work in small groups on one area of practice, with a featured researcher.">
+<meta name="description" content="GRP Workshops: a monthly virtual design sprint where goalie coaches work in small groups on one area of practice, with a featured researcher, plus the GRP Virtual Conference.">
 <meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -85,10 +85,71 @@ section { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .sched b { display: block; font: 500 17px/1.3 var(--serif); }
 .sched span.when { font: 13.5px var(--sans); color: var(--muted); }
 
+/* Virtual Conference tab (moved from conference.html, Goldy 2026-12-18; layout A "Ticket" from 2026-11-04). Scoped to #conference. */
+#conference ul, #conference ol { list-style: none; margin: 0; padding: 0; }
+#conference .clab { display: block; font: 500 11px var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+/* Ticket band */
+#conference .ticket { display: grid; grid-template-columns: minmax(0, 1fr) 210px; border-block: 1px solid var(--rule); overflow: hidden; }
+#conference .ticket dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; margin: 0; padding: clamp(18px, 3vw, 28px) 0; }
+#conference .ticket dd { margin: 6px 0 0; font: 600 18px/1.3 var(--display); }
+#conference .stub { display: grid; place-items: center; padding: 20px; border-left: 2px dashed var(--rule); }
+#conference .tk { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; color: var(--fg); text-decoration: none; font: 500 12px var(--label); letter-spacing: 0.14em; text-transform: uppercase; text-align: center; }
+#conference .tk svg { width: 78px; height: 50px; overflow: visible; transition: transform 0.3s ease, filter 0.3s ease; }
+#conference .tk .o { fill: var(--bg); stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+#conference .tk .d { stroke: currentColor; stroke-width: 1.4; stroke-dasharray: 2 3; }
+#conference .tk:hover svg, #conference .tk:focus-visible svg { transform: rotate(-8deg) translateY(-3px); filter: drop-shadow(0 8px 16px var(--accent)); }
+
+/* Sections */
+#conference .sec { margin-top: 0; }
+#conference .sec > h3 { font: 600 clamp(24px, 3vw, 30px)/1.15 var(--display); margin-bottom: 18px; }
+#conference .lineup { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 14px; }
+#conference .lineup li { text-align: center; font-family: var(--sans); }
+#conference .lineup b { display: block; margin-top: 10px; font: 600 15px var(--display); }
+#conference .lineup small { display: block; margin-top: 2px; font: 500 11px var(--label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+#conference .av { display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--c), 0 0 24px -4px var(--c); transition: transform 0.25s ease; }
+#conference .av svg { width: 58%; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; }
+#conference .lineup li:hover .av { transform: translateY(-3px); }
+#conference .day { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--rule); }
+#conference .day li { position: relative; padding: 16px 14px 0 0; }
+#conference .day li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+#conference .day li.split::before { background: linear-gradient(90deg, var(--jade-a), var(--jade-b)); }
+#conference .day b { display: block; font: 600 16px var(--display); }
+#conference .day span { display: block; margin-top: 4px; font: 14px/1.45 var(--sans); color: var(--muted); }
+#conference .rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+#conference .rooms li { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: center; padding: 16px 18px; border-left: 3px solid var(--c); }
+#conference .rooms i { grid-row: span 2; width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 14px var(--c); }
+#conference .rooms b { font: 600 16px var(--display); }
+#conference .rooms small { font: 500 11px var(--label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+@media (max-width: 860px) {
+  #conference .ticket { grid-template-columns: minmax(0, 1fr); }
+  #conference .stub { border-left: 0; border-top: 2px dashed var(--rule); }
+  #conference .lineup { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #conference .day { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 2px solid var(--rule); padding-left: 18px; }
+  #conference .day li { padding: 0 0 18px; }
+  #conference .day li::before { top: 5px; left: -25px; }
+  #conference .rooms { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) { .ticket dl { grid-template-columns: minmax(0, 1fr); } .av { width: 72px; height: 72px; } }
+@media (prefers-reduced-motion: reduce) { #conference .tk svg, #conference .av { transition: none; } }
+
+/* Tabs: Monthly Workshops and the Virtual Conference (Goldy, 2026-12-18) */
+.views { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.views button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; background: none; color: var(--fg); font: 500 14.5px var(--sans); text-align: left; cursor: pointer; }
+.views button i { width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--jade-c)); box-shadow: 0 0 8px var(--c, var(--jade-c)); flex: none; }
+.views button[aria-current="true"] { font-weight: 700; }
+.rail .vlab { margin: 0 0 6px; font: 700 10px/1 var(--label); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.ws-facts { display: grid; gap: 18px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.wsv > .v { display: grid; gap: 40px; min-width: 0; }
+#conference > h2 { margin-bottom: -26px; }
+.wsv.js > .v:not(.on), .rail.js .ws-facts.off { display: none; }
+
 @media (max-width: 880px) {
   body { font-size: 16px; }
   .frame { grid-template-columns: minmax(0, 1fr); }
-  .rail { position: static; order: 2; margin-top: 32px; }
+  .rail { position: static; margin-bottom: 28px; }
+  .views { display: flex; flex-wrap: wrap; gap: 6px; }
+  .views button { width: auto; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 999px; font-size: 13px; }
 }
 @media (max-width: 640px) {
   .next { grid-template-columns: minmax(0, 1fr); padding: 20px; }
@@ -109,7 +170,7 @@ section { scroll-margin-top: calc(var(--nav-h) + 16px); }
       <a href="toolkits.html">Toolkits</a>
       <a href="research.html">Oracles</a>
       <a href="workshops.html" aria-current="page">Workshops</a>
-      <a href="conference.html">Conference</a>
+      <a href="briefs.html">Briefs</a>
       <a href="goalies.html">NHL DataViz</a>
       <a href="about.html">About</a>
     </nav>
@@ -120,18 +181,24 @@ section { scroll-margin-top: calc(var(--nav-h) + 16px); }
   <div class="wrap">
   <header class="lid lid-photo" style="--lid-img:url(photos/reviews-header.jpg);--lid-pos:50%" aria-labelledby="h-workshops"><div class="tt"><div class="bar"></div><div class="eb">Sharing</div><h1 id="h-workshops">Workshops</h1></div></header>
     <div class="frame">
-      <aside class="rail rail-open" id="about-workshops" aria-labelledby="h-about-ws">
-        <h2 id="h-about-ws">The Workshop</h2>
-        <p class="who">A monthly virtual design sprint. Coaches work together in small groups on one area of practice, and a featured researcher shares their work.</p>
-        <ul class="facts">
-          <li class="director"><span class="lab">Moderator</span><b>Justin Goldman</b></li>
-          <li><span class="lab">Featured researcher</span><span class="v">One each month, sharing work that fits the groups' design task.</span></li>
-          <li><span class="lab">Who it's for</span><span class="v">Goalie coaches at every level.</span></li>
-        </ul>
-        <p class="tba">No panel and no advisory board. Just coaches and researchers talking about the current research.</p>
+      <aside class="rail rail-open" id="about-workshops" aria-label="Workshops">
+        <nav aria-label="Workshops"><p class="vlab">Workshops</p><ul class="views" id="views">
+          <li><button type="button" data-v="workshops"><i></i>Monthly Workshops</button></li>
+          <li><button type="button" data-v="conference" style="--c: var(--jade-a)"><i></i>Virtual Conference</button></li>
+        </ul></nav>
+        <div class="ws-facts" id="ws-facts">
+          <h2 id="h-about-ws">The Workshop</h2>
+          <p class="who">A monthly virtual design sprint. Coaches work together in small groups on one area of practice, and a featured researcher shares their work.</p>
+          <ul class="facts">
+            <li class="director"><span class="lab">Moderator</span><b>Justin Goldman</b></li>
+            <li><span class="lab">Featured researcher</span><span class="v">One each month, sharing work that fits the groups' design task.</span></li>
+            <li><span class="lab">Who it's for</span><span class="v">Goalie coaches at every level.</span></li>
+          </ul>
+        </div>
       </aside>
 
-      <div class="main">
+      <div class="main wsv" id="wsv">
+        <div class="v" id="workshops">
         <section id="next" aria-labelledby="h-next">
           <h2 id="h-next">Next session</h2>
           <article class="next" id="next-card"></article>
@@ -152,6 +219,60 @@ section { scroll-margin-top: calc(var(--nav-h) + 16px); }
           <p class="sub">Workshops run every month. Dates and featured researchers are added here as they are set.</p>
           <ul class="sched" id="sched"></ul>
         </section>
+        </div>
+
+        <!-- Virtual Conference (moved from conference.html, Goldy 2026-12-18). To update: edit the ticket values, the speakers and the rooms. -->
+        <div class="v" id="conference">
+        <h2 id="h-conf">Virtual Conference</h2>
+        <section class="ticket" aria-label="Conference details">
+          <dl>
+            <div><dt class="clab">Date</dt><dd>To be announced</dd></div>
+            <div><dt class="clab">Where</dt><dd>Online, open to the public</dd></div>
+            <div><dt class="clab">Entry fee</dt><dd>To be announced</dd></div>
+          </dl>
+          <div class="stub">
+            <span class="tk">
+              <svg viewBox="0 0 64 40" aria-hidden="true"><path class="o" d="M4 6h56v9a5 5 0 0 0 0 10v9H4v-9a5 5 0 0 0 0-10z"/><path class="d" d="M44 8v24"/><circle cx="20" cy="20" r="3" style="fill:var(--jade-a)"/><circle cx="27" cy="16" r="2.4" style="fill:var(--jade-b)"/><circle cx="27" cy="24" r="2.4" style="fill:var(--jade-c)"/><circle cx="14" cy="15" r="2" style="fill:var(--jade-a)"/><circle cx="14" cy="25" r="2" style="fill:var(--jade-b)"/></svg>
+              <span>Join the GRP: free sign-up opens soon</span>
+            </span>
+          </div>
+        </section>
+
+        <section class="sec" aria-labelledby="h-lineup">
+          <h3 id="h-lineup">The lineup</h3>
+          <ul class="lineup">
+              <li style="--c: var(--jade-a)"><span class="av" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7"/><path d="M7 36c2-8 8-11 13-11s11 3 13 11"/></svg></span><b>Speaker 01</b><small>To be announced</small></li>
+              <li style="--c: var(--jade-a)"><span class="av" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7"/><path d="M7 36c2-8 8-11 13-11s11 3 13 11"/></svg></span><b>Speaker 02</b><small>To be announced</small></li>
+              <li style="--c: var(--jade-a)"><span class="av" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7"/><path d="M7 36c2-8 8-11 13-11s11 3 13 11"/></svg></span><b>Speaker 03</b><small>To be announced</small></li>
+              <li style="--c: var(--jade-a)"><span class="av" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7"/><path d="M7 36c2-8 8-11 13-11s11 3 13 11"/></svg></span><b>Speaker 04</b><small>To be announced</small></li>
+              <li style="--c: var(--jade-a)"><span class="av" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7"/><path d="M7 36c2-8 8-11 13-11s11 3 13 11"/></svg></span><b>Speaker 05</b><small>To be announced</small></li>
+              <li style="--c: var(--jade-a)"><span class="av" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7"/><path d="M7 36c2-8 8-11 13-11s11 3 13 11"/></svg></span><b>Speaker 06</b><small>To be announced</small></li>
+          </ul>
+        </section>
+
+        <section class="sec" aria-labelledby="h-day">
+          <h3 id="h-day">The day</h3>
+          <ol class="day">
+            <li><b>Opening</b><span>Welcome and the year in goalie research</span></li>
+            <li><b>Keynotes</b><span>Talks from the lineup</span></li>
+            <li class="split"><b>Breakout groups</b><span>Pick a room by topic</span></li>
+            <li><b>Panel</b><span>Speakers answer your questions</span></li>
+            <li><b>Close</b><span>What we take back to the ice</span></li>
+          </ol>
+        </section>
+
+        <section class="sec" aria-labelledby="h-rooms">
+          <h3 id="h-rooms">Breakout rooms</h3>
+          <ul class="rooms">
+              <li style="--c: var(--t-vis)"><i aria-hidden="true"></i><b>Vision &amp; Anticipation</b><small>Breakout room</small></li>
+              <li style="--c: var(--t-dev)"><i aria-hidden="true"></i><b>Development &amp; Coaching</b><small>Breakout room</small></li>
+              <li style="--c: var(--t-psy)"><i aria-hidden="true"></i><b>Psychology &amp; Cognition</b><small>Breakout room</small></li>
+              <li style="--c: var(--t-hip)"><i aria-hidden="true"></i><b>Hip &amp; Groin</b><small>Breakout room</small></li>
+              <li style="--c: var(--t-bio)"><i aria-hidden="true"></i><b>Movement &amp; Biomechanics</b><small>Breakout room</small></li>
+              <li style="--c: var(--t-stats)"><i aria-hidden="true"></i><b>Performance Analytics</b><small>Breakout room</small></li>
+          </ul>
+        </section>
+        </div>
       </div>
     </div>
   </div>
@@ -169,7 +290,7 @@ section { scroll-margin-top: calc(var(--nav-h) + 16px); }
    researcher: the featured researcher's name; link: a page about their work (optional).
    Months with no entry are filled in automatically for the next six months as "Date to be announced". */
 const SESSIONS = [
-  // { month: "2027-01", date: "", time: "", topic: "", researcher: "", link: "" },
+  { month: "2027-01", date: "2027-01-28", time: "1:00 PM EST", topic: "Welcome to the GRP", researcher: "", link: "" },
 ];
 
 (function workshops() {
@@ -178,8 +299,10 @@ const SESSIONS = [
   const ym = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
   const byMonth = Object.fromEntries(SESSIONS.map((s) => [s.month || (s.date || "").slice(0, 7), s]));
   const months = [];
+  const cur = byMonth[ym(now)], ahead = cur && cur.date && new Date(cur.date + "T23:59:59") >= now;
+  const start = ahead ? 0 : 1;   // this month while its session is still ahead, otherwise next month
   for (let i = 0; i < 6; i++) {
-    const d = new Date(now.getFullYear(), now.getMonth() + 1 + i, 1);   // starts next month
+    const d = new Date(now.getFullYear(), now.getMonth() + start + i, 1);
     months.push({ ...(byMonth[ym(d)] || {}), first: d });
   }
   const mon = (d) => d.toLocaleDateString("en-US", { month: "short" });
@@ -199,7 +322,7 @@ const SESSIONS = [
   const n = months[0];
   document.getElementById("next-card").innerHTML = `${tile(n)}
     <div>
-      <p class="kicker">${long(n.first)} · GRP Workshop</p>
+      <p class="kicker">${long(n.first)}</p>
       <h3 class="${n.topic ? "" : "tba"}">${n.topic ? topic(n) : "Topic to be announced"}</h3>
       <ul class="meta">
         <li>${ic.cal}${when(n)}</li>
@@ -213,6 +336,24 @@ const SESSIONS = [
   // The months after the next one; the next session already has its own card above
   document.getElementById("sched").innerHTML = months.slice(1).map((s) => `<li>${tile(s)}
     <div><b>${s.topic ? topic(s) : long(s.first)}</b><span class="when">${s.topic || s.date ? when(s) + (s.researcher ? ` · ${who(s)}` : "") : "Topic, researcher and date to be announced"}</span></div></li>`).join("");
+})();
+
+/* Tabs: one view at a time; #conference opens the Conference (old conference.html links forward here) */
+(function () {
+  const box = document.getElementById("wsv"), list = document.getElementById("views"), facts = document.getElementById("ws-facts");
+  const btns = [...list.querySelectorAll("button[data-v]")], ids = btns.map((b) => b.dataset.v);
+  box.classList.add("js"); facts.parentElement.classList.add("js");
+  function show(id, push) {
+    if (!ids.includes(id)) id = "workshops";
+    box.querySelectorAll(":scope > .v").forEach((v) => v.classList.toggle("on", v.id === id));
+    btns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.v === id)));
+    facts.classList.toggle("off", id !== "workshops");
+    if (push) history.replaceState(null, "", "#" + id);
+  }
+  list.addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b) { show(b.dataset.v, true); scrollTo({ top: 0, behavior: "smooth" }); } });
+  addEventListener("hashchange", () => show(location.hash.slice(1), false));
+  show(location.hash.slice(1), false);
+  if (location.hash) addEventListener("load", () => scrollTo(0, 0));   // open the tab with the header in view
 })();
 </script>
 </body>
