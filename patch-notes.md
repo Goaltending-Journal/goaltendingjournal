@@ -11,6 +11,18 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.43.0 · 18 December 2026
+The enhanced Master Oracle comes to the Oracles page.
+- **Master Oracle:** now a 3D globe you can turn any way, zoom into and fly around. Every study is a light placed near the studies most like it, and its height above the glass shows its year. Pick a study to see it as a broadcast-style lower third with its closest related studies. Search, choose a topic or drag down the years in the rail to narrow it, and a chip over the globe clears your filters in one click.
+- **Oracles page:** every Oracle now lives in one wider frame, with the Oracles as tabs across the top and one rail beside them.
+
+## v0.42.0 · 18 December 2026
+- **Briefs:** the Monthly Briefs have their own page and menu item again. Issue 1 (November 2026) is out, covering October, and the December issue is now Issue 2.
+- **Workshops:** the Virtual Conference is now a tab on the Workshops page. The January workshop, "Welcome to the GRP", is on Thursday, January 28 at 1:00 PM EST.
+- **Menu:** it now reads Toolkits, Oracles, Briefs, Workshops, NHLDVP and Mission (About is now Mission).
+- **Toolkits:** the Introduction is now Start Here, laid out as a table of contents, and More Resources takes the place of Monthly Briefs.
+- **Research 101:** a new question, "How is Research Designed?", and a new visual comparing a thesis with a journal article.
+
 ## v0.41.0 · 16 December 2026
 - **Key Topics & Gaps:** every topic tile now shows two studies on a small timeline, its Foundational Study and its Latest Study, and a "Why it matters" button opens a short summary of the topic. Each topic's Open Gaps now fold into its own tile, so the separate Open Gaps list is gone. Reading both studies paints the topic's crease (saved progress starts fresh).
 
