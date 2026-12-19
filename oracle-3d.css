@@ -140,3 +140,9 @@
 .o3m #o3-vt .vr.empty{padding:0}
 .o3m .tr-body[hidden]{display:none}
 @media (min-width:881px){.o3m #o3-stage{--o3-fit:.8}}
+/* filter chip: only while filtering, with a Clear segment */
+.o3m #o3-stage .bug[hidden]{display:none}
+.o3m #o3-stage .bug .b-x{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;height:30px;padding:0 16px 0 20px;margin-left:-6px;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);background:var(--crease);color:var(--bg);font:700 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:background .2s}
+.o3m #o3-stage .bug .b-x:hover{background:var(--fg)}
+.o3m #o3-stage .bug .b-x:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+@media (max-width:700px){.o3m #o3-stage .bug .b-x{height:26px;font-size:11px}}

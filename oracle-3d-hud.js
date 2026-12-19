@@ -79,12 +79,23 @@ q.addEventListener("input", () => {
 });
 res.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) O.select(O.studies[+b.dataset.s]); });
 
-// ---------- score bug ----------
-const bug = $("bug");
+// ---------- filter chip (Goldy, 2026-12-18: the always-on score bug had no function) ----------
+// Hidden until something is filtered; then the slanted chip names the topic, years and search, and its × puts the whole globe back.
+const bug = $("bug"); bug.classList.add("pe");
 function drawBug() {
-  const k = O.state.hotTopic, a = +y0.value, b = +y1.value;
-  bug.innerHTML = `<span class="b-grp">GRP</span><span class="b-t" style="--c:${k ? O.colour(k) : "var(--crease)"}">${k ? esc(NAME[k]) : "All topics"}</span><span class="b-y">${a === 0 ? "To " + SLOTS[b][1] : SLOTS[a][0] + "–" + SLOTS[b][1]}</span>`;
+  const k = O.state.hotTopic, a = +y0.value, b = +y1.value, full = a === 0 && b === SLOTS.length - 1, term = q.value.trim();
+  const segs = [];
+  if (k) segs.push(`<span class="b-t" style="--c:${O.colour(k)}">${esc(NAME[k])}</span>`);
+  if (!full) segs.push(`<span class="b-y">${a === b ? SLOTS[a][0] : SLOTS[a][0] + "–" + SLOTS[b][1]}</span>`);
+  if (term) segs.push(`<span class="b-y">“${esc(term.length > 24 ? term.slice(0, 23) + "…" : term)}”</span>`);
+  bug.hidden = !segs.length;
+  bug.innerHTML = segs.length ? segs.join("") + `<button type="button" class="b-x" aria-label="Clear filters and show every study">× Clear</button>` : "";
 }
+bug.addEventListener("click", (e) => {
+  if (!e.target.closest(".b-x")) return;
+  q.value = ""; res.innerHTML = ""; O.reset(); setRange(0, SLOTS.length - 1); drawYears(); drawBug();
+});
+q.addEventListener("input", drawBug);
 O.ev.addEventListener("topic", (e) => { O.KEYS.forEach((kk, i) => listBtn[i].classList.toggle("hot", kk === e.detail)); drawYears(); drawBug(); });
 O.ev.addEventListener("select", drawYears);
 $("zin").onclick = () => O.zoom(0.8); $("zout").onclick = () => O.zoom(1.25);
