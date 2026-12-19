@@ -242,7 +242,8 @@ main.wrap > .lid{margin-bottom:-24px}
 @font-face{font-family:"GRP Light";src:url(fonts/geist-latin.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
 .tkx[data-s="toc"]{gap:0;max-width:900px}
 .tkx[data-s="toc"] .tkg{--g:var(--crease);display:grid;grid-template-columns:110px minmax(0,1fr);column-gap:20px;border-top:1px solid color-mix(in srgb,var(--fog) 35%,transparent)}
-.tkx[data-s="toc"] .tkg:first-child{border-top:0}
+.tkx[data-s="toc"] .tkg:first-of-type{border-top:0}
+.tkx[data-s="toc"] .tk-sh{margin:0;padding-bottom:14px;border-bottom:2px solid var(--chalk);font:600 clamp(28px,3.6vw,34px)/1 var(--display);letter-spacing:-.01em;color:var(--chalk)}
 .tkx[data-s="toc"] .tkg-explore{--g:var(--t-dev)}
 .tkx[data-s="toc"] .tkg-build{--g:var(--t-eq)}
 .tkx[data-s="toc"] h3{margin:0;padding-top:34px;font:600 12px/1 var(--f-body);letter-spacing:.18em;color:var(--g)}
@@ -453,8 +454,9 @@ main.wrap > .lid{margin-bottom:-24px}
   </div>
   <div class="bviews" id="bviews">
   <section class="bv welcome" id="welcome" aria-label="Start Here">
-    <!-- Start Here (Goldy, 2026-12-18, concept B "Contents"): the toolkit index as a table of contents, no top text; group name in the margin, big light numerals, hairlines, no boxes. Was tiles (PR #177). The Director's note moved to About as "Welcome to the GRP" -->
+    <!-- Start Here (Goldy, 2026-12-18, concept B "Contents"): the toolkit index as a table of contents under a "Start Here" title and rule; group name in the margin, big light numerals, hairlines, no boxes. Was tiles (PR #177). The Director's note moved to About as "Welcome to the GRP" -->
     <div class="tkx" data-s="toc">
+        <h2 class="tk-sh">Start Here</h2>
         <section class="tkg tkg-learn" aria-label="Learn"><h3>Learn</h3><ol>
           <li><a href="#r101"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C7 4 9.5 4 12 5.5 14.5 4 17 4 20 5.5V19c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0z"/><path d="M12 5.5V19"/></svg><span class="tx"><b>Research 101</b><span>This five-part module gives you the essentials for how sports research works, along with the most common acronyms and terms you'll encounter.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#topics"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M3 18h18"/></svg><span class="tx"><b>Key Topics &amp; Gaps</b><span>Learn about the nine research topics and what limitations currently exist.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
