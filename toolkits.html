@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Toolkits · The Goaltending Research Project</title>
-<meta name="description" content="GRP Toolkits for everyone: Research 101, Key Topics &amp; Gaps, Monthly Briefs, Research Map, Peer Reviews, the Video Analysis Guide and the Glossary.">
+<meta name="description" content="GRP Toolkits for everyone: Research 101, Key Topics &amp; Gaps, More Resources, Research Map, Peer Reviews, the Video Analysis Guide and the Glossary.">
 <meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -238,6 +238,25 @@ main.wrap > .lid{margin-bottom:-24px}
 .tkx[data-s="t"] .ar{color:var(--g)}
 .tkx[data-s="t"] a:hover .tx b,.tkx[data-s="t"] a:focus-visible .tx b{color:var(--g)}
 .tkx[data-s="t"] a:hover .n{color:var(--g)}
+/* C: Start Here as a table of contents (Goldy picked concept B, 2026-12-18): group in the margin, light numerals, hairline rows, no boxes */
+@font-face{font-family:"GRP Light";src:url(fonts/geist-latin.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
+.tkx[data-s="toc"]{gap:0;max-width:900px}
+.tkx[data-s="toc"] .tkg{--g:var(--crease);display:grid;grid-template-columns:110px minmax(0,1fr);column-gap:20px;border-top:1px solid color-mix(in srgb,var(--fog) 35%,transparent)}
+.tkx[data-s="toc"] .tkg:first-of-type{border-top:0}
+.tkx[data-s="toc"] .tk-sh{margin:0;padding-bottom:14px;border-bottom:2px solid var(--chalk);font:600 clamp(28px,3.6vw,34px)/1 var(--display);letter-spacing:-.01em;color:var(--chalk)}
+.tkx[data-s="toc"] .tkg-explore{--g:var(--t-dev)}
+.tkx[data-s="toc"] .tkg-build{--g:var(--t-eq)}
+.tkx[data-s="toc"] h3{margin:0;padding-top:34px;font:600 12px/1 var(--f-body);letter-spacing:.18em;color:var(--g)}
+.tkx[data-s="toc"] li+li a{border-top:1px solid var(--line)}
+.tkx[data-s="toc"] a{display:grid;grid-template-columns:76px 30px minmax(0,1fr) 20px;gap:16px;align-items:center;padding:16px 10px;transition:background-color .25s}
+.tkx[data-s="toc"] a:hover,.tkx[data-s="toc"] a:focus-visible{background:color-mix(in srgb,var(--chalk) 4%,transparent)}
+.tkx[data-s="toc"] .n{font:300 48px/1 "GRP Light",var(--display);letter-spacing:-.02em;color:var(--g)}
+.tkx[data-s="toc"] a:hover .n{color:var(--g)}
+.tkx[data-s="toc"] svg{width:24px;height:24px;stroke:var(--g);stroke-width:1.5}
+.tkx[data-s="toc"] .ar{color:var(--g)}
+.tkx[data-s="toc"] a:hover .tx b,.tkx[data-s="toc"] a:focus-visible .tx b{color:var(--g)}
+@media (max-width:640px){.tkx[data-s="toc"] .tkg{grid-template-columns:minmax(0,1fr)}.tkx[data-s="toc"] h3{padding:22px 0 4px}
+  .tkx[data-s="toc"] a{grid-template-columns:48px 24px minmax(0,1fr);gap:12px;padding:14px 4px}.tkx[data-s="toc"] .n{font-size:34px}.tkx[data-s="toc"] .ar{display:none}}
 @media (max-width:640px){.tk-cols{grid-template-columns:34px minmax(0,1fr);gap:0 12px;padding:0 14px 8px}.tk-cols span+span{padding-left:0}.tkx[data-s="t"] a{grid-template-columns:34px minmax(0,1fr);gap:6px 12px;padding:16px 14px;align-items:start}.tkx[data-s="t"] svg{display:none}.tkx[data-s="t"] .ar{display:none}.tkx[data-s="t"] .n{font-size:16px;padding-top:3px}}
 @media (max-width:760px){.tkx[data-s="b"]{grid-template-columns:minmax(0,1fr)}.tkx[data-s="c"] ol{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.tkx[data-s="a"] a{grid-template-columns:26px minmax(0,1fr) 16px;gap:12px}.tkx[data-s="a"] .n{display:none}}
@@ -327,8 +346,6 @@ main.wrap > .lid{margin-bottom:-24px}
 .tk-gap small b{color:var(--chalk);font-weight:600}
 @media (prefers-reduced-motion:reduce){.tk-st.active::before{animation:none}}
 @media (max-width:880px){.bframe{grid-template-columns:minmax(0,1fr)}.railcol{position:static}.views{display:flex;flex-wrap:wrap;gap:6px}.views button{width:auto;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}}
-/* Monthly Brief view (Goldy picked option A "Journal issue", 2026-12-02): publishing record, masthead, issue drawn from monthly-brief/YYYY-MM.md */
-.monthly-v{min-width:0}
 /* Glossary Toolkit (Goldy, 2026-12-15): every GRP term A to Z, last in the rail. Terms and the Research 101 acronyms come from
    glossary-data.js (one list for both pages). Open layout: hairline rows, no boxes. */
 /* Watch & Listen Toolkit (Goldy, 2026-12-15, layout A "Featured screen"): one featured talk that plays on the page after a
@@ -399,52 +416,6 @@ main.wrap > .lid{margin-bottom:-24px}
 .gl-none{padding:28px 0;color:var(--fog)}
 .gl-v mark{background:color-mix(in srgb,var(--crease) 30%,transparent);color:inherit;border-radius:2px}
 @media (max-width:640px){.gl-sec{grid-template-columns:minmax(0,1fr)}.gl-sec>h3{position:static;font-size:28px;margin-bottom:6px}.gl-row{grid-template-columns:minmax(0,1fr)}}
-.monthly-v>h2{margin:0;font:600 34px/1 var(--display)}
-.monthly-v>.lead{margin:8px 0 20px;max-width:60ch;font-size:15px;line-height:1.55;color:var(--fog)}
-.mb-rec{margin:0 0 26px;display:grid;gap:8px}
-.mb-rec .lab{display:flex;justify-content:space-between;font:600 11px var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--fog)}
-.mb-rec .yrow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start}
-.mb-rec .y{font:500 11px/30px var(--f-data);color:var(--mute)}
-.mb-rec .yr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
-.mb-rec .m{all:unset;box-sizing:border-box;display:grid;gap:5px;justify-items:center;font:500 10.5px var(--f-data);color:var(--mute)}
-.mb-rec .m i{display:block;width:100%;height:30px;border-radius:5px;border:1px dashed var(--line)}
-.mb-rec .m.pub{cursor:pointer;color:var(--chalk)}
-.mb-rec .m.pub i{border:1px solid var(--crease);background:linear-gradient(180deg,color-mix(in srgb,var(--crease) 55%,transparent),color-mix(in srgb,var(--crease) 22%,transparent));box-shadow:0 0 12px color-mix(in srgb,var(--crease) 35%,transparent)}
-.mb-rec .m.pub:hover i{box-shadow:0 0 18px color-mix(in srgb,var(--crease) 55%,transparent)}
-.mb-rec .m.on i{outline:2px solid var(--chalk);outline-offset:2px}
-.mb-rec .m.nx{color:var(--fog)}
-.mb-rec .m.nx i{border-color:var(--crease)}
-.mb-rec .m:focus-visible i{outline:2px solid var(--crease);outline-offset:2px}
-.mb-issue{min-width:0;max-width:78ch}
-.mb-mast{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:end;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px}
-.mb-no{grid-row:span 2;font:400 84px/.8 var(--display);color:var(--crease)}
-.mb-no small{display:block;font:600 10.5px var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--fog);margin-bottom:8px}
-.mb-mast .mb-mo{margin:0;font:400 clamp(30px,4.4vw,42px)/1 var(--display)}
-.mb-mast .meta{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 13.5px var(--f-body);color:var(--fog)}
-.mb-body .note{font:italic 400 16px/1.55 var(--serif);color:var(--fog);border-left:3px solid var(--crease);padding-left:14px;margin:0 0 22px;max-width:66ch}
-.mb-body h3{display:flex;gap:10px;align-items:baseline;font:400 24px/1.15 var(--display);margin:28px 0 10px}
-.mb-body h3 span{font:500 12px var(--f-data);color:var(--mute)}
-.mb-body h4{font:600 12px var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--fog);margin:20px 0 6px}
-.mb-body p,.mb-body li{font:16px/1.65 var(--serif);color:var(--chalk)}
-.mb-body p{margin:0 0 12px}
-.mb-body ul,.mb-body ol{margin:0 0 12px;padding-left:20px}
-.mb-body li{margin:6px 0}
-.mb-body li.sub{margin-left:20px;list-style-type:circle}
-.mb-body li b{font-family:var(--f-body);font-weight:600;font-size:15px}
-.mb-body a{color:inherit;text-decoration:underline;text-decoration-color:var(--crease);text-underline-offset:3px;overflow-wrap:anywhere}
-.mb-body a:hover{color:var(--crease)}
-.mb-body blockquote{margin:0 0 14px;padding:2px 0 2px 14px;border-left:3px solid var(--line);color:var(--fog)}
-.mb-body code{font:500 .85em var(--f-data)}
-.mb-body .tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:0 0 14px}
-.mb-body table{border-collapse:collapse;width:100%;min-width:560px;font:14px/1.45 var(--f-body)}
-.mb-body th,.mb-body td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-.mb-body th{font-weight:500;color:var(--fog);font-size:12.5px}
-.mb-body tr:last-child td{border-bottom:0}
-.mb-body td i{font-family:var(--serif)}
-.mb-body .tp{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.mb-body .tp::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
-.mb-body .next{font:italic 15px var(--serif);color:var(--fog);margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
-@media (max-width:620px){.mb-rec .yrow{grid-template-columns:minmax(0,1fr)}.mb-rec .y{line-height:1}.mb-rec .yr{gap:3px}.mb-rec .m{font-size:9px}.mb-no{font-size:64px}.mb-mast{gap:4px 16px}}
 </style>
 <link rel="stylesheet" href="brand.css">
 <link rel="stylesheet" href="research-map.css">
@@ -457,10 +428,10 @@ main.wrap > .lid{margin-bottom:-24px}
     <nav aria-label="Main" id="nav">
       <a href="toolkits.html" aria-current="page">Toolkits</a>
       <a href="research.html">Oracles</a>
+      <a href="briefs.html">Briefs</a>
       <a href="workshops.html">Workshops</a>
-      <a href="conference.html">Conference</a>
-      <a href="goalies.html">NHL DataViz</a>
-      <a href="about.html">About</a>
+      <a href="goalies.html">NHLDVP</a>
+      <a href="about.html">Mission</a>
     </nav>
   </div>
 </header>
@@ -471,25 +442,25 @@ main.wrap > .lid{margin-bottom:-24px}
   <div class="bframe">
   <div class="railcol rail-open">
   <aside class="brail" aria-label="Toolkits"><nav aria-label="Toolkits"><h5>Toolkits</h5><ul class="views" id="views">
-      <li><button type="button" data-v="welcome"><i></i>Introduction</button></li>
+      <li><button type="button" data-v="welcome"><i></i>Start Here</button></li>
       <li><button type="button" data-v="r101"><i></i>Research 101</button></li>
       <li><button type="button" data-v="topics"><i></i>Key Topics &amp; Gaps</button></li>
-      <li><button type="button" data-v="monthly"><i></i>Monthly Briefs</button></li>
+      <li><button type="button" data-v="watch"><i></i>More Resources</button></li>
       <li><button type="button" data-v="tracker"><i></i>Research Map</button></li>
       <li><button type="button" data-v="featured"><i></i>Peer Reviews</button></li>
       <li><button type="button" data-v="video"><i></i>Video Analysis Guide</button></li>
-      <li><button type="button" data-v="watch"><i></i>More Resources</button></li>
       <li><button type="button" data-v="glossary"><i></i>Glossary</button></li>
     </ul></nav></aside>
   </div>
   <div class="bviews" id="bviews">
-  <section class="bv welcome" id="welcome" aria-label="Introduction">
-    <!-- Introduction (Goldy, 2026-12-18): title + the toolkit index as tiles under NO. / TOOLKIT column heads; intro text and photo removed. The Director's note moved to About as "Welcome to the GRP" -->
-    <div class="tkx" data-s="t">
+  <section class="bv welcome" id="welcome" aria-label="Start Here">
+    <!-- Start Here (Goldy, 2026-12-18, concept B "Contents"): the toolkit index as a table of contents under a "Start Here" title and rule; group name in the margin, big light numerals, hairlines, no boxes. Was tiles (PR #177). The Director's note moved to About as "Welcome to the GRP" -->
+    <div class="tkx" data-s="toc">
+        <h2 class="tk-sh">Start Here</h2>
         <section class="tkg tkg-learn" aria-label="Learn"><h3>Learn</h3><ol>
           <li><a href="#r101"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C7 4 9.5 4 12 5.5 14.5 4 17 4 20 5.5V19c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0z"/><path d="M12 5.5V19"/></svg><span class="tx"><b>Research 101</b><span>This five-part module gives you the essentials for how sports research works, along with the most common acronyms and terms you'll encounter.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#topics"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M3 18h18"/></svg><span class="tx"><b>Key Topics &amp; Gaps</b><span>Learn about the nine research topics and what limitations currently exist.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#monthly"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 14h3"/></svg><span class="tx"><b>Monthly Briefs</b><span>A consistent monthly published report that includes new evidence, updates on all of the active research, any new verifiable findings, field news, corrections, and more.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#watch"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.5"/></svg><span class="tx"><b>More Resources</b><span>A curated collection of coaching resources, with an emphasis on ecological dynamics, skill acquisition, and motor learning.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
         </ol></section>
         <section class="tkg tkg-explore" aria-label="Explore"><h3>Explore</h3><ol>
           <li><a href="research.html"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg><span class="tx"><b>Research Oracles</b><span>A separate feature that houses the entirety of our project's deep Knowledge Base. This is like a living, breathing library of evidence-based goaltending research.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
@@ -595,14 +566,12 @@ main.wrap > .lid{margin-bottom:-24px}
   <!-- Research Tracker (Goldy, 2026-11-29; Research Map since 2026-12-11): Research Map and Open Gaps tabs; filled by research-tracker-view.js -->
   <section class="tracker-v bv" id="tracker" aria-labelledby="h-tracker"><h2 id="h-tracker">Research Map</h2></section>
 
-  <!-- Monthly Brief (Goldy, 2026-12-02): one issue a month; index monthly-brief.js, issues in monthly-brief/; filled by monthly-brief-view.js -->
-  <section class="monthly-v bv" id="monthly" aria-labelledby="h-monthly"><h2 id="h-monthly">Monthly Briefs</h2></section>
 
   <!-- Glossary (Goldy, 2026-12-15): every GRP term A to Z; data in glossary-data.js, filled below -->
   <!-- Watch & Listen (Goldy, 2026-12-15): "Coaches don't read, but they'll listen to podcasts and watch videos." Data in media-data.js -->
   <section class="wl-v bv" id="watch" aria-labelledby="h-watch">
     <h2 id="h-watch">More Resources</h2>
-    <p class="lead">Talks and podcast episodes on goaltending research, for when you'd rather watch or listen than read.</p>
+    <p class="lead">A curated collection of coaching resources, with an emphasis on ecological dynamics, skill acquisition, and motor learning.</p>
     <div class="wl-feat" id="wl-feat"></div>
     <div class="wl-k">Podcast episodes</div>
     <ol class="wl-eps" id="wl-eps"></ol>
@@ -634,8 +603,6 @@ main.wrap > .lid{margin-bottom:-24px}
 <script src="research-tracker.js"></script>
 <script src="tracker-land.js"></script>
 <script src="research-tracker-view.js" defer></script>
-<script src="monthly-brief.js"></script>
-<script src="monthly-brief-view.js" defer></script>
 <script src="glossary-data.js"></script>
 <script src="media-data.js"></script>
 <script>
@@ -766,6 +733,7 @@ main.wrap > .lid{margin-bottom:-24px}
   box.classList.add("js");
   function show(id, push) {
     if (id === "primer") { location.replace("about.html#welcome"); return; }
+    if (id === "monthly") { location.replace("briefs.html"); return; }   // Monthly Briefs became the Briefs page (Goldy, 2026-12-18)
     if (["latest", "briefs", "labs"].includes(id)) id = "featured";
     if (id === "knowledge-base" || id === "resources") { location.replace("about.html#knowledge-base"); return; }   // moved to About (Goldy, 2026-12-11)
     if (!ids.includes(id)) id = "welcome";   // the Welcome opens first (Goldy, 2026-12-10); Research 101 is next
