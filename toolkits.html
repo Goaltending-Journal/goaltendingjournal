@@ -238,6 +238,24 @@ main.wrap > .lid{margin-bottom:-24px}
 .tkx[data-s="t"] .ar{color:var(--g)}
 .tkx[data-s="t"] a:hover .tx b,.tkx[data-s="t"] a:focus-visible .tx b{color:var(--g)}
 .tkx[data-s="t"] a:hover .n{color:var(--g)}
+/* C: Start Here as a table of contents (Goldy picked concept B, 2026-12-18): group in the margin, light numerals, hairline rows, no boxes */
+@font-face{font-family:"GRP Light";src:url(fonts/geist-latin.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
+.tkx[data-s="toc"]{gap:0;max-width:900px}
+.tkx[data-s="toc"] .tkg{--g:var(--crease);display:grid;grid-template-columns:110px minmax(0,1fr);column-gap:20px;border-top:1px solid color-mix(in srgb,var(--fog) 35%,transparent)}
+.tkx[data-s="toc"] .tkg:first-child{border-top:0}
+.tkx[data-s="toc"] .tkg-explore{--g:var(--t-dev)}
+.tkx[data-s="toc"] .tkg-build{--g:var(--t-eq)}
+.tkx[data-s="toc"] h3{margin:0;padding-top:34px;font:600 12px/1 var(--f-body);letter-spacing:.18em;color:var(--g)}
+.tkx[data-s="toc"] li+li a{border-top:1px solid var(--line)}
+.tkx[data-s="toc"] a{display:grid;grid-template-columns:76px 30px minmax(0,1fr) 20px;gap:16px;align-items:center;padding:16px 10px;transition:background-color .25s}
+.tkx[data-s="toc"] a:hover,.tkx[data-s="toc"] a:focus-visible{background:color-mix(in srgb,var(--chalk) 4%,transparent)}
+.tkx[data-s="toc"] .n{font:300 48px/1 "GRP Light",var(--display);letter-spacing:-.02em;color:var(--g)}
+.tkx[data-s="toc"] a:hover .n{color:var(--g)}
+.tkx[data-s="toc"] svg{width:24px;height:24px;stroke:var(--g);stroke-width:1.5}
+.tkx[data-s="toc"] .ar{color:var(--g)}
+.tkx[data-s="toc"] a:hover .tx b,.tkx[data-s="toc"] a:focus-visible .tx b{color:var(--g)}
+@media (max-width:640px){.tkx[data-s="toc"] .tkg{grid-template-columns:minmax(0,1fr)}.tkx[data-s="toc"] h3{padding:22px 0 4px}
+  .tkx[data-s="toc"] a{grid-template-columns:48px 24px minmax(0,1fr);gap:12px;padding:14px 4px}.tkx[data-s="toc"] .n{font-size:34px}.tkx[data-s="toc"] .ar{display:none}}
 @media (max-width:640px){.tk-cols{grid-template-columns:34px minmax(0,1fr);gap:0 12px;padding:0 14px 8px}.tk-cols span+span{padding-left:0}.tkx[data-s="t"] a{grid-template-columns:34px minmax(0,1fr);gap:6px 12px;padding:16px 14px;align-items:start}.tkx[data-s="t"] svg{display:none}.tkx[data-s="t"] .ar{display:none}.tkx[data-s="t"] .n{font-size:16px;padding-top:3px}}
 @media (max-width:760px){.tkx[data-s="b"]{grid-template-columns:minmax(0,1fr)}.tkx[data-s="c"] ol{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.tkx[data-s="a"] a{grid-template-columns:26px minmax(0,1fr) 16px;gap:12px}.tkx[data-s="a"] .n{display:none}}
@@ -409,9 +427,9 @@ main.wrap > .lid{margin-bottom:-24px}
     <nav aria-label="Main" id="nav">
       <a href="toolkits.html" aria-current="page">Toolkits</a>
       <a href="research.html">Oracles</a>
-      <a href="workshops.html">Workshops</a>
       <a href="briefs.html">Briefs</a>
-      <a href="goalies.html">NHL DataViz</a>
+      <a href="workshops.html">Workshops</a>
+      <a href="goalies.html">NHLDVP</a>
       <a href="about.html">About</a>
     </nav>
   </div>
@@ -435,8 +453,8 @@ main.wrap > .lid{margin-bottom:-24px}
   </div>
   <div class="bviews" id="bviews">
   <section class="bv welcome" id="welcome" aria-label="Start Here">
-    <!-- Introduction (Goldy, 2026-12-18): title + the toolkit index as tiles under NO. / TOOLKIT column heads; intro text and photo removed. The Director's note moved to About as "Welcome to the GRP" -->
-    <div class="tkx" data-s="t">
+    <!-- Start Here (Goldy, 2026-12-18, concept B "Contents"): the toolkit index as a table of contents, no top text; group name in the margin, big light numerals, hairlines, no boxes. Was tiles (PR #177). The Director's note moved to About as "Welcome to the GRP" -->
+    <div class="tkx" data-s="toc">
         <section class="tkg tkg-learn" aria-label="Learn"><h3>Learn</h3><ol>
           <li><a href="#r101"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C7 4 9.5 4 12 5.5 14.5 4 17 4 20 5.5V19c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0z"/><path d="M12 5.5V19"/></svg><span class="tx"><b>Research 101</b><span>This five-part module gives you the essentials for how sports research works, along with the most common acronyms and terms you'll encounter.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#topics"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M3 18h18"/></svg><span class="tx"><b>Key Topics &amp; Gaps</b><span>Learn about the nine research topics and what limitations currently exist.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
