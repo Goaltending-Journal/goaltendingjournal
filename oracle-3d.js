@@ -188,7 +188,7 @@ world.quaternion.setFromEuler(new THREE.Euler(0.28, -0.6, 0));
 function size() {
   const r = cv.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
   renderer.setSize(W, H, false); cam.aspect = W / H; if (liftY) cam.setViewOffset(W, H, 0, H * liftY, W, H); else cam.clearViewOffset(); cam.updateProjectionMatrix();
-  const fit = cam.aspect < 1 ? 4.7 / Math.max(0.5, cam.aspect) * 0.8 : 4.7; if (Math.abs(distTo - HOME) < 1e-3) { distTo = dist = fit; } HOME = fit;
+  const fit = (cam.aspect < 1 ? 4.7 / Math.max(0.5, cam.aspect) * 0.8 : 4.7) * (parseFloat(getComputedStyle(stage).getPropertyValue("--o3-fit")) || 1);   // a page can bring the globe closer if (Math.abs(distTo - HOME) < 1e-3) { distTo = dist = fit; } HOME = fit;
   const s = H / (2 * Math.tan(cam.fov * Math.PI / 360)) * renderer.getPixelRatio();
   beads.material.uniforms.uScale.value = s; lights.material.uniforms.uScale.value = s;
 }
