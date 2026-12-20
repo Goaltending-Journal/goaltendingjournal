@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.43.1 · 20 December 2026
+- **Homepage:** the topics intro now explains that research can sit under more than one topic, which is why the topic counts add up to more than the total number of studies. It links to Toolkits and the Oracles.
+
 ## v0.43.0 · 18 December 2026
 The enhanced Master Oracle comes to the Oracles page.
 - **Master Oracle:** now a 3D globe you can turn any way, zoom into and fly around. Every study is a light placed near the studies most like it, and its height above the glass shows its year. Pick a study to see it as a broadcast-style lower third with its closest related studies. Search, choose a topic or drag down the years in the rail to narrow it, and a chip over the globe clears your filters in one click.
