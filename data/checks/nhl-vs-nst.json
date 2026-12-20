@@ -1,23 +1,23 @@
 {
- "checked": "2026-12-19",
+ "checked": "2026-12-20",
  "season": "2026-27",
- "nhlAsOf": "2026-12-19",
- "nstAsOf": "2026-12-19",
+ "nhlAsOf": "2026-12-20",
+ "nstAsOf": "2026-12-20",
  "goalies": 81,
- "matched": 48,
+ "matched": 49,
  "minor": [
   {
    "name": "Alex Nedeljkovic",
    "team": "SJS",
    "nhl": {
-    "gp": 14,
-    "sa": 410,
-    "ga": 50
+    "gp": 15,
+    "sa": 437,
+    "ga": 51
    },
    "nst": {
-    "gp": 15,
-    "sa": 408,
-    "ga": 50
+    "gp": 16,
+    "sa": 435,
+    "ga": 51
    }
   },
   {
@@ -32,20 +32,6 @@
     "gp": 25,
     "sa": 582,
     "ga": 60
-   }
-  },
-  {
-   "name": "Anton Forsberg",
-   "team": "LAK",
-   "nhl": {
-    "gp": 13,
-    "sa": 320,
-    "ga": 30
-   },
-   "nst": {
-    "gp": 13,
-    "sa": 319,
-    "ga": 30
    }
   },
   {
@@ -136,14 +122,14 @@
    "name": "Devin Cooley",
    "team": "CGY",
    "nhl": {
-    "gp": 16,
-    "sa": 459,
-    "ga": 47
+    "gp": 17,
+    "sa": 471,
+    "ga": 50
    },
    "nst": {
-    "gp": 16,
-    "sa": 458,
-    "ga": 47
+    "gp": 17,
+    "sa": 470,
+    "ga": 50
    }
   },
   {
@@ -192,28 +178,28 @@
    "name": "Jake Allen",
    "team": "NJD",
    "nhl": {
-    "gp": 13,
-    "sa": 346,
-    "ga": 43
+    "gp": 14,
+    "sa": 375,
+    "ga": 45
    },
    "nst": {
-    "gp": 13,
-    "sa": 345,
-    "ga": 43
+    "gp": 14,
+    "sa": 374,
+    "ga": 45
    }
   },
   {
    "name": "Jet Greaves",
    "team": "CBJ",
    "nhl": {
-    "gp": 17,
-    "sa": 446,
-    "ga": 49
+    "gp": 18,
+    "sa": 483,
+    "ga": 54
    },
    "nst": {
-    "gp": 17,
-    "sa": 444,
-    "ga": 49
+    "gp": 18,
+    "sa": 481,
+    "ga": 54
    }
   },
   {
@@ -318,28 +304,28 @@
    "name": "Logan Thompson",
    "team": "WSH",
    "nhl": {
-    "gp": 25,
-    "sa": 608,
-    "ga": 67
+    "gp": 26,
+    "sa": 631,
+    "ga": 70
    },
    "nst": {
-    "gp": 25,
-    "sa": 609,
-    "ga": 67
+    "gp": 26,
+    "sa": 632,
+    "ga": 70
    }
   },
   {
    "name": "Michael DiPietro",
    "team": "BOS",
    "nhl": {
-    "gp": 11,
-    "sa": 287,
-    "ga": 22
+    "gp": 12,
+    "sa": 325,
+    "ga": 26
    },
    "nst": {
-    "gp": 11,
-    "sa": 286,
-    "ga": 22
+    "gp": 12,
+    "sa": 324,
+    "ga": 26
    }
   },
   {
@@ -430,28 +416,28 @@
    "name": "Stuart Skinner",
    "team": "WPG",
    "nhl": {
-    "gp": 23,
-    "sa": 624,
-    "ga": 68
+    "gp": 24,
+    "sa": 644,
+    "ga": 69
    },
    "nst": {
-    "gp": 23,
-    "sa": 623,
-    "ga": 68
+    "gp": 24,
+    "sa": 643,
+    "ga": 69
    }
   },
   {
    "name": "Tristan Jarry",
    "team": "EDM",
    "nhl": {
-    "gp": 13,
-    "sa": 358,
-    "ga": 33
+    "gp": 14,
+    "sa": 378,
+    "ga": 35
    },
    "nst": {
-    "gp": 13,
-    "sa": 359,
-    "ga": 33
+    "gp": 14,
+    "sa": 379,
+    "ga": 35
    }
   }
  ],
@@ -460,14 +446,14 @@
    "name": "Jesper Wallstedt",
    "team": "MIN",
    "nhl": {
-    "gp": 30,
-    "sa": 757,
-    "ga": 68
+    "gp": 31,
+    "sa": 777,
+    "ga": 72
    },
    "nst": {
-    "gp": 30,
-    "sa": 754,
-    "ga": 68
+    "gp": 31,
+    "sa": 774,
+    "ga": 72
    }
   }
  ]
