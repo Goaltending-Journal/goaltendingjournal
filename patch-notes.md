@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.43.2 · 20 December 2026
+- **Toolkits:** shorter Start Here descriptions for Research 101, Research Oracles and Research Map, so every entry fits on two lines.
+
 ## v0.43.1 · 20 December 2026
 - **Homepage:** the topics intro now explains that research can sit under more than one topic, which is why the topic counts add up to more than the total number of studies. It links to Toolkits and the Oracles.
 
