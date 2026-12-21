@@ -28,6 +28,8 @@
 .o3m .o3-side li button i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
 .o3m .o3-side li button:hover{color:var(--c)}
 .o3m .o3-side li button.hot{color:var(--crease);box-shadow:inset 2px 0 0 var(--crease);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,transparent),transparent)}
+/* search sits at the foot of the rail (Goldy, 2026-12-21); results open above it */
+.o3m #o3-q{flex:none;margin-top:2px}
 .o3m #o3-res{flex:none;max-height:34%;overflow:auto}.o3m #o3-res:empty{display:none}
 .o3m #o3-res li button{display:block;font:13px/1.35 "Source Serif 4",serif;color:var(--fog);padding:6px 8px;border-left:2px solid color-mix(in srgb,var(--c) 60%,transparent)}
 .o3m #o3-res li button em{display:block;font:500 10.5px "IBM Plex Mono",monospace;font-style:normal;color:var(--c);letter-spacing:.06em}
@@ -89,6 +91,7 @@
 .o3m #o3-canvas{left:0;width:100%;top:var(--rh);height:calc(100% - var(--rh))}
 .o3m .o3-side{right:0;bottom:auto;height:var(--rh);width:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:6px}
 .o3m .o3-side h4,.o3m #o3-vt,.o3m #o3-res{display:none}
+.o3m #o3-q{order:-1}
 .o3m .o3-side ul.topics{display:flex;flex-wrap:wrap;gap:0 2px}.o3m .o3-side ul.topics li button{padding:3px 6px;font-size:12px;gap:6px}.o3m .o3-side ul.topics li button i{width:7px;height:7px}
 .o3m .scrub{display:block}
 .o3m #o3-stage .bug{left:12px;top:calc(var(--rh) + 10px)}.o3m #o3-stage .bug span{height:26px;font-size:11px}
