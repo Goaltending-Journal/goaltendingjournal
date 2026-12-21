@@ -1,0 +1,54 @@
+club,level,slot,name,player_id,catches,draft,league_now,team_now,source,checked
+BOS,EBUG,3,Kyle Chauvette,,R,,NHL,Boston Bruins,Goldy (working sheet),
+BOS,AHL,1,Jiri Patera,,L,2017 · Rd 6 · #161 (VGK),AHL,Providence Bruins,https://www.statscrew.com/minorhockey/roster/t-10154/y-2026,2026-12-21
+BOS,AHL,2,Simon Zajicek,,L,Undrafted,AHL,Providence Bruins,https://www.statscrew.com/minorhockey/roster/t-10154/y-2026,2026-12-21
+BOS,ECHL,1,Luke Cavallin,,R,Undrafted,ECHL,Maine Mariners,https://www.statscrew.com/minorhockey/roster/t-11835/y-2026,2026-12-21
+BOS,ECHL,2,Max Lundgren,,L,Undrafted,ECHL,Maine Mariners,https://www.statscrew.com/minorhockey/roster/t-11835/y-2026,2026-12-21
+BOS,Prospects,1,Yuri Ivanov,8486223,,2026 · Rd 2 · #56,RUSSIA-JR.,SPARTAK JR.,NHL feed draft/prospect list,
+BOS,Prospects,2,Roberto Henriquez,8486303,,2026 · Rd 6 · #170,USHL,GREEN BAY,NHL feed draft/prospect list,
+BUF,EBUG,4,Jack McNaughton,,L,Undrafted,NHL,Buffalo Sabres,Goldy (working sheet),
+BUF,AHL,1,Matt Villalta,,L,2017 · Rd 3 · #72,AHL,Rochester Americans,https://www.statscrew.com/minorhockey/stats/t-10127/y-2026,2026-12-21
+BUF,Prospects,1,Topias Leinonen,8483475,,2022 · Rd 2 · #41,FINLAND-JR.,JYP Jr.,NHL feed draft list,
+BUF,ECHL,2,Scott Ratzlaff,8484218,,2023 · Rd 5 · #141,ECHL,Orlando Solar Bears,https://www.statscrew.com/minorhockey/roster/t-11725/y-2026,2026-12-21
+BUF,Prospects,1,Samuel Meloche,8485590,,2025 · Rd 4 · #116,QMJHL,Rouyn-Noranda,NHL feed draft/prospect list,
+BUF,Prospects,2,Yevgeni Prokhorov,8485673,,2025 · Rd 7 · #199,RUSSIA-JR.,Dinamo-Shinnik Jr.,NHL feed draft/prospect list,
+DET,EBUG,5,Mason Kucenski,,L,Undrafted,,,Goldy (working sheet),
+DET,AHL,1,Trey Augustine,8484141,L,2023 · Rd 2 · #41,AHL,Grand Rapids Griffins,https://www.statscrew.com/minorhockey/roster/t-11176/y-2026,2026-12-21
+DET,AHL,2,Carter Gylander,,L,2019 · Rd 7 · #191,AHL,Grand Rapids Griffins,https://www.statscrew.com/minorhockey/roster/t-11176/y-2026,2026-12-21
+DET,Prospects,3,Rudy Guimond,8484453,,2023 · Rd 6 · #169,HIGH-CT,Taft School,NHL feed draft/prospect list,
+DET,Prospects,5,Michal Pradel,8485568,,2025 · Rd 3 · #75,USHL,Tri-City,NHL feed draft/prospect list,
+DET,Prospects,6,Michal Orsulak,8486080,,2026 · Rd 3 · #79,WHL,PRINCE ALBERT,NHL feed draft/prospect list,
+FLA,EBUG,3,Noah Altman,,L,,,,Goldy (working sheet),
+FLA,AHL,1,Cooper Black,8484900,L,Undrafted,AHL,Charlotte Checkers,https://www.statscrew.com/minorhockey/stats/t-11614/y-2026,2026-12-21
+FLA,AHL,2,Kirill Gerasimyuk,8482914,L,2021 · Rd 5 · #152,AHL,Charlotte Checkers,https://www.statscrew.com/minorhockey/stats/t-11614/y-2026,2026-12-21
+FLA,ECHL,1,Tyler Muszelik,8483736,L,2022 · Rd 6 · #189,ECHL,Savannah Ghost Pirates,https://www.statscrew.com/minorhockey/roster/t-11868/y-2026,2026-12-21
+FLA,Prospects,1,Louis-Antoine Denault,8485762,L,2026 · Rd 7 · #217,QMJHL,Newfoundland Regiment,NHL feed draft/prospect list,
+FLA,Prospects,2,Denis Gabdrakhmanov,8485094,L,2024 · Rd 7 · #201,VHL,Dynamo-Altay Barnaul,NHL feed draft/prospect list,
+FLA,Prospects,3,Olof Glifford,8484437,L,2023 · Rd 5 · #159,Liiga,HIFK,NHL feed draft/prospect list,
+FLA,Prospects,4,Yegor Midlak,8485686,L,2025 · Rd 7 · #224,MHL,MHK Spartak-MAH Moskva,NHL feed draft/prospect list,
+MTL,AHL,1,Kaapo Kahkonen,,,,AHL,Laval Rocket,https://www.statscrew.com/minorhockey/roster/t-11826/y-2026,2026-12-21
+MTL,Prospects,1,Mikus Vecvanags,8485038,L,2024 · Rd 5 · #134,BCHL,Victoria Grizzlies,NHL feed draft/prospect list,
+MTL,Prospects,2,Quentin Miller,8484416,L,2023 · Rd 4 · #128,NCAA,Western Michigan Univ.,NHL feed draft/prospect list,
+MTL,Prospects,3,Arseni Radkov,8485570,L,2025 · Rd 3 · #82,QMJHL,Val-d'Or Foreurs,NHL feed draft/prospect list,
+MTL,Prospects,4,Yevgeni Volokhin,8484424,L,2023 · Rd 5 · #144,VHL,Khimik Voskresensk,NHL feed draft/prospect list,
+MTL,Prospects,5,Alexis Cournoyer,8485615,L,2025 · Rd 5 · #145,NCAA,Univ. of Wisconsin,NHL feed draft/prospect list,
+MTL,Prospects,6,Emmett Croteau,8483765,L,2022 · Rd 6 · #162,NCAA,Dartmouth College,NHL feed draft/prospect list,
+OTT,AHL,1,Jackson Parsons,8485142,L,Undrafted,AHL,Belleville Senators,https://www.statscrew.com/minorhockey/stats/t-11827/y-2026,2026-12-21
+OTT,AHL,2,Kevin Reidler,8483762,L,2022 · Rd 5 · #151,AHL,Belleville Senators,https://www.statscrew.com/minorhockey/stats/t-11827/y-2026,2026-12-21
+OTT,Prospects,1,Lucas Beckman,8485580,L,2025 · Rd 4 · #97,QMJHL,Cape Breton Eagles,NHL feed draft/prospect list,
+OTT,Prospects,2,Elliot Lennon,8486252,L,2026 · Rd 4 · #110,USHL,Madison Capitols,NHL feed draft/prospect list,
+OTT,Prospects,3,Andrei Trofimov,8485679,L,2025 · Rd 7 · #213,MHL,Stalnye Lisy Magnitogorsk,NHL feed draft/prospect list,
+OTT,Prospects,4,Vladimir Nikitin,8484489,L,2023 · Rd 7 · #207,NAHL,New Hampshire Mountain Kings,NHL feed draft/prospect list,
+TBL,EBUG,3,Kyle Konin,,,,,,Goldy (working sheet),
+TBL,AHL,1,Mads Sogaard,,,,AHL,Syracuse Crunch,https://www.statscrew.com/minorhockey/stats/t-10568/y-2026,2026-12-21
+TBL,AHL,2,Olivier Rodrigue,,L,,AHL,Syracuse Crunch,https://www.statscrew.com/minorhockey/stats/t-10568/y-2026,2026-12-21
+TBL,ECHL,1,Harrison Meneghin,8484636,,2024 · Rd 7 · #206,ECHL,,,
+TBL,Prospects,1,Hugo Alnefelt,8481597,L,2019 · Rd 3 · #71,Liiga,HIFK,NHL feed draft/prospect list,
+TBL,Prospects,2,Nick Malik,8483767,,2022 · Rd 5 · #160,FINLAND,Kookoo,NHL feed draft/prospect list,
+TBL,Prospects,3,Caleb Heil,8485657,,2025 · Rd 7 · #193,USHL,Madison,NHL feed draft/prospect list,
+TBL,Prospects,4,Stepan Shurygin,8485801,,2026 · Rd 6 · #186,OHL,SAGINAW,NHL feed draft/prospect list,
+TOR,AHL,1,Artur Akhtyamov,,L,2020 · Rd 4 · #106,AHL,Toronto Marlies,https://www.statscrew.com/minorhockey/stats/t-11306/y-2026,2026-12-21
+TOR,AHL,2,Samuel Hlavaj,,L,Undrafted,AHL,Toronto Marlies,https://www.statscrew.com/minorhockey/stats/t-11306/y-2026,2026-12-21
+TOR,Prospects,3,Timofei Obvintsev,8485046,,2024 · Rd 5 · #157,RUSSIA-JR.,CSKA Jr.,NHL feed draft/prospect list,
+TOR,Prospects,4,Juuso Ainasto,8486235,,2026 · Rd 3 · #85,FINLAND-JR.,JOKERIT JR.,NHL feed draft/prospect list,
+TOR,Prospects,5,Patriks Plumins,8486253,,2026 · Rd 4 · #114,LATVIA,ZEMGALE,NHL feed draft/prospect list,

@@ -74,6 +74,13 @@
   }
   if (!reduce) requestAnimationFrame(tick);
 
+  // Clubs Goldy filled in by hand: AHL and ECHL goalies checked on each team's 2026-27 roster page, prospects from the NHL feed
+  function srcLine(c, rest) {
+    const on = (T.sheet || {})[c];
+    if (on === undefined) return `AHL, ECHL and prospects: the club's roster and prospect lists in the NHL feed, ${esc(T.asOf)}.`;
+    const links = [...new Set(rest.map((r) => r.src).filter(Boolean))];
+    return `AHL and ECHL: our depth sheet${links.length ? `, each goalie checked on the team's 2026-27 page (${links.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${i + 1}</a>`).join(", ")})` : ""}${on ? `, ${esc(on)}` : ""}. Prospects: the NHL feed's draft and prospect lists.`;
+  }
   function depth(c) {
     preview(c); open = true; stage.classList.add("deep");
     const k = TEAMS[c], t = team(c), rest = (T.depth[c] || []).filter((r) => !t.list.some((x) => x.g.id === r.id));
@@ -81,11 +88,12 @@
     const col = (h, items) => `<div class="tm-col"><h4>${h}</h4>${items.length ? `<ol>${items.join("")}</ol>` : `<p class="tm-none">None listed</p>`}</div>`;
     stage.querySelector(".tm-low").innerHTML = `<div class="tm-depth"><div class="tm-dh"><h3>Goalie depth chart</h3><button type="button" class="tm-back">Back to team</button></div>
       <div class="tm-cols">
-        ${col("NHL", t.list.map(({ g, s }) => row(g.name, g.id, `${s.gp} GP · ${sv(s.svp)} · ${g.catches === "R" ? "Right" : "Left"}`)))}
+        ${col("NHL", t.list.map(({ g, s }) => row(g.name, g.id, `${s.gp} GP · ${sv(s.svp)} · ${g.catches === "R" ? "Right" : "Left"}`))
+          .concat(rest.filter((r) => r.level === "EBUG").map((r) => row(r.name, null, "Emergency backup (EBUG)"))))}
         ${["AHL", "ECHL", "Prospects"].map((L) => col(L, rest.filter((r) => r.level === L).map((r) => row(r.name, r.id, esc([r.now, r.born && `Born ${r.born}`, r.draft].filter(Boolean).join(" · "))))) ).join("")}
       </div>
       ${staffList(c)}
-      <p class="tm-src">NHL goalies: NHL stats feed, ${esc(DATA.asOf)}. AHL, ECHL and prospects: the club's roster and prospect lists in the NHL feed, ${esc(T.asOf)}.${(T.staffLinks || {})[c] ? ` Staff: the club's own staff ${T.staffLinks[c].length > 1 ? "pages" : "page"} (${T.staffLinks[c].map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${T.staffLinks[c].length > 1 ? i + 1 : "link"}</a>`).join(", ")}), confirmed roles only, ${esc(T.staffAsOf)}.` : ""}</p></div>`;
+      <p class="tm-src">NHL goalies: NHL stats feed, ${esc(DATA.asOf)}. ${srcLine(c, rest)}${(T.staffLinks || {})[c] ? ` Staff: the club's own staff ${T.staffLinks[c].length > 1 ? "pages" : "page"} (${T.staffLinks[c].map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${T.staffLinks[c].length > 1 ? i + 1 : "link"}</a>`).join(", ")}), confirmed roles only, ${esc(T.staffAsOf)}.` : ""}</p></div>`;
     stage.querySelector(".tm-back").focus({ preventScroll: true });
   }
 
