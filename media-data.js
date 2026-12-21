@@ -1,12 +1,12 @@
 // Watch & Listen Toolkit (Goldy, 2026-12-15, layout A "Featured screen"): talks and podcast episodes on goaltending
 // research. Links come from the researcher notes (research/researchers/people/_archive/rob-gray.md). The video plays
-// on the page only after a click (youtube-nocookie embed); covers are drawn, no YouTube thumbnails.
+// on the page only after a click (youtube-nocookie embed); the cover is the talk's YouTube thumbnail (Goldy, 2026-12-21).
 window.GRP_MEDIA = {
   featured: {
     youtube: "THgShNfSibk",
     title: "An Ecological Approach to Hockey Goaltending Practice Design",
     who: "Rob Gray",
-    note: "A talk commissioned by The Goalie Guild (2022). Rob Gray applies ecological dynamics to ice hockey goaltending practice design and covers what research shows about skill acquisition in goalkeeping."
+    note: "Rob Gray applies ecological dynamics to goaltending practice design. Commissioned by The Goalie Guild (2022)."
   },
   podcast: { name: "The Perception & Action Podcast", host: "Rob Gray", url: "https://perceptionaction.com" },
   // [episode, title, date, topic, url]

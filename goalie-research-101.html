@@ -56,16 +56,26 @@ section[id]{scroll-margin-top:140px}
 button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-offset:2px}
 .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--crease);z-index:40;transition:width .1s linear}
 /* lesson strip */
-.lessons{position:sticky;top:58px;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--ice) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.lessons ol{grid-column:1/-1;grid-row:2;list-style:none;margin:0;padding:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.lessons a{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border:1px solid var(--line);border-radius:999px;color:var(--chalk);font-size:13px;font-weight:500;white-space:nowrap}
-.lessons a:hover{text-decoration:none;border-color:var(--crease)}
-.lessons a b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);font:600 12px var(--f-display);color:var(--fog);transition:all .3s ease}
-.lessons a.ok b{background:var(--crease);border-color:var(--crease);color:var(--ice)}
-.lessons a.here{border-color:var(--crease);background:var(--crease-dim)}
-.ls-bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
-.ls-bar i{display:block;height:100%;width:0;background:var(--crease);border-radius:inherit;transition:width .7s cubic-bezier(.2,.7,.2,1)}
-.ls-count{font-size:12px;font-weight:600;color:var(--fog);white-space:nowrap}
+/* Lesson rail (Goldy, 2026-12-21): a glowing timeline like the Briefs publishing record. Done lessons are lit nodes,
+   the line lights up to the furthest one done, and the lesson on screen gets a bright ring. */
+.lessons{position:sticky;top:58px;z-index:20;padding:12px 18px 8px;border:1px solid var(--line);border-radius:12px;
+  background:radial-gradient(120% 160% at 85% 0%,color-mix(in srgb,var(--crease) 12%,transparent),transparent 60%),color-mix(in srgb,var(--ice) 92%,transparent);backdrop-filter:blur(8px)}
+.ls-head{display:flex;justify-content:space-between;align-items:baseline;font:600 11px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--fog)}
+.ls-row{position:relative;margin-top:6px}
+.ls-trk,.ls-bar{position:absolute;left:10%;width:80%;top:14px;height:1px;background:var(--line)}
+.ls-bar{background:none;height:2px;top:13.5px}
+.ls-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,color-mix(in srgb,var(--crease) 55%,transparent),var(--crease));box-shadow:0 0 10px var(--crease);border-radius:2px;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.lessons ol{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.lessons a{display:grid;justify-items:center;gap:6px;padding:0 4px 4px;color:var(--fog);font-size:12.5px;font-weight:500;line-height:1.25;text-align:center}
+.lessons a:hover{text-decoration:none;color:var(--chalk)}
+.lessons a b{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:var(--ice);font:600 12px var(--f-display);color:var(--fog);transition:all .3s ease}
+.lessons a:hover b{border-color:var(--crease)}
+.lessons a.ok b{background:var(--crease);border-color:var(--crease);color:var(--ice);box-shadow:0 0 0 4px color-mix(in srgb,var(--crease) 18%,transparent),0 0 14px var(--crease)}
+.lessons a.here{color:var(--chalk)}
+.lessons a.here span{font-weight:600}
+.lessons a.here b{border-color:var(--chalk);color:var(--chalk);box-shadow:0 0 0 5px color-mix(in srgb,var(--crease) 30%,transparent),0 0 20px var(--crease)}
+.lessons a.here.ok b{background:var(--chalk);color:var(--ice)}
+.ls-count{font:600 12px var(--f-body);letter-spacing:0;text-transform:none;color:var(--chalk);white-space:nowrap}
 .done{justify-self:start;display:inline-flex;align-items:center;gap:10px;font:600 14px var(--f-body);color:var(--chalk);background:none;border:1px solid var(--line);border-radius:10px;padding:10px 16px 10px 12px;cursor:pointer}
 .done:hover{border-color:var(--crease)}
 .done i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:2px solid var(--crease);font-style:normal;font-size:12px;color:var(--ice)}
@@ -289,7 +299,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
 .res-col a b::after{content:" ↗";color:var(--crease)}
 .res-col a span{font-size:13px;color:var(--fog);line-height:1.45}
 .site-foot{max-width:1040px;margin:40px auto 0;border-top:1px solid var(--line);padding-top:24px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
-@media (max-width:640px){.lessons{top:52px}}
+@media (max-width:640px){.lessons{top:52px;padding:10px 8px 6px}.lessons a{font-size:10.5px;padding:0 1px 3px}.lessons a b{width:24px;height:24px}.ls-trk,.ls-bar{top:12px}.ls-bar{top:11.5px}}
 .aclist{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:0;max-width:820px;font-size:15px}
 .aclist dt{font-weight:700;color:var(--fg)}.aclist dd{margin:0;color:var(--fog)}
 /* Lessons as questions and tiles (Goldy, 2026-12-18): no photo bands, big titles */
@@ -344,15 +354,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
 
 
   <nav class="lessons" aria-label="Lessons">
-    <div class="ls-bar" aria-hidden="true"><i id="ls-fill"></i></div>
-    <ol>
-      <li><a href="#l1" data-l="1"><b>1</b><span>The basics</span></a></li>
-      <li><a href="#l2" data-l="2"><b>2</b><span>Thesis vs article</span></a></li>
-      <li><a href="#l3" data-l="3"><b>3</b><span>Acronyms</span></a></li>
-      <li><a href="#l4" data-l="4"><b>4</b><span>Foundational studies</span></a></li>
-      <li><a href="#l5" data-l="5"><b>5</b><span>Where to start</span></a></li>
-    </ol>
-    <span class="ls-count" id="ls-count">0 of 5 done</span>
+    <div class="ls-head"><span>Lessons</span><span class="ls-count" id="ls-count">0 of 5 done</span></div>
+    <div class="ls-row">
+      <span class="ls-trk" aria-hidden="true"></span><span class="ls-bar" aria-hidden="true"><i id="ls-fill"></i></span>
+      <ol>
+        <li><a href="#l1" data-l="1"><b>1</b><span>The Basics</span></a></li>
+        <li><a href="#l2" data-l="2"><b>2</b><span>Thesis vs Article</span></a></li>
+        <li><a href="#l3" data-l="3"><b>3</b><span>Acronyms Decoded</span></a></li>
+        <li><a href="#l4" data-l="4"><b>4</b><span>Foundational Studies</span></a></li>
+        <li><a href="#l5" data-l="5"><b>5</b><span>Continued Learning</span></a></li>
+      </ol>
+    </div>
   </nav>
 
   <article>
@@ -486,7 +498,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
 
   <!-- Lesson 3 -->
   <section class="lesson" id="l3" aria-labelledby="h-l3">
-    <header class="lhead"><span class="lnum">Lesson 3</span><h2 id="h-l3">Acronyms</h2></header>
+    <header class="lhead"><span class="lnum">Lesson 3</span><h2 id="h-l3">Acronyms Decoded</h2></header>
     <div class="qa">
       <h3 class="q">Why so many short forms?</h3>
       <p>Sports science papers lean on short forms. These are the ones you'll meet most often. Flip each card, then mark it "Got it" or "Still learning".</p>
@@ -582,7 +594,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--crease);outline-off
 
   <!-- Lesson 5 -->
   <section class="lesson" id="l5" aria-labelledby="h-l5">
-    <header class="lhead"><span class="lnum">Lesson 5</span><h2 id="h-l5">Where to Start</h2></header>
+    <header class="lhead"><span class="lnum">Lesson 5</span><h2 id="h-l5">Continued Learning</h2></header>
     <div class="qa">
       <h3 class="q">Where do I start reading?</h3>
       <p>These are learning resources, not evidence. All are free unless noted.</p>
@@ -660,7 +672,7 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
   function paint() {
     links.forEach((a) => a.classList.toggle("ok", done.includes(+a.dataset.l)));
     btns.forEach((b) => { const on = done.includes(+b.dataset.l); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "Lesson " + b.dataset.l + " done" : "Mark lesson " + b.dataset.l + " done"; });
-    $("ls-fill").style.width = (done.length / 5 * 100) + "%";
+    const top = done.length ? Math.max(...done) : 0; $("ls-fill").style.width = (top > 1 ? (top - 1) / 4 * 100 : 0) + "%";
     $("ls-count").textContent = done.length + " of 5 done";
   }
   btns.forEach((b) => b.addEventListener("click", () => {
