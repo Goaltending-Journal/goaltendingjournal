@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-20",
+ "checked": "2026-12-21",
  "season": "2026-27",
- "nhlAsOf": "2026-12-20",
- "nstAsOf": "2026-12-20",
- "goalies": 81,
- "matched": 49,
+ "nhlAsOf": "2026-12-21",
+ "nstAsOf": "2026-12-21",
+ "goalies": 84,
+ "matched": 52,
  "minor": [
   {
    "name": "Alex Nedeljkovic",
@@ -136,42 +136,42 @@
    "name": "Devon Levi",
    "team": "EDM",
    "nhl": {
-    "gp": 22,
-    "sa": 568,
-    "ga": 55
+    "gp": 23,
+    "sa": 604,
+    "ga": 57
    },
    "nst": {
-    "gp": 23,
-    "sa": 568,
-    "ga": 55
+    "gp": 24,
+    "sa": 604,
+    "ga": 57
    }
   },
   {
    "name": "Dylan Garand",
    "team": "NYR",
    "nhl": {
-    "gp": 22,
-    "sa": 535,
-    "ga": 53
+    "gp": 23,
+    "sa": 565,
+    "ga": 57
    },
    "nst": {
-    "gp": 22,
-    "sa": 536,
-    "ga": 53
+    "gp": 23,
+    "sa": 566,
+    "ga": 57
    }
   },
   {
    "name": "Ilya Sorokin",
    "team": "NYI",
    "nhl": {
-    "gp": 25,
-    "sa": 713,
-    "ga": 58
+    "gp": 26,
+    "sa": 735,
+    "ga": 60
    },
    "nst": {
-    "gp": 25,
-    "sa": 711,
-    "ga": 58
+    "gp": 26,
+    "sa": 733,
+    "ga": 60
    }
   },
   {
@@ -290,14 +290,14 @@
    "name": "Linus Ullmark",
    "team": "OTT",
    "nhl": {
-    "gp": 22,
-    "sa": 526,
-    "ga": 38
+    "gp": 23,
+    "sa": 555,
+    "ga": 40
    },
    "nst": {
-    "gp": 22,
-    "sa": 525,
-    "ga": 38
+    "gp": 23,
+    "sa": 554,
+    "ga": 40
    }
   },
   {
@@ -332,14 +332,14 @@
    "name": "Philipp Grubauer",
    "team": "SEA",
    "nhl": {
-    "gp": 18,
-    "sa": 471,
-    "ga": 48
+    "gp": 19,
+    "sa": 504,
+    "ga": 53
    },
    "nst": {
-    "gp": 18,
-    "sa": 469,
-    "ga": 48
+    "gp": 19,
+    "sa": 502,
+    "ga": 53
    }
   },
   {
@@ -416,14 +416,14 @@
    "name": "Stuart Skinner",
    "team": "WPG",
    "nhl": {
-    "gp": 24,
-    "sa": 644,
-    "ga": 69
+    "gp": 25,
+    "sa": 681,
+    "ga": 73
    },
    "nst": {
-    "gp": 24,
-    "sa": 643,
-    "ga": 69
+    "gp": 25,
+    "sa": 680,
+    "ga": 73
    }
   },
   {
