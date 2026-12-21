@@ -12,7 +12,7 @@
 -->
 
 ## v0.44.5 · 21 December 2026
-- **Oracles:** the page title now lines up with the left edge of the Oracle frame, the search box moved to the bottom of the rail under Years, and the Years column no longer shows a stray label for years with no studies.
+- **Oracles:** the page title now lines up with the left edge of the Oracle frame, the search box moved to the bottom of the rail under Years, and the Years column no longer shows a stray label for years with no studies, and studies before 2000 sit under "Pre-2K".
 
 ## v0.44.4 · 21 December 2026
 - **Toolkits:** new order on Start Here, grouped Learn, Explore, Apply and Build: Research 101, Fields of Study, Research Map, Research Oracles, Practice Design, Peer Reviews, Monthly Briefs and the Goalie Tracker Guide (was Video Analysis Guide). New text for Fields of Study, Practice Design and Monthly Briefs, so every description fits on two lines.

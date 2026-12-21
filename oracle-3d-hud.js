@@ -43,11 +43,11 @@ function drawYears() {
   let h = `<line x1="0" x2="${w}" y1="29" y2="29" stroke="var(--line)"/>`;
   SLOTS.forEach((sl, i) => { if (i === 0 || (sl[0] % 10 === 0 && sl[0] > CUT)) h += `<text x="${xs(i)}" y="41" text-anchor="${i ? "middle" : "start"}" font-size="9.5" fill="var(--fog)">${i ? sl[0] : "PRE"}</text>`; });
   by.forEach((list, i) => { const x = xs(i), on = i >= a && i <= b; list.forEach((s, j) => { const col = j % 3, row = Math.floor(j / (i ? 1 : 3)); h += `<circle cx="${i ? x : x - 5 + col * 5}" cy="${25 - row * 4.4}" r="1.9" fill="${O.colour(s.tp[0])}" opacity="${on ? 1 : 0.16}"/>`; }); });
-  ticks.innerHTML = h; $("ly0").textContent = a ? String(SLOTS[a][0]) : "Before 2000"; $("ly1").textContent = String(SLOTS[b][1]);
+  ticks.innerHTML = h; $("ly0").textContent = a ? String(SLOTS[a][0]) : "Pre-2K"; $("ly1").textContent = String(SLOTS[b][1]);
   // desktop: vertical column, newest at the top
   vt.classList.toggle("ranged", !full); $("vall").hidden = full;
   vt.innerHTML = SLOTS.map((_, i) => SLOTS.length - 1 - i).map((i) => {
-    const list = by[i], lab = i === 0 ? "Pre-2000" : SLOTS[i][0];
+    const list = by[i], lab = i === 0 ? "Pre-2K" : SLOTS[i][0];
     return `<div class="vr${i >= a && i <= b ? " on" : ""}${list.length ? "" : " empty"}" data-i="${i}"><span class="vy">${list.length ? lab : ""}</span><span class="vd">${list.map((s) => `<button class="dt${O.isOn(s) ? "" : " off"}${s === O.state.sel ? " sel" : ""}" data-s="${O.studies.indexOf(s)}" style="--c:${O.colour(s.tp[0])}" aria-label="${esc(s.yl + ", " + s.t)}"></button>`).join("")}</span></div>`;
   }).join("");
 }
