@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.44.4 · 21 December 2026
+- **Toolkits:** new order on Start Here, grouped Learn, Explore, Apply and Build: Research 101, Fields of Study, Research Map, Research Oracles, Practice Design, Peer Reviews, Monthly Briefs and the Goalie Tracker Guide (was Video Analysis Guide). New text for Practice Design and Monthly Briefs.
+
 ## v0.44.3 · 21 December 2026
 - **Toolkits:** More Resources is now Practice Design, with less text. The featured talk shows its real YouTube thumbnail, and the podcast list is shorter. Virtual practice tools are coming to this Toolkit later.
 
