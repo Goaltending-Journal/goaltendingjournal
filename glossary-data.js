@@ -3,7 +3,7 @@
 // Terms: [name, group, definition]. Groups: move = Goalie movement, basics = Research basics, video = Video analysis, topics = Oracle topics.
 // Terms marked (GRP) are the GRP's own working definitions. Source draft: goalie-site/glossary/research-dictionary-draft.md.
 window.GRP_GLOSSARY = {
-  groups: { move: "Goalie movement", basics: "Research basics", video: "Video analysis", topics: "Oracle topics", ac: "Acronyms" },
+  groups: { move: "Goalie movement", basics: "Research basics", video: "Video analysis", topics: "Oracle fields", ac: "Acronyms" },
   terms: [
     ["Drop (GRP v1)", "move", "\"the entire sequence of driving the knees towards the ice until the kneepad and the integrated knee lock on pads like Bauer and TRUE make contact with the ice.\" (Justin Goldman) Being refined with researchers."],
     ["Start", "move", "the first frame of the knee drive toward the ice."],

@@ -78,7 +78,7 @@
           <div class="rm-ctl"><div class="rm-reg" role="group" aria-label="Jump to">${[["all", "All"], ["na", "North America"], ["eu", "Europe"]].map(([k, t]) => `<button type="button" data-r="${k}">${t}</button>`).join("")}</div>
             <div class="rm-zm"><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-z="-1" aria-label="Zoom out">−</button></div></div>
         </div><aside class="rm-card" id="rm-card" hidden aria-live="polite"></aside></div>
-        <div class="rm-key"><div class="rm-tk" role="group" aria-label="Show topics">${usedT.map((k) => `<button type="button" data-k="${k}" aria-pressed="true" style="--c:var(--t-${k})"><i></i>${TN[k]}</button>`).join("")}</div>
+        <div class="rm-key"><div class="rm-tk" role="group" aria-label="Show fields">${usedT.map((k) => `<button type="button" data-k="${k}" aria-pressed="true" style="--c:var(--t-${k})"><i></i>${TN[k]}</button>`).join("")}</div>
           <p class="rm-leg"><span><i class="lab"></i>Lab</span><span><i class="body"></i>Federation or club</span><span><i class="pulse"></i>Active</span><span><i class="dim"></i>Dormant</span><span><i class="tie"></i>Working together</span><span>Drag to move, click a pin to open it</span></p></div>
         <div class="rm-roam"><span>No single home</span>${roam.map((x) => `<button type="button" data-id="${x.id}" style="--c:var(--t-${x.topics[0]})">${emb(x.kind)}${esc(x.name)}</button>`).join("")}</div>
         ${makers ? `<div class="rm-mk"><p class="rm-mh"><span>Equipment makers</span><small>No maker publishes independent goalie test data.</small></p><div class="rm-mbs">${makers}</div><p class="rm-mn" id="rm-mn" aria-live="polite" hidden></p></div>` : ""}
