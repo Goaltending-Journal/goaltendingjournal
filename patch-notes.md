@@ -11,6 +11,11 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.44.0 · 21 December 2026
+- **Briefs:** each Brief now has its own cover photo from the GGR album, with the Brief number on it.
+- **Briefs:** the publishing record is now a glowing timeline. Each published Brief is a lit node marked B1, B2 and so on, and next month's slot pulses until it is out.
+- **Briefs:** "Issue" is now "Brief" everywhere, the sections are renamed New Evidence, Research Watch, Field News, GRP Updates and Corrections, and the repeated title and intro above the record are gone.
+
 ## v0.43.2 · 20 December 2026
 - **Toolkits:** shorter Start Here descriptions for Research 101, Research Oracles and Research Map, so every entry fits on two lines.
 
