@@ -7,7 +7,6 @@
   const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const MF = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const ym = (s) => { const m = String(s).match(/(\d{4})-(\d\d)/); return m ? [+m[1], +m[2] - 1] : null; };
-  const day = (d) => { const m = String(d || "").match(/(\d{4})-(\d\d)-(\d\d)/); return m ? `${+m[3]} ${MF[+m[2] - 1]} ${m[1]}` : ""; };
   const TOPIC = { "hip & groin": "hip", "injury & safety": "inj", "equipment": "eq", "vision & anticipation": "vis", "physiology & training": "phy",
     "movement & biomechanics": "bio", "psychology & cognition": "psy", "development & coaching": "dev", "performance analytics": "stats" };
   const inline = (t) => esc(t)
@@ -92,9 +91,7 @@
     drawRec(x.month);
     const MS = ["JAN.", "FEB.", "MAR.", "APR.", "MAY", "JUN.", "JUL.", "AUG.", "SEP.", "OCT.", "NOV.", "DEC."];
     const stamp = `<span class="mb-stamp">${MS[mo]} ${String(y).slice(2)}</span>`;
-    art.dataset.cv = (location.search.match(/[?&]cover=([abc])/) || [])[1] || "c";
-    art.innerHTML = `<header class="mb-mast">${x.cover ? `<figure class="mb-cover"><img src="${esc(x.cover)}" alt="" width="1280" height="720">${stamp}</figure>` : ""}<div class="mb-tt"><h3 class="mb-mo">Brief ${x.issue}</h3>
-      <div class="meta"><span>Published ${day(x.published)}</span></div></div></header><div class="mb-body"></div>`;
+    art.innerHTML = `<header class="mb-mast">${x.cover ? `<figure class="mb-cover"><img src="${esc(x.cover)}" alt="" width="1280" height="720">${stamp}</figure>` : ""}<div class="mb-tt"><h3 class="mb-mo">Brief ${x.issue}</h3></div></header><div class="mb-body"></div>`;
     const body = art.querySelector(".mb-body");
     fetch(x.file, { cache: "no-cache" }).then((r) => { if (!r.ok) throw 0; return r.text(); })
       .then((src) => { body.innerHTML = md(src); })

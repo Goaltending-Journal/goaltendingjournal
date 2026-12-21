@@ -12,7 +12,7 @@
 -->
 
 ## v0.44.0 · 21 December 2026
-- **Briefs:** each Brief now opens on a wide cover photo from the GGR album, titled "Brief 1", "Brief 2" and so on, with a month stamp such as DEC. 26.
+- **Briefs:** each Brief now opens on a wide cover photo from the GGR album, titled "Brief 1", "Brief 2" and so on, with a month stamp such as DEC. 26 in the corner.
 - **Briefs:** the publishing record is now a glowing timeline. Each published Brief is a lit node marked B1, B2 and so on, and next month's slot pulses until it is out.
 - **Briefs:** "Issue" is now "Brief" everywhere, the sections are renamed New Evidence, Research Watch, Field News, GRP Updates and Corrections, and the repeated title and intro above the record are gone.
 
