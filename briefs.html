@@ -58,18 +58,28 @@ main.wrap > .lid{margin-bottom:-24px}
 @keyframes mbPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--crease) 45%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
 @media (prefers-reduced-motion:reduce){.mb-rec .lit,.mb-rec .m i{animation:none!important}}
 .mb-issue{min-width:0;max-width:78ch}
-.mb-mast{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:end;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px}
-.mb-no{grid-row:span 2;font:400 84px/.8 var(--display);color:var(--crease)}
-.mb-no small{display:block;font:600 10.5px var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--fog);margin-bottom:8px}
-.mb-mast .mb-mo{margin:0;font:400 clamp(30px,4.4vw,42px)/1 var(--display)}
-.mb-mast .meta{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 13.5px var(--f-body);color:var(--fog)}
-.mb-mast.has-cover{grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;align-items:end;gap:10px 24px}
-.mb-cover{position:relative;grid-row:span 2;margin:0;width:168px;aspect-ratio:4/5;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.4),0 0 0 1px color-mix(in srgb,var(--crease) 22%,transparent);animation:mbCover .6s ease both}
-.mb-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,10,9,.85))}
-.mb-cover .mb-no{position:absolute;left:12px;bottom:12px;z-index:1;color:var(--chalk);font-size:72px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.mb-cover .mb-no small{color:var(--chalk);opacity:.85}
+.mb-mast{position:relative;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px;display:grid;gap:16px}
+.mb-mast .mb-mo{margin:0;font:600 clamp(32px,4.6vw,46px)/1 var(--display)}
+.mb-mast .meta{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 16px;font:500 13.5px var(--f-body);color:var(--fog)}
+/* Brief cover (Goldy, 2026-12-21): a wide jade-toned GGR photo with the month stamp; three layouts under review (?cover=a|b|c) */
+.mb-cover{position:relative;margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.4),0 0 0 1px color-mix(in srgb,var(--crease) 20%,transparent);animation:mbCover .6s ease both}
 .mb-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.mb-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(6,10,9,.8))}
+.mb-stamp{position:absolute;z-index:1;left:18px;bottom:14px;font:600 clamp(26px,3.6vw,40px)/1 var(--display);letter-spacing:.02em;color:var(--chalk);text-shadow:0 2px 16px rgba(0,0,0,.5)}
 @keyframes mbCover{from{opacity:0;transform:translateY(6px)}}
+/* A Banner: photo across the column, title below */
+.mb-issue[data-cv="a"] .mb-cover{aspect-ratio:21/9}
+/* B Split: photo left, title right */
+.mb-issue[data-cv="b"] .mb-mast{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;gap:24px}
+.mb-issue[data-cv="b"] .mb-cover{aspect-ratio:16/9}
+.mb-issue[data-cv="b"] .mb-stamp{font-size:28px}
+/* C Overlay: title and date sit on the photo, month stamp top right */
+.mb-issue[data-cv="c"] .mb-mast{border-bottom:0;padding-bottom:0}
+.mb-issue[data-cv="c"] .mb-cover{aspect-ratio:12/5;grid-area:1/1}
+.mb-issue[data-cv="c"] .mb-tt{grid-area:1/1;align-self:end;z-index:2;padding:0 22px 18px;pointer-events:none}
+.mb-issue[data-cv="c"] .mb-cover::after{background:linear-gradient(180deg,transparent 30%,rgba(6,10,9,.88))}
+.mb-issue[data-cv="c"] .mb-stamp{left:auto;right:16px;top:14px;bottom:auto;font:600 13px var(--f-data);letter-spacing:.14em;padding:6px 10px;border:1px solid color-mix(in srgb,var(--chalk) 45%,transparent);border-radius:6px;background:rgba(6,10,9,.45);backdrop-filter:blur(4px)}
+.mb-issue[data-cv="c"] .meta{color:var(--chalk);opacity:.85}
 .mb-body .note{font:italic 400 16px/1.55 var(--serif);color:var(--fog);border-left:3px solid var(--crease);padding-left:14px;margin:0 0 22px;max-width:66ch}
 .mb-body h3{display:flex;gap:10px;align-items:baseline;font:400 24px/1.15 var(--display);margin:28px 0 10px}
 .mb-body h3 span{font:500 12px var(--f-data);color:var(--mute)}
@@ -93,7 +103,7 @@ main.wrap > .lid{margin-bottom:-24px}
 .mb-body .tp{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .mb-body .tp::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 .mb-body .next{font:italic 15px var(--serif);color:var(--fog);margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
-@media (max-width:620px){.mb-cover{width:110px}.mb-cover .mb-no{font-size:52px;left:9px;bottom:9px}.mb-rec{padding:14px 12px 6px}.mb-rec .yrow{grid-template-columns:minmax(0,1fr);gap:0}.mb-rec .m,.mb-rec .m b{font-size:8.5px}.mb-rec .m.nx b{font-size:7.5px;letter-spacing:.04em}.mb-no{font-size:64px}.mb-mast{gap:4px 16px}}
+@media (max-width:620px){.mb-rec{padding:14px 12px 6px}.mb-rec .yrow{grid-template-columns:minmax(0,1fr);gap:0}.mb-rec .m,.mb-rec .m b{font-size:8.5px}.mb-rec .m.nx b{font-size:7.5px;letter-spacing:.04em}.mb-issue[data-cv="b"] .mb-mast{grid-template-columns:1fr}.mb-issue[data-cv="c"] .mb-cover{aspect-ratio:4/3}}
 </style>
 <link rel="stylesheet" href="brand.css">
 </head>

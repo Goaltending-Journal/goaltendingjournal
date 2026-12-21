@@ -90,9 +90,11 @@
   function open(key) {
     const x = byKey.get(key) || I[0], [y, mo] = ym(x.month);
     drawRec(x.month);
-    const no = `<div class="mb-no"><small>Brief</small>${x.issue}</div>`;
-    art.innerHTML = `<header class="mb-mast${x.cover ? " has-cover" : ""}">${x.cover ? `<figure class="mb-cover"><img src="${esc(x.cover)}" alt="" width="640" height="800">${no}</figure>` : no}<h3 class="mb-mo">${MF[mo]} ${y}</h3>
-      <div class="meta"><span>Covers ${esc(x.covers)}</span><span>Published ${day(x.published)}</span></div></header><div class="mb-body"></div>`;
+    const MS = ["JAN.", "FEB.", "MAR.", "APR.", "MAY", "JUN.", "JUL.", "AUG.", "SEP.", "OCT.", "NOV.", "DEC."];
+    const stamp = `<span class="mb-stamp">${MS[mo]} ${String(y).slice(2)}</span>`;
+    art.dataset.cv = (location.search.match(/[?&]cover=([abc])/) || [])[1] || "c";
+    art.innerHTML = `<header class="mb-mast">${x.cover ? `<figure class="mb-cover"><img src="${esc(x.cover)}" alt="" width="1280" height="720">${stamp}</figure>` : ""}<div class="mb-tt"><h3 class="mb-mo">Brief ${x.issue}</h3>
+      <div class="meta"><span>Published ${day(x.published)}</span></div></div></header><div class="mb-body"></div>`;
     const body = art.querySelector(".mb-body");
     fetch(x.file, { cache: "no-cache" }).then((r) => { if (!r.ok) throw 0; return r.text(); })
       .then((src) => { body.innerHTML = md(src); })
