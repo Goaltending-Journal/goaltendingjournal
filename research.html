@@ -426,7 +426,7 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
 
 <main id="main">
   <div class="wrap">
-  <header class="lid lid-photo" style="--lid-img:url(photos/research-header.jpg);--lid-pos:50%" aria-labelledby="h-research"><div class="tt"><div class="bar"></div><div class="eb">Research</div><h1 id="h-research">Oracles</h1></div></header>
+  <header class="lid lid-photo" style="--lid-img:url(photos/research-header.jpg);--lid-pos:50%;--lid-inner:1440px" aria-labelledby="h-research"><div class="tt"><div class="bar"></div><div class="eb">Research</div><h1 id="h-research">Oracles</h1></div></header>
   <!-- One frame for every Oracle (Goldy, 2026-12-18): one rail on the left and the Oracles as tabs above the stage. The Master Oracle
        is the 3D globe with the Broadcast HUD (was the oracle-3d.html preview); its rail holds search, Research Topics and Years. The other
        Oracles use the same rail column for the Research Topics with counts (or the Coaching themes). -->
@@ -441,13 +441,13 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
     </div>
     <aside class="o3-rail" aria-label="Search and research fields">
       <div class="o3-side pe">
-          <input id="o3-q" type="search" placeholder="Search studies or authors" aria-label="Search studies or authors">
-          <ul id="o3-res"></ul>
           <h4>Research Fields</h4>
           <ul class="topics" id="o3-tlist"></ul>
           <h4>Years <button id="o3-vall" hidden>All years</button></h4>
           <div id="o3-vt"></div>
           <div class="scrub"><svg id="o3-ticks"></svg><input id="o3-y0" type="range" aria-label="From year"><input id="o3-y1" type="range" aria-label="To year"><div class="o3-lab"><span>FROM <b id="o3-ly0"></b></span><span>TO <b id="o3-ly1"></b></span></div></div>
+          <ul id="o3-res"></ul>
+          <input id="o3-q" type="search" placeholder="Search studies or authors" aria-label="Search studies or authors">
         </div>
       <div class="rail-card or-rail o3-orail">
         <div class="rail-tip">

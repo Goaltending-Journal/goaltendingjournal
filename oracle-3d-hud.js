@@ -48,7 +48,7 @@ function drawYears() {
   vt.classList.toggle("ranged", !full); $("vall").hidden = full;
   vt.innerHTML = SLOTS.map((_, i) => SLOTS.length - 1 - i).map((i) => {
     const list = by[i], lab = i === 0 ? "Pre-2000" : SLOTS[i][0];
-    return `<div class="vr${i >= a && i <= b ? " on" : ""}${list.length ? "" : " empty"}" data-i="${i}"><span class="vy">${list.length || SLOTS[i][0] % 5 === 0 ? lab : ""}</span><span class="vd">${list.map((s) => `<button class="dt${O.isOn(s) ? "" : " off"}${s === O.state.sel ? " sel" : ""}" data-s="${O.studies.indexOf(s)}" style="--c:${O.colour(s.tp[0])}" aria-label="${esc(s.yl + ", " + s.t)}"></button>`).join("")}</span></div>`;
+    return `<div class="vr${i >= a && i <= b ? " on" : ""}${list.length ? "" : " empty"}" data-i="${i}"><span class="vy">${list.length ? lab : ""}</span><span class="vd">${list.map((s) => `<button class="dt${O.isOn(s) ? "" : " off"}${s === O.state.sel ? " sel" : ""}" data-s="${O.studies.indexOf(s)}" style="--c:${O.colour(s.tp[0])}" aria-label="${esc(s.yl + ", " + s.t)}"></button>`).join("")}</span></div>`;
   }).join("");
 }
 const setRange = (i, j) => { y0.value = Math.min(i, j); y1.value = Math.max(i, j); O.years(SLOTS[+y0.value][0], SLOTS[+y1.value][1]); drawYears(); drawBug(); };
