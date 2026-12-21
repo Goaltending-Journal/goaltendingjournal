@@ -11,6 +11,11 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.44.1 · 21 December 2026
+- **Fields, not topics:** the nine research areas are now called Fields across the site (homepage, Oracles rail and table, Research 101, the Glossary and the Briefs).
+- **Toolkits:** Key Topics & Gaps is now Fields of Study. "Topics" now means what we discuss together in Workshops and Conferences.
+- **Homepage:** "Nine Fields of Study" with new intro text, the learning section reads "Research made practical.", and the closing links follow the top menu (Toolkits, Oracles, Briefs, Workshops, NHLDVP, Mission).
+
 ## v0.44.0 · 21 December 2026
 - **Briefs:** each Brief now opens on a wide cover photo from the GGR album, titled "Brief 1", "Brief 2" and so on, with a month stamp such as DEC. 26 in the corner.
 - **Briefs:** the publishing record is now a glowing timeline. Each published Brief is a lit node marked B1, B2 and so on, and next month's slot pulses until it is out.

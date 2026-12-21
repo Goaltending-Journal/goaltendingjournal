@@ -49,7 +49,7 @@ window.GRJ_SOURCES = {
             "title": "Foundational Studies",
             "file": "foundational.js",
             "feeds": "toolkits.html, goalie-research-101.html",
-            "line": "One starting study per research topic.",
+            "line": "One starting study per research field.",
             "updated": "2026-11-29"
           },
           {
@@ -242,7 +242,7 @@ window.GRJ_SOURCES = {
       "date": "2026-11-29",
       "words": 8078,
       "notes": 3,
-      "line": "How to read research, and one foundational study per topic. Source of Research 101.",
+      "line": "How to read research, and one foundational study per field. Source of Research 101.",
       "slug": "sports-research-101"
     },
     {
