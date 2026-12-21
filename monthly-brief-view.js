@@ -7,7 +7,6 @@
   const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const MF = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const ym = (s) => { const m = String(s).match(/(\d{4})-(\d\d)/); return m ? [+m[1], +m[2] - 1] : null; };
-  const day = (d) => { const m = String(d || "").match(/(\d{4})-(\d\d)-(\d\d)/); return m ? `${+m[3]} ${MF[+m[2] - 1]} ${m[1]}` : ""; };
   const TOPIC = { "hip & groin": "hip", "injury & safety": "inj", "equipment": "eq", "vision & anticipation": "vis", "physiology & training": "phy",
     "movement & biomechanics": "bio", "psychology & cognition": "psy", "development & coaching": "dev", "performance analytics": "stats" };
   const inline = (t) => esc(t)
@@ -24,7 +23,7 @@
       const l = L[i];
       if (!l.trim() || /^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l)) { i++; continue; }
       let m;
-      if (/^#\s/.test(l) || /^\*\*Issue\s/.test(l)) { i++; continue; }
+      if (/^#\s/.test(l) || /^\*\*(Issue|Brief)\s/.test(l)) { i++; continue; }
       if ((m = l.match(/^(#{2,4})\s+(.+?)\s*#*$/))) {
         const n = m[1].length; let t = m[2];
         if (n === 2) { const k = t.match(/^(\d+)\.\s+(.*)$/); out.push(`<h3>${k ? `<span>${k[1].padStart(2, "0")}</span>` : ""}${inline(k ? k[2] : t)}</h3>`); }
@@ -52,40 +51,51 @@
       while (i < L.length && L[i].trim() && !/^(#{1,4}\s|>|\s*([-*+]|\d+[.)])\s|\s*\||\s*-{3,}\s*$)/.test(L[i])) p.push(L[i++].trim());
       const txt = p.join(" "), wrapped = /^\*[^*].*\*$/.test(txt);
       if (wrapped && !note) { note = true; out.push(`<p class="note">${inline(txt.slice(1, -1))}</p>`); }
-      else if (wrapped && /^\*Next issue/i.test(txt)) out.push(`<p class="next">${inline(txt.slice(1, -1))}</p>`);
+      else if (wrapped && /^\*Next (issue|brief)/i.test(txt)) out.push(`<p class="next">${inline(txt.slice(1, -1))}</p>`);
       else out.push(`<p>${inline(txt)}</p>`);
     }
     return out.join("\n");
   }
 
-  box.innerHTML = `<h2 id="h-monthly">Monthly Briefs</h2>
-    <p class="lead">One issue every month: the public record of what the GRP checked, what changed in goalie research, and what is new on the site.</p>
+  box.innerHTML = `<h2 id="h-monthly" class="sr">Monthly Briefs</h2>
     <div class="mb-rec" id="mb-rec"></div>
     <article class="mb-issue" id="mb-issue" aria-live="polite"></article>`;
   const rec = document.getElementById("mb-rec"), art = document.getElementById("mb-issue");
-  if (!I.length) { art.innerHTML = `<p class="note">The first issue is on its way.</p>`; return; }
+  if (!I.length) { art.innerHTML = `<p class="note">The first Brief is on its way.</p>`; return; }
 
   const byKey = new Map(I.map((x) => [x.month, x]));
   const last = ym(I[0].month), next = last[1] === 11 ? [last[0] + 1, 0] : [last[0], last[1] + 1];
-  const years = [...new Set(I.map((x) => ym(x.month)[0]).concat(next[0]))].sort((a, b) => b - a);
-
+  const first = ym(I[I.length - 1].month);
+  const years = [...new Set(I.map((x) => ym(x.month)[0]).concat(next[0]))].sort((a, b) => a - b);
+  const two = (n) => String(n).padStart(2, "0");
+  const pct = (k) => ((k + 0.5) / 12) * 100;
+  // The record (Goldy, 2026-12-21: "spice up the Publishing record"): a timeline track per year.
+  // Published months are glowing nodes labelled with their Brief number, the lit line runs from Brief 1 to the latest,
+  // and next month's slot pulses until it is published.
   function drawRec(cur) {
-    rec.innerHTML = `<div class="lab"><span>Publishing record</span><span>${I.length} ${I.length === 1 ? "issue" : "issues"}</span></div>` +
-      years.map((y) => `<div class="yrow"><span class="y">${y}</span><div class="yr">${M.map((m, k) => {
-        const key = `${y}-${String(k + 1).padStart(2, "0")}`, x = byKey.get(key), nx = y === next[0] && k === next[1];
-        if (x) return `<button type="button" class="m pub${key === cur ? " on" : ""}" data-k="${key}" aria-label="Issue ${x.issue}, ${MF[k]} ${y}"${key === cur ? ' aria-current="true"' : ""}><i></i>${m}</button>`;
-        return `<span class="m${nx ? " nx" : ""}"${nx ? ` title="Next issue: ${MF[k]} ${y}"` : ""} aria-hidden="true"><i></i>${m}</span>`;
-      }).join("")}</div></div>`).join("");
+    rec.innerHTML = `<div class="lab"><span>Publishing record</span><span><b>${I.length}</b> ${I.length === 1 ? "Brief" : "Briefs"}<em> · next ${M[next[1]]} ${next[0]}</em></span></div>` +
+      years.map((y) => {
+        const a = y === first[0] ? first[1] : y > first[0] ? 0 : null;
+        const litEnd = y === last[0] ? last[1] : y < last[0] ? 11 : null;
+        const lit = a != null && litEnd != null && litEnd >= a ? `<span class="lit" style="left:${y === first[0] ? pct(a) : 0}%;width:${(y < last[0] ? 100 : pct(litEnd)) - (y === first[0] ? pct(a) : 0)}%"></span>` : "";
+        const dash = y === next[0] ? `<span class="due" style="left:${y === last[0] ? pct(last[1]) : 0}%;width:${pct(next[1]) - (y === last[0] ? pct(last[1]) : 0)}%"></span>` : "";
+        return `<div class="yrow"><span class="y">${y}</span><div class="yr"><span class="trk"></span>${lit}${dash}${M.map((m, k) => {
+          const key = `${y}-${two(k + 1)}`, x = byKey.get(key), nx = y === next[0] && k === next[1];
+          if (x) return `<button type="button" class="m pub${key === cur ? " on" : ""}" data-k="${key}" aria-label="Brief ${x.issue}, ${MF[k]} ${y}"${key === cur ? ' aria-current="true"' : ""}><b>B${x.issue}</b><i></i><span>${m}</span></button>`;
+          return `<span class="m${nx ? " nx" : ""}"${nx ? ` title="Next Brief: ${MF[k]} ${y}"` : ""} aria-hidden="true"><b>${nx ? "Next" : ""}</b><i></i><span>${m}</span></span>`;
+        }).join("")}</div></div>`;
+      }).join("");
   }
   function open(key) {
     const x = byKey.get(key) || I[0], [y, mo] = ym(x.month);
     drawRec(x.month);
-    art.innerHTML = `<header class="mb-mast"><div class="mb-no"><small>Issue</small>${x.issue}</div><h3 class="mb-mo">${MF[mo]} ${y}</h3>
-      <div class="meta"><span>Covers ${esc(x.covers)}</span><span>Published ${day(x.published)}</span></div></header><div class="mb-body"></div>`;
+    const MS = ["JAN.", "FEB.", "MAR.", "APR.", "MAY", "JUN.", "JUL.", "AUG.", "SEP.", "OCT.", "NOV.", "DEC."];
+    const stamp = `<span class="mb-stamp">${MS[mo]} ${String(y).slice(2)}</span>`;
+    art.innerHTML = `<header class="mb-mast">${x.cover ? `<figure class="mb-cover"><img src="${esc(x.cover)}" alt="" width="1280" height="720">${stamp}</figure>` : ""}<div class="mb-tt"><h3 class="mb-mo">Brief ${x.issue}</h3></div></header><div class="mb-body"></div>`;
     const body = art.querySelector(".mb-body");
     fetch(x.file, { cache: "no-cache" }).then((r) => { if (!r.ok) throw 0; return r.text(); })
       .then((src) => { body.innerHTML = md(src); })
-      .catch(() => { body.innerHTML = `<p class="note">This issue could not be loaded. Try again in a moment.</p>`; });
+      .catch(() => { body.innerHTML = `<p class="note">This Brief could not be loaded. Try again in a moment.</p>`; });
   }
   rec.addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (b) open(b.dataset.k); });
   open(I[0].month);
