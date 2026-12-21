@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.44.3 · 21 December 2026
+- **Toolkits:** More Resources is now Practice Design, with less text. The featured talk shows its real YouTube thumbnail, and the podcast list is shorter. Virtual practice tools are coming to this Toolkit later.
+
 ## v0.44.2 · 21 December 2026
 - **Research 101:** the lesson bar at the top is now a glowing timeline, like the Briefs publishing record: finished lessons light up and the lesson you're reading gets a bright ring. Lessons are now The Basics, Thesis vs Article, Acronyms Decoded, Foundational Studies and Continued Learning.
 - **Toolkits:** a shorter Research 101 card with new text and a "Begin Part 1" button, and new text for Fields of Study.

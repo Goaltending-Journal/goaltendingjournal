@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Toolkits · The Goaltending Research Project</title>
-<meta name="description" content="GRP Toolkits for everyone: Research 101, Fields of Study, More Resources, Research Map, Peer Reviews, the Video Analysis Guide and the Glossary.">
+<meta name="description" content="GRP Toolkits for everyone: Research 101, Fields of Study, Practice Design, Research Map, Peer Reviews, the Video Analysis Guide and the Glossary.">
 <meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -358,7 +358,11 @@ main.wrap > .lid{margin-bottom:-24px}
 .wl-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .wl-cover{position:absolute;inset:0;display:grid;place-items:center;width:100%;border:0;padding:0;cursor:pointer;color:#e9f0ee;text-align:left;
   background:radial-gradient(80% 90% at 70% 40%,#3b5d58,#1a2826 60%,#0d1211)}
-.wl-cover::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(192,212,208,.06) 0 1px,transparent 1px 22px)}
+/* The talk's own YouTube thumbnail (Goldy, 2026-12-21), hotlinked from i.ytimg.com; the drawn jade cover shows if it can't load */
+.wl-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease,filter .3s ease}
+.wl-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,10,9,.35));pointer-events:none}
+.wl-cover:hover img{transform:scale(1.02);filter:brightness(.9)}
+.wl-cover .pl{z-index:1;background:rgba(6,10,9,.45);backdrop-filter:blur(3px)}
 .wl-cover .pl{position:relative;width:70px;height:70px;border-radius:50%;border:1.5px solid #c0d4d0;display:grid;place-items:center;box-shadow:0 0 30px rgba(164,199,193,.35);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
 .wl-cover .pl::after{content:"";border-left:19px solid #e9f0ee;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 .wl-cover:hover .pl,.wl-cover:focus-visible .pl{transform:scale(1.08);box-shadow:0 0 44px rgba(164,199,193,.6)}
@@ -445,7 +449,7 @@ main.wrap > .lid{margin-bottom:-24px}
       <li><button type="button" data-v="welcome"><i></i>Start Here</button></li>
       <li><button type="button" data-v="r101"><i></i>Research 101</button></li>
       <li><button type="button" data-v="topics"><i></i>Fields of Study</button></li>
-      <li><button type="button" data-v="watch"><i></i>More Resources</button></li>
+      <li><button type="button" data-v="watch"><i></i>Practice Design</button></li>
       <li><button type="button" data-v="tracker"><i></i>Research Map</button></li>
       <li><button type="button" data-v="featured"><i></i>Peer Reviews</button></li>
       <li><button type="button" data-v="video"><i></i>Video Analysis Guide</button></li>
@@ -460,7 +464,7 @@ main.wrap > .lid{margin-bottom:-24px}
         <section class="tkg tkg-learn" aria-label="Learn"><h3>Learn</h3><ol>
           <li><a href="#r101"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C7 4 9.5 4 12 5.5 14.5 4 17 4 20 5.5V19c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0z"/><path d="M12 5.5V19"/></svg><span class="tx"><b>Research 101</b><span>Learn the basics of sports research, how it's conducted, and the most common terms you'll encounter.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#topics"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M3 18h18"/></svg><span class="tx"><b>Fields of Study</b><span>Learn about the nine key fields of research in ice hockey goaltending, their foundational studies, and what gaps currently exist.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#watch"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.5"/></svg><span class="tx"><b>More Resources</b><span>A curated collection of coaching resources, with an emphasis on ecological dynamics, skill acquisition, and motor learning.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#watch"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.5"/></svg><span class="tx"><b>Practice Design</b><span>A curated collection of coaching resources, with an emphasis on ecological dynamics, skill acquisition, and motor learning.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
         </ol></section>
         <section class="tkg tkg-explore" aria-label="Explore"><h3>Explore</h3><ol>
           <li><a href="research.html"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg><span class="tx"><b>Research Oracles</b><span>Our open-source database, designed as interactive orbs that make complex research more accessible.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
@@ -569,8 +573,8 @@ main.wrap > .lid{margin-bottom:-24px}
   <!-- Glossary (Goldy, 2026-12-15): every GRP term A to Z; data in glossary-data.js, filled below -->
   <!-- Watch & Listen (Goldy, 2026-12-15): "Coaches don't read, but they'll listen to podcasts and watch videos." Data in media-data.js -->
   <section class="wl-v bv" id="watch" aria-labelledby="h-watch">
-    <h2 id="h-watch">More Resources</h2>
-    <p class="lead">A curated collection of coaching resources, with an emphasis on ecological dynamics, skill acquisition, and motor learning.</p>
+    <h2 id="h-watch">Practice Design</h2>
+    <p class="lead">A curated collection of coaching resources.</p>
     <div class="wl-feat" id="wl-feat"></div>
     <div class="wl-k">Podcast episodes</div>
     <ol class="wl-eps" id="wl-eps"></ol>
@@ -783,13 +787,13 @@ main.wrap > .lid{margin-bottom:-24px}
   const M = window.GRP_MEDIA; if (!M) return;
   const $ = (id) => document.getElementById(id), f = M.featured;
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  $("wl-feat").innerHTML = `<div class="wl-screen" id="wl-screen"><button type="button" class="wl-cover" id="wl-play" aria-label="Play the video: ${esc(f.title)}"><span class="pl"></span><span class="ct"><small>Video · ${esc(f.who)}</small>${esc(f.title)}</span></button></div>
+  $("wl-feat").innerHTML = `<div class="wl-screen" id="wl-screen"><button type="button" class="wl-cover" id="wl-play" aria-label="Play the video: ${esc(f.title)}"><img src="https://i.ytimg.com/vi/${f.youtube}/maxresdefault.jpg" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${f.youtube}/hqdefault.jpg'}else{this.remove()}"><span class="pl"></span></button></div>
     <div><div class="wl-k">Featured talk</div><h3>${esc(f.title)}</h3><p>${esc(f.note)}</p><a class="yt" href="https://youtu.be/${f.youtube}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>`;
   $("wl-play").addEventListener("click", () => {
     $("wl-screen").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${f.youtube}?autoplay=1&rel=0" title="${esc(f.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   });
   const wave = (s) => '<span class="wl-wave" aria-hidden="true">' + Array.from({ length: 24 }, (_, i) => `<i style="--k:${i};height:${Math.round(22 + 70 * Math.abs(Math.sin(i * 0.7 + s) * Math.cos(i * 0.23)))}%"></i>`).join("") + "</span>";
-  $("wl-eps").innerHTML = M.episodes.map(([n, t, d, topic, url], i) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer"><span class="n">${esc(n)}</span><span><b>${esc(t)}</b><span>${esc(M.podcast.name)} · Ep. ${esc(n)} · ${esc(d)} · ${esc(topic)}</span></span>${wave(i)}</a></li>`).join("");
+  $("wl-eps").innerHTML = M.episodes.map(([n, t, d, topic, url], i) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer"><span class="n">${esc(n)}</span><span><b>${esc(t)}</b><span>Ep. ${esc(n)} · ${esc(d)} · ${esc(topic)}</span></span>${wave(i)}</a></li>`).join("");
   $("wl-more").innerHTML = `More from ${esc(M.podcast.host)}: <a href="${M.podcast.url}" target="_blank" rel="noopener noreferrer">${esc(M.podcast.name)} ↗</a>`;
 })();
 </script>
