@@ -9,8 +9,12 @@ Depth Charts round (Goldy, 2026-11-27): also reads the same folder's staff.csv (
 only rows marked confirmed with a club source page) and team-defence.csv (Natural Stat Trick 5v5 team rates against).
 
     python build_nhl_teams.py path/to/depth-chart.csv path/to/staff.csv path/to/team-defence.csv
+
+Goldy's depth sheets (2026-12-21): data/depth/*-sheet.csv hold the clubs Goldy filled in by hand (working sheet), one
+division at a time, with contracts and agents from Goldy's own research. For those clubs the sheet replaces the feed rows: EBUG, AHL, ECHL and prospects. A row is shown
+only with a source: a 2026-27 team roster or stats page (checked date), the NHL feed's draft/prospect list, or Goldy.
 """
-import csv, json, sys
+import csv, glob, json, os, sys
 
 DIVISIONS = [
     ("Atlantic", "Eastern", ["BOS", "BUF", "DET", "FLA", "MTL", "OTT", "TBL", "TOR"]),
@@ -34,7 +38,24 @@ for r in sorted(rows, key=lambda r: (r["club"], LEVELS.index(r["level"]), int(r[
         "born": r["birth_date"][:4], "catches": r["catches"], "draft": draft,
         "now": f'{r["team_now"]} ({r["league_now"]})' if r["team_now"] else r["league_now"],
     })
-out = {"asOf": as_of, "divisions": [{"name": n, "conf": c, "teams": t} for n, c, t in DIVISIONS], "depth": depth}
+# Goldy's hand-filled clubs replace the feed rows
+sheet, deals = {}, {}
+for path in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "depth", "*-sheet.csv"))):
+    for r in csv.DictReader(open(path, encoding="utf-8")):
+        if r["club"] in CLUBS and r["source"]:
+            if r.get("cap_hit") or r.get("agent") or r.get("agency"):   # Goldy's own research (2026-12-21)
+                deals[r["name"]] = {k: v for k, v in (("cap", int(r["cap_hit"]) if r["cap_hit"] else None), ("ends", r["contract_ends"]),
+                                                       ("agent", r["agent"]), ("agency", r["agency"])) if v}
+            if r["level"] != "NHL": sheet.setdefault(r["club"], []).append(r)
+for c, rs in sheet.items():
+    depth[c] = [{
+        "id": int(r["player_id"]) if r["player_id"] else None, "name": r["name"], "level": r["level"], "born": "",
+        "catches": r["catches"], "draft": r["draft"],
+        "now": "" if r["level"] == "EBUG" else (f'{r["team_now"]} ({r["league_now"]})' if r["team_now"] else r["league_now"]),
+        "src": r["source"] if r["source"].startswith("http") else "",
+    } for r in sorted(rs, key=lambda r: (["EBUG"] + LEVELS).index(r["level"]))]
+out = {"asOf": as_of, "divisions": [{"name": n, "conf": c, "teams": t} for n, c, t in DIVISIONS], "depth": depth,
+       "deals": deals, "sheet": {c: max([r["checked"] for r in rs if r["checked"]] or [""]) for c, rs in sheet.items()}}
 
 # Goaltending staff: confirmed this season on the club's own staff page; NHL bench first, then the farm, then the front office
 ROLES = ["Head Goalie Coach (NHL)", "Assistant Goalie Coach", "AHL Goalie Coach", "ECHL Goalie Coach", "Director of Goaltending",
