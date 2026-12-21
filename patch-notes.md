@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.44.2 · 21 December 2026
+- **Research 101:** the lesson bar at the top is now a glowing timeline, like the Briefs publishing record: finished lessons light up and the lesson you're reading gets a bright ring. Lessons are now The Basics, Thesis vs Article, Acronyms Decoded, Foundational Studies and Continued Learning.
+- **Toolkits:** new text for the Research 101 card (now labelled Learning Module) and for Fields of Study.
+
 ## v0.44.1 · 21 December 2026
 - **Fields, not topics:** the nine research areas are now called Fields across the site (homepage, Oracles rail and table, Research 101, the Glossary and the Briefs).
 - **Toolkits:** Key Topics & Gaps is now Fields of Study. "Topics" now means what we discuss together in Workshops and Conferences.
