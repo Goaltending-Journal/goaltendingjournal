@@ -141,7 +141,7 @@ def update(state, goalies, fetch, today, season):
             for key, n, gp, came in rows:
                 league, team = key.split("|", 1)
                 events.append(dict(zip(FIELDS, [old["pulled"], today, pid, name, league, team, n, gp, came.replace("|", ": ")])))
-        saved[pid] = {"name": name, "club": g["club"], "season": season, "totals": new, "last": last, "pulled": today}
+        saved[pid] = {"name": name, "club": g["club"], "now": text(land.get("currentTeamAbbrev")), "season": season, "totals": new, "last": last, "pulled": today}
     return events
 
 
@@ -154,7 +154,7 @@ def site_data(state, events, today, season):
         if g["season"] != season or not g["totals"]:
             continue
         league, _, team = g["last"].partition("|")
-        goalies[pid] = {"name": g["name"], "club": g["club"], "last": {"league": league, "team": team} if team else None,
+        goalies[pid] = {"name": g["name"], "club": g["club"], "now": g.get("now", ""), "last": {"league": league, "team": team} if team else None,
                         "stops": [dict(zip(("league", "team"), k.split("|", 1)), gp=n) for k, n in g["totals"].items()],
                         "events": [{"since": e["since"], "seen": e["seen"], "league": e["league"], "team": e["team"],
                                     "added": int(e["games_added"]), "gp": int(e["season_gp"]), "from": e["moved_from"]} for e in rows.get(pid, [])]}
@@ -192,7 +192,8 @@ def main():
     data = site_data(state, [e for e in log if e["seen"] >= season_start], today, season)
     (HERE / "goalie-moves-data.js").write_text(
         "/* Where each goalie has played this season, NHL feed, via build_goalie_moves.py. Appearances, not call-ups:\n"
-        "   an event means the goalie played there after `since` and by `seen`. `stops` has no date order. */\n"
+        "   an event means the goalie played there after `since` and by `seen`. `stops` has no date order.\n"
+        "   `now` is the NHL club the feed lists him with today (after a trade, the new one); empty when it lists none. */\n"
         "window.GOALIE_MOVES = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     print(f"{read} goalies read, {len(new)} new appearances, {sum(1 for e in new if e['moved_from'])} moves")
 
