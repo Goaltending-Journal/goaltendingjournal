@@ -102,7 +102,7 @@
     draw();
   }
   tabs.forEach((t, i) => { t.addEventListener("click", () => pick(t));
-    t.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+    t.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
       else if (e.key === "Home" || e.key === "End") { e.preventDefault(); pick(tabs[e.key === "Home" ? 0 : tabs.length - 1], true); } }); });
   let saved = null; try { saved = localStorage.getItem("grj:sources-tab"); } catch (e) {}
   pick(tabs.find((t) => t.id === saved) || tabs[0]);

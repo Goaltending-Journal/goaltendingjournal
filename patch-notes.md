@@ -15,6 +15,7 @@
 - **Mission:** the Welcome Note and Mission & Purpose views now open straight on their photos (no title above them), and the Welcome Note has three updated lines from Goldy.
 - **Mission:** Mission & Purpose is now just the Mission, styled like the Welcome Note.
 - **Knowledge Base:** rebuilt. It opens on a photo card like the Welcome Note with Goldy's new intro, then four tabs: GitHub files, Journals, GRP Reports and **Learning Methods**, which holds The Loop and Extreme Learning (both moved here from Mission & Purpose). Old links to them open that tab.
+- **Knowledge Base:** the four tabs are now a Spotlight: the names sit on one animated frame, and the open one slides in with its Oracle-style dot, its count and its own animation (a commit graph, a shelf of journals, stacking reports, and the Loop around the Star Bloom).
 - **Knowledge Base:** "Open source on GitHub" has its own featured section at the top of the GitHub files tab, with a live commit graph and a button to the repository.
 - **The Loop:** the gold Star Bloom now turns at its centre, inside a ring of gold dots, like the Instagram profile picture; the old network graphic is gone.
 - **Mission:** Ethics & Standards and Patch Notes also open on Welcome Note style photo cards (a mask on the ice, and the back of a Celtic knot mask); the "Editorial standards" label is gone.
