@@ -59,8 +59,11 @@ ufa_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "dep
 ufa = [{"name": r["name"], "team": r["team_now"], "league": r["league"], "club": r["affiliate_of"], "src": r["source"]}
        for r in csv.DictReader(open(ufa_path, encoding="utf-8"))] if os.path.exists(ufa_path) else []
 ufa.sort(key=lambda u: (["AHL", "ECHL"].index(u["league"]) if u["league"] in ("AHL", "ECHL") else 9, u["name"].split(" ", 1)[-1]))
+# AHL and ECHL affiliates per club, shown on the club card
+aff_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "depth", "affiliates.csv")
+affiliates = {r["club"]: {"ahl": r["ahl"], "echl": r["echl"]} for r in csv.DictReader(open(aff_path, encoding="utf-8")) if r["club"] in CLUBS}
 out = {"asOf": as_of, "divisions": [{"name": n, "conf": c, "teams": t} for n, c, t in DIVISIONS], "depth": depth,
-       "deals": deals, "ufa": ufa, "sheet": {c: max([r["checked"] for r in rs if r["checked"]] or [""]) for c, rs in sheet.items()}}
+       "deals": deals, "ufa": ufa, "affiliates": affiliates, "sheet": {c: max([r["checked"] for r in rs if r["checked"]] or [""]) for c, rs in sheet.items()}}
 
 # Goaltending staff: confirmed this season on the club's own staff page; NHL bench first, then the farm, then the front office
 ROLES = ["Head Goalie Coach (NHL)", "Assistant Goalie Coach", "AHL Goalie Coach", "ECHL Goalie Coach", "Director of Goaltending",
