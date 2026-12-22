@@ -3,8 +3,8 @@
    (abbreviations, never logos), plus a gold UFA Watch tile. Clicking a club opens one frame: its name, division and AHL and ECHL
    affiliates, then a row per goalie grouped NHL, AHL / ECHL (one group: goalies move between the two leagues all season, so the
    team is "last seen with") and Prospects, with each contract drawn across the seasons to the one it ends in, cap hit and agent
-   at its end. Between name and contract sits the Elevator: this season's games by league. Then the club's goaltending staff and sources. Clubs whose depth sheet is not filled in yet are dimmed.
-   NHL goalies are live from goalies-data.js; the rest is nhl-teams-data.js (build_nhl_teams.py, owned by the NHL DataViz thread).
+   at its end. Between name and contract sits the Elevator: this season's games by league. Then the club's goaltending staff and sources. Who is on which club, and in what order, is Goldy's depth sheet
+   (T.nhl for the NHL group, T.depth for the rest); NHL stats are live from goalies-data.js, joined by id; both lists are nhl-teams-data.js (build_nhl_teams.py, owned by the NHL DataViz thread).
    Under the frame, the club's 5v5 team defence from Natural Stat Trick. Reuses the page's $, esc, DATA, byId and openGoalie. */
 (async () => {
   const T = window.NHL_TEAMS;
@@ -16,15 +16,11 @@
   const divOf = {}; T.divisions.forEach((d) => d.teams.forEach((c) => (divOf[c] = d)));
   const CLUBS = Object.keys(divOf).sort();
 
-  // This season's NHL goalies by club, most starts first
-  const nhl = {};
-  DATA.goalies.forEach((g) => { const s = (g.seasons || {})[SEASON]; if (s && s.gp) (nhl[s.team] ||= []).push({ g, s }); });
-  Object.values(nhl).forEach((l) => l.sort((a, b) => (b.s.gs ?? b.s.gp) - (a.s.gs ?? a.s.gp)));
   const sv = (v) => (v == null ? "–" : v.toFixed(3).replace(/^0/, ""));
 
   // The strip: 32 clubs A to Z, then UFA Watch
   const sheet = T.sheet || {};
-  grid.innerHTML = CLUBS.map((c) => { const k = TEAMS[c] || {}; return `<button type="button" class="tm-t${c in sheet ? "" : " feed"}" data-c="${c}" style="--p:${k.primary};--s:${k.secondary};--a:${k.accent}" aria-label="${esc(k.name || c)}" aria-pressed="false"><span>${c}</span></button>`; }).join("")
+  grid.innerHTML = CLUBS.map((c) => { const k = TEAMS[c] || {}; return `<button type="button" class="tm-t" data-c="${c}" style="--p:${k.primary};--s:${k.secondary};--a:${k.accent}" aria-label="${esc(k.name || c)}" aria-pressed="false"><span>${c}</span></button>`; }).join("")
     + ((T.ufa || []).length ? `<button type="button" class="tm-t tm-ufa-t" data-c="UFA" aria-pressed="false"><span>UFA Watch</span></button>` : "");
   const tiles = [...grid.querySelectorAll(".tm-t")];
 
@@ -134,10 +130,10 @@
 
   function clubView(c) {
     const left = (id, n) => { const m = MV && MV.goalies[id || mvName.get(`${c}|${n}`)]; return !!(m && m.now && m.now !== c); };   // the feed lists the goalie with another club today
-    const k = TEAMS[c] || {}, d = divOf[c], list = (nhl[c] || []).filter((x) => !left(x.g.id, x.g.name)), all = (T.depth[c] || []).filter((r) => !left(r.id, r.name));
-    const rest = all.filter((r) => !list.some((x) => x.g.id === r.id || x.g.name === r.name));
+    const k = TEAMS[c] || {}, d = divOf[c], list = ((T.nhl || {})[c] || []).filter((x) => !left(x.id, x.name)), all = (T.depth[c] || []).filter((r) => !left(r.id, r.name));
+    const rest = all.filter((r) => !list.some((x) => (r.id && x.id === r.id) || x.name === r.name));
     const G = {
-      "NHL": list.map(({ g, s }) => ({ n: g.name, id: g.id, gp: s.gp, sub: `${s.gp} GP · ${sv(s.svp)}` }))
+      "NHL": list.map((x) => { const s = ((byId.get(x.id) || {}).seasons || {})[SEASON]; return { n: x.name, id: x.id, gp: s ? s.gp : 0, sub: s && s.gp ? `${s.gp} GP · ${sv(s.svp)}` : "" }; })
         .concat(rest.filter((r) => r.level === "EBUG").map((r) => ({ n: r.name, sub: "Emergency backup", ebug: true }))),
       "AHL / ECHL": ["AHL", "ECHL"].flatMap((L) => rest.filter((r) => r.level === L))
         .map((r) => ({ n: r.name, id: r.id, sub: [r.now && `Last seen with ${r.now.replace(/ \((AHL|ECHL)\)$/, "")}`, r.status].filter(Boolean).join(" · ") })),
@@ -150,12 +146,10 @@
       const rep = dl.agent || dl.agency || "";
       const name = g.id && byId.has(g.id) ? `<button type="button" data-id="${g.id}">${esc(g.n)}</button>` : `<b>${esc(g.n)}</b>`;
       const bar = y ? `<i class="tm-seg${y >= 4 ? " in" : ""}" style="--w:${(y / NY * 100).toFixed(2)}%;--c:${col};--i:${i++}" title="${esc(`${dl.cap ? money(dl.cap) + " " : ""}to ${dl.ends}`)}"><span>${dl.cap ? money(dl.cap) : esc(dl.ends)}${rep ? `<em> · ${esc(rep)}</em>` : ""}</span></i>`
-        : g.ebug ? "" : `<span class="tm-nodeal">${g.prospect && c in sheet ? "Unsigned" : "No deal listed"}</span>`;
+        : g.ebug ? "" : `<span class="tm-nodeal">${g.prospect ? "Unsigned" : "No deal listed"}</span>`;
       return `<li><div class="tm-nm">${name}<small>${esc(g.sub)}</small></div>${elevator(g)}<div class="tm-track">${bar}</div></li>`;
     };
-    const src = c in sheet
-      ? `AHL and ECHL, contracts and agents: our depth sheet (Goldy's research)${sheet[c] ? `, ${esc(sheet[c])}` : ""}. Prospects: the NHL feed's draft and prospect lists.`
-      : `AHL, ECHL and prospects: the club's roster and prospect lists in the NHL feed, ${esc(T.asOf)}.`;
+    const src = `Who plays where, contracts and agents: our depth sheet (Goldy's research)${sheet[c] ? `, ${esc(sheet[c])}` : ""}. Prospects: the NHL feed's draft and prospect lists.`;
     stage.style.cssText = `--p:${k.primary};--s:${k.secondary};--a:${k.accent}`;
     stage.innerHTML = `<div class="tm-head"><div><small>${esc(d.name)}</small><h3>${esc(k.name || c)}</h3></div>
         <dl class="tm-aff">${["AHL", "ECHL"].filter((L) => aff[L]).map((L) => `<div><dt>${L}</dt><dd>${esc(aff[L])}</dd></div>`).join("")}</dl></div>
@@ -163,7 +157,7 @@
         <div class="tm-yrs" aria-hidden="true"><span></span><div class="tm-mo"><em>No date</em><div>${months()}</div></div><div class="tm-ys">${Array.from({ length: NY }, (_, j) => `<span>${String(Y0 + j).slice(2)}-${String(Y0 + j + 1).slice(2)}</span>`).join("")}</div></div>
         ${LV.map(([L, col]) => G[L].length ? `<h4><i style="--c:${col}"></i>${L}</h4><ul>${G[L].map((g) => row(g, col)).join("")}</ul>` : "").join("")}</div>
       ${staffList(c)}
-      <p class="tm-src">Each dot is a game played; hollow dots are games we have no date for. NHL goalies: NHL stats feed, ${esc(DATA.asOf)}.${GM ? ` NHL game dates: NHL play-by-play feed, to ${esc(GM.to)}.` : ""}${MV ? ` Other leagues: our daily log of the NHL feed, from ${esc(MV.logStarted)}.` : ""} ${src}${(T.staffLinks || {})[c] ? ` Staff: the club's own staff ${T.staffLinks[c].length > 1 ? "pages" : "page"} (${T.staffLinks[c].map((u, j) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${T.staffLinks[c].length > 1 ? j + 1 : "link"}</a>`).join(", ")}), confirmed roles only, ${esc(T.staffAsOf)}.` : ""}</p>`;
+      <p class="tm-src">Each dot is a game played; hollow dots are games we have no date for. NHL stats: NHL stats feed, ${esc(DATA.asOf)}.${GM ? ` NHL game dates: NHL play-by-play feed, to ${esc(GM.to)}.` : ""}${MV ? ` Other leagues: our daily log of the NHL feed, from ${esc(MV.logStarted)}.` : ""} ${src}${(T.staffLinks || {})[c] ? ` Staff: the club's own staff ${T.staffLinks[c].length > 1 ? "pages" : "page"} (${T.staffLinks[c].map((u, j) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${T.staffLinks[c].length > 1 ? j + 1 : "link"}</a>`).join(", ")}), confirmed roles only, ${esc(T.staffAsOf)}.` : ""}</p>`;
   }
 
   // UFA Watch: affiliate goalies with no NHL contract or prospect rights (Goldy's list); the club tag opens that club
