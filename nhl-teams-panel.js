@@ -173,6 +173,16 @@
   const fine = matchMedia("(hover: hover)").matches;
   grid.addEventListener("pointerover", (e) => { const b = e.target.closest(".tm-t"); if (fine && b && !open && b.dataset.c !== cur) preview(b.dataset.c); });
   grid.addEventListener("focusin", (e) => { const b = e.target.closest(".tm-t"); if (b && !open) preview(b.dataset.c); });
+  // UFA watch: affiliate goalies with no NHL deal (Goldy's list); the club tag opens that club's card
+  const ufaBox = document.getElementById("tmUfa"), ufa = T.ufa || [];
+  if (ufaBox && ufa.length) {
+    ufaBox.hidden = false;
+    document.getElementById("tmUfaCols").innerHTML = ["AHL", "ECHL"].map((L) => {
+      const l = ufa.filter((u) => u.league === L);
+      return l.length ? `<h4>${L} · ${l.length}</h4>` + l.map((u) => `<p><b>${esc(u.name)}</b><span>${esc(u.team)} · <button type="button" data-depth="${esc(u.club)}" title="Open ${esc(u.club)}">${esc(u.club)}</button></span></p>`).join("") : "";
+    }).join("");
+    ufaBox.addEventListener("click", (e) => { const b = e.target.closest("[data-depth]"); if (b) { depth(b.dataset.depth); stage.scrollIntoView({ behavior: "smooth", block: "nearest" }); } });
+  }
   grid.addEventListener("click", (e) => { const b = e.target.closest(".tm-t"); if (b) depth(b.dataset.c); });
   stage.addEventListener("click", (e) => {
     const g = e.target.closest("[data-depth]"); if (g) { depth(g.dataset.depth); return; }

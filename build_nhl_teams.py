@@ -53,9 +53,24 @@ for c, rs in sheet.items():
         "catches": r["catches"], "draft": r["draft"],
         "now": "" if r["level"] == "EBUG" else (f'{r["team_now"]} ({r["league_now"]})' if r["team_now"] else r["league_now"]),
         "src": r["source"] if r["source"].startswith("http") else "",
+        **({"status": r["status"]} if r.get("status") else {}),   # e.g. out for the season
     } for r in sorted(rs, key=lambda r: (["EBUG"] + LEVELS).index(r["level"]))]
+# UFA watch (Goldy, 2026-12-22): goalies on an affiliate's roster with no NHL contract and no prospect rights
+ufa_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "depth", "ufa-watch.csv")
+ufa = [{"name": r["name"], "team": r["team_now"], "league": r["league"], "club": r["affiliate_of"], "src": r["source"]}
+       for r in csv.DictReader(open(ufa_path, encoding="utf-8"))] if os.path.exists(ufa_path) else []
+ufa.sort(key=lambda u: (["AHL", "ECHL"].index(u["league"]) if u["league"] in ("AHL", "ECHL") else 9, u["name"].split(" ", 1)[-1]))
+# AHL and ECHL affiliates per club, shown on the club card
+aff_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "depth", "affiliates.csv")
+affiliates = {r["club"]: {"ahl": r["ahl"], "echl": r["echl"]} for r in csv.DictReader(open(aff_path, encoding="utf-8")) if r["club"] in CLUBS}
+# Each club's NHL goalies in Goldy's order. The season stats alone put a traded goalie on his old club (or under "NJD,WPG") and
+# leave out an injured goalie with no games
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "depth", "nhl-goalies.csv"), encoding="utf-8") as f:
+    nhl = {}
+    for r in csv.DictReader(f):
+        nhl.setdefault(r["club"], []).append({"id": int(r["player_id"]), "name": r["name"], "catches": r["catches"]})
 out = {"asOf": as_of, "divisions": [{"name": n, "conf": c, "teams": t} for n, c, t in DIVISIONS], "depth": depth,
-       "deals": deals, "sheet": {c: max([r["checked"] for r in rs if r["checked"]] or [""]) for c, rs in sheet.items()}}
+       "deals": deals, "nhl": nhl, "ufa": ufa, "affiliates": affiliates, "sheet": {c: max([r["checked"] for r in rs if r["checked"]] or [""]) for c, rs in sheet.items()}}
 
 # Goaltending staff: confirmed this season on the club's own staff page; NHL bench first, then the farm, then the front office
 ROLES = ["Head Goalie Coach (NHL)", "Assistant Goalie Coach", "AHL Goalie Coach", "ECHL Goalie Coach", "Director of Goaltending",

@@ -191,6 +191,13 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 /* Depth Charts (after the Parallel character select): slanted team-colour tiles by division, a big preview stage beside them */
 .tm-left{display:flex;flex-direction:column;gap:18px;min-width:0}
 .tm-ty{padding:4px 10px 0 6px}
+.tm-ufa{padding:0 10px 0 6px}
+.tm-ufa-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;margin-top:10px}
+.tm-ufa-cols h4{grid-column:1/-1;margin:6px 0 0;font:600 11px/1 var(--f-mono,var(--f-body));letter-spacing:.12em;text-transform:uppercase;color:var(--fog)}
+.tm-ufa-cols p{margin:0;display:flex;justify-content:space-between;gap:10px;font:13px/1.35 var(--f-body);color:var(--chalk);border-bottom:1px solid var(--line);padding:5px 0}
+.tm-ufa-cols p span{color:var(--fog);font-size:12px;text-align:right}
+.tm-ufa-cols p button{all:unset;cursor:pointer;color:var(--fog)}.tm-ufa-cols p button:hover{color:var(--chalk)}
+@media (max-width:700px){.tm-ufa-cols{grid-template-columns:1fr}}
 .tm-ty-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
 .tm-ty-h h3{margin:0;font:600 18px var(--display)}
 .tm-ty .ty-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -632,6 +639,10 @@ tbody tr:last-child td{border-bottom:0}
         <div class="tm-ty" id="tySec" hidden>
           <div class="tm-ty-h"><h3>Archetypes</h3><span class="note" id="tyNote"></span></div>
           <ul class="ty-grid" id="tyGrid" aria-label="Goalie archetypes"></ul>
+        </div>
+        <div class="tm-ufa" id="tmUfa" hidden>
+          <div class="tm-ty-h"><h3>UFA Watch</h3><span class="note">Goalies playing for an affiliate with no NHL contract or prospect rights: the first call when a club needs a body.</span></div>
+          <div class="tm-ufa-cols" id="tmUfaCols"></div>
         </div>
       </div>
       <div class="tm-stage" id="tmStage" aria-live="polite"></div>
