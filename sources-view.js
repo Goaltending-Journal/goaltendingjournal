@@ -17,14 +17,14 @@
   const words = (n) => `${n.toLocaleString("en")} words`;
   const notes = (n) => `${n} research ${n === 1 ? "summary" : "summaries"}`;
 
-  $("src-updated").textContent = S.updated;
+  if ($("src-updated")) $("src-updated").textContent = S.updated;
 
   /* GitHub: the Source Map */
   let fi = 0;
   const mapped = S.github.groups.filter((g) => GC[g.group]), docs = S.github.groups.filter((g) => !GC[g.group]);
   const pages = [...new Set(mapped.flatMap((g) => g.items.flatMap(feedsOf)))];
   const nFiles = S.github.groups.reduce((a, g) => a + g.items.length, 0);
-  $("srp-gh").innerHTML = `<p class="src-lead">The whole site lives in a public <a href="${REPO}" target="_blank" rel="noopener">GitHub repository</a>. Each data file below is wired to the pages it powers.</p>
+  $("srp-gh").insertAdjacentHTML("beforeend", `<p class="src-lead">Each data file in the repository is wired to the pages it powers.</p>
     <div class="smap"><svg class="lines" aria-hidden="true"></svg>
       <div class="sm-files">${mapped.map((g) => `<h4 style="--c:${GC[g.group]}">${esc(g.group)}</h4>${g.items.map((it) =>
         `<div class="sm-f" style="--c:${GC[g.group]};--i:${fi++}" data-f="${esc(feedsOf(it).join(" "))}"><b>${esc(it.title)}</b><a href="${blob(it.file)}" target="_blank" rel="noopener">${esc(it.file)}</a><small>${esc(it.line)}</small>${
@@ -32,7 +32,7 @@
       <div class="sm-pages">${pages.map((p, i) => `<a class="sm-p" style="--i:${i + 2}" data-p="${esc(p)}" href="${p === "data/" ? `${REPO}/tree/main/data` : esc(p)}"${p === "data/" ? ' target="_blank" rel="noopener"' : ""}>${esc(PAGE[p] || p)}<em>${esc(p)}</em></a>`).join("")}</div>
     </div>
     ${docs.map((g) => `<div class="sm-docs"><h4>${esc(g.group)}</h4>${g.items.map((it) => `<a style="--i:${fi++}" href="${blob(it.file)}" target="_blank" rel="noopener"><b>${esc(it.title)}</b><span>${esc(it.file)}</span><small>${esc(it.line)}</small></a>`).join("")}</div>`).join("")}
-    <p class="src-foot">Developers who would like to contribute can request access: email <a href="mailto:info@goaltendingresearch.com?subject=GitHub%20access">info@goaltendingresearch.com</a> with your GitHub username and what you would like to work on.</p>`;
+    <p class="src-foot">Developers who would like to contribute can request access: email <a href="mailto:info@goaltendingresearch.com?subject=GitHub%20access">info@goaltendingresearch.com</a> with your GitHub username and what you would like to work on.</p>`);
 
   const map = box.querySelector(".smap"), svg = map.querySelector("svg"), files = [...map.querySelectorAll(".sm-f")];
   function draw() {
@@ -75,7 +75,7 @@
 
   /* Tabs (counts, arrow keys, remembered in this browser) */
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const counts = { "src-n-gh": nFiles, "src-n-rp": reps.length, "src-n-jr": (typeof JOURNALS !== "undefined" ? JOURNALS.length : 0) + (typeof JOURNALS_GOALIE !== "undefined" ? JOURNALS_GOALIE.length : 0) };
+  const counts = { "src-n-gh": nFiles, "src-n-lp": 2, "src-n-rp": reps.length, "src-n-jr": (typeof JOURNALS !== "undefined" ? JOURNALS.length : 0) + (typeof JOURNALS_GOALIE !== "undefined" ? JOURNALS_GOALIE.length : 0) };
   Object.entries(counts).forEach(([id, n]) => { $(id).textContent = n; });
   let counted = false;
   function countUp() {   // the three numbers count up the first time Resources is on screen
@@ -102,7 +102,7 @@
     draw();
   }
   tabs.forEach((t, i) => { t.addEventListener("click", () => pick(t));
-    t.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+    t.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
       else if (e.key === "Home" || e.key === "End") { e.preventDefault(); pick(tabs[e.key === "Home" ? 0 : tabs.length - 1], true); } }); });
   let saved = null; try { saved = localStorage.getItem("grj:sources-tab"); } catch (e) {}
   pick(tabs.find((t) => t.id === saved) || tabs[0]);

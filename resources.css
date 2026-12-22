@@ -23,17 +23,7 @@
 @keyframes res-breathe{0%,100%{transform:scale(.85);opacity:.12}50%{transform:scale(1.15);opacity:.3}}
 @keyframes res-orb{to{transform:rotate(360deg)}}
 
-/* Stat tabs: big count-up numbers, a sliding indicator under the open one */
-.src-tabs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
-.src-tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);transition:border-color .25s,background .25s,transform .25s}
-.src-tabs button svg{grid-row:1/3;width:30px;height:30px;fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.src-tabs .n{font:400 30px/1 var(--display);color:var(--fg);font-variant-numeric:tabular-nums}
-.src-tabs .lb{font:600 11px var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.src-tabs button:hover{border-color:var(--c);transform:translateY(-2px)}
-.src-tabs button[aria-selected="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
-.src-tabs button[aria-selected="true"] .lb{color:var(--fg)}
-.src-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.src-ind{position:absolute;bottom:-1px;left:0;height:2px;width:var(--w,0);transform:translateX(var(--x,0));background:var(--c,var(--accent));box-shadow:0 0 10px var(--c,var(--accent));transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),background .45s}
+/* Tabs: the Spotlight list below (counts, arrow keys) */
 
 .src-panel{min-width:0}
 .src-panel:focus{outline:none}
@@ -135,10 +125,6 @@
 @media (max-width:700px){
   .res-head{grid-template-columns:minmax(0,1fr) 120px;gap:12px}
   .smap{grid-template-columns:minmax(0,1fr)}.smap svg.lines,.sm-pages{display:none}.sm-feeds{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-  .src-tabs button{grid-template-columns:minmax(0,1fr);justify-items:start;padding:10px}
-  .src-tabs button svg{grid-row:auto;width:22px;height:22px}
-  .src-tabs .n{font-size:24px}
-  .src-tabs .lb{font-size:9.5px;letter-spacing:.1em}
 }
 @media (max-width:620px){
   #resources .tablewrap{padding:0 14px}
@@ -154,5 +140,61 @@
 @media (prefers-reduced-motion:reduce){
   .res-net .glow,.res-net .orb,.smap svg.lines path.fl,.src-panel.play *,#j-body tr{animation:none!important}
   .res-net .pulse,.smap svg.lines path.fl{display:none}
-  .smap svg.lines path,.sm-f,.sm-p,.src-ind,.src-tabs button{transition:none}
+  .smap svg.lines path,.sm-f,.sm-p,.spot-list button,.spot-list .dot,.spot-list .n{transition:none}
 }
+/* Learning Design tab (The Loop + Coaching Design, moved from Mission & Purpose 2026-12-21) */
+.ld-panel .model{margin:18px 0 8px}
+.ld-panel #coaching-design{margin-top:40px}
+.ld-panel .xl{margin-top:10px}
+/* Knowledge Base rebuild (Goldy, 2026-12-21): photo card first, then five tabs */
+.kb-card{margin-bottom:22px}
+.kb-card .part-lead{margin-bottom:0!important}
+/* Open source on GitHub feature */
+.gh-feat{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 32px;align-items:center;margin:0 0 30px;padding:clamp(20px,3vw,32px);border-radius:14px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--rule));background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--gold) 6%,var(--bg)),var(--bg) 70%);overflow:hidden;isolation:isolate}
+.gh-feat::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--gh-a,0deg),transparent 0 70%,var(--gold) 82%,transparent 94%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gh-sweep 7s linear infinite;z-index:-1}
+@property --gh-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes gh-sweep{to{--gh-a:360deg}}
+.gh-copy small{font:600 11px var(--f-body,var(--label));letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.gh-copy h3{display:flex;align-items:center;gap:12px;margin:8px 0 10px;font:600 clamp(24px,2.6vw,30px)/1.1 var(--display);color:var(--fg)}
+.gh-mk{width:30px;height:30px;fill:var(--fg);flex:none}
+.gh-copy p{margin:0 0 18px;font:17px/1.65 var(--f-body,var(--sans));color:var(--chalk,var(--fg))}
+.gh-btn{display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border:1px solid var(--gold);border-radius:6px;color:var(--fg);text-decoration:none;font:600 14px var(--sans);background:color-mix(in srgb,var(--gold) 10%,transparent);transition:background .25s,transform .25s}
+.gh-btn svg{width:18px;height:18px;fill:currentColor}
+.gh-btn i{font-style:normal;color:var(--gold);transition:transform .25s}
+.gh-btn:hover{background:color-mix(in srgb,var(--gold) 22%,transparent);transform:translateY(-1px)}
+.gh-btn:hover i{transform:translate(2px,-2px)}
+.gh-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.gh-graph{width:100%;height:auto;overflow:visible}
+.gh-graph .br{fill:none;stroke:var(--c);stroke-width:2;opacity:.75;stroke-linecap:round}
+.gh-graph .br.main{--c:var(--gold);stroke-width:2.5;opacity:.9}
+.gh-graph .cm circle{fill:var(--bg);stroke:var(--c);stroke-width:2}
+.gh-graph .cm.main{--c:var(--gold)}
+.gh-graph .cm.main .head{fill:var(--gold);animation:gh-beat 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.gh-graph .pl{fill:var(--c);filter:drop-shadow(0 0 5px var(--c))}
+@keyframes gh-beat{50%{transform:scale(1.35)}}
+@media (max-width:760px){.gh-feat{grid-template-columns:minmax(0,1fr)}.gh-graph{max-width:360px}}
+/* The Loop: the Star Bloom at the centre, like the Instagram profile picture */
+.loop .bloom{overflow:visible;color:var(--gold)}
+.loop .bloom g{fill:currentColor;transform-origin:48px 48px;animation:grp-disc-spin 45s linear infinite}
+.loop .ring-dots{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:0 10;opacity:.35;transform-origin:200px 200px;animation:loop-ring 120s linear infinite reverse}
+.lp-panel .loop .spoke{stroke:var(--gold);opacity:.6;stroke-dasharray:2 6;animation:loop-flow 1.6s linear infinite}
+.lp-panel .loop .travel{fill:var(--gold);color:var(--gold);animation:none}
+@keyframes loop-ring{to{transform:rotate(360deg)}}
+@keyframes loop-flow{to{stroke-dashoffset:-16}}
+.lp-panel .model{margin-top:6px}
+@media (prefers-reduced-motion:reduce){.loop .bloom g,.loop .ring-dots,.lp-panel .loop .spoke,.gh-feat::before,.gh-graph .head{animation:none}.gh-graph .pl{display:none}}
+.lm-xl{margin-top:44px;padding-top:34px;border-top:1px solid var(--rule)}
+/* Spotlight S3 Overlay (Goldy, 2026-12-21): one frame on a night ground in both themes, the names on the canvas, Oracle-style dots (glowing round dot in the section colour) */
+.spot{--c:var(--t-dev);position:relative;min-height:320px;margin-bottom:26px;border:1px solid var(--rule);border-radius:14px;overflow:hidden;
+  background:radial-gradient(90% 130% at 75% 30%,color-mix(in srgb,var(--c) 20%,transparent),color-mix(in srgb,var(--c) 4%,transparent) 55%,transparent),#0d1211;transition:background .6s}
+.spot canvas{position:absolute;top:0;bottom:0;left:36%;width:64%;height:100%}
+.spot-list{position:absolute;left:30px;top:50%;transform:translateY(-50%);z-index:1;display:grid;gap:4px}
+.spot-list button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;font:400 28px/1.3 var(--serif);color:rgba(231,238,236,.34);transition:color .3s,transform .3s}
+.spot-list .dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c);opacity:.35;transition:opacity .3s,box-shadow .3s}
+.spot-list .n{font:400 12px var(--mono,ui-monospace,monospace);color:var(--c);opacity:0;transition:opacity .3s;font-variant-numeric:tabular-nums}
+.spot-list button:hover{color:rgba(231,238,236,.7)}
+.spot-list button[aria-selected="true"]{color:#e9f0ee;transform:translateX(10px)}
+.spot-list button[aria-selected="true"] .dot{opacity:1;box-shadow:0 0 8px var(--c)}
+.spot-list button[aria-selected="true"] .n{opacity:1}
+.spot-list button:focus-visible{outline:2px solid var(--c);outline-offset:4px;border-radius:4px}
+@media (max-width:700px){.spot{min-height:400px}.spot-list{top:22px;left:24px;transform:none}.spot-list button{font-size:21px}.spot canvas{left:0;width:100%;top:170px;height:230px}}

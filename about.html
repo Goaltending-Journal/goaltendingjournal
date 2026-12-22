@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mission · The Goaltending Research Project</title>
+<title>About · The Goaltending Research Project</title>
 <meta name="description" content="Why the Goaltending Research Project exists: an open, living evidence map of ice hockey goaltending research for coaches and researchers.">
 <meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
@@ -219,6 +219,7 @@ td.fee.no { color: var(--muted); }
 .note-card .pull{font:400 clamp(20px,2.2vw,24px)/1.3 var(--display);color:var(--crease);margin:18px 0}
 .note-card .sig{margin-top:18px;font:600 15px var(--f-body);color:var(--chalk)}
 .note-card .sig small{display:block;font-weight:400;color:var(--fog);font-size:13px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nc-band{margin:calc(-1*clamp(56px,6vw,72px)) calc(-1*clamp(20px,3.4vw,40px)) 26px;height:clamp(180px,26vw,300px);position:relative;overflow:hidden}
 .nc-band img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
 .nc-band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--crease) 9%,var(--boards)))}
@@ -237,6 +238,21 @@ td.fee.no { color: var(--muted); }
 .wl-side figcaption{font:12px var(--f-data);color:var(--fog);margin-top:8px}
 @media (max-width:760px){.wl-wrap[data-l="b"]{grid-template-columns:1fr}.wl-wrap[data-l="b"] .wl-side{position:static}}
 .note-card .go{font:600 18px var(--display);letter-spacing:.02em;color:var(--crease)}
+/* Mission & Purpose matches the Welcome Note (Goldy, 2026-12-21): each part is one card, the grayscale photo fades into the text, same body font */
+:is(#purpose,#resources,#ethics,#patch-notes) .hw-part{--pad:clamp(20px,3.4vw,40px);--cbg:color-mix(in srgb,var(--crease) 9%,var(--boards));position:relative;padding:0 var(--pad) clamp(22px,3.4vw,36px);border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,var(--cbg),var(--boards) 60%);overflow:hidden;font:17px/1.65 var(--f-body);color:var(--chalk)}
+:is(#purpose,#resources,#ethics,#patch-notes) .hw-part::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--crease),transparent);z-index:3}
+:is(#purpose,#resources,#ethics,#patch-notes) .pban{margin:0 calc(-1*var(--pad)) 22px;height:clamp(190px,26vw,300px);border-radius:0;background:transparent}
+:is(#purpose,#resources,#ethics,#patch-notes) .pban .ph{filter:grayscale(1) contrast(1.06)}
+:is(#purpose,#resources,#ethics,#patch-notes) .pban::before{background:linear-gradient(180deg,transparent 35%,var(--cbg) 100%),linear-gradient(90deg,rgba(13,18,17,.55),transparent 60%)}
+:is(#purpose,#resources,#ethics,#patch-notes) .pban::after{display:none}
+:is(#purpose,#resources,#ethics,#patch-notes) .pban figcaption{left:var(--pad);bottom:8px}
+:is(#purpose,#resources,#ethics,#patch-notes) .pban small{font:600 11px var(--f-body);letter-spacing:.16em;color:var(--fog)}
+:is(#purpose,#resources,#ethics,#patch-notes) .pban h3{font:600 clamp(24px,2.6vw,30px)/1.1 var(--display);letter-spacing:0}
+:is(#purpose,#resources,#ethics,#patch-notes) .card.says{padding:0;border:0;background:none;overflow:visible}
+:is(#purpose,#resources,#ethics,#patch-notes) .card.says::before{display:none}
+:is(#purpose,#resources,#ethics,#patch-notes) .card.says p,:is(#purpose,#resources,#ethics,#patch-notes) .part-lead{margin:0 0 14px;font:17px/1.65 var(--f-body);color:var(--chalk)}
+:is(#purpose,#resources,#ethics,#patch-notes) .steps b{font:600 17px var(--display)}
+:is(#purpose,#resources,#ethics,#patch-notes) .steps p{font:15.5px/1.6 var(--f-body);color:var(--fog)}
 .hw-part { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .hw-part + .hw-part { margin-top: 44px; }
 .pban { position: relative; margin: 0 0 22px; height: clamp(150px, 17vw, 210px); border-radius: 12px; overflow: hidden; background: #0d1211; isolation: isolate; }
@@ -256,6 +272,7 @@ td.fee.no { color: var(--muted); }
 .hw-part a.card:hover { border-color: var(--jade-c); box-shadow: 0 0 0 1px var(--jade-c), 0 10px 30px -12px color-mix(in srgb, var(--jade-c) 60%, transparent); transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) { .pban .ph, .pban::after { animation: none; } .aviews.js .rv { opacity: 1; transform: none; transition: none; } }
 /* Ethics & Standards v0.2 (Goldy, 2026-11-26): twelve parts as folds, numbered rules */
+.view-card { margin-bottom: 22px; } .view-card .std-by { margin: 0; font: 15px/1.6 var(--f-body); color: var(--fog); } .view-card .part-lead { margin-bottom: 0 !important; }
 .std-by { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
 .std-by span { font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .std-parts { display: grid; gap: 10px; }
@@ -311,14 +328,14 @@ td.fee.no { color: var(--muted); }
       <a href="briefs.html">Briefs</a>
       <a href="workshops.html">Workshops</a>
       <a href="goalies.html">NHLDVP</a>
-      <a href="about.html" aria-current="page">Mission</a>
+      <a href="about.html" aria-current="page">About</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
   <div class="wrap">
-  <header class="lid lid-photo" style="--lid-img:url(photos/about-header.jpg);--lid-pos:50%" aria-labelledby="h-about"><div class="tt"><div class="bar"></div><div class="eb">Our Model</div><h1 id="h-about">Mission</h1></div></header>
+  <header class="lid lid-photo" style="--lid-img:url(photos/about-header.jpg);--lid-pos:50%" aria-labelledby="h-about"><div class="tt"><div class="bar"></div><div class="eb">Our Story</div><h1 id="h-about">About</h1></div></header>
     <div class="aframe">
     <aside class="arail rail-open" aria-label="About views"><nav aria-label="About views"><h5>Views</h5><ul class="views" id="views">
       <li><button type="button" data-v="welcome"><i></i>Welcome Note</button></li>
@@ -332,7 +349,7 @@ td.fee.no { color: var(--muted); }
     <div class="aviews" id="aviews">
   <!-- Welcome to the GRP (Goldy, 2026-12-16): the first About view. Goldy's note from the Director, moved from the Toolkits Introduction; it replaced the GRP Primer book -->
   <section class="sec" id="welcome" aria-labelledby="h-welcome">
-      <div class="head" style="--c: var(--jade-a)"><h2 id="h-welcome">Welcome to the GRP</h2></div>
+      <h2 id="h-welcome" class="sr-only">Welcome to the GRP</h2><!-- visible title removed (Goldy, 2026-12-21): the note opens on the photo -->
   <div class="wl-wrap" data-l="a">
   <div class="note-card">
       <figure class="nc-band"><img src="photos/about/goldy-band.jpg" alt="Justin Goldman, in an Avalanche practice jersey, in the ready stance beside a young goalie at a Global Goaltending Retreat" width="1600" height="761" decoding="async"></figure>
@@ -341,11 +358,11 @@ td.fee.no { color: var(--muted); }
       <p>From directing the <b>NetWork Goaltending</b> symposiums to hosting my private <b>Global Goaltending Retreats</b>, I'm constantly inspired by connecting researchers and coaches so we can learn, share, and evolve together.</p>
       <p>Due to its sheer rarity and importance across the goalie community, I also believe that evidence-based research in our position deserves its own home and spotlight.</p>
       <p>That is what the GRP is all about.</p>
-      <p>As you explore everything it has to offer, I urge you to push yourself by getting a little uncomfortable with the research. It's not the easiest content to digest, but I'm committed to making it easier than ever to access. Considering what even a single study and its implications have to offer for your world of coaching can make a massive difference in the long run.</p>
+      <p>As you explore everything it has to offer, I urge you to push yourself by getting a little uncomfortable with the research. It's not the easiest content to digest, but I'm committed to making it easier than ever to access. Applying even a single study or piece of evidence to your coaching can have a massive impact over time.</p>
       <p>It's also important to remember one thing:</p>
       <p class="pull"><b><i>You do not need to be a scientist to understand sports science, and you do not need a Master's degree to apply evidence-based research to your goalie coaching.</i></b></p>
-      <p>If you're committed to excellence and improving the lives of your athletes, I believe the GRP will be a great spot to keep upgrading your knowledge base.</p>
-      <p>If you're a researcher and your work includes goaltending, I hope you know that your pursuits are truly valued. My hope is that the GRP can be a platform that bridges the gap between your work and the coaching community, bringing more real-world impact to the research being done.</p>
+      <p>If you're committed to improving the lives of your athletes, evidence-based research and the GRP is a great way to continually upgrade your knowledge base.</p>
+      <p>If you're a researcher and goaltenders are your focus, I hope you know that your pursuits are truly valued. The GRP is meant to be a bridge between your work and the wider coaching community, so please consider this as a domain-specific preprint server.</p>
       <p>Lastly, if you like what you see and you want to collaborate with other coaches that have similar mindsets and aspirations, then I hope to see you at one of our Workshops or Conferences very soon.</p>
       <p>Thanks for the continued support over the years and see you on the ice!</p>
       <div class="nc-sign"><img src="photos/about/goldy-portrait.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"><p class="sig">~Justin Goldman<small>GRP Director</small></p></div>
@@ -354,10 +371,9 @@ td.fee.no { color: var(--muted); }
   </div>
   </section>
 
-    <!-- Mission & Purpose (Goldy, 2026-12-09; was How We Work): the Mission, then The Loop and Coaching Design -->
+    <!-- Mission & Purpose (Goldy, 2026-12-09; was How We Work): the Mission. The Loop and Coaching Design moved to Knowledge Base > Learning Design (2026-12-21) -->
     <section class="sec" id="purpose" aria-labelledby="h-purpose">
-      <div class="head" style="--c: var(--jade-a)"><h2 id="h-purpose">Mission &amp; Purpose</h2>
-        <p>Why the GRP exists, and why it is open source.</p></div>
+      <h2 id="h-purpose" class="sr-only">Mission &amp; Purpose</h2><!-- visible title and subtitle removed (Goldy, 2026-12-21): the view opens on the Mission photo -->
     <div class="hw-part" id="mission" aria-labelledby="h-mission">
       <figure class="pban rv" style="--img: url(photos/about/why.jpg)"><div class="ph" aria-hidden="true"></div>
         <figcaption><div><small>Why we exist</small><h3 id="h-mission">Mission</h3></div></figcaption></figure>
@@ -365,62 +381,16 @@ td.fee.no { color: var(--muted); }
         <div class="card says rv" style="--c: var(--jade-a)" id="vision"><p>The GRP is dedicated to supporting evidence-based research in ice hockey goaltending. We accomplish this by hosting an open-source education platform that continually refines its knowledge base and offers goalie coaches and hockey teams practical ways to apply relevant research.</p><p>We help coaches and teams design practical uses for evidence-based research in goaltending and invite them to collaborate together through our Toolkits, Workshops, and Conferences.</p></div>
       </div>
     </div>
-    <div class="hw-part" id="model" aria-labelledby="h-model">
-      <figure class="pban rv" style="--img: url(photos/about/model.jpg)"><div class="ph" aria-hidden="true"></div>
-        <figcaption><div><small>Our learning design model</small><h3 id="h-model">The Loop</h3></div></figcaption></figure>
-      <p class="part-lead">Everything the GRP builds is open source, so the research keeps moving: from the Oracle, into Toolkits, through Workshops, and back again.</p>
-      <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
-        <symbol id="ghMark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
-        <filter id="loopBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
-        <linearGradient id="arcOB" gradientUnits="userSpaceOnUse" x1="259" y1="73" x2="340" y2="207"><stop offset="0" style="stop-color:var(--t-dev)"/><stop offset="1" style="stop-color:var(--t-psy)"/></linearGradient>
-        <linearGradient id="arcBR" gradientUnits="userSpaceOnUse" x1="280" y1="315" x2="124" y2="317"><stop offset="0" style="stop-color:var(--t-psy)"/><stop offset="1" style="stop-color:var(--t-vis)"/></linearGradient>
-        <linearGradient id="arcRO" gradientUnits="userSpaceOnUse" x1="60" y1="212" x2="136" y2="75"><stop offset="0" style="stop-color:var(--t-vis)"/><stop offset="1" style="stop-color:var(--t-dev)"/></linearGradient>
-        <marker id="loopArrowpsy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-psy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowvis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-vis)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowdev" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-dev)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
-      </defs></svg>
-      <div class="model">
-        <svg class="loop" viewBox="20 20 360 380" role="img" aria-label="Open source on GitHub at the centre. The Oracle feeds Toolkits, Toolkits lead to Workshops, and Workshops refine the Oracle.">
-          <circle class="ring" cx="200" cy="200" r="140"/>
-          <line class="spoke" style="stroke:var(--t-dev)" x1="200" y1="200" x2="200" y2="108"/><line class="spoke" style="stroke:var(--t-psy)" x1="200" y1="200" x2="281" y2="247"/><line class="spoke" style="stroke:var(--t-vis)" x1="200" y1="200" x2="119" y2="247"/>
-          <path class="arc" style="stroke:url(#arcOB)" d="M259.2 73.1 A140 140 0 0 1 339.8 207.3" marker-end="url(#loopArrowpsy)"/>
-          <path class="arc" style="stroke:url(#arcBR)" d="M280.3 314.7 A140 140 0 0 1 123.8 317.4" marker-end="url(#loopArrowvis)"/>
-          <path class="arc" style="stroke:url(#arcRO)" d="M60.5 212.2 A140 140 0 0 1 136.4 75.3" marker-end="url(#loopArrowdev)"/>
-          <text class="lbl" x="352" y="112">digest</text><text class="lbl" x="200" y="378">discuss</text><text class="lbl" x="48" y="112">refine</text>
-          <circle r="5" class="travel"><animateMotion dur="9s" repeatCount="indefinite" path="M200 60 A140 140 0 1 1 199.9 60"/></circle>
-          <a class="nd" href="research.html" style="--c: var(--t-dev)"><circle class="g" cx="200" cy="60" r="44"/><circle class="b" cx="200" cy="60" r="40"/><text x="200" y="58">Oracle</text><text class="s" x="200" y="73">Research</text></a>
-          <a class="nd" href="toolkits.html" style="--c: var(--t-psy)"><circle class="g" cx="321.2" cy="270" r="44"/><circle class="b" cx="321.2" cy="270" r="40"/><text x="321.2" y="268">Toolkits</text><text class="s" x="321.2" y="283">Learning</text></a>
-          <a class="nd" href="workshops.html" style="--c: var(--t-vis)"><circle class="g" cx="78.8" cy="270" r="44"/><circle class="b" cx="78.8" cy="270" r="40"/><text x="78.8" y="268">Workshops</text><text class="s" x="78.8" y="283">Community</text></a>
-          <a class="hub" href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener"><circle cx="200" cy="200" r="38"/><use href="#ghMark" x="184" y="176" width="32" height="32" style="fill: var(--fg)"/><text x="200" y="224" style="font: 600 9.5px var(--sans); fill: var(--muted); text-anchor: middle; letter-spacing: 0.08em">OPEN SOURCE</text></a>
-        </svg>
-        <ol class="steps">
-          <li><span class="ic"><svg class="gh" aria-hidden="true"><use href="#ghMark"/></svg></span><div><b>Open source on GitHub</b><p>Everything lives in a public <a href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener">GitHub repository</a>, so anyone can read it, check it and help improve it.</p></div></li>
-          <li><span class="ic"><span class="orb" style="--c: var(--t-dev)"></span></span><div><b>The Oracle</b><p>The main database of evidence-based goaltending research.</p></div></li>
-          <li><span class="ic"><span class="orb" style="--c: var(--t-psy)"></span></span><div><b>Toolkits</b><p>Raw research becomes short learning modules. Toolkits bridge the gap between the hard data and the everyday goalie coach.</p></div></li>
-          <li><span class="ic"><span class="orb" style="--c: var(--t-vis)"></span></span><div><b>GRP Workshops</b><p>Monthly design sprints bring coaches and a featured researcher together around the work. What we learn flows back into the Oracle.</p></div></li>
-        </ol>
-      </div>
-      <div class="head sub" id="coaching-design" style="--c: var(--jade-a)"><small>Learning design methods</small><h3 class="h-sub">Coaching Design</h3></div>
-    <section class="xl" id="extreme-learning" aria-labelledby="h-xl">
-      <svg id="xl-svg" viewBox="0 0 380 282" role="group" aria-label="Seven hexagons, one for each factor of an innovation culture, lighting in turn from the factors that catalyze to those that enable and sustain, with a dashed line feeding back to the start">
-        <path class="xl-loop" aria-hidden="true" d="M332 140 H356 V10 H80 V44 M218 10 V44"/>
-        <path aria-hidden="true" d="M75 40 L80 48 L85 40 M213 40 L218 48 L223 40" fill="none" stroke="var(--jade-c)" stroke-width="1.3"/>
-        <g id="xl-hexes"></g>
-        <line class="xl-axis" x1="24" y1="246" x2="356" y2="246"/>
-        <text class="xl-ph" x="80" y="270">Catalyze</text><text class="xl-ph" x="184" y="270">Enable</text><text class="xl-ph" x="287" y="270">Sustain</text>
-      </svg>
-      <div>
-        <h3 id="h-xl">Extreme Learning</h3>
-        <p class="lead">Seven factors work together to catalyze, enable and sustain a culture of innovation in goalie coaching education.</p>
-        <ul class="xl-phases" id="xl-phases" aria-label="Phases"></ul>
-        <p class="cite">Goldman J, Stephens J. Extreme Learning: Designing a 21st Century Coaching Education Program through a Culture of Innovation. Unpublished proposal, 2018. Diagram redrawn by the GRP. <a href="papers/goldman-stephens-2018-extreme-learning.pdf" target="_blank" rel="noopener">Read the proposal (PDF) ↗</a></p>
-      </div>
-    </section>
-    </div>
     </section>
 
     <section class="sec" id="ethics" aria-labelledby="h-ethics">
       <!-- Goldy's revised Ethics & Standards v0.2 (2026-11-26; 5.2, 7.1 and 7.2 updated for GRP Workshops 2026-12-10), word for word from ethics/standards.md; rule ids std-1-1 etc. so pages can link "Standard 2.3" -->
-      <div class="head" style="--c: var(--jade-a)"><small>Editorial standards</small><h2 id="h-ethics">Ethics &amp; Standards</h2>
-        <p class="std-by">Written by: <em>Goaltending Research Project</em><span>Version 0.2</span></p></div>
+      <h2 id="h-ethics" class="sr-only">Ethics &amp; Standards</h2><!-- photo card like the Welcome Note (Goldy, 2026-12-21); eyebrow removed -->
+      <div class="hw-part view-card">
+        <figure class="pban" style="--img: url(photos/about/ethics.jpg)"><div class="ph" aria-hidden="true"></div>
+          <figcaption><div><h3>Ethics &amp; Standards</h3></div></figcaption></figure>
+        <p class="std-by">Written by: <em>Goaltending Research Project</em><span>Version 0.2</span></p>
+      </div>
       <div class="std-parts">
         <details class="part" open><summary><span class="part-n">Part 1</span><b>Scope</b></summary><ol class="rules"><li id="std-1-1"><span class="rn">1.1</span><p>The <em>Goaltending Research Project</em> is dedicated to ice hockey goaltending only.</p></li><li id="std-1-2"><span class="rn">1.2</span><p>Ice hockey studies of all positions appear on public evidence pages only when they report goalies separately.</p></li><li id="std-1-3"><span class="rn">1.3</span><p>Research from other sports or general motor learning appears only in the Coaching Oracle, labelled <em>General Sports</em> (see 2.5). Fabian Otte's soccer goalkeeping research, including all of his work on practice design and workload management, is an example of a recorded exception.</p></li></ol></details>
         <details class="part"><summary><span class="part-n">Part 2</span><b>Evidence</b></summary><ol class="rules"><li id="std-2-1"><span class="rn">2.1</span><p>For the GRP, "<em>Evidence</em>" is defined as <b>[A]</b> a peer-reviewed journal article, or <b>[B]</b> an examined and accepted graduate thesis [Master's or Doctoral] with a permanent record, repository handle, or DOI.</p></li><li id="std-2-2"><span class="rn">2.2</span><p>Every evidence item shows its source type on the page: <em>Journal article</em> or <em>Graduate thesis</em>.</p></li><li id="std-2-3"><span class="rn">2.3</span><p>For the GRP, the following sources are considered <em>not evidence</em>, so they are kept off the journal. This includes conference abstracts, posters, preprints, trade, gear, or coaching magazines, undergraduate and bachelor's theses, unpublished data, blogs, podcasts, practitioner content, and unverified records. Official NHL statistics and game data (via the NHL API) are a verified data source; analysis built on them is GRP analysis (see Part 5), not evidence.</p></li><li id="std-2-4"><span class="rn">2.4</span><p>In respect to all domain-specific positions, the GRP acknowledges that <em>gray areas</em> do exist in ice hockey goaltending. We may establish a short list of exceptions (for example, the foundational book from Joan Vickers on the Quiet Eye). Each of these items show a "Gray area" label and a one-line reason, is never graded as evidence, and is added only by GRP once reviewed.</p></li><li id="std-2-5"><span class="rn">2.5</span><p>The GRP is fully transparent about the research found in the <em>General Sports</em> category, which populates the Coaching Oracle. It includes peer-reviewed work from other sports or general motor learning on Ecological Dynamics, Skill Acquisition, Motor Skill Learning and Practice Design. Peer-reviewed theory papers and narrative reviews stay too, labelled Theory. The same verification rules as 3.x. It is always labelled "General Sports" and never described as goaltending evidence.</p></li></ol></details>
@@ -437,27 +407,56 @@ td.fee.no { color: var(--muted); }
       </div>
     </section>
 
-      <!-- Knowledge Base (moved back to About under Ethics & Standards, Goldy 2026-12-11; was on Toolkits 2026-12-08 to 12-11). GitHub, Journals and GRP Reports, filled by sources-view.js -->
+      <!-- Knowledge Base (moved back to About under Ethics & Standards, Goldy 2026-12-11; was on Toolkits 2026-12-08 to 12-11). GitHub, Journals, GRP Reports (filled by sources-view.js) and Learning Design (The Loop + Learning Methods, static) -->
     <section class="sec" id="resources" aria-labelledby="h-resources">
-      <div class="res-head">
-        <div><small>Updated <span id="src-updated"></span></small><h2 id="h-resources">Knowledge Base</h2>
-          <p>How the GRP works, in the open: the code and data behind every page, journals for goaltending research, and the GRP's own research reports.</p></div>
-        <svg class="res-net" viewBox="0 0 230 150" aria-hidden="true">
-          <g class="orb">
-            <g style="--c:var(--t-dev)"><path class="sp" data-t="srt-gh" id="res-sp-gh" d="M44 45L115 75"/><circle class="sat" data-t="srt-gh" cx="44" cy="45" r="9"/><circle class="pulse" r="3"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#res-sp-gh"/></animateMotion></circle></g>
-            <g style="--c:var(--t-vis)"><path class="sp" data-t="srt-jr" id="res-sp-jr" d="M190 34L115 75"/><circle class="sat" data-t="srt-jr" cx="190" cy="34" r="9"/><circle class="pulse" r="3"><animateMotion dur="3.1s" begin="-1s" repeatCount="indefinite"><mpath href="#res-sp-jr"/></animateMotion></circle></g>
-            <g style="--c:var(--jade-c)"><path class="sp" data-t="srt-rp" id="res-sp-rp" d="M128 140L115 75"/><circle class="sat" data-t="srt-rp" cx="128" cy="140" r="9"/><circle class="pulse" r="3"><animateMotion dur="2.2s" begin="-.6s" repeatCount="indefinite"><mpath href="#res-sp-rp"/></animateMotion></circle></g>
-          </g>
-          <circle class="glow" cx="115" cy="75" r="34"/><circle class="hub" cx="115" cy="75" r="24"/><text x="115" y="80.5" text-anchor="middle">GRP</text>
-        </svg>
+      <!-- Knowledge Base (About, under Ethics & Standards since 2026-12-11). Rebuilt 2026-12-21 (Goldy): photo card first, then five tabs:
+           GitHub files (with the Open source on GitHub feature), Journals, GRP Reports (filled by sources-view.js), and Learning Methods (The Loop with the Star Bloom at its centre, then Extreme Learning; Goldy 2026-12-21) -->
+      <h2 id="h-resources" class="sr-only">Knowledge Base</h2>
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+        <symbol id="ghMark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+        <filter id="loopBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+        <linearGradient id="arcOB" gradientUnits="userSpaceOnUse" x1="259" y1="73" x2="340" y2="207"><stop offset="0" style="stop-color:var(--t-dev)"/><stop offset="1" style="stop-color:var(--t-psy)"/></linearGradient>
+        <linearGradient id="arcBR" gradientUnits="userSpaceOnUse" x1="280" y1="315" x2="124" y2="317"><stop offset="0" style="stop-color:var(--t-psy)"/><stop offset="1" style="stop-color:var(--t-vis)"/></linearGradient>
+        <linearGradient id="arcRO" gradientUnits="userSpaceOnUse" x1="60" y1="212" x2="136" y2="75"><stop offset="0" style="stop-color:var(--t-vis)"/><stop offset="1" style="stop-color:var(--t-dev)"/></linearGradient>
+        <marker id="loopArrowpsy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-psy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowvis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-vis)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowdev" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-dev)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      </defs></svg>
+      <div class="hw-part kb-card">
+        <figure class="pban" style="--img: url(photos/about/model.jpg)"><div class="ph" aria-hidden="true"></div>
+          <figcaption><div><h3>Knowledge Base</h3></div></figcaption></figure>
+        <p class="part-lead">The GRP is intentionally designed as an original and creative open-source project on GitHub. The code and data behind every study is shared in a way that is meant to be novel, valued, and useful for the goaltending community.</p>
       </div>
-      <div class="src-tabs" role="tablist" aria-label="Knowledge Base">
-        <button type="button" role="tab" id="srt-gh" aria-controls="srp-gh" aria-selected="true" style="--c:var(--t-dev)"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="9" cy="25" r="3"/><circle cx="23" cy="11" r="3"/><path d="M9 10v12M23 14c0 6-14 3-14 8"/></svg><span class="n" id="src-n-gh">0</span><span class="lb">GitHub files</span></button>
-        <button type="button" role="tab" id="srt-jr" aria-controls="srp-jr" aria-selected="false" tabindex="-1" style="--c:var(--t-vis)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7c4-2 8-2 12 1v18c-4-3-8-3-12-1zM28 7c-4-2-8-2-12 1v18c4-3 8-3 12-1z"/></svg><span class="n" id="src-n-jr">0</span><span class="lb">Journals</span></button>
-        <button type="button" role="tab" id="srt-rp" aria-controls="srp-rp" aria-selected="false" tabindex="-1" style="--c:var(--jade-c)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h11l6 6v20H8z"/><path d="M19 3v6h6M12 15h9M12 19h9M12 23h6"/></svg><span class="n" id="src-n-rp">0</span><span class="lb">GRP Reports</span></button>
-        <i class="src-ind" aria-hidden="true"></i>
+      <!-- Spotlight S3 Overlay (Goldy, 2026-12-21): the four names sit on one framed canvas; the open one slides in with its Oracle-style dot and number; kb-spot.js draws the scene -->
+      <div class="spot">
+        <canvas id="kb-spot" aria-hidden="true"></canvas>
+        <div class="src-tabs spot-list" role="tablist" aria-label="Knowledge Base" aria-orientation="vertical">
+          <button type="button" role="tab" id="srt-gh" aria-controls="srp-gh" aria-selected="true" style="--c:var(--t-dev)"><i class="dot" aria-hidden="true"></i><span class="lb">GitHub files</span><span class="n" id="src-n-gh">0</span></button>
+          <button type="button" role="tab" id="srt-jr" aria-controls="srp-jr" aria-selected="false" tabindex="-1" style="--c:var(--t-vis)"><i class="dot" aria-hidden="true"></i><span class="lb">Journals</span><span class="n" id="src-n-jr">0</span></button>
+          <button type="button" role="tab" id="srt-rp" aria-controls="srp-rp" aria-selected="false" tabindex="-1" style="--c:var(--t-bio)"><i class="dot" aria-hidden="true"></i><span class="lb">GRP Reports</span><span class="n" id="src-n-rp">0</span></button>
+          <button type="button" role="tab" id="srt-lp" aria-controls="srp-lp" aria-selected="false" tabindex="-1" style="--c:var(--gold)"><i class="dot" aria-hidden="true"></i><span class="lb">Learning Methods</span><span class="n" id="src-n-lp">0</span></button>
+        </div>
       </div>
-      <div class="src-panel" role="tabpanel" id="srp-gh" aria-labelledby="srt-gh" tabindex="0"></div>
+      <div class="src-panel" role="tabpanel" id="srp-gh" aria-labelledby="srt-gh" tabindex="0">
+        <!-- Open source on GitHub: its own section with flair (Goldy, 2026-12-21: "one of the main features of the entire project") -->
+        <div class="gh-feat" id="open-source">
+          <div class="gh-copy">
+            <small>Built in the open</small>
+            <h3><svg class="gh-mk" aria-hidden="true"><use href="#ghMark"/></svg>Open source on GitHub</h3>
+            <p>Everything lives in a public <a href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener">GitHub repository</a>, so anyone can read it, check it and help improve it.</p>
+            <a class="gh-btn" href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ghMark"/></svg><span>View the repository</span><i aria-hidden="true">↗</i></a>
+          </div>
+          <svg class="gh-graph" viewBox="0 0 320 170" aria-hidden="true">
+            <path id="ghg-main" class="br main" d="M10 85H310"/>
+            <path id="ghg-a" class="br" style="--c:var(--t-dev)" d="M50 85C70 85 70 38 95 38H165C190 38 190 85 210 85"/>
+            <path id="ghg-b" class="br" style="--c:var(--t-psy)" d="M120 85C140 85 140 132 165 132H235C260 132 260 85 280 85"/>
+            <g class="cm main"><circle cx="20" cy="85" r="5"/><circle cx="50" cy="85" r="5"/><circle cx="120" cy="85" r="5"/><circle cx="210" cy="85" r="6"/><circle cx="280" cy="85" r="6"/><circle class="head" cx="305" cy="85" r="7"/></g>
+            <g class="cm" style="--c:var(--t-dev)"><circle cx="105" cy="38" r="4.5"/><circle cx="135" cy="38" r="4.5"/><circle cx="160" cy="38" r="4.5"/></g>
+            <g class="cm" style="--c:var(--t-psy)"><circle cx="175" cy="132" r="4.5"/><circle cx="205" cy="132" r="4.5"/><circle cx="230" cy="132" r="4.5"/></g>
+            <circle class="pl" r="3" style="--c:var(--t-dev)"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#ghg-a"/></animateMotion></circle>
+            <circle class="pl" r="3" style="--c:var(--t-psy)"><animateMotion dur="3.8s" begin="-1.6s" repeatCount="indefinite"><mpath href="#ghg-b"/></animateMotion></circle>
+            <circle class="pl" r="3.2" style="--c:var(--gold)"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#ghg-main"/></animateMotion></circle>
+          </svg>
+        </div>
+      </div>
       <div class="src-panel" role="tabpanel" id="srp-jr" aria-labelledby="srt-jr" tabindex="0" hidden>
             <h3 class="j-h">Open-access sports journals</h3>
             <p class="src-lead">Free to read. Listed automatically from the Directory of Open Access Journals, updated <span id="journals-updated"></span>, with additions by the GRP. A fee means authors pay an article processing charge; readers never pay.</p>
@@ -486,11 +485,57 @@ td.fee.no { color: var(--muted); }
             </ul>
       </div>
       <div class="src-panel" role="tabpanel" id="srp-rp" aria-labelledby="srt-rp" tabindex="0" hidden></div>
+      <div class="src-panel lp-panel" role="tabpanel" id="srp-lp" aria-labelledby="srt-lp" tabindex="0" hidden>
+        <div id="model"><h3 class="j-h">The Loop</h3>
+        <p class="src-lead">Everything the GRP builds is open source, so the research keeps moving: from the Oracle, into Toolkits, through Workshops, and back again.</p>
+      <div class="model">
+        <svg class="loop" viewBox="20 20 360 380" role="img" aria-label="The GRP Star Bloom at the centre. The Oracle feeds Toolkits, Toolkits lead to Workshops, and Workshops refine the Oracle.">
+          <circle class="ring" cx="200" cy="200" r="140"/><circle class="ring-dots" cx="200" cy="200" r="104"/>
+          <line class="spoke" x1="200" y1="132" x2="200" y2="102"/><line class="spoke" x1="258.9" y1="234" x2="285.7" y2="249.5"/><line class="spoke" x1="141.1" y1="234" x2="114.3" y2="249.5"/>
+          <path class="arc" style="stroke:url(#arcOB)" d="M259.2 73.1 A140 140 0 0 1 339.8 207.3" marker-end="url(#loopArrowpsy)"/>
+          <path class="arc" style="stroke:url(#arcBR)" d="M280.3 314.7 A140 140 0 0 1 123.8 317.4" marker-end="url(#loopArrowvis)"/>
+          <path class="arc" style="stroke:url(#arcRO)" d="M60.5 212.2 A140 140 0 0 1 136.4 75.3" marker-end="url(#loopArrowdev)"/>
+          <text class="lbl" x="352" y="112">digest</text><text class="lbl" x="200" y="378">discuss</text><text class="lbl" x="48" y="112">refine</text>
+          <svg class="bloom" x="134" y="134" width="132" height="132" viewBox="0 0 96 96" aria-hidden="true"><g><circle cx="45.57" cy="50.23" r="0.81"/><circle cx="48.41" cy="43.35" r="0.82"/><circle cx="51.47" cy="52.53" r="0.84"/><circle cx="41.51" cy="46.85" r="0.85"/><circle cx="54.22" cy="44.05" r="0.87"/><circle cx="45.90" cy="55.80" r="0.88"/><circle cx="43.99" cy="40.25" r="0.90"/><circle cx="56.76" cy="51.22" r="0.91"/><circle cx="38.85" cy="51.75" r="0.93"/><circle cx="52.45" cy="38.57" r="0.94"/><circle cx="51.24" cy="58.45" r="0.95"/><circle cx="38.14" cy="42.23" r="0.97"/><circle cx="59.63" cy="45.50" r="0.98"/><circle cx="40.85" cy="58.06" r="1.00"/><circle cx="46.44" cy="35.32" r="1.01"/><circle cx="58.03" cy="56.57" r="1.03"/><circle cx="34.41" cy="48.45" r="1.04"/><circle cx="58.01" cy="38.22" r="1.06"/><circle cx="47.19" cy="62.35" r="1.07"/><circle cx="38.68" cy="36.57" r="1.09"/><circle cx="62.95" cy="50.20" r="1.10"/><circle cx="35.19" cy="56.66" r="1.11"/><circle cx="51.70" cy="32.62" r="1.13"/><circle cx="55.81" cy="62.14" r="1.14"/><circle cx="32.38" cy="42.72" r="1.16"/><circle cx="63.39" cy="41.23" r="1.17"/><circle cx="41.07" cy="63.67" r="1.19"/><circle cx="42.45" cy="31.45" r="1.20"/><circle cx="63.52" cy="56.63" r="1.22"/><circle cx="30.42" cy="52.17" r="1.23"/><circle cx="58.34" cy="32.82" r="1.25"/><circle cx="50.64" cy="66.47" r="1.26"/><circle cx="33.38" cy="35.95" r="1.27"/><circle cx="67.21" cy="47.03" r="1.29"/><circle cx="34.27" cy="61.86" r="1.30"/><circle cx="48.81" cy="28.23" r="1.32"/><circle cx="60.91" cy="63.36" r="1.33"/><circle cx="27.85" cy="45.32" r="1.35"/><circle cx="64.92" cy="36.25" r="1.36"/><circle cx="43.36" cy="68.34" r="1.38"/><circle cx="37.60" cy="29.62" r="1.39"/><circle cx="68.31" cy="54.65" r="1.40"/><circle cx="28.28" cy="56.88" r="1.42"/><circle cx="56.69" cy="27.92" r="1.43"/><circle cx="55.18" cy="68.93" r="1.45"/><circle cx="28.38" cy="37.25" r="1.46"/><circle cx="69.97" cy="42.67" r="1.48"/><circle cx="35.21" cy="66.94" r="1.49"/><circle cx="44.66" cy="25.16" r="1.51"/><circle cx="66.03" cy="62.79" r="1.52"/><circle cx="24.48" cy="49.22" r="1.54"/><circle cx="64.73" cy="31.09" r="1.55"/><circle cx="47.01" cy="71.99" r="1.56"/><circle cx="32.44" cy="29.42" r="1.58"/><circle cx="72.24" cy="51.29" r="1.59"/><circle cx="27.68" cy="62.01" r="1.61"/><circle cx="53.64" cy="23.75" r="1.62"/><circle cx="60.26" cy="69.92" r="1.64"/><circle cx="23.97" cy="39.97" r="1.65"/><circle cx="71.37" cy="37.68" r="1.67"/><circle cx="37.57" cy="71.55" r="1.68"/><circle cx="39.79" cy="23.36" r="1.70"/><circle cx="70.83" cy="60.80" r="1.71"/><circle cx="22.29" cy="53.94" r="1.72"/><circle cx="63.14" cy="26.14" r="1.74"/><circle cx="51.53" cy="74.56" r="1.75"/><circle cx="27.36" cy="30.60" r="1.77"/><circle cx="75.18" cy="46.99" r="1.78"/><circle cx="28.43" cy="67.17" r="1.80"/><circle cx="49.60" cy="20.45" r="1.81"/><circle cx="65.47" cy="69.61" r="1.83"/><circle cx="20.34" cy="43.73" r="1.84"/><circle cx="71.50" cy="32.46" r="1.86"/><circle cx="41.01" cy="75.50" r="1.87"/><circle cx="34.59" cy="22.78" r="1.88"/><circle cx="75.06" cy="57.72" r="1.90"/><circle cx="21.26" cy="59.07" r="1.91"/><circle cx="60.43" cy="21.66" r="1.93"/><circle cx="56.56" cy="76.03" r="1.94"/><circle cx="22.66" cy="32.91" r="1.96"/><circle cx="77.09" cy="42.10" r="1.97"/><circle cx="30.32" cy="72.07" r="1.99"/><circle cx="44.90" cy="18.11" r="2.00"/><circle cx="70.52" cy="68.16" r="2.02"/><circle cx="17.60" cy="48.20" r="2.03"/><circle cx="70.51" cy="27.30" r="2.04"/><circle cx="45.22" cy="78.64" r="2.06"/><circle cx="29.37" cy="23.30" r="2.07"/><circle cx="78.57" cy="53.81" r="2.09"/><circle cx="21.31" cy="64.33" r="2.10"/><circle cx="56.85" cy="17.81" r="2.12"/><circle cx="61.80" cy="76.46" r="2.13"/><circle cx="18.50" cy="36.12" r="2.15"/><circle cx="78.00" cy="36.93" r="2.16"/><circle cx="33.13" cy="76.50" r="2.18"/><circle cx="39.83" cy="16.74" r="2.19"/><circle cx="75.19" cy="65.77" r="2.20"/><circle cx="15.75" cy="53.11" r="2.22"/><circle cx="68.57" cy="22.43" r="2.23"/><circle cx="49.93" cy="80.92" r="2.25"/><circle cx="24.35" cy="24.78" r="2.26"/><circle cx="81.28" cy="49.33" r="2.28"/><circle cx="22.31" cy="69.46" r="2.29"/><circle cx="52.66" cy="14.69" r="2.31"/><circle cx="66.99" cy="75.95" r="2.32"/><circle cx="15.00" cy="39.99" r="2.33"/><circle cx="77.98" cy="31.72" r="2.35"/><circle cx="36.65" cy="80.34" r="2.36"/><circle cx="34.65" cy="16.26" r="2.38"/><circle cx="79.34" cy="62.64" r="2.39"/><circle cx="14.79" cy="58.21" r="2.41"/><circle cx="65.85" cy="18.01" r="2.42"/><circle cx="54.91" cy="82.37" r="2.44"/><circle cx="19.69" cy="27.06" r="2.45"/><circle cx="83.20" cy="44.53" r="2.47"/><circle cx="24.12" cy="74.30" r="2.48"/><circle cx="48.07" cy="12.33" r="2.49"/><circle cx="71.97" cy="74.62" r="2.51"/><circle cx="12.21" cy="44.31" r="2.52"/><circle cx="77.14" cy="26.65" r="2.48"/><circle cx="40.67" cy="83.53" r="2.44"/><circle cx="29.54" cy="16.60" r="2.40"/><circle cx="82.89" cy="58.97" r="2.36"/><circle cx="14.62" cy="63.32" r="2.32"/><circle cx="62.56" cy="14.12" r="2.28"/><circle cx="59.96" cy="83.04" r="2.24"/><circle cx="15.52" cy="29.94" r="2.19"/><circle cx="84.35" cy="39.59" r="2.15"/><circle cx="26.57" cy="78.72" r="2.11"/><circle cx="43.30" cy="10.69" r="2.07"/><circle cx="76.60" cy="72.63" r="2.03"/><circle cx="10.12" cy="48.89" r="1.99"/><circle cx="75.63" cy="21.86" r="1.95"/><circle cx="44.99" cy="86.06" r="1.91"/><circle cx="24.65" cy="17.62" r="1.86"/><circle cx="85.83" cy="54.94" r="1.82"/><circle cx="15.15" cy="68.27" r="1.78"/><circle cx="58.86" cy="10.81" r="1.74"/><circle cx="64.91" cy="83.01" r="1.70"/><circle cx="11.86" cy="33.27" r="1.66"/><circle cx="84.83" cy="34.69" r="1.62"/><circle cx="29.50" cy="82.67" r="1.58"/><circle cx="38.49" cy="9.73" r="1.53"/><circle cx="80.81" cy="70.13" r="1.49"/><circle cx="8.68" cy="53.55" r="1.45"/><circle cx="73.58" cy="17.45" r="1.41"/><circle cx="49.46" cy="87.96" r="1.37"/><circle cx="20.07" cy="19.19" r="1.33"/><circle cx="88.16" cy="50.72" r="1.29"/><circle cx="16.24" cy="72.95" r="1.25"/><circle cx="54.92" cy="8.07" r="1.20"/><circle cx="69.65" cy="82.42" r="1.16"/><circle cx="8.75" cy="36.88" r="1.12"/><circle cx="84.72" cy="29.94" r="1.08"/><circle cx="32.75" cy="86.12" r="1.04"/><circle cx="33.78" cy="9.34" r="1.00"/><circle cx="84.55" cy="67.28" r="0.96"/><circle cx="7.81" cy="58.15" r="0.92"/><circle cx="71.15" cy="13.46" r="0.87"/><circle cx="53.92" cy="89.29" r="0.83"/><circle cx="15.88" cy="21.18" r="0.79"/><circle cx="89.95" cy="46.45" r="0.75"/><circle cx="17.76" cy="77.30" r="0.71"/><circle cx="50.90" cy="5.87" r="0.70"/><circle cx="74.10" cy="81.36" r="0.70"/><circle cx="6.15" cy="40.63" r="0.70"/><circle cx="84.15" cy="25.43" r="0.70"/><circle cx="36.17" cy="89.08" r="0.70"/><circle cx="29.28" cy="9.43" r="0.70"/><circle cx="87.82" cy="64.22" r="0.70"/></g></svg>
+          <circle r="5" class="travel"><animateMotion dur="9s" repeatCount="indefinite" path="M200 60 A140 140 0 1 1 199.9 60"/></circle>
+          <a class="nd" href="research.html" style="--c: var(--t-dev)"><circle class="g" cx="200" cy="60" r="44"/><circle class="b" cx="200" cy="60" r="40"/><text x="200" y="58">Oracle</text><text class="s" x="200" y="73">Research</text></a>
+          <a class="nd" href="toolkits.html" style="--c: var(--t-psy)"><circle class="g" cx="321.2" cy="270" r="44"/><circle class="b" cx="321.2" cy="270" r="40"/><text x="321.2" y="268">Toolkits</text><text class="s" x="321.2" y="283">Learning</text></a>
+          <a class="nd" href="workshops.html" style="--c: var(--t-vis)"><circle class="g" cx="78.8" cy="270" r="44"/><circle class="b" cx="78.8" cy="270" r="40"/><text x="78.8" y="268">Workshops</text><text class="s" x="78.8" y="283">Community</text></a>
+        </svg>
+        <ol class="steps">
+          <li><span class="ic"><span class="orb" style="--c: var(--t-dev)"></span></span><div><b>The Oracle</b><p>The main database of evidence-based goaltending research.</p></div></li>
+          <li><span class="ic"><span class="orb" style="--c: var(--t-psy)"></span></span><div><b>Toolkits</b><p>Raw research becomes short learning modules. Toolkits bridge the gap between the hard data and the everyday goalie coach.</p></div></li>
+          <li><span class="ic"><span class="orb" style="--c: var(--t-vis)"></span></span><div><b>GRP Workshops</b><p>Monthly design sprints bring coaches and a featured researcher together around the work. What we learn flows back into the Oracle.</p></div></li>
+        </ol>
+      </div>
+        </div>
+        <div id="coaching-design" class="lm-xl"><span id="learning-design"></span>
+    <section class="xl" id="extreme-learning" aria-labelledby="h-xl">
+      <svg id="xl-svg" viewBox="0 0 380 282" role="group" aria-label="Seven hexagons, one for each factor of an innovation culture, lighting in turn from the factors that catalyze to those that enable and sustain, with a dashed line feeding back to the start">
+        <path class="xl-loop" aria-hidden="true" d="M332 140 H356 V10 H80 V44 M218 10 V44"/>
+        <path aria-hidden="true" d="M75 40 L80 48 L85 40 M213 40 L218 48 L223 40" fill="none" stroke="var(--jade-c)" stroke-width="1.3"/>
+        <g id="xl-hexes"></g>
+        <line class="xl-axis" x1="24" y1="246" x2="356" y2="246"/>
+        <text class="xl-ph" x="80" y="270">Catalyze</text><text class="xl-ph" x="184" y="270">Enable</text><text class="xl-ph" x="287" y="270">Sustain</text>
+      </svg>
+      <div>
+        <h3 id="h-xl">Extreme Learning</h3>
+        <p class="lead">Seven factors work together to catalyze, enable and sustain a culture of innovation in goalie coaching education.</p>
+        <ul class="xl-phases" id="xl-phases" aria-label="Phases"></ul>
+        <p class="cite">Goldman J, Stephens J. Extreme Learning: Designing a 21st Century Coaching Education Program through a Culture of Innovation. Unpublished proposal, 2018. Diagram redrawn by the GRP. <a href="papers/goldman-stephens-2018-extreme-learning.pdf" target="_blank" rel="noopener">Read the proposal (PDF) ↗</a></p>
+      </div>
+    </section>
+        </div>
+      </div>
     </section>
 
     <section class="sec" id="patch-notes" aria-labelledby="h-patch">
-      <div class="head" style="--c: var(--jade-a)"><small>Version <span id="pn-ver">history</span></small><h2 id="h-patch">Patch Notes</h2>
-        <p>Every update to the GRP, newest first. The notes live in <a href="https://github.com/Goaltending-Journal/goaltendingjournal/blob/main/patch-notes.md" target="_blank" rel="noopener">patch-notes.md</a> on GitHub.</p></div>
+      <h2 id="h-patch" class="sr-only">Patch Notes</h2><!-- photo card like the Welcome Note (Goldy, 2026-12-21) -->
+      <div class="hw-part view-card">
+        <figure class="pban" style="--img: url(photos/about/patch.jpg)"><div class="ph" aria-hidden="true"></div>
+          <figcaption><div><h3>Patch Notes</h3></div></figcaption></figure>
+        <p class="part-lead">Every update to the GRP, newest first. The notes live in <a href="https://github.com/Goaltending-Journal/goaltendingjournal/blob/main/patch-notes.md" target="_blank" rel="noopener">patch-notes.md</a> on GitHub.</p>
+      </div>
       <ol class="pn" id="pn-list"><li class="pn-empty">Loading the patch notes…</li></ol>
     </section>
 
@@ -562,7 +607,8 @@ td.fee.no { color: var(--muted); }
   // Old hashes open the view that now holds them, and scroll to the part when it still exists.
   const DEF = "welcome";
   const OLD = { "how-it-works": "purpose", mission: "purpose", vision: "purpose", promise: "purpose",
-    model: "purpose", "coaching-design": "purpose", "learning-design": "purpose", "extreme-learning": "purpose", "open-source": "purpose",
+    // The Loop and Coaching Design moved to the Knowledge Base's Learning Design tab (Goldy, 2026-12-21)
+    model: "resources", "coaching-design": "resources", "learning-design": "resources", "extreme-learning": "resources", "open-source": "resources",
     features: DEF, "whats-here": DEF, oracles: DEF, briefs: DEF, "peer-reviews": DEF, conferences: DEF, "nhl-dataviz": DEF,
     // The Knowledge Base (was Sources, then Toolkits > Resources) is back on About under Ethics & Standards (Goldy, 2026-12-11); its id stays "resources"
     "knowledge-base": "resources", sources: "resources",
@@ -571,6 +617,9 @@ td.fee.no { color: var(--muted); }
   box.classList.add("js");
   function show(id, push) {
     const part = OLD[id] && document.getElementById(id);
+    const pn = part && part.closest(".src-panel");   // a part inside a Knowledge Base tab opens that tab
+    if (pn) { try { localStorage.setItem("grj:sources-tab", pn.getAttribute("aria-labelledby")); } catch (e) {}
+      const tb = document.getElementById(pn.getAttribute("aria-labelledby")); if (pn.hidden && tb) tb.click(); }
     id = OLD[id] || id; if (!ids.includes(id)) id = DEF;
     box.querySelectorAll(":scope > .sec").forEach((s) => s.classList.toggle("on", s.id === id));
     btns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.v === id)));
@@ -605,7 +654,7 @@ td.fee.no { color: var(--muted); }
       else if (line.trim() && !vers[vers.length - 1].items.length) vers[vers.length - 1].sum += (vers[vers.length - 1].sum ? " " : "") + line.trim();
     });
     if (!vers.length) throw 0;
-    document.getElementById("pn-ver").textContent = vers[0].v;
+    { const pv = document.getElementById("pn-ver"); if (pv) pv.textContent = vers[0].v; }
     list.innerHTML = vers.map((x) => `<li><div class="ver"><b>${esc(x.v)}</b>${x.d ? `<time>${esc(x.d)}</time>` : ""}</div>` +
       (x.sum ? `<p class="sum">${inline(x.sum)}</p>` : "") + (x.items.length ? `<ul>${x.items.map((i) => `<li>${inline(i)}</li>`).join("")}</ul>` : "") + `</li>`).join("");
   }).catch(() => { list.innerHTML = `<li class="pn-empty">The patch notes could not load. Read them on <a href="https://github.com/Goaltending-Journal/goaltendingjournal/blob/main/patch-notes.md" target="_blank" rel="noopener">GitHub</a>.</li>`; });
@@ -641,5 +690,6 @@ td.fee.no { color: var(--muted); }
 <script src="journals-picks.js"></script>
 <script src="sources-data.js"></script>
 <script src="sources-view.js" defer></script>
+<script src="kb-spot.js" defer></script>
 </body>
 </html>
