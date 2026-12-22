@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.44.6 · 21 December 2026
+- **New main mark, the Star Bloom:** a bloom of solid gold dots on a golden spiral, with no ring, now top left on every page, in the brand files, as the browser tab icon and as the icon phones show when you save or revisit the site. On the homepage it is bigger and turns faster so you can see it spin.
+- **Homepage:** new text for the Nine Fields of Study intro.
+
 ## v0.44.5 · 21 December 2026
 - **Oracles:** the page title now lines up with the left edge of the Oracle frame, the search box moved to the bottom of the rail under Years, and the Years column no longer shows a stray label for years with no studies, and studies before 2000 sit under "Pre-2K".
 
