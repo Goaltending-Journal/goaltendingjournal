@@ -133,7 +133,8 @@
   }
 
   function clubView(c) {
-    const k = TEAMS[c] || {}, d = divOf[c], list = nhl[c] || [], all = T.depth[c] || [];
+    const left = (id, n) => { const m = MV && MV.goalies[id || mvName.get(`${c}|${n}`)]; return !!(m && m.now && m.now !== c); };   // the feed lists the goalie with another club today
+    const k = TEAMS[c] || {}, d = divOf[c], list = (nhl[c] || []).filter((x) => !left(x.g.id, x.g.name)), all = (T.depth[c] || []).filter((r) => !left(r.id, r.name));
     const rest = all.filter((r) => !list.some((x) => x.g.id === r.id || x.g.name === r.name));
     const G = {
       "NHL": list.map(({ g, s }) => ({ n: g.name, id: g.id, gp: s.gp, sub: `${s.gp} GP · ${sv(s.svp)}` }))
