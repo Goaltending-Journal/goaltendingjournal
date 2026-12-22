@@ -12,7 +12,7 @@
 -->
 
 ## v0.44.6 · 21 December 2026
-- **New main mark, the Star Bloom:** a bloom of solid gold dots on a golden spiral, with no ring, now top left on every page, in the brand files and as the browser tab icon. On the homepage it is bigger and turns faster so you can see it spin.
+- **New main mark, the Star Bloom:** a bloom of solid gold dots on a golden spiral, with no ring, now top left on every page, in the brand files, as the browser tab icon and as the icon phones show when you save or revisit the site. On the homepage it is bigger and turns faster so you can see it spin.
 - **Homepage:** new text for the Nine Fields of Study intro.
 
 ## v0.44.5 · 21 December 2026
