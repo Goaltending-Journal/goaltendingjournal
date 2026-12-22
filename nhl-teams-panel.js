@@ -140,8 +140,8 @@
       "NHL": list.map(({ g, s }) => ({ n: g.name, id: g.id, gp: s.gp, sub: `${s.gp} GP · ${sv(s.svp)}` }))
         .concat(rest.filter((r) => r.level === "EBUG").map((r) => ({ n: r.name, sub: "Emergency backup", ebug: true }))),
       "AHL / ECHL": ["AHL", "ECHL"].flatMap((L) => rest.filter((r) => r.level === L))
-        .map((r) => ({ n: r.name, id: r.id, sub: r.now ? `Last seen with ${r.now.replace(/ \((AHL|ECHL)\)$/, "")}` : "" })),
-      "Prospects": rest.filter((r) => r.level === "Prospects").map((r) => ({ n: r.name, id: r.id, sub: [r.draft, r.now].filter(Boolean).join(" · "), prospect: true })),
+        .map((r) => ({ n: r.name, id: r.id, sub: [r.now && `Last seen with ${r.now.replace(/ \((AHL|ECHL)\)$/, "")}`, r.status].filter(Boolean).join(" · ") })),
+      "Prospects": rest.filter((r) => r.level === "Prospects").map((r) => ({ n: r.name, id: r.id, sub: [r.draft, r.now, r.status].filter(Boolean).join(" · "), prospect: true })),
     };
     const aff = affiliates(c);
     let i = 0; runs = [];
