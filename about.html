@@ -238,6 +238,21 @@ td.fee.no { color: var(--muted); }
 .wl-side figcaption{font:12px var(--f-data);color:var(--fog);margin-top:8px}
 @media (max-width:760px){.wl-wrap[data-l="b"]{grid-template-columns:1fr}.wl-wrap[data-l="b"] .wl-side{position:static}}
 .note-card .go{font:600 18px var(--display);letter-spacing:.02em;color:var(--crease)}
+/* Mission & Purpose matches the Welcome Note (Goldy, 2026-12-21): each part is one card, the grayscale photo fades into the text, same body font */
+#purpose .hw-part{--pad:clamp(20px,3.4vw,40px);--cbg:color-mix(in srgb,var(--crease) 9%,var(--boards));position:relative;padding:0 var(--pad) clamp(22px,3.4vw,36px);border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,var(--cbg),var(--boards) 60%);overflow:hidden;font:17px/1.65 var(--f-body);color:var(--chalk)}
+#purpose .hw-part::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--crease),transparent);z-index:3}
+#purpose .pban{margin:0 calc(-1*var(--pad)) 22px;height:clamp(190px,26vw,300px);border-radius:0;background:transparent}
+#purpose .pban .ph{filter:grayscale(1) contrast(1.06)}
+#purpose .pban::before{background:linear-gradient(180deg,transparent 35%,var(--cbg) 100%),linear-gradient(90deg,rgba(13,18,17,.55),transparent 60%)}
+#purpose .pban::after{display:none}
+#purpose .pban figcaption{left:var(--pad);bottom:8px}
+#purpose .pban small{font:600 11px var(--f-body);letter-spacing:.16em;color:var(--fog)}
+#purpose .pban h3{font:600 clamp(24px,2.6vw,30px)/1.1 var(--display);letter-spacing:0}
+#purpose .card.says{padding:0;border:0;background:none;overflow:visible}
+#purpose .card.says::before{display:none}
+#purpose .card.says p,#purpose .part-lead{margin:0 0 14px;font:17px/1.65 var(--f-body);color:var(--chalk)}
+#purpose .steps b{font:600 17px var(--display)}
+#purpose .steps p{font:15.5px/1.6 var(--f-body);color:var(--fog)}
 .hw-part { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .hw-part + .hw-part { margin-top: 44px; }
 .pban { position: relative; margin: 0 0 22px; height: clamp(150px, 17vw, 210px); border-radius: 12px; overflow: hidden; background: #0d1211; isolation: isolate; }
@@ -355,66 +370,15 @@ td.fee.no { color: var(--muted); }
   </div>
   </section>
 
-    <!-- Mission & Purpose (Goldy, 2026-12-09; was How We Work): the Mission, then The Loop and Coaching Design -->
+    <!-- Mission & Purpose (Goldy, 2026-12-09; was How We Work): the Mission. The Loop and Coaching Design moved to Knowledge Base > Learning Design (2026-12-21) -->
     <section class="sec" id="purpose" aria-labelledby="h-purpose">
-      <div class="head" style="--c: var(--jade-a)"><h2 id="h-purpose">Mission &amp; Purpose</h2>
-        <p>Why the GRP exists, and why it is open source.</p></div>
+      <h2 id="h-purpose" class="sr-only">Mission &amp; Purpose</h2><!-- visible title and subtitle removed (Goldy, 2026-12-21): the view opens on the Mission photo -->
     <div class="hw-part" id="mission" aria-labelledby="h-mission">
       <figure class="pban rv" style="--img: url(photos/about/why.jpg)"><div class="ph" aria-hidden="true"></div>
         <figcaption><div><small>Why we exist</small><h3 id="h-mission">Mission</h3></div></figcaption></figure>
       <div class="cards" style="--n: 1">
         <div class="card says rv" style="--c: var(--jade-a)" id="vision"><p>The GRP is dedicated to supporting evidence-based research in ice hockey goaltending. We accomplish this by hosting an open-source education platform that continually refines its knowledge base and offers goalie coaches and hockey teams practical ways to apply relevant research.</p><p>We help coaches and teams design practical uses for evidence-based research in goaltending and invite them to collaborate together through our Toolkits, Workshops, and Conferences.</p></div>
       </div>
-    </div>
-    <div class="hw-part" id="model" aria-labelledby="h-model">
-      <figure class="pban rv" style="--img: url(photos/about/model.jpg)"><div class="ph" aria-hidden="true"></div>
-        <figcaption><div><small>Our learning design model</small><h3 id="h-model">The Loop</h3></div></figcaption></figure>
-      <p class="part-lead">Everything the GRP builds is open source, so the research keeps moving: from the Oracle, into Toolkits, through Workshops, and back again.</p>
-      <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
-        <symbol id="ghMark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
-        <filter id="loopBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
-        <linearGradient id="arcOB" gradientUnits="userSpaceOnUse" x1="259" y1="73" x2="340" y2="207"><stop offset="0" style="stop-color:var(--t-dev)"/><stop offset="1" style="stop-color:var(--t-psy)"/></linearGradient>
-        <linearGradient id="arcBR" gradientUnits="userSpaceOnUse" x1="280" y1="315" x2="124" y2="317"><stop offset="0" style="stop-color:var(--t-psy)"/><stop offset="1" style="stop-color:var(--t-vis)"/></linearGradient>
-        <linearGradient id="arcRO" gradientUnits="userSpaceOnUse" x1="60" y1="212" x2="136" y2="75"><stop offset="0" style="stop-color:var(--t-vis)"/><stop offset="1" style="stop-color:var(--t-dev)"/></linearGradient>
-        <marker id="loopArrowpsy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-psy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowvis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-vis)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowdev" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-dev)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
-      </defs></svg>
-      <div class="model">
-        <svg class="loop" viewBox="20 20 360 380" role="img" aria-label="Open source on GitHub at the centre. The Oracle feeds Toolkits, Toolkits lead to Workshops, and Workshops refine the Oracle.">
-          <circle class="ring" cx="200" cy="200" r="140"/>
-          <line class="spoke" style="stroke:var(--t-dev)" x1="200" y1="200" x2="200" y2="108"/><line class="spoke" style="stroke:var(--t-psy)" x1="200" y1="200" x2="281" y2="247"/><line class="spoke" style="stroke:var(--t-vis)" x1="200" y1="200" x2="119" y2="247"/>
-          <path class="arc" style="stroke:url(#arcOB)" d="M259.2 73.1 A140 140 0 0 1 339.8 207.3" marker-end="url(#loopArrowpsy)"/>
-          <path class="arc" style="stroke:url(#arcBR)" d="M280.3 314.7 A140 140 0 0 1 123.8 317.4" marker-end="url(#loopArrowvis)"/>
-          <path class="arc" style="stroke:url(#arcRO)" d="M60.5 212.2 A140 140 0 0 1 136.4 75.3" marker-end="url(#loopArrowdev)"/>
-          <text class="lbl" x="352" y="112">digest</text><text class="lbl" x="200" y="378">discuss</text><text class="lbl" x="48" y="112">refine</text>
-          <circle r="5" class="travel"><animateMotion dur="9s" repeatCount="indefinite" path="M200 60 A140 140 0 1 1 199.9 60"/></circle>
-          <a class="nd" href="research.html" style="--c: var(--t-dev)"><circle class="g" cx="200" cy="60" r="44"/><circle class="b" cx="200" cy="60" r="40"/><text x="200" y="58">Oracle</text><text class="s" x="200" y="73">Research</text></a>
-          <a class="nd" href="toolkits.html" style="--c: var(--t-psy)"><circle class="g" cx="321.2" cy="270" r="44"/><circle class="b" cx="321.2" cy="270" r="40"/><text x="321.2" y="268">Toolkits</text><text class="s" x="321.2" y="283">Learning</text></a>
-          <a class="nd" href="workshops.html" style="--c: var(--t-vis)"><circle class="g" cx="78.8" cy="270" r="44"/><circle class="b" cx="78.8" cy="270" r="40"/><text x="78.8" y="268">Workshops</text><text class="s" x="78.8" y="283">Community</text></a>
-          <a class="hub" href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener"><circle cx="200" cy="200" r="38"/><use href="#ghMark" x="184" y="176" width="32" height="32" style="fill: var(--fg)"/><text x="200" y="224" style="font: 600 9.5px var(--sans); fill: var(--muted); text-anchor: middle; letter-spacing: 0.08em">OPEN SOURCE</text></a>
-        </svg>
-        <ol class="steps">
-          <li><span class="ic"><svg class="gh" aria-hidden="true"><use href="#ghMark"/></svg></span><div><b>Open source on GitHub</b><p>Everything lives in a public <a href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener">GitHub repository</a>, so anyone can read it, check it and help improve it.</p></div></li>
-          <li><span class="ic"><span class="orb" style="--c: var(--t-dev)"></span></span><div><b>The Oracle</b><p>The main database of evidence-based goaltending research.</p></div></li>
-          <li><span class="ic"><span class="orb" style="--c: var(--t-psy)"></span></span><div><b>Toolkits</b><p>Raw research becomes short learning modules. Toolkits bridge the gap between the hard data and the everyday goalie coach.</p></div></li>
-          <li><span class="ic"><span class="orb" style="--c: var(--t-vis)"></span></span><div><b>GRP Workshops</b><p>Monthly design sprints bring coaches and a featured researcher together around the work. What we learn flows back into the Oracle.</p></div></li>
-        </ol>
-      </div>
-      <div class="head sub" id="coaching-design" style="--c: var(--jade-a)"><small>Learning design methods</small><h3 class="h-sub">Coaching Design</h3></div>
-    <section class="xl" id="extreme-learning" aria-labelledby="h-xl">
-      <svg id="xl-svg" viewBox="0 0 380 282" role="group" aria-label="Seven hexagons, one for each factor of an innovation culture, lighting in turn from the factors that catalyze to those that enable and sustain, with a dashed line feeding back to the start">
-        <path class="xl-loop" aria-hidden="true" d="M332 140 H356 V10 H80 V44 M218 10 V44"/>
-        <path aria-hidden="true" d="M75 40 L80 48 L85 40 M213 40 L218 48 L223 40" fill="none" stroke="var(--jade-c)" stroke-width="1.3"/>
-        <g id="xl-hexes"></g>
-        <line class="xl-axis" x1="24" y1="246" x2="356" y2="246"/>
-        <text class="xl-ph" x="80" y="270">Catalyze</text><text class="xl-ph" x="184" y="270">Enable</text><text class="xl-ph" x="287" y="270">Sustain</text>
-      </svg>
-      <div>
-        <h3 id="h-xl">Extreme Learning</h3>
-        <p class="lead">Seven factors work together to catalyze, enable and sustain a culture of innovation in goalie coaching education.</p>
-        <ul class="xl-phases" id="xl-phases" aria-label="Phases"></ul>
-        <p class="cite">Goldman J, Stephens J. Extreme Learning: Designing a 21st Century Coaching Education Program through a Culture of Innovation. Unpublished proposal, 2018. Diagram redrawn by the GRP. <a href="papers/goldman-stephens-2018-extreme-learning.pdf" target="_blank" rel="noopener">Read the proposal (PDF) ↗</a></p>
-      </div>
-    </section>
     </div>
     </section>
 
@@ -438,16 +402,17 @@ td.fee.no { color: var(--muted); }
       </div>
     </section>
 
-      <!-- Knowledge Base (moved back to About under Ethics & Standards, Goldy 2026-12-11; was on Toolkits 2026-12-08 to 12-11). GitHub, Journals and GRP Reports, filled by sources-view.js -->
+      <!-- Knowledge Base (moved back to About under Ethics & Standards, Goldy 2026-12-11; was on Toolkits 2026-12-08 to 12-11). GitHub, Journals, GRP Reports (filled by sources-view.js) and Learning Design (The Loop + Coaching Design, static) -->
     <section class="sec" id="resources" aria-labelledby="h-resources">
       <div class="res-head">
         <div><small>Updated <span id="src-updated"></span></small><h2 id="h-resources">Knowledge Base</h2>
-          <p>How the GRP works, in the open: the code and data behind every page, journals for goaltending research, and the GRP's own research reports.</p></div>
+          <p>How the GRP works, in the open: the code and data behind every page, journals for goaltending research, the GRP's own research reports, and our learning design models.</p></div>
         <svg class="res-net" viewBox="0 0 230 150" aria-hidden="true">
           <g class="orb">
             <g style="--c:var(--t-dev)"><path class="sp" data-t="srt-gh" id="res-sp-gh" d="M44 45L115 75"/><circle class="sat" data-t="srt-gh" cx="44" cy="45" r="9"/><circle class="pulse" r="3"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#res-sp-gh"/></animateMotion></circle></g>
             <g style="--c:var(--t-vis)"><path class="sp" data-t="srt-jr" id="res-sp-jr" d="M190 34L115 75"/><circle class="sat" data-t="srt-jr" cx="190" cy="34" r="9"/><circle class="pulse" r="3"><animateMotion dur="3.1s" begin="-1s" repeatCount="indefinite"><mpath href="#res-sp-jr"/></animateMotion></circle></g>
             <g style="--c:var(--jade-c)"><path class="sp" data-t="srt-rp" id="res-sp-rp" d="M128 140L115 75"/><circle class="sat" data-t="srt-rp" cx="128" cy="140" r="9"/><circle class="pulse" r="3"><animateMotion dur="2.2s" begin="-.6s" repeatCount="indefinite"><mpath href="#res-sp-rp"/></animateMotion></circle></g>
+            <g style="--c:var(--t-psy)"><path class="sp" data-t="srt-ld" id="res-sp-ld" d="M30 118L115 75"/><circle class="sat" data-t="srt-ld" cx="30" cy="118" r="9"/><circle class="pulse" r="3"><animateMotion dur="2.8s" begin="-1.4s" repeatCount="indefinite"><mpath href="#res-sp-ld"/></animateMotion></circle></g>
           </g>
           <circle class="glow" cx="115" cy="75" r="34"/><circle class="hub" cx="115" cy="75" r="24"/><text x="115" y="80.5" text-anchor="middle">GRP</text>
         </svg>
@@ -456,6 +421,7 @@ td.fee.no { color: var(--muted); }
         <button type="button" role="tab" id="srt-gh" aria-controls="srp-gh" aria-selected="true" style="--c:var(--t-dev)"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="7" r="3"/><circle cx="9" cy="25" r="3"/><circle cx="23" cy="11" r="3"/><path d="M9 10v12M23 14c0 6-14 3-14 8"/></svg><span class="n" id="src-n-gh">0</span><span class="lb">GitHub files</span></button>
         <button type="button" role="tab" id="srt-jr" aria-controls="srp-jr" aria-selected="false" tabindex="-1" style="--c:var(--t-vis)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7c4-2 8-2 12 1v18c-4-3-8-3-12-1zM28 7c-4-2-8-2-12 1v18c4-3 8-3 12-1z"/></svg><span class="n" id="src-n-jr">0</span><span class="lb">Journals</span></button>
         <button type="button" role="tab" id="srt-rp" aria-controls="srp-rp" aria-selected="false" tabindex="-1" style="--c:var(--jade-c)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h11l6 6v20H8z"/><path d="M19 3v6h6M12 15h9M12 19h9M12 23h6"/></svg><span class="n" id="src-n-rp">0</span><span class="lb">GRP Reports</span></button>
+        <button type="button" role="tab" id="srt-ld" aria-controls="srp-ld" aria-selected="false" tabindex="-1" style="--c:var(--t-psy)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 16a10 10 0 1 1-3-7.1"/><path d="M23.5 4v5h-5"/><circle cx="16" cy="16" r="2.5"/></svg><span class="n" id="src-n-ld">0</span><span class="lb">Learning Design</span></button>
         <i class="src-ind" aria-hidden="true"></i>
       </div>
       <div class="src-panel" role="tabpanel" id="srp-gh" aria-labelledby="srt-gh" tabindex="0"></div>
@@ -487,6 +453,57 @@ td.fee.no { color: var(--muted); }
             </ul>
       </div>
       <div class="src-panel" role="tabpanel" id="srp-rp" aria-labelledby="srt-rp" tabindex="0" hidden></div>
+      <div class="src-panel ld-panel" role="tabpanel" id="srp-ld" aria-labelledby="srt-ld" tabindex="0" hidden>
+        <!-- The Loop and Coaching Design moved here from Mission & Purpose (Goldy, 2026-12-21) -->
+        <div id="learning-design"><h3 class="j-h" id="model">The Loop</h3>
+      <p class="src-lead">Everything the GRP builds is open source, so the research keeps moving: from the Oracle, into Toolkits, through Workshops, and back again.</p>
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+        <symbol id="ghMark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+        <filter id="loopBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+        <linearGradient id="arcOB" gradientUnits="userSpaceOnUse" x1="259" y1="73" x2="340" y2="207"><stop offset="0" style="stop-color:var(--t-dev)"/><stop offset="1" style="stop-color:var(--t-psy)"/></linearGradient>
+        <linearGradient id="arcBR" gradientUnits="userSpaceOnUse" x1="280" y1="315" x2="124" y2="317"><stop offset="0" style="stop-color:var(--t-psy)"/><stop offset="1" style="stop-color:var(--t-vis)"/></linearGradient>
+        <linearGradient id="arcRO" gradientUnits="userSpaceOnUse" x1="60" y1="212" x2="136" y2="75"><stop offset="0" style="stop-color:var(--t-vis)"/><stop offset="1" style="stop-color:var(--t-dev)"/></linearGradient>
+        <marker id="loopArrowpsy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-psy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowvis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-vis)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowdev" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-dev)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      </defs></svg>
+      <div class="model">
+        <svg class="loop" viewBox="20 20 360 380" role="img" aria-label="Open source on GitHub at the centre. The Oracle feeds Toolkits, Toolkits lead to Workshops, and Workshops refine the Oracle.">
+          <circle class="ring" cx="200" cy="200" r="140"/>
+          <line class="spoke" style="stroke:var(--t-dev)" x1="200" y1="200" x2="200" y2="108"/><line class="spoke" style="stroke:var(--t-psy)" x1="200" y1="200" x2="281" y2="247"/><line class="spoke" style="stroke:var(--t-vis)" x1="200" y1="200" x2="119" y2="247"/>
+          <path class="arc" style="stroke:url(#arcOB)" d="M259.2 73.1 A140 140 0 0 1 339.8 207.3" marker-end="url(#loopArrowpsy)"/>
+          <path class="arc" style="stroke:url(#arcBR)" d="M280.3 314.7 A140 140 0 0 1 123.8 317.4" marker-end="url(#loopArrowvis)"/>
+          <path class="arc" style="stroke:url(#arcRO)" d="M60.5 212.2 A140 140 0 0 1 136.4 75.3" marker-end="url(#loopArrowdev)"/>
+          <text class="lbl" x="352" y="112">digest</text><text class="lbl" x="200" y="378">discuss</text><text class="lbl" x="48" y="112">refine</text>
+          <circle r="5" class="travel"><animateMotion dur="9s" repeatCount="indefinite" path="M200 60 A140 140 0 1 1 199.9 60"/></circle>
+          <a class="nd" href="research.html" style="--c: var(--t-dev)"><circle class="g" cx="200" cy="60" r="44"/><circle class="b" cx="200" cy="60" r="40"/><text x="200" y="58">Oracle</text><text class="s" x="200" y="73">Research</text></a>
+          <a class="nd" href="toolkits.html" style="--c: var(--t-psy)"><circle class="g" cx="321.2" cy="270" r="44"/><circle class="b" cx="321.2" cy="270" r="40"/><text x="321.2" y="268">Toolkits</text><text class="s" x="321.2" y="283">Learning</text></a>
+          <a class="nd" href="workshops.html" style="--c: var(--t-vis)"><circle class="g" cx="78.8" cy="270" r="44"/><circle class="b" cx="78.8" cy="270" r="40"/><text x="78.8" y="268">Workshops</text><text class="s" x="78.8" y="283">Community</text></a>
+          <a class="hub" href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener"><circle cx="200" cy="200" r="38"/><use href="#ghMark" x="184" y="176" width="32" height="32" style="fill: var(--fg)"/><text x="200" y="224" style="font: 600 9.5px var(--sans); fill: var(--muted); text-anchor: middle; letter-spacing: 0.08em">OPEN SOURCE</text></a>
+        </svg>
+        <ol class="steps">
+          <li><span class="ic"><svg class="gh" aria-hidden="true"><use href="#ghMark"/></svg></span><div><b>Open source on GitHub</b><p>Everything lives in a public <a href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener">GitHub repository</a>, so anyone can read it, check it and help improve it.</p></div></li>
+          <li><span class="ic"><span class="orb" style="--c: var(--t-dev)"></span></span><div><b>The Oracle</b><p>The main database of evidence-based goaltending research.</p></div></li>
+          <li><span class="ic"><span class="orb" style="--c: var(--t-psy)"></span></span><div><b>Toolkits</b><p>Raw research becomes short learning modules. Toolkits bridge the gap between the hard data and the everyday goalie coach.</p></div></li>
+          <li><span class="ic"><span class="orb" style="--c: var(--t-vis)"></span></span><div><b>GRP Workshops</b><p>Monthly design sprints bring coaches and a featured researcher together around the work. What we learn flows back into the Oracle.</p></div></li>
+        </ol>
+      </div>
+      <h3 class="j-h" id="coaching-design">Coaching Design</h3>
+    <section class="xl" id="extreme-learning" aria-labelledby="h-xl">
+      <svg id="xl-svg" viewBox="0 0 380 282" role="group" aria-label="Seven hexagons, one for each factor of an innovation culture, lighting in turn from the factors that catalyze to those that enable and sustain, with a dashed line feeding back to the start">
+        <path class="xl-loop" aria-hidden="true" d="M332 140 H356 V10 H80 V44 M218 10 V44"/>
+        <path aria-hidden="true" d="M75 40 L80 48 L85 40 M213 40 L218 48 L223 40" fill="none" stroke="var(--jade-c)" stroke-width="1.3"/>
+        <g id="xl-hexes"></g>
+        <line class="xl-axis" x1="24" y1="246" x2="356" y2="246"/>
+        <text class="xl-ph" x="80" y="270">Catalyze</text><text class="xl-ph" x="184" y="270">Enable</text><text class="xl-ph" x="287" y="270">Sustain</text>
+      </svg>
+      <div>
+        <h3 id="h-xl">Extreme Learning</h3>
+        <p class="lead">Seven factors work together to catalyze, enable and sustain a culture of innovation in goalie coaching education.</p>
+        <ul class="xl-phases" id="xl-phases" aria-label="Phases"></ul>
+        <p class="cite">Goldman J, Stephens J. Extreme Learning: Designing a 21st Century Coaching Education Program through a Culture of Innovation. Unpublished proposal, 2018. Diagram redrawn by the GRP. <a href="papers/goldman-stephens-2018-extreme-learning.pdf" target="_blank" rel="noopener">Read the proposal (PDF) ↗</a></p>
+      </div>
+    </section>
+        </div>
+      </div>
     </section>
 
     <section class="sec" id="patch-notes" aria-labelledby="h-patch">
@@ -563,7 +580,8 @@ td.fee.no { color: var(--muted); }
   // Old hashes open the view that now holds them, and scroll to the part when it still exists.
   const DEF = "welcome";
   const OLD = { "how-it-works": "purpose", mission: "purpose", vision: "purpose", promise: "purpose",
-    model: "purpose", "coaching-design": "purpose", "learning-design": "purpose", "extreme-learning": "purpose", "open-source": "purpose",
+    // The Loop and Coaching Design moved to the Knowledge Base's Learning Design tab (Goldy, 2026-12-21)
+    model: "resources", "coaching-design": "resources", "learning-design": "resources", "extreme-learning": "resources", "open-source": "resources",
     features: DEF, "whats-here": DEF, oracles: DEF, briefs: DEF, "peer-reviews": DEF, conferences: DEF, "nhl-dataviz": DEF,
     // The Knowledge Base (was Sources, then Toolkits > Resources) is back on About under Ethics & Standards (Goldy, 2026-12-11); its id stays "resources"
     "knowledge-base": "resources", sources: "resources",
@@ -572,6 +590,9 @@ td.fee.no { color: var(--muted); }
   box.classList.add("js");
   function show(id, push) {
     const part = OLD[id] && document.getElementById(id);
+    const pn = part && part.closest(".src-panel");   // a part inside a Knowledge Base tab opens that tab
+    if (pn) { try { localStorage.setItem("grj:sources-tab", pn.getAttribute("aria-labelledby")); } catch (e) {}
+      const tb = document.getElementById(pn.getAttribute("aria-labelledby")); if (pn.hidden && tb) tb.click(); }
     id = OLD[id] || id; if (!ids.includes(id)) id = DEF;
     box.querySelectorAll(":scope > .sec").forEach((s) => s.classList.toggle("on", s.id === id));
     btns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.v === id)));

@@ -75,7 +75,7 @@
 
   /* Tabs (counts, arrow keys, remembered in this browser) */
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const counts = { "src-n-gh": nFiles, "src-n-rp": reps.length, "src-n-jr": (typeof JOURNALS !== "undefined" ? JOURNALS.length : 0) + (typeof JOURNALS_GOALIE !== "undefined" ? JOURNALS_GOALIE.length : 0) };
+  const counts = { "src-n-gh": nFiles, "src-n-ld": 2, "src-n-rp": reps.length, "src-n-jr": (typeof JOURNALS !== "undefined" ? JOURNALS.length : 0) + (typeof JOURNALS_GOALIE !== "undefined" ? JOURNALS_GOALIE.length : 0) };
   Object.entries(counts).forEach(([id, n]) => { $(id).textContent = n; });
   let counted = false;
   function countUp() {   // the three numbers count up the first time Resources is on screen
