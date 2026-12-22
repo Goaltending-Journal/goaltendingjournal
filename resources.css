@@ -24,7 +24,7 @@
 @keyframes res-orb{to{transform:rotate(360deg)}}
 
 /* Stat tabs: big count-up numbers, a sliding indicator under the open one */
-.src-tabs{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.src-tabs{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
 .src-tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);transition:border-color .25s,background .25s,transform .25s}
 .src-tabs button svg{grid-row:1/3;width:30px;height:30px;fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .src-tabs .n{font:400 30px/1 var(--display);color:var(--fg);font-variant-numeric:tabular-nums}
@@ -160,7 +160,7 @@
 .ld-panel .model{margin:18px 0 8px}
 .ld-panel #coaching-design{margin-top:40px}
 .ld-panel .xl{margin-top:10px}
-@media (max-width:700px){.src-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.src-tabs button{grid-column:span 2}.src-tabs button:nth-of-type(n+4){grid-column:span 3}}
+@media (max-width:700px){.src-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Knowledge Base rebuild (Goldy, 2026-12-21): photo card first, then five tabs */
 .kb-card{margin-bottom:22px}
 .kb-card .part-lead{margin-bottom:0!important}
@@ -199,3 +199,4 @@
 @keyframes loop-flow{to{stroke-dashoffset:-16}}
 .lp-panel .model{margin-top:6px}
 @media (prefers-reduced-motion:reduce){.loop .bloom g,.loop .ring-dots,.lp-panel .loop .spoke,.gh-feat::before,.gh-graph .head{animation:none}.gh-graph .pl{display:none}}
+.lm-xl{margin-top:44px;padding-top:34px;border-top:1px solid var(--rule)}
