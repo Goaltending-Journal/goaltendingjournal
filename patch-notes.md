@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.44.9 · 21 December 2026
+- **Homepage:** the Learning section is now "Coaches as Designers." with Goldy's new line, and the Research section has Goldy's new intro, which now links to Toolkits, Oracles and Briefs.
+
 ## v0.44.8 · 21 December 2026
 - **Mission:** the Welcome Note and Mission & Purpose views now open straight on their photos (no title above them), and the Welcome Note has three updated lines from Goldy.
 - **Mission:** Mission & Purpose is now just the Mission, styled like the Welcome Note.
