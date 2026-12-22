@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.45.0 · 22 December 2026
+- **Depth Charts:** redesigned. All 32 clubs sit in one strip from A to Z, next to a UFA Watch tile. Each club opens one frame with its AHL and ECHL affiliates and a row for every goalie. Each contract is drawn across the seasons to the year it ends, with its cap hit and agent. AHL and ECHL goalies are now one group, showing the team each goalie was last seen with. All 32 clubs now follow Goldy's depth sheet, so goalies who were traded or haven't played yet are on the right club.
+- **Depth Charts:** new Elevator in every goalie's row, a line that rises and drops between the NHL, AHL, ECHL and Europe with a dot for every game played. Press Play or drag the date to watch the season unfold. NHL games are dated now; the other leagues fill in from our daily log.
+
 ## v0.44.9 · 21 December 2026
 - **Homepage:** the Learning section is now "Coaches as Designers." with Goldy's new line, and the Research section has Goldy's new intro, which now links to Toolkits, Oracles and Briefs.
 
