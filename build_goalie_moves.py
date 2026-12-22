@@ -157,7 +157,7 @@ def site_data(state, events, today, season):
         goalies[pid] = {"name": g["name"], "club": g["club"], "last": {"league": league, "team": team} if team else None,
                         "stops": [dict(zip(("league", "team"), k.split("|", 1)), gp=n) for k, n in g["totals"].items()],
                         "events": [{"since": e["since"], "seen": e["seen"], "league": e["league"], "team": e["team"],
-                                    "gp": int(e["season_gp"]), "from": e["moved_from"]} for e in rows.get(pid, [])]}
+                                    "added": int(e["games_added"]), "gp": int(e["season_gp"]), "from": e["moved_from"]} for e in rows.get(pid, [])]}
     return {"asOf": today, "season": season, "logStarted": state["started"], "goalies": goalies}
 
 
