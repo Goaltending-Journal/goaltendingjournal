@@ -262,14 +262,38 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-aff dt{font:600 9.5px/1 var(--f-data);letter-spacing:.16em;color:color-mix(in srgb,#fff 60%,transparent)}
 .tm-aff dd{margin:0;font:500 13px/1.2 var(--f-body);color:#fff}
 .tm-tl{padding:4px 24px 14px}
-.tm-yrs,.tm-tl li{display:grid;grid-template-columns:210px minmax(0,1fr);align-items:center}
+.tm-yrs,.tm-tl li{display:grid;grid-template-columns:180px minmax(0,1.12fr) minmax(0,1fr);column-gap:22px;align-items:center}
 .tm-yrs{position:sticky;top:0;padding:12px 0 8px;white-space:nowrap;border-bottom:1px solid var(--line);font:10px/1 var(--f-data);color:var(--mute);letter-spacing:.06em}
-.tm-yrs>div{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
-.tm-yrs>div span{border-left:1px solid var(--line);padding-left:6px}
+.tm-ys{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.tm-ys span{border-left:1px solid var(--line);padding-left:4px;letter-spacing:0}
+/* the Elevator: four league lanes, a dot per game, hollow when the date isn't known */
+.tm-ctl{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:14px 0 6px}
+.tm-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-right:auto;font:500 12px/1.2 var(--f-body);color:var(--fog)}
+.tm-key span{display:inline-flex;align-items:center;gap:6px}
+.tm-key i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+#tmPlay{min-width:44px;padding:6px 0;border:0;background:none;color:var(--gold);font:600 13px/1 var(--f-body);cursor:pointer;text-align:left}
+#tmDay{width:210px;accent-color:var(--gold)}
+#tmDate{min-width:50px;font:11px/1 var(--f-data);color:var(--fog);text-align:right}
+.tm-mo{display:flex}
+.tm-mo em{flex:0 0 96px;font-style:normal}
+.tm-mo>div{position:relative;flex:1}
+.tm-mo span{position:absolute;top:0;border-left:1px solid var(--line);padding-left:5px}
+.tm-el{position:relative;height:48px;min-width:0}
+.tm-el u{position:absolute;left:0;right:0;height:1px;background:var(--line)}
+.tm-el u.lit{background:color-mix(in srgb,var(--c) 34%,transparent)}
+.tm-un{position:absolute;left:4px;top:0}
+.tm-dt{position:absolute;left:96px;right:0;top:0;bottom:0}
+.tm-rv{position:absolute;inset:0;clip-path:inset(-8px var(--t,0%) -8px -8px)}
+.tm-rv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tm-rv path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;opacity:.75}
+.tm-un i,.tm-rv i{position:absolute;width:5px;height:5px;margin:-2px 0 0 -2.5px;border-radius:50%;background:var(--c)}
+.tm-un i{background:var(--bg);box-shadow:inset 0 0 0 1px var(--c)}
+.tm-dt>b{position:absolute;width:11px;height:11px;margin:-5px 0 0 -5.5px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--bg),0 0 12px 3px var(--c)}
+.tm-dt>b[hidden]{display:none}
 .tm-tl h4{display:flex;align-items:center;gap:8px;margin:0;padding:16px 0 6px;font:600 10.5px/1 var(--f-data);letter-spacing:.16em;text-transform:uppercase;color:var(--fog)}
 .tm-tl h4 i,.tm-ufa h4 i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
 .tm-tl ul,.tm-ufa ul{list-style:none;margin:0;padding:0}
-.tm-tl li{padding:7px 0;border-bottom:1px solid var(--line)}
+.tm-tl li{padding:9px 0;border-bottom:1px solid var(--line)}
 .tm-nm{min-width:0;padding-right:10px}
 .tm-nm b,.tm-nm button{display:block;font:600 14px/1.2 var(--f-body);color:var(--chalk);text-align:left}
 .tm-nm button{padding:0;border:0;background:none;cursor:pointer}
@@ -298,9 +322,9 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-ufa li button{all:unset;cursor:pointer;font:600 11px var(--f-data);color:var(--fog)}.tm-ufa li button:hover{color:var(--gold)}
 #tmSec .tm-ty{margin-top:28px;padding:0}
 @media (prefers-reduced-motion:reduce){.tm-seg{animation:none}}
-@media (max-width:1100px){.tm-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.tm-adv-g{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.tm-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.tm-yrs,.tm-tl li{grid-template-columns:150px minmax(0,1.12fr) minmax(0,1fr);column-gap:14px}#tmDay{width:130px}.tm-ys span:nth-child(even){visibility:hidden}.tm-seg em{display:none}.tm-adv-g{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:620px){.tm-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.tm-head,.tm-tl,.tm-staff,.tm-ufa{padding-left:14px;padding-right:14px}.tm-src{padding:0 14px 14px}
-  .tm-yrs,.tm-tl li{grid-template-columns:118px minmax(0,1fr)}.tm-yrs>div span:nth-child(even){visibility:hidden}.tm-seg em{display:none}.tm-seg span{font-size:10px}.tm-nm b,.tm-nm button{font-size:13px}.tm-ufa{grid-template-columns:1fr}}
+  .tm-yrs,.tm-tl li{grid-template-columns:118px minmax(0,1fr);gap:8px 0}.tm-mo,.tm-tl .tm-el{grid-column:1/-1;order:3}.tm-tl .tm-el.off{display:none}.tm-key{flex-basis:100%}#tmDay{flex:1;min-width:0}.tm-seg span{font-size:10px}.tm-nm b,.tm-nm button{font-size:13px}.tm-ufa{grid-template-columns:1fr}}
 
 /* archetypes: the twelve types take turns in the rail card (Goldy, 2026-11-26); each Light Box X-ray plays its loop */
 .ty-dots{display:flex;flex-wrap:wrap;gap:5px}
@@ -1265,6 +1289,7 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
 <script src="illustrations/motion.js"></script>
 <script src="goalie-types-panel.js"></script>
 <script src="nhl-teams-data.js"></script>
+<script src="goalie-moves-data.js"></script><!-- written by the daily job; the view works without it -->
 <script src="nhl-teams-panel.js"></script>
 <script src="impact-data.js"></script>
 <script src="impact-panel.js"></script>
