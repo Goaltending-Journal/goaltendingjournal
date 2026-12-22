@@ -1,0 +1,78 @@
+player_id,name,club,group,id_source
+8480238,Jiri Patera,BOS,depth,NHL feed (our saved pulls)
+8485538,Simon Zajicek,BOS,depth,NHL.com player page
+,Luke Cavallin,BOS,depth,id not found yet
+,Max Lundgren,BOS,depth,id not found yet
+8480191,Matt Villalta,BUF,depth,NHL feed (our saved pulls)
+8481757,Carter Gylander,DET,depth,NHL feed (our saved pulls)
+8478039,Kaapo Kahkonen,MTL,depth,NHL feed (our saved pulls)
+8481544,Mads Sogaard,TBL,depth,NHL feed (our saved pulls)
+8480885,Olivier Rodrigue,TBL,depth,NHL feed (our saved pulls)
+8482515,Artur Akhtyamov,TOR,depth,NHL feed (our saved pulls)
+8482085,Samuel Hlavaj,TOR,depth,NHL.com player page
+8480051,Cayden Primeau,CAR,depth,NHL feed (our saved pulls)
+8479313,Zach Sawchenko,CAR,depth,NHL feed (our saved pulls)
+8477831,Pheonix Copley,CBJ,depth,NHL feed (our saved pulls)
+8483869,Nolan Lalonde,CBJ,depth,NHL.com player page
+8479496,Dave Rittich,NJD,depth,NHL feed (our saved pulls)
+8477970,Vitek Vanecek,NYI,depth,NHL feed (our saved pulls)
+8486136,Josh Kotai,NYI,depth,NHL.com player page
+8482472,Henrik Tikkanen,NYI,depth,NHL feed (our saved pulls)
+8482821,Arvid Soderblom,NYR,depth,NHL feed (our saved pulls)
+8481707,Erik Portillo,PHI,depth,NHL feed (our saved pulls)
+8482465,Remi Poirier,WSH,depth,NHL feed (our saved pulls)
+8484636,Harrison Meneghin,TBL,depth,NHL feed (our saved pulls)
+8477484,Spencer Martin,CHI,depth,NHL feed (our saved pulls)
+8482870,Philip Svedeback,,ufa,NHL feed (our saved pulls)
+,Kasimir Kaskisuo,,ufa,id not found yet
+8482869,Talyn Boyko,,ufa,NHL feed (our saved pulls)
+8480867,Kevin Mandolese,,ufa,NHL feed (our saved pulls)
+,Matt Davis,,ufa,id not found yet
+,Ken Appleby,,ufa,id not found yet
+8483426,Tyler Brennan,,ufa,NHL feed (our saved pulls)
+,Ryan Fanti,,ufa,id not found yet
+,Aaron Trotter,,ufa,id not found yet
+,Gabriel Carriere,,ufa,id not found yet
+8484293,Yaniv Perets,,ufa,NHL feed (our saved pulls)
+8479975,Keith Petruzzelli,,ufa,NHL feed (our saved pulls)
+8482411,Hunter Shepard,,ufa,NHL feed (our saved pulls)
+,Cameron Johnson,,ufa,id not found yet
+8481671,Roddy Ross,,ufa,NHL feed (our saved pulls)
+8477361,Cal Petersen,,ufa,NHL feed (our saved pulls)
+,Ben Kraws,,ufa,id not found yet
+8482188,Garin Bjorklund,,ufa,NHL feed (our saved pulls)
+8481529,Trent Miner,COL,depth,our goalies data
+8486206,Nikita Novosyolov,COL,depth,NHL feed player record
+8475717,Calvin Pickard,MIN,depth,our goalies data
+8483575,Matt Murray,NSH,depth,our goalies data
+8485473,Isak Posch,NSH,depth,NHL feed player record
+8481749,Ethan Haider,NSH,depth,NHL feed player record
+8483530,Jaxson Stauber,UTA,depth,NHL feed player record
+8481520,Isaiah Saville,,ufa,NHL.com player page
+8483099,Anson Thornton,,ufa,NHL feed player record
+,William Rousseau,,ufa,id not found yet
+,Thomas-Anthony Gale,,ufa,id not found yet
+,Ryan Ouellette,,ufa,id not found yet
+,Jacob Barczewski,,ufa,id not found yet
+,Cameron Rowe,,ufa,id not found yet
+,T.J. Semptimphelter,,ufa,id not found yet
+,Parker Gahagen,,ufa,id not found yet
+,Alex Worthington,,ufa,id not found yet
+8476316,Laurent Brossoit,ANA,depth,our goalies data
+8483898,Tomas Suchanek,ANA,depth,NHL.com player page
+8477035,Matt Tomkins,EDM,depth,our goalies data
+8483083,Connor Ungar,EDM,depth,NHL.com player page
+8477480,Eric Comrie,SJS,depth,our goalies data
+8478492,Ilya Samsonov,SJS,depth,NHL feed player record
+8480356,Kyle Keyser,SJS,depth,NHL feed player record
+8484268,Nikita Tolopilo,VAN,depth,our goalies data
+,Owen Say,,ufa,id not found yet
+,Connor Murphy,,ufa,id not found yet
+,Logan Terness,,ufa,id not found yet
+,Alex Tracy,,ufa,id not found yet
+,Jake Sibell,,ufa,id not found yet
+,Semyon Konopsky,,ufa,id not found yet
+,Connor Hasley,,ufa,id not found yet
+,Owen Flores,,ufa,id not found yet
+,Mattias Sholl,,ufa,id not found yet
+,Mitchell Weeks,,ufa,id not found yet
