@@ -51,10 +51,10 @@
 
   function clubView(c) {
     const k = TEAMS[c] || {}, d = divOf[c], list = nhl[c] || [], all = T.depth[c] || [];
-    const rest = all.filter((r) => !list.some((x) => x.g.id === r.id));
+    const rest = all.filter((r) => !list.some((x) => x.g.id === r.id || x.g.name === r.name));
     const G = {
       "NHL": list.map(({ g, s }) => ({ n: g.name, id: g.id, sub: `${s.gp} GP · ${sv(s.svp)}` }))
-        .concat(rest.filter((r) => r.level === "EBUG").map((r) => ({ n: r.name, sub: "Emergency backup" }))),
+        .concat(rest.filter((r) => r.level === "EBUG").map((r) => ({ n: r.name, sub: "Emergency backup", ebug: true }))),
       "AHL / ECHL": ["AHL", "ECHL"].flatMap((L) => rest.filter((r) => r.level === L))
         .map((r) => ({ n: r.name, id: r.id, sub: r.now ? `Last seen with ${r.now.replace(/ \((AHL|ECHL)\)$/, "")}` : "" })),
       "Prospects": rest.filter((r) => r.level === "Prospects").map((r) => ({ n: r.name, id: r.id, sub: [r.draft, r.now].filter(Boolean).join(" · "), prospect: true })),
@@ -65,8 +65,8 @@
       const dl = (T.deals || {})[g.n] || {}, y = seasons(dl.ends);
       const rep = dl.agent || dl.agency || "";
       const name = g.id && byId.has(g.id) ? `<button type="button" data-id="${g.id}">${esc(g.n)}</button>` : `<b>${esc(g.n)}</b>`;
-      const bar = y ? `<i class="tm-seg${y >= 6 ? " in" : ""}" style="--w:${(y / NY * 100).toFixed(2)}%;--c:${col};--i:${i++}" title="${esc(`${dl.cap ? money(dl.cap) + " " : ""}to ${dl.ends}`)}"><span>${dl.cap ? money(dl.cap) : esc(dl.ends)}${rep ? `<em> · ${esc(rep)}</em>` : ""}</span></i>`
-        : `<span class="tm-nodeal">${g.prospect ? "Unsigned" : "No deal listed"}</span>`;
+      const bar = y ? `<i class="tm-seg${y >= 5 ? " in" : ""}" style="--w:${(y / NY * 100).toFixed(2)}%;--c:${col};--i:${i++}" title="${esc(`${dl.cap ? money(dl.cap) + " " : ""}to ${dl.ends}`)}"><span>${dl.cap ? money(dl.cap) : esc(dl.ends)}${rep ? `<em> · ${esc(rep)}</em>` : ""}</span></i>`
+        : g.ebug ? "" : `<span class="tm-nodeal">${g.prospect && c in sheet ? "Unsigned" : "No deal listed"}</span>`;
       return `<li><div class="tm-nm">${name}<small>${esc(g.sub)}</small></div><div class="tm-track">${bar}</div></li>`;
     };
     const src = c in sheet
