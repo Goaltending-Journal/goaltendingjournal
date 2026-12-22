@@ -17,7 +17,7 @@
   const words = (n) => `${n.toLocaleString("en")} words`;
   const notes = (n) => `${n} research ${n === 1 ? "summary" : "summaries"}`;
 
-  $("src-updated").textContent = S.updated;
+  if ($("src-updated")) $("src-updated").textContent = S.updated;
 
   /* GitHub: the Source Map */
   let fi = 0;
