@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.44.8 · 21 December 2026
+- **Mission:** the Welcome Note now opens straight on the photo (no title above it) and has three updated lines from Goldy.
+
 ## v0.44.7 · 21 December 2026
 - **Mission:** the Director's letter has new text, the rail now calls it "Welcome Note", the photo at the top shows Goldy with a young goalie in clear black and white (no gold tint), the Research 101 link under the signature is gone, and the "G" in "Goalie Nation," is no longer coloured.
 
