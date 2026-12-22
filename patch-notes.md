@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.44.6 · 21 December 2026
+- **Homepage:** new text for the Nine Fields of Study intro, and a bigger seed mark top left that turns faster so you can see it spin. The mark turns a little faster on every page too.
+
 ## v0.44.5 · 21 December 2026
 - **Oracles:** the page title now lines up with the left edge of the Oracle frame, the search box moved to the bottom of the rail under Years, and the Years column no longer shows a stray label for years with no studies, and studies before 2000 sit under "Pre-2K".
 
