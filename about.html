@@ -239,20 +239,20 @@ td.fee.no { color: var(--muted); }
 @media (max-width:760px){.wl-wrap[data-l="b"]{grid-template-columns:1fr}.wl-wrap[data-l="b"] .wl-side{position:static}}
 .note-card .go{font:600 18px var(--display);letter-spacing:.02em;color:var(--crease)}
 /* Mission & Purpose matches the Welcome Note (Goldy, 2026-12-21): each part is one card, the grayscale photo fades into the text, same body font */
-:is(#purpose,#resources) .hw-part{--pad:clamp(20px,3.4vw,40px);--cbg:color-mix(in srgb,var(--crease) 9%,var(--boards));position:relative;padding:0 var(--pad) clamp(22px,3.4vw,36px);border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,var(--cbg),var(--boards) 60%);overflow:hidden;font:17px/1.65 var(--f-body);color:var(--chalk)}
-:is(#purpose,#resources) .hw-part::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--crease),transparent);z-index:3}
-:is(#purpose,#resources) .pban{margin:0 calc(-1*var(--pad)) 22px;height:clamp(190px,26vw,300px);border-radius:0;background:transparent}
-:is(#purpose,#resources) .pban .ph{filter:grayscale(1) contrast(1.06)}
-:is(#purpose,#resources) .pban::before{background:linear-gradient(180deg,transparent 35%,var(--cbg) 100%),linear-gradient(90deg,rgba(13,18,17,.55),transparent 60%)}
-:is(#purpose,#resources) .pban::after{display:none}
-:is(#purpose,#resources) .pban figcaption{left:var(--pad);bottom:8px}
-:is(#purpose,#resources) .pban small{font:600 11px var(--f-body);letter-spacing:.16em;color:var(--fog)}
-:is(#purpose,#resources) .pban h3{font:600 clamp(24px,2.6vw,30px)/1.1 var(--display);letter-spacing:0}
-:is(#purpose,#resources) .card.says{padding:0;border:0;background:none;overflow:visible}
-:is(#purpose,#resources) .card.says::before{display:none}
-:is(#purpose,#resources) .card.says p,:is(#purpose,#resources) .part-lead{margin:0 0 14px;font:17px/1.65 var(--f-body);color:var(--chalk)}
-:is(#purpose,#resources) .steps b{font:600 17px var(--display)}
-:is(#purpose,#resources) .steps p{font:15.5px/1.6 var(--f-body);color:var(--fog)}
+:is(#purpose,#resources,#ethics,#patch-notes) .hw-part{--pad:clamp(20px,3.4vw,40px);--cbg:color-mix(in srgb,var(--crease) 9%,var(--boards));position:relative;padding:0 var(--pad) clamp(22px,3.4vw,36px);border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,var(--cbg),var(--boards) 60%);overflow:hidden;font:17px/1.65 var(--f-body);color:var(--chalk)}
+:is(#purpose,#resources,#ethics,#patch-notes) .hw-part::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--crease),transparent);z-index:3}
+:is(#purpose,#resources,#ethics,#patch-notes) .pban{margin:0 calc(-1*var(--pad)) 22px;height:clamp(190px,26vw,300px);border-radius:0;background:transparent}
+:is(#purpose,#resources,#ethics,#patch-notes) .pban .ph{filter:grayscale(1) contrast(1.06)}
+:is(#purpose,#resources,#ethics,#patch-notes) .pban::before{background:linear-gradient(180deg,transparent 35%,var(--cbg) 100%),linear-gradient(90deg,rgba(13,18,17,.55),transparent 60%)}
+:is(#purpose,#resources,#ethics,#patch-notes) .pban::after{display:none}
+:is(#purpose,#resources,#ethics,#patch-notes) .pban figcaption{left:var(--pad);bottom:8px}
+:is(#purpose,#resources,#ethics,#patch-notes) .pban small{font:600 11px var(--f-body);letter-spacing:.16em;color:var(--fog)}
+:is(#purpose,#resources,#ethics,#patch-notes) .pban h3{font:600 clamp(24px,2.6vw,30px)/1.1 var(--display);letter-spacing:0}
+:is(#purpose,#resources,#ethics,#patch-notes) .card.says{padding:0;border:0;background:none;overflow:visible}
+:is(#purpose,#resources,#ethics,#patch-notes) .card.says::before{display:none}
+:is(#purpose,#resources,#ethics,#patch-notes) .card.says p,:is(#purpose,#resources,#ethics,#patch-notes) .part-lead{margin:0 0 14px;font:17px/1.65 var(--f-body);color:var(--chalk)}
+:is(#purpose,#resources,#ethics,#patch-notes) .steps b{font:600 17px var(--display)}
+:is(#purpose,#resources,#ethics,#patch-notes) .steps p{font:15.5px/1.6 var(--f-body);color:var(--fog)}
 .hw-part { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .hw-part + .hw-part { margin-top: 44px; }
 .pban { position: relative; margin: 0 0 22px; height: clamp(150px, 17vw, 210px); border-radius: 12px; overflow: hidden; background: #0d1211; isolation: isolate; }
@@ -272,6 +272,7 @@ td.fee.no { color: var(--muted); }
 .hw-part a.card:hover { border-color: var(--jade-c); box-shadow: 0 0 0 1px var(--jade-c), 0 10px 30px -12px color-mix(in srgb, var(--jade-c) 60%, transparent); transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) { .pban .ph, .pban::after { animation: none; } .aviews.js .rv { opacity: 1; transform: none; transition: none; } }
 /* Ethics & Standards v0.2 (Goldy, 2026-11-26): twelve parts as folds, numbered rules */
+.view-card { margin-bottom: 22px; } .view-card .std-by { margin: 0; font: 15px/1.6 var(--f-body); color: var(--fog); } .view-card .part-lead { margin-bottom: 0 !important; }
 .std-by { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
 .std-by span { font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .std-parts { display: grid; gap: 10px; }
@@ -384,8 +385,12 @@ td.fee.no { color: var(--muted); }
 
     <section class="sec" id="ethics" aria-labelledby="h-ethics">
       <!-- Goldy's revised Ethics & Standards v0.2 (2026-11-26; 5.2, 7.1 and 7.2 updated for GRP Workshops 2026-12-10), word for word from ethics/standards.md; rule ids std-1-1 etc. so pages can link "Standard 2.3" -->
-      <div class="head" style="--c: var(--jade-a)"><small>Editorial standards</small><h2 id="h-ethics">Ethics &amp; Standards</h2>
-        <p class="std-by">Written by: <em>Goaltending Research Project</em><span>Version 0.2</span></p></div>
+      <h2 id="h-ethics" class="sr-only">Ethics &amp; Standards</h2><!-- photo card like the Welcome Note (Goldy, 2026-12-21); eyebrow removed -->
+      <div class="hw-part view-card">
+        <figure class="pban" style="--img: url(photos/about/ethics.jpg)"><div class="ph" aria-hidden="true"></div>
+          <figcaption><div><h3>Ethics &amp; Standards</h3></div></figcaption></figure>
+        <p class="std-by">Written by: <em>Goaltending Research Project</em><span>Version 0.2</span></p>
+      </div>
       <div class="std-parts">
         <details class="part" open><summary><span class="part-n">Part 1</span><b>Scope</b></summary><ol class="rules"><li id="std-1-1"><span class="rn">1.1</span><p>The <em>Goaltending Research Project</em> is dedicated to ice hockey goaltending only.</p></li><li id="std-1-2"><span class="rn">1.2</span><p>Ice hockey studies of all positions appear on public evidence pages only when they report goalies separately.</p></li><li id="std-1-3"><span class="rn">1.3</span><p>Research from other sports or general motor learning appears only in the Coaching Oracle, labelled <em>General Sports</em> (see 2.5). Fabian Otte's soccer goalkeeping research, including all of his work on practice design and workload management, is an example of a recorded exception.</p></li></ol></details>
         <details class="part"><summary><span class="part-n">Part 2</span><b>Evidence</b></summary><ol class="rules"><li id="std-2-1"><span class="rn">2.1</span><p>For the GRP, "<em>Evidence</em>" is defined as <b>[A]</b> a peer-reviewed journal article, or <b>[B]</b> an examined and accepted graduate thesis [Master's or Doctoral] with a permanent record, repository handle, or DOI.</p></li><li id="std-2-2"><span class="rn">2.2</span><p>Every evidence item shows its source type on the page: <em>Journal article</em> or <em>Graduate thesis</em>.</p></li><li id="std-2-3"><span class="rn">2.3</span><p>For the GRP, the following sources are considered <em>not evidence</em>, so they are kept off the journal. This includes conference abstracts, posters, preprints, trade, gear, or coaching magazines, undergraduate and bachelor's theses, unpublished data, blogs, podcasts, practitioner content, and unverified records. Official NHL statistics and game data (via the NHL API) are a verified data source; analysis built on them is GRP analysis (see Part 5), not evidence.</p></li><li id="std-2-4"><span class="rn">2.4</span><p>In respect to all domain-specific positions, the GRP acknowledges that <em>gray areas</em> do exist in ice hockey goaltending. We may establish a short list of exceptions (for example, the foundational book from Joan Vickers on the Quiet Eye). Each of these items show a "Gray area" label and a one-line reason, is never graded as evidence, and is added only by GRP once reviewed.</p></li><li id="std-2-5"><span class="rn">2.5</span><p>The GRP is fully transparent about the research found in the <em>General Sports</em> category, which populates the Coaching Oracle. It includes peer-reviewed work from other sports or general motor learning on Ecological Dynamics, Skill Acquisition, Motor Skill Learning and Practice Design. Peer-reviewed theory papers and narrative reviews stay too, labelled Theory. The same verification rules as 3.x. It is always labelled "General Sports" and never described as goaltending evidence.</p></li></ol></details>
@@ -522,8 +527,12 @@ td.fee.no { color: var(--muted); }
     </section>
 
     <section class="sec" id="patch-notes" aria-labelledby="h-patch">
-      <div class="head" style="--c: var(--jade-a)"><small>Version <span id="pn-ver">history</span></small><h2 id="h-patch">Patch Notes</h2>
-        <p>Every update to the GRP, newest first. The notes live in <a href="https://github.com/Goaltending-Journal/goaltendingjournal/blob/main/patch-notes.md" target="_blank" rel="noopener">patch-notes.md</a> on GitHub.</p></div>
+      <h2 id="h-patch" class="sr-only">Patch Notes</h2><!-- photo card like the Welcome Note (Goldy, 2026-12-21) -->
+      <div class="hw-part view-card">
+        <figure class="pban" style="--img: url(photos/about/patch.jpg)"><div class="ph" aria-hidden="true"></div>
+          <figcaption><div><h3>Patch Notes</h3></div></figcaption></figure>
+        <p class="part-lead">Every update to the GRP, newest first. The notes live in <a href="https://github.com/Goaltending-Journal/goaltendingjournal/blob/main/patch-notes.md" target="_blank" rel="noopener">patch-notes.md</a> on GitHub.</p>
+      </div>
       <ol class="pn" id="pn-list"><li class="pn-empty">Loading the patch notes…</li></ol>
     </section>
 
@@ -642,7 +651,7 @@ td.fee.no { color: var(--muted); }
       else if (line.trim() && !vers[vers.length - 1].items.length) vers[vers.length - 1].sum += (vers[vers.length - 1].sum ? " " : "") + line.trim();
     });
     if (!vers.length) throw 0;
-    document.getElementById("pn-ver").textContent = vers[0].v;
+    { const pv = document.getElementById("pn-ver"); if (pv) pv.textContent = vers[0].v; }
     list.innerHTML = vers.map((x) => `<li><div class="ver"><b>${esc(x.v)}</b>${x.d ? `<time>${esc(x.d)}</time>` : ""}</div>` +
       (x.sum ? `<p class="sum">${inline(x.sum)}</p>` : "") + (x.items.length ? `<ul>${x.items.map((i) => `<li>${inline(i)}</li>`).join("")}</ul>` : "") + `</li>`).join("");
   }).catch(() => { list.innerHTML = `<li class="pn-empty">The patch notes could not load. Read them on <a href="https://github.com/Goaltending-Journal/goaltendingjournal/blob/main/patch-notes.md" target="_blank" rel="noopener">GitHub</a>.</li>`; });
