@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.44.7 · 21 December 2026
+- **Mission:** the Director's letter has new text, the rail now calls it "Welcome Note", the photo at the top shows Goldy with a young goalie in clear black and white (no gold tint), and the Research 101 link under the signature is gone.
+
 ## v0.44.6 · 21 December 2026
 - **New main mark, the Star Bloom:** a bloom of solid gold dots on a golden spiral, with no ring, now top left on every page, in the brand files, as the browser tab icon and as the icon phones show when you save or revisit the site. On the homepage it is bigger and turns faster so you can see it spin.
 - **Homepage:** new text for the Nine Fields of Study intro.
