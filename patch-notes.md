@@ -13,7 +13,8 @@
 
 ## v0.44.8 · 21 December 2026
 - **Mission:** the Welcome Note and Mission & Purpose views now open straight on their photos (no title above them), and the Welcome Note has three updated lines from Goldy.
-- **Mission:** Mission & Purpose is now just the Mission, styled like the Welcome Note. The Loop and Coaching Design (Extreme Learning) moved to a new **Learning Design** tab in the Knowledge Base; old links to them open that tab.
+- **Mission:** Mission & Purpose is now just the Mission, styled like the Welcome Note. The Loop and Coaching Design (Extreme Learning) moved to a new **Learning Design** tab in the Knowledge Base; old links to them open that tab The tab opens on The Loop photo, Welcome Note style.
+- **Knowledge Base:** the tabs now sit right under the title, with the gold Star Bloom mark turning at the end of the row in place of the old network graphic; the intro line moved under the tabs.
 
 ## v0.44.7 · 21 December 2026
 - **Mission:** the Director's letter has new text, the rail now calls it "Welcome Note", the photo at the top shows Goldy with a young goalie in clear black and white (no gold tint), the Research 101 link under the signature is gone, and the "G" in "Goalie Nation," is no longer coloured.
