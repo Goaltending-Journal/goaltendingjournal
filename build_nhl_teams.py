@@ -53,6 +53,7 @@ for c, rs in sheet.items():
         "catches": r["catches"], "draft": r["draft"],
         "now": "" if r["level"] == "EBUG" else (f'{r["team_now"]} ({r["league_now"]})' if r["team_now"] else r["league_now"]),
         "src": r["source"] if r["source"].startswith("http") else "",
+        **({"status": r["status"]} if r.get("status") else {}),   # e.g. out for the season
     } for r in sorted(rs, key=lambda r: (["EBUG"] + LEVELS).index(r["level"]))]
 # UFA watch (Goldy, 2026-12-22): goalies on an affiliate's roster with no NHL contract and no prospect rights
 ufa_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "depth", "ufa-watch.csv")
