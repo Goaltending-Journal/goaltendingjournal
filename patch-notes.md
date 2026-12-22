@@ -12,7 +12,8 @@
 -->
 
 ## v0.44.6 · 21 December 2026
-- **Homepage:** new text for the Nine Fields of Study intro, and a bigger seed mark top left that turns faster so you can see it spin. The mark turns a little faster on every page too.
+- **New main mark, the Star Bloom:** a bloom of solid gold dots on a golden spiral, with no ring, now top left on every page, in the brand files and as the browser tab icon. On the homepage it is bigger and turns faster so you can see it spin.
+- **Homepage:** new text for the Nine Fields of Study intro.
 
 ## v0.44.5 · 21 December 2026
 - **Oracles:** the page title now lines up with the left edge of the Oracle frame, the search box moved to the bottom of the rail under Years, and the Years column no longer shows a stray label for years with no studies, and studies before 2000 sit under "Pre-2K".
