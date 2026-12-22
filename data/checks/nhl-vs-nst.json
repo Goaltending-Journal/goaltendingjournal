@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-21",
+ "checked": "2026-12-22",
  "season": "2026-27",
- "nhlAsOf": "2026-12-21",
- "nstAsOf": "2026-12-21",
+ "nhlAsOf": "2026-12-22",
+ "nstAsOf": "2026-12-22",
  "goalies": 84,
- "matched": 52,
+ "matched": 51,
  "minor": [
   {
    "name": "Alex Nedeljkovic",
@@ -66,14 +66,14 @@
    "name": "Cam Talbot",
    "team": "CBJ",
    "nhl": {
-    "gp": 19,
-    "sa": 489,
-    "ga": 50
+    "gp": 20,
+    "sa": 509,
+    "ga": 53
    },
    "nst": {
-    "gp": 19,
-    "sa": 487,
-    "ga": 50
+    "gp": 20,
+    "sa": 507,
+    "ga": 53
    }
   },
   {
@@ -175,6 +175,20 @@
    }
   },
   {
+   "name": "Jacob Fowler",
+   "team": "MTL",
+   "nhl": {
+    "gp": 22,
+    "sa": 626,
+    "ga": 57
+   },
+   "nst": {
+    "gp": 22,
+    "sa": 624,
+    "ga": 57
+   }
+  },
+  {
    "name": "Jake Allen",
    "team": "NJD",
    "nhl": {
@@ -262,14 +276,14 @@
    "name": "Jordan Binnington",
    "team": "STL",
    "nhl": {
-    "gp": 11,
-    "sa": 315,
-    "ga": 49
+    "gp": 12,
+    "sa": 354,
+    "ga": 54
    },
    "nst": {
-    "gp": 11,
-    "sa": 316,
-    "ga": 49
+    "gp": 12,
+    "sa": 355,
+    "ga": 54
    }
   },
   {
@@ -291,12 +305,12 @@
    "team": "OTT",
    "nhl": {
     "gp": 23,
-    "sa": 555,
+    "sa": 556,
     "ga": 40
    },
    "nst": {
     "gp": 23,
-    "sa": 554,
+    "sa": 555,
     "ga": 40
    }
   },
@@ -304,13 +318,13 @@
    "name": "Logan Thompson",
    "team": "WSH",
    "nhl": {
-    "gp": 26,
-    "sa": 631,
+    "gp": 27,
+    "sa": 655,
     "ga": 70
    },
    "nst": {
-    "gp": 26,
-    "sa": 632,
+    "gp": 27,
+    "sa": 656,
     "ga": 70
    }
   },
@@ -374,13 +388,13 @@
    "name": "Sebastian Cossa",
    "team": "UTA",
    "nhl": {
-    "gp": 14,
-    "sa": 338,
+    "gp": 15,
+    "sa": 342,
     "ga": 44
    },
    "nst": {
-    "gp": 14,
-    "sa": 336,
+    "gp": 15,
+    "sa": 340,
     "ga": 44
    }
   },
@@ -388,14 +402,14 @@
    "name": "Sergei Bobrovsky",
    "team": "TOR",
    "nhl": {
-    "gp": 18,
-    "sa": 523,
-    "ga": 63
+    "gp": 19,
+    "sa": 557,
+    "ga": 66
    },
    "nst": {
-    "gp": 19,
-    "sa": 524,
-    "ga": 63
+    "gp": 20,
+    "sa": 558,
+    "ga": 66
    }
   },
   {
