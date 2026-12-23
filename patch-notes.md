@@ -12,7 +12,7 @@
 -->
 
 ## v0.46.0 · 22 December 2026
-- **Depth Charts:** prospects are now split into Europe and College / Juniors (the NCAA and North American junior leagues). Each name shows the goalie's nation and age, and the goalie coaches and EBUG have their own box.
+- **Depth Charts:** prospects are now split into Europe and College / Juniors (the NCAA and North American junior leagues). Each name shows the goalie's nation and age, and each club's goaltending staff and EBUG sit on a slim plate under its name.
 - **NHL DataViz:** Archetypes and their skeleton animations are gone.
 
 ## v0.45.0 · 22 December 2026

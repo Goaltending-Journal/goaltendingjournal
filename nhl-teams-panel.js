@@ -3,12 +3,12 @@
    frame: its name, division and AHL and ECHL affiliates, then a row per goalie grouped NHL, AHL / ECHL, Europe and College / Juniors
    (North America only; European juniors count as Europe), with nation and age under the name. Between name and contract sits the
    Elevator: this season's games by league. Each contract is drawn across the seasons to the one it ends in, cap hit and agent at
-   its end. Below the frame: a box with the club's goalie coaches and EBUG, then its 5v5 team defence from Natural Stat Trick.
+   its end. Under the club's name: a slim plate with its goaltending staff and EBUG. Below the frame: its 5v5 team defence from Natural Stat Trick.
    Who is on which club, and in what order, is Goldy's depth sheet (NHL_TEAMS.nhl and .depth in nhl-teams-data.js, built by
    build_nhl_teams.py, owned by the NHL DataViz thread). Reuses the page's $, esc, DATA, byId and openGoalie. */
 (async () => {
   const T = window.NHL_TEAMS;
-  const grid = $("#tmGrid"), stage = $("#tmStage"), adv = $("#tmAdv"), crew = $("#tmCrew");
+  const grid = $("#tmGrid"), stage = $("#tmStage"), adv = $("#tmAdv");
   if (!T || !grid || !stage) return;
   let TEAMS;
   try { TEAMS = (await (await fetch("team-colours.json")).json()).teams; } catch { return; }
@@ -135,7 +135,7 @@
     stop();
     cur = c;
     tiles.forEach((b) => { const on = b.dataset.c === c; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
-    if (c === "UFA") { ufaView(); if (crew) crew.hidden = true; if (adv) adv.hidden = true; return; }
+    if (c === "UFA") { ufaView(); if (adv) adv.hidden = true; return; }
     clubView(c); defence(c); play(0, 3.5);
   }
 
@@ -167,10 +167,10 @@
     stage.style.cssText = `--p:${k.primary};--s:${k.secondary};--a:${k.accent}`;
     stage.innerHTML = `<div class="tm-head"><div><small>${esc(d.name)}</small><h3>${esc(k.name || c)}</h3></div>
         <dl class="tm-aff">${["AHL", "ECHL"].filter((L) => aff[L]).map((L) => `<div><dt>${L}</dt><dd>${esc(aff[L])}</dd></div>`).join("")}</dl></div>
-      <div class="tm-tl"><div class="tm-ctl" aria-live="off"><div class="tm-key">${LANES.map(([L, col]) => `<span><i style="--c:${col}"></i>${L}</span>`).join("")}</div><button type="button" id="tmPlay">Play</button><input type="range" id="tmDay" min="0" max="${SPAN}" step="1" value="${SPAN}" aria-label="Date"><span id="tmDate" aria-hidden="true"></span></div>
-        <div class="tm-yrs" aria-hidden="true"><span></span><div class="tm-mo"><em>No date</em><div>${months()}</div></div><div class="tm-ys">${Array.from({ length: NY }, (_, j) => `<span>${String(Y0 + j).slice(2)}-${String(Y0 + j + 1).slice(2)}</span>`).join("")}</div></div>
+      ${crewPlate(c, rest.filter((r) => r.level === "EBUG"))}
+      <div class="tm-tl"><div class="tm-key">${LANES.map(([L, col]) => `<span><i style="--c:${col}"></i>${L}</span>`).join("")}</div>
+        <div class="tm-yrs"><div class="tm-ctl" aria-live="off"><button type="button" id="tmPlay">Play</button><input type="range" id="tmDay" min="0" max="${SPAN}" step="1" value="${SPAN}" aria-label="Date"><span id="tmDate" aria-hidden="true"></span></div><div class="tm-mo" aria-hidden="true"><em>No date</em><div>${months()}</div></div><div class="tm-ys" aria-hidden="true">${Array.from({ length: NY }, (_, j) => `<span>${String(Y0 + j).slice(2)}-${String(Y0 + j + 1).slice(2)}</span>`).join("")}</div></div>
         ${LV.map(([L, col]) => G[L].length ? `<h4><i style="--c:${col}"></i>${L}</h4><ul>${G[L].map((g) => row(g, col)).join("")}</ul>` : "").join("")}</div>`;
-    crewBox(c, rest.filter((r) => r.level === "EBUG"));
   }
 
   // UFA Watch: affiliate goalies with no NHL contract or prospect rights (Goldy's list); the club tag opens that club
@@ -182,14 +182,13 @@
         return l.length ? `<h4><i style="--c:${j ? "var(--t-bio)" : "var(--t-vis)"}"></i>${L}</h4><ul>${l.map((x) => `<li><b>${esc(x.name)}</b><span>${esc(x.team)} · <button type="button" data-c="${esc(x.club)}">${esc(x.club)}</button></span></li>`).join("")}</ul>` : ""; }).join("")}</div>`;
   }
 
-  // Goalie coaches (only roles the club's own staff page confirms this season) and the emergency backup, in a box of their own
+  // Goalie coaches (only roles the club's own staff page confirms this season) and the emergency backup, on a slim plate under the club's name
   const tidy = (t) => (/[a-z]/.test(t) && /[A-Z]/.test(t) ? t : t.toLowerCase().replace(/(^|[\s/(-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\b(Of|And|The)\b/g, (w) => w.toLowerCase()).replace(/\b(Ahl|Echl|Nhl)\b/g, (w) => w.toUpperCase()));   // some club pages list titles all in capitals or all in lower case
-  function crewBox(c, ebug) {
+  function crewPlate(c, ebug) {
     const l = (T.staff || {})[c] || [];
-    if (!crew) return;
-    crew.hidden = !l.length && !ebug.length;
-    crew.innerHTML = (l.length ? `<section><h4><i style="--c:var(--gold)"></i>Goalie coaches</h4><ul>${l.map((p) => `<li><b>${esc(p.name)}</b><span>${esc(tidy(p.title))}${p.level && p.level !== "Org" && !p.title.includes(p.level) ? ` · ${esc(p.level)}` : ""}</span></li>`).join("")}</ul></section>` : "")
-      + (ebug.length ? `<section><h4><i style="--c:var(--t-inj)"></i>EBUG</h4><ul>${ebug.map((r) => `<li><b>${esc(r.name)}</b><span>Emergency backup</span></li>`).join("")}</ul></section>` : "");
+    if (!l.length && !ebug.length) return "";
+    return `<div class="tm-crew">${(l.length ? `<section><h4><i style="--c:var(--gold)"></i>Team Goaltending Staff</h4><ul>${l.map((p) => `<li><b>${esc(p.name)}</b><span>${esc(tidy(p.title))}${p.level && p.level !== "Org" && !p.title.includes(p.level) ? ` · ${esc(p.level)}` : ""}</span></li>`).join("")}</ul></section>` : "")
+      + (ebug.length ? `<section><h4><i style="--c:var(--t-inj)"></i>EBUG</h4><ul>${ebug.map((r) => `<li><b>${esc(r.name)}</b><span>Emergency backup</span></li>`).join("")}</ul></section>` : "")}</div>`;
   }
 
   // Team defence under the stage (Natural Stat Trick, 5v5, per 60 minutes); lower is better on every measure
