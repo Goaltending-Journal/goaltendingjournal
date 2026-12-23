@@ -16,7 +16,7 @@ NHL DataViz, tidied up.
 - **Toolkits.** The views are now called Toolkits, and Depth Charts is now **Team Dossiers**, first on the list.
 - **A scoring heat map for every club.** Team Defense now shows where the goals, shots and saves against each club come from, next to the league.
 - **Advanced Stats** now holds the GSAx Analysis too.
-- **Outside submissions** (B2B Panes and the 2026 Big Data Cup) and Submit a Toolkit have gold dots.
+- **Outside submissions** (B2B Panes and the 2027 Big Data Cup) and Submit a Toolkit have gold dots.
 - **Header:** "NHL DataViz Project", powered by TRUE.
 - **Goalie coaches:** Mike Bales (BUF), David Alexander (STL), Matt Zaba (Colorado Eagles) and Fred Quistgard (Maine Mariners) added.
 
