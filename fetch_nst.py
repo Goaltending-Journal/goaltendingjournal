@@ -7,9 +7,14 @@ in URLs, logs or the repository.
 
 NST serves its stats as HTML tables, so the first table on the page is parsed
 with the standard library and written out as CSV.
+
+It also saves the 5-on-5 team table as rates per 60 (xGA/60, HDCA/60, SA/60 are
+the defence in front of the goalie), which build_team_defence.py puts on Depth
+Charts. If that table fails, the goalie tables are kept and the job carries on.
 """
 
 import csv
+from collections import Counter
 import io
 import json
 import os
@@ -23,7 +28,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-BASE_URL = "https://data.naturalstattrick.com/playerteams.php"
+HOST = "https://data.naturalstattrick.com"
+BASE_URL = f"{HOST}/playerteams.php"
+TEAM_URL = f"{HOST}/teamtable.php"
 OUT_DIR = Path(__file__).resolve().parent / "data" / "nst"
 EASTERN = ZoneInfo("America/New_York")
 CREDIT = "Data courtesy of Natural Stat Trick (https://www.naturalstattrick.com)"
@@ -56,9 +63,22 @@ def goalie_params(season: str, sit: str) -> dict:
     }
 
 
-def fetch(params: dict, key: str) -> str:
+def team_params(season: str, sit: str) -> dict:
+    return {
+        "fromseason": season,
+        "thruseason": season,
+        "stype": "2",       # regular season
+        "sit": sit,
+        "score": "all",
+        "rate": "y",        # per-60 rates
+        "team": "all",
+        "loc": "B",
+    }
+
+
+def fetch(params: dict, key: str, url: str = BASE_URL) -> str:
     req = urllib.request.Request(
-        f"{BASE_URL}?{urllib.parse.urlencode(params)}",
+        f"{url}?{urllib.parse.urlencode(params)}",
         headers={
             "nst-key": key,
             "User-Agent": "GoaltendingJournalBot/1.0 (daily, once per day)",
@@ -118,6 +138,85 @@ def parse_table(html: str) -> list[dict]:
     return [dict(zip(header, r)) for r in body if len(r) == len(header)]
 
 
+class AllTablesParser(HTMLParser):
+    """Collects the rows of every table, nested or not, keyed by the table they sit in."""
+
+    def __init__(self):
+        super().__init__()
+        self.tables: list[list[list[str]]] = []
+        self._stack: list[int] = []
+        self._row: list[str] | None = None
+        self._cell: list[str] | None = None
+
+    def _flush(self):
+        # NST's team table leaves its body rows unclosed (<tr> with no </tr>), so a row also ends
+        # where the next one starts or where the table ends.
+        if self._row and self._stack:
+            self.tables[self._stack[-1]].append(self._row)
+        self._row = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.tables.append([])
+            self._stack.append(len(self.tables) - 1)
+        elif tag == "tr" and self._stack:
+            self._flush()
+            self._row = []
+        elif tag in ("td", "th") and self._row is not None:
+            self._cell = []
+
+    def handle_endtag(self, tag):
+        if tag in ("table", "tbody", "thead") and self._stack:
+            self._flush()
+            if tag == "table":
+                self._stack.pop()
+        elif tag in ("td", "th") and self._cell is not None and self._row is not None:
+            self._row.append(" ".join("".join(self._cell).split()))
+            self._cell = None
+        elif tag == "tr" and self._row is not None and self._stack:
+            if self._row:
+                self.tables[self._stack[-1]].append(self._row)
+            self._row = None
+
+    def handle_data(self, data):
+        if self._cell is not None:
+            self._cell.append(data)
+
+
+def all_tables(html: str) -> list[list[list[str]]]:
+    p = AllTablesParser()
+    p.feed(html)
+    return p.tables
+
+
+def find_table(html: str, col: str) -> list[dict]:
+    """The first table whose header row has the given column."""
+    for t in all_tables(html):
+        if len(t) > 1 and col in t[0]:
+            header, *body = t
+            lengths = Counter(len(r) for r in body)
+            if lengths and len(header) not in lengths:
+                print(f"Team table: header has {len(header)} cells, rows have {dict(lengths)}", file=sys.stderr)
+            return [dict(zip(header, r)) for r in body if len(r) >= len(header)]
+    return []
+
+
+def pull_teams(season: str, key: str) -> dict | None:
+    """Save the 5-on-5 team table; returns its summary entry, or None if it could not be read in full."""
+    try:
+        rows = find_table(fetch(team_params(season, "5v5"), key, TEAM_URL), "xGA/60")
+    except OSError as e:     # HTTP errors, timeouts and dropped connections
+        print(f"Natural Stat Trick team table failed: {e}", file=sys.stderr)
+        return None
+    if len(rows) != 32:
+        print(f"Team table has {len(rows)} rows, not 32; keeping the last one", file=sys.stderr)
+        return None
+    name = f"teams_{season}_5v5.csv"
+    (OUT_DIR / name).write_text(to_csv(rows), encoding="utf-8")
+    print(f"Saved {len(rows)} teams for 5v5 ({season})")
+    return {"file": name, "teams": len(rows), "fetched_at": datetime.now(EASTERN).isoformat(timespec="seconds")}
+
+
 def to_csv(rows: list[dict]) -> str:
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(rows[0].keys()))
@@ -154,12 +253,19 @@ def main() -> int:
         files[sit] = {"file": name, "goalies": len(rows)}
         print(f"Saved {len(rows)} goalies for {sit} ({season})")
 
+    old = OUT_DIR / "summary.json"
+    before = json.loads(old.read_text(encoding="utf-8")) if old.exists() else {}
+    label = f"{season[:4]}-{season[4:]}"
+    time.sleep(5)
+    teams = pull_teams(season, key) or (before.get("teams") if before.get("season") == label else None)
+
     summary = {
-        "season": f"{season[:4]}-{season[4:]}",
+        "season": label,
         "fetched_at": now.isoformat(timespec="seconds"),
         "source": BASE_URL,
         "credit": CREDIT,
         "files": files,
+        **({"teams": teams} if teams else {}),
     }
     (OUT_DIR / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return 0
