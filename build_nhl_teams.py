@@ -96,6 +96,17 @@ if staff_src:
         if any(p["name"] == r["person"] and p["title"] == r["title_exact"].strip() for p in staff.get(r["club"], [])): continue   # listed twice on one page
         staff.setdefault(r["club"], []).append({"name": r["person"], "title": r["title_exact"].strip(), "level": r["level"], "role": r["role_group"]})
         if r["source_url"] not in links.setdefault(r["club"], []): links[r["club"]].append(r["source_url"])
+    # Goldy's own coach list wins (2026-12-22): a row here replaces the club's rows for that role, and any other row for that person
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "depth", "goalie-coaches.csv"), encoding="utf-8") as f:
+        ours = [r for r in csv.DictReader(f) if r["club"] in CLUBS]
+    for c in {r["club"] for r in ours}:
+        mine = [r for r in ours if r["club"] == c]
+        roles, names = {r["role_group"] for r in mine}, {r["name"] for r in mine}
+        staff[c] = [p for p in staff.get(c, []) if p["role"] not in roles and p["name"] not in names] + [
+            {"name": r["name"], "title": r["title"], "level": r["level"], "role": r["role_group"]} for r in mine]
+        staff[c].sort(key=lambda p: ROLES.index(p["role"]))
+        for r in mine:
+            if r["source"].startswith("http") and r["source"] not in links.setdefault(c, []): links[c].append(r["source"])
     out.update(staff=staff, staffLinks=links, staffAsOf=max(r["source_date"] or r["as_of"] for r in srows))
     print(len(srows), "confirmed staff,", len(staff), "clubs")
 # Team defence at 5v5 (Natural Stat Trick): the daily pull in data/nst/ when it is there, else the research folder's snapshot
