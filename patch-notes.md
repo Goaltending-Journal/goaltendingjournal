@@ -11,6 +11,12 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.47.0 · 22 December 2026
+Depth Charts, round three.
+- **Quieter season lines.** Each goalie's row draws only the leagues they've played in this season, so most show one line. The league legend is gone, since every group already carries its own coloured dot.
+- **A gleam under the team name.** A light runs along the club's line, like the one on the homepage.
+- **Team Defense, redesigned.** One frame in the club's colours: a big rank for each measure with every club as a bead from green (best) to coral (worst), and a map of shot volume against danger with a colour for each corner. The club's marker slides across when you switch.
+
 ## v0.46.0 · 22 December 2026
 - **Depth Charts:** prospects are now split into Europe and College / Juniors (the NCAA and North American junior leagues). Each name shows the goalie's nation and age, and each club's goaltending staff and EBUG sit on a slim plate under its name.
 - **NHL DataViz:** Archetypes and their skeleton animations are gone.
