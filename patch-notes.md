@@ -11,6 +11,15 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.48.0 · 22 December 2026
+NHL DataViz, tidied up.
+- **Toolkits.** The views are now called Toolkits, and Depth Charts is now **Team Dossiers**, first on the list.
+- **A scoring heat map for every club.** Team Defense now shows where the goals, shots and saves against each club come from, next to the league.
+- **Advanced Stats** now holds the GSAx Analysis too.
+- **Outside submissions** (B2B Panes and the 2026 Big Data Cup) and Submit a Toolkit have gold dots.
+- **Header:** "NHL DataViz Project", powered by TRUE.
+- **Goalie coaches:** Mike Bales (BUF), David Alexander (STL), Matt Zaba (Colorado Eagles) and Fred Quistgard (Maine Mariners) added.
+
 ## v0.47.0 · 22 December 2026
 Depth Charts, round three.
 - **Quieter season lines.** Each goalie's row draws only the leagues they've played in this season, so most show one line. The league legend is gone, since every group already carries its own coloured dot.

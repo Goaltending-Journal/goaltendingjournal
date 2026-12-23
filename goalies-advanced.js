@@ -77,39 +77,40 @@ function hexBins(shots, r){
 }
 const hexPts = (x,y,r) => [...Array(6)].map((_,i)=>{ const a=Math.PI/180*(60*i-30); return (x+r*Math.cos(a)).toFixed(2)+","+(y+r*Math.sin(a)).toFixed(2); }).join(" ");
 
-function gmCells(){
-  const g=gmGoalie(), shots=gmShots(!!g), r=GM_SIZE[gm.view];
+// o is a map other than the Scoring Heat Map's own (Team Dossiers): {g, view, dots, shots, league, id, what}
+function gmCells(o){
+  const g=o?o.g:gmGoalie(), view=o?o.view:gm.view, shots=o?o.shots:gmShots(!!g), r=GM_SIZE[view];
   const bins=hexBins(shots, r);
   let lg=null;
-  if(gm.view==="sv"){ lg=hexBins(gmShots(false), r); }
+  if(view==="sv"){ lg=hexBins(o?o.league:gmShots(false), r); }
   const list=[...bins.values()];
-  const maxN=Math.max(1,...list.map(b=>gm.view==="goals"?b.g:b.n));
+  const maxN=Math.max(1,...list.map(b=>view==="goals"?b.g:b.n));
   const minN = g ? GM_MIN.goalie : GM_MIN.league;
   for(const b of list){
     b.sv = b.n ? 1-b.g/b.n : null;
-    if(gm.view==="sv"){
+    if(view==="sv"){
       const L=lg.get(b.k); b.lsv = L&&L.n ? 1-L.g/L.n : null;
       b.thin = b.n<minN;
       b.d = g && b.lsv!=null ? b.sv-b.lsv : null;
-      b.fill = b.thin ? "url(#gmHatch)" : g ? divFill(b.d) : seqFill(b.sv);
+      b.fill = b.thin ? `url(#${o?o.id:"gm"}Hatch)` : g ? divFill(b.d) : seqFill(b.sv);
     } else {
-      const v = gm.view==="goals" ? b.g : b.n;
+      const v = view==="goals" ? b.g : b.n;
       b.fill = v ? mix(ZSEQ[0], ZSEQ[1], Math.min(1, .18 + .82*Math.sqrt(v/maxN))) : null;
     }
   }
-  return {g, shots, list, r, maxN};
+  return {g, shots, list, r, maxN, view, dots:o?o.dots:gm.dots, id:o?o.id:"gm", on:o?null:gm.on};
 }
 function gmMap(c){
-  let s=`<svg viewBox="-1 -1 87 92" role="img" aria-label="Heat map of ${gm.view==="goals"?"goals against":gm.view==="shots"?"shots on goal":"save percentage"} by location, goal at the top"><defs>
-    <clipPath id="gmClip"><path d="${GM_RINK}"/></clipPath>
-    <pattern id="gmHatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="2.4" fill="${ZC.none}"/><line x1="0" y1="0" x2="0" y2="2.4" stroke="${ZC.hatch}" stroke-width="1"/></pattern></defs>
-    <path d="${GM_RINK}" fill="var(--ice)"/><g clip-path="url(#gmClip)">`;
-  s += c.list.filter(b=>b.fill).map(b=>`<polygon class="hx${gm.on===b.k?" on":""}" data-hx="${b.k}" points="${hexPts(b.x,b.y,c.r*.97)}" fill="${b.fill}"/>`).join("");
-  s += `</g><g class="mk"><path d="${GM_RINK}"/><line x1="0" y1="11" x2="85" y2="11" clip-path="url(#gmClip)"/>
+  let s=`<svg viewBox="-1 -1 87 92" role="img" aria-label="Heat map of ${c.view==="goals"?"goals against":c.view==="shots"?"shots on goal":"save percentage"} by location, goal at the top"><defs>
+    <clipPath id="${c.id}Clip"><path d="${GM_RINK}"/></clipPath>
+    <pattern id="${c.id}Hatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="2.4" fill="${ZC.none}"/><line x1="0" y1="0" x2="0" y2="2.4" stroke="${ZC.hatch}" stroke-width="1"/></pattern></defs>
+    <path d="${GM_RINK}" fill="var(--ice)"/><g clip-path="url(#${c.id}Clip)">`;
+  s += c.list.filter(b=>b.fill).map(b=>`<polygon class="hx${c.on===b.k?" on":""}" data-hx="${b.k}" points="${hexPts(b.x,b.y,c.r*.97)}" fill="${b.fill}"/>`).join("");
+  s += `</g><g class="mk"><path d="${GM_RINK}"/><line x1="0" y1="11" x2="85" y2="11" clip-path="url(#${c.id}Clip)"/>
     <path d="M36.5 11 A6 6 0 0 0 48.5 11"/><rect x="39.5" y="7.7" width="6" height="3.3"/>
     <circle cx="20.5" cy="31" r="15"/><circle cx="64.5" cy="31" r="15"/></g>
     <line x1="0" y1="75" x2="85" y2="75" stroke="var(--crease)" stroke-opacity=".7" stroke-width="1.2"/>`;
-  if(gm.dots && gm.view!=="sv"){
+  if(c.dots && c.view!=="sv"){
     const goals=c.shots.filter(s=>s[3] && s[1]>=25);
     const big = goals.length<=250;
     s += `<g class="gdots">` + goals.map(s=>`<circle class="gd" data-gi="${s.i}" cx="${gmX(s[2]).toFixed(1)}" cy="${gmY(s[1]).toFixed(1)}" r="${big?.75:.48}" style="fill:var(${shotTok(s)})"/>`).join("") + `</g>`;
@@ -213,19 +214,19 @@ $("#gmDots").addEventListener("change",e=>{ gm.dots=e.target.checked; store.set(
 $("#gmDim").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||b.dataset.v===gm.dim) return; gm.dim=b.dataset.v; store.set("gm:dim",gm.dim); renderGoalMap(); });
 $("#gmHide").addEventListener("click",()=>{ gm.hidden=!gm.hidden; store.set("gm:hidden",gm.hidden); renderGoalMap(); });
 $("#gmSec").addEventListener("click",e=>{ const a=e.target.closest("[data-open]"); if(a){ e.preventDefault(); openGoalie(+a.dataset.open); } });
-$("#gmSec").addEventListener("mousemove",e=>{
-  if(e.target.closest(".gm3d-canvas")) return;   // the 3D view runs its own hover
+function gmHover(e, c){
   const d=e.target.closest("[data-gi]"), h=e.target.closest("[data-hx]");
   if(d){
     const s=GM.shots[+d.dataset.gi], g=GM.goalies[s[0]];
     return showTip(e,`<b>${esc(GM.shooters[s[6]]||"Goal")}</b>${esc(GM.dates[s[7]]||"")} · ${s[8]>3?"OT":"Period "+s[8]} · ${esc(s[9])}<br>${esc(SHOT_NAMES[GM.shotTypes[s[5]]]||"Shot")} from ${gmDist(s).toFixed(0)} ft · ${esc(GM.strengths[s[4]]||"")}<br>On ${esc(g[1])}`);
   }
   if(h){
-    const b=gmLast?.list.find(b=>b.k===h.dataset.hx); if(!b) return hideTip();
-    return showTip(e,`<b>${b.g} goal${b.g===1?"":"s"} on ${b.n} shot${b.n===1?"":"s"}</b>Save % ${fmtSv(b.sv)}${gm.view==="sv"&&b.lsv!=null?`<br>League here ${fmtSv(b.lsv)}${b.d!=null&&!b.thin?` · ${zPlus(b.d)}`:""}`:""}${b.thin?"<br>Too few shots to judge":""}`);
+    const b=c?.list.find(b=>b.k===h.dataset.hx); if(!b) return hideTip();
+    return showTip(e,`<b>${b.g} goal${b.g===1?"":"s"} on ${b.n} shot${b.n===1?"":"s"}</b>Save % ${fmtSv(b.sv)}${c.view==="sv"&&b.lsv!=null?`<br>League here ${fmtSv(b.lsv)}${b.d!=null&&!b.thin?` · ${zPlus(b.d)}`:""}`:""}${b.thin?"<br>Too few shots to judge":""}`);
   }
   hideTip();
-});
+}
+$("#gmSec").addEventListener("mousemove",e=>{ if(!e.target.closest(".gm3d-canvas")) gmHover(e, gmLast); });   // the 3D view runs its own hover
 $("#gmSec").addEventListener("mouseleave",hideTip);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",renderGoalMap);
 renderGoalMap();
@@ -412,7 +413,10 @@ function nstTable(){
   $("#nstCount").textContent = `${list.length} goalies · click a column to sort, a row to see danger zones, Profile for the full profile`;
 }
 function renderNst(){
-  if(nst.failed){ $("#nstBody").innerHTML=`<div class="empty">The Natural Stat Trick tables could not be loaded. They appear once the morning stats run has saved them.</div>`; return; }
+  if(nst.failed){   // the GSAx Analysis, Leaderboard, Workload and SV% Ranges have their own data, so they stay
+    const body=$("#nstBody"); if(body.querySelector(".nst-off")) return;
+    [...body.children].forEach(el=>{ if(!el.matches(".sub-viz")) el.hidden=true, el.style.display="none"; });
+    body.insertAdjacentHTML("afterbegin",`<div class="empty nst-off">The Natural Stat Trick tables could not be loaded. They appear once the morning stats run has saved them.</div>`); return; }
   if(!nst.data.all) return;
   const S=nst.summary;
   $("#nstNote").innerHTML = `${esc(S?.season||"")} regular season · fetched ${esc((S?.fetched_at||"").slice(0,10))} · Data courtesy of <a href="https://www.naturalstattrick.com" rel="noopener">Natural Stat Trick</a>`;
