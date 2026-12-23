@@ -16,6 +16,8 @@ only with a source: a 2026-27 team roster or stats page (checked date), the NHL 
 """
 import csv, glob, json, os, sys
 
+from build_team_defence import team_defence
+
 DIVISIONS = [
     ("Atlantic", "Eastern", ["BOS", "BUF", "DET", "FLA", "MTL", "OTT", "TBL", "TOR"]),
     ("Metropolitan", "Eastern", ["CAR", "CBJ", "NJD", "NYI", "NYR", "PHI", "PIT", "WSH"]),
@@ -96,12 +98,15 @@ if staff_src:
         if r["source_url"] not in links.setdefault(r["club"], []): links[r["club"]].append(r["source_url"])
     out.update(staff=staff, staffLinks=links, staffAsOf=max(r["source_date"] or r["as_of"] for r in srows))
     print(len(srows), "confirmed staff,", len(staff), "clubs")
-# Team defence: shots, expected goals and high-danger chances against per 60 at 5v5 (Natural Stat Trick)
-if def_src:
+# Team defence at 5v5 (Natural Stat Trick): the daily pull in data/nst/ when it is there, else the research folder's snapshot
+daily = team_defence()
+if daily:
+    out.update(daily)
+elif def_src:
     drows = [r for r in csv.DictReader(open(def_src, encoding="utf-8")) if r["season"] == SEASON and r["club"] in CLUBS]
     out.update(defence={r["club"]: {k: float(r[k]) for k in ("sa60", "xga60", "hdca60")} for r in drows},
                defenceAsOf=max(r["as_of"] for r in drows))
-    print(len(drows), "clubs of team defence")
+if "defence" in out: print(len(out["defence"]), "clubs of team defence, as of", out["defenceAsOf"])
 with open("nhl-teams-data.js", "w", encoding="utf-8") as f:
     f.write("/* NHL Teams view: divisions and each club's goalies below the NHL (AHL, ECHL, prospects), from the NHL feed's\n"
             "   roster and prospect lists via build_nhl_teams.py, plus confirmed goaltending staff and Natural Stat Trick 5v5\n"

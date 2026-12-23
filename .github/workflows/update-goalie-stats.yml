@@ -42,6 +42,10 @@ jobs:
           NST_KEY: ${{ secrets.NST_KEY }}
         run: python3 fetch_nst.py
 
+      - name: Refresh team defence on Depth Charts
+        continue-on-error: true
+        run: python3 build_team_defence.py
+
       - name: Rebuild the save % ranges
         run: python3 build_uncertainty_data.py
 
@@ -73,7 +77,7 @@ jobs:
         run: |
           git config user.name "goalie-stats-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in goalies-data.js goalies-uncertainty-data.js data/nst goal-map-data.js data/goal-map impact-data.js data/impact data/checks panes/index.html data/panes oracle-hud-data.js data/oracle goalie-moves-data.js data/moves; do
+          for f in goalies-data.js goalies-uncertainty-data.js data/nst goal-map-data.js data/goal-map impact-data.js data/impact data/checks panes/index.html data/panes oracle-hud-data.js data/oracle goalie-moves-data.js data/moves nhl-teams-data.js; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then
