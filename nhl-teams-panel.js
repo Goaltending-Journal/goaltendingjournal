@@ -2,7 +2,7 @@
    order as slanted tiles in their team colours (abbreviations, never logos), plus a gold UFA Watch tile. Clicking a club opens one
    frame: its name, division and AHL and ECHL affiliates, then a row per goalie grouped NHL, AHL / ECHL, Europe and College / Juniors
    (North America only; European juniors count as Europe), with nation and age under the name. Between name and contract sits the
-   Elevator: this season's games by league. Each contract is drawn across the seasons to the one it ends in, cap hit and agent at
+   Elevator: this season's games, on one line per league the goalie has played in. Each contract is drawn across the seasons to the one it ends in, cap hit and agent at
    its end. Under the club's name: a slim plate with its goaltending staff and EBUG. Below the frame: its 5v5 team defence from Natural Stat Trick.
    Who is on which club, and in what order, is Goldy's depth sheet (NHL_TEAMS.nhl and .depth in nhl-teams-data.js, built by
    build_nhl_teams.py, owned by the NHL DataViz thread). Reuses the page's $, esc, DATA, byId and openGoalie. */
@@ -49,7 +49,8 @@
   const S1 = Math.max(S0 + 28 * DAY, ...[GM && GM.to, MV && MV.asOf].filter(Boolean).map(ms)), SPAN = (S1 - S0) / DAY;
   const dayOf = (d) => (ms(d) - S0) / DAY, label = (n) => new Date(S0 + n * DAY).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
   const gmIdx = new Map((GM ? GM.goalies : []).map((g, i) => [g[0], i]));
-  const LOG0 = MV ? dayOf(MV.logStarted) : Infinity, LY = (l) => 6 + l * 10;
+  const LOG0 = MV ? dayOf(MV.logStarted) : Infinity;
+  const GAP = 18, TOP = 9;   // a row draws only the lanes its goalie has played in (Goldy, 2026-12-22), top league first
 
   const mvName = new Map(Object.entries(MV ? MV.goalies : {}).map(([id, g]) => [`${g.club}|${g.name}`, +id]));   // sheet rows without an NHL id
   function season(id, gp) {
@@ -71,7 +72,7 @@
     dated.sort((p, q) => p.d - q.d);
     return { dated, undated, minors: undated.slice(1).some(Boolean) };
   }
-  function path(S) {
+  function path(S, LY) {
     let d = "", prev = null;
     S.dated.forEach((g) => {
       const x = (g.d / SPAN * 100).toFixed(2), y = LY(g.l);
@@ -88,13 +89,14 @@
   function elevator(g) {
     const S = season(g.id || mvName.get(`${cur}|${g.n}`), g.gp), k = `tmG${uid++}`, n = [0, 0, 0, 0, 0];
     S.dated.forEach((x) => n[x.l]++); S.undated.forEach((u, l) => (n[l] += u));
-    if (!n.some(Boolean)) return `<div class="tm-el off">${LANES.map((_, l) => `<u style="top:${LY(l)}px"></u>`).join("")}</div>`;
+    const used = LANES.map((_, l) => l).filter((l) => n[l]), LY = (l) => TOP + used.indexOf(l) * GAP, H = TOP * 2 + Math.max(0, used.length - 1) * GAP;
+    if (!used.length) return `<div class="tm-el off" style="height:${H}px"><u style="top:${TOP}px"></u></div>`;
     const most = Math.max(...S.undated), gap = Math.min(6, 78 / Math.max(1, most - 1)), end = S.dated[S.dated.length - 1];
-    runs.push(S.dated.map((x) => [x.d, x.l]));
-    return `<div class="tm-el" role="img" aria-label="Games this season: ${LANES.map(([L], l) => (n[l] ? `${L} ${n[l]}` : "")).filter(Boolean).join(", ")}${end ? `. Last dated game ${label(end.d)}` : ""}">
-      ${LANES.map(([, c], l) => `<u class="${n[l] ? "lit" : ""}" style="top:${LY(l)}px;--c:${c}"></u>`).join("")}
+    runs.push(S.dated.map((x) => [x.d, x.l, LY(x.l)]));
+    return `<div class="tm-el" style="height:${H}px" role="img" aria-label="Games this season: ${LANES.map(([L], l) => (n[l] ? `${L} ${n[l]}` : "")).filter(Boolean).join(", ")}${end ? `. Last dated game ${label(end.d)}` : ""}">
+      ${used.map((l) => `<u class="lit" style="top:${LY(l)}px;--c:${LANES[l][1]}"></u>`).join("")}
       <div class="tm-un">${S.undated.map((u, l) => Array.from({ length: u }, (_, j) => `<i style="left:${(j * gap).toFixed(1)}px;top:${LY(l)}px;--c:${LANES[l][1]}"></i>`).join("")).join("")}</div>
-      <div class="tm-dt"><div class="tm-rv"><svg viewBox="0 0 100 52" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${k}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${LY(0)}" y2="${LY(4)}">${LANES.map(([, c], l) => `<stop offset="${(l / 4).toFixed(3)}" style="stop-color:${c}"/>`).join("")}</linearGradient></defs><path d="${path(S)}" stroke="url(#${k})"/></svg>
+      <div class="tm-dt"><div class="tm-rv"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">${used.length > 1 ? `<defs><linearGradient id="${k}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${LY(used[0])}" y2="${LY(used[used.length - 1])}">${used.map((l, j) => `<stop offset="${(j / (used.length - 1)).toFixed(3)}" style="stop-color:${LANES[l][1]}"/>`).join("")}</linearGradient></defs>` : ""}<path d="${path(S, LY)}" style="stroke:${used.length > 1 ? `url(#${k})` : LANES[used[0]][1]}"/></svg>
         ${S.dated.map((x) => `<i style="left:${(x.d / SPAN * 100).toFixed(2)}%;top:${LY(x.l)}px;--c:${LANES[x.l][1]}" title="${esc(x.t)}"></i>`).join("")}</div>${end ? `<b></b>` : ""}</div></div>`;
   }
   // One date control moves every row at once; it plays through the season when a club opens
@@ -105,7 +107,7 @@
     stage.style.setProperty("--t", `${((1 - t / SPAN) * 100).toFixed(2)}%`);
     heads.forEach((el, i) => { const b = el.querySelector(".tm-dt > b"); if (!b) return;
       let p = null; for (const g of runs[i]) { if (g[0] <= t + 1e-6) p = g; else break; }
-      b.hidden = !p; if (p) { b.style.left = `${p[0] / SPAN * 100}%`; b.style.top = `${LY(p[1])}px`; b.style.setProperty("--c", LANES[p[1]][1]); } });
+      b.hidden = !p; if (p) { b.style.left = `${p[0] / SPAN * 100}%`; b.style.top = `${p[2]}px`; b.style.setProperty("--c", LANES[p[1]][1]); } });
     const r = stage.querySelector("#tmDay"), o = stage.querySelector("#tmDate");
     if (r) { r.value = t; r.setAttribute("aria-valuetext", label(t)); o.textContent = label(t); }
   }
@@ -168,8 +170,7 @@
     stage.innerHTML = `<div class="tm-head"><div><small>${esc(d.name)}</small><h3>${esc(k.name || c)}</h3></div>
         <dl class="tm-aff">${["AHL", "ECHL"].filter((L) => aff[L]).map((L) => `<div><dt>${L}</dt><dd>${esc(aff[L])}</dd></div>`).join("")}</dl></div>
       ${crewPlate(c, rest.filter((r) => r.level === "EBUG"))}
-      <div class="tm-tl"><div class="tm-key">${LANES.map(([L, col]) => `<span><i style="--c:${col}"></i>${L}</span>`).join("")}</div>
-        <div class="tm-yrs"><div class="tm-ctl" aria-live="off"><button type="button" id="tmPlay">Play</button><input type="range" id="tmDay" min="0" max="${SPAN}" step="1" value="${SPAN}" aria-label="Date"><span id="tmDate" aria-hidden="true"></span></div><div class="tm-mo" aria-hidden="true"><em>No date</em><div>${months()}</div></div><div class="tm-ys" aria-hidden="true">${Array.from({ length: NY }, (_, j) => `<span>${String(Y0 + j).slice(2)}-${String(Y0 + j + 1).slice(2)}</span>`).join("")}</div></div>
+      <div class="tm-tl"><div class="tm-yrs"><div class="tm-ctl" aria-live="off"><button type="button" id="tmPlay">Play</button><input type="range" id="tmDay" min="0" max="${SPAN}" step="1" value="${SPAN}" aria-label="Date"><span id="tmDate" aria-hidden="true"></span></div><div class="tm-mo" aria-hidden="true"><em>No date</em><div>${months()}</div></div><div class="tm-ys" aria-hidden="true">${Array.from({ length: NY }, (_, j) => `<span>${String(Y0 + j).slice(2)}-${String(Y0 + j + 1).slice(2)}</span>`).join("")}</div></div>
         ${LV.map(([L, col]) => G[L].length ? `<h4><i style="--c:${col}"></i>${L}</h4><ul>${G[L].map((g) => row(g, col)).join("")}</ul>` : "").join("")}</div>`;
   }
 

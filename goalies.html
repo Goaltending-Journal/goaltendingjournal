@@ -218,8 +218,11 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-ufa-t.on{box-shadow:0 0 0 2px var(--gold),0 0 22px 2px color-mix(in srgb,var(--gold) 45%,transparent)}
 .tm-ufa-t.on span{color:#fff}
 .tm-stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--p) 35%,var(--line));background:var(--bg)}
-.tm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap;padding:22px 24px 18px;border-bottom:1px solid var(--line);
+.tm-head{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap;padding:22px 24px 18px;border-bottom:1px solid var(--line);
   background:linear-gradient(100deg,color-mix(in srgb,var(--p) 60%,transparent),color-mix(in srgb,var(--p) 12%,transparent) 55%,transparent),linear-gradient(transparent calc(100% - 2px),var(--s) calc(100% - 2px)),#0d1211}
+/* a light runs along the club's line, like the one on the homepage */
+.tm-head::after{content:"";position:absolute;bottom:-1px;left:0;width:22%;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--s) 55%,#fff),#fff,transparent);box-shadow:0 0 10px 1px color-mix(in srgb,var(--s) 60%,#fff);opacity:0;animation:tm-spark 7s .8s ease-in-out infinite both}
+@keyframes tm-spark{0%{left:-22%;opacity:0}8%{opacity:1}45%{left:100%;opacity:1}46%,100%{left:100%;opacity:0}}
 .tm-head small{font:600 10px/1 var(--f-data);letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,#fff 70%,transparent)}
 .tm-head h3{margin:6px 0 0;font:600 clamp(22px,2.6vw,30px)/1.05 var(--f-display);color:#fff}
 .tm-aff{display:flex;gap:22px;margin:0}
@@ -232,10 +235,7 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-ys{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
 .tm-ys span{border-left:1px solid var(--line);padding-left:4px;letter-spacing:0}
 /* the Elevator: four league lanes, a dot per game, hollow when the date isn't known */
-.tm-key{display:flex;flex-wrap:wrap;gap:4px 16px;padding:14px 0 2px;font:500 12px/1.2 var(--f-body);color:var(--fog)}
 .tm-ctl{display:flex;align-items:center;gap:8px;letter-spacing:0}
-.tm-key span{display:inline-flex;align-items:center;gap:6px}
-.tm-key i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 #tmPlay{flex:0 0 34px;padding:5px 0;border:0;background:none;color:var(--gold);font:600 12px/1 var(--f-body);cursor:pointer;text-align:left}
 #tmDay{flex:1;min-width:0;height:12px;margin:0;accent-color:var(--gold)}
 #tmDate{flex:0 0 42px;font:10px/1 var(--f-data);color:var(--fog);text-align:right}
@@ -243,7 +243,7 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-mo em{flex:0 0 96px;font-style:normal}
 .tm-mo>div{position:relative;flex:1}
 .tm-mo span{position:absolute;top:0;border-left:1px solid var(--line);padding-left:5px}
-.tm-el{position:relative;height:52px;min-width:0}
+.tm-el{position:relative;min-width:0}
 .tm-el u{position:absolute;left:0;right:0;height:1px;background:var(--line)}
 .tm-el u.lit{background:color-mix(in srgb,var(--c) 34%,transparent)}
 .tm-un{position:absolute;left:4px;top:0}
@@ -290,7 +290,7 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-ufa li b{font-weight:600;color:var(--chalk)}
 .tm-ufa li span{font-size:12px;color:var(--mute);text-align:right}
 .tm-ufa li button{all:unset;cursor:pointer;font:600 11px var(--f-data);color:var(--fog)}.tm-ufa li button:hover{color:var(--gold)}
-@media (prefers-reduced-motion:reduce){.tm-seg{animation:none}}
+@media (prefers-reduced-motion:reduce){.tm-seg{animation:none}.tm-head::after{display:none}}
 @media (max-width:1100px){.tm-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.tm-yrs,.tm-tl li{grid-template-columns:150px minmax(0,1.12fr) minmax(0,1fr);column-gap:14px}.tm-ys span:nth-child(even){visibility:hidden}.tm-seg em{display:none}.tm-adv-g{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:620px){.tm-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.tm-head,.tm-tl,.tm-ufa{padding-left:14px;padding-right:14px}.tm-crew{flex-direction:column}.tm-crew section{flex:none;padding:10px 14px}.tm-crew section+section{border-left:0;border-top:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
   .tm-yrs,.tm-tl li{grid-template-columns:118px minmax(0,1fr);gap:8px 0}.tm-mo,.tm-tl .tm-el{grid-column:1/-1;order:3}.tm-tl .tm-el.off{display:none}.tm-ctl{grid-column:1/-1}.tm-ys{grid-column:2}.tm-seg span{font-size:10px}.tm-nm b,.tm-nm button{font-size:13px}.tm-ufa{grid-template-columns:1fr}}
