@@ -182,33 +182,56 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-t:hover::after,.tm-t.on::after{background-position:-20% 0,0 0}
 .tm-t:hover,.tm-t:focus-visible{transform:skewX(-10deg) translateY(-2px);outline:none;box-shadow:0 14px 24px -10px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.2)}
 .tm-t.on{z-index:3;transform:skewX(-10deg) translateY(-3px) scale(1.07);box-shadow:0 0 0 2px var(--crease),0 0 22px 2px color-mix(in srgb,var(--crease) 50%,transparent),0 18px 30px -12px rgba(0,0,0,.9)}
-/* team defence under the stage: rank strips and a support scatter, in the club's colours */
-.tm-adv{margin-top:26px}
-.tm-adv .sec-h h3{margin:0;font:400 20px/1.1 var(--f-display);letter-spacing:.03em}
-.tm-adv-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:14px}
-.tm-strips{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:14px}
-.tm-strips li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end}
-.tm-sh b{display:block;font-size:13px;font-weight:600;color:var(--chalk)}
-.tm-sh span{font-size:11px;color:var(--mute)}
-.tm-sv{text-align:right}
-.tm-sv strong{display:block;font:400 22px/1 var(--f-display);color:var(--chalk);font-variant-numeric:tabular-nums}
-.tm-sv span{font-size:11px;color:var(--fog)}
-.tm-strips svg{grid-column:1/-1;display:block;width:100%;height:auto}
+/* Team Defense under the stage: one frame in the club's colours, with Rank beads and the support map (Goldy, 2026-12-22) */
+.tm-adv{margin-top:26px;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--p) 35%,var(--line));background:var(--bg)}
+.tm-dh{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap;padding:18px 24px 16px;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--p) 60%,transparent),color-mix(in srgb,var(--p) 12%,transparent) 55%,transparent),linear-gradient(transparent calc(100% - 2px),var(--s) calc(100% - 2px)),#0d1211}
+.tm-dh h3{margin:0;font:600 clamp(20px,2.2vw,25px)/1.1 var(--f-display);color:#fff}
+.tm-dh span{font-size:12px;color:color-mix(in srgb,#fff 65%,transparent)}
+.tm-dh a{color:#fff}
+.tm-adv-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.tm-adv-g section{padding:20px 24px 22px;min-width:0}
+.tm-adv-g section+section{border-left:1px solid var(--line)}
+.tm-adv h4{margin:0;font:600 17px/1.2 var(--f-display);color:var(--chalk)}
+.tm-adv h4+p{margin:5px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
+.tm-adv section:first-child{display:flex;flex-direction:column}
+.tm-strips{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;flex:1}
+.tm-strips li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end;align-content:center;flex:1;padding:14px 0 10px;border-top:1px solid var(--line)}
+.tm-sh b{display:block;font-size:13.5px;font-weight:600;color:var(--chalk)}
+.tm-sh span{font-size:11.5px;color:var(--mute)}
+.tm-sh em{font:500 12px var(--f-data);color:var(--fog)}
+.tm-sv{display:flex;align-items:baseline;gap:7px}
+.tm-sv strong{font:300 38px/.9 var(--f-display);color:color-mix(in srgb,var(--c) 82%,var(--chalk));font-variant-numeric:tabular-nums}
+.tm-sv sup{font-size:.4em;font-weight:500;margin-left:1px;vertical-align:baseline;position:relative;top:-1em}
+.tm-sv span{font-size:11.5px;color:var(--fog)}
+.tm-strips svg{grid-column:1/-1;display:block;width:100%;height:auto;overflow:visible}
 .tm-adv .tl{stroke:var(--line);stroke-width:1}
-.tm-adv .md{stroke:var(--fog);stroke-width:1;stroke-dasharray:3 3}
-.tm-adv circle.o,.tm-adv g.o circle{fill:var(--mute);fill-opacity:.55}
-.tm-adv circle.me,.tm-adv g.me circle{fill:var(--p);stroke:var(--s);stroke-width:2.5;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--crease) 70%,transparent))}
-.tm-sc svg{display:block;width:100%;height:auto;margin-top:8px}
-.tm-sc .fr{fill:none;stroke:var(--line)}
-.tm-sc .q{font:700 9.5px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;fill:var(--fog);opacity:.75}
-.tm-sc .ax{font-size:11px;fill:var(--mute);font-family:var(--f-body)}
-.tm-sc g.o{cursor:pointer}
-.tm-sc g.o text{font:10px var(--f-data);fill:var(--mute);opacity:.7}
-.tm-sc g.o:hover circle{fill:var(--crease);fill-opacity:1}
-.tm-sc g.o:hover text{fill:var(--chalk);opacity:1}
-.tm-sc g.me text{font:700 13px var(--f-data);fill:var(--chalk)}
-.tm-kind{margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--chalk)}
-.tm-kind b{color:var(--crease)}
+.tm-adv .md{stroke:var(--fog);stroke-width:1;stroke-dasharray:3 3;opacity:.6}
+.tm-adv .o{cursor:pointer}
+.tm-strips .o{fill-opacity:.8;transition:fill-opacity .15s}
+.tm-strips .o:hover{fill-opacity:1;stroke:var(--chalk);stroke-width:1.5}
+/* the club's own marker: its colour, a bright ring and an Oracle-style glow */
+.tm-adv .me{pointer-events:none}
+.tm-adv .me .dot{fill:var(--p);stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--p) 60%,#fff))}
+.tm-adv .me .pulse{fill:none;stroke:color-mix(in srgb,var(--p) 45%,#fff);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:tm-pulse 2.6s ease-out infinite}
+@keyframes tm-pulse{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(2.1);opacity:0}}
+.tm-sc svg{display:block;width:100%;height:auto;margin-top:12px}
+.tm-sc .qd{opacity:.5}
+.tm-sc .qd.on{opacity:1}
+.tm-sc .q{font:600 9.5px/1 var(--f-data);letter-spacing:.1em;text-transform:uppercase}
+.tm-sc .ax{font-size:10.5px;fill:var(--mute);font-family:var(--f-body)}
+.tm-sc .rd{fill:none;stroke:color-mix(in srgb,var(--chalk) 45%,transparent);stroke-width:1}
+.tm-sc g.o circle{fill:var(--c);fill-opacity:.85}
+.tm-sc g.o circle.hit{fill:transparent}
+.tm-sc g.o text{font:9.5px var(--f-data);fill:var(--fog)}
+.tm-sc .q,.tm-sc g.o text{paint-order:stroke;stroke:color-mix(in srgb,var(--bg) 80%,transparent);stroke-width:3px;stroke-linejoin:round}
+.tm-sc g.o:hover circle:not(.hit){stroke:var(--chalk);stroke-width:1.5;fill-opacity:1}
+.tm-sc g.o:hover text{fill:var(--chalk)}
+.tm-sc g.me text{font:700 14px var(--f-data);fill:var(--chalk)}
+.tm-kind{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin:14px 0 0;font-size:13.5px;line-height:1.45;color:var(--chalk)}
+.tm-kind b{font:600 17px/1.2 var(--f-display);color:var(--c)}
+:root[data-theme="light"] .tm-adv .me .dot{stroke:#fff;filter:drop-shadow(0 0 3px rgba(0,0,0,.45))}
+:root[data-theme="light"] .tm-adv .me .pulse{stroke:var(--p)}
 #tmSec{--gold:#C9A45C}
 :root[data-theme="light"] #tmSec{--gold:#8a6f37}
 .tm-grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:8px 7px;margin:16px 0 18px;padding:0 4px}
@@ -290,9 +313,9 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-ufa li b{font-weight:600;color:var(--chalk)}
 .tm-ufa li span{font-size:12px;color:var(--mute);text-align:right}
 .tm-ufa li button{all:unset;cursor:pointer;font:600 11px var(--f-data);color:var(--fog)}.tm-ufa li button:hover{color:var(--gold)}
-@media (prefers-reduced-motion:reduce){.tm-seg{animation:none}.tm-head::after{display:none}}
-@media (max-width:1100px){.tm-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.tm-yrs,.tm-tl li{grid-template-columns:150px minmax(0,1.12fr) minmax(0,1fr);column-gap:14px}.tm-ys span:nth-child(even){visibility:hidden}.tm-seg em{display:none}.tm-adv-g{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:620px){.tm-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.tm-head,.tm-tl,.tm-ufa{padding-left:14px;padding-right:14px}.tm-crew{flex-direction:column}.tm-crew section{flex:none;padding:10px 14px}.tm-crew section+section{border-left:0;border-top:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
+@media (prefers-reduced-motion:reduce){.tm-seg{animation:none}.tm-head::after,.tm-adv .me .pulse{display:none}}
+@media (max-width:1100px){.tm-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.tm-yrs,.tm-tl li{grid-template-columns:150px minmax(0,1.12fr) minmax(0,1fr);column-gap:14px}.tm-ys span:nth-child(even){visibility:hidden}.tm-seg em{display:none}.tm-adv-g{grid-template-columns:minmax(0,1fr)}.tm-adv-g section+section{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:620px){.tm-dh,.tm-adv-g section{padding-left:14px;padding-right:14px}.tm-sv strong{font-size:32px}.tm-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.tm-head,.tm-tl,.tm-ufa{padding-left:14px;padding-right:14px}.tm-crew{flex-direction:column}.tm-crew section{flex:none;padding:10px 14px}.tm-crew section+section{border-left:0;border-top:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
   .tm-yrs,.tm-tl li{grid-template-columns:118px minmax(0,1fr);gap:8px 0}.tm-mo,.tm-tl .tm-el{grid-column:1/-1;order:3}.tm-tl .tm-el.off{display:none}.tm-ctl{grid-column:1/-1}.tm-ys{grid-column:2}.tm-seg span{font-size:10px}.tm-nm b,.tm-nm button{font-size:13px}.tm-ufa{grid-template-columns:1fr}}
 
 
@@ -614,12 +637,12 @@ tbody tr:last-child td{border-bottom:0}
     <p class="orh-note" id="orh-note"></p>
   </section>
 
-  <!-- Depth Charts (Goldy, 2026-11-26; layout "B Contract Timeline" 2026-12-22): clubs A to Z, each club's goalies on a contract timeline, its goaltending staff and EBUG, then its 5v5 team defence; nhl-teams-panel.js -->
+  <!-- Depth Charts (Goldy, 2026-11-26; layout "B Contract Timeline" 2026-12-22): clubs A to Z, each club's goalies on a contract timeline, its goaltending staff and EBUG, then its 5v5 Team Defense; nhl-teams-panel.js -->
   <section id="tmSec">
     <div class="sec-h"><h2>Depth Charts</h2></div>
     <div class="tm-grid" id="tmGrid" role="group" aria-label="Clubs"></div>
     <div class="tm-stage" id="tmStage" aria-live="polite"></div>
-    <div class="viz sub-viz tm-adv" id="tmAdv" hidden></div>
+    <div class="tm-adv" id="tmAdv" hidden></div>
   </section>
 
   <section id="gmSec">
