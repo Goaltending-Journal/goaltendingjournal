@@ -1,0 +1,3338 @@
+{
+"goalies": {
+"8473575": {
+"born": "1988-04-27",
+"club": "NYI",
+"last": "NHL|New York Islanders",
+"name": "Semyon Varlamov",
+"nat": "RUS",
+"now": "NYI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|New York Islanders": 14
+}
+},
+"8474593": {
+"born": "1990-01-31",
+"club": "FLA",
+"last": "NHL|Florida Panthers",
+"name": "Jacob Markstrom",
+"nat": "SWE",
+"now": "FLA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Florida Panthers": 23
+}
+},
+"8474596": {
+"born": "1990-08-07",
+"club": "NJD",
+"last": "NHL|New Jersey Devils",
+"name": "Jake Allen",
+"nat": "CAN",
+"now": "NJD",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|New Jersey Devils": 14
+}
+},
+"8475311": {
+"born": "1990-05-05",
+"club": "LAK",
+"last": "NHL|Los Angeles Kings",
+"name": "Darcy Kuemper",
+"nat": "CAN",
+"now": "LAK",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Los Angeles Kings": 21
+}
+},
+"8475660": {
+"born": "1987-07-05",
+"club": "CBJ",
+"last": "NHL|Columbus Blue Jackets",
+"name": "Cam Talbot",
+"nat": "CAN",
+"now": "CBJ",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Columbus Blue Jackets": 20
+}
+},
+"8475683": {
+"born": "1988-09-20",
+"club": "TOR",
+"last": "NHL|Toronto Maple Leafs",
+"name": "Sergei Bobrovsky",
+"nat": "RUS",
+"now": "TOR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Toronto Maple Leafs": 20
+}
+},
+"8475717": {
+"born": "1992-04-15",
+"club": "MIN",
+"last": "",
+"name": "Calvin Pickard",
+"nat": "CAN",
+"now": "MIN",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Iowa Wild": 4,
+"NHL|Minnesota Wild": 3
+}
+},
+"8475809": {
+"born": "1992-08-14",
+"club": "COL",
+"last": "NHL|Colorado Avalanche",
+"name": "Scott Wedgewood",
+"nat": "CAN",
+"now": "COL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Colorado Avalanche": 12
+}
+},
+"8475831": {
+"born": "1991-11-25",
+"club": "SEA",
+"last": "NHL|Seattle Kraken",
+"name": "Philipp Grubauer",
+"nat": "DEU",
+"now": "SEA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Seattle Kraken": 20
+}
+},
+"8475883": {
+"born": "1989-10-02",
+"club": "EDM",
+"last": "",
+"name": "Frederik Andersen",
+"nat": "DNK",
+"now": "EDM",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {}
+},
+"8476316": {
+"born": "1993-03-23",
+"club": "ANA",
+"last": "",
+"name": "Laurent Brossoit",
+"nat": "CAN",
+"now": "ANA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|San Diego Gulls": 13,
+"NHL|Anaheim Ducks": 8
+}
+},
+"8476341": {
+"born": "1992-11-27",
+"club": "LAK",
+"last": "NHL|Los Angeles Kings",
+"name": "Anton Forsberg",
+"nat": "SWE",
+"now": "LAK",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Los Angeles Kings": 15
+}
+},
+"8476412": {
+"born": "1993-07-11",
+"club": "STL",
+"last": "NHL|St. Louis Blues",
+"name": "Jordan Binnington",
+"nat": "CAN",
+"now": "STL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|St. Louis Blues": 12
+}
+},
+"8476434": {
+"born": "1993-07-14",
+"club": "DET",
+"last": "NHL|Detroit Red Wings",
+"name": "John Gibson",
+"nat": "USA",
+"now": "DET",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Detroit Red Wings": 19
+}
+},
+"8476883": {
+"born": "1994-07-25",
+"club": "TBL",
+"last": "NHL|Tampa Bay Lightning",
+"name": "Andrei Vasilevskiy",
+"nat": "RUS",
+"now": "TBL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Tampa Bay Lightning": 26
+}
+},
+"8476914": {
+"born": "1994-04-28",
+"club": "NYR",
+"last": "",
+"name": "Joonas Korpisalo",
+"nat": "FIN",
+"now": "NYR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Hartford Wolf Pack": 1,
+"NHL|New York Rangers": 12
+}
+},
+"8476932": {
+"born": "1994-01-20",
+"club": "TOR",
+"last": "NHL|Toronto Maple Leafs",
+"name": "Anthony Stolarz",
+"nat": "USA",
+"now": "TOR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Toronto Maple Leafs": 19
+}
+},
+"8476945": {
+"born": "1993-05-19",
+"club": "NJD",
+"last": "NHL|New Jersey Devils",
+"name": "Connor Hellebuyck",
+"nat": "USA",
+"now": "NJD",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|New Jersey Devils": 21
+}
+},
+"8476999": {
+"born": "1993-07-31",
+"club": "OTT",
+"last": "NHL|Ottawa Senators",
+"name": "Linus Ullmark",
+"nat": "SWE",
+"now": "OTT",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Ottawa Senators": 23
+}
+},
+"8477035": {
+"born": "1994-06-19",
+"club": "EDM",
+"last": "",
+"name": "Matt Tomkins",
+"nat": "CAN",
+"now": "EDM",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Bakersfield Condors": 12,
+"NHL|Edmonton Oilers": 2
+}
+},
+"8477361": {
+"born": "1994-10-19",
+"club": "",
+"last": "AHL|Hershey Bears",
+"name": "Cal Petersen",
+"nat": "USA",
+"now": "",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Hershey Bears": 10
+}
+},
+"8477424": {
+"born": "1995-04-19",
+"club": "NSH",
+"last": "NHL|Nashville Predators",
+"name": "Juuse Saros",
+"nat": "FIN",
+"now": "NSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Nashville Predators": 28
+}
+},
+"8477465": {
+"born": "1995-04-29",
+"club": "EDM",
+"last": "NHL|Edmonton Oilers",
+"name": "Tristan Jarry",
+"nat": "CAN",
+"now": "EDM",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Edmonton Oilers": 14
+}
+},
+"8477480": {
+"born": "1995-07-06",
+"club": "SJS",
+"last": "AHL|San Jose Barracuda",
+"name": "Eric Comrie",
+"nat": "CAN",
+"now": "SJS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|San Jose Barracuda": 17
+}
+},
+"8477484": {
+"born": "1995-06-08",
+"club": "CHI",
+"last": "",
+"name": "Spencer Martin",
+"nat": "CAN",
+"now": "CHI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Hartford Wolf Pack": 4,
+"NHL|New York Rangers": 1
+}
+},
+"8477831": {
+"born": "1992-01-18",
+"club": "CBJ",
+"last": "AHL|Cleveland Monsters",
+"name": "Pheonix Copley",
+"nat": "USA",
+"now": "CBJ",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Cleveland Monsters": 14
+}
+},
+"8477967": {
+"born": "1995-12-08",
+"club": "VAN",
+"last": "",
+"name": "Thatcher Demko",
+"nat": "USA",
+"now": "VAN",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {}
+},
+"8477968": {
+"born": "1996-01-07",
+"club": "SJS",
+"last": "NHL|San Jose Sharks",
+"name": "Alex Nedeljkovic",
+"nat": "USA",
+"now": "SJS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|San Jose Sharks": 16
+}
+},
+"8477970": {
+"born": "1996-01-09",
+"club": "NYI",
+"last": "AHL|Hamilton Hammers",
+"name": "Vitek Vanecek",
+"nat": "CZE",
+"now": "NYI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Hamilton Hammers": 15
+}
+},
+"8477990": {
+"born": "1996-03-29",
+"club": "DAL",
+"last": "AHL|Texas Stars",
+"name": "Brandon Halverson",
+"nat": "USA",
+"now": "DAL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Texas Stars": 19
+}
+},
+"8478009": {
+"born": "1995-08-04",
+"club": "NYI",
+"last": "NHL|New York Islanders",
+"name": "Ilya Sorokin",
+"nat": "RUS",
+"now": "NYI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|New York Islanders": 26
+}
+},
+"8478024": {
+"born": "1995-02-06",
+"club": "ANA",
+"last": "NHL|Anaheim Ducks",
+"name": "Ville Husso",
+"nat": "FIN",
+"now": "ANA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Anaheim Ducks": 16
+}
+},
+"8478039": {
+"born": "1996-08-16",
+"club": "MTL",
+"last": "AHL|Laval Rocket",
+"name": "Kaapo Kahkonen",
+"nat": "FIN",
+"now": "MTL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Laval Rocket": 17
+}
+},
+"8478048": {
+"born": "1995-12-30",
+"club": "NYR",
+"last": "NHL|New York Rangers",
+"name": "Igor Shesterkin",
+"nat": "RUS",
+"now": "NYR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|New York Rangers": 5
+}
+},
+"8478406": {
+"born": "1996-12-09",
+"club": "COL",
+"last": "NHL|Colorado Avalanche",
+"name": "Mackenzie Blackwood",
+"nat": "CAN",
+"now": "COL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Colorado Avalanche": 20
+}
+},
+"8478435": {
+"born": "1997-08-20",
+"club": "PHI",
+"last": "NHL|Philadelphia Flyers",
+"name": "Dan Vladar",
+"nat": "CZE",
+"now": "PHI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Philadelphia Flyers": 15
+}
+},
+"8478470": {
+"born": "1996-10-30",
+"club": "DET",
+"last": "AHL|Grand Rapids Griffins",
+"name": "Samuel Montembeault",
+"nat": "CAN",
+"now": "DET",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Grand Rapids Griffins": 2
+}
+},
+"8478492": {
+"born": "1997-02-22",
+"club": "SJS",
+"last": "AHL|San Jose Barracuda",
+"name": "Ilya Samsonov",
+"nat": "RUS",
+"now": "SJS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|San Jose Barracuda": 11
+}
+},
+"8478499": {
+"born": "1996-05-11",
+"club": "VGK",
+"last": "NHL|Vegas Golden Knights",
+"name": "Adin Hill",
+"nat": "CAN",
+"now": "VGK",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Vegas Golden Knights": 19
+}
+},
+"8478872": {
+"born": "1996-05-25",
+"club": "UTA",
+"last": "NHL|Utah Mammoth",
+"name": "Karel Vejmelka",
+"nat": "CZE",
+"now": "UTA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Utah Mammoth": 27
+}
+},
+"8478916": {
+"born": "1996-08-19",
+"club": "SEA",
+"last": "NHL|Seattle Kraken",
+"name": "Joey Daccord",
+"nat": "USA",
+"now": "SEA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Seattle Kraken": 19
+}
+},
+"8479193": {
+"born": "1991-08-13",
+"club": "DAL",
+"last": "NHL|Dallas Stars",
+"name": "Casey DeSmith",
+"nat": "USA",
+"now": "DAL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Dallas Stars": 10
+}
+},
+"8479292": {
+"born": "1993-12-18",
+"club": "WSH",
+"last": "NHL|Washington Capitals",
+"name": "Charlie Lindgren",
+"nat": "USA",
+"now": "WSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Washington Capitals": 8
+}
+},
+"8479312": {
+"born": "1992-12-09",
+"club": "BUF",
+"last": "NHL|Buffalo Sabres",
+"name": "Alex Lyon",
+"nat": "USA",
+"now": "BUF",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Buffalo Sabres": 5
+}
+},
+"8479313": {
+"born": "1997-12-30",
+"club": "CAR",
+"last": "AHL|Chicago Wolves",
+"name": "Zach Sawchenko",
+"nat": "CAN",
+"now": "CAR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Chicago Wolves": 13
+}
+},
+"8479361": {
+"born": "1998-07-12",
+"club": "PHI",
+"last": "NHL|Philadelphia Flyers",
+"name": "Joseph Woll",
+"nat": "USA",
+"now": "PHI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Philadelphia Flyers": 23
+}
+},
+"8479394": {
+"born": "1998-08-13",
+"club": "VGK",
+"last": "NHL|Vegas Golden Knights",
+"name": "Carter Hart",
+"nat": "CAN",
+"now": "VGK",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Vegas Golden Knights": 20
+}
+},
+"8479406": {
+"born": "1998-06-07",
+"club": "MIN",
+"last": "",
+"name": "Filip Gustavsson",
+"nat": "SWE",
+"now": "MIN",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Iowa Wild": 1,
+"NHL|Minnesota Wild": 6
+}
+},
+"8479496": {
+"born": "1992-08-19",
+"club": "NJD",
+"last": "AHL|Utica Comets",
+"name": "David Rittich",
+"nat": "CZE",
+"now": "NJD",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Utica Comets": 16
+}
+},
+"8479549": {
+"born": "1997-09-20",
+"club": "NSH",
+"last": "",
+"name": "Konstantin Volkov",
+"nat": "RUS",
+"now": "NSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {}
+},
+"8479973": {
+"born": "1998-11-01",
+"club": "WPG",
+"last": "NHL|Winnipeg Jets",
+"name": "Stuart Skinner",
+"nat": "CAN",
+"now": "WPG",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Winnipeg Jets": 26
+}
+},
+"8479975": {
+"born": "1999-02-09",
+"club": "",
+"last": "ECHL|Reading Royals",
+"name": "Keith Petruzzelli",
+"nat": "USA",
+"now": "",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Reading Royals": 10
+}
+},
+"8479979": {
+"born": "1998-12-18",
+"club": "DAL",
+"last": "NHL|Dallas Stars",
+"name": "Jake Oettinger",
+"nat": "USA",
+"now": "DAL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Dallas Stars": 28
+}
+},
+"8480022": {
+"born": "1999-06-09",
+"club": "BOS",
+"last": "NHL|Boston Bruins",
+"name": "Michael DiPietro",
+"nat": "CAN",
+"now": "BOS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Boston Bruins": 12
+}
+},
+"8480045": {
+"born": "1999-03-09",
+"club": "BUF",
+"last": "NHL|Buffalo Sabres",
+"name": "Ukko-Pekka Luukkonen",
+"nat": "FIN",
+"now": "BUF",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Buffalo Sabres": 21
+}
+},
+"8480051": {
+"born": "1999-08-11",
+"club": "CAR",
+"last": "AHL|Chicago Wolves",
+"name": "Cayden Primeau",
+"nat": "USA",
+"now": "CAR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Chicago Wolves": 15
+}
+},
+"8480191": {
+"born": "1999-06-03",
+"club": "BUF",
+"last": "AHL|Rochester Americans",
+"name": "Matt Villalta",
+"nat": "CAN",
+"now": "BUF",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Rochester Americans": 23
+}
+},
+"8480193": {
+"born": "1999-03-27",
+"club": "DET",
+"last": "NHL|Detroit Red Wings",
+"name": "Daniil Tarasov",
+"nat": "RUS",
+"now": "DET",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Detroit Red Wings": 16
+}
+},
+"8480238": {
+"born": "1999-02-24",
+"club": "BOS",
+"last": "AHL|Providence Bruins",
+"name": "Jiri Patera",
+"nat": "CZE",
+"now": "BOS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Providence Bruins": 16
+}
+},
+"8480280": {
+"born": "1998-11-24",
+"club": "BOS",
+"last": "NHL|Boston Bruins",
+"name": "Jeremy Swayman",
+"nat": "USA",
+"now": "BOS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Boston Bruins": 27
+}
+},
+"8480313": {
+"born": "1997-02-25",
+"club": "WSH",
+"last": "NHL|Washington Capitals",
+"name": "Logan Thompson",
+"nat": "CAN",
+"now": "WSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Washington Capitals": 27
+}
+},
+"8480356": {
+"born": "1999-03-08",
+"club": "SJS",
+"last": "",
+"name": "Kyle Keyser",
+"nat": "USA",
+"now": "SJS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {}
+},
+"8480843": {
+"born": "2000-06-22",
+"club": "ANA",
+"last": "NHL|Anaheim Ducks",
+"name": "Lukas Dostal",
+"nat": "CZE",
+"now": "ANA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Anaheim Ducks": 19
+}
+},
+"8480867": {
+"born": "2000-08-22",
+"club": "",
+"last": "AHL|Laval Rocket",
+"name": "Kevin Mandolese",
+"nat": "CAN",
+"now": "",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Laval Rocket": 13
+}
+},
+"8480885": {
+"born": "2000-07-06",
+"club": "TBL",
+"last": "AHL|Syracuse Crunch",
+"name": "Olivier Rodrigue",
+"nat": "CAN",
+"now": "TBL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Syracuse Crunch": 15
+}
+},
+"8480947": {
+"born": "1995-04-28",
+"club": "VAN",
+"last": "NHL|Vancouver Canucks",
+"name": "Kevin Lankinen",
+"nat": "FIN",
+"now": "VAN",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Vancouver Canucks": 15
+}
+},
+"8480981": {
+"born": "2000-07-30",
+"club": "STL",
+"last": "NHL|St. Louis Blues",
+"name": "Joel Hofer",
+"nat": "CAN",
+"now": "STL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|St. Louis Blues": 28
+}
+},
+"8481007": {
+"born": "1999-07-27",
+"club": "COL",
+"last": "",
+"name": "Shamil Shmakov",
+"nat": "RUS",
+"now": "COL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {}
+},
+"8481020": {
+"born": "2000-03-11",
+"club": "NSH",
+"last": "NHL|Nashville Predators",
+"name": "Justus Annunen",
+"nat": "FIN",
+"now": "NSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Nashville Predators": 11
+}
+},
+"8481033": {
+"born": "2000-05-12",
+"club": "FLA",
+"last": "NHL|Florida Panthers",
+"name": "Akira Schmid",
+"nat": "CHE",
+"now": "FLA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Florida Panthers": 14
+}
+},
+"8481035": {
+"born": "1999-10-20",
+"club": "OTT",
+"last": "NHL|Ottawa Senators",
+"name": "Samuel Ersson",
+"nat": "SWE",
+"now": "OTT",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Ottawa Senators": 14
+}
+},
+"8481064": {
+"born": "1999-06-25",
+"club": "WSH",
+"last": "AHL|Hershey Bears",
+"name": "Mitchell Gibson",
+"nat": "USA",
+"now": "WSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Hershey Bears": 8
+}
+},
+"8481519": {
+"born": "2001-04-19",
+"club": "CHI",
+"last": "NHL|Chicago Blackhawks",
+"name": "Spencer Knight",
+"nat": "USA",
+"now": "CHI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Chicago Blackhawks": 26
+}
+},
+"8481520": {
+"born": "2000-09-21",
+"club": "",
+"last": "ECHL|New Mexico Goatheads",
+"name": "Isaiah Saville",
+"nat": "USA",
+"now": "",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|New Mexico Goatheads": 9
+}
+},
+"8481526": {
+"born": "2001-02-15",
+"club": "PIT",
+"last": "AHL|Wilkes-Barre/Scranton Penguins",
+"name": "Taylor Gauthier",
+"nat": "CAN",
+"now": "PIT",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Wilkes-Barre/Scranton Penguins": 15
+}
+},
+"8481529": {
+"born": "2001-02-05",
+"club": "COL",
+"last": "AHL|Colorado Eagles",
+"name": "Trent Miner",
+"nat": "CAN",
+"now": "COL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Colorado Eagles": 9
+}
+},
+"8481544": {
+"born": "2000-12-13",
+"club": "TBL",
+"last": "",
+"name": "Mads Sogaard",
+"nat": "DNK",
+"now": "TBL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Syracuse Crunch": 16,
+"NHL|Tampa Bay Lightning": 1
+}
+},
+"8481551": {
+"born": "2000-10-05",
+"club": "BUF",
+"last": "NHL|Buffalo Sabres",
+"name": "Colten Ellis",
+"nat": "CAN",
+"now": "BUF",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Buffalo Sabres": 14
+}
+},
+"8481597": {
+"born": "2001-06-04",
+"club": "TBL",
+"last": "Liiga|HIFK",
+"name": "Hugo Alnefelt",
+"nat": "SWE",
+"now": "TBL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"Liiga|HIFK": 20
+}
+},
+"8481611": {
+"born": "1999-06-25",
+"club": "CAR",
+"last": "NHL|Carolina Hurricanes",
+"name": "Pyotr Kochetkov",
+"nat": "RUS",
+"now": "CAR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Carolina Hurricanes": 21
+}
+},
+"8481668": {
+"born": "2001-03-22",
+"club": "PIT",
+"last": "NHL|Pittsburgh Penguins",
+"name": "Arturs Silovs",
+"nat": "LVA",
+"now": "PIT",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Pittsburgh Penguins": 21
+}
+},
+"8481671": {
+"born": "2000-07-04",
+"club": "",
+"last": "ECHL|Florida Everblades",
+"name": "Roddy Ross",
+"nat": "CAN",
+"now": "",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Florida Everblades": 2
+}
+},
+"8481692": {
+"born": "2001-04-16",
+"club": "CGY",
+"last": "NHL|Calgary Flames",
+"name": "Dustin Wolf",
+"nat": "USA",
+"now": "CGY",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Calgary Flames": 23
+}
+},
+"8481707": {
+"born": "2000-09-03",
+"club": "PHI",
+"last": "AHL|Ontario Reign",
+"name": "Erik Portillo",
+"nat": "SWE",
+"now": "PHI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Ontario Reign": 8
+}
+},
+"8481749": {
+"born": "2001-09-04",
+"club": "NSH",
+"last": "ECHL|Atlanta Gladiators",
+"name": "Ethan Haider",
+"nat": "USA",
+"now": "NSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Atlanta Gladiators": 17
+}
+},
+"8481757": {
+"born": "2001-06-05",
+"club": "DET",
+"last": "ECHL|Toledo Walleye",
+"name": "Carter Gylander",
+"nat": "CAN",
+"now": "DET",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Toledo Walleye": 11
+}
+},
+"8482076": {
+"born": "2000-12-22",
+"club": "WPG",
+"last": "",
+"name": "Nico Daws",
+"nat": "DEU",
+"now": "WPG",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|New Jersey Devils": 4,
+"NHL|Winnipeg Jets": 12
+}
+},
+"8482085": {
+"born": "2001-05-29",
+"club": "TOR",
+"last": "AHL|Toronto Marlies",
+"name": "Samuel Hlavaj",
+"nat": "SVK",
+"now": "TOR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Toronto Marlies": 14
+}
+},
+"8482123": {
+"born": "2002-07-19",
+"club": "CHI",
+"last": "",
+"name": "Drew Commesso",
+"nat": "USA",
+"now": "CHI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Rockford IceHogs": 7,
+"NHL|Chicago Blackhawks": 8
+}
+},
+"8482137": {
+"born": "2002-06-16",
+"club": "SJS",
+"last": "NHL|San Jose Sharks",
+"name": "Yaroslav Askarov",
+"nat": "RUS",
+"now": "SJS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|San Jose Sharks": 27
+}
+},
+"8482188": {
+"born": "2002-05-28",
+"club": "",
+"last": "",
+"name": "Garin Bjorklund",
+"nat": "CAN",
+"now": "",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Hershey Bears": 1,
+"ECHL|South Carolina Stingrays": 10
+}
+},
+"8482193": {
+"born": "2002-06-07",
+"club": "NYR",
+"last": "NHL|New York Rangers",
+"name": "Dylan Garand",
+"nat": "CAN",
+"now": "NYR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|New York Rangers": 23
+}
+},
+"8482205": {
+"born": "2002-02-26",
+"club": "STL",
+"last": "AHL|Springfield Thunderbirds",
+"name": "Will Cranley",
+"nat": "CAN",
+"now": "STL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Springfield Thunderbirds": 14
+}
+},
+"8482221": {
+"born": "2001-12-27",
+"club": "EDM",
+"last": "NHL|Edmonton Oilers",
+"name": "Devon Levi",
+"nat": "CAN",
+"now": "EDM",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Edmonton Oilers": 23
+}
+},
+"8482411": {
+"born": "1995-11-07",
+"club": "",
+"last": "KHL|Barys Astana",
+"name": "Hunter Shepard",
+"nat": "USA",
+"now": "",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"KHL|Barys Astana": 13
+}
+},
+"8482445": {
+"born": "1997-05-25",
+"club": "CGY",
+"last": "NHL|Calgary Flames",
+"name": "Devin Cooley",
+"nat": "USA",
+"now": "CGY",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Calgary Flames": 17
+}
+},
+"8482446": {
+"born": "2002-01-10",
+"club": "PIT",
+"last": "AHL|Wilkes-Barre/Scranton Penguins",
+"name": "Joel Blomqvist",
+"nat": "FIN",
+"now": "PIT",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Wilkes-Barre/Scranton Penguins": 14
+}
+},
+"8482447": {
+"born": "2002-08-13",
+"club": "VAN",
+"last": "NHL|Vancouver Canucks",
+"name": "Leevi Meriläinen",
+"nat": "FIN",
+"now": "VAN",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Vancouver Canucks": 27
+}
+},
+"8482465": {
+"born": "2001-10-06",
+"club": "WSH",
+"last": "AHL|Texas Stars",
+"name": "Rémi Poirier",
+"nat": "CAN",
+"now": "WSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Texas Stars": 3
+}
+},
+"8482472": {
+"born": "2000-09-28",
+"club": "NYI",
+"last": "ECHL|Trenton Ironhawks",
+"name": "Henrik Tikkanen",
+"nat": "FIN",
+"now": "NYI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Trenton Ironhawks": 12
+}
+},
+"8482487": {
+"born": "2001-05-27",
+"club": "MTL",
+"last": "NHL|Montréal Canadiens",
+"name": "Jakub Dobes",
+"nat": "CZE",
+"now": "MTL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Montréal Canadiens": 15
+}
+},
+"8482513": {
+"born": "2001-02-23",
+"club": "CGY",
+"last": "",
+"name": "Daniil Chechelev",
+"nat": "RUS",
+"now": "CGY",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {}
+},
+"8482515": {
+"born": "2001-10-31",
+"club": "TOR",
+"last": "AHL|Toronto Marlies",
+"name": "Artur Akhtyamov",
+"nat": "RUS",
+"now": "TOR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Toronto Marlies": 15
+}
+},
+"8482657": {
+"born": "2002-11-21",
+"club": "UTA",
+"last": "NHL|Utah Mammoth",
+"name": "Sebastian Cossa",
+"nat": "CAN",
+"now": "UTA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Utah Mammoth": 15
+}
+},
+"8482661": {
+"born": "2002-11-14",
+"club": "MIN",
+"last": "NHL|Minnesota Wild",
+"name": "Jesper Wallstedt",
+"nat": "SWE",
+"now": "MIN",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Minnesota Wild": 32
+}
+},
+"8482761": {
+"born": "2003-05-20",
+"club": "VGK",
+"last": "AHL|Henderson Silver Knights",
+"name": "Carl Lindbom",
+"nat": "SWE",
+"now": "VGK",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Henderson Silver Knights": 15
+}
+},
+"8482783": {
+"born": "2002-01-04",
+"club": "PHI",
+"last": "",
+"name": "Aleksei Kolosov",
+"nat": "BLR",
+"now": "PHI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Lehigh Valley Phantoms": 15,
+"NHL|Philadelphia Flyers": 1
+}
+},
+"8482821": {
+"born": "1999-08-19",
+"club": "NYR",
+"last": "",
+"name": "Arvid Soderblom",
+"nat": "SWE",
+"now": "NYR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Rockford IceHogs": 2,
+"NHL|Chicago Blackhawks": 5
+}
+},
+"8482867": {
+"born": "2002-04-11",
+"club": "NJD",
+"last": "AHL|Utica Comets",
+"name": "Jakub Malek",
+"nat": "CZE",
+"now": "NJD",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Utica Comets": 11
+}
+},
+"8482869": {
+"born": "2002-10-16",
+"club": "",
+"last": "AHL|Rochester Americans",
+"name": "Talyn Boyko",
+"nat": "CAN",
+"now": "",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Rochester Americans": 7
+}
+},
+"8482870": {
+"born": "2002-05-28",
+"club": "",
+"last": "ECHL|Wheeling Nailers",
+"name": "Philip Svedeback",
+"nat": "SWE",
+"now": "BOS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Wheeling Nailers": 8
+}
+},
+"8482875": {
+"born": "2003-02-26",
+"club": "VAN",
+"last": "ECHL|Kalamazoo Wings",
+"name": "Aku Koskenvuo",
+"nat": "FIN",
+"now": "VAN",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Kalamazoo Wings": 12
+}
+},
+"8482884": {
+"born": "2003-02-26",
+"club": "SEA",
+"last": "KHL|Salavat Yulaev Ufa",
+"name": "Semyon Vyazovoi",
+"nat": "RUS",
+"now": "SEA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"KHL|Salavat Yulaev Ufa": 32
+}
+},
+"8482914": {
+"born": "2003-08-22",
+"club": "FLA",
+"last": "AHL|Charlotte Checkers",
+"name": "Kirill Gerasimyuk",
+"nat": "RUS",
+"now": "FLA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Charlotte Checkers": 15
+}
+},
+"8482949": {
+"born": "2002-12-16",
+"club": "CGY",
+"last": "",
+"name": "Arsenii Sergeev",
+"nat": "RUS",
+"now": "CGY",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Calgary Wranglers": 8,
+"NHL|Calgary Flames": 1
+}
+},
+"8482982": {
+"born": "2001-03-30",
+"club": "CBJ",
+"last": "NHL|Columbus Blue Jackets",
+"name": "Jet Greaves",
+"nat": "CAN",
+"now": "CBJ",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Columbus Blue Jackets": 19
+}
+},
+"8483083": {
+"born": "2002-01-12",
+"club": "EDM",
+"last": "AHL|Bakersfield Condors",
+"name": "Connor Ungar",
+"nat": "CAN",
+"now": "EDM",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Bakersfield Condors": 4
+}
+},
+"8483099": {
+"born": "2003-06-28",
+"club": "",
+"last": "ECHL|Idaho Steelheads",
+"name": "Anson Thornton",
+"nat": "CAN",
+"now": "",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Idaho Steelheads": 6
+}
+},
+"8483114": {
+"born": "2003-04-14",
+"club": "WPG",
+"last": "AHL|Manitoba Moose",
+"name": "Thomas Milic",
+"nat": "CAN",
+"now": "WPG",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Manitoba Moose": 15
+}
+},
+"8483426": {
+"born": "2003-09-27",
+"club": "",
+"last": "ECHL|Greensboro Gargoyles",
+"name": "Tyler Brennan",
+"nat": "CAN",
+"now": "",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Greensboro Gargoyles": 2
+}
+},
+"8483475": {
+"born": "2004-01-25",
+"club": "BUF",
+"last": "ECHL|Idaho Steelheads",
+"name": "Topias Leinonen",
+"nat": "FIN",
+"now": "BUF",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Idaho Steelheads": 6
+}
+},
+"8483523": {
+"born": "2003-06-13",
+"club": "VGK",
+"last": "AHL|Henderson Silver Knights",
+"name": "Cameron Whitehead",
+"nat": "CAN",
+"now": "VGK",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Henderson Silver Knights": 12
+}
+},
+"8483530": {
+"born": "1999-04-27",
+"club": "UTA",
+"last": "AHL|Tucson Roadrunners",
+"name": "Jaxson Stauber",
+"nat": "USA",
+"now": "UTA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Tucson Roadrunners": 15
+}
+},
+"8483532": {
+"born": "1999-03-03",
+"club": "WSH",
+"last": "",
+"name": "Clay Stevenson",
+"nat": "CAN",
+"now": "WSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Hershey Bears": 3,
+"NHL|Washington Capitals": 1,
+"NHL|Winnipeg Jets": 5
+}
+},
+"8483548": {
+"born": "1998-06-25",
+"club": "CAR",
+"last": "NHL|Carolina Hurricanes",
+"name": "Brandon Bussi",
+"nat": "USA",
+"now": "CAR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Carolina Hurricanes": 15
+}
+},
+"8483575": {
+"born": "1998-02-02",
+"club": "NSH",
+"last": "",
+"name": "Matt Murray",
+"nat": "CAN",
+"now": "NSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Milwaukee Admirals": 19,
+"NHL|Nashville Predators": 1
+}
+},
+"8483659": {
+"born": "2001-09-12",
+"club": "WPG",
+"last": "ECHL|Bloomington Bison",
+"name": "Isaac Poulter",
+"nat": "CAN",
+"now": "WPG",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Bloomington Bison": 16
+}
+},
+"8483668": {
+"born": "2004-03-14",
+"club": "SEA",
+"last": "",
+"name": "Nikke Kokko",
+"nat": "FIN",
+"now": "SEA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Coachella Valley Firebirds": 15,
+"NHL|Seattle Kraken": 4
+}
+},
+"8483703": {
+"born": "2004-04-01",
+"club": "PIT",
+"last": "NHL|Pittsburgh Penguins",
+"name": "Sergei Murashov",
+"nat": "RUS",
+"now": "PIT",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Pittsburgh Penguins": 16
+}
+},
+"8483710": {
+"born": "2001-08-19",
+"club": "TBL",
+"last": "NHL|Tampa Bay Lightning",
+"name": "Dennis Hildeby",
+"nat": "SWE",
+"now": "TBL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NHL|Tampa Bay Lightning": 11
+}
+},
+"8483711": {
+"born": "2004-03-04",
+"club": "WPG",
+"last": "AHL|Manitoba Moose",
+"name": "Domenic DiVincentiis",
+"nat": "CAN",
+"now": "WPG",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Manitoba Moose": 19
+}
+},
+"8483736": {
+"born": "2004-07-01",
+"club": "FLA",
+"last": "",
+"name": "Tyler Muszelik",
+"nat": "USA",
+"now": "FLA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Charlotte Checkers": 4,
+"ECHL|Savannah Ghost Pirates": 13
+}
+},
+"8483738": {
+"born": "2004-04-03",
+"club": "CBJ",
+"last": "KHL|SKA St. Petersburg",
+"name": "Sergei Ivanov",
+"nat": "RUS",
+"now": "CBJ",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"KHL|SKA St. Petersburg": 17
+}
+},
+"8483746": {
+"born": "2002-05-29",
+"club": "ANA",
+"last": "KHL|Shanghai Dragons",
+"name": "Vyacheslav Buteyets",
+"nat": "RUS",
+"now": "ANA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"KHL|Shanghai Dragons": 3
+}
+},
+"8483751": {
+"born": "2004-09-11",
+"club": "VAN",
+"last": "AHL|Abbotsford Canucks",
+"name": "Ty Young",
+"nat": "CAN",
+"now": "VAN",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Abbotsford Canucks": 10
+}
+},
+"8483754": {
+"born": "2004-05-21",
+"club": "CAR",
+"last": "Czechia2|HC Dynamo Pardubice B",
+"name": "Jakub Vondras",
+"nat": "CZE",
+"now": "",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"Czechia2|HC Dynamo Pardubice B": 15
+}
+},
+"8483758": {
+"born": "2004-06-13",
+"club": "DAL",
+"last": "",
+"name": "Maxim Mayorov",
+"nat": "RUS",
+"now": "DAL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {}
+},
+"8483762": {
+"born": "2004-09-02",
+"club": "OTT",
+"last": "AHL|Belleville Senators",
+"name": "Kevin Reidler",
+"nat": "SWE",
+"now": "OTT",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Belleville Senators": 5
+}
+},
+"8483765": {
+"born": "2003-12-07",
+"club": "MTL",
+"last": "NCAA|Dartmouth College",
+"name": "Emmett Croteau",
+"nat": "CAN",
+"now": "MTL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Dartmouth College": 12
+}
+},
+"8483767": {
+"born": "2002-04-26",
+"club": "TBL",
+"last": "Czechia|HC Plzeň",
+"name": "Nick Malik",
+"nat": "USA",
+"now": "",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"Czechia|HC Plzeň": 22
+}
+},
+"8483769": {
+"born": "2003-12-15",
+"club": "EDM",
+"last": "ECHL|Fort Wayne Komets",
+"name": "Samuel Jonsson",
+"nat": "SWE",
+"now": "EDM",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Fort Wayne Komets": 1
+}
+},
+"8483869": {
+"born": "2004-02-14",
+"club": "CBJ",
+"last": "ECHL|Wheeling Nailers",
+"name": "Nolan Lalonde",
+"nat": "CAN",
+"now": "CBJ",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Wheeling Nailers": 13
+}
+},
+"8483898": {
+"born": "2003-04-30",
+"club": "ANA",
+"last": "ECHL|Tulsa Oilers",
+"name": "Tomas Suchanek",
+"nat": "CZE",
+"now": "ANA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Tulsa Oilers": 7
+}
+},
+"8483918": {
+"born": "2004-03-31",
+"club": "MIN",
+"last": "AHL|Iowa Wild",
+"name": "Riley Mercer",
+"nat": "CAN",
+"now": "MIN",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Iowa Wild": 12
+}
+},
+"8484141": {
+"born": "2005-02-23",
+"club": "DET",
+"last": "AHL|Grand Rapids Griffins",
+"name": "Trey Augustine",
+"nat": "USA",
+"now": "DET",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Grand Rapids Griffins": 17
+}
+},
+"8484147": {
+"born": "2005-06-30",
+"club": "PHI",
+"last": "AHL|Lehigh Valley Phantoms",
+"name": "Carson Bjarnason",
+"nat": "CAN",
+"now": "PHI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Lehigh Valley Phantoms": 8
+}
+},
+"8484170": {
+"born": "2004-11-24",
+"club": "MTL",
+"last": "",
+"name": "Jacob Fowler",
+"nat": "USA",
+"now": "MTL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Laval Rocket": 2,
+"NHL|Montréal Canadiens": 23
+}
+},
+"8484171": {
+"born": "2004-05-06",
+"club": "CHI",
+"last": "ECHL|Indy Fuel",
+"name": "Adam Gajan",
+"nat": "SVK",
+"now": "CHI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Indy Fuel": 14
+}
+},
+"8484181": {
+"born": "2005-01-20",
+"club": "UTA",
+"last": "AHL|Tucson Roadrunners",
+"name": "Michael Hrabal",
+"nat": "CZE",
+"now": "UTA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Tucson Roadrunners": 15
+}
+},
+"8484199": {
+"born": "2005-05-19",
+"club": "UTA",
+"last": "NCAA|Univ. of St. Thomas",
+"name": "Carsen Musser",
+"nat": "USA",
+"now": "UTA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Univ. of St. Thomas": 4
+}
+},
+"8484218": {
+"born": "2005-03-09",
+"club": "BUF",
+"last": "ECHL|Orlando Solar Bears",
+"name": "Scott Ratzlaff",
+"nat": "CAN",
+"now": "BUF",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Orlando Solar Bears": 15
+}
+},
+"8484268": {
+"born": "2000-04-06",
+"club": "VAN",
+"last": "",
+"name": "Nikita Tolopilo",
+"nat": "BLR",
+"now": "VAN",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Abbotsford Canucks": 20,
+"NHL|Vancouver Canucks": 2
+}
+},
+"8484293": {
+"born": "2000-03-04",
+"club": "",
+"last": "ECHL|Reading Royals",
+"name": "Yaniv Perets",
+"nat": "CAN",
+"now": "",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Reading Royals": 6
+}
+},
+"8484312": {
+"born": "1999-12-15",
+"club": "STL",
+"last": "AHL|Springfield Thunderbirds",
+"name": "Georgii Romanov",
+"nat": "RUS",
+"now": "STL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Springfield Thunderbirds": 15
+}
+},
+"8484391": {
+"born": "2005-01-13",
+"club": "ANA",
+"last": "AHL|San Diego Gulls",
+"name": "Damian Clara",
+"nat": "ITA",
+"now": "ANA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|San Diego Gulls": 14
+}
+},
+"8484398": {
+"born": "2005-08-23",
+"club": "PHI",
+"last": "KHL|Metallurg Magnitogorsk",
+"name": "Egor Zavragin",
+"nat": "RUS",
+"now": "PHI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"KHL|Metallurg Magnitogorsk": 16
+}
+},
+"8484416": {
+"born": "2004-12-23",
+"club": "MTL",
+"last": "NCAA|Western Michigan Univ.",
+"name": "Quentin Miller",
+"nat": "CAN",
+"now": "MTL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Western Michigan Univ.": 17
+}
+},
+"8484417": {
+"born": "2005-07-02",
+"club": "LAK",
+"last": "AHL|Ontario Reign",
+"name": "Hampton Slukynsky",
+"nat": "USA",
+"now": "LAK",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Ontario Reign": 12
+}
+},
+"8484423": {
+"born": "2005-05-25",
+"club": "UTA",
+"last": "SHL|Färjestad BK",
+"name": "Melker Thelin",
+"nat": "SWE",
+"now": "UTA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"SHL|Färjestad BK": 13
+}
+},
+"8484424": {
+"born": "2005-04-06",
+"club": "MTL",
+"last": "VHL|Khimik Voskresensk",
+"name": "Yevgeni Volokhin",
+"nat": "RUS",
+"now": "MTL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"VHL|Khimik Voskresensk": 13
+}
+},
+"8484437": {
+"born": "2005-03-05",
+"club": "FLA",
+"last": "Liiga|HIFK",
+"name": "Olof Glifford",
+"nat": "SWE",
+"now": "FLA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"Liiga|HIFK": 3
+}
+},
+"8484440": {
+"born": "2004-11-20",
+"club": "CAR",
+"last": "",
+"name": "Ruslan Khazheyev",
+"nat": "RUS",
+"now": "CAR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Chicago Wolves": 1,
+"ECHL|Greensboro Gargoyles": 14
+}
+},
+"8484441": {
+"born": "2005-03-18",
+"club": "CBJ",
+"last": "NCAA|Univ. of Minnesota",
+"name": "Melvin Strahl",
+"nat": "SWE",
+"now": "CBJ",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Univ. of Minnesota": 6
+}
+},
+"8484442": {
+"born": "2002-05-01",
+"club": "DAL",
+"last": "AHL|Texas Stars",
+"name": "Arno Tiefensee",
+"nat": "DEU",
+"now": "DAL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Texas Stars": 4
+}
+},
+"8484451": {
+"born": "2005-05-11",
+"club": "SEA",
+"last": "Liiga|Kärpät",
+"name": "Visa Vedenpaa",
+"nat": "FIN",
+"now": "SEA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"Liiga|Kärpät": 8
+}
+},
+"8484453": {
+"born": "2005-05-19",
+"club": "DET",
+"last": "NCAA|Harvard Univ.",
+"name": "Rudy Guimond",
+"nat": "CAN",
+"now": "DET",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Harvard Univ.": 4
+}
+},
+"8484455": {
+"born": "2005-02-04",
+"club": "EDM",
+"last": "ECHL|Fort Wayne Komets",
+"name": "Nathaniel Day",
+"nat": "CAN",
+"now": "EDM",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Fort Wayne Komets": 12
+}
+},
+"8484459": {
+"born": "2005-08-30",
+"club": "CGY",
+"last": "NCAA|Miami Univ. (Ohio)",
+"name": "Yegor Yegorov",
+"nat": "RUS",
+"now": "CGY",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Miami Univ. (Ohio)": 3
+}
+},
+"8484480": {
+"born": "2004-10-06",
+"club": "WSH",
+"last": "NL|HC Ajoie",
+"name": "Antoine Keller",
+"nat": "FRA",
+"now": "WSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NL|HC Ajoie": 22
+}
+},
+"8484489": {
+"born": "2005-01-07",
+"club": "OTT",
+"last": "",
+"name": "Vladimir Nikitin",
+"nat": "KAZ",
+"now": "OTT",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {}
+},
+"8484493": {
+"born": "2003-04-08",
+"club": "CAR",
+"last": "ECHL|Greensboro Gargoyles",
+"name": "Egor Velmakin",
+"nat": "RUS",
+"now": "CAR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Greensboro Gargoyles": 11
+}
+},
+"8484636": {
+"born": "2004-09-13",
+"club": "TBL",
+"last": "",
+"name": "Harrison Meneghin",
+"nat": "CAN",
+"now": "TBL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {}
+},
+"8484843": {
+"born": "2006-03-07",
+"club": "NJD",
+"last": "NCAA|Boston Univ.",
+"name": "Mikhail Yegorov",
+"nat": "RUS",
+"now": "NJD",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Boston Univ.": 19
+}
+},
+"8484857": {
+"born": "2006-05-20",
+"club": "LAK",
+"last": "",
+"name": "Carter George",
+"nat": "CAN",
+"now": "LAK",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Ontario Reign": 11,
+"NHL|Los Angeles Kings": 1
+}
+},
+"8484881": {
+"born": "2005-12-18",
+"club": "EDM",
+"last": "ECHL|Fort Wayne Komets",
+"name": "Eemil Vinni",
+"nat": "FIN",
+"now": "EDM",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Fort Wayne Komets": 10
+}
+},
+"8484900": {
+"born": "2001-06-14",
+"club": "FLA",
+"last": "",
+"name": "Cooper Black",
+"nat": "USA",
+"now": "FLA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Charlotte Checkers": 16,
+"NHL|Florida Panthers": 1
+}
+},
+"8484910": {
+"born": "2000-10-03",
+"club": "SEA",
+"last": "AHL|Coachella Valley Firebirds",
+"name": "Victor Ostman",
+"nat": "SWE",
+"now": "SEA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Coachella Valley Firebirds": 16
+}
+},
+"8484996": {
+"born": "2003-03-27",
+"club": "COL",
+"last": "",
+"name": "Ilya Nabokov",
+"nat": "RUS",
+"now": "COL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Colorado Eagles": 14,
+"NHL|Colorado Avalanche": 5
+}
+},
+"8484997": {
+"born": "2006-01-25",
+"club": "CBJ",
+"last": "AHL|Cleveland Monsters",
+"name": "Evan Gardner",
+"nat": "CAN",
+"now": "CBJ",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Cleveland Monsters": 15
+}
+},
+"8485002": {
+"born": "2004-09-29",
+"club": "VGK",
+"last": "ECHL|Tahoe Knight Monsters",
+"name": "Pavel Moysevich",
+"nat": "BLR",
+"now": "VGK",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Tahoe Knight Monsters": 14
+}
+},
+"8485003": {
+"born": "2006-07-22",
+"club": "SEA",
+"last": "Liiga|HPK",
+"name": "Kim Saarinen",
+"nat": "FIN",
+"now": "SEA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"Liiga|HPK": 24
+}
+},
+"8485011": {
+"born": "2006-04-14",
+"club": "NSH",
+"last": "NCAA|Ohio State Univ.",
+"name": "Jakub Milota",
+"nat": "CZE",
+"now": "NSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Ohio State Univ.": 15
+}
+},
+"8485012": {
+"born": "2005-09-20",
+"club": "CGY",
+"last": "AHL|Calgary Wranglers",
+"name": "Kirill Zarubin",
+"nat": "RUS",
+"now": "CGY",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Calgary Wranglers": 15
+}
+},
+"8485018": {
+"born": "2006-06-18",
+"club": "SJS",
+"last": "NCAA|Quinnipiac Univ.",
+"name": "Christian Kirsch",
+"nat": "CHE",
+"now": "SJS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Quinnipiac Univ.": 14
+}
+},
+"8485020": {
+"born": "2003-04-08",
+"club": "NYI",
+"last": "KHL|CSKA Moskva",
+"name": "Dmitry Gamzin",
+"nat": "RUS",
+"now": "NYI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"KHL|CSKA Moskva": 20
+}
+},
+"8485023": {
+"born": "2006-03-01",
+"club": "WSH",
+"last": "NCAA|Univ. of Notre Dame",
+"name": "Nicholas Kempf",
+"nat": "USA",
+"now": "WSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Univ. of Notre Dame": 7
+}
+},
+"8485030": {
+"born": "2006-08-22",
+"club": "COL",
+"last": "NCAA|Boston College",
+"name": "Louka Cloutier",
+"nat": "CAN",
+"now": "COL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Boston College": 16
+}
+},
+"8485033": {
+"born": "2006-05-06",
+"club": "COL",
+"last": "VHL|Rubin Tyumen",
+"name": "Ivan Yunin",
+"nat": "RUS",
+"now": "COL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"VHL|Rubin Tyumen": 22
+}
+},
+"8485037": {
+"born": "2006-07-26",
+"club": "MIN",
+"last": "ECHL|Jacksonville Icemen",
+"name": "Chase Wutzke",
+"nat": "CAN",
+"now": "MIN",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Jacksonville Icemen": 12
+}
+},
+"8485038": {
+"born": "2006-01-17",
+"club": "MTL",
+"last": "BCHL|Victoria Grizzlies",
+"name": "Mikus Vecvanags",
+"nat": "LVA",
+"now": "MTL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"BCHL|Victoria Grizzlies": 25
+}
+},
+"8485043": {
+"born": "2006-02-06",
+"club": "NJD",
+"last": "NCAA|Univ. of Connecticut",
+"name": "Veeti Louhivaara",
+"nat": "FIN",
+"now": "NJD",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Univ. of Connecticut": 11
+}
+},
+"8485044": {
+"born": "2005-09-28",
+"club": "STL",
+"last": "HockeyAllsvenskan|Leksands IF",
+"name": "Marcus Gidlof",
+"nat": "SWE",
+"now": "STL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"HockeyAllsvenskan|Leksands IF": 17
+}
+},
+"8485046": {
+"born": "2005-01-06",
+"club": "TOR",
+"last": "ECHL|Cincinnati Cyclones",
+"name": "Timofei Obvintsev",
+"nat": "RUS",
+"now": "TOR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Cincinnati Cyclones": 15
+}
+},
+"8485084": {
+"born": "2005-08-07",
+"club": "SJS",
+"last": "ECHL|Wichita Thunder",
+"name": "Yaroslav Korostelyov",
+"nat": "RUS",
+"now": "SJS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"ECHL|Wichita Thunder": 6
+}
+},
+"8485094": {
+"born": "2005-06-22",
+"club": "FLA",
+"last": "",
+"name": "Denis Gabdrakhmanov",
+"nat": "RUS",
+"now": "FLA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"KHL|Sibir Novosibirsk": 1,
+"VHL|Dynamo-Altay Barnaul": 15
+}
+},
+"8485142": {
+"born": "2004-11-23",
+"club": "OTT",
+"last": "AHL|Belleville Senators",
+"name": "Jackson Parsons",
+"nat": "CAN",
+"now": "OTT",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Belleville Senators": 17
+}
+},
+"8485373": {
+"born": "2006-11-27",
+"club": "SJS",
+"last": "NCAA|Michigan State Univ.",
+"name": "Joshua Ravensbergen",
+"nat": "CAN",
+"now": "SJS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Michigan State Univ.": 15
+}
+},
+"8485399": {
+"born": "2007-05-22",
+"club": "NSH",
+"last": "NCAA|Univ. of Michigan",
+"name": "Jack Ivankovic",
+"nat": "CAN",
+"now": "NSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Univ. of Michigan": 17
+}
+},
+"8485401": {
+"born": "2007-09-10",
+"club": "VAN",
+"last": "OHL|London Knights",
+"name": "Aleksei Medvedev",
+"nat": "RUS",
+"now": "VAN",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"OHL|London Knights": 8
+}
+},
+"8485433": {
+"born": "2007-05-05",
+"club": "DAL",
+"last": "HockeyAllsvenskan|BIK Karlskoga",
+"name": "Mans Goos",
+"nat": "SWE",
+"now": "DAL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"HockeyAllsvenskan|BIK Karlskoga": 13
+}
+},
+"8485446": {
+"born": "2006-10-17",
+"club": "ANA",
+"last": "SL|HC Thurgau",
+"name": "Elijah Neuenschwander",
+"nat": "CHE",
+"now": "ANA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"SL|HC Thurgau": 22
+}
+},
+"8485473": {
+"born": "2002-01-31",
+"club": "NSH",
+"last": "AHL|Milwaukee Admirals",
+"name": "Isak Posch",
+"nat": "SWE",
+"now": "NSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Milwaukee Admirals": 11
+}
+},
+"8485489": {
+"born": "2003-11-23",
+"club": "NYR",
+"last": "AHL|Hartford Wolf Pack",
+"name": "Callum Tung",
+"nat": "CAN",
+"now": "NYR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Hartford Wolf Pack": 16
+}
+},
+"8485538": {
+"born": "2001-06-25",
+"club": "BOS",
+"last": "AHL|Providence Bruins",
+"name": "Simon Zajicek",
+"nat": "CZE",
+"now": "BOS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Providence Bruins": 15
+}
+},
+"8485545": {
+"born": "2002-02-28",
+"club": "DET",
+"last": "",
+"name": "Michal Postava",
+"nat": "CZE",
+"now": "DET",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Grand Rapids Griffins": 12,
+"NHL|Detroit Red Wings": 7
+}
+},
+"8485560": {
+"born": "2007-01-22",
+"club": "CBJ",
+"last": "KHL|HK Sochi",
+"name": "Pyotr Andreyanov",
+"nat": "RUS",
+"now": "CBJ",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"KHL|HK Sochi": 25
+}
+},
+"8485561": {
+"born": "2007-01-17",
+"club": "CAR",
+"last": "MHL|MHK Spartak Moskva",
+"name": "Semyon Frolov",
+"nat": "RUS",
+"now": "CAR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"MHL|MHK Spartak Moskva": 13
+}
+},
+"8485568": {
+"born": "2007-03-10",
+"club": "DET",
+"last": "NCAA|Colorado College",
+"name": "Michal Pradel",
+"nat": "SVK",
+"now": "DET",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Colorado College": 5
+}
+},
+"8485569": {
+"born": "2006-11-21",
+"club": "PIT",
+"last": "",
+"name": "Gabriel D'Aigle",
+"nat": "CAN",
+"now": "PIT",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {}
+},
+"8485570": {
+"born": "2007-08-05",
+"club": "MTL",
+"last": "QMJHL|Val-d'Or Foreurs",
+"name": "Arseni Radkov",
+"nat": "BLR",
+"now": "MTL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"QMJHL|Val-d'Or Foreurs": 17
+}
+},
+"8485580": {
+"born": "2007-08-23",
+"club": "OTT",
+"last": "QMJHL|Cape Breton Eagles",
+"name": "Lucas Beckman",
+"nat": "CAN",
+"now": "OTT",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"QMJHL|Cape Breton Eagles": 24
+}
+},
+"8485582": {
+"born": "2006-04-01",
+"club": "NJD",
+"last": "OHL|Flint Firebirds",
+"name": "Trenten Bennett",
+"nat": "CAN",
+"now": "NJD",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"OHL|Flint Firebirds": 17
+}
+},
+"8485590": {
+"born": "2007-07-22",
+"club": "BUF",
+"last": "QMJHL|Saint John Sea Dogs",
+"name": "Samuel Meloche",
+"nat": "CAN",
+"now": "BUF",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"QMJHL|Saint John Sea Dogs": 22
+}
+},
+"8485615": {
+"born": "2005-12-13",
+"club": "MTL",
+"last": "NCAA|Univ. of Wisconsin",
+"name": "Alexis Cournoyer",
+"nat": "CAN",
+"now": "MTL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Univ. of Wisconsin": 11
+}
+},
+"8485627": {
+"born": "2006-04-25",
+"club": "LAK",
+"last": "Liiga|Kiekko-Espoo",
+"name": "Petteri Rimpinen",
+"nat": "FIN",
+"now": "LAK",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"Liiga|Kiekko-Espoo": 26
+}
+},
+"8485644": {
+"born": "2007-04-30",
+"club": "NYI",
+"last": "WHL|Vancouver Giants",
+"name": "Burke Hood",
+"nat": "CAN",
+"now": "NYI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"WHL|Vancouver Giants": 23
+}
+},
+"8485649": {
+"born": "2007-01-18",
+"club": "STL",
+"last": "HockeyAllsvenskan|Södertälje SK",
+"name": "Love Harenstam",
+"nat": "SWE",
+"now": "STL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"HockeyAllsvenskan|Södertälje SK": 21
+}
+},
+"8485656": {
+"born": "2004-12-06",
+"club": "CHI",
+"last": "VHL|AKM Tula Region",
+"name": "Ilya Kanarsky",
+"nat": "RUS",
+"now": "CHI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"VHL|AKM Tula Region": 19
+}
+},
+"8485657": {
+"born": "2006-06-19",
+"club": "TBL",
+"last": "NCAA|Univ. of North Dakota",
+"name": "Caleb Heil",
+"nat": "USA",
+"now": "TBL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Univ. of North Dakota": 9
+}
+},
+"8485659": {
+"born": "2005-12-04",
+"club": "EDM",
+"last": "Liiga|Lukko",
+"name": "Daniel Salonen",
+"nat": "FIN",
+"now": "EDM",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"Liiga|Lukko": 25
+}
+},
+"8485673": {
+"born": "2006-11-27",
+"club": "BUF",
+"last": "MHL|Dinamo-Shinnik Bobruysk",
+"name": "Yevgeni Prokhorov",
+"nat": "BLR",
+"now": "BUF",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"MHL|Dinamo-Shinnik Bobruysk": 1
+}
+},
+"8485679": {
+"born": "2006-07-20",
+"club": "OTT",
+"last": "",
+"name": "Andrei Trofimov",
+"nat": "RUS",
+"now": "OTT",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {}
+},
+"8485686": {
+"born": "2007-03-20",
+"club": "FLA",
+"last": "MHL|MHK Spartak-MAH Moskva",
+"name": "Yegor Midlak",
+"nat": "RUS",
+"now": "FLA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"MHL|MHK Spartak-MAH Moskva": 2
+}
+},
+"8485729": {
+"born": "2003-06-07",
+"club": "CHI",
+"last": "AHL|Rockford IceHogs",
+"name": "Stanislav Berezhnoy",
+"nat": "RUS",
+"now": "CHI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Rockford IceHogs": 13
+}
+},
+"8485762": {
+"born": "2006-09-26",
+"club": "FLA",
+"last": "QMJHL|Newfoundland Regiment",
+"name": "Louis-Antoine Denault",
+"nat": "CAN",
+"now": "FLA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"QMJHL|Newfoundland Regiment": 20
+}
+},
+"8485801": {
+"born": "2007-08-26",
+"club": "TBL",
+"last": "OHL|Saginaw Spirit",
+"name": "Stepan Shurygin",
+"nat": "RUS",
+"now": "TBL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"OHL|Saginaw Spirit": 13
+}
+},
+"8486053": {
+"born": "2008-03-09",
+"club": "SJS",
+"last": "OHL|Saginaw Spirit",
+"name": "Brady Knowling",
+"nat": "CAN",
+"now": "SJS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"OHL|Saginaw Spirit": 21
+}
+},
+"8486077": {
+"born": "2008-06-19",
+"club": "NSH",
+"last": "MHL|Loko-76 Yaroslavl",
+"name": "Dmitri Borichev",
+"nat": "RUS",
+"now": "NSH",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"MHL|Loko-76 Yaroslavl": 13
+}
+},
+"8486080": {
+"born": "2007-08-26",
+"club": "DET",
+"last": "WHL|Prince Albert Raiders",
+"name": "Michal Orsulak",
+"nat": "CZE",
+"now": "DET",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"WHL|Prince Albert Raiders": 20
+}
+},
+"8486105": {
+"born": "2007-11-09",
+"club": "CGY",
+"last": "NCAA|Univ. of Massachusetts",
+"name": "Tobias Trejbal",
+"nat": "CZE",
+"now": "CGY",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Univ. of Massachusetts": 5
+}
+},
+"8486106": {
+"born": "2007-07-29",
+"club": "COL",
+"last": "WHL|Wenatchee Wild",
+"name": "Tobias Tvrznik",
+"nat": "CZE",
+"now": "COL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"WHL|Wenatchee Wild": 19
+}
+},
+"8486136": {
+"born": "2003-03-13",
+"club": "NYI",
+"last": "AHL|Hamilton Hammers",
+"name": "Joshua Kotai",
+"nat": "CAN",
+"now": "NYI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Hamilton Hammers": 19
+}
+},
+"8486206": {
+"born": "2004-06-03",
+"club": "COL",
+"last": "AHL|Colorado Eagles",
+"name": "Nikita Novosyolov",
+"nat": "RUS",
+"now": "COL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"AHL|Colorado Eagles": 7
+}
+},
+"8486223": {
+"born": "2008-09-12",
+"club": "BOS",
+"last": "",
+"name": "Yuri Ivanov",
+"nat": "RUS",
+"now": "BOS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"MHL|MHK Spartak Moskva": 16,
+"MHL|MHK Spartak-MAH Moskva": 10
+}
+},
+"8486226": {
+"born": "2007-04-13",
+"club": "NYR",
+"last": "QMJHL|Gatineau Olympiques",
+"name": "Danai Shaiikov",
+"nat": "KAZ",
+"now": "NYR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"QMJHL|Gatineau Olympiques": 26
+}
+},
+"8486227": {
+"born": "2008-05-06",
+"club": "PHI",
+"last": "WHL|Saskatoon Blades",
+"name": "Martin Psohlavec",
+"nat": "CZE",
+"now": "PHI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"WHL|Saskatoon Blades": 23
+}
+},
+"8486228": {
+"born": "2008-03-19",
+"club": "WPG",
+"last": "USHL|Fargo Force",
+"name": "Samuel Hrenak",
+"nat": "SVK",
+"now": "WPG",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"USHL|Fargo Force": 23
+}
+},
+"8486230": {
+"born": "2008-06-29",
+"club": "VAN",
+"last": "MHL|Omskie Yastreby",
+"name": "Dmitri Ivchenko",
+"nat": "RUS",
+"now": "VAN",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"MHL|Omskie Yastreby": 22
+}
+},
+"8486235": {
+"born": "2008-03-17",
+"club": "TOR",
+"last": "U20 SM-sarja|Jokerit U20",
+"name": "Juuso Ainasto",
+"nat": "FIN",
+"now": "TOR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"U20 SM-sarja|Jokerit U20": 14
+}
+},
+"8486238": {
+"born": "2007-12-03",
+"club": "LAK",
+"last": "QMJHL|Moncton Wildcats",
+"name": "Yegor Rybkin",
+"nat": "RUS",
+"now": "LAK",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"QMJHL|Moncton Wildcats": 18
+}
+},
+"8486252": {
+"born": "2008-03-05",
+"club": "OTT",
+"last": "USHL|Madison Capitols",
+"name": "Elliot Lennon",
+"nat": "CAN",
+"now": "OTT",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"USHL|Madison Capitols": 15
+}
+},
+"8486253": {
+"born": "2008-01-07",
+"club": "TOR",
+"last": "QMJHL|Chicoutimi Saguenéens",
+"name": "Patriks Plumins",
+"nat": "LVA",
+"now": "TOR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"QMJHL|Chicoutimi Saguenéens": 11
+}
+},
+"8486260": {
+"born": "2008-08-27",
+"club": "PHI",
+"last": "WHL|Seattle Thunderbirds",
+"name": "Marek Sklenicka",
+"nat": "CZE",
+"now": "PHI",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"WHL|Seattle Thunderbirds": 13
+}
+},
+"8486263": {
+"born": "2008-05-28",
+"club": "STL",
+"last": "WHL|Victoria Royals",
+"name": "Vladimir Proskurin",
+"nat": "RUS",
+"now": "STL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"WHL|Victoria Royals": 13
+}
+},
+"8486266": {
+"born": "2008-01-05",
+"club": "CAR",
+"last": "NCAA|Penn State Univ.",
+"name": "Ryder Fetterolf",
+"nat": "USA",
+"now": "CAR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Penn State Univ.": 8
+}
+},
+"8486275": {
+"born": "2008-03-24",
+"club": "MIN",
+"last": "WHL|Brandon Wheat Kings",
+"name": "Filip Ruzicka",
+"nat": "CZE",
+"now": "MIN",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"WHL|Brandon Wheat Kings": 25
+}
+},
+"8486278": {
+"born": "2008-04-21",
+"club": "CBJ",
+"last": "WHL|Edmonton Oil Kings",
+"name": "Parker Snell",
+"nat": "CAN",
+"now": "CBJ",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"WHL|Edmonton Oil Kings": 18
+}
+},
+"8486285": {
+"born": "2008-04-17",
+"club": "NJD",
+"last": "MHL|Dinamo-Shinnik Bobruysk",
+"name": "Daniil Rusakovich",
+"nat": "BLR",
+"now": "NJD",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"MHL|Dinamo-Shinnik Bobruysk": 26
+}
+},
+"8486292": {
+"born": "2008-06-28",
+"club": "PIT",
+"last": "OHL|Barrie Colts",
+"name": "Matvei Nikonovich",
+"nat": "BLR",
+"now": "PIT",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"OHL|Barrie Colts": 19
+}
+},
+"8486298": {
+"born": "2007-10-07",
+"club": "CAR",
+"last": "OHL|Guelph Storm",
+"name": "Zachary Jovanovski",
+"nat": "CAN",
+"now": "CAR",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"OHL|Guelph Storm": 18
+}
+},
+"8486303": {
+"born": "2007-04-29",
+"club": "BOS",
+"last": "NCAA|Boston College",
+"name": "Roberto Henriquez",
+"nat": "SVK",
+"now": "BOS",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Boston College": 3
+}
+},
+"8486312": {
+"born": "2008-03-04",
+"club": "DAL",
+"last": "U20 Nationell|Linköping HC U20",
+"name": "Anton Emil Wilde Larsen",
+"nat": "DNK",
+"now": "DAL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"U20 Nationell|Linköping HC U20": 18
+}
+},
+"8486317": {
+"born": "2007-11-05",
+"club": "ANA",
+"last": "MHL|Taifun Primorsky Krai",
+"name": "Gleb Peshkov",
+"nat": "RUS",
+"now": "ANA",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"MHL|Taifun Primorsky Krai": 25
+}
+},
+"8486334": {
+"born": "2007-08-21",
+"club": "EDM",
+"last": "USHL|Sioux Falls Stampede",
+"name": "Ryan Cameron",
+"nat": "USA",
+"now": "EDM",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"USHL|Sioux Falls Stampede": 17
+}
+},
+"8486342": {
+"born": "2007-11-13",
+"club": "COL",
+"last": "QMJHL|Rouyn-Noranda Huskies",
+"name": "Alexandre Raymond",
+"nat": "CAN",
+"now": "COL",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"QMJHL|Rouyn-Noranda Huskies": 23
+}
+},
+"8486346": {
+"born": "2006-01-15",
+"club": "WPG",
+"last": "NCAA|Providence College",
+"name": "John Parsons",
+"nat": "USA",
+"now": "WPG",
+"pulled": "2026-12-23",
+"season": "20262027",
+"totals": {
+"NCAA|Providence College": 15
+}
+}
+},
+"started": "2026-12-23"
+}
