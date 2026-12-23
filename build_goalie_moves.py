@@ -27,6 +27,14 @@ CLUBS = ("ANA BOS BUF CAR CBJ CGY CHI COL DAL DET EDM FLA LAK MIN MTL NJD NSH NY
          "UTA VAN VGK WPG WSH").split()
 TOURNAMENT = re.compile(r"^(OG|WC|WCup|WJC?|WJC-\w+|WHC\S*|U-?\d\d\S*|4 ?Nations.*|Olympics?)$", re.I)   # national teams, not a move
 
+NORTH_AMERICA = re.compile(r"^(NCAA|H-EAST|ECAC|BIG ?10|B1G|CCHA|NCHC|HE|AHA|HIGH-.*|USHS.*|U ?SPORTS|CIS|OHL|WHL|QMJHL|CHL|USHL|NTDP.*|USNTDP|"
+                           r"NAHL|NA3HL|BCHL|AJHL|SJHL|MJHL|CCHL|OJHL|NOJHL|MHL-CAN|MJAHL|LHJAAAQ|GTHL|EHL|NCDC)$", re.I)
+
+
+def group(league):
+    """Goldy's groups (2026-12-22): Europe holds every league there, juniors too; College / Juniors is North America only."""
+    return league if league in ("NHL", "AHL", "ECHL") else "College / Juniors" if NORTH_AMERICA.match(league) else "Europe"
+
 
 def get(url):
     """JSON from the feed, or None if it isn't there; a small pause so the feed is read gently."""
@@ -133,6 +141,7 @@ def update(state, goalies, fetch, today, season):
             print(f'Skipped id {pid}: expected {g["name"]}, feed has {name}', file=sys.stderr)
             continue
         new, old = totals(land, season), saved.get(pid)
+        bio = {"born": land.get("birthDate") or "", "nat": land.get("birthCountry") or ""}
         if old is None:                                 # first sight is the baseline: no events
             last = next(iter(new)) if len(new) == 1 else ""
         else:
@@ -141,7 +150,7 @@ def update(state, goalies, fetch, today, season):
             for key, n, gp, came in rows:
                 league, team = key.split("|", 1)
                 events.append(dict(zip(FIELDS, [old["pulled"], today, pid, name, league, team, n, gp, came.replace("|", ": ")])))
-        saved[pid] = {"name": name, "club": g["club"], "now": text(land.get("currentTeamAbbrev")), "season": season, "totals": new, "last": last, "pulled": today}
+        saved[pid] = {"name": name, "club": g["club"], "now": text(land.get("currentTeamAbbrev")), "season": season, "totals": new, "last": last, "pulled": today, **bio}
     return events
 
 
@@ -158,7 +167,10 @@ def site_data(state, events, today, season):
                         "stops": [dict(zip(("league", "team"), k.split("|", 1)), gp=n) for k, n in g["totals"].items()],
                         "events": [{"since": e["since"], "seen": e["seen"], "league": e["league"], "team": e["team"],
                                     "added": int(e["games_added"]), "gp": int(e["season_gp"]), "from": e["moved_from"]} for e in rows.get(pid, [])]}
-    return {"asOf": today, "season": season, "logStarted": state["started"], "goalies": goalies}
+    # Every goalie followed, also without games this season; nat is the country of birth
+    bios = {pid: [g["born"], g["nat"]] for pid, g in state["goalies"].items() if g.get("born") or g.get("nat")}
+    groups = {s["league"]: group(s["league"]) for g in goalies.values() for s in g["stops"]}
+    return {"asOf": today, "season": season, "logStarted": state["started"], "groups": groups, "bios": bios, "goalies": goalies}
 
 
 def main():
@@ -193,7 +205,8 @@ def main():
     (HERE / "goalie-moves-data.js").write_text(
         "/* Where each goalie has played this season, NHL feed, via build_goalie_moves.py. Appearances, not call-ups:\n"
         "   an event means the goalie played there after `since` and by `seen`. `stops` has no date order.\n"
-        "   `now` is the NHL club the feed lists him with today (after a trade, the new one); empty when it lists none. */\n"
+        "   `now` is the NHL club the feed lists him with today (after a trade, the new one); empty when it lists none.\n"
+        "   `bios` is id -> [birth date, country of birth]; `groups` puts each league in a Depth Charts group. */\n"
         "window.GOALIE_MOVES = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     print(f"{read} goalies read, {len(new)} new appearances, {sum(1 for e in new if e['moved_from'])} moves")
 

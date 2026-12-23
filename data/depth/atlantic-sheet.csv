@@ -1,8 +1,8 @@
 club,level,slot,name,player_id,catches,draft,league_now,team_now,source,checked,cap_hit,contract_ends,agent,agency
 BOS,NHL,1,Jeremy Swayman,8480280,L,,,,Goldy (working sheet),,8250000,2031-32,Lewis Gross,SPM Sports
 BOS,EBUG,3,Kyle Chauvette,,R,,NHL,Boston Bruins,Goldy (working sheet),,,,,
-BOS,AHL,1,Jiri Patera,,L,2017 · Rd 6 · #161 (VGK),AHL,Providence Bruins,https://www.statscrew.com/minorhockey/roster/t-10154/y-2026,2026-12-21,850000,2026-27,Joe Caligiuri,Octagon
-BOS,AHL,2,Simon Zajicek,,L,Undrafted,AHL,Providence Bruins,https://www.statscrew.com/minorhockey/roster/t-10154/y-2026,2026-12-21,850000,2026-27,Gerry Johannson,
+BOS,AHL,1,Jiri Patera,8480238,L,2017 · Rd 6 · #161 (VGK),AHL,Providence Bruins,https://www.statscrew.com/minorhockey/roster/t-10154/y-2026,2026-12-21,850000,2026-27,Joe Caligiuri,Octagon
+BOS,AHL,2,Simon Zajicek,8485538,L,Undrafted,AHL,Providence Bruins,https://www.statscrew.com/minorhockey/roster/t-10154/y-2026,2026-12-21,850000,2026-27,Gerry Johannson,
 BOS,ECHL,1,Luke Cavallin,,R,Undrafted,ECHL,Maine Mariners,https://www.statscrew.com/minorhockey/roster/t-11835/y-2026,2026-12-21,850000,2026-27,Allain Roy,
 BOS,ECHL,2,Max Lundgren,,L,Undrafted,ECHL,Maine Mariners,https://www.statscrew.com/minorhockey/roster/t-11835/y-2026,2026-12-21,952500,2026-27,,
 BOS,Prospects,1,Yuri Ivanov,8486223,,2026 · Rd 2 · #56,RUSSIA-JR.,SPARTAK JR.,NHL feed draft/prospect list,,,,,
@@ -10,7 +10,7 @@ BOS,Prospects,2,Roberto Henriquez,8486303,,2026 · Rd 6 · #170,USHL,GREEN BAY,N
 BUF,NHL,1,Ukko-Pekka Luukkonen,8480045,L,,,,Goldy (working sheet),,4750000,2028-29,,
 BUF,NHL,3,Alex Lyon,8479312,L,,,,Goldy (working sheet),,1500000,2026-27,,
 BUF,EBUG,4,Jack McNaughton,,L,Undrafted,NHL,Buffalo Sabres,Goldy (working sheet),,,,,
-BUF,AHL,1,Matt Villalta,,L,2017 · Rd 3 · #72,AHL,Rochester Americans,https://www.statscrew.com/minorhockey/stats/t-10127/y-2026,2026-12-21,850000,2026-27,Andy Scott,
+BUF,AHL,1,Matt Villalta,8480191,L,2017 · Rd 3 · #72,AHL,Rochester Americans,https://www.statscrew.com/minorhockey/stats/t-10127/y-2026,2026-12-21,850000,2026-27,Andy Scott,
 BUF,ECHL,2,Scott Ratzlaff,8484218,,2023 · Rd 5 · #141,ECHL,Orlando Solar Bears,https://www.statscrew.com/minorhockey/roster/t-11725/y-2026,2026-12-21,,,,
 BUF,ECHL,,Topias Leinonen,8483475,,2022 · Rd 2 · #41,ECHL,Idaho Steelheads,https://idahosteelheads.com/news/2026/10/goaltender-topias-leinonen-reassigned-from-rochester-to-idaho,2026-12-22,,,,
 BUF,Prospects,1,Samuel Meloche,8485590,,2025 · Rd 4 · #116,QMJHL,Rouyn-Noranda,NHL feed draft/prospect list,,,,,
@@ -19,7 +19,7 @@ DET,NHL,1,John Gibson,8476434,L,,,,Goldy (working sheet),,6400000,2026-27,,THE-T
 DET,NHL,4,Samuel Montembeault,8478470,L,,,,Goldy (working sheet),,3150000,2026-27,,
 DET,EBUG,5,Mason Kucenski,,L,Undrafted,,,Goldy (working sheet),,,,,
 DET,AHL,1,Trey Augustine,8484141,L,2023 · Rd 2 · #41,AHL,Grand Rapids Griffins,https://www.statscrew.com/minorhockey/roster/t-11176/y-2026,2026-12-21,,,,
-DET,AHL,2,Carter Gylander,,L,2019 · Rd 7 · #191,AHL,Grand Rapids Griffins,https://www.statscrew.com/minorhockey/roster/t-11176/y-2026,2026-12-21,850000,2026-27,,
+DET,AHL,2,Carter Gylander,8481757,L,2019 · Rd 7 · #191,AHL,Grand Rapids Griffins,https://www.statscrew.com/minorhockey/roster/t-11176/y-2026,2026-12-21,850000,2026-27,,
 DET,Prospects,3,Rudy Guimond,8484453,,2023 · Rd 6 · #169,HIGH-CT,Taft School,NHL feed draft/prospect list,,,,,
 DET,Prospects,5,Michal Pradel,8485568,,2025 · Rd 3 · #75,USHL,Tri-City,NHL feed draft/prospect list,,,,,
 DET,Prospects,6,Michal Orsulak,8486080,,2026 · Rd 3 · #79,WHL,PRINCE ALBERT,NHL feed draft/prospect list,,,,,
@@ -33,7 +33,7 @@ FLA,Prospects,2,Denis Gabdrakhmanov,8485094,L,2024 · Rd 7 · #201,VHL,Dynamo-Al
 FLA,Prospects,3,Olof Glifford,8484437,L,2023 · Rd 5 · #159,Liiga,HIFK,NHL feed draft/prospect list,,,,,
 FLA,Prospects,4,Yegor Midlak,8485686,L,2025 · Rd 7 · #224,MHL,MHK Spartak-MAH Moskva,NHL feed draft/prospect list,,,,,
 MTL,NHL,2,Jakub Dobes,8482487,L,,,,Goldy (working sheet),,965000,2026-27,,
-MTL,AHL,1,Kaapo Kahkonen,,,,AHL,Laval Rocket,https://www.statscrew.com/minorhockey/roster/t-11826/y-2026,2026-12-21,1000000,,,
+MTL,AHL,1,Kaapo Kahkonen,8478039,,,AHL,Laval Rocket,https://www.statscrew.com/minorhockey/roster/t-11826/y-2026,2026-12-21,1000000,,,
 MTL,Prospects,1,Mikus Vecvanags,8485038,L,2024 · Rd 5 · #134,BCHL,Victoria Grizzlies,NHL feed draft/prospect list,,,,,
 MTL,Prospects,2,Quentin Miller,8484416,L,2023 · Rd 4 · #128,NCAA,Western Michigan Univ.,NHL feed draft/prospect list,,,,,
 MTL,Prospects,3,Arseni Radkov,8485570,L,2025 · Rd 3 · #82,QMJHL,Val-d'Or Foreurs,NHL feed draft/prospect list,,,,,
@@ -50,8 +50,8 @@ OTT,Prospects,4,Vladimir Nikitin,8484489,L,2023 · Rd 7 · #207,NAHL,New Hampshi
 TBL,NHL,1,Andrei Vasilevskiy,8476883,L,,,,Goldy (working sheet),,,,,Gold Star Hockey
 TBL,NHL,2,Dennis Hildeby,8483710,L,,,,Goldy (working sheet),,,,,Newport Sports Management
 TBL,EBUG,3,Kyle Konin,,,,,,Goldy (working sheet),,,,,
-TBL,AHL,1,Mads Sogaard,,,,AHL,Syracuse Crunch,https://www.statscrew.com/minorhockey/stats/t-10568/y-2026,2026-12-21,,,,
-TBL,AHL,2,Olivier Rodrigue,,L,,AHL,Syracuse Crunch,https://www.statscrew.com/minorhockey/stats/t-10568/y-2026,2026-12-21,,,,
+TBL,AHL,1,Mads Sogaard,8481544,,,AHL,Syracuse Crunch,https://www.statscrew.com/minorhockey/stats/t-10568/y-2026,2026-12-21,,,,
+TBL,AHL,2,Olivier Rodrigue,8480885,L,,AHL,Syracuse Crunch,https://www.statscrew.com/minorhockey/stats/t-10568/y-2026,2026-12-21,,,,
 TBL,ECHL,1,Harrison Meneghin,8484636,,2024 · Rd 7 · #206,ECHL,,,,,,Jonah Boston,
 TBL,Prospects,1,Hugo Alnefelt,8481597,L,2019 · Rd 3 · #71,Liiga,HIFK,NHL feed draft/prospect list,,,,,
 TBL,Prospects,2,Nick Malik,8483767,,2022 · Rd 5 · #160,FINLAND,Kookoo,NHL feed draft/prospect list,,,,,
@@ -59,8 +59,8 @@ TBL,Prospects,3,Caleb Heil,8485657,,2025 · Rd 7 · #193,USHL,Madison,NHL feed d
 TBL,Prospects,4,Stepan Shurygin,8485801,,2026 · Rd 6 · #186,OHL,SAGINAW,NHL feed draft/prospect list,,,,,
 TOR,NHL,1,Sergei Bobrovsky,8475683,L,,,,Goldy (working sheet),,,,Paul Theofanous,
 TOR,NHL,2,Anthony Stolarz,8476932,L,,,,Goldy (working sheet),,3750000,2029-30,,
-TOR,AHL,1,Artur Akhtyamov,,L,2020 · Rd 4 · #106,AHL,Toronto Marlies,https://www.statscrew.com/minorhockey/stats/t-11306/y-2026,2026-12-21,,,,
-TOR,AHL,2,Samuel Hlavaj,,L,Undrafted,AHL,Toronto Marlies,https://www.statscrew.com/minorhockey/stats/t-11306/y-2026,2026-12-21,,,,
+TOR,AHL,1,Artur Akhtyamov,8482515,L,2020 · Rd 4 · #106,AHL,Toronto Marlies,https://www.statscrew.com/minorhockey/stats/t-11306/y-2026,2026-12-21,,,,
+TOR,AHL,2,Samuel Hlavaj,8482085,L,Undrafted,AHL,Toronto Marlies,https://www.statscrew.com/minorhockey/stats/t-11306/y-2026,2026-12-21,,,,
 TOR,Prospects,3,Timofei Obvintsev,8485046,,2024 · Rd 5 · #157,RUSSIA-JR.,CSKA Jr.,NHL feed draft/prospect list,,,,,
 TOR,Prospects,4,Juuso Ainasto,8486235,,2026 · Rd 3 · #85,FINLAND-JR.,JOKERIT JR.,NHL feed draft/prospect list,,,,,
 TOR,Prospects,5,Patriks Plumins,8486253,,2026 · Rd 4 · #114,LATVIA,ZEMGALE,NHL feed draft/prospect list,,,,,

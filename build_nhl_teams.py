@@ -47,6 +47,17 @@ for path in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file
                 deals[r["name"]] = {k: v for k, v in (("cap", int(r["cap_hit"]) if r["cap_hit"] else None), ("ends", r["contract_ends"]),
                                                        ("agent", r["agent"]), ("agency", r["agency"])) if v}
             if r["level"] != "NHL": sheet.setdefault(r["club"], []).append(r)
+# Published contracts for the goalies whose deal Goldy's sheet leaves empty (Goldy, 2026-12-23): each row has a club release or news
+# story as its source. The sheet always wins. "next" is a signed extension that starts after the current deal.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "depth", "contracts.csv"), encoding="utf-8") as f:
+    for r in csv.DictReader(f):
+        deal = deals.setdefault(r["name"], {})
+        if r["source"] and not deal.get("cap") and not deal.get("ends"):
+            if r["cap_hit"]: deal["cap"] = int(r["cap_hit"])
+            if r["contract_ends"]: deal["ends"] = r["contract_ends"]
+            deal["src"] = r["source"]
+        if r["next_source"]:
+            deal["next"] = {"cap": int(r["next_cap_hit"]), "starts": r["next_starts"], "ends": r["next_ends"], "src": r["next_source"]}
 for c, rs in sheet.items():
     depth[c] = [{
         "id": int(r["player_id"]) if r["player_id"] else None, "name": r["name"], "level": r["level"], "born": "",
