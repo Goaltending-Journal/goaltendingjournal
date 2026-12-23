@@ -263,7 +263,7 @@
       <text class="ax" x="${(L + X) / 2}" y="${H - 8}" text-anchor="middle">Shots against per 60 → more</text>
       <text class="ax" transform="translate(13 ${(Tp + Y) / 2}) rotate(-90)" text-anchor="middle">Expected goals per shot → more dangerous</text></svg>`;
   }
-  // Scoring heat map for the club in net (Goldy, 2026-12-22): the Scoring Heat Map's own hexes and goal dots (goalies-advanced.js),
+  // Scoring heat map for the club in net (Goldy, 2026-12-22): the Scoring Heat Map's own contour lines and goal dots (goalies-advanced.js),
   // for every shot on goal this club's goalies faced. GOAL_MAP.faced says which club was in net, so traded goalies count for the right one.
   const GOALS = window.GOAL_MAP && window.GOAL_MAP.faced && typeof gmCells === "function" ? window.GOAL_MAP : null;
   const HV = [["goals", "Goals"], ["shots", "Shots"], ["sv", "Save %"]], HS = [["all", "All"], ["0", "5v5"], ["1", "Penalty kill"]];
@@ -280,7 +280,7 @@
     const areas = GM_ZONES.map((z) => ({ n: z.name, g: mine[z.id] || 0, a: goals.length ? (mine[z.id] || 0) / goals.length : 0, b: (all[z.id] || 0) / Math.max(1, lgG.length) })).sort((x, y) => y.g - x.g).slice(0, 6);
     const top = Math.max(.01, ...areas.flatMap((z) => [z.a, z.b]));
     const seg = (list, cur, key, label) => `<div class="seg" role="group" aria-label="${label}">${list.map(([v, t]) => `<button type="button" data-hm="${key}" data-v="${v}" aria-pressed="${v === cur}">${t}</button>`).join("")}</div>`;
-    el.innerHTML = `<div class="tm-hh"><div><h4>Scoring heat map</h4><p>${hm.view === "sv" ? "Save % from each spot against the league's from the same spot: blue is better, coral is worse. Hatched spots have too few shots to judge." : `Where the ${hm.view === "goals" ? "goals" : "shots on goal"} against the ${esc(TEAMS[c].name)} come from. Each dot is a goal.`}</p></div>
+    el.innerHTML = `<div class="tm-hh"><div><h4>Scoring heat map</h4><p>${hm.view === "sv" ? "Save % from each spot against the league's from the same spot: blue is better, coral is worse. Clear ice is close to the league rate, or has too few shots to judge." : `Where the ${hm.view === "goals" ? "goals" : "shots on goal"} against the ${esc(TEAMS[c].name)} come from. Each dot is a goal.`}</p></div>
         <div class="tm-hs">${seg(HV, hm.view, "view", "Show")}${seg(HS, hm.str, "str", "Strength")}</div></div>
       <div class="tm-hg"><div class="rink">${gmMap(hm.cells)}</div>
         <div><dl class="tm-hk"><div><dt>Goals against</dt><dd>${goals.length}</dd></div><div><dt>Shots on goal</dt><dd>${shots.length.toLocaleString()}</dd></div>

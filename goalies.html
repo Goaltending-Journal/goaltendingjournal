@@ -29,17 +29,20 @@
   --z-lo: #efebe1; --z-hi: #e0603f;
   --z-bad: #e0603f; --z-mid: #ede9df; --z-good: #2c4a7a;
   --z-none: #ffffff; --z-hatch: #d8d0bd;
+  --z-ramp: #ffffff,#f9d9cc,#ef9f84,#dc5d3d; --z-line: #a83c20;   /* contour steps and the line between them */
   --r: 10px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --z-lo: #1d2330; --z-hi: #ff7a59; --z-bad: #ff7a59; --z-mid: #252b38; --z-good: #7fa6dc;
     --z-none: #141c1b; --z-hatch: #233130;
+  --z-ramp: #111917,#5b2f2c,#c4553f,#ff9d6e; --z-line: #ffd9c4;
   }
 }
 :root[data-theme="dark"]{
   --z-lo: #1d2330; --z-hi: #ff7a59; --z-bad: #ff7a59; --z-mid: #252b38; --z-good: #7fa6dc;
   --z-none: #141c1b; --z-hatch: #233130;
+  --z-ramp: #111917,#5b2f2c,#c4553f,#ff9d6e; --z-line: #ffd9c4;
 }
 *{box-sizing:border-box}
 html,body{background:var(--ice);color:var(--chalk)}
@@ -502,8 +505,7 @@ tbody tr:last-child td{border-bottom:0}
 @media (max-width:520px){ .zone-card{padding:12px} .ztbl .mini th,.ztbl .mini td{padding:8px 6px} .ztbl td.l i{margin-right:6px} .zone-top .stats{flex-basis:100%} .zone-top .stats .kv{min-width:0;flex:1 1 40%} }
 
 /* goals heat map (goalies-advanced.js) */
-.rink .hx{stroke:var(--boards);stroke-width:.35;transition:filter .12s}
-.rink .hx:hover,.rink .hx.on{filter:brightness(1.08) saturate(1.2);stroke:var(--crease);stroke-width:.5}
+.rink .gdots.big .gd{stroke:var(--ice);stroke-width:.22}
 .rink .gd{cursor:pointer}
 .orb{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:0;flex:none}
 .rink .zlegend svg{display:inline-block;width:10px;height:10px}
@@ -1142,10 +1144,11 @@ const mix = (a,b,t) => { const A=hex(a),B=hex(b); return "#"+A.map((v,i)=>Math.r
 const lum = h => { const [r,g,b]=hex(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}); return .2126*r+.7152*g+.0722*b; };
 // League view: one hue, brighter where more pucks get through. Goalie view: diverging around the league rate.
 // Colours come from the --z-* tokens in the stylesheet so the maps follow light and dark mode.
-const ZSEQ = ["",""], ZDIV = {}, ZC = {}, ZSEQ_LO=.75, ZDIV_MAX=.08;
+const ZSEQ = ["",""], ZRAMP = [], ZDIV = {}, ZC = {}, ZSEQ_LO=.75, ZDIV_MAX=.08;
 function zPalette(){
   const cs=getComputedStyle(document.documentElement), v=n=>cs.getPropertyValue("--z-"+n).trim();
   ZSEQ[0]=v("lo"); ZSEQ[1]=v("hi"); ZDIV.bad=v("bad"); ZDIV.mid=v("mid"); ZDIV.good=v("good"); ZC.none=v("none"); ZC.hatch=v("hatch");
+  ZRAMP.splice(0,9,...v("ramp").split(",").map(c=>c.trim())); ZC.line=v("line");
 }
 const seqFill = sv => mix(ZSEQ[0], ZSEQ[1], Math.min(1, Math.max(0, (1-sv)/(1-ZSEQ_LO))));
 const divFill = d => d>=0 ? mix(ZDIV.mid, ZDIV.good, Math.min(1, d/ZDIV_MAX)) : mix(ZDIV.mid, ZDIV.bad, Math.min(1, -d/ZDIV_MAX));
