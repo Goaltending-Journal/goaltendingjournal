@@ -148,17 +148,20 @@
     const G = {
       "NHL": list.map((x) => row_(x, { gp: (((byId.get(x.id) || {}).seasons || {})[SEASON] || {}).gp || 0 })),
       "AHL / ECHL": ["AHL", "ECHL"].flatMap((L) => rest.filter((r) => r.level === L)).map((r) => row_(r)),
-      "Europe": rest.filter((r) => r.level === "Prospects" && at(r) !== 4).map((r) => row_(r, { prospect: true })),
-      "College / Juniors": rest.filter((r) => r.level === "Prospects" && at(r) === 4).map((r) => row_(r, { prospect: true })),
+      "Europe": rest.filter((r) => r.level === "Prospects" && at(r) !== 4).map((r) => row_(r)),
+      "College / Juniors": rest.filter((r) => r.level === "Prospects" && at(r) === 4).map((r) => row_(r)),
     };
     const aff = affiliates(c);
     let i = 0; runs = [];
     const row = (g, col) => {
-      const dl = (T.deals || {})[g.n] || {}, y = seasons(dl.ends);
-      const rep = dl.agent || dl.agency || "";
+      // A signed extension (deal.next) carries the bar on to its own end, with a notch where the current deal stops
+      const dl = (T.deals || {})[g.n] || {}, y1 = seasons(dl.ends), nx = dl.next && seasons(dl.next.ends) > y1 ? dl.next : null, y = nx ? seasons(nx.ends) : y1;
+      const rep = nx ? "" : (dl.agent || dl.agency || "").replace(/ \(formerly [^)]*\)/, "");   // two prices leave no room for the agent
       const name = g.id && byId.has(g.id) ? `<button type="button" data-id="${g.id}">${esc(g.n)}</button>` : `<b>${esc(g.n)}</b>`;
-      const bar = y ? `<i class="tm-seg${y >= 4 ? " in" : ""}" style="--w:${(y / NY * 100).toFixed(2)}%;--c:${col};--i:${i++}" title="${esc(`${dl.cap ? money(dl.cap) + " " : ""}to ${dl.ends}`)}"><span>${dl.cap ? money(dl.cap) : esc(dl.ends)}${rep ? `<em> · ${esc(rep)}</em>` : ""}</span></i>`
-        : `<span class="tm-nodeal">${g.prospect ? "Unsigned" : "No deal listed"}</span>`;
+      const cost = [dl.cap && money(dl.cap), nx && nx.cap && money(nx.cap)].filter(Boolean).join(" → ");
+      const tip = `${dl.cap ? money(dl.cap) + " " : ""}to ${dl.ends || nx && nx.starts}${nx ? `, then ${nx.cap ? money(nx.cap) + " " : ""}to ${nx.ends}` : ""}`;
+      const bar = y ? `<i class="tm-seg${y >= 4 ? " in" : ""}" style="--w:${(y / NY * 100).toFixed(2)}%;--c:${col};--i:${i++}" title="${esc(tip)}">${nx && y1 ? `<u style="left:${(y1 / y * 100).toFixed(2)}%"></u>` : ""}<span>${cost || esc((nx || dl).ends)}${rep ? `<em> · ${esc(rep)}</em>` : ""}</span></i>`
+        : `<span class="tm-nodeal">${dl.cap ? `<b>${money(dl.cap)}</b>` : "No deal listed"}</span>`;
       return `<li><div class="tm-nm">${name}${g.sub ? `<small>${esc(g.sub)}</small>` : ""}</div>${elevator(g)}<div class="tm-track">${bar}</div></li>`;
     };
     stage.style.cssText = `--p:${k.primary};--s:${k.secondary};--a:${k.accent}`;
