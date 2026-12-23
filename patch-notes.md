@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.46.0 · 22 December 2026
+- **Depth Charts:** prospects are now split into Europe and College / Juniors (the NCAA and North American junior leagues). Each name shows the goalie's nation and age, and each club's goaltending staff and EBUG sit on a slim plate under its name.
+- **NHL DataViz:** Archetypes and their skeleton animations are gone.
+
 ## v0.45.0 · 22 December 2026
 - **Depth Charts:** redesigned. All 32 clubs sit in one strip from A to Z, next to a UFA Watch tile. Each club opens one frame with its AHL and ECHL affiliates and a row for every goalie. Each contract is drawn across the seasons to the year it ends, with its cap hit and agent. AHL and ECHL goalies are now one group, showing the team each goalie was last seen with. All 32 clubs now follow Goldy's depth sheet, so goalies who were traded or haven't played yet are on the right club.
 - **Depth Charts:** new Elevator in every goalie's row, a line that rises and drops between the NHL, AHL, ECHL and Europe with a dot for every game played. Press Play or drag the date to watch the season unfold. NHL games are dated now; the other leagues fill in from our daily log.

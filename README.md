@@ -13,7 +13,7 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 | `glove-positioning.html` | Brief 1, Glove Positioning Analysis, with its interactive explainer. |
 | `workshops.html` | GRP Workshops: the monthly virtual design sprint. `reviews.html` forwards here. |
 | `conference.html` | The Virtual Conference. |
-| `goalies.html` | NHL DataViz: leaders, heat map, visualizers, Impact GSAx, Archetypes and Brad's Goalie Panes (`panes/`). |
+| `goalies.html` | NHL DataViz: leaders, heat map, visualizers, Impact GSAx, Depth Charts and Brad's Goalie Panes (`panes/`). |
 | `about.html` | About: the GRP Primer, Mission & Purpose, ethics, the Patch Notes tab (`patch-notes.md`). |
 
 Shared by every page: `site-nav.css` (top bar and every colour), `theme.js` (light/dark switch), `page-lid.js` (page title plates and night sky), `topics.js` (the nine topics and their colours), and the favicon files.
@@ -40,9 +40,8 @@ Shared by every page: `site-nav.css` (top bar and every colour), `theme.js` (lig
 5. `build_goal_map.py`: every shot on goal into `goal-map-data.js` (cache in `data/goal-map/`).
 6. `build_impact.py`: Impact GSAx into `impact-data.js` (`data/impact/`).
 7. `build_panes.py`: Brad's Goalie Panes into `panes/index.html` (`data/panes/`).
-8. `build_goalie_types.py`: goalie playing types into `goalie-types-data.js`.
 
-The DataViz page reads these with `goalies-advanced.js`, `goal-map-3d.js`, `impact-panel.js`, `nhl-oracle.js` and `goalie-types-panel.js`. The Light Box goalie art and its checks live in `illustrations/` (see its README).
+The DataViz page reads these with `goalies-advanced.js`, `goal-map-3d.js`, `impact-panel.js`, `nhl-oracle.js` and `nhl-teams-panel.js`. Team colours are in `team-colours.json`.
 
 ## How the data is stored
 
