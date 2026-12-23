@@ -93,13 +93,6 @@ window.GRJ_SOURCES = {
             "updated": "2026-11-29"
           },
           {
-            "title": "Goalie types",
-            "file": "goalie-types-data.js",
-            "feeds": "goalies.html",
-            "line": "Goalie archetypes from game data.",
-            "updated": "2026-11-29"
-          },
-          {
             "title": "NHL teams",
             "file": "nhl-teams-data.js",
             "feeds": "goalies.html",
@@ -164,13 +157,6 @@ window.GRJ_SOURCES = {
             "feeds": "",
             "line": "What the uncertainty panels found.",
             "updated": "2026-10-15"
-          },
-          {
-            "title": "Illustration style guide",
-            "file": "illustrations/STYLE.md",
-            "feeds": "",
-            "line": "How GRP goalie art is drawn (our own art, no photos or logos).",
-            "updated": ""
           }
         ]
       }
