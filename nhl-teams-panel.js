@@ -180,11 +180,12 @@
   }
 
   // Goalie coaches (only roles the club's own staff page confirms this season) and the emergency backup, in a box of their own
+  const tidy = (t) => (/[a-z]/.test(t) ? t : t.toLowerCase().replace(/(^|[\s/(-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\b(Of|And|The)\b/g, (w) => w.toLowerCase()).replace(/\b(Ahl|Echl|Nhl)\b/g, (w) => w.toUpperCase()));   // some club pages list titles in capitals
   function crewBox(c, ebug) {
     const l = (T.staff || {})[c] || [];
     if (!crew) return;
     crew.hidden = !l.length && !ebug.length;
-    crew.innerHTML = (l.length ? `<section><h4><i style="--c:var(--gold)"></i>Goalie coaches</h4><ul>${l.map((p) => `<li><b>${esc(p.name)}</b><span>${esc(p.title)}${p.level && p.level !== "Org" && !p.title.includes(p.level) ? ` · ${esc(p.level)}` : ""}</span></li>`).join("")}</ul></section>` : "")
+    crew.innerHTML = (l.length ? `<section><h4><i style="--c:var(--gold)"></i>Goalie coaches</h4><ul>${l.map((p) => `<li><b>${esc(p.name)}</b><span>${esc(tidy(p.title))}${p.level && p.level !== "Org" && !p.title.includes(p.level) ? ` · ${esc(p.level)}` : ""}</span></li>`).join("")}</ul></section>` : "")
       + (ebug.length ? `<section><h4><i style="--c:var(--t-inj)"></i>EBUG</h4><ul>${ebug.map((r) => `<li><b>${esc(r.name)}</b><span>Emergency backup</span></li>`).join("")}</ul></section>` : "");
   }
 
