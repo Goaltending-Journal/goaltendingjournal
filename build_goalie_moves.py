@@ -168,9 +168,9 @@ def site_data(state, events, today, season):
                         "events": [{"since": e["since"], "seen": e["seen"], "league": e["league"], "team": e["team"],
                                     "added": int(e["games_added"]), "gp": int(e["season_gp"]), "from": e["moved_from"]} for e in rows.get(pid, [])]}
     # Every goalie followed, also without games this season; nat is the country of birth
-    bio = {pid: {"born": g["born"], "nat": g["nat"]} for pid, g in state["goalies"].items() if g.get("born") or g.get("nat")}
+    bios = {pid: [g["born"], g["nat"]] for pid, g in state["goalies"].items() if g.get("born") or g.get("nat")}
     groups = {s["league"]: group(s["league"]) for g in goalies.values() for s in g["stops"]}
-    return {"asOf": today, "season": season, "logStarted": state["started"], "groups": groups, "bio": bio, "goalies": goalies}
+    return {"asOf": today, "season": season, "logStarted": state["started"], "groups": groups, "bios": bios, "goalies": goalies}
 
 
 def main():
@@ -206,7 +206,7 @@ def main():
         "/* Where each goalie has played this season, NHL feed, via build_goalie_moves.py. Appearances, not call-ups:\n"
         "   an event means the goalie played there after `since` and by `seen`. `stops` has no date order.\n"
         "   `now` is the NHL club the feed lists him with today (after a trade, the new one); empty when it lists none.\n"
-        "   `bio` has birth date and country of birth; `groups` puts each league in a Depth Charts group. */\n"
+        "   `bios` is id -> [birth date, country of birth]; `groups` puts each league in a Depth Charts group. */\n"
         "window.GOALIE_MOVES = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     print(f"{read} goalies read, {len(new)} new appearances, {sum(1 for e in new if e['moved_from'])} moves")
 
