@@ -1,9 +1,10 @@
-/* Depth Charts view on goalies.html. Layout "B Contract Timeline" (Goldy, 2026-12-22). The 32 clubs sit in one strip in alphabetical
+/* Team Dossiers (Depth Charts until 2026-12-22) on goalies.html. Layout "B Contract Timeline" (Goldy, 2026-12-22). The 32 clubs sit in one strip in alphabetical
    order as slanted tiles in their team colours (abbreviations, never logos), plus a gold UFA Watch tile. Clicking a club opens one
    frame: its name, division and AHL and ECHL affiliates, then a row per goalie grouped NHL, AHL / ECHL, Europe and College / Juniors
    (North America only; European juniors count as Europe), with nation and age under the name. Between name and contract sits the
    Elevator: this season's games, on one line per league the goalie has played in. Each contract is drawn across the seasons to the one it ends in, cap hit and agent at
-   its end. Under the club's name: a slim plate with its goaltending staff and EBUG. Below the frame: its 5v5 Team Defense from Natural Stat Trick.
+   its end. Under the club's name: a slim plate with its goaltending staff and EBUG. Below the frame: its 5v5 Team Defense from Natural Stat Trick, with the
+   club's own scoring heat map (NHL play-by-play) underneath in the same frame.
    Who is on which club, and in what order, is Goldy's depth sheet (NHL_TEAMS.nhl and .depth in nhl-teams-data.js, built by
    build_nhl_teams.py, owned by the NHL DataViz thread). Reuses the page's $, esc, DATA, byId and openGoalie. */
 (async () => {
@@ -262,6 +263,41 @@
       <text class="ax" x="${(L + X) / 2}" y="${H - 8}" text-anchor="middle">Shots against per 60 → more</text>
       <text class="ax" transform="translate(13 ${(Tp + Y) / 2}) rotate(-90)" text-anchor="middle">Expected goals per shot → more dangerous</text></svg>`;
   }
+  // Scoring heat map for the club in net (Goldy, 2026-12-22): the Scoring Heat Map's own contour lines and goal dots (goalies-advanced.js),
+  // for every shot on goal this club's goalies faced. GOAL_MAP.faced says which club was in net, so traded goalies count for the right one.
+  const GOALS = window.GOAL_MAP && window.GOAL_MAP.faced && typeof gmCells === "function" ? window.GOAL_MAP : null;
+  const HV = [["goals", "Goals"], ["shots", "Shots"], ["sv", "Save %"]], HS = [["all", "All"], ["0", "5v5"], ["1", "Penalty kill"]];
+  const hm = { view: "goals", str: "all", c: null, cells: null };
+  function heatMap(c) {
+    const el = adv.querySelector("#tmHeat"); if (!el) return;
+    hm.c = c; zPalette();
+    const code = String.fromCharCode(65 + GOALS.clubs.indexOf(c)), league = GOALS.shots.filter((s) => hm.str === "all" || s[4] === +hm.str), shots = league.filter((s) => GOALS.faced[s.i] === code);
+    hm.cells = gmCells({ g: true, view: hm.view, dots: true, shots, league, id: "tmHm" });
+    const goals = shots.filter((s) => s[3]), lgG = league.filter((s) => s[3]);
+    const svp = shots.length ? 1 - goals.length / shots.length : null, lsv = 1 - lgG.length / Math.max(1, league.length);
+    const near = (l) => (l.length ? l.filter((s) => gmDist(s) <= 20).length / l.length : 0);
+    const count = (l) => l.reduce((m, s) => ((m[gmZone(s[1], s[2])] = (m[gmZone(s[1], s[2])] || 0) + 1), m), {}), mine = count(goals), all = count(lgG);
+    const areas = GM_ZONES.map((z) => ({ n: z.name, g: mine[z.id] || 0, a: goals.length ? (mine[z.id] || 0) / goals.length : 0, b: (all[z.id] || 0) / Math.max(1, lgG.length) })).sort((x, y) => y.g - x.g).slice(0, 6);
+    const top = Math.max(.01, ...areas.flatMap((z) => [z.a, z.b]));
+    const seg = (list, cur, key, label) => `<div class="seg" role="group" aria-label="${label}">${list.map(([v, t]) => `<button type="button" data-hm="${key}" data-v="${v}" aria-pressed="${v === cur}">${t}</button>`).join("")}</div>`;
+    el.innerHTML = `<div class="tm-hh"><div><h4>Scoring heat map</h4><p>${hm.view === "sv" ? "Save % from each spot against the league's from the same spot: blue is better, coral is worse. Clear ice is close to the league rate, or has too few shots to judge." : `Where the ${hm.view === "goals" ? "goals" : "shots on goal"} against the ${esc(TEAMS[c].name)} come from. Each dot is a goal.`}</p></div>
+        <div class="tm-hs">${seg(HV, hm.view, "view", "Show")}${seg(HS, hm.str, "str", "Strength")}</div></div>
+      <div class="tm-hg"><div class="rink">${gmMap(hm.cells)}</div>
+        <div><dl class="tm-hk"><div><dt>Goals against</dt><dd>${goals.length}</dd></div><div><dt>Shots on goal</dt><dd>${shots.length.toLocaleString()}</dd></div>
+          <div><dt>Save %</dt><dd>${fmtSv(svp)}</dd><small>League ${fmtSv(lsv)}</small></div><div><dt>Goals from 20 ft or closer</dt><dd>${pct(near(goals))}</dd><small>League ${pct(near(lgG))}</small></div></dl>
+          <h5>Where the goals come from <span><i></i>${c}<i class="lg"></i>League</span></h5>
+          <ul class="tm-ha">${areas.map((z) => `<li><span>${esc(z.n)}</span><em><i style="width:${(z.a / top * 100).toFixed(1)}%"></i><u style="left:${(z.b / top * 100).toFixed(1)}%"></u></em><b>${pct(z.a)}</b><small>${pct(z.b)}</small></li>`).join("")}</ul>
+          <p class="tm-hn">NHL play-by-play, ${esc(GOALS.from)} to ${esc(GOALS.to)}. Empty nets and shootouts left out.</p></div></div>`;
+  }
+  if (GOALS && adv) {
+    adv.addEventListener("click", (e) => { const b = e.target.closest("button[data-hm]"); if (!b) return; const k = b.dataset.hm, v = b.dataset.v;
+      hm[k] = v; heatMap(hm.c); adv.querySelector(`button[data-hm="${k}"][data-v="${v}"]`).focus(); });
+    adv.addEventListener("mousemove", (e) => { if (e.target.closest("#tmHeat .rink")) gmHover(e, hm.cells); else if (e.target.closest("#tmHeat")) hideTip(); });
+    adv.addEventListener("mouseleave", hideTip);
+    const redraw = () => hm.c && heatMap(hm.c);   // the map's colours follow light and dark mode
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+    new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  }
   function defence(c) {
     if (!adv || !DF[c]) { if (adv) adv.hidden = true; return; }
     const k = TEAMS[c], d = DF[c], [kn, kt, kc] = kind(c);
@@ -278,7 +314,9 @@
           <div class="tm-sc">${scatter(c)}</div>
           <p class="tm-kind" style="--c:${kc}"><b>${kn}</b><span>At 5v5, the ${esc(k.name)} allow ${kt}.</span></p>
         </section>
+        ${GOALS ? `<section class="tm-hm" id="tmHeat"></section>` : ""}
       </div>`;
+    heatMap(c);
     if (was.length && adv.animate && !matchMedia("(prefers-reduced-motion:reduce)").matches) adv.querySelectorAll("g.me").forEach((g, i) => { if (!was[i]) return;
       g.animate([{ transform: `translate(${was[i][0] - g.dataset.x}px,${was[i][1] - g.dataset.y}px)` }, { transform: "none" }], { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)" }); });
   }

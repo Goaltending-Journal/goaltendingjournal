@@ -1,6 +1,7 @@
 /* 3D view of the Scoring Heat Map on goalies.html, drawn with three.js (loaded from jsDelivr when the 3D view is shown).
-   Same data and filters as the flat map: each hexagon becomes a column whose height follows its goals (or shots),
-   and each goal is a thin pin standing on top of the column it was shot from, in its Broadcast Steel shot-type colour
+   Same data and filters as the flat map: its contour steps and lines (Goldy's pick, 2026-12-22, in place of hexagon columns) are
+   draped over the ice, which rises where more goals (or shots) come from, and each goal is a thin pin standing on the surface
+   where it was shot from, in its Broadcast Steel shot-type colour
    (Goldy 2026-12-16: sharper than the old glowing orbs). One free view: drag to orbit, scroll or pinch to zoom. Click a pin
    to lock on: a reticle marks it and a broadcast lower third names the shooter, like the Master Oracle's HUD; a score bug
    shows the goalie and situation.
@@ -12,7 +13,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 const CX = 42.5, CZ = 40;                       // map point that sits at the scene origin
 const P = (x, y, h = 0) => new THREE.Vector3(x - CX, h, y - CZ);
 const NET = P(42.5, 10);                        // centre of the goal mouth
-const MAX_H = 12;                               // tallest column, in feet
+const MAX_H = 3.5;                               // highest point of the surface, in feet
 const PIN_H = 1.8, PIN_R = 0.045, HEAD_R = 0.2;   // each goal is a pin: a needle with a small round head
 export const VIEWS = [
   ["point", "From the point", P(42.5, 92, 26), P(42.5, 34, 0)],
@@ -31,9 +32,6 @@ function rinkShape() {
   return s;
 }
 const flatLine = (pts, mat, h = 0.03) => new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(([x, y]) => P(x, y, h))), mat);
-// is a flat-map point on the ice? (keeps hex columns from spilling over the boards)
-const onIce = (x, y) => x >= 0 && x <= 85 && y >= 0 && y <= 75 &&
-  !(y < 28 && (x < 28 ? Math.hypot(x - 28, y - 28) > 28 : x > 57 && Math.hypot(x - 57, y - 28) > 28));
 const arc = (cx, cy, r, a0, a1, n = 48) => [...Array(n + 1)].map((_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
 
 export function create(host, api) {
@@ -57,9 +55,9 @@ export function create(host, api) {
   scene.add(hemi, sun);
 
   // Static rink: ice, boards, lines, crease and net. Rebuilt only when the theme changes.
-  const rink = new THREE.Group(); scene.add(rink);
+  const rink = new THREE.Group(); scene.add(rink); let lit = "";
   function buildRink() {
-    rink.clear();
+    rink.clear(); lit = tok("--ice");
     const ice = tok("--ice"), line = tok("--line"), chalk = tok("--chalk"), crease = tok("--crease"), bad = tok("--bad");
     scene.background = new THREE.Color(tok("--boards"));
     // shapes are drawn in x/y; rotating +90° about X lays them flat with shape y -> scene +z
@@ -87,30 +85,27 @@ export function create(host, api) {
     rink.add(seg([L1, b[2], R1, b[3], b[2], b[3], b[2], b[0], b[3], b[1], b[0], b[1], L0, b[0], R0, b[1]]));
   }
 
-  // Data layers: one InstancedMesh for the hex columns and one for the pucks.
-  let cols = null, pucks = null, halos = null, cells = [], goals = [], pinAt = [], locked = -1;
+  // Data layers: the contour surface, and one InstancedMesh each for the pin heads and needles.
+  let surf = null, cur = null, pucks = null, halos = null, goals = [], pinAt = [], locked = -1;
   const tmp = new THREE.Object3D(), col = new THREE.Color();
   function update(c, opts) {
-    if (cols) { scene.remove(cols); cols.geometry.dispose(); cols.material.dispose(); cols = null; }
+    if (surf) { scene.remove(surf); surf.geometry.dispose(); surf.material.map.dispose(); surf.material.dispose(); surf = null; }
     if (pucks) { scene.remove(pucks); pucks.geometry.dispose(); pucks.material.dispose(); pucks = null; }
     if (halos) { scene.remove(halos); halos.geometry.dispose(); halos.material.dispose(); halos = null; }
-    const none = tok("--z-none") || tok("--glass");
-    cells = c.list.filter((b) => b.n > 0 && onIce(b.x, b.y));
-    const val = (b) => (opts.view === "goals" ? b.g : b.n);
-    const maxV = Math.max(1, ...cells.map(val));
-    const height = (b) => 0.25 + MAX_H * Math.pow(val(b) / maxV, 0.8);
-    const geo = new THREE.CylinderGeometry(c.r * 0.95, c.r * 0.95, 1, 6); geo.translate(0, 0.5, 0);
-    cols = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.05 }), Math.max(1, cells.length));
-    const top = new Map();
-    cells.forEach((b, i) => {
-      const h = opts.view === "goals" && !b.g ? 0.12 : height(b);
-      tmp.position.copy(P(b.x, b.y)); tmp.scale.set(1, h, 1); tmp.rotation.set(0, 0, 0); tmp.updateMatrix();
-      cols.setMatrixAt(i, tmp.matrix);
-      cols.setColorAt(i, col.set(b.fill && !String(b.fill).startsWith("url") ? b.fill : none));
-      top.set(b.k, h);
-    });
-    cols.count = cells.length; cols.instanceMatrix.needsUpdate = true; if (cols.instanceColor) cols.instanceColor.needsUpdate = true;
-    scene.add(cols);
+    cur = c; if (tok("--ice") !== lit) buildRink();   // light or dark mode changed
+    const heat = api.heat(c).h, [per, w, d] = api.grid, rise = (x, y) => MAX_H * api.at(heat, x, y);
+    const pos = new Float32Array(w * d * 3), uv = new Float32Array(w * d * 2), idx = new Uint32Array((w - 1) * (d - 1) * 6);
+    for (let j = 0, k = 0, q = 0; j < d; j++) for (let i = 0; i < w; i++, k++) {
+      pos.set([i / per - CX, 0.04 + MAX_H * heat[k], j / per - CZ], k * 3); uv.set([i / (w - 1), 1 - j / (d - 1)], k * 2);
+      if (i < w - 1 && j < d - 1) { idx.set([k, k + w, k + 1, k + 1, k + w, k + w + 1], q); q += 6; }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    geo.setIndex(new THREE.BufferAttribute(idx, 1)); geo.computeVertexNormals();
+    const map = new THREE.CanvasTexture(api.skin(c, tok("--ice"), tok("--chalk"), tok("--bad")));
+    map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    surf = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.45, alphaTest: 0.5, roughness: 0.9, metalness: 0, side: THREE.DoubleSide }));   // clear outside the boards
+    scene.add(surf);
     goals = opts.dots ? c.shots.filter((s) => s[3] && s[1] >= 25) : []; pinAt = [];
     if (goals.length) {
       const sg = new THREE.CylinderGeometry(PIN_R, PIN_R, PIN_H, 6); sg.translate(0, PIN_H / 2, 0);
@@ -121,10 +116,9 @@ export function create(host, api) {
       const colourOf = (s) => { const k = api.goalTok ? api.goalTok(s) : "--chalk"; if (!cache.has(k)) cache.set(k, new THREE.Color(tok(k) || tok("--chalk"))); return cache.get(k); };
       pinAt = [];
       goals.forEach((s, i) => {
-        const k = api.binKey(s, c.r), h = (top.get(k) || 0) + 0.02;
         // NHL locations are whole feet: spread each pin a little so goals from one spot stand side by side
         const j1 = ((i * 9301 + 49297) % 233280) / 233280 - 0.5, j2 = ((i * 4096 + 150889) % 714025) / 714025 - 0.5;
-        const x = api.mapX(s) + j1 * 0.9, y = api.mapY(s) + j2 * 0.9;
+        const x = api.mapX(s) + j1 * 0.9, y = api.mapY(s) + j2 * 0.9, h = rise(x, y) + 0.04;
         tmp.position.copy(P(x, y, h)); tmp.scale.set(1, 1, 1); tmp.updateMatrix();
         pucks.setMatrixAt(i, tmp.matrix); halos.setMatrixAt(i, tmp.matrix); pinAt.push(P(x, y, h + PIN_H));
         oc.copy(colourOf(s)); pucks.setColorAt(i, oc); halos.setColorAt(i, oc);
@@ -134,7 +128,7 @@ export function create(host, api) {
       scene.add(pucks); scene.add(halos);
     }
     lock(null); bugEl.innerHTML = api.bug ? `<span>GRP</span>${api.bug().map((t) => `<span>${esc(t)}</span>`).join("")}<span>${goals.length} goals</span>` : "";
-    renderer.domElement.setAttribute("aria-label", `3D ${opts.view === "goals" ? "goals" : opts.view === "shots" ? "shots" : "save %"} map: ${cells.length} spots, ${goals.length} goals shown as pins. Drag to turn, scroll to zoom, click a pin for who scored.`);
+    renderer.domElement.setAttribute("aria-label", `3D ${opts.view === "goals" ? "goals" : opts.view === "shots" ? "shots" : "save %"} map: ${goals.length} goals shown as pins. Drag to turn, scroll to zoom, click a pin for who scored.`);
     dirty = true;
   }
 
@@ -168,7 +162,7 @@ export function create(host, api) {
     lock(hit ? hit.instanceId : null);
   });
 
-  // Hover: pins first (who scored), then columns (goals on shots).
+  // Hover: pins first (who scored), then the surface (goals on shots around that spot).
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
   renderer.domElement.addEventListener("pointermove", (e) => {
     if (e.buttons) { api.hideTip(); return; }
@@ -177,8 +171,8 @@ export function create(host, api) {
     ray.setFromCamera(ptr, camera);
     const hp = [pucks, halos].filter(Boolean).flatMap((m) => ray.intersectObject(m)).sort((a, b) => a.distance - b.distance)[0];
     if (hp) return api.puckTip(e, goals[hp.instanceId]);
-    const hc = cols && ray.intersectObject(cols)[0];
-    if (hc) return api.cellTip(e, cells[hc.instanceId]);
+    const hc = surf && ray.intersectObject(surf)[0];
+    if (hc) return api.spotTip(e, cur, hc.point.x + CX, hc.point.z + CZ);
     api.hideTip();
   });
   renderer.domElement.addEventListener("pointerleave", () => api.hideTip());

@@ -29,17 +29,20 @@
   --z-lo: #efebe1; --z-hi: #e0603f;
   --z-bad: #e0603f; --z-mid: #ede9df; --z-good: #2c4a7a;
   --z-none: #ffffff; --z-hatch: #d8d0bd;
+  --z-ramp: #ffffff,#f9d9cc,#ef9f84,#dc5d3d; --z-line: #a83c20;   /* contour steps and the line between them */
   --r: 10px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --z-lo: #1d2330; --z-hi: #ff7a59; --z-bad: #ff7a59; --z-mid: #252b38; --z-good: #7fa6dc;
     --z-none: #141c1b; --z-hatch: #233130;
+  --z-ramp: #111917,#5b2f2c,#c4553f,#ff9d6e; --z-line: #ffd9c4;
   }
 }
 :root[data-theme="dark"]{
   --z-lo: #1d2330; --z-hi: #ff7a59; --z-bad: #ff7a59; --z-mid: #252b38; --z-good: #7fa6dc;
   --z-none: #141c1b; --z-hatch: #233130;
+  --z-ramp: #111917,#5b2f2c,#c4553f,#ff9d6e; --z-line: #ffd9c4;
 }
 *{box-sizing:border-box}
 html,body{background:var(--ice);color:var(--chalk)}
@@ -63,6 +66,8 @@ button,input,select{font:inherit;color:inherit}
 .views button i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);flex:none}
 .views button:hover{background:color-mix(in srgb,var(--crease) 8%,transparent)}
 .views button[aria-current="true"]{background:color-mix(in srgb,var(--crease) 18%,transparent);font-weight:700}
+.grail{--outside:#C9A45C}
+:root[data-theme="light"] .grail{--outside:#8a6f37}
 .gviews{min-width:0}
 .gviews>section:not(.on){display:none}
 /* Goalie Oracle (nhl-oracle.js): League Strip HUD, Goldy's pick 2026-12-16. A broadcast stage, dark in both themes. */
@@ -167,7 +172,7 @@ button,input,select{font:inherit;color:inherit}
 h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.03em;margin:0}
 .note{color:var(--mute);font-size:12px}
 
-/* Depth Charts, layout "B Contract Timeline" (Goldy, 2026-12-22): one strip of slanted team-colour tiles A to Z plus UFA Watch, then one frame per club with a contract timeline */
+/* Team Dossiers, layout "B Contract Timeline" (Goldy, 2026-12-22): one strip of slanted team-colour tiles A to Z plus UFA Watch, then one frame per club with a contract timeline */
 .gm-dz{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
 .gm-dz .sec-h h3{margin:0;font:600 20px var(--display)}
 .tm-t{position:relative;aspect-ratio:5/4;padding:0;border:0;border-radius:4px;cursor:pointer;transform:skewX(-10deg);overflow:hidden;isolation:isolate;
@@ -228,6 +233,29 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-sc g.o:hover circle:not(.hit){stroke:var(--chalk);stroke-width:1.5;fill-opacity:1}
 .tm-sc g.o:hover text{fill:var(--chalk)}
 .tm-sc g.me text{font:700 14px var(--f-data);fill:var(--chalk)}
+/* the club's scoring heat map: a full-width row under Rank and Defensive support, in the same frame */
+.tm-adv-g .tm-hm{grid-column:1/-1;border-left:0!important;border-top:1px solid var(--line);display:block}
+.tm-hh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap}
+.tm-hh>div:first-child{flex:1 1 300px}
+.tm-hs{display:flex;gap:8px;flex-wrap:wrap}
+.tm-hg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 32px;margin-top:16px;align-items:center}
+.tm-hg .rink svg{display:block;width:100%;height:auto;max-height:620px}
+.tm-hk{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:0}
+.tm-hk dt{font-size:12px;color:var(--mute)}
+.tm-hk dd{margin:3px 0 0;font:600 28px/1 var(--f-display);color:var(--chalk)}
+.tm-hk small,.tm-ha small{font-size:12px;color:var(--mute)}
+.tm-hm h5{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 8px;font:600 13.5px/1.3 var(--f-body);color:var(--chalk)}
+.tm-hm h5 span{display:flex;align-items:center;gap:6px;font-weight:400;font-size:12px;color:var(--mute)}
+.tm-hm h5 i{width:14px;height:6px;border-radius:3px;background:var(--z-hi)}
+.tm-hm h5 i.lg{width:2px;height:12px;margin-left:8px;background:var(--chalk)}
+.tm-ha{list-style:none;margin:0;padding:0}
+.tm-ha li{display:grid;grid-template-columns:minmax(96px,1.1fr) minmax(0,1.6fr) 38px 38px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.tm-ha em{position:relative;height:6px;border-radius:3px;background:color-mix(in srgb,var(--chalk) 8%,transparent)}
+.tm-ha em i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--z-hi)}
+.tm-ha em u{position:absolute;top:-4px;width:2px;height:14px;margin-left:-1px;background:var(--chalk)}
+.tm-ha b,.tm-ha small{text-align:right;font-family:var(--f-data)}
+.tm-hn{margin:14px 0 0;font-size:11.5px;color:var(--mute)}
+@media (max-width:880px){.tm-hg{grid-template-columns:minmax(0,1fr)}}
 .tm-kind{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin:14px 0 0;font-size:13.5px;line-height:1.45;color:var(--chalk)}
 .tm-kind b{font:600 17px/1.2 var(--f-display);color:var(--c)}
 :root[data-theme="light"] .tm-adv .me .dot{stroke:#fff;filter:drop-shadow(0 0 3px rgba(0,0,0,.45))}
@@ -477,8 +505,7 @@ tbody tr:last-child td{border-bottom:0}
 @media (max-width:520px){ .zone-card{padding:12px} .ztbl .mini th,.ztbl .mini td{padding:8px 6px} .ztbl td.l i{margin-right:6px} .zone-top .stats{flex-basis:100%} .zone-top .stats .kv{min-width:0;flex:1 1 40%} }
 
 /* goals heat map (goalies-advanced.js) */
-.rink .hx{stroke:var(--boards);stroke-width:.35;transition:filter .12s}
-.rink .hx:hover,.rink .hx.on{filter:brightness(1.08) saturate(1.2);stroke:var(--crease);stroke-width:.5}
+.rink .gdots.big .gd{stroke:var(--ice);stroke-width:.22}
 .rink .gd{cursor:pointer}
 .orb{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:0;flex:none}
 .rink .zlegend svg{display:inline-block;width:10px;height:10px}
@@ -487,9 +514,9 @@ tbody tr:last-child td{border-bottom:0}
 .zone-grid.is3d .rink{max-width:none}
 .zone-grid.is3d .gm-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 /* Broadcast Steel goal colours (Goldy 2026-12-16), brighter on the dark ground, deeper on light ice */
-#gmSec{--gs-wrist:#4f5b62;--gs-snap:#3d6f96;--gs-slap:#2c4f80;--gs-back:#a8740f;--gs-tip:#3d8a55;--gs-wrap:#b04040;--gs-other:#6f7c82}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #gmSec{--gs-wrist:#e6eef2;--gs-snap:#9cc6e8;--gs-slap:#6f9fd8;--gs-back:#f2c25c;--gs-tip:#a8dcb8;--gs-wrap:#e57373;--gs-other:#aab4ba}}
-:root[data-theme="dark"] #gmSec{--gs-wrist:#e6eef2;--gs-snap:#9cc6e8;--gs-slap:#6f9fd8;--gs-back:#f2c25c;--gs-tip:#a8dcb8;--gs-wrap:#e57373;--gs-other:#aab4ba}
+#gmSec,#tmAdv{--gs-wrist:#4f5b62;--gs-snap:#3d6f96;--gs-slap:#2c4f80;--gs-back:#a8740f;--gs-tip:#3d8a55;--gs-wrap:#b04040;--gs-other:#6f7c82}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#gmSec,#tmAdv){--gs-wrist:#e6eef2;--gs-snap:#9cc6e8;--gs-slap:#6f9fd8;--gs-back:#f2c25c;--gs-tip:#a8dcb8;--gs-wrap:#e57373;--gs-other:#aab4ba}}
+:root[data-theme="dark"] :is(#gmSec,#tmAdv){--gs-wrist:#e6eef2;--gs-snap:#9cc6e8;--gs-slap:#6f9fd8;--gs-back:#f2c25c;--gs-tip:#a8dcb8;--gs-wrap:#e57373;--gs-other:#aab4ba}
 /* 3D heat map HUD: score bug, lock-on reticle, lower third (goal-map-3d.js) */
 .gm3d-host{position:relative}
 .gm3d-bug{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;font:700 12px var(--f-data);pointer-events:none;z-index:2}
@@ -568,6 +595,8 @@ tbody tr:last-child td{border-bottom:0}
 .sub-viz{margin-top:30px}
 .sub-viz.first{margin-top:14px}
 .sub-viz h3{margin:0;font:600 20px/1.2 var(--display)}
+.sub-viz .sub-viz{margin-top:22px}
+.sub-viz h4{margin:0;font:600 16px/1.2 var(--display)}
 .bdc-go{display:flex;flex-wrap:wrap;gap:10px 22px;margin:4px 0 0;font-weight:600}
 @media (max-width:620px){.bdc-facts div{grid-template-columns:minmax(0,1fr)}}
 .notes{border-top:1px solid var(--line);padding-top:18px;color:var(--mute);font-size:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
@@ -608,19 +637,19 @@ tbody tr:last-child td{border-bottom:0}
 </header>
 
 <main class="wrap" id="main">
-  <header class="lid lid-photo" style="--lid-img:url(photos/dataviz-header.jpg);--lid-pos:88%;--lid-inner:1320px" aria-labelledby="h-goalies"><div class="tt"><div class="bar"></div><div class="eb">Project</div><h1 id="h-goalies">NHL DataViz</h1></div></header>
+  <header class="lid lid-photo" style="--lid-img:url(photos/dataviz-header.jpg);--lid-pos:88%;--lid-inner:1320px" aria-labelledby="h-goalies"><div class="tt"><div class="bar"></div><div class="eb">Powered by TRUE</div><h1 id="h-goalies">NHL DataViz Project</h1></div></header>
   <div class="gframe">
-  <aside class="grail rail-open" aria-label="Views">
+  <aside class="grail rail-open" aria-label="Toolkits">
     <div id="seasonSeg" hidden></div><!-- Season switch removed (Goldy, 2026-11-24): the page shows 2026-27 only -->
-    <nav aria-label="Views"><h5>Views</h5><ul class="views" id="views">
+    <!-- "Toolkits", their names and their order: Goldy, 2026-12-22. Gold dots are outside submissions -->
+    <nav aria-label="Toolkits"><h5>Toolkits</h5><ul class="views" id="views">
+      <li><button type="button" data-v="tmSec" style="--c:var(--jade-a)"><i></i>Team Dossiers</button></li>
       <li><button type="button" data-v="orSec" style="--c:var(--jade-a)"><i></i>Goalie Oracle</button></li>
-      <li><button type="button" data-v="tmSec" style="--c:var(--jade-a)"><i></i>Depth Charts</button></li>
       <li><button type="button" data-v="nstSec" style="--c:var(--jade-a)"><i></i>Advanced Stats</button></li>
       <li><button type="button" data-v="gmSec" style="--c:var(--jade-a)"><i></i>Scoring Heat Map</button></li>
-      <li><button type="button" data-v="gaxSec" style="--c:var(--jade-a)"><i></i>GSAx Analysis</button></li>
-      <li><button type="button" data-v="panesSec" style="--c:var(--jade-a)"><i></i>Back-to-Back Panes</button></li>
-      <li><button type="button" data-v="bdcSec" style="--c:var(--jade-a)"><i></i>Stathletes Big Data Cup</button></li>
-      <li><button type="button" data-v="subSec" style="--c:var(--crease)"><i></i>Submit A View</button></li>
+      <li><button type="button" data-v="panesSec" style="--c:var(--outside)"><i></i>B2B Panes</button></li>
+      <li><button type="button" data-v="bdcSec" style="--c:var(--outside)"><i></i>2027 Big Data Cup</button></li>
+      <li><button type="button" data-v="subSec" style="--c:var(--outside)"><i></i>Submit a Toolkit</button></li>
     </ul></nav>
   </aside>
   <div class="gviews" id="gviews">
@@ -637,9 +666,9 @@ tbody tr:last-child td{border-bottom:0}
     <p class="orh-note" id="orh-note"></p>
   </section>
 
-  <!-- Depth Charts (Goldy, 2026-11-26; layout "B Contract Timeline" 2026-12-22): clubs A to Z, each club's goalies on a contract timeline, its goaltending staff and EBUG, then its 5v5 Team Defense; nhl-teams-panel.js -->
+  <!-- Team Dossiers (Depth Charts until 2026-12-22; Goldy, 2026-11-26; layout "B Contract Timeline" 2026-12-22): clubs A to Z, each club's goalies on a contract timeline, its goaltending staff and EBUG, then its 5v5 Team Defense and scoring heat map; nhl-teams-panel.js -->
   <section id="tmSec">
-    <div class="sec-h"><h2>Depth Charts</h2></div>
+    <div class="sec-h"><h2>Team Dossiers</h2></div>
     <div class="tm-grid" id="tmGrid" role="group" aria-label="Clubs"></div>
     <div class="tm-stage" id="tmStage" aria-live="polite"></div>
     <div class="tm-adv" id="tmAdv" hidden></div>
@@ -696,6 +725,32 @@ tbody tr:last-child td{border-bottom:0}
         <div class="chart" id="c-nstscatter"></div>
       </div>
     </div>
+    <!-- GSAx Analysis, part of Advanced Stats since 2026-12-22 (Goldy): GSAA vs. GSAx, Impact GSAx and SV% vs. GAA, once its own view; old #gaxSec, #gsaxSec, #impSec and #scatterSec links still land here -->
+    <div class="viz sub-viz" id="gaxSec">
+    <div class="sec-h"><h3>GSAx Analysis</h3><span class="note">Goals saved above expected, three ways</span></div>
+    <div class="viz sub-viz first" id="gsaxSec">
+      <div class="sec-h"><h4>GSAA vs. GSAx</h4><span class="note">Goals saved above average and above expected</span></div>
+      <div class="panel">
+        <div class="panel-h"><p id="gsaxSub"></p><button class="hidebtn" data-more="gsax" hidden></button></div>
+        <div class="flegend" id="gsaxKey"></div>
+        <div class="chart" id="c-gsax"></div>
+      </div>
+    </div>
+    <div class="sub-viz" id="impSec">
+    <div class="sec-h"><div class="sec-l"><h4>Impact GSAx</h4><div class="seg" role="group" aria-label="Sort by" id="impSort"></div></div><span class="note" id="impNote"></span></div>
+    <p class="imp-lede">Impact GSAx counts each save by how much a goal there would have changed the game. Each cell is goals saved above expected in that situation. Close means a one-goal or tied game; late is the 3rd period or overtime.</p>
+    <div class="filters">
+      <div class="field"><label for="impMin">Min shots</label><input id="impMin" type="range" min="0" max="400" step="10" value="100"><span class="num" id="impMinV" style="width:30px">100</span></div>
+      <span class="note" id="impCount"></span>
+      <span class="imp-key" id="impKey" aria-hidden="true"></span>
+    </div>
+    <div class="tbl-wrap imp-tbl"><table id="impTbl"><thead></thead><tbody></tbody></table></div>
+    </div>
+    <div class="viz sub-viz" id="scatterSec">
+      <div class="sec-h"><h4>SV% vs. GAA</h4><span class="note">Top right is best. Bubble size is games played. Hover for detail, click to open.</span></div>
+      <div class="panel"><div class="chart" id="c-scatter"></div></div>
+    </div>
+    </div>
     <!-- Leaderboard and Workload merged into Advanced stats (Goldy, 2026-11-26); #lbSec links still land here -->
     <div class="viz sub-viz" id="lbSec">
     <div class="sec-h"><div class="sec-l"><h3>Leaderboard</h3><div class="seg" role="group" aria-label="Leaderboard measure" id="lbMetric"></div></div><span class="note" id="lbNote"></span></div>
@@ -734,42 +789,16 @@ tbody tr:last-child td{border-bottom:0}
 
 
 
-  <!-- GSAx Analysis (Goldy, 2026-11-24): GSAA vs. GSAx, Impact GSAx and SV% vs. GAA, once three views; old #gsaxSec, #impSec and #scatterSec links still land here -->
-  <section id="gaxSec">
-    <div class="sec-h"><h2>GSAx Analysis</h2><span class="note">Goals saved above expected, three ways</span></div>
-    <div class="viz sub-viz first" id="gsaxSec">
-      <div class="sec-h"><h3>GSAA vs. GSAx</h3><span class="note">Goals saved above average and above expected</span></div>
-      <div class="panel">
-        <div class="panel-h"><p id="gsaxSub"></p><button class="hidebtn" data-more="gsax" hidden></button></div>
-        <div class="flegend" id="gsaxKey"></div>
-        <div class="chart" id="c-gsax"></div>
-      </div>
-    </div>
-    <div class="sub-viz" id="impSec">
-    <div class="sec-h"><div class="sec-l"><h3>Impact GSAx</h3><div class="seg" role="group" aria-label="Sort by" id="impSort"></div></div><span class="note" id="impNote"></span></div>
-    <p class="imp-lede">Impact GSAx counts each save by how much a goal there would have changed the game. Each cell is goals saved above expected in that situation. Close means a one-goal or tied game; late is the 3rd period or overtime.</p>
-    <div class="filters">
-      <div class="field"><label for="impMin">Min shots</label><input id="impMin" type="range" min="0" max="400" step="10" value="100"><span class="num" id="impMinV" style="width:30px">100</span></div>
-      <span class="note" id="impCount"></span>
-      <span class="imp-key" id="impKey" aria-hidden="true"></span>
-    </div>
-    <div class="tbl-wrap imp-tbl"><table id="impTbl"><thead></thead><tbody></tbody></table></div>
-    </div>
-    <div class="viz sub-viz" id="scatterSec">
-      <div class="sec-h"><h3>SV% vs. GAA</h3><span class="note">Top right is best. Bubble size is games played. Hover for detail, click to open.</span></div>
-      <div class="panel"><div class="chart" id="c-scatter"></div></div>
-    </div>
-  </section>
 
 
 
   <section id="panesSec">
-    <div class="sec-h"><h2>Back-to-Back Panes</h2></div>
+    <div class="sec-h"><h2>B2B Panes</h2></div>
     <iframe class="panes" id="panesFrame" title="Brad's Goalie Panes: every goalie start this season as a 3D stack of team panes, showing back-to-backs" data-src="panes/index.html?embed"></iframe>
   </section>
 
   <section id="bdcSec" aria-labelledby="h-bdc">
-    <div class="sec-h"><h2 id="h-bdc">Stathletes Big Data Cup</h2><span class="note">Synopsis by the GRP from <a href="https://stathletes.com/big-data-cup" target="_blank" rel="noopener noreferrer">Stathletes</a></span></div>
+    <div class="sec-h"><h2 id="h-bdc">2027 Big Data Cup</h2><span class="note">Synopsis by the GRP from <a href="https://stathletes.com/big-data-cup" target="_blank" rel="noopener noreferrer">Stathletes</a></span></div>
     <div class="bdc">
       <p class="bdc-lead">An open hockey analytics competition that gives up-and-coming analysts real data to work with and pushes hockey research forward. It is run by Stathletes with the Rotman School of Management, the Sport Performance Lab and the University of Toronto Sports Analytics Student Group.</p>
       <h3>Big Data Cup 2027: a goalie dataset</h3>
@@ -785,9 +814,9 @@ tbody tr:last-child td{border-bottom:0}
   </section>
 
   <section id="subSec" aria-labelledby="h-sub">
-    <div class="sec-h"><h2 id="h-sub">Submit A View</h2><span class="note">Open to anyone</span></div>
+    <div class="sec-h"><h2 id="h-sub">Submit a Toolkit</h2><span class="note">Open to anyone</span></div>
     <div class="bdc">
-      <p class="bdc-lead">NHL Goalie DataViz is an open, community-built library. Anyone can submit a view: a repository or a visual file that shows evidence-based research or NHL play-by-play data, with goalies at the centre of it.</p>
+      <p class="bdc-lead">NHL Goalie DataViz is an open, community-built library. Anyone can submit a toolkit: a repository or a visual file that shows evidence-based research or NHL play-by-play data, with goalies at the centre of it.</p>
       <h3>What fits</h3>
       <dl class="bdc-facts">
         <div><dt>Research</dt><dd>A visual built from a peer-reviewed study, systematic review or examined thesis on ice hockey goaltending, with the full citation.</dd></div>
@@ -796,17 +825,17 @@ tbody tr:last-child td{border-bottom:0}
       </dl>
       <h3>What to send</h3>
       <dl class="bdc-facts">
-        <div><dt>The view</dt><dd>A link to the repository, or the file itself, with a title and two or three lines on what it shows.</dd></div>
+        <div><dt>The toolkit</dt><dd>A link to the repository, or the file itself, with a title and two or three lines on what it shows.</dd></div>
         <div><dt>Sources</dt><dd>Every data source, with its date range. Public data only: no paywalled or subscription data, and Natural Stat Trick credited wherever its numbers are used.</dd></div>
-        <div><dt>Method</dt><dd>How the numbers were made, so someone else could rebuild the view from the same data.</dd></div>
-        <div><dt>Credit</dt><dd>The name you want shown on the view, and a link if you like.</dd></div>
+        <div><dt>Method</dt><dd>How the numbers were made, so someone else could rebuild the toolkit from the same data.</dd></div>
+        <div><dt>Credit</dt><dd>The name you want shown on the toolkit, and a link if you like.</dd></div>
       </dl>
       <h3>Before you send</h3>
       <dl class="bdc-facts">
         <div><dt>Visuals</dt><dd>Your own drawing only: no player photos, team logos or NHL marks.</dd></div>
-        <div><dt>Review</dt><dd>The editor checks every view against the data and the GRP standards, may ask for changes, and replies personally. Accepted views are credited to you on this page.</dd></div>
+        <div><dt>Review</dt><dd>The editor checks every toolkit against the data and the GRP standards, may ask for changes, and replies personally. Accepted toolkits are credited to you on this page.</dd></div>
       </dl>
-      <p class="bdc-go"><a href="mailto:info@goaltendingresearch.com?subject=Submit%20a%20View">Email info@goaltendingresearch.com</a><a href="https://github.com/Goaltending-Journal/goaltendingjournal/issues/new?title=Submit%20a%20View%3A%20" target="_blank" rel="noopener noreferrer">Open a GitHub issue ↗</a></p>
+      <p class="bdc-go"><a href="mailto:info@goaltendingresearch.com?subject=Submit%20a%20Toolkit">Email info@goaltendingresearch.com</a><a href="https://github.com/Goaltending-Journal/goaltendingjournal/issues/new?title=Submit%20a%20Toolkit%3A%20" target="_blank" rel="noopener noreferrer">Open a GitHub issue ↗</a></p>
     </div>
   </section>
 
@@ -1115,17 +1144,18 @@ const mix = (a,b,t) => { const A=hex(a),B=hex(b); return "#"+A.map((v,i)=>Math.r
 const lum = h => { const [r,g,b]=hex(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}); return .2126*r+.7152*g+.0722*b; };
 // League view: one hue, brighter where more pucks get through. Goalie view: diverging around the league rate.
 // Colours come from the --z-* tokens in the stylesheet so the maps follow light and dark mode.
-const ZSEQ = ["",""], ZDIV = {}, ZC = {}, ZSEQ_LO=.75, ZDIV_MAX=.08;
+const ZSEQ = ["",""], ZRAMP = [], ZDIV = {}, ZC = {}, ZSEQ_LO=.75, ZDIV_MAX=.08;
 function zPalette(){
   const cs=getComputedStyle(document.documentElement), v=n=>cs.getPropertyValue("--z-"+n).trim();
   ZSEQ[0]=v("lo"); ZSEQ[1]=v("hi"); ZDIV.bad=v("bad"); ZDIV.mid=v("mid"); ZDIV.good=v("good"); ZC.none=v("none"); ZC.hatch=v("hatch");
+  ZRAMP.splice(0,9,...v("ramp").split(",").map(c=>c.trim())); ZC.line=v("line");
 }
 const seqFill = sv => mix(ZSEQ[0], ZSEQ[1], Math.min(1, Math.max(0, (1-sv)/(1-ZSEQ_LO))));
 const divFill = d => d>=0 ? mix(ZDIV.mid, ZDIV.good, Math.min(1, d/ZDIV_MAX)) : mix(ZDIV.mid, ZDIV.bad, Math.min(1, -d/ZDIV_MAX));
 
 /* ---------- footer ---------- */
 $("#foot").innerHTML = `
-  <div><h4>The Project</h4><p>In support of NHL goaltending analytics, we are providing an open-source platform where anyone is welcome to share their dataviz work with the community. Just <a href="#subSec">submit a Module</a> (we call them Views) at any time and we'll approve it, install it, test it on the dev site, then push to prod! <a href="#panesSec">Brad's Goalie Panes</a> module is a great example.</p></div>
+  <div><h4>The Project</h4><p>In support of NHL goaltending analytics, we are providing an open-source platform where anyone is welcome to share their dataviz work with the community. Just <a href="#subSec">submit a Toolkit</a> at any time and we'll approve it, install it, test it on the dev site, then push to prod! <a href="#panesSec">Brad's Goalie Panes</a> toolkit is a great example.</p></div>
   <div><h4>Data Usage</h4><p>Season totals, records, and bios come from the NHL's public stats feed (api.nhle.com). Shot and goal locations for the Scoring Heat Map come from the NHL play-by-play feed (api-web.nhle.com). Note: Empty net goals and shootouts are left out. Advanced stats, expected goals, and danger levels data comes from our API key with <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener">Natural Stat Trick</a>. All data captured daily.</p></div>
   <div><h4>Data Certainty</h4><p>All save percentage ranges are empirical Bayes estimates. Each goalie starts at the league rate, with the spread being measured from ${UN.priorGoalies} goalies with ${UN.priorShots}+ shots last season, and moves toward their own record as shots accrue. Profiles include links to QuantHockey and PuckPedia data. Full methodology can be found in the <a href="about.html#ethics">Ethics and Standards</a> section.</p></div>`;
 
@@ -1274,7 +1304,7 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
 <script src="nhl-oracle.js"></script>
 
 <script>
-/* Views: the rail shows one section at a time; the choice is kept in the address (#gmSec) and in this browser */
+/* Toolkits: the rail shows one section at a time; the choice is kept in the address (#gmSec) and in this browser */
 // Brad's Goalie Panes runs in its own frame: load it the first time its view opens, and keep its light or dark theme in step with this page
 (function panes(){
   const sec=document.getElementById("panesSec"), f=document.getElementById("panesFrame");
@@ -1295,7 +1325,7 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
   function show(id,push){
     const ok=usable(); if(!ok.length) return;
     const inner=id&&document.getElementById(id), host=inner&&inner.closest("#gviews>section"); if(host) id=host.id;
-    if(!ok.some(b=>b.dataset.v===id)) id=(ok.find(b=>b.dataset.v==="gmSec")||ok[0]).dataset.v;
+    if(!ok.some(b=>b.dataset.v===id)) id=(ok.find(b=>b.dataset.v==="tmSec")||ok[0]).dataset.v;
     cur=id;
     box.querySelectorAll(":scope>section").forEach(s=>s.classList.toggle("on",s.id===id));
     btns.forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===id)));
@@ -1310,7 +1340,9 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
     const t=document.getElementById(a.getAttribute("href").slice(1)); const s=t&&t.closest("#gviews>section");
     if(s&&s.id!==cur){ show(s.id,false); requestAnimationFrame(()=>t.scrollIntoView()); } });
   let saved=null; try{ saved=localStorage.getItem("ga:view"); }catch(e){}
-  show(location.hash.slice(1)||saved||"gmSec",false);
+  show(location.hash.slice(1)||saved||"tmSec",false);
+  const part=location.hash.length>1&&document.getElementById(location.hash.slice(1));   // a link to a part of a toolkit, such as #impSec
+  if(part&&part.id!==cur&&part.closest("#gviews")) addEventListener("load",()=>setTimeout(()=>part.scrollIntoView(),300));
 })();
 </script>
 </body>

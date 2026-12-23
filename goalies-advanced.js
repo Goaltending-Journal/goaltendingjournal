@@ -17,8 +17,8 @@ const GM = window.GOAL_MAP;
 const GM_RINK = `M0 75 V28 A28 28 0 0 1 28 0 H57 A28 28 0 0 1 85 28 V75 Z`;
 const GM_VIEWS = [["goals","Goals"],["shots","Shots"],["sv","Save %"]];
 const GM_STR = [["all","All"],["0","5v5"],["1","Power play against"],["2","Short-handed"]];
-const GM_SIZE = {goals:3.2, shots:3.2, sv:4.6};   // hex radius in feet
-const GM_MIN = {goalie:6, league:25};             // fewest shots in a hex to colour it by save %
+const GM_BLUR = {goals:3, shots:2.5, sv:4.5};   // how far each shot spreads into the heat, in feet
+const GM_MIN = {goalie:6, league:25};             // fewest shots around a spot to colour it by save %
 // Each shot type gets a Broadcast Steel colour (Goldy's pick 2026-12-16, --gs-* in goalies.html), so goal marks on the map
 // match the bars under "How the goals went in"
 const SHOT_TOK = {wrist:"--gs-wrist",snap:"--gs-snap",slap:"--gs-slap",backhand:"--gs-back","tip-in":"--gs-tip",deflected:"--gs-tip","wrap-around":"--gs-wrap",poke:"--gs-other",bat:"--gs-other"};
@@ -26,7 +26,7 @@ const shotTok = s => SHOT_TOK[GM.shotTypes[s[5]]] || "--fog";
 const SHOT_NAMES = {wrist:"Wrist",snap:"Snap",slap:"Slap",backhand:"Backhand","tip-in":"Tip-in",deflected:"Deflection","wrap-around":"Wrap-around",poke:"Poke",bat:"Batted","between-legs":"Between the legs",cradle:"Lacrosse"};
 const gm = {
   id: store.get("gm:goalie",""), view: store.get("gm:view","goals"), str: store.get("gm:str","all"),
-  dots: store.get("gm:dots", true), hidden: store.get("gm:hidden", false), on: null,
+  dots: store.get("gm:dots", true), hidden: store.get("gm:hidden", false),
   dim: store.get("gm:dim","3d"), cam: "point"
 };
 if(gm.dim!=="3d") gm.dim="2d";
@@ -55,78 +55,112 @@ function gmShots(goalieOnly){
   const gi = goalieOnly ? GM.goalies.findIndex(g=>String(g[0])===gm.id) : -1;
   return GM.shots.filter(s=>(gi<0 || s[0]===gi) && (gm.str==="all" || s[4]===+gm.str));
 }
-// Axial hex coordinates of the cell a shot falls in (pointy-top hexes of radius r)
-function hexQR(s, r){
-  const s3=Math.sqrt(3), X=gmX(s[2]), Y=gmY(s[1]);
-  let q=(s3/3*X - Y/3)/r, rr=(2/3*Y)/r, cx=-q-rr;
-  let Q=Math.round(q), R=Math.round(rr), C=Math.round(cx);
-  const dq=Math.abs(Q-q), dr=Math.abs(R-rr), dc=Math.abs(C-cx);
-  if(dq>dr && dq>dc) Q=-R-C; else if(dr>dc) R=-Q-C;
-  return [Q,R];
-}
-function hexBins(shots, r){
-  const bins=new Map(), s3=Math.sqrt(3);
+/* Contour Lines (Goldy's pick, 2026-12-22, in place of the hexagons): every shot is spread over a few feet of ice on a half-foot
+   grid, and the heat is drawn in clean steps with a fine line at each one. The flat maps and the 3D rink share it. */
+const GF = 2, GF_W = 85*GF+1, GF_H = 75*GF+1, GF_PX = 10, GF_STEPS = 6, SV_STEPS = 3;   // grid points per foot, grid size, pixels per foot
+function gmBlur(shots, feet, goalsOnly){
+  const a=new Float32Array(GF_W*GF_H), sg=feet*GF, R=Math.ceil(sg*3), k=[...Array(2*R+1)].map((_,i)=>Math.exp(-((i-R)**2)/(2*sg*sg))), t=k.reduce((x,y)=>x+y,0);
   for(const s of shots){
-    if(s[1]<25) continue; // outside the zone: counted in the table, not drawn
-    const [Q,R]=hexQR(s, r);
-    const k=Q+","+R; let b=bins.get(k);
-    if(!b){ b={q:Q,r:R,x:r*s3*(Q+R/2),y:r*1.5*R,n:0,g:0,k}; bins.set(k,b); }
-    b.n++; b.g+=s[3];
+    if(s[1]<25 || (goalsOnly && !s[3])) continue;   // outside the zone: counted in the table, not drawn
+    a[Math.max(0,Math.min(GF_H-1,Math.round(gmY(s[1])*GF)))*GF_W + Math.max(0,Math.min(GF_W-1,Math.round(gmX(s[2])*GF)))]++;
   }
-  return bins;
+  const pass=(src,across)=>{ const o=new Float32Array(a.length);
+    for(let y=0;y<GF_H;y++) for(let x=0;x<GF_W;x++){ const v=src[y*GF_W+x]; if(!v) continue;
+      const at=across?x:y, end=across?GF_W:GF_H, step=across?1:GF_W, base=across?y*GF_W:x;
+      for(let j=Math.max(0,at-R), J=Math.min(end-1,at+R); j<=J; j++) o[base+j*step]+=v*k[j-at+R]/t; }
+    return o; };
+  return pass(pass(a,true),false);
 }
-const hexPts = (x,y,r) => [...Array(6)].map((_,i)=>{ const a=Math.PI/180*(60*i-30); return (x+r*Math.cos(a)).toFixed(2)+","+(y+r*Math.sin(a)).toFixed(2); }).join(" ");
-
-function gmCells(){
-  const g=gmGoalie(), shots=gmShots(!!g), r=GM_SIZE[gm.view];
-  const bins=hexBins(shots, r);
-  let lg=null;
-  if(gm.view==="sv"){ lg=hexBins(gmShots(false), r); }
-  const list=[...bins.values()];
-  const maxN=Math.max(1,...list.map(b=>gm.view==="goals"?b.g:b.n));
-  const minN = g ? GM_MIN.goalie : GM_MIN.league;
-  for(const b of list){
-    b.sv = b.n ? 1-b.g/b.n : null;
-    if(gm.view==="sv"){
-      const L=lg.get(b.k); b.lsv = L&&L.n ? 1-L.g/L.n : null;
-      b.thin = b.n<minN;
-      b.d = g && b.lsv!=null ? b.sv-b.lsv : null;
-      b.fill = b.thin ? "url(#gmHatch)" : g ? divFill(b.d) : seqFill(b.sv);
-    } else {
-      const v = gm.view==="goals" ? b.g : b.n;
-      b.fill = v ? mix(ZSEQ[0], ZSEQ[1], Math.min(1, .18 + .82*Math.sqrt(v/maxN))) : null;
-    }
+// Value at a map point (feet), between the four grid points around it
+function gmAt(a, x, y){
+  const X=Math.max(0,Math.min(GF_W-1.001,x*GF)), Y=Math.max(0,Math.min(GF_H-1.001,y*GF)), i=X|0, j=Y|0, u=X-i, v=Y-j, k=j*GF_W+i;
+  return (a[k]*(1-u)+a[k+1]*u)*(1-v)+(a[k+GF_W]*(1-u)+a[k+GF_W+1]*u)*v;
+}
+// o is a map other than the Scoring Heat Map's own (Team Dossiers): {g, view, dots, shots, league, id}
+function gmCells(o){
+  const g=o?o.g:gmGoalie(), view=o?o.view:gm.view, shots=o?o.shots:gmShots(!!g);
+  return {g, view, shots, league: view==="sv"&&g ? (o?o.league:gmShots(false)) : null, dots:o?o.dots:gm.dots, id:o?o.id:"gm"};
+}
+// The heat behind a map: v = the value each step is cut from, a = how sure we are (0-1), h = height for the 3D rink
+function gmHeat(c){
+  if(c.heat) return c.heat;
+  const N=GF_W*GF_H, v=new Float32Array(N), a=new Float32Array(N).fill(1), h=new Float32Array(N), top=f=>f.reduce((m,x)=>Math.max(m,x),0)||1;
+  if(c.view!=="sv"){
+    const f=gmBlur(c.shots, GM_BLUR[c.view], c.view==="goals"), m=top(f);
+    for(let i=0;i<N;i++){ v[i]=Math.pow(f[i]/m,.62); h[i]=Math.max(0,(v[i]-1/GF_STEPS)/(1-1/GF_STEPS)); }
+    return c.heat={v,a,h,steps:GF_STEPS};
   }
-  return {g, shots, list, r, maxN};
+  const b=GM_BLUR.sv, n=gmBlur(c.shots,b), gl=gmBlur(c.shots,b,true), m=top(n), near=4*Math.PI*(b*GF)**2, min=c.g?GM_MIN.goalie:GM_MIN.league;
+  const ln=c.league&&gmBlur(c.league,b), lg=c.league&&gmBlur(c.league,b,true);
+  for(let i=0;i<N;i++){
+    const miss=n[i]>1e-7 ? gl[i]/n[i] : 0;
+    v[i] = c.league ? (n[i]>1e-7&&ln[i]>1e-7 ? Math.max(-1.4,Math.min(1.4,(lg[i]/ln[i]-miss)/ZDIV_MAX)) : 0) : Math.min(1.4, miss/(1-ZSEQ_LO));
+    a[i]=Math.min(1, n[i]*near/min); h[i]=Math.pow(n[i]/m,.8);
+  }
+  return c.heat={v,a,h,steps:c.league?SV_STEPS:GF_STEPS};
+}
+// Draw the steps and their lines. Clear where there is little to show, so the ice comes through.
+function gmPaint(c){
+  const H=gmHeat(c), W=85*GF_PX, HH=75*GF_PX, cv=document.createElement("canvas"); cv.width=W; cv.height=HH;
+  const x=cv.getContext("2d"), img=x.createImageData(W,HH), d=img.data, div=!!c.league, n=H.steps, slope=new Float32Array(GF_W*GF_H);
+  for(let j=0;j<GF_H;j++) for(let i=0;i<GF_W;i++){ const k=j*GF_W+i, l=i?k-1:k, r=i<GF_W-1?k+1:k, u=j?k-GF_W:k, w=j<GF_H-1?k+GF_W:k;
+    slope[k]=Math.hypot((H.v[r]-H.v[l])/(r-l||1),(H.v[w]-H.v[u])/((w-u)/GF_W||1))*n*GF/GF_PX; }   // steps per pixel
+  const ramp=ZRAMP.map(hex), line=hex(ZC.line), good=hex(ZDIV.good), bad=hex(ZDIV.bad);
+  const heat=t=>{ const u=Math.min(.9999,Math.max(0,t))*(ramp.length-1), i=u|0; return ramp[i].map((v,q)=>v+(ramp[i+1][q]-v)*(u-i)); };
+  const steps=[...Array(n+1)].map((_,i)=>heat(i/n));
+  for(let j=0,k=0;j<HH;j++) for(let i=0;i<W;i++,k+=4){
+    const X=(i+.5)/GF_PX, Y=(j+.5)/GF_PX, w=gmAt(H.v,X,Y)*n, near=Math.round(w), step=Math.min(n,Math.abs(div?Math.trunc(w):Math.floor(w)));
+    let e=0; if(near && Math.abs(near)<=n) e=Math.max(0,Math.min(1, 1.5-Math.abs(w-near)/Math.max(gmAt(slope,X,Y),1e-5)));
+    if(!step && !e) continue;
+    const sure=gmAt(H.a,X,Y), col=div?(w<0?bad:good):steps[step]; let al=div?step/n:step?1:0, out=col;
+    if(e){ const la=div?.9*e:.55*e, tot=la+al*(1-la), lc=div?col:line; out=col.map((v,q)=>(lc[q]*la+v*al*(1-la))/tot); al=tot; }
+    d[k]=out[0]; d[k+1]=out[1]; d[k+2]=out[2]; d[k+3]=255*al*sure;
+  }
+  x.putImageData(img,0,0);
+  return cv;
+}
+const GM_LINES = `M36.5 11 A6 6 0 0 0 48.5 11 M39.5 11 V7.7 H45.5 V11 M35.5 31 A15 15 0 1 0 5.5 31 A15 15 0 1 0 35.5 31 M79.5 31 A15 15 0 1 0 49.5 31 A15 15 0 1 0 79.5 31`;
+// The same picture for the 3D rink: solid ice under the heat, with the markings draped over it
+function gmSkin(c, ice, chalk, red){
+  const heat=gmPaint(c), cv=document.createElement("canvas"); cv.width=heat.width*2; cv.height=heat.height*2;
+  const x=cv.getContext("2d"); x.scale(GF_PX*2,GF_PX*2); x.clip(new Path2D(GM_RINK));
+  x.fillStyle=ice; x.fillRect(0,0,85,75); x.drawImage(heat,0,0,85,75);
+  x.lineWidth=.22; x.globalAlpha=.35; x.strokeStyle=chalk; x.stroke(new Path2D(GM_LINES));
+  x.globalAlpha=.6; x.strokeStyle=red; x.stroke(new Path2D("M0 11 H85"));
+  return cv;
 }
 function gmMap(c){
-  let s=`<svg viewBox="-1 -1 87 92" role="img" aria-label="Heat map of ${gm.view==="goals"?"goals against":gm.view==="shots"?"shots on goal":"save percentage"} by location, goal at the top"><defs>
-    <clipPath id="gmClip"><path d="${GM_RINK}"/></clipPath>
-    <pattern id="gmHatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="2.4" fill="${ZC.none}"/><line x1="0" y1="0" x2="0" y2="2.4" stroke="${ZC.hatch}" stroke-width="1"/></pattern></defs>
-    <path d="${GM_RINK}" fill="var(--ice)"/><g clip-path="url(#gmClip)">`;
-  s += c.list.filter(b=>b.fill).map(b=>`<polygon class="hx${gm.on===b.k?" on":""}" data-hx="${b.k}" points="${hexPts(b.x,b.y,c.r*.97)}" fill="${b.fill}"/>`).join("");
-  s += `</g><g class="mk"><path d="${GM_RINK}"/><line x1="0" y1="11" x2="85" y2="11" clip-path="url(#gmClip)"/>
-    <path d="M36.5 11 A6 6 0 0 0 48.5 11"/><rect x="39.5" y="7.7" width="6" height="3.3"/>
-    <circle cx="20.5" cy="31" r="15"/><circle cx="64.5" cy="31" r="15"/></g>
+  let s=`<svg viewBox="-1 -1 87 92" role="img" aria-label="Heat map of ${c.view==="goals"?"goals against":c.view==="shots"?"shots on goal":"save percentage"} by location, goal at the top"><defs>
+    <clipPath id="${c.id}Clip"><path d="${GM_RINK}"/></clipPath></defs>
+    <path class="gm-ice" d="${GM_RINK}" fill="var(--ice)"/><g clip-path="url(#${c.id}Clip)">${c.shots.length?`<image href="${gmPaint(c).toDataURL()}" width="85" height="75" preserveAspectRatio="none"/>`:""}</g>
+    <g class="mk"><path d="${GM_RINK}"/><line x1="0" y1="11" x2="85" y2="11" clip-path="url(#${c.id}Clip)"/><path d="${GM_LINES}"/></g>
     <line x1="0" y1="75" x2="85" y2="75" stroke="var(--crease)" stroke-opacity=".7" stroke-width="1.2"/>`;
-  if(gm.dots && gm.view!=="sv"){
+  if(c.dots && c.view!=="sv"){
     const goals=c.shots.filter(s=>s[3] && s[1]>=25);
     const big = goals.length<=250;
-    s += `<g class="gdots">` + goals.map(s=>`<circle class="gd" data-gi="${s.i}" cx="${gmX(s[2]).toFixed(1)}" cy="${gmY(s[1]).toFixed(1)}" r="${big?.75:.48}" style="fill:var(${shotTok(s)})"/>`).join("") + `</g>`;
+    s += `<g class="gdots${big?" big":""}">` + goals.map(s=>`<circle class="gd" data-gi="${s.i}" cx="${gmX(s[2]).toFixed(1)}" cy="${gmY(s[1]).toFixed(1)}" r="${big?.78:.48}" style="fill:var(${shotTok(s)})"/>`).join("") + `</g>`;
   }
   const long=c.shots.filter(s=>s[1]<25), lg=long.reduce((a,s)=>a+s[3],0);
   s += `<text x="42.5" y="83" font-size="3" fill="var(--fog)">${long.length} shots from outside the zone · ${lg} goal${lg===1?"":"s"}</text>`;
   return s+`</svg>`;
 }
+// Hover anywhere on the ice: what happened within a few feet of that spot
+const GM_NEAR = 5;
+function gmSpotTip(e, c, x, y){
+  const near=l=>{ let n=0,g=0; for(const s of l) if(s[1]>=25 && (gmX(s[2])-x)**2+(gmY(s[1])-y)**2<=GM_NEAR**2){ n++; g+=s[3]; } return {n,g,sv:n?1-g/n:null}; };
+  const b=near(c.shots); if(!b.n) return hideTip();
+  const L=c.league&&near(c.league), thin=b.n<(c.g?GM_MIN.goalie:GM_MIN.league);
+  showTip(e,`<b>${b.g} goal${b.g===1?"":"s"} on ${b.n.toLocaleString()} shot${b.n===1?"":"s"}</b>Within ${GM_NEAR} ft of here<br>Save % ${fmtSv(b.sv)}${L&&L.n?`<br>League here ${fmtSv(L.sv)}${thin?"":` · ${zPlus(b.sv-L.sv)}`}`:""}${thin&&c.view==="sv"?"<br>Too few shots to judge":""}`);
+}
 function gmLegend(c){
   if(gm.view==="sv"){
     $("#gmLegend").innerHTML = c.g
-      ? `<div class="ramp" style="background:linear-gradient(90deg,${ZDIV.bad},${ZDIV.mid},${ZDIV.good})"></div><div class="ends"><span>${zPlus(-ZDIV_MAX)} worse</span><span>League save % from the same spot</span><span>better ${zPlus(ZDIV_MAX)}</span></div><span>Hatched spots have fewer than ${GM_MIN.goalie} shots, too few to judge.</span>`
-      : `<div class="ramp" style="background:linear-gradient(90deg,${ZSEQ[1]},${ZSEQ[0]})"></div><div class="ends"><span>${fmtSv(ZSEQ_LO)} or lower</span><span>Stronger colour means more pucks get through</span><span>1.000</span></div><span>Hatched spots have fewer than ${GM_MIN.league} shots.</span>`;
+      ? `<div class="ramp" style="background:linear-gradient(90deg,${ZDIV.bad},${ZDIV.mid},${ZDIV.good})"></div><div class="ends"><span>${zPlus(-ZDIV_MAX)} worse</span><span>League save % from the same spot</span><span>better ${zPlus(ZDIV_MAX)}</span></div><span>Clear ice is close to the league rate, or has too few shots to judge.</span>`
+      : `<div class="ramp" style="background:linear-gradient(90deg,${[...ZRAMP].reverse()})"></div><div class="ends"><span>${fmtSv(ZSEQ_LO)} or lower</span><span>Stronger colour means more pucks get through</span><span>1.000</span></div><span>Spots with fewer than ${GM_MIN.league} shots around them fade out.</span>`;
     return;
   }
   const what = gm.view==="goals" ? "goals" : "shots";
-  $("#gmLegend").innerHTML = `<div class="ramp" style="background:linear-gradient(90deg,${mix(ZSEQ[0],ZSEQ[1],.18)},${ZSEQ[1]})"></div><div class="ends"><span>1 ${what.slice(0,-1)}</span><span>Each hexagon is about ${Math.round(GM_SIZE[gm.view]*1.73)} ft across</span><span>${c.maxN} ${what}</span></div>${gm.dots&&gm.view!=="sv"?`<span><i class="orb" style="--c:var(--gs-wrist)"></i><i class="orb" style="--c:var(--gs-snap)"></i><i class="orb" style="--c:var(--gs-back)"></i>${gm.dim==="3d"?"Each pin is one goal, standing where the shot was taken and coloured by shot type. Drag to turn, scroll or pinch to zoom, click a pin to lock on.":"Each dot is one goal, placed where the shot was taken and coloured by shot type. Hover for who scored."}</span>`:""}`;
+  $("#gmLegend").innerHTML = `<div class="ramp" style="background:linear-gradient(90deg,${ZRAMP})"></div><div class="ends"><span>Fewer ${what}</span><span>Each line is a step up</span><span>More</span></div>${gm.dots&&gm.view!=="sv"?`<span><i class="orb" style="--c:var(--gs-wrist)"></i><i class="orb" style="--c:var(--gs-snap)"></i><i class="orb" style="--c:var(--gs-back)"></i>${gm.dim==="3d"?"Each pin is one goal, standing where the shot was taken and coloured by shot type. Drag to turn, scroll or pinch to zoom, click a pin to lock on.":"Each dot is one goal, placed where the shot was taken and coloured by shot type. Hover for who scored."}</span>`:""}`;
 }
 function gmStats(c){
   const n=c.shots.length, gl=c.shots.filter(s=>s[3]), sv=n?1-gl.length/n:null;
@@ -178,9 +212,8 @@ function gm3dApi(){
     goalInfo: s=>{ const g=GM.goalies[s[0]]; return { type: SHOT_NAMES[GM.shotTypes[s[5]]]||"Goal", who: GM.shooters[s[6]]||"Goal",
       line: `${gmDist(s).toFixed(0)} ft · ${s[8]>3?"OT":["","1st","2nd","3rd"][s[8]]} ${s[9]} · ${GM.dates[s[7]]||""} · on ${g[1]} (${g[2]}) · ${GM.strengths[s[4]]||""}` }; },
     bug: ()=>{ const g=gmGoalie(); return [g?g[1]:"League", ({all:"All situations","0":"5v5","1":"Power play against","2":"Short-handed"})[gm.str]||"All situations"]; },
-    binKey: (s,r)=>hexQR(s,r).join(","), mapX: s=>gmX(s[2]), mapY: s=>gmY(s[1]), hideTip, goalTok: shotTok,
-    puckTip: (e,s)=>{ const g=GM.goalies[s[0]]; showTip(e,`<b>${esc(GM.shooters[s[6]]||"Goal")}</b>${esc(GM.dates[s[7]]||"")} · ${s[8]>3?"OT":"Period "+s[8]} · ${esc(s[9])}<br>${esc(SHOT_NAMES[GM.shotTypes[s[5]]]||"Shot")} from ${gmDist(s).toFixed(0)} ft · ${esc(GM.strengths[s[4]]||"")}<br>On ${esc(g[1])}`); },
-    cellTip: (e,b)=>showTip(e,`<b>${b.g} goal${b.g===1?"":"s"} on ${b.n} shot${b.n===1?"":"s"}</b>Save % ${fmtSv(b.sv)}${gm.view==="sv"&&b.lsv!=null?`<br>League here ${fmtSv(b.lsv)}`:""}`)
+    heat: c=>gmHeat(c), at: gmAt, grid: [GF,GF_W,GF_H], skin: gmSkin, spotTip: gmSpotTip, mapX: s=>gmX(s[2]), mapY: s=>gmY(s[1]), hideTip, goalTok: shotTok,
+    puckTip: (e,s)=>{ const g=GM.goalies[s[0]]; showTip(e,`<b>${esc(GM.shooters[s[6]]||"Goal")}</b>${esc(GM.dates[s[7]]||"")} · ${s[8]>3?"OT":"Period "+s[8]} · ${esc(s[9])}<br>${esc(SHOT_NAMES[GM.shotTypes[s[5]]]||"Shot")} from ${gmDist(s).toFixed(0)} ft · ${esc(GM.strengths[s[4]]||"")}<br>On ${esc(g[1])}`); }
   };
 }
 function gm3dShow(c){
@@ -213,19 +246,19 @@ $("#gmDots").addEventListener("change",e=>{ gm.dots=e.target.checked; store.set(
 $("#gmDim").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||b.dataset.v===gm.dim) return; gm.dim=b.dataset.v; store.set("gm:dim",gm.dim); renderGoalMap(); });
 $("#gmHide").addEventListener("click",()=>{ gm.hidden=!gm.hidden; store.set("gm:hidden",gm.hidden); renderGoalMap(); });
 $("#gmSec").addEventListener("click",e=>{ const a=e.target.closest("[data-open]"); if(a){ e.preventDefault(); openGoalie(+a.dataset.open); } });
-$("#gmSec").addEventListener("mousemove",e=>{
-  if(e.target.closest(".gm3d-canvas")) return;   // the 3D view runs its own hover
-  const d=e.target.closest("[data-gi]"), h=e.target.closest("[data-hx]");
+function gmHover(e, c){
+  const d=e.target.closest("[data-gi]"), svg=c&&!d&&e.target.closest("svg");
   if(d){
     const s=GM.shots[+d.dataset.gi], g=GM.goalies[s[0]];
     return showTip(e,`<b>${esc(GM.shooters[s[6]]||"Goal")}</b>${esc(GM.dates[s[7]]||"")} · ${s[8]>3?"OT":"Period "+s[8]} · ${esc(s[9])}<br>${esc(SHOT_NAMES[GM.shotTypes[s[5]]]||"Shot")} from ${gmDist(s).toFixed(0)} ft · ${esc(GM.strengths[s[4]]||"")}<br>On ${esc(g[1])}`);
   }
-  if(h){
-    const b=gmLast?.list.find(b=>b.k===h.dataset.hx); if(!b) return hideTip();
-    return showTip(e,`<b>${b.g} goal${b.g===1?"":"s"} on ${b.n} shot${b.n===1?"":"s"}</b>Save % ${fmtSv(b.sv)}${gm.view==="sv"&&b.lsv!=null?`<br>League here ${fmtSv(b.lsv)}${b.d!=null&&!b.thin?` · ${zPlus(b.d)}`:""}`:""}${b.thin?"<br>Too few shots to judge":""}`);
+  if(svg && !e.target.closest("text") && svg.querySelector(".gm-ice")){
+    const m=svg.getScreenCTM(), p=m&&new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
+    if(p && p.x>=0 && p.x<=85 && p.y>=0 && p.y<=75) return gmSpotTip(e,c,p.x,p.y);
   }
   hideTip();
-});
+}
+$("#gmSec").addEventListener("mousemove",e=>{ if(!e.target.closest(".gm3d-canvas")) gmHover(e, gmLast); });   // the 3D view runs its own hover
 $("#gmSec").addEventListener("mouseleave",hideTip);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",renderGoalMap);
 renderGoalMap();
@@ -412,7 +445,10 @@ function nstTable(){
   $("#nstCount").textContent = `${list.length} goalies · click a column to sort, a row to see danger zones, Profile for the full profile`;
 }
 function renderNst(){
-  if(nst.failed){ $("#nstBody").innerHTML=`<div class="empty">The Natural Stat Trick tables could not be loaded. They appear once the morning stats run has saved them.</div>`; return; }
+  if(nst.failed){   // the GSAx Analysis, Leaderboard, Workload and SV% Ranges have their own data, so they stay
+    const body=$("#nstBody"); if(body.querySelector(".nst-off")) return;
+    [...body.children].forEach(el=>{ if(!el.matches(".sub-viz")) el.hidden=true, el.style.display="none"; });
+    body.insertAdjacentHTML("afterbegin",`<div class="empty nst-off">The Natural Stat Trick tables could not be loaded. They appear once the morning stats run has saved them.</div>`); return; }
   if(!nst.data.all) return;
   const S=nst.summary;
   $("#nstNote").innerHTML = `${esc(S?.season||"")} regular season · fetched ${esc((S?.fetched_at||"").slice(0,10))} · Data courtesy of <a href="https://www.naturalstattrick.com" rel="noopener">Natural Stat Trick</a>`;
