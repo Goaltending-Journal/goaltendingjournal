@@ -13,7 +13,7 @@
 
 ## v0.49.0 · 24 December 2026
 Team Dossiers, round four.
-- **A new goalie sidebar.** Click any goalie's name, prospects included. **Season** has league ranks, a game log, a goals-saved race against every goalie, save % by days of rest and game situations. **Shots** has the goalie's own scoring map, save % by shot type and strength, and who has scored on them most. **Career** has the bio, contract, this season's games by league and NHL seasons.
+- **A new goalie sidebar.** Click any goalie's name, prospects included. **Season** has league ranks, a game log, a goals-saved race against every goalie, save % by days of rest and game situations. **Shots** has the goalie's own scoring map, save % by shot type and strength, and who has scored on them most. **Career** has the bio, contract, this season's games by league and a career path: every season in every league, once the daily job has saved it.
 - **Flags** under each goalie's name, in place of the nation and age. Age is in the sidebar.
 - **Cleaner timeline.** Games without a date are no longer drawn, and contract years stop at 2030-31 unless the club has a longer deal.
 - **Staff order.** The Director of Goaltending always comes first, then the NHL coach, the development coach and scouts.

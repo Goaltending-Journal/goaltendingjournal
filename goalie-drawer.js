@@ -2,9 +2,9 @@
    name anywhere on the page opens it. Three tabs:
      Season: rank beads against every goalie with 150+ shots, a game log, a goals-saved race, rest days and game situations
      Shots:  the goalie's own scoring map, save % by shot type and strength, and who has scored on them most
-     Career: bio, contract, this season's games by league, and season by season
+     Career: bio, contract, this season's games by league, and every season in every league
    Goalies without NHL games (Team Dossiers prospects) get the Career side alone.
-   Data: goalies-data.js, goal-map-data.js, impact-data.js, goalie-moves-data.js (NHL feeds), oracle-hud-data.js (Natural Stat Trick),
+   Data: goalies-data.js, goal-map-data.js, impact-data.js, goalie-moves-data.js, goalie-careers-data.js (NHL feeds), oracle-hud-data.js (Natural Stat Trick),
    nhl-teams-data.js. Reuses the page's $, esc, byId, TEAMS, fmtSv, fmtGaa, showTip and goalies-advanced.js's gmMap. */
 
 // Flags: flag-icons (MIT, see flags/LICENSE.txt). The feed uses three-letter codes; a few sources use the Olympic ones.
@@ -98,6 +98,30 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
   }
 
   /* ---- Career ---- */
+  // Every season in every league: goalie-careers-data.js, written by the daily job and fetched when the sidebar first opens.
+  // Until it exists, the NHL seasons table stands in.
+  let asked = false;
+  function loadCareers() {
+    if (asked || window.GOALIE_CAREERS) return; asked = true;
+    const s = document.createElement("script"); s.src = "goalie-careers-data.js";
+    s.onload = () => { if (!box.hidden && G && (G.gi < 0 || tab === "career")) { const y = box.scrollTop; body(); box.scrollTop = y; } };
+    document.head.append(s);
+  }
+  const EU = /^(SHL|Sweden.*|Elitserien|Allsvenskan|HockeyAllsvenskan|HockeyEttan|Division 1|Swe.*|J1[68].*|J20.*|U1[68].*|U20.*|SuperElit|Liiga|SM-?liiga|Mestis|Suomi.*|Fin.*|Jr\. A.*|KHL|VHL|MHL|Rus.*|Czech.*|Extraliga|Slovak.*|DEL2?|Ger.*|DNL|NLA|NLB|NL|SL|Swiss.*|Austria|ICEHL|EBEL|AlpsHL|Alps.*|Denmark|Norway|Latvia|Belarus|EIHL|Ligue Magnus|Italy)$/i;
+  const NA = /^(OHL|WHL|QMJHL|NCAA|USHL|NAHL|BCHL|AJHL|SJHL|MJHL|OJHL|CCHL|GOJHL|NTDP|USNTDP|USHS.*|High.*|CEGEP|QMAAA)$/, PATHS = [["--t-dev", "NHL"], ["--t-vis", "AHL"], ["--t-bio", "ECHL"], ["--t-psy", "Europe"], ["--t-phy", "College / Juniors"], ["--mute", "Other"]];
+  function path(g, tok) {
+    const C = window.GOALIE_CAREERS, raw = C && C.goalies[g.id]; if (!raw || !raw.length) return "";
+    const rows = raw.map((a) => Object.fromEntries(C.cols.map((k, i) => [k, a[i]]))).filter((r) => r.gp).sort((a, b) => a.season.localeCompare(b.season));
+    if (!rows.length) return "";
+    const lab = (s) => `${s.slice(2, 4)}-${s.slice(6, 8)}`, years = []; for (let y = +rows[0].season.slice(0, 4); y <= +rows[rows.length - 1].season.slice(0, 4); y++) years.push(`${y}${y + 1}`);
+    const by = years.map((y) => rows.filter((r) => r.season === y)), top = Math.max(...by.map((l) => sum(l, (r) => r.gp))), step = 484 / years.length, w = Math.min(30, step * .62), every = Math.ceil(years.length / 11);
+    const bars = by.map((l, i) => { const x = 18 + step * (i + .5); let y = 112;
+      return l.slice().sort((a, b) => PATHS.findIndex((p) => p[0] === tok(b.league)) - PATHS.findIndex((p) => p[0] === tok(a.league))).map((r) => { const h = Math.max(3, r.gp / top * 88); y -= h; return `<rect x="${(x - w / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(2, h - 2).toFixed(1)}" rx="2" style="fill:var(${tok(r.league)})" data-tip="${esc(`<b>${esc(r.team)}</b>${esc(r.league)} · ${lab(r.season)} · ${r.gp} GP`)}"/>`; }).join("")
+        + (l.length ? `<text class="now" x="${x.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle">${sum(l, (r) => r.gp)}</text>` : "") + ((years.length - 1 - i) % every ? "" : `<text x="${x.toFixed(1)}" y="130" text-anchor="middle">${lab(years[i])}</text>`); }).join("");
+    const used = PATHS.filter((p) => rows.some((r) => tok(r.league) === p[0])), n = (v, f) => (v == null ? "–" : f(v));
+    return sec("Career path", `<svg class="gf-c" viewBox="0 0 520 136" role="img" aria-label="Games played each season, by league">${bars}</svg><p class="gf-key">${used.map(([t, l]) => `<span style="--c:var(${t})">${l}</span>`).join("")}</p>
+      <div style="overflow-x:auto"><table class="mini gf-path"><thead><tr><th class="l">Season</th><th class="l">Team</th><th>GP</th><th>Record</th><th>SV%</th><th>GAA</th><th>SO</th></tr></thead><tbody>${rows.slice().reverse().map((r, i, a) => `<tr><td class="l">${i && a[i - 1].season === r.season ? "" : lab(r.season)}</td><td class="l" style="--c:var(${tok(r.league)})">${esc(r.team)}<small>${esc(r.league)}</small></td><td class="num">${r.gp}</td><td class="num">${r.w == null || r.l == null ? "–" : [r.w, r.l, r.otl].filter((v) => v != null).join("-")}</td><td class="num">${n(r.svp, fmtSv)}</td><td class="num">${n(r.gaa, fmtGaa)}</td><td class="num">${n(r.so, String)}</td></tr>`).join("")}</tbody></table></div>`, "games per season");
+  }
   function career(g) {
     const M = MOV(), m = M && M.goalies[g.id], b = (M && M.bios && M.bios[g.id]) || [], born = g.born || b[0], dl = (CLUB().deals || {})[g.name], Y0 = +NOW.slice(0, 4);
     const facts = [["Age", born && age(born)], ["Born", born && day(born, { day: "numeric", month: "short", year: "numeric" })], ["Catches", g.catches === "R" ? "Right" : g.catches === "L" ? "Left" : ""], ["Height", g.ht && ht(g.ht)], ["Weight", g.wt && `${g.wt} lb`], ["Draft", g.draft]].filter((x) => x[1]);
@@ -107,7 +131,7 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
       const e1 = +(dl.ends || "").slice(0, 4) || (dl.next ? +dl.next.starts.slice(0, 4) - 1 : Y0), e2 = dl.next ? +dl.next.ends.slice(0, 4) : e1;
       deal = sec("Contract", `<div class="gf-deal">${Array.from({ length: Math.max(1, e2 - Y0 + 1) }, (_, i) => `<i class="${Y0 + i > e1 ? "nx" : ""}"><span>${String(Y0 + i).slice(2)}-${String(Y0 + i + 1).slice(2)}</span></i>`).join("")}</div><p>${[dl.cap && `<b>${usd(dl.cap)}</b> cap hit`, dl.next && dl.next.cap && `<b>${usd(dl.next.cap)}</b> from ${esc(dl.next.starts)}`, dl.agent && `Agent: ${esc(dl.agent)}`, dl.agency && esc(dl.agency)].filter(Boolean).join(" · ")}</p>`);
     }
-    const tok = (l) => ({ NHL: "--t-dev", AHL: "--t-vis", ECHL: "--t-bio" })[l] || ((M.groups || {})[l] === "College / Juniors" ? "--t-phy" : "--t-psy");
+    const tok = (l) => ({ NHL: "--t-dev", AHL: "--t-vis", ECHL: "--t-bio" })[l] || (((M && M.groups) || {})[l] === "College / Juniors" || NA.test(l) ? "--t-phy" : ((M && M.groups) || {})[l] === "Europe" || EU.test(l) ? "--t-psy" : "--mute");
     const most = m ? Math.max(1, ...m.stops.map((s) => s.gp)) : 1;
     const stops = m && m.stops.some((s) => s.gp) ? sec("This season", `<ul class="gf-stops">${m.stops.filter((s) => s.gp).map((s) => `<li style="--c:var(${tok(s.league)})"><span>${esc(s.team)}<small>${esc(s.league)}</small></span><div><i style="--w:${(s.gp / most * 100).toFixed(1)}%"></i></div><b>${s.gp}</b></li>`).join("")}</ul>`, "games played") : "";
     const ss = SEASONS.filter((s) => (g.seasons || {})[s]), P = ss.slice().reverse().map((s) => g.seasons[s].svp).filter((v) => v != null);
@@ -115,7 +139,7 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
     if (P.length > 1) { const lo = Math.min(...P) - .006, hi = Math.max(...P) + .006, X = (i) => 40 + i * 440 / (P.length - 1), Y = (v) => 26 + (hi - v) / (hi - lo) * 62, k = ss.slice().reverse();
       trend = `<svg class="gf-c" viewBox="0 0 520 112" role="img" aria-label="Save percentage by season"><path class="mine" pathLength="1" d="${P.map((v, i) => `${i ? "L" : "M"}${X(i)} ${Y(v).toFixed(1)}`).join("")}"/>${P.map((v, i) => `<circle class="end" cx="${X(i)}" cy="${Y(v).toFixed(1)}" r="4.5"/><text class="now" x="${X(i)}" y="${(Y(v) - 11).toFixed(1)}" text-anchor="middle">${fmtSv(v)}</text><text x="${X(i)}" y="108" text-anchor="middle">${k[i]}</text>`).join("")}</svg>`; }
     const table = ss.length ? sec("NHL seasons", `${trend}<div style="overflow-x:auto"><table class="mini"><thead><tr><th class="l">Season</th><th class="l">Team</th><th>GP</th><th>W-L-OTL</th><th>SV%</th><th>GAA</th><th>SO</th></tr></thead><tbody>${ss.map((s) => { const d = g.seasons[s]; return `<tr><td class="l">${s}</td><td class="l">${esc(d.team)}</td><td class="num">${d.gp}</td><td class="num">${d.w}-${d.l}-${d.otl}</td><td class="num">${fmtSv(d.svp)}</td><td class="num">${fmtGaa(d.gaa)}</td><td class="num">${d.so}</td></tr>`; }).join("")}</tbody></table></div>`) : "";
-    return (facts.length ? sec("Bio", `<dl class="gf-bio">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`) : "") + deal + stops + table;
+    return (facts.length ? sec("Bio", `<dl class="gf-bio">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`) : "") + deal + stops + (path(g, tok) || table);
   }
 
   /* ---- The sidebar ---- */
@@ -141,7 +165,7 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
         ${nums.length ? `<dl class="gf-n">${nums.map(([v, l]) => `<div><dd>${v}</dd><dt>${l}</dt></div>`).join("")}</dl>` : ""}</header>
       ${G.gi >= 0 ? `<div class="gf-tabs" role="tablist" aria-label="Goalie profile">${TABS.map(([k, t]) => `<button type="button" role="tab" id="gf-${k}" data-tab="${k}" aria-controls="gfBody">${t}</button>`).join("")}</div>` : ""}
       <div class="gf-b" id="gfBody"${G.gi >= 0 ? ` role="tabpanel"` : ""}></div>`;
-    body();
+    body(); loadCareers();
     box.hidden = false; $("#scrim").hidden = false; box.scrollTop = 0;
     $("#drClose").focus({ preventScroll: true });
   };
