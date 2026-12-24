@@ -111,3 +111,7 @@ O.ev.addEventListener("frame", () => {
   leader.setAttribute("d", p.facing > 0 ? `M${p.x},${p.y} L${cx},${cy - 24} L${cx},${cy}` : "");
 });
 drawYears(); drawBug();
+
+// research.html#study-12 opens on that study (Breakdowns link here; the number is the study's "i" in data.js)
+const fromHash = () => { const m = /^#study-(\d+)$/.exec(location.hash), s = m && O.studies.find((r) => r.id === +m[1]); if (!s) return; O.select(s); stage.scrollIntoView({ block: "end" }); };
+addEventListener("hashchange", fromHash); fromHash();

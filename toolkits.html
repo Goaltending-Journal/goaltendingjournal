@@ -27,21 +27,42 @@
 @media (prefers-reduced-motion:reduce){.spectrum{animation:none}}
 main.wrap{max-width:1040px;gap:56px;padding-bottom:88px}   /* same width as the other pages (Goldy, 2026-12-02); only NHL DataViz is wider */
 main.wrap > .lid{margin-bottom:-24px}
-.feat{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--boards);color:var(--chalk);transition:border-color .3s ease}
-.feat:hover,.feat:focus-visible{text-decoration:none;border-color:var(--crease)}
-.feat-txt{flex:1 1 380px;min-width:0;box-sizing:border-box;padding:clamp(24px,4vw,44px);display:grid;gap:14px;align-content:center}
+/* Breakdowns (Goldy, 2026-12-24, option A "Eyes on the puck"): GGR photo with an Oracle-dot sightline from mask to puck, the study's numbers,
+   then the study itself beside a small globe (study-globe.js) that shows where it sits in the Master Oracle. */
+.bd{--c:var(--t-vis);display:grid;color:var(--chalk);container-type:inline-size}
+.bd a{color:inherit;text-decoration:none}.bd a:focus-visible{outline:2px solid var(--crease);outline-offset:3px}
+.bd h2{margin:0;font:600 clamp(34px,6.4cqw,54px)/1 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.bd h3{margin:0;font:600 20px/1.25 var(--display);text-wrap:balance}
+.bd p{margin:0}
+.bd .kind{display:flex;align-items:center;gap:10px;font:600 13px/1 var(--f-body);color:var(--c)}
+.bd .kind i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.bd .by{font:14px/1.5 var(--f-body);color:var(--fog)}
+.bd .go{display:inline-flex;align-items:baseline;gap:10px;font:600 20px/1.2 var(--display);border-bottom:2px solid #C9A45C;padding-bottom:5px;justify-self:start}
+.bd .go i{font-style:normal;transition:transform .3s cubic-bezier(.2,.8,.2,1)}.bd a:hover .go i,.bd .go:hover i{transform:translateX(5px)}
+.bd .doi{font:14px var(--f-body);color:var(--fog);border-bottom:1px solid var(--line)}.bd .doi:hover{color:var(--chalk)}
+.bd canvas{display:block;width:100%;height:100%}
+.bd .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.bd .nums b{display:block;font:600 clamp(26px,4.6cqw,38px)/1 var(--display);letter-spacing:-.01em}
+.bd .nums b small{font-size:.5em;font-weight:600;margin-left:3px;color:var(--fog)}
+.bd .nums span{display:block;margin-top:8px;font:14px/1.4 var(--f-body);color:var(--fog)}
+.bd .pho{aspect-ratio:1800/890;position:relative;overflow:hidden;background:url(photos/breakdowns/gaze.jpg) 50%/cover}
+.bd .pho::after{content:"";position:absolute;inset:-1px;background:linear-gradient(180deg,rgba(13,18,17,.12),rgba(13,18,17,0) 40%,rgba(13,18,17,.12) 80%,var(--ice) 100%),radial-gradient(18% 34% at 56% 100%,var(--ice) 32%,transparent),linear-gradient(90deg,rgba(13,18,17,.35),transparent 30%)}
+.bd .pho svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.bd .gz circle{fill:var(--c);filter:drop-shadow(0 0 6px var(--c));opacity:0;animation:gz 4.2s ease-in-out infinite;animation-delay:calc(var(--i)*.09s)}
+@keyframes gz{0%{opacity:0}12%,62%{opacity:1}80%,100%{opacity:0}}
+.bd .lock{fill:none;stroke:var(--c);stroke-width:5;filter:drop-shadow(0 0 8px var(--c));transform-origin:1352px 694px;animation:lk 4.2s ease-in-out infinite}
+@keyframes lk{0%,18%{opacity:0;transform:scale(1.7)}30%,64%{opacity:1;transform:scale(1)}82%,100%{opacity:0;transform:scale(1)}}
+.bd .top{display:grid;gap:18px;margin-top:6px;position:relative;z-index:2}
+.bd .ev{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:32px;align-items:center;margin-top:38px;border-top:1px solid var(--line);padding-top:28px}
+.bd .ev .t{display:grid;gap:12px;justify-items:start}
+.bd .globe{height:230px}
+.bd .nums{margin-top:30px}
+@container (max-width:600px){.bd .ev{grid-template-columns:minmax(0,1fr)}.bd .globe{height:260px}.bd .nums{gap:14px}.bd .nums span{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.bd .gz circle,.bd .lock{animation:none;opacity:1}}
 .feat-k{font:600 12px var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--crease)}
-.feat b{font:600 clamp(32px,4.4vw,48px)/1.05 var(--display)}
-.feat p{margin:0;font:clamp(17px,1.8vw,19px)/1.55 var(--serif);color:var(--fog)}
 .feat-go{margin-top:8px;font:600 22px var(--display);color:var(--crease)}
-.feat:hover .feat-go i{transform:translateX(5px)}
 .feat-go i{display:inline-block;font-style:normal;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.feat-art{flex:1 1 320px;min-width:0;min-height:260px;box-sizing:border-box;padding:28px;display:grid;place-items:center;background:#3b5d58}
-.feat-art svg{width:100%;max-width:380px;height:auto}
-.feat-art .rep{transform-box:fill-box;transform-origin:center;animation:rep 4.5s ease-in-out infinite}
-.feat-art .rep:nth-of-type(2){animation-delay:.5s}.feat-art .rep:nth-of-type(3){animation-delay:1s}
-@keyframes rep{0%,60%,100%{transform:scale(1)}30%{transform:scale(1.12)}}
-@media (prefers-reduced-motion:reduce){.feat-art .rep,.feat-go i{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.feat-go i{transition:none}}
 .src{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font:13px var(--f-body);color:var(--fog)}
 .tdot{display:block;flex:none;align-self:center;box-sizing:border-box;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
 .tp{display:inline-flex;align-items:center;gap:8px}
@@ -481,27 +502,12 @@ main.wrap > .lid{margin-bottom:-24px}
       </div>
   </section>
   <section class="bv" id="featured" aria-label="Breakdowns">
-  <a class="feat" href="gaze-behaviors.html" aria-label="Foundational Study: Gaze Behaviors of Goaltenders">
-    <div class="feat-txt">
-      <span class="feat-k">Foundational Study</span>
-      <b>Gaze Behaviors of Goaltenders</b>
-      <p>Where elite goalies look before the shot, and how to coach an early, steady read on the blade.</p>
-      <div class="src"><span class="tp"><i class="tdot" style="--c: var(--t-vis)"></i>Vision &amp; anticipation</span><span>Panchuk &amp; Vickers 2006</span><span>Evidence Oracle</span><span>5 min read</span></div>
-      <span class="feat-go">Read the breakdown <i>→</i></span>
-    </div>
-    <div class="feat-art" aria-hidden="true">
-      <!-- Our own drawing: a stick blade and puck with a gaze line settling on it, fading earlier fixations behind. Not a figure from the study. -->
-      <svg viewBox="0 0 360 240">
-        <path d="M20 200H340" stroke="#a4c7c1" stroke-width="3" stroke-linecap="round"/>
-        <path d="M300 30L232 178Q228 188 216 188H168" fill="none" stroke="#e9f0ee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        <ellipse cx="190" cy="196" rx="15" ry="5" fill="#e9f0ee"/>
-        <circle class="rep" cx="70" cy="70" r="7" fill="none" stroke="#e9f0ee" stroke-width="2" opacity=".3"/>
-        <circle class="rep" cx="120" cy="120" r="9" fill="none" stroke="#e9f0ee" stroke-width="2" opacity=".55"/>
-        <path d="M70 70L190 190" stroke="#6f9a93" stroke-width="1.5" stroke-dasharray="4 6"/>
-        <circle class="rep" cx="190" cy="190" r="22" fill="none" stroke="#e9f0ee" stroke-width="3"/>
-      </svg>
-    </div>
-  </a>
+  <div class="bd">
+    <div class="pho" role="img" aria-label="A goalie in a painted mask tracks a puck in the air"><svg viewBox="0 0 1800 890" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="gz"><circle style="--i:0" cx="1044" cy="481" r="5.5"/><circle style="--i:1" cx="1072" cy="501" r="5.8"/><circle style="--i:2" cx="1100" cy="520" r="6.1"/><circle style="--i:3" cx="1128" cy="539" r="6.4"/><circle style="--i:4" cx="1156" cy="558" r="6.7"/><circle style="--i:5" cx="1184" cy="578" r="7.0"/><circle style="--i:6" cx="1212" cy="597" r="7.3"/><circle style="--i:7" cx="1240" cy="616" r="7.6"/><circle style="--i:8" cx="1268" cy="636" r="7.9"/></g><circle class="lock" cx="1352" cy="694" r="80"/></svg></div>
+    <div class="top"><h2 id="h-bd">Gaze Behaviors of Goaltenders</h2><a class="go" href="gaze-behaviors.html">Read the breakdown <i>→</i></a></div>
+    <div class="nums"><div><b>950<small>ms</small></b><span>steady look before saves</span></div><div><b>830<small>ms</small></b><span>steady look before goals</span></div><div><b>71%</b><span>of that look on the puck or stick</span></div></div>
+    <div class="ev"><div class="t"><p class="kind"><i></i>Evidence-based study</p><h3><a href="https://doi.org/10.1016/j.humov.2006.07.001" target="_blank" rel="noopener noreferrer">Gaze behaviors of goaltenders under spatial–temporal constraints</a></h3><p class="by">Panchuk &amp; Vickers<br>Human Movement Science, 2006 · Peer reviewed</p><a class="go" href="research.html#study-12">See it in the Master Oracle <i>→</i></a></div><a class="globe" href="research.html#study-12" aria-hidden="true" tabindex="-1"><canvas data-study="12"></canvas></a></div>
+  </div>
   <div class="all" aria-labelledby="h-all">
     <h2 id="h-all">All Breakdowns</h2>
     <ol>
@@ -607,6 +613,8 @@ main.wrap > .lid{margin-bottom:-24px}
 </div>
 <script src="foundational.js"></script>
 <script src="data.js"></script>
+<script src="oracle-3d-layout.js"></script>
+<script src="study-globe.js" defer></script>
 <script src="research-tracker.js"></script>
 <script src="tracker-land.js"></script>
 <script src="research-tracker-view.js" defer></script>
