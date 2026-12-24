@@ -11,6 +11,11 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.49.6 · 24 December 2026
+- **One look for About.** Every About page now opens on a wide photo with its title below, then simple rows. The colored bars and cards are gone.
+- Mission & Purpose has new text for coaches, researchers and everyone, and a new photo.
+- Open Source on GitHub moved from the Knowledge Base to Mission & Purpose.
+
 ## v0.49.5 · 24 December 2026
 - **Start Here is a launcher.** Bigger titles, and each description now appears when you roll over it.
 - New order: Research 101, Fields of Study and Monthly Briefs under Learn; Research Oracles and Research Map under Explore; Study Breakdowns and Practice Design under Apply.
