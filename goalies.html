@@ -333,7 +333,12 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-jy text{font:700 19px/1 var(--f-display);letter-spacing:-.03em;paint-order:stroke;stroke-width:2px;stroke-linejoin:round}
 .tm-tl li:hover .tm-jy{transform:translateY(-2px) rotate(-4deg) scale(1.08)}
 .tm-tl li.ebug .tm-nm{grid-column:1/-1}
-.ebug span{font:600 10px/1 var(--f-data);letter-spacing:.14em;color:var(--t-inj)}
+.ebug span{font:600 9px/1 var(--f-data);letter-spacing:.14em;color:color-mix(in srgb,var(--t-inj) 80%,transparent)}
+/* the EBUG sits a step behind the NHL goalies (Goldy, 2026-12-24) */
+.tm-tl li.ebug{padding:7px 0}
+.tm-tl .ebug .tm-nm b{font-size:12.5px;font-weight:500;color:var(--fog)}
+.ebug .tm-jy{opacity:.5;filter:saturate(.7);transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.ebug:hover .tm-jy{opacity:.85}
 /* prospects: names only, Europe beside College / Juniors */
 .tm-pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 36px;margin-top:20px;border-top:1px solid var(--line)}
 .tm-pr h4{padding:20px 0 12px}
