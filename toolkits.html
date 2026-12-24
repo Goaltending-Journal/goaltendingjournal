@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Toolkits · The Goaltending Research Project</title>
-<meta name="description" content="GRP Toolkits for everyone: Research 101, Fields of Study, Research Map, Study Breakdowns, Practice Design, the Goalie Tracker Guide and the Glossary.">
+<meta name="description" content="GRP Toolkits for everyone: Research 101, Fields of Study, Research Map, Study Breakdowns, Practice Design, the Tracking Model Guide and the Glossary.">
 <meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -274,8 +274,24 @@ main.wrap > .lid{margin-bottom:-24px}
 .tkx[data-s="toc"] svg{width:24px;height:24px;stroke:var(--g);stroke-width:1.5}
 .tkx[data-s="toc"] .ar{color:var(--g)}
 .tkx[data-s="toc"] a:hover .tx b,.tkx[data-s="toc"] a:focus-visible .tx b{color:var(--g)}
+/* launcher rollover (Goldy, 2026-12-24): rows keep one height, so nothing jumps; the title lifts, the subtitle rises in, the icon redraws, the other rows dim */
+.tkx[data-s="toc"] a{padding-block:0;transition:background-color .25s,opacity .3s}
+.tkx[data-s="toc"] .tx{display:block;position:relative;height:92px}
+.tkx[data-s="toc"] .tx b{position:absolute;left:0;top:50%;font-size:34px;line-height:1.1;letter-spacing:-.015em;white-space:nowrap;transform:translateY(-50%);transform-origin:0 50%;transition:transform .4s cubic-bezier(.2,.8,.2,1),color .3s}
+.tkx[data-s="toc"] .tx span{position:absolute;left:0;right:0;top:41px;font-size:14px;line-height:1.45;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.tkx[data-s="toc"] svg{width:28px;height:28px}
+.tkx[data-s="toc"] .ar{opacity:0;transform:translateX(-10px);font-size:20px}
+.tkx[data-s="toc"] a:is(:hover,:focus-visible) .tx b{transform:translateY(calc(-50% - 21px)) scale(.76)}
+.tkx[data-s="toc"] a:is(:hover,:focus-visible) .tx span{opacity:1;transform:none}
+.tkx[data-s="toc"] a:is(:hover,:focus-visible) .ar{opacity:1;transform:none}
+.tkx[data-s="toc"] a:is(:hover,:focus-visible) svg *{animation:tkdraw .8s cubic-bezier(.3,.7,.2,1)}
+@media (min-width:641px) and (max-width:1180px){.tkx[data-s="toc"] .tx{height:112px}.tkx[data-s="toc"] .tx span{top:42px}.tkx[data-s="toc"] a:is(:hover,:focus-visible) .tx b{transform:translateY(calc(-50% - 30px)) scale(.76)}}
+@keyframes tkdraw{from{stroke-dasharray:60;stroke-dashoffset:60}to{stroke-dasharray:60;stroke-dashoffset:0}}
+@media (hover:hover){.tkx[data-s="toc"]:has(a:hover) a:not(:hover){opacity:.5}}
+@media (prefers-reduced-motion:reduce){.tkx[data-s="toc"] svg *{animation:none!important}}
 @media (max-width:640px){.tkx[data-s="toc"] .tkg{grid-template-columns:minmax(0,1fr)}.tkx[data-s="toc"] h3{padding:22px 0 4px}
-  .tkx[data-s="toc"] a{grid-template-columns:48px 24px minmax(0,1fr);gap:12px;padding:14px 4px}.tkx[data-s="toc"] .n{font-size:34px}.tkx[data-s="toc"] .ar{display:none}}
+  .tkx[data-s="toc"] a{grid-template-columns:48px 24px minmax(0,1fr);gap:12px;padding:14px 4px}.tkx[data-s="toc"] .n{font-size:34px}.tkx[data-s="toc"] .ar{display:none}
+  .tkx[data-s="toc"] .tx{height:64px}.tkx[data-s="toc"] .tx b{font-size:24px}.tkx[data-s="toc"] .tx span{opacity:0!important}.tkx[data-s="toc"] a:is(:hover,:focus-visible) .tx b{transform:translateY(-50%)}}
 @media (max-width:640px){.tk-cols{grid-template-columns:34px minmax(0,1fr);gap:0 12px;padding:0 14px 8px}.tk-cols span+span{padding-left:0}.tkx[data-s="t"] a{grid-template-columns:34px minmax(0,1fr);gap:6px 12px;padding:16px 14px;align-items:start}.tkx[data-s="t"] svg{display:none}.tkx[data-s="t"] .ar{display:none}.tkx[data-s="t"] .n{font-size:16px;padding-top:3px}}
 @media (max-width:760px){.tkx[data-s="b"]{grid-template-columns:minmax(0,1fr)}.tkx[data-s="c"] ol{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.tkx[data-s="a"] a{grid-template-columns:26px minmax(0,1fr) 16px;gap:12px}.tkx[data-s="a"] .n{display:none}}
@@ -471,30 +487,30 @@ main.wrap > .lid{margin-bottom:-24px}
       <li><button type="button" data-v="tracker"><i></i>Research Map</button></li>
       <li><button type="button" data-v="featured"><i></i>Study Breakdowns</button></li>
       <li><button type="button" data-v="watch"><i></i>Practice Design</button></li>
-      <li><button type="button" data-v="video"><i></i>Goalie Tracker Guide</button></li>
-      <li><button type="button" data-v="glossary"><i></i>Glossary</button></li>
+      <li><button type="button" data-v="video"><i></i>Tracking Model Guide</button></li>
+      <li><button type="button" data-v="glossary"><i></i>GRP Glossary</button></li>
     </ul></nav></aside>
   </div>
   <div class="bviews" id="bviews">
   <section class="bv welcome" id="welcome" aria-label="Start Here">
-    <!-- Order (Goldy, 2026-12-21): Learn 01-02, Explore 03-04, Apply 05-07 (Breakdowns, Practice Design, Monthly Briefs on briefs.html), Build 08 Goalie Tracker Guide (was Video Analysis Guide). Start Here (Goldy, 2026-12-18, concept B "Contents"): the toolkit index as a table of contents under a "Start Here" title and rule; group name in the margin, big light numerals, hairlines, no boxes. Was tiles (PR #177). The Director's note moved to About as "Welcome to the GRP" -->
+    <!-- Order (Goldy, 2026-12-24): Learn 01-03 (Monthly Briefs is briefs.html), Explore 04-05, Apply 06-07, Build 08 Tracking Model Guide (was Goalie Tracker Guide). Big titles; the subtitle shows on rollover or keyboard focus (phones show titles only). Start Here (Goldy, 2026-12-18, concept B "Contents"): the toolkit index as a table of contents under a "Start Here" title and rule; group name in the margin, big light numerals, hairlines, no boxes. Was tiles (PR #177). The Director's note moved to About as "Welcome to the GRP" -->
     <div class="tkx" data-s="toc">
         <h2 class="tk-sh">Start Here</h2>
         <section class="tkg tkg-learn" aria-label="Learn"><h3>Learn</h3><ol>
           <li><a href="#r101"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C7 4 9.5 4 12 5.5 14.5 4 17 4 20 5.5V19c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0z"/><path d="M12 5.5V19"/></svg><span class="tx"><b>Research 101</b><span>Learn the basics of sports research, how it's conducted, and the most common terms you'll encounter.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#topics"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M3 18h18"/></svg><span class="tx"><b>Fields of Study</b><span>Discover the nine key fields of goaltending research, their foundational studies, and the gaps that currently exist.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="briefs.html"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13.5h4M7.5 16.5h7"/></svg><span class="tx"><b>Monthly Briefs</b><span>A monthly publication that recaps the latest news in goaltending research, including new learnings, evidence, and more.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
         </ol></section>
         <section class="tkg tkg-explore" aria-label="Explore"><h3>Explore</h3><ol>
-          <li><a href="#tracker"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span class="tx"><b>Research Map</b><span>We track all current goalie research, including active labs, gear makers, independent projects, and federation-level partnerships.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="research.html"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg><span class="tx"><b>Research Oracles</b><span>Our open-source database, designed as interactive orbs that make complex research more accessible.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#tracker"><span class="n">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span class="tx"><b>Research Map</b><span>We track all current goalie research, including active labs, gear makers, independent projects, and federation-level partnerships.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
         </ol></section>
         <section class="tkg tkg-apply" aria-label="Apply"><h3>Apply</h3><ol>
-          <li><a href="#featured"><span class="n">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/><path d="M8 10.5h5M10.5 8v5"/></svg><span class="tx"><b>Study Breakdowns</b><span>Simple breakdowns and visualizers that take the complex research and make it easy for coaches to digest.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#watch"><span class="n">06</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.5"/></svg><span class="tx"><b>Practice Design</b><span>A curated collection of resources to help goalie coaches apply evidence-based research to their practices and training programs.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="briefs.html"><span class="n">07</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13.5h4M7.5 16.5h7"/></svg><span class="tx"><b>Monthly Briefs</b><span>A monthly publication that recaps the latest news in goaltending research, including new learnings, evidence, and more.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#featured"><span class="n">06</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/><path d="M8 10.5h5M10.5 8v5"/></svg><span class="tx"><b>Study Breakdowns</b><span>Simple breakdowns and visualizers that take the complex research and make it easy for coaches to digest.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#watch"><span class="n">07</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.5"/></svg><span class="tx"><b>Practice Design</b><span>A curated collection of resources to help goalie coaches apply evidence-based research to their practices and training programs.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
         </ol></section>
         <section class="tkg tkg-build" aria-label="Build"><h3>Build</h3><ol>
-          <li><a href="#video"><span class="n">08</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/></svg><span class="tx"><b>Goalie Tracker Guide</b><span>A step-by-step guide to building your own goalie tracking model on an NVIDIA RTX graphics card.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#video"><span class="n">08</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/></svg><span class="tx"><b>Tracking Model Guide</b><span>A step-by-step guide to building your own goalie tracking model on an NVIDIA RTX graphics card.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
         </ol></section>
       </div>
   </section>
@@ -540,7 +556,7 @@ main.wrap > .lid{margin-bottom:-24px}
     <a class="r101" href="video-analysis-guide.html" aria-labelledby="h-video">
       <div class="r101-txt">
         <span class="feat-k">Advanced</span>
-        <h2 id="h-video">Goalie Tracker Guide</h2>
+        <h2 id="h-video">Tracking Model Guide</h2>
         <p>Build your own goalie tracking model on an NVIDIA RTX graphics card. Eight steps from setting up the machine to tracking the goalie's joints, mapping the rink, flagging posture and positioning faults, and checking the model against your own eye.</p>
         <div class="r101-bar" aria-hidden="true"><i id="vag-fill"></i></div>
         <span class="r101-meta"><span id="vag-done">0 of 8 steps done</span><span>A few weekends</span></span>
@@ -589,7 +605,7 @@ main.wrap > .lid{margin-bottom:-24px}
   </section>
 
   <section class="gl-v bv" id="glossary" aria-labelledby="h-glossary">
-    <h2 id="h-glossary">Glossary</h2>
+    <h2 id="h-glossary">GRP Glossary</h2>
     <p class="lead">Every term and acronym you'll meet across the GRP, from A to Z. Terms marked GRP are our own working definitions.</p>
     <div class="gl-tools">
       <label class="gl-q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="gl-q" placeholder="Search terms" aria-label="Search the glossary" autocomplete="off"><span class="gl-n" id="gl-n"></span></label>
