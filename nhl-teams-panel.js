@@ -138,8 +138,8 @@
   const lum = (h) => { const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
   // Goalie cut: broad dropped shoulders, wide sleeves and cuffs, and a body that flares to the hem over the chest protector
   const BODY = "M22.5 4.5Q30 8.5 37.5 4.5L48.5 7.5Q51 8.5 52.3 11L59 25.5 47.8 31.5 45 26.5 48 42Q30 45.8 12 42L15 26.5 12.2 31.5 1 25.5 7.7 11Q9 8.5 11.5 7.5Z", BANDS = "M1.6 20.9 14.4 27.5M58.4 20.9 45.6 27.5M10 36.2Q30 39.8 50 36.2";
-  function sweater(c, id) {
-    const k = TEAMS[c], n = (((MV && MV.bios) || {})[id] || [])[2] || NUMS[id] || "", light = lum(k.primary) > .3, ink = light ? k.secondary : "#fff", trim = k.secondary, u = `tmJ${uid++}`;
+  function sweater(c, id, no) {
+    const k = TEAMS[c], n = no || (((MV && MV.bios) || {})[id] || [])[2] || NUMS[id] || "", light = lum(k.primary) > .3, ink = light ? k.secondary : "#fff", trim = k.secondary, u = `tmJ${uid++}`;
     return `<svg class="tm-jy" viewBox="0 0 60 46" role="img" aria-label="${n ? `Number ${n}` : "Sweater"}"><defs><clipPath id="${u}"><path d="${BODY}"/></clipPath><linearGradient id="${u}g" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".3" stop-color="#fff" stop-opacity=".1"/><stop offset=".62" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient></defs>
       <g clip-path="url(#${u})"><path d="${BODY}" fill="${k.primary}"/><path d="${BANDS}" fill="none" stroke="#fff" stroke-width="5.4"/><path d="${BANDS}" fill="none" stroke="${trim.toUpperCase() === "#FFFFFF" ? k.primary : trim}" stroke-width="2.6"/><path d="${BODY}" fill="url(#${u}g)"/></g>
       <path class="ol" d="${BODY}"/><path d="M22.5 4.5Q30 8.5 37.5 4.5" fill="none" stroke="${trim.toUpperCase() === "#000000" ? "#fff" : trim}" stroke-width="1.8" stroke-linecap="round"/>
@@ -209,7 +209,7 @@
     const l = [...((T.staff || {})[c] || [])].sort((a, b) => top(a) - top(b));
     if (!l.length && !ebug.length) return "";
     return `<div class="tm-crew">${(l.length ? `<section><h4><i style="--c:var(--gold)"></i>Team Goaltending Staff</h4><ul>${l.map((p) => `<li><b>${esc(p.name)}</b><span>${esc(tidy(p.title))}${p.level && p.level !== "Org" && !p.title.includes(p.level) ? ` · ${esc(p.level)}` : ""}</span></li>`).join("")}</ul></section>` : "")
-      + (ebug.length ? `<section><h4><i style="--c:var(--t-inj)"></i>EBUG</h4><ul>${ebug.map((r) => `<li><b>${esc(r.name)}</b></li>`).join("")}</ul></section>` : "")}</div>`;
+      + (ebug.length ? `<section><h4><i style="--c:var(--t-inj)"></i>EBUG</h4><ul>${ebug.map((r) => `<li>${sweater(c, 0, "00")}<b>${esc(r.name)}</b></li>`).join("")}</ul></section>` : "")}</div>`;   // every emergency backup wears 00 (Goldy, 2026-12-24)
   }
 
   // Team Defense under the stage (Natural Stat Trick, 5v5, per 60 minutes); lower is better on every measure. One frame in the club's

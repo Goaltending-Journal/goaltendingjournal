@@ -333,6 +333,8 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-jy .ol{fill:none;stroke:color-mix(in srgb,#fff 34%,transparent);stroke-width:.9;stroke-linejoin:round}
 .tm-jy text{font:700 19px/1 var(--f-display);letter-spacing:-.03em;paint-order:stroke;stroke-width:2px;stroke-linejoin:round}
 .tm-tl li:hover .tm-jy{transform:translateY(-2px) rotate(-4deg) scale(1.08)}
+.tm-crew li:has(.tm-jy){display:flex;align-items:center;gap:12px;margin:-5px 0 -9px}
+.tm-crew li:hover .tm-jy{transform:translateY(-2px) rotate(-4deg) scale(1.08)}
 /* prospects: names only, Europe beside College / Juniors */
 .tm-pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 36px;margin-top:20px;border-top:1px solid var(--line)}
 .tm-pr h4{padding:20px 0 12px}
@@ -366,7 +368,7 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 @media (prefers-reduced-motion:reduce){.tm-seg{animation:none}.tm-jy{transition:none}.tm-head::after,.tm-adv .me .pulse{display:none}}
 @media (max-width:1100px){.tm-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.tm-yrs,.tm-tl li{grid-template-columns:194px minmax(0,1.12fr) minmax(0,1fr);column-gap:20px}.tm-seg em{display:none}.tm-adv-g{grid-template-columns:minmax(0,1fr)}.tm-adv-g section+section{border-left:0;border-top:1px solid var(--line)}}
 @media (max-width:620px){.tm-ys span:nth-child(even){visibility:hidden}.tm-dh,.tm-adv-g section{padding-left:14px;padding-right:14px}.tm-sv strong{font-size:32px}.tm-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.tm-head,.tm-tl,.tm-ufa{padding-left:14px;padding-right:14px}.tm-crew{flex-direction:column}.tm-crew section{flex:none;padding:10px 14px}.tm-crew section+section{border-left:0;border-top:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
-  .tm-yrs,.tm-tl li{grid-template-columns:142px minmax(0,1fr);gap:8px 0}.tm-tl li.slim .tm-el{display:none}.tm-tl li .tm-nm{gap:8px}.tm-jy{width:44px;height:34px}.tm-pr{grid-template-columns:minmax(0,1fr)}.tm-mo,.tm-tl .tm-el{grid-column:1/-1;order:3}.tm-tl .tm-el.off{display:none}.tm-ctl{grid-column:1/-1}.tm-ys{grid-column:2}.tm-seg span{font-size:10px}.tm-nm b,.tm-nm button{font-size:13px}.tm-ufa{grid-template-columns:1fr}}
+  .tm-yrs,.tm-tl li{grid-template-columns:142px minmax(0,1fr);gap:8px 0}.tm-tl li.slim .tm-el{display:none}.tm-crew li:has(.tm-jy){margin:-3px 0 0}.tm-tl li .tm-nm{gap:8px}.tm-jy{width:44px;height:34px}.tm-pr{grid-template-columns:minmax(0,1fr)}.tm-mo,.tm-tl .tm-el{grid-column:1/-1;order:3}.tm-tl .tm-el.off{display:none}.tm-ctl{grid-column:1/-1}.tm-ys{grid-column:2}.tm-seg span{font-size:10px}.tm-nm b,.tm-nm button{font-size:13px}.tm-ufa{grid-template-columns:1fr}}
 
 
 /* leaderboard: one big cumulative chart with a ranked legend beside it, and a range stepper (Vercel AI Gateway leaderboard pattern).
