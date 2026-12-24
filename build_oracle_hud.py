@@ -16,6 +16,7 @@ import csv
 import json
 import os
 import re
+import unicodedata
 from datetime import date, datetime, timedelta
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -46,7 +47,7 @@ def load_nst():
 def load_nhl():
     src = open(os.path.join(ROOT, "goalies-data.js"), encoding="utf-8").read()
     data = json.loads(src[src.index("{"):src.rindex("}") + 1])
-    norm = lambda s: re.sub(r"[^a-z]", "", s.lower())
+    norm = lambda s: re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())   # Meriläinen = Merilainen
     return {norm(g["name"]): g for g in data["goalies"]}, norm
 
 
