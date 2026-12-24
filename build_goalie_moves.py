@@ -13,7 +13,8 @@ Writes  data/moves/state.json     last totals per goalie (what the next run comp
         data/moves/events.csv     one row per goalie, team and pull: since < appearance <= seen
         goalie-moves-data.js      window.GOALIE_MOVES for the Depth Charts view
         data/moves/careers.json   every season, playoffs and national team too, all leagues: record, save %, GAA, shutouts
-        goalie-careers-data.js    window.GOALIE_CAREERS, the same rows for the site
+        goalie-careers-data.js    window.GOALIE_CAREERS, the same rows for the site, plus the seasons looked up by hand
+                                  for goalies the feed misses (data/moves/careers-by-hand.csv, a source for each)
 
     python build_goalie_moves.py
 """
@@ -117,6 +118,25 @@ def career(land):
                      round(sv, 3) if sv else None, round(gaa, 2) if gaa is not None else None, r.get("shutouts"),
                      "country" if TOURNAMENT.match(league) else "playoffs" if playoffs else "season"])
     return sorted(rows, key=lambda x: x[0])
+
+
+def add_by_hand(careers, by_hand, goalies_csv):
+    """The careers for the site: the feed's rows, plus looked-up seasons (data/moves/careers-by-hand.csv) the feed doesn't have.
+
+    Goalies in goalies.csv are also filed under their name, for the pages that hold no NHL id for them."""
+    out = {pid: list(rows) for pid, rows in careers.items()}
+    num = lambda v, kind: kind(v) if v else None
+    new = {}
+    for r in by_hand:
+        new.setdefault(r["player_id"] or r["name"], []).append(
+            [r["season"], r["league"], r["team"], *(num(r[k], int) for k in ("gp", "w", "l", "otl")), num(r["svp"], float), num(r["gaa"], float), num(r["so"], int), "season"])
+    for key, rows in new.items():
+        have = {x[0] for x in out.get(key, []) if x[10] == "season"}
+        out[key] = sorted(out.get(key, []) + [x for x in rows if x[0] not in have], key=lambda x: x[0])
+    for g in goalies_csv:
+        if out.get(g["player_id"]):
+            out[g["name"]] = out[g["player_id"]]
+    return {k: v for k, v in out.items() if v}
 
 
 def compare(old, new, last):
@@ -237,12 +257,14 @@ def main():
         "   `now` is the NHL club the feed lists him with today (after a trade, the new one); empty when it lists none.\n"
         "   `bios` is id -> [birth date, country of birth]; `groups` puts each league in a Depth Charts group. */\n"
         "window.GOALIE_MOVES = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
-    lines = ",\n".join(f'"{pid}":{json.dumps(rows, ensure_ascii=False, separators=(",", ":"))}' for pid, rows in sorted(careers.items()) if rows)
-    careers_path.write_text("{\n" + lines + "\n}\n", encoding="utf-8")
+    lines = lambda d: ",\n".join(f'{json.dumps(k, ensure_ascii=False)}:{json.dumps(v, ensure_ascii=False, separators=(",", ":"))}' for k, v in sorted(d.items()) if v)
+    careers_path.write_text("{\n" + lines(careers) + "\n}\n", encoding="utf-8")
+    by_hand, listed = ([dict(r) for r in csv.DictReader(open(folder / f, encoding="utf-8"))] if (folder / f).exists() else []
+                       for f in ("careers-by-hand.csv", "goalies.csv"))
     (HERE / "goalie-careers-data.js").write_text(
-        "/* Every season per goalie, all leagues, playoffs and national teams too (`type`), NHL feed, via build_goalie_moves.py. id -> rows in the order of `cols`;\n"
+        "/* Every season per goalie, all leagues, playoffs and national teams too (`type`), NHL feed, via build_goalie_moves.py. id (or name) -> rows in the order of `cols`;\n"
         "   null where the feed has no figure. `otl` holds ties in older seasons. */\n"
-        f'window.GOALIE_CAREERS = {{"asOf":"{today}","cols":{json.dumps(CAREER)},"goalies":{{\n{lines}\n}}}};\n', encoding="utf-8")
+        f'window.GOALIE_CAREERS = {{"asOf":"{today}","cols":{json.dumps(CAREER)},"goalies":{{\n{lines(add_by_hand(careers, by_hand, listed))}\n}}}};\n', encoding="utf-8")
     print(f"{read} goalies read, {len(new)} new appearances, {sum(1 for e in new if e['moved_from'])} moves")
 
 

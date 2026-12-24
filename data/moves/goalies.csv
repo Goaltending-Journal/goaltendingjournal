@@ -1,8 +1,8 @@
 player_id,name,club,group,id_source
 8480238,Jiri Patera,BOS,depth,NHL feed (our saved pulls)
 8485538,Simon Zajicek,BOS,depth,NHL.com player page
-,Luke Cavallin,BOS,depth,id not found yet
-,Max Lundgren,BOS,depth,id not found yet
+8483654,Luke Cavallin,BOS,depth,NHL feed player record
+8486148,Max Lundgren,BOS,depth,NHL feed player record
 8480191,Matt Villalta,BUF,depth,NHL feed (our saved pulls)
 8481757,Carter Gylander,DET,depth,NHL feed (our saved pulls)
 8478039,Kaapo Kahkonen,MTL,depth,NHL feed (our saved pulls)
@@ -24,22 +24,22 @@ player_id,name,club,group,id_source
 8484636,Harrison Meneghin,TBL,depth,NHL feed (our saved pulls)
 8477484,Spencer Martin,CHI,depth,NHL feed (our saved pulls)
 8482870,Philip Svedeback,,ufa,NHL feed (our saved pulls)
-,Kasimir Kaskisuo,,ufa,id not found yet
+8479288,Kasimir Kaskisuo,,ufa,NHL feed player record
 8482869,Talyn Boyko,,ufa,NHL feed (our saved pulls)
 8480867,Kevin Mandolese,,ufa,NHL feed (our saved pulls)
 ,Matt Davis,,ufa,id not found yet
-,Ken Appleby,,ufa,id not found yet
+8478965,Ken Appleby,,ufa,NHL feed player record
 8483426,Tyler Brennan,,ufa,NHL feed (our saved pulls)
-,Ryan Fanti,,ufa,id not found yet
+8483534,Ryan Fanti,,ufa,NHL feed player record
 ,Aaron Trotter,,ufa,id not found yet
-,Gabriel Carriere,,ufa,id not found yet
+8484887,Gabriel Carriere,,ufa,NHL feed player record
 8484293,Yaniv Perets,,ufa,NHL feed (our saved pulls)
 8479975,Keith Petruzzelli,,ufa,NHL feed (our saved pulls)
 8482411,Hunter Shepard,,ufa,NHL feed (our saved pulls)
 ,Cameron Johnson,,ufa,id not found yet
 8481671,Roddy Ross,,ufa,NHL feed (our saved pulls)
 8477361,Cal Petersen,,ufa,NHL feed (our saved pulls)
-,Ben Kraws,,ufa,id not found yet
+8484835,Ben Kraws,,ufa,NHL feed player record
 8482188,Garin Bjorklund,,ufa,NHL feed (our saved pulls)
 8481529,Trent Miner,COL,depth,our goalies data
 8486206,Nikita Novosyolov,COL,depth,NHL feed player record
@@ -66,8 +66,8 @@ player_id,name,club,group,id_source
 8478492,Ilya Samsonov,SJS,depth,NHL feed player record
 8480356,Kyle Keyser,SJS,depth,NHL feed player record
 8484268,Nikita Tolopilo,VAN,depth,our goalies data
-,Owen Say,,ufa,id not found yet
-,Connor Murphy,,ufa,id not found yet
+8485465,Owen Say,,ufa,NHL feed player record
+8484121,Connor Murphy,,ufa,NHL feed player record
 ,Logan Terness,,ufa,id not found yet
 ,Alex Tracy,,ufa,id not found yet
 ,Jake Sibell,,ufa,id not found yet
@@ -76,3 +76,6 @@ player_id,name,club,group,id_source
 ,Owen Flores,,ufa,id not found yet
 ,Mattias Sholl,,ufa,id not found yet
 ,Mitchell Weeks,,ufa,id not found yet
+8485612,Ivan Tkach-Tkachenko,UTA,depth,NHL feed player record
+8486255,Carl Axelsson,UTA,depth,NHL feed player record
+8486318,Matthew Minchak,VGK,depth,NHL feed player record
