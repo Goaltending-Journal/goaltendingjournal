@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.49.3 · 24 December 2026
+- **Breakdowns.** Peer Reviews in Toolkits are now called Breakdowns: single studies made simple for coaches. "Briefs" now only means the monthly report.
+- The glove positioning breakdown is gone. The study itself is still in the Oracles.
+
 ## v0.49.2 · 24 December 2026
 - **Career paths are live.** The goalie sidebar's Career tab now shows every season from age 16 on, in every league, with playoffs and national teams.
 

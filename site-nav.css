@@ -1,7 +1,7 @@
 /* Site-wide palette, type and top bar, loaded by every page.
    The palette below is the one place the light and dark colours are set; theme.js sets data-theme when the reader picks one.
    Pages that need extra colours (topic hues, heat-map steps) add them in their own style block.
-   Brief-style pages (goalies.html, glove-positioning.html, learn.css) name the main colours --ice, --chalk, --fog, --line, --crease;
+   Brief-style pages (goalies.html, gaze-behaviors.html, learn.css) name the main colours --ice, --chalk, --fog, --line, --crease;
    those names are aliases of --bg, --fg, --muted, --rule, --accent so each colour is set once.
    Colour (Goldy, 2026-11-08): J8 Smoke Jade with white, a matte jade that lets the nine topic colours pop.
    Type (Goldy, 2026-12-11): Geist for titles and headings (was Fjalla One, 2026-11-08); Jost for small labels; Source Serif 4 for reading text. */
