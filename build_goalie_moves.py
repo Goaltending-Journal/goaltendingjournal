@@ -165,9 +165,11 @@ def followed():
     js = HERE / "nhl-teams-data.js"
     if js.exists():
         t = js.read_text(encoding="utf-8")
-        for club, rows in json.loads(t[t.index("{", t.index("window.NHL_TEAMS")):t.rindex("}") + 1])["depth"].items():
-            for r in rows:
-                add(r["id"], r["name"], club)
+        teams = json.loads(t[t.index("{", t.index("window.NHL_TEAMS")):t.rindex("}") + 1])
+        for lists in (teams["depth"], teams["nhl"]):    # the NHL list is apart from the depth list, and the feed's roster can leave a goalie out
+            for club, rows in lists.items():
+                for r in rows:
+                    add(r["id"], r["name"], club)
     for club in CLUBS:
         for url in (f"{API}/roster/{club}/current", f"{API}/prospects/{club}"):
             for p in (get(url) or {}).get("goalies", []):
