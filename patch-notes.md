@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.49.2 · 24 December 2026
+- **Career paths are live.** The goalie sidebar's Career tab now shows every season from age 16 on, in every league, with playoffs and national teams.
+
 ## v0.49.1 · 24 December 2026
 - **Cleaner switches on NHL DataViz.** The rounded buttons are now plain words with a gold line under the one that's on.
 - **Team Dossiers heat map.** The numbers sit in one row, and each area shows the club as a glowing dot against the league's tick.
