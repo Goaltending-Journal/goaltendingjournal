@@ -302,7 +302,6 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-ctl{display:flex;align-items:center;gap:8px;letter-spacing:0}
 #tmPlay{flex:0 0 34px;padding:5px 0;border:0;background:none;color:var(--gold);font:600 12px/1 var(--f-body);cursor:pointer;text-align:left}
 #tmDay{flex:1;min-width:0;height:12px;margin:0;accent-color:var(--gold)}
-#tmDate{flex:0 0 42px;font:10px/1 var(--f-data);color:var(--fog);text-align:right}
 .tm-mo{display:flex}
 .tm-mo>div{position:relative;flex:1;height:10px}
 .tm-mo span{position:absolute;top:0;border-left:1px solid var(--line);padding-left:5px}
@@ -333,8 +332,8 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-jy .ol{fill:none;stroke:color-mix(in srgb,#fff 34%,transparent);stroke-width:.9;stroke-linejoin:round}
 .tm-jy text{font:700 19px/1 var(--f-display);letter-spacing:-.03em;paint-order:stroke;stroke-width:2px;stroke-linejoin:round}
 .tm-tl li:hover .tm-jy{transform:translateY(-2px) rotate(-4deg) scale(1.08)}
-.tm-crew li:has(.tm-jy){display:flex;align-items:center;gap:12px;margin:-5px 0 -9px}
-.tm-crew li:hover .tm-jy{transform:translateY(-2px) rotate(-4deg) scale(1.08)}
+.tm-tl li.ebug .tm-nm{grid-column:1/-1}
+.ebug span{font:600 10px/1 var(--f-data);letter-spacing:.14em;color:var(--t-inj)}
 /* prospects: names only, Europe beside College / Juniors */
 .tm-pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 36px;margin-top:20px;border-top:1px solid var(--line)}
 .tm-pr h4{padding:20px 0 12px}
@@ -352,7 +351,6 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 @keyframes tm-grow{from{transform:scaleX(0)}}
 .tm-crew{display:flex;border-bottom:1px solid color-mix(in srgb,var(--gold) 38%,transparent);background:linear-gradient(100deg,color-mix(in srgb,var(--gold) 15%,transparent),color-mix(in srgb,var(--gold) 3%,transparent) 70%)}
 .tm-crew section{flex:1 1 0;min-width:0;padding:16px 28px 18px}
-.tm-crew section+section{flex:0 0 auto;border-left:1px solid color-mix(in srgb,var(--gold) 28%,transparent)}
 .tm-crew h4{display:flex;align-items:center;gap:7px;margin:0 0 11px;font:600 9.5px/1 var(--f-data);letter-spacing:.16em;text-transform:uppercase;color:var(--fog)}
 .tm-crew h4 i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 7px var(--c)}
 .tm-crew ul{display:flex;flex-wrap:wrap;gap:12px 36px;list-style:none;margin:0;padding:0}
@@ -367,8 +365,8 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-ufa li button{all:unset;cursor:pointer;font:600 11px var(--f-data);color:var(--fog)}.tm-ufa li button:hover{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.tm-seg{animation:none}.tm-jy{transition:none}.tm-head::after,.tm-adv .me .pulse{display:none}}
 @media (max-width:1100px){.tm-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.tm-yrs,.tm-tl li{grid-template-columns:194px minmax(0,1.12fr) minmax(0,1fr);column-gap:20px}.tm-seg em{display:none}.tm-adv-g{grid-template-columns:minmax(0,1fr)}.tm-adv-g section+section{border-left:0;border-top:1px solid var(--line)}}
-@media (max-width:620px){.tm-ys span:nth-child(even){visibility:hidden}.tm-dh,.tm-adv-g section{padding-left:14px;padding-right:14px}.tm-sv strong{font-size:32px}.tm-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.tm-head,.tm-tl,.tm-ufa{padding-left:14px;padding-right:14px}.tm-crew{flex-direction:column}.tm-crew section{flex:none;padding:10px 14px}.tm-crew section+section{border-left:0;border-top:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
-  .tm-yrs,.tm-tl li{grid-template-columns:142px minmax(0,1fr);gap:8px 0}.tm-tl li.slim .tm-el{display:none}.tm-crew li:has(.tm-jy){margin:-3px 0 0}.tm-tl li .tm-nm{gap:8px}.tm-jy{width:44px;height:34px}.tm-pr{grid-template-columns:minmax(0,1fr)}.tm-mo,.tm-tl .tm-el{grid-column:1/-1;order:3}.tm-tl .tm-el.off{display:none}.tm-ctl{grid-column:1/-1}.tm-ys{grid-column:2}.tm-seg span{font-size:10px}.tm-nm b,.tm-nm button{font-size:13px}.tm-ufa{grid-template-columns:1fr}}
+@media (max-width:620px){.tm-ys span:nth-child(even){visibility:hidden}.tm-dh,.tm-adv-g section{padding-left:14px;padding-right:14px}.tm-sv strong{font-size:32px}.tm-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.tm-head,.tm-tl,.tm-ufa{padding-left:14px;padding-right:14px}.tm-crew{flex-direction:column}.tm-crew section{flex:none;padding:10px 14px}
+  .tm-yrs,.tm-tl li{grid-template-columns:142px minmax(0,1fr);gap:8px 0}.tm-tl li.slim .tm-el{display:none}.tm-tl li .tm-nm{gap:8px}.tm-jy{width:44px;height:34px}.tm-pr{grid-template-columns:minmax(0,1fr)}.tm-mo,.tm-tl .tm-el{grid-column:1/-1;order:3}.tm-tl .tm-el.off{display:none}.tm-ctl{grid-column:1/-1}.tm-ys{grid-column:2}.tm-seg span{font-size:10px}.tm-nm b,.tm-nm button{font-size:13px}.tm-ufa{grid-template-columns:1fr}}
 
 
 /* leaderboard: one big cumulative chart with a ranked legend beside it, and a range stepper (Vercel AI Gateway leaderboard pattern).

@@ -16,7 +16,7 @@
 - **Team Dossiers heat map.** The numbers sit in one row, and each area shows the club as a glowing dot against the league's tick.
 - **Sweaters.** Every NHL goalie in Team Dossiers has a small goalie-cut sweater in the club's colors with their number.
 - **Shorter prospect list.** Prospects in Europe, college and juniors are now just their names, side by side. AHL / ECHL rows without dated games are slimmer.
-- **EBUG:** just the name, in a 00 sweater.
+- **EBUG:** now the last row under the NHL goalies, in a 00 sweater. The date beside Play is gone.
 - **Page footer.** New About NHLDVP text, and shorter Data Usage and Data Certainty notes.
 
 ## v0.49.0 · 24 December 2026

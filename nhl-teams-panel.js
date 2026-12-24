@@ -1,9 +1,9 @@
 /* Team Dossiers (Depth Charts until 2026-12-22) on goalies.html. Layout "B Contract Timeline" (Goldy, 2026-12-22). The 32 clubs sit in one strip in alphabetical
    order as slanted tiles in their team colours (abbreviations, never logos), plus a gold UFA Watch tile. Clicking a club opens one
-   frame: its name, division and AHL and ECHL affiliates, then a row per goalie grouped NHL (with a numbered sweater) and AHL / ECHL, and just the names of the prospects in Europe and College / Juniors
+   frame: its name, division and AHL and ECHL affiliates, then a row per goalie grouped NHL (with a numbered sweater, the EBUG last) and AHL / ECHL, and just the names of the prospects in Europe and College / Juniors
    (North America only; European juniors count as Europe); every name opens the goalie sidebar (goalie-drawer.js). Between name and contract sits the
    Elevator: this season's games, on one line per league the goalie has played in. Each contract is drawn across the seasons to the one it ends in, cap hit and agent at
-   its end. Under the club's name: a slim plate with its goaltending staff and EBUG. Below the frame: its 5v5 Team Defense from Natural Stat Trick, with the
+   its end. Under the club's name: a slim plate with its goaltending staff. Below the frame: its 5v5 Team Defense from Natural Stat Trick, with the
    club's own scoring heat map (NHL play-by-play) underneath in the same frame.
    Who is on which club, and in what order, is Goldy's depth sheet (NHL_TEAMS.nhl and .depth in nhl-teams-data.js, built by
    build_nhl_teams.py, owned by the NHL DataViz thread). Reuses the page's $, esc, DATA, byId and openGoalie. */
@@ -110,8 +110,8 @@
     heads.forEach((el, i) => { const b = el.querySelector(".tm-dt > b"); if (!b) return;
       let p = null; for (const g of runs[i]) { if (g[0] <= t + 1e-6) p = g; else break; }
       b.hidden = !p; if (p) { b.style.left = `${p[0] / SPAN * 100}%`; b.style.top = `${p[2]}px`; b.style.setProperty("--c", LANES[p[1]][1]); } });
-    const r = stage.querySelector("#tmDay"), o = stage.querySelector("#tmDate");
-    if (r) { r.value = t; r.setAttribute("aria-valuetext", label(t)); o.textContent = label(t); }
+    const r = stage.querySelector("#tmDay");
+    if (r) { r.value = t; r.setAttribute("aria-valuetext", label(t)); }
   }
   function playing(on) { const b = stage.querySelector("#tmPlay"); if (b) b.textContent = on ? "Pause" : "Play"; }
   function stop() { cancelAnimationFrame(raf); raf = 0; playing(false); }
@@ -168,6 +168,8 @@
       "Europe": rest.filter((r) => r.level === "Prospects" && at(r) !== 4).map((r) => row_(r)),
       "College / Juniors": rest.filter((r) => r.level === "Prospects" && at(r) === 4).map((r) => row_(r)),
     };
+    // The emergency backup closes the NHL list, always in 00 (Goldy, 2026-12-24)
+    const ebugs = rest.filter((r) => r.level === "EBUG").map((r) => `<li class="ebug"><div class="tm-nm">${sweater(c, 0, "00")}<b>${esc(r.name)}</b><span>EBUG</span></div></li>`).join("");
     const aff = affiliates(c), pros = LV.slice(2).filter(([L]) => G[L].length);   // prospects are names only: no dated games or deals to draw (Goldy, 2026-12-24)
     let i = 0; runs = [];
     // The contract side runs to 2030-31, or as far as the club's longest deal
@@ -186,9 +188,9 @@
     stage.style.cssText = `--p:${k.primary};--s:${k.secondary};--a:${k.accent};--ny:${far}`;
     stage.innerHTML = `<div class="tm-head"><div><small>${esc(d.name)}</small><h3>${esc(k.name || c)}</h3></div>
         <dl class="tm-aff">${["AHL", "ECHL"].filter((L) => aff[L]).map((L) => `<div><dt>${L}</dt><dd>${esc(aff[L])}${((T.affiliateCoaches || {})[c]?.[L] || []).map((p) => `<small>${esc(p.name)}, ${esc(tidy(p.title))}</small>`).join("")}</dd></div>`).join("")}</dl></div>
-      ${crewPlate(c, rest.filter((r) => r.level === "EBUG"))}
-      <div class="tm-tl"><div class="tm-yrs"><div class="tm-ctl" aria-live="off"><button type="button" id="tmPlay">Play</button><input type="range" id="tmDay" min="0" max="${SPAN}" step="1" value="${SPAN}" aria-label="Date"><span id="tmDate" aria-hidden="true"></span></div><div class="tm-mo" aria-hidden="true"><div>${months()}</div></div><div class="tm-ys" aria-hidden="true">${Array.from({ length: far }, (_, j) => `<span>${String(Y0 + j).slice(2)}-${String(Y0 + j + 1).slice(2)}</span>`).join("")}</div></div>
-        ${LV.slice(0, 2).map(([L, col]) => G[L].length ? `<h4><i style="--c:${col}"></i>${L}</h4><ul>${G[L].map((g) => row(g, col)).join("")}</ul>` : "").join("")}
+      ${crewPlate(c)}
+      <div class="tm-tl"><div class="tm-yrs"><div class="tm-ctl" aria-live="off"><button type="button" id="tmPlay">Play</button><input type="range" id="tmDay" min="0" max="${SPAN}" step="1" value="${SPAN}" aria-label="Date"></div><div class="tm-mo" aria-hidden="true"><div>${months()}</div></div><div class="tm-ys" aria-hidden="true">${Array.from({ length: far }, (_, j) => `<span>${String(Y0 + j).slice(2)}-${String(Y0 + j + 1).slice(2)}</span>`).join("")}</div></div>
+        ${LV.slice(0, 2).map(([L, col]) => G[L].length ? `<h4><i style="--c:${col}"></i>${L}</h4><ul>${G[L].map((g) => row(g, col)).join("")}${L === "NHL" ? ebugs : ""}</ul>` : "").join("")}
         ${pros.length ? `<div class="tm-pr">${pros.map(([L, col]) => `<section><h4><i style="--c:${col}"></i>${L}</h4><p class="tm-nm">${G[L].map((g) => `<button type="button" data-w="${g.w}">${esc(g.n)}</button>`).join("")}</p></section>`).join("")}</div>` : ""}</div>`;
   }
 
@@ -201,15 +203,14 @@
         return l.length ? `<h4><i style="--c:${j ? "var(--t-bio)" : "var(--t-vis)"}"></i>${L}</h4><ul>${l.map((x) => `<li><b>${esc(x.name)}</b><span>${esc(x.team)} · <button type="button" data-c="${esc(x.club)}">${esc(x.club)}</button></span></li>`).join("")}</ul>` : ""; }).join("")}</div>`;
   }
 
-  // Goaltending staff (Goldy's sheet) and the emergency backup, on a slim plate under the club's name
+  // Goaltending staff (Goldy's sheet), on a slim plate under the club's name
   const tidy = (t) => (/[a-z]/.test(t) && /[A-Z]/.test(t) ? t : t.toLowerCase().replace(/(^|[\s/(-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\b(Of|And|The)\b/g, (w) => w.toLowerCase()).replace(/\b(Ahl|Echl|Nhl)\b/g, (w) => w.toUpperCase()));   // some club pages list titles all in capitals or all in lower case
-  function crewPlate(c, ebug) {
+  function crewPlate(c) {
     // Goldy's order (2026-12-24), from the sheet's roles: Director of Goaltending always first, then the NHL coach, the development (AHL) coach and scouts
     const ORDER = ["Director of Goaltending", "NHL Goalie Coach", "Development Goalie Coach (AHL)", "Goaltending Consultant", "Goaltending Scout"], top = (p) => ORDER.indexOf(p.role);
     const l = [...((T.staff || {})[c] || [])].sort((a, b) => top(a) - top(b));
-    if (!l.length && !ebug.length) return "";
-    return `<div class="tm-crew">${(l.length ? `<section><h4><i style="--c:var(--gold)"></i>Team Goaltending Staff</h4><ul>${l.map((p) => `<li><b>${esc(p.name)}</b><span>${esc(tidy(p.title))}${p.level && p.level !== "Org" && !p.title.includes(p.level) ? ` · ${esc(p.level)}` : ""}</span></li>`).join("")}</ul></section>` : "")
-      + (ebug.length ? `<section><h4><i style="--c:var(--t-inj)"></i>EBUG</h4><ul>${ebug.map((r) => `<li>${sweater(c, 0, "00")}<b>${esc(r.name)}</b></li>`).join("")}</ul></section>` : "")}</div>`;   // every emergency backup wears 00 (Goldy, 2026-12-24)
+    if (!l.length) return "";
+    return `<div class="tm-crew"><section><h4><i style="--c:var(--gold)"></i>Team Goaltending Staff</h4><ul>${l.map((p) => `<li><b>${esc(p.name)}</b><span>${esc(tidy(p.title))}${p.level && p.level !== "Org" && !p.title.includes(p.level) ? ` · ${esc(p.level)}` : ""}</span></li>`).join("")}</ul></section></div>`;
   }
 
   // Team Defense under the stage (Natural Stat Trick, 5v5, per 60 minutes); lower is better on every measure. One frame in the club's
