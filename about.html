@@ -39,7 +39,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--serif); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16.5px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 ::selection { background: var(--accent-soft); }
 .wrap { max-width: 1120px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -99,7 +99,7 @@ a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: 
 .loop .nd text { font: 600 15px var(--display); fill: var(--fg); text-anchor: middle; }
 .loop .nd text.s { font: 500 9.5px var(--sans); fill: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
 .loop a.nd:hover circle.b, .loop a.nd:focus-visible circle.b { stroke-width: 3.5; }
-.loop .lbl { font: italic 400 11.5px var(--serif); fill: var(--muted); text-anchor: middle; }
+.loop .lbl { font: italic 400 11.5px var(--f-body); fill: var(--muted); text-anchor: middle; }
 .loop .hub circle { fill: var(--surface, var(--bg)); stroke: var(--rule); transition: stroke 0.2s; }
 .loop a.hub:hover circle, .loop a.hub:focus-visible circle { stroke: var(--accent); }
 .loop .travel { fill: var(--t-dev); color: var(--t-dev); filter: drop-shadow(0 0 6px currentColor); animation: loop-hue 9s linear infinite; }
@@ -423,7 +423,7 @@ td.fee.no { color: var(--muted); }
       </defs></svg>
       <div class="cut" role="img" aria-label="A phone on a stand films a goalie drill" style="--img: url(photos/about/model.jpg)"><i></i><i></i><i></i><i></i></div>
       <div class="ab-out kb-lead"><h2 id="h-resources">Knowledge Base</h2><div class="ab-tx">
-        <p>The GRP is intentionally designed as an original and creative open-source project on GitHub. The code and data behind every study is shared in a way that is meant to be novel, valued, and useful for the goaltending community.</p>
+        <p>The GRP is intentionally designed as an original and creative open-source project on GitHub. The code behind the site and the data we keep on every study are shared in a way that is meant to be novel, valued, and useful for the goaltending community.</p>
       </div></div>
       <!-- Spotlight S3 Overlay (Goldy, 2026-12-21): the four names sit on one framed canvas; the open one slides in with its Oracle-style dot and number; kb-spot.js draws the scene -->
       <div class="spot">
