@@ -11,7 +11,7 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 | `research.html` | The Oracles page: the Master Oracle (`constellation.js`), the Evidence Oracle table, the Researcher Network Map and Heatmap, and the Coaching Oracle tab (`coaching-oracle.js`). |
 | `toolkits.html` | Briefs: Introduction, Research 101, Key Topics & Gaps, Active Research, Monthly Briefs, Study Reviews (with every brief listed) and the Knowledge Base (GitHub source map, open-access journals, GRP reports; `resources.css`, `sources-view.js`). Base styles in `learn.css`. |
 | `gaze-behaviors.html` | The first Breakdown: Gaze Behaviors of Goaltenders (Panchuk & Vickers 2006). |
-| `glove-positioning.html` | Forwards old links to Breakdowns in Toolkits. |
+| `glove-positioning.html` | Forwards old links to Study Breakdowns in Toolkits. |
 | `workshops.html` | GRP Workshops: the monthly virtual design sprint. `reviews.html` forwards here. |
 | `conference.html` | The Virtual Conference. |
 | `goalies.html` | NHL DataViz: leaders, heat map, visualizers, Impact GSAx, Team Dossiers and Brad's Goalie Panes (`panes/`). |

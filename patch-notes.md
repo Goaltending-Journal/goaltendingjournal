@@ -12,10 +12,10 @@
 -->
 
 ## v0.49.3 · 24 December 2026
-- **Breakdowns.** Peer Reviews in Toolkits are now called Breakdowns: single studies made simple for coaches. "Briefs" now only means the monthly report.
+- **Study Breakdowns.** Peer Reviews in Toolkits are now called Study Breakdowns: single studies made simple for coaches. "Briefs" now only means the monthly report.
 - The glove positioning breakdown is gone. The study itself is still in the Oracles.
-- **New look.** Each breakdown opens on a photo and shows the evidence-based study behind it, lit up at its real place on a small Oracle globe. One click opens that study in the Master Oracle.
-- Breakdowns now come before Practice Design on Start Here and in the menu.
+- **New look.** Each breakdown opens on a photo and shows the study behind it: its category, year and journal, lit up at its real place on a small Oracle globe. One click opens that study in the Master Oracle.
+- Study Breakdowns now come before Practice Design on Start Here and in the menu.
 - Coming soon: an update on age-appropriate nets.
 
 ## v0.49.2 · 24 December 2026
