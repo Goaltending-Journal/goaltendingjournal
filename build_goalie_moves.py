@@ -12,7 +12,7 @@ nhl-teams-data.js, and data/moves/goalies.csv (minor-league and UFA goalies the 
 Writes  data/moves/state.json     last totals per goalie (what the next run compares with)
         data/moves/events.csv     one row per goalie, team and pull: since < appearance <= seen
         goalie-moves-data.js      window.GOALIE_MOVES for the Depth Charts view
-        data/moves/careers.json   every regular season per goalie, all leagues: record, save %, GAA, shutouts
+        data/moves/careers.json   every season, playoffs and national team too, all leagues: record, save %, GAA, shutouts
         goalie-careers-data.js    window.GOALIE_CAREERS, the same rows for the site
 
     python build_goalie_moves.py
@@ -24,11 +24,11 @@ from zoneinfo import ZoneInfo
 
 API = "https://api-web.nhle.com/v1"
 HERE = Path(__file__).resolve().parent
-CAREER = ["season", "league", "team", "gp", "w", "l", "otl", "svp", "gaa", "so"]
+CAREER = ["season", "league", "team", "gp", "w", "l", "otl", "svp", "gaa", "so", "type"]
 FIELDS = ["since", "seen", "player_id", "name", "league", "team", "games_added", "season_gp", "moved_from"]
 CLUBS = ("ANA BOS BUF CAR CBJ CGY CHI COL DAL DET EDM FLA LAK MIN MTL NJD NSH NYI NYR OTT PHI PIT SEA SJS STL TBL TOR "
          "UTA VAN VGK WPG WSH").split()
-TOURNAMENT = re.compile(r"^(OG|WC|WCup|WJC?|WJC-\w+|WHC\S*|U-?\d\d\S*|4 ?Nations.*|Olympics?)$", re.I)   # national teams, not a move
+TOURNAMENT = re.compile(r"^(OG|WC|WCup|WJC?|WJC-\w+|WHC\S*|U-?\d\d(?!-?Elit)\S*|4 ?Nations.*|Olympics?)$", re.I)   # national teams, not a move
 
 NORTH_AMERICA = re.compile(r"^(NCAA|H-EAST|ECAC|BIG ?10|B1G|CCHA|NCHC|HE|AHA|HIGH-.*|USHS.*|U ?SPORTS|CIS|OHL|WHL|QMJHL|CHL|USHL|NTDP.*|USNTDP|"
                            r"NAHL|NA3HL|BCHL|AJHL|SJHL|MJHL|CCHL|OJHL|NOJHL|MHL-CAN|MJAHL|LHJAAAQ|GTHL|EHL|NCDC)$", re.I)
@@ -97,15 +97,25 @@ def totals(land, season):
 
 
 def career(land):
-    """Every regular season with a club, oldest first, as CAREER rows. None where the feed has no figure (common in junior leagues)."""
-    rows = []
+    """Every season the feed has, oldest first, as CAREER rows. type: "season", "playoffs" or "country" (national team).
+
+    None where the feed has no figure (common in junior leagues). The feed lists some junior seasons twice under two
+    spellings (Luleå HF J20, Luleå HF U20), so rows with the same numbers and ice time count once."""
+    rows, seen = [], set()
     for r in land.get("seasonTotals") or []:
-        league, team = text(r.get("leagueAbbrev")), text(r.get("teamName"))
-        if r.get("gameTypeId") != 2 or not team or TOURNAMENT.match(league) or not r.get("gamesPlayed"):
+        league, team, playoffs = text(r.get("leagueAbbrev")), text(r.get("teamName")), r.get("gameTypeId") == 3
+        if r.get("gameTypeId") not in (2, 3) or not team or not r.get("gamesPlayed"):
             continue
+        same = tuple(r.get(k) for k in ("season", "gameTypeId", "gamesPlayed", "wins", "losses", "savePctg", "goalsAgainstAvg", "timeOnIce"))
+        if r.get("timeOnIce") and same in seen:
+            continue
+        seen.add(same)
         sv, gaa, otl = r.get("savePctg"), r.get("goalsAgainstAvg"), r.get("otLosses")
-        rows.append([str(r.get("season")), league, team, r["gamesPlayed"], r.get("wins"), r.get("losses"), r.get("ties") if otl is None else otl,
-                     round(sv, 3) if sv else None, round(gaa, 2) if gaa is not None else None, r.get("shutouts")])
+        # In the playoffs the feed repeats the regular season's overtime losses
+        rows.append([str(r.get("season")), league, team, r["gamesPlayed"], r.get("wins"), r.get("losses"),
+                     None if playoffs else r.get("ties") if otl is None else otl,
+                     round(sv, 3) if sv else None, round(gaa, 2) if gaa is not None else None, r.get("shutouts"),
+                     "country" if TOURNAMENT.match(league) else "playoffs" if playoffs else "season"])
     return sorted(rows, key=lambda x: x[0])
 
 
@@ -230,7 +240,7 @@ def main():
     lines = ",\n".join(f'"{pid}":{json.dumps(rows, ensure_ascii=False, separators=(",", ":"))}' for pid, rows in sorted(careers.items()) if rows)
     careers_path.write_text("{\n" + lines + "\n}\n", encoding="utf-8")
     (HERE / "goalie-careers-data.js").write_text(
-        "/* Every regular season per goalie, all leagues, NHL feed, via build_goalie_moves.py. id -> rows in the order of `cols`;\n"
+        "/* Every season per goalie, all leagues, playoffs and national teams too (`type`), NHL feed, via build_goalie_moves.py. id -> rows in the order of `cols`;\n"
         "   null where the feed has no figure. `otl` holds ties in older seasons. */\n"
         f'window.GOALIE_CAREERS = {{"asOf":"{today}","cols":{json.dumps(CAREER)},"goalies":{{\n{lines}\n}}}};\n', encoding="utf-8")
     print(f"{read} goalies read, {len(new)} new appearances, {sum(1 for e in new if e['moved_from'])} moves")
