@@ -12,6 +12,8 @@ nhl-teams-data.js, and data/moves/goalies.csv (minor-league and UFA goalies the 
 Writes  data/moves/state.json     last totals per goalie (what the next run compares with)
         data/moves/events.csv     one row per goalie, team and pull: since < appearance <= seen
         goalie-moves-data.js      window.GOALIE_MOVES for the Depth Charts view
+        data/moves/careers.json   every regular season per goalie, all leagues: record, save %, GAA, shutouts
+        goalie-careers-data.js    window.GOALIE_CAREERS, the same rows for the site
 
     python build_goalie_moves.py
 """
@@ -22,6 +24,7 @@ from zoneinfo import ZoneInfo
 
 API = "https://api-web.nhle.com/v1"
 HERE = Path(__file__).resolve().parent
+CAREER = ["season", "league", "team", "gp", "w", "l", "otl", "svp", "gaa", "so"]
 FIELDS = ["since", "seen", "player_id", "name", "league", "team", "games_added", "season_gp", "moved_from"]
 CLUBS = ("ANA BOS BUF CAR CBJ CGY CHI COL DAL DET EDM FLA LAK MIN MTL NJD NSH NYI NYR OTT PHI PIT SEA SJS STL TBL TOR "
          "UTA VAN VGK WPG WSH").split()
@@ -93,6 +96,19 @@ def totals(land, season):
     return out
 
 
+def career(land):
+    """Every regular season with a club, oldest first, as CAREER rows. None where the feed has no figure (common in junior leagues)."""
+    rows = []
+    for r in land.get("seasonTotals") or []:
+        league, team = text(r.get("leagueAbbrev")), text(r.get("teamName"))
+        if r.get("gameTypeId") != 2 or not team or TOURNAMENT.match(league) or not r.get("gamesPlayed"):
+            continue
+        sv, gaa, otl = r.get("savePctg"), r.get("goalsAgainstAvg"), r.get("otLosses")
+        rows.append([str(r.get("season")), league, team, r["gamesPlayed"], r.get("wins"), r.get("losses"), r.get("ties") if otl is None else otl,
+                     round(sv, 3) if sv else None, round(gaa, 2) if gaa is not None else None, r.get("shutouts")])
+    return sorted(rows, key=lambda x: x[0])
+
+
 def compare(old, new, last):
     """Appearances since the last pull: [(key, games added, season games, team moved from)], and the latest team.
 
@@ -129,8 +145,8 @@ def followed():
     return out
 
 
-def update(state, goalies, fetch, today, season):
-    """Compare every goalie with the saved state; returns the new events. Changes state in place."""
+def update(state, goalies, fetch, today, season, careers):
+    """Compare every goalie with the saved state; returns the new events. Changes state and careers in place."""
     events, saved = [], state.setdefault("goalies", {})
     for pid, g in goalies.items():
         land = fetch(pid)
@@ -141,6 +157,7 @@ def update(state, goalies, fetch, today, season):
             print(f'Skipped id {pid}: expected {g["name"]}, feed has {name}', file=sys.stderr)
             continue
         new, old = totals(land, season), saved.get(pid)
+        careers[pid] = career(land)
         bio = {"born": land.get("birthDate") or "", "nat": land.get("birthCountry") or ""}
         if old is None:                                 # first sight is the baseline: no events
             last = next(iter(new)) if len(new) == 1 else ""
@@ -180,6 +197,8 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     state_path, log_path = folder / "state.json", folder / "events.csv"
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"started": today}
+    careers_path = folder / "careers.json"
+    careers = json.loads(careers_path.read_text(encoding="utf-8")) if careers_path.exists() else {}
     goalies = followed()
     read = 0
     def fetch(pid):
@@ -187,7 +206,7 @@ def main():
         land = get(f"{API}/player/{pid}/landing")
         read += bool(land)
         return land
-    new = update(state, goalies, fetch, today, season)
+    new = update(state, goalies, fetch, today, season, careers)
     if read < len(goalies) * 0.8:
         sys.exit(f"The feed answered for only {read} of {len(goalies)} goalies; leaving the log alone.")
     log = []
@@ -208,6 +227,12 @@ def main():
         "   `now` is the NHL club the feed lists him with today (after a trade, the new one); empty when it lists none.\n"
         "   `bios` is id -> [birth date, country of birth]; `groups` puts each league in a Depth Charts group. */\n"
         "window.GOALIE_MOVES = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    lines = ",\n".join(f'"{pid}":{json.dumps(rows, ensure_ascii=False, separators=(",", ":"))}' for pid, rows in sorted(careers.items()) if rows)
+    careers_path.write_text("{\n" + lines + "\n}\n", encoding="utf-8")
+    (HERE / "goalie-careers-data.js").write_text(
+        "/* Every regular season per goalie, all leagues, NHL feed, via build_goalie_moves.py. id -> rows in the order of `cols`;\n"
+        "   null where the feed has no figure. `otl` holds ties in older seasons. */\n"
+        f'window.GOALIE_CAREERS = {{"asOf":"{today}","cols":{json.dumps(CAREER)},"goalies":{{\n{lines}\n}}}};\n', encoding="utf-8")
     print(f"{read} goalies read, {len(new)} new appearances, {sum(1 for e in new if e['moved_from'])} moves")
 
 
