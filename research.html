@@ -1145,7 +1145,7 @@ drawNetwork();
 render();
 // Deep links from the homepage journey: #master, #researchers, #evidence, #coaching (and #database) open that Oracle's tab.
 const EX_HASH = { master: "mo-tab", researchers: "nw-tab-net", evidence: "ss-tab", coaching: "co-tab", database: "db-tab", search: "db-tab", "how-to": "hw-tab" };
-function exFromHash() { const id = EX_HASH[location.hash.slice(1)], b = id && $(id); if (b && !b.hidden && b.getAttribute("aria-selected") !== "true") b.click(); }
+function exFromHash() { const id = EX_HASH[location.hash.slice(1)] || (/^#study-\d+$/.test(location.hash) ? "mo-tab" : ""), b = id && $(id); if (b && !b.hidden && b.getAttribute("aria-selected") !== "true") b.click(); }
 addEventListener("hashchange", exFromHash); exFromHash();
 
 
