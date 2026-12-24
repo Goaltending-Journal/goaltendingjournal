@@ -185,11 +185,11 @@
         return l.length ? `<h4><i style="--c:${j ? "var(--t-bio)" : "var(--t-vis)"}"></i>${L}</h4><ul>${l.map((x) => `<li><b>${esc(x.name)}</b><span>${esc(x.team)} · <button type="button" data-c="${esc(x.club)}">${esc(x.club)}</button></span></li>`).join("")}</ul>` : ""; }).join("")}</div>`;
   }
 
-  // Goalie coaches (only roles the club's own staff page confirms this season) and the emergency backup, on a slim plate under the club's name
+  // Goaltending staff (Goldy's sheet) and the emergency backup, on a slim plate under the club's name
   const tidy = (t) => (/[a-z]/.test(t) && /[A-Z]/.test(t) ? t : t.toLowerCase().replace(/(^|[\s/(-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\b(Of|And|The)\b/g, (w) => w.toLowerCase()).replace(/\b(Ahl|Echl|Nhl)\b/g, (w) => w.toUpperCase()));   // some club pages list titles all in capitals or all in lower case
   function crewPlate(c, ebug) {
-    // Goldy's order (2026-12-24): Director of Goaltending always first, then the NHL coach, the development (AHL) coach and scouts
-    const top = (p) => { const t = p.title || "", r = p.role || ""; return /direct/i.test(t) ? (/develop|evaluat|scout/i.test(t) ? .5 : 0) : /\(NHL\)/.test(r) || p.level === "NHL" ? 1 : /develop|AHL/i.test(t + r) || p.level === "AHL" ? 2 : /scout/i.test(t + r) ? 4 : 3; };
+    // Goldy's order (2026-12-24), from the sheet's roles: Director of Goaltending always first, then the NHL coach, the development (AHL) coach and scouts
+    const ORDER = ["Director of Goaltending", "NHL Goalie Coach", "Development Goalie Coach (AHL)", "Goaltending Consultant", "Goaltending Scout"], top = (p) => ORDER.indexOf(p.role);
     const l = [...((T.staff || {})[c] || [])].sort((a, b) => top(a) - top(b));
     if (!l.length && !ebug.length) return "";
     return `<div class="tm-crew">${(l.length ? `<section><h4><i style="--c:var(--gold)"></i>Team Goaltending Staff</h4><ul>${l.map((p) => `<li><b>${esc(p.name)}</b><span>${esc(tidy(p.title))}${p.level && p.level !== "Org" && !p.title.includes(p.level) ? ` · ${esc(p.level)}` : ""}</span></li>`).join("")}</ul></section>` : "")

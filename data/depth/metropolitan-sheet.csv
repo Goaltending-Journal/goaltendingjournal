@@ -1,5 +1,6 @@
 club,level,slot,name,player_id,catches,draft,league_now,team_now,source,checked,cap_hit,contract_ends,agent,agency
 CAR,NHL,1,Pyotr Kochetkov,8481611,L,,,,Goldy (working sheet),,2000000,2026-27,,
+CAR,EBUG,3,Jorge Alves,,,,,,Goldy (working sheet),,,,,
 CAR,AHL,1,Cayden Primeau,8480051,L,,AHL,Chicago Wolves,https://www.statscrew.com/minorhockey/stats/t-11175/y-2026,2026-12-22,,,,
 CAR,AHL,2,Zach Sawchenko,8479313,L,,AHL,Chicago Wolves,https://www.statscrew.com/minorhockey/stats/t-11175/y-2026,2026-12-22,,,,
 CAR,ECHL,1,Ruslan Khazheyev,8484440,L,2023 · Rd 5 · #158,ECHL,Greensboro Gargoyles,https://www.statscrew.com/minorhockey/roster/t-11889/y-2026,2026-12-22,,,,
@@ -9,6 +10,7 @@ CAR,Prospects,2,Semyon Frolov,8485561,,2025 · Rd 2 · #41,RUSSIA-JR.,Spartak Jr
 CAR,Prospects,3,Ryder Fetterolf,8486266,,2026 · Rd 4 · #125,OHL,OTTAWA,NHL feed draft/prospect list,,,,,
 CAR,Prospects,4,Zachary Jovanovski,8486298,,2026 · Rd 6 · #165,OHL,GUELPH,NHL feed draft/prospect list,,,,,
 CBJ,NHL,1,Cam Talbot,8475660,L,,,,Goldy (working sheet),,,,,Edge Sports Management
+CBJ,EBUG,3,Reid Robertson,,,,,,Goldy (working sheet),,,,,
 CBJ,AHL,1,Pheonix Copley,8477831,,Undrafted,AHL,Cleveland Monsters,https://www.statscrew.com/minorhockey/stats/t-11381/y-2026,2026-12-22,,,,
 CBJ,AHL,2,Evan Gardner,8484997,,2024 · Rd 2 · #60,AHL,Cleveland Monsters,https://www.statscrew.com/minorhockey/stats/t-11381/y-2026,2026-12-22,,,,
 CBJ,ECHL,1,Nolan Lalonde,8483869,,,ECHL,Wheeling Nailers,https://www.statscrew.com/minorhockey/roster/t-11770/y-2026,2026-12-22,,,,
@@ -18,6 +20,7 @@ CBJ,Prospects,3,Pyotr Andreyanov,8485560,,2025 · Rd 1 · #20,RUSSIA-JR.,CSKA Jr
 CBJ,Prospects,4,Parker Snell,8486278,,2026 · Rd 5 · #142,WHL,EDMONTON,NHL feed draft/prospect list,,,,,
 NJD,NHL,1,Connor Hellebuyck,8476945,L,,,,Goldy (working sheet),,8500000,2030-31,,
 NJD,NHL,2,Jake Allen,8474596,L,,,,Goldy (working sheet),,1800000,2029-30,,
+NJD,EBUG,3,Kyle Shapiro,,,,,,Goldy (working sheet),,,,,
 NJD,AHL,1,Jakub Malek,8482867,L,2021 · Rd 4 · #100,AHL,Utica Comets,https://www.statscrew.com/minorhockey/stats/t-11782/y-2026,2026-12-22,,,,
 NJD,AHL,2,Dave Rittich,8479496,L,,AHL,Utica Comets,https://www.statscrew.com/minorhockey/stats/t-11782/y-2026,2026-12-22,,,,
 NJD,Prospects,1,Daniil Rusakovich,8486285,L,2026 · Rd 5 · #149,MHL,Dinamo-Shinnik Bobruysk,NHL feed draft/prospect list,,,,,
@@ -26,6 +29,7 @@ NJD,Prospects,3,Trenten Bennett,8485582,L,2025 · Rd 4 · #99,OHL,Flint Firebird
 NJD,Prospects,4,Veeti Louhivaara,8485043,L,2024 · Rd 5 · #146,NCAA,Univ. of Connecticut,NHL feed draft/prospect list,,,,,
 NYI,NHL,1,Ilya Sorokin,8478009,L,,,,Goldy (working sheet),,8250000,2031-32,,Gold Star Hockey
 NYI,NHL,2,Semyon Varlamov,8473575,L,,,,Goldy (working sheet),,2750000,2026-27,,
+NYI,EBUG,3,Thomas Sullivan,,,,,,Goldy (working sheet),,,,,
 NYI,AHL,1,Vitek Vanecek,8477970,,,AHL,Hamilton Hammers,https://www.statscrew.com/minorhockey/stats/t-11900/y-2026,2026-12-22,,,,
 NYI,AHL,2,Josh Kotai,8486136,R,,AHL,Hamilton Hammers,https://www.statscrew.com/minorhockey/stats/t-11900/y-2026,2026-12-22,,,Jeff Helperl,
 NYI,ECHL,1,Henrik Tikkanen,8482472,L,,ECHL,Trenton Ironhawks,https://www.statscrew.com/minorhockey/roster/t-11901/y-2026,2026-12-22,,,,
@@ -46,6 +50,7 @@ PHI,AHL,2,Erik Portillo,8481707,L,,AHL,Lehigh Valley Phantoms,https://www.statsc
 PHI,Prospects,1,Egor Zavragin,8484398,L,2023 · Rd 3 · #87,KHL,Metallurg Magnitogorsk,NHL feed draft/prospect list,,,,,
 PHI,Prospects,2,Martin Psohlavec,8486227,,2026 · Rd 2 · #62,CZECHIA-JR.,KARLOVY VARY JR.,NHL feed draft/prospect list,,,,,
 PHI,Prospects,3,Marek Sklenicka,8486260,,2026 · Rd 4 · #120,WHL,SEATTLE,NHL feed draft/prospect list,,,,,
+PIT,EBUG,3,Mike Chiasson,,,,,,Goldy (working sheet),,,,,
 PIT,AHL,1,Taylor Gauthier,8481526,R,Undrafted,AHL,Wilkes-Barre/Scranton Penguins,https://www.statscrew.com/minorhockey/stats/t-11118/y-2026,2026-12-22,,,,
 PIT,AHL,2,Joel Blomqvist,8482446,L,2020 · Rd 2 · #52,AHL,Wilkes-Barre/Scranton Penguins,https://www.statscrew.com/minorhockey/stats/t-11118/y-2026,2026-12-22,,,,
 PIT,Prospects,1,Matvei Nikonovich,8486292,L,2026 · Rd 5 · #160,OHL,Barrie Colts,NHL feed draft/prospect list,,,,,
