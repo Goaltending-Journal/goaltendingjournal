@@ -187,8 +187,8 @@ td.fee.no { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .lid .lid-seed, .lid .lid-seed g { animation: none; } }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* One layout for every About view (Goldy picked "D3 Angled", 2026-12-24): slanted photo panels, square edges, no cards and no colour rail.
-   Pages with parts (Mission, Ethics, Donate): each panel is a tab; the open one widens and its text shows below (script: "About panels").
-   Welcome Note and Knowledge Base: the same slanted cuts through one still photo (.cut). Patch Notes and Settings are plain rows with no photo (Goldy). Text rows below: title in the margin, text beside it. */
+   Pages with parts (Mission, Ethics, Knowledge Base, Donate): each panel is a tab; the open one widens and its text shows below (script: "About panels").
+   Welcome Note: the same slanted cuts through one still photo (.cut). Patch Notes and Settings are plain rows with no photo (Goldy). Text rows below: title in the margin, text beside it. */
 .st, .rules li, .ab-go { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .st { display: flex; height: 460px; --k: 52px; --g: 6px; }
 .st button { all: unset; box-sizing: border-box; position: relative; flex: 1 1 0; min-width: 0; margin-left: calc(var(--g) - var(--k)); overflow: hidden; cursor: pointer; background: #0a0f0e; color: #fff;
@@ -204,16 +204,11 @@ td.fee.no { color: var(--muted); }
 .st button:focus-visible b { opacity: 1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .st.many { --k: 26px; --g: 3px; margin-top: 26px; } .st.many b { font-size: 16px; transform: translateX(-50%) rotate(183.3deg); }
 .cut { position: relative; aspect-ratio: 1.68; max-height: 460px; width: 100%; background: var(--ice); }
-.cut i { position: absolute; inset: 0; background: var(--img) center / cover; filter: grayscale(1); clip-path: polygon(0 0, 74% 0, 67.5% 100%, 0 100%); }
+.cut i { position: absolute; inset: 0; background: var(--img) center / cover; filter: grayscale(1); clip-path: polygon(0 0, 91% 0, 84.5% 100%, 0 100%); }   /* thin cuts, so both goalies stay whole */
 .cut i:nth-child(n+2) { opacity: .42; }
-.cut i:nth-child(2) { clip-path: polygon(74.8% 0, 82.4% 0, 75.9% 100%, 68.3% 100%); }
-.cut i:nth-child(3) { clip-path: polygon(83.2% 0, 90.8% 0, 84.3% 100%, 76.7% 100%); }
-.cut i:nth-child(4) { clip-path: polygon(91.6% 0, 100% 0, 100% 100%, 85.1% 100%); }
-/* Welcome Note: thinner cuts, so both goalies stay whole */
-.cut.thin i:nth-child(1) { clip-path: polygon(0 0, 91% 0, 84.5% 100%, 0 100%); }
-.cut.thin i:nth-child(2) { clip-path: polygon(91.8% 0, 94.8% 0, 88.3% 100%, 85.3% 100%); }
-.cut.thin i:nth-child(3) { clip-path: polygon(95.6% 0, 98.6% 0, 92.1% 100%, 89.1% 100%); }
-.cut.thin i:nth-child(4) { clip-path: polygon(99.4% 0, 100% 0, 100% 100%, 92.9% 100%); }
+.cut i:nth-child(2) { clip-path: polygon(91.8% 0, 94.8% 0, 88.3% 100%, 85.3% 100%); }
+.cut i:nth-child(3) { clip-path: polygon(95.6% 0, 98.6% 0, 92.1% 100%, 89.1% 100%); }
+.cut i:nth-child(4) { clip-path: polygon(99.4% 0, 100% 0, 100% 100%, 92.9% 100%); }
 .pnl, .ab-out { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 14px 32px; padding-top: 28px; }
 .pnl[hidden] { display: none; }
 .pnl > h3, .ab-out > h2 { margin: 0; font: 600 25px/1.2 var(--display); letter-spacing: -.02em; color: var(--chalk); }
@@ -325,7 +320,7 @@ td.fee.no { color: var(--muted); }
     <div class="aviews" id="aviews">
   <!-- Welcome to the GRP (Goldy, 2026-12-16): the first About view. Goldy's note from the Director, moved from the Toolkits Introduction; it replaced the GRP Primer book -->
   <section class="sec" id="welcome" aria-labelledby="h-welcome">
-      <div class="cut thin" role="img" aria-label="Justin Goldman, in an Avalanche practice jersey, in the ready stance beside a young goalie at a Global Goaltending Retreat" style="--img: url(photos/about/goldy-band.jpg)"><i></i><i></i><i></i><i></i></div>
+      <div class="cut" role="img" aria-label="Justin Goldman, in an Avalanche practice jersey, in the ready stance beside a young goalie at a Global Goaltending Retreat" style="--img: url(photos/about/goldy-band.jpg)"><i></i><i></i><i></i><i></i></div>
       <div class="ab-out"><h2 id="h-welcome">Welcome Note</h2><div class="ab-tx">
       <p class="hello">Goalie Nation,</p>
       <p>Hello and welcome to the <b>Goaltending Research Project</b>! I'm excited to share this new open-source platform with the entire ice hockey community.</p>
@@ -421,25 +416,21 @@ td.fee.no { color: var(--muted); }
         <linearGradient id="arcRO" gradientUnits="userSpaceOnUse" x1="60" y1="212" x2="136" y2="75"><stop offset="0" style="stop-color:var(--t-vis)"/><stop offset="1" style="stop-color:var(--t-dev)"/></linearGradient>
         <marker id="loopArrowpsy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-psy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowvis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-vis)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowdev" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-dev)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
       </defs></svg>
-      <div class="cut" role="img" aria-label="A phone on a stand films a goalie drill" style="--img: url(photos/about/model.jpg)"><i></i><i></i><i></i><i></i></div>
+      <!-- The four strips are the tabs (Goldy, 2026-12-24); they replaced the animated Spotlight menu. sources-view.js opens them -->
+      <div class="st kb-st" role="tablist" aria-label="Knowledge Base">
+        <button type="button" role="tab" id="srt-gh" aria-controls="srp-gh" aria-selected="true"><span class="p" style="--img: url(photos/about/model.jpg)"></span><b>GitHub Files</b></button>
+        <button type="button" role="tab" id="srt-jr" aria-controls="srp-jr" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/gear.jpg)"></span><b>Journals</b></button>
+        <button type="button" role="tab" id="srt-rp" aria-controls="srp-rp" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/patch.jpg)"></span><b>GRP Reports</b></button>
+        <button type="button" role="tab" id="srt-lp" aria-controls="srp-lp" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/lesson.jpg)"></span><b>Learning Methods</b></button>
+      </div>
       <div class="ab-out kb-lead"><h2 id="h-resources">Knowledge Base</h2><div class="ab-tx">
         <p>The GRP is intentionally designed as an original and creative open-source project on GitHub. The code behind the site and the data we keep on every study are shared in a way that is meant to be novel, valued, and useful for the goaltending community.</p>
       </div></div>
-      <!-- Spotlight S3 Overlay (Goldy, 2026-12-21): the four names sit on one framed canvas; the open one slides in with its Oracle-style dot and number; kb-spot.js draws the scene -->
-      <div class="spot">
-        <canvas id="kb-spot" aria-hidden="true"></canvas>
-        <div class="src-tabs spot-list" role="tablist" aria-label="Knowledge Base" aria-orientation="vertical">
-          <button type="button" role="tab" id="srt-gh" aria-controls="srp-gh" aria-selected="true" style="--c:var(--t-dev)"><i class="dot" aria-hidden="true"></i><span class="lb">GitHub files</span><span class="n" id="src-n-gh">0</span></button>
-          <button type="button" role="tab" id="srt-jr" aria-controls="srp-jr" aria-selected="false" tabindex="-1" style="--c:var(--t-vis)"><i class="dot" aria-hidden="true"></i><span class="lb">Journals</span><span class="n" id="src-n-jr">0</span></button>
-          <button type="button" role="tab" id="srt-rp" aria-controls="srp-rp" aria-selected="false" tabindex="-1" style="--c:var(--t-bio)"><i class="dot" aria-hidden="true"></i><span class="lb">GRP Reports</span><span class="n" id="src-n-rp">0</span></button>
-          <button type="button" role="tab" id="srt-lp" aria-controls="srp-lp" aria-selected="false" tabindex="-1" style="--c:var(--gold)"><i class="dot" aria-hidden="true"></i><span class="lb">Learning Methods</span><span class="n" id="src-n-lp">0</span></button>
-        </div>
-      </div>
       <div class="src-panel" role="tabpanel" id="srp-gh" aria-labelledby="srt-gh" tabindex="0">
       </div>
       <div class="src-panel" role="tabpanel" id="srp-jr" aria-labelledby="srt-jr" tabindex="0" hidden>
-            <h3 class="j-h">Open-access sports journals</h3>
-            <p class="src-lead">Free to read. Listed automatically from the Directory of Open Access Journals, updated <span id="journals-updated"></span>, with additions by the GRP. A fee means authors pay an article processing charge; readers never pay.</p>
+            <div class="kb-r"><h3>Journals</h3><div><h4 class="j-h">Open-access sports journals</h4>
+            <p class="src-lead">Free to read. Listed automatically from the Directory of Open Access Journals, updated <span id="journals-updated"></span>, with additions by the GRP. A fee means authors pay an article processing charge; readers never pay.</p></div></div>
             <p class="count" id="j-count" role="status" aria-live="polite" tabindex="-1"></p>
             <div class="tablewrap">
               <table>
@@ -449,7 +440,7 @@ td.fee.no { color: var(--muted); }
             </div>
             <nav class="pager" id="j-pager" aria-label="Journal pages"></nav>
             <p class="note">From the subject "Sports" (which includes sports medicine) at <a href="https://doaj.org" rel="noopener">doaj.org</a>.</p>
-            <h3 class="j-h">Subscription journals with goalie studies</h3>
+            <h4 class="j-h">Subscription journals with goalie studies</h4>
             <p class="src-lead">These journals have published studies of ice hockey goaltenders. Many of their articles need a subscription, but the abstracts are free to read.</p>
             <div class="tablewrap">
               <table>
@@ -457,7 +448,7 @@ td.fee.no { color: var(--muted); }
                 <tbody id="j-goalie"></tbody>
               </table>
             </div>
-            <h3 class="j-h">Finding free papers</h3>
+            <h4 class="j-h">Finding free papers</h4>
             <p class="src-lead">Many paywalled papers have a free copy in a university repository. Open Access Australasia, which promotes open access in Australia and New Zealand, has two good places to start.</p>
             <ul class="j-free">
               <li><a href="https://oaaustralasia.org/directory-type/open-repositories/" target="_blank" rel="noopener">Open repositories directory</a><span>Links to repositories where free copies of papers are shared.</span></li>
@@ -466,8 +457,8 @@ td.fee.no { color: var(--muted); }
       </div>
       <div class="src-panel" role="tabpanel" id="srp-rp" aria-labelledby="srt-rp" tabindex="0" hidden></div>
       <div class="src-panel lp-panel" role="tabpanel" id="srp-lp" aria-labelledby="srt-lp" tabindex="0" hidden>
-        <div id="model"><h3 class="j-h">The Loop</h3>
-        <p class="src-lead">Everything the GRP builds is open source, so the research keeps moving: from the Oracle, into Toolkits, through Workshops, and back again.</p>
+        <div id="model"><div class="kb-r"><h3>Learning Methods</h3><div><h4 class="j-h">The Loop</h4>
+        <p class="src-lead">Everything the GRP builds is open source, so the research keeps moving: from the Oracle, into Toolkits, through Workshops, and back again.</p></div></div>
       <div class="model">
         <svg class="loop" viewBox="20 20 360 380" role="img" aria-label="The GRP Star Bloom at the centre. The Oracle feeds Toolkits, Toolkits lead to Workshops, and Workshops refine the Oracle.">
           <circle class="ring" cx="200" cy="200" r="140"/><circle class="ring-dots" cx="200" cy="200" r="104"/>
@@ -601,7 +592,7 @@ td.fee.no { color: var(--muted); }
     const st = b.parentElement;   // on a phone the long strip scrolls sideways: keep the open panel in view
     if (st.scrollWidth > st.clientWidth) setTimeout(() => { st.scrollLeft = b.offsetLeft - st.offsetLeft - 70; }, 460);
   }
-  box.querySelectorAll(".st").forEach((st) => {
+  box.querySelectorAll(".st:not(.kb-st)").forEach((st) => {   // sources-view.js runs the Knowledge Base strips
     st.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) openTab(b); });
     st.addEventListener("keydown", (e) => { const all = [...st.children], i = all.indexOf(document.activeElement);
       const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (i < 0 || n == null) return;
@@ -687,6 +678,5 @@ td.fee.no { color: var(--muted); }
 <script src="journals-picks.js"></script>
 <script src="sources-data.js"></script>
 <script src="sources-view.js" defer></script>
-<script src="kb-spot.js" defer></script>
 </body>
 </html>

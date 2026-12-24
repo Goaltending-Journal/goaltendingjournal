@@ -1,5 +1,5 @@
-/* About > Knowledge Base (about.html#knowledge-base, under Ethics & Standards since 2026-12-11; was Toolkits > Resources and About > Sources): three stat tabs (GitHub, Journals,
-   GRP Reports) that count up, a sliding indicator and a GRP network that lights the open tab's spoke. Goldy picked layout C, the Source Map (2026-11-29).
+/* About > Knowledge Base (about.html#knowledge-base, under Ethics & Standards since 2026-12-11; was Toolkits > Resources and About > Sources): four photo strips as tabs (GitHub Files, Journals,
+   GRP Reports, Learning Methods). Goldy picked layout C, the Source Map (2026-11-29).
    GitHub: each data file is wired to the pages it feeds, with pulses flowing along the lines; hover or focus a file to light its lines
    (on a phone the lines fold into chips). Journals: the DOAJ table, a page at a time (journalsTable below). GRP Reports: a reading list with a bar for length and
    a dot per research summary; reports show "Coming soon" and do not open until Goldy has reviewed and edited each one (2026-12-11). Data: sources-data.js (window.GRJ_SOURCES). */
@@ -23,8 +23,7 @@
   let fi = 0;
   const mapped = S.github.groups.filter((g) => GC[g.group]), docs = S.github.groups.filter((g) => !GC[g.group]);
   const pages = [...new Set(mapped.flatMap((g) => g.items.flatMap(feedsOf)))];
-  const nFiles = S.github.groups.reduce((a, g) => a + g.items.length, 0);
-  $("srp-gh").insertAdjacentHTML("beforeend", `<p class="src-lead">Each data file in the repository is wired to the pages it powers.</p>
+  $("srp-gh").insertAdjacentHTML("beforeend", `<div class="kb-r"><h3>GitHub Files</h3><p class="src-lead">Each data file in the repository is wired to the pages it powers.</p></div>
     <div class="smap"><svg class="lines" aria-hidden="true"></svg>
       <div class="sm-files">${mapped.map((g) => `<h4 style="--c:${GC[g.group]}">${esc(g.group)}</h4>${g.items.map((it) =>
         `<div class="sm-f" style="--c:${GC[g.group]};--i:${fi++}" data-f="${esc(feedsOf(it).join(" "))}"><b>${esc(it.title)}</b><a href="${blob(it.file)}" target="_blank" rel="noopener">${esc(it.file)}</a><small>${esc(it.line)}</small>${
@@ -63,7 +62,7 @@
   const reps = S.reports, maxW = Math.max(...reps.map((r) => r.words || 0));
   const lock = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   let ri = 0;
-  $("srp-rp").innerHTML = `<p class="src-lead">Research reports written for the GRP. Each one is a reading of the evidence, not new evidence, and lists every source it used.</p>
+  $("srp-rp").innerHTML = `<div class="kb-r"><h3>GRP Reports</h3><p class="src-lead">Research reports written for the GRP. Each one is a reading of the evidence, not new evidence, and lists every source it used.</p></div>
     <div class="rl-scale" aria-hidden="true"><span>Length</span><span>${words(maxW)}</span></div>
     <ul class="rl">${reps.map((r) => { const c = r.topic ? `var(--t-${r.topic})` : "var(--accent)";
       return `<li style="--c:${c};--i:${ri++}"><div><span class="k">${esc(r.kind)}</span><h3>${esc(r.title)}</h3></div>
@@ -73,32 +72,17 @@
           r.notes ? `<span class="dots" aria-hidden="true">${Array.from({ length: r.notes }, (_, j) => `<i style="--j:${j}"></i>`).join("")}</span><span>${notes(r.notes)}</span>` : ""}</div></li>`; }).join("")}</ul>
     ${S.held ? `<div class="rl-wait">${lock}<span>${S.held} more reports are waiting on editorial review and will appear here once approved.</span></div>` : ""}`;
 
-  /* Tabs (counts, arrow keys, remembered in this browser) */
+  /* Tabs: the four photo strips in about.html (arrow keys, remembered in this browser) */
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const counts = { "src-n-gh": nFiles, "src-n-lp": 2, "src-n-rp": reps.length, "src-n-jr": (typeof JOURNALS !== "undefined" ? JOURNALS.length : 0) + (typeof JOURNALS_GOALIE !== "undefined" ? JOURNALS_GOALIE.length : 0) };
-  Object.entries(counts).forEach(([id, n]) => { $(id).textContent = n; });
-  let counted = false;
-  function countUp() {   // the three numbers count up the first time Resources is on screen
-    if (counted || still || box.offsetParent === null) return; counted = true;
-    const t0 = performance.now();
-    (function step(t) { const k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
-      Object.entries(counts).forEach(([id, n]) => { $(id).textContent = Math.round(n * e); });
-      if (k < 1) requestAnimationFrame(step); })(t0);
-  }
-  const tabs = [...box.querySelectorAll('[role="tab"]')], ind = box.querySelector(".src-ind"), net = box.querySelector(".res-net");
-  function slide(t) {   // the indicator glides under the open tab, in its colour
-    if (!ind || t.offsetParent === null) return;
-    ind.style.setProperty("--x", t.offsetLeft + "px"); ind.style.setProperty("--w", t.offsetWidth + "px"); ind.style.setProperty("--c", t.style.getPropertyValue("--c"));
-  }
+  const tabs = [...box.querySelectorAll('[role="tab"]')];
   function play(panel) {   // replay the cards' rise each time a tab opens
     if (still) return; panel.classList.remove("play"); void panel.offsetWidth; panel.classList.add("play");
   }
   function pick(t, focus) {
     tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !on; });
-    if (net) net.querySelectorAll("[data-t]").forEach((e) => e.classList.toggle("on", e.dataset.t === t.id));
-    slide(t); play($(t.getAttribute("aria-controls")));
+    play($(t.getAttribute("aria-controls")));
     try { localStorage.setItem("grj:sources-tab", t.id); } catch (e) {}
-    if (focus) t.focus();
+    if (focus) t.focus({ preventScroll: true });
     draw();
   }
   tabs.forEach((t, i) => { t.addEventListener("click", () => pick(t));
@@ -106,11 +90,9 @@
       else if (e.key === "Home" || e.key === "End") { e.preventDefault(); pick(tabs[e.key === "Home" ? 0 : tabs.length - 1], true); } }); });
   let saved = null; try { saved = localStorage.getItem("grj:sources-tab"); } catch (e) {}
   pick(tabs.find((t) => t.id === saved) || tabs[0]);
-  // The Toolkits rail shows one view at a time; when Resources comes into view, redraw the lines, place the indicator and count up
-  const shown = () => { const t = tabs.find((x) => x.getAttribute("aria-selected") === "true"); draw(); if (t) { slide(t); play($(t.getAttribute("aria-controls"))); } countUp(); };
+  // The Toolkits rail shows one view at a time; when Resources comes into view, redraw the lines
+  const shown = () => { const t = tabs.find((x) => x.getAttribute("aria-selected") === "true"); draw(); if (t) play($(t.getAttribute("aria-controls"))); };
   if (window.MutationObserver) new MutationObserver(shown).observe(box, { attributes: true, attributeFilter: ["class"] });
-  if (window.ResizeObserver) new ResizeObserver(() => { const t = tabs.find((x) => x.getAttribute("aria-selected") === "true"); if (t) slide(t); }).observe(box.querySelector(".src-tabs"));
-  countUp();
 })();
 
 /* Journals: the open-access journal list, a page at a time */

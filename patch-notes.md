@@ -12,7 +12,7 @@
 -->
 
 ## v0.49.6 · 24 December 2026
-- **New look for About.** Mission & Purpose, Ethics & Standards and Donate open as slanted photo panels: pick one and it widens, with its text below. Welcome Note and Knowledge Base share the same cut.
+- **New look for About.** Mission & Purpose, Ethics & Standards, Knowledge Base and Donate open as slanted photo panels: pick one and it widens, with its content below.
 - Mission & Purpose has new text for coaches, researchers and everyone.
 - Open Source on GitHub moved from the Knowledge Base to Mission & Purpose.
 - The Knowledge Base uses the same clean font as the rest of About, and its intro is clearer about what the GRP shares.
