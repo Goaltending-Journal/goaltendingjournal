@@ -43,21 +43,21 @@
 .sm-pages{align-content:center}
 .sm-files h4{margin:12px 0 0;font:600 11px var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
 .sm-files h4:first-child{margin-top:0}
-.sm-f{position:relative;z-index:1;display:grid;gap:1px;padding:9px 12px;border:1px solid var(--rule);border-radius:3px;background:var(--bg);transition:border-color .2s,opacity .2s,transform .2s}
+.sm-f{position:relative;z-index:1;display:grid;gap:1px;padding:9px 12px;border:1px solid var(--rule);background:var(--bg);transition:border-color .2s,opacity .2s,transform .2s}
 .sm-f b{font:600 15px var(--sans)}
 .sm-f a{font:500 12.5px var(--f-data);color:var(--accent);justify-self:start}
 .sm-f small{font:13.5px/1.45 var(--sans);color:var(--muted)}
 .sm-f.on{border-color:var(--c);transform:translateX(4px)}
 .smap.hl .sm-f:not(.on),.smap.hl .sm-p:not(.on){opacity:.45}
-.sm-p{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--field-line);border-radius:8px;background:var(--bg);font:500 14px var(--sans);color:var(--fg);text-decoration:none;transition:border-color .2s,color .2s,opacity .2s,box-shadow .2s}
+.sm-p{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--field-line);background:var(--bg);font:500 14px var(--sans);color:var(--fg);text-decoration:none;transition:border-color .2s,color .2s,opacity .2s,box-shadow .2s}
 .sm-p em{font:500 11.5px var(--f-data);font-style:normal;color:var(--mute)}
 .sm-p.on,.sm-p:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;box-shadow:0 0 14px color-mix(in srgb,var(--accent) 30%,transparent)}
 .sm-feeds{display:none}
-.sm-chip{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--sans);color:var(--muted);border:1px solid var(--field-line);border-radius:6px;padding:2px 8px}
+.sm-chip{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--sans);color:var(--muted);border:1px solid var(--field-line);padding:2px 8px}
 .sm-chip i{width:7px;height:7px;border-radius:50%;background:var(--c)}
 .sm-docs{margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .sm-docs h4{grid-column:1/-1;margin:0;font:600 11px var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-.sm-docs a{display:grid;gap:2px;align-content:start;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;color:var(--fg);text-decoration:none;transition:border-color .2s,transform .2s}
+.sm-docs a{display:grid;gap:2px;align-content:start;padding:10px 12px;border:1px solid var(--rule);color:var(--fg);text-decoration:none;transition:border-color .2s,transform .2s}
 .sm-docs a:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-2px)}
 .sm-docs b{font:600 14.5px var(--sans)}
 .sm-docs span{font:500 12px var(--f-data);color:var(--accent);overflow-wrap:anywhere}
@@ -65,7 +65,7 @@
 .src-foot{margin:18px 0 0;font:14px/1.55 var(--sans);color:var(--muted)}
 
 /* Journals */
-#resources .tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:12px;padding:4px 20px}
+#resources .tablewrap{overflow-x:auto;border:1px solid var(--rule);padding:4px 20px}
 #resources table{width:100%;border-collapse:collapse;font:14px var(--sans);min-width:520px}
 #resources th,#resources td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 #resources tbody tr:last-child td{border-bottom:0}
@@ -86,7 +86,7 @@
 #resources .count{font:14px var(--sans);color:var(--muted);margin:0 0 10px;text-align:center;font-variant-numeric:tabular-nums;scroll-margin-top:72px}
 #resources .count:focus{outline:none}
 #resources .pager{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding-top:20px;font:14px var(--sans)}
-#resources .pager button{min-width:38px;height:38px;padding:0 12px;color:var(--fg);background:var(--bg);border:1px solid var(--field-line);border-radius:8px;cursor:pointer;font-size:14px;font-variant-numeric:tabular-nums}
+#resources .pager button{min-width:38px;height:38px;padding:0 12px;color:var(--fg);background:var(--bg);border:1px solid var(--field-line);cursor:pointer;font-size:14px;font-variant-numeric:tabular-nums}
 #resources .pager button:hover:not(:disabled){border-color:var(--accent)}
 #resources .pager button[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 #resources .pager button:disabled{color:var(--muted);cursor:default;opacity:.55}
@@ -105,11 +105,11 @@
 .rl .side a{font-weight:600;color:var(--accent)}
 .rl .side .soon{font:700 10.5px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
 .rl .len{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.rl .bar{height:6px;border-radius:3px;background:var(--c);width:var(--w);min-width:6px;opacity:.85;transform-origin:left}
+.rl .bar{height:6px;background:var(--c);width:var(--w);min-width:6px;opacity:.85;transform-origin:left}
 .rl .len span{font:500 12px var(--f-data);color:var(--mute);white-space:nowrap}
 .rl .dots{display:inline-flex;gap:3px}
 .rl .dots i{width:6px;height:6px;border-radius:50%;border:1px solid var(--c);background:var(--c)}
-.rl-wait{display:flex;gap:12px;align-items:center;border:1px dashed var(--field-line);border-radius:10px;padding:12px 14px;margin-top:14px;font:14px/1.5 var(--sans);color:var(--muted)}
+.rl-wait{display:flex;gap:12px;align-items:center;border:1px dashed var(--field-line);padding:12px 14px;margin-top:14px;font:14px/1.5 var(--sans);color:var(--muted)}
 .rl-wait svg{flex:none;width:22px;height:22px;stroke:var(--mute);fill:none;stroke-width:1.6}
 
 /* Entrances: each time a tab opens, its cards rise in a few at a time; journal rows fade in page by page; report bars grow and dots pop */
@@ -148,22 +148,10 @@
 .ld-panel .xl{margin-top:10px}
 /* Knowledge Base rebuild (Goldy, 2026-12-21): photo card first, then five tabs */
 .kb-lead{margin-bottom:34px}
-/* Open source on GitHub feature */
-.gh-feat{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 32px;align-items:center;margin:0 0 30px;padding:clamp(20px,3vw,32px);border-radius:14px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--rule));background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--gold) 6%,var(--bg)),var(--bg) 70%);overflow:hidden;isolation:isolate}
-.gh-feat::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--gh-a,0deg),transparent 0 70%,var(--gold) 82%,transparent 94%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gh-sweep 7s linear infinite;z-index:-1}
-@property --gh-a{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes gh-sweep{to{--gh-a:360deg}}
-.gh-copy small{font:600 11px var(--f-body,var(--label));letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.gh-copy h3{display:flex;align-items:center;gap:12px;margin:8px 0 10px;font:600 clamp(24px,2.6vw,30px)/1.1 var(--display);color:var(--fg)}
-.gh-mk{width:30px;height:30px;fill:var(--fg);flex:none}
-.gh-copy p{margin:0 0 18px;font:17px/1.65 var(--f-body,var(--sans));color:var(--chalk,var(--fg))}
-.gh-btn{display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border:1px solid var(--gold);border-radius:6px;color:var(--fg);text-decoration:none;font:600 14px var(--sans);background:color-mix(in srgb,var(--gold) 10%,transparent);transition:background .25s,transform .25s}
-.gh-btn svg{width:18px;height:18px;fill:currentColor}
-.gh-btn i{font-style:normal;color:var(--gold);transition:transform .25s}
-.gh-btn:hover{background:color-mix(in srgb,var(--gold) 22%,transparent);transform:translateY(-1px)}
-.gh-btn:hover i{transform:translate(2px,-2px)}
-.gh-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.gh-graph{width:100%;height:auto;overflow:visible}
+/* Open source on GitHub: one linked line with the moving commit graph (Mission & Purpose) */
+.gh-mk{width:28px;height:28px;fill:var(--fg);flex:none}
+.gh-go:hover span{color:var(--gold)}
+.gh-graph{width:250px;height:auto;overflow:visible}
 .gh-graph .br{fill:none;stroke:var(--c);stroke-width:2;opacity:.75;stroke-linecap:round}
 .gh-graph .br.main{--c:var(--gold);stroke-width:2.5;opacity:.9}
 .gh-graph .cm circle{fill:var(--bg);stroke:var(--c);stroke-width:2}
@@ -171,7 +159,7 @@
 .gh-graph .cm.main .head{fill:var(--gold);animation:gh-beat 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .gh-graph .pl{fill:var(--c);filter:drop-shadow(0 0 5px var(--c))}
 @keyframes gh-beat{50%{transform:scale(1.35)}}
-@media (max-width:760px){.gh-feat{grid-template-columns:minmax(0,1fr)}.gh-graph{max-width:360px}}
+@media (max-width:620px){.ab-go .gh-graph{width:120px}}
 /* The Loop: the Star Bloom at the centre, like the Instagram profile picture */
 .loop .bloom{overflow:visible;color:var(--gold)}
 .loop .bloom g{fill:currentColor;transform-origin:48px 48px;animation:grp-disc-spin 45s linear infinite}
@@ -181,10 +169,10 @@
 @keyframes loop-ring{to{transform:rotate(360deg)}}
 @keyframes loop-flow{to{stroke-dashoffset:-16}}
 .lp-panel .model{margin-top:6px}
-@media (prefers-reduced-motion:reduce){.loop .bloom g,.loop .ring-dots,.lp-panel .loop .spoke,.gh-feat::before,.gh-graph .head{animation:none}.gh-graph .pl{display:none}}
+@media (prefers-reduced-motion:reduce){.loop .bloom g,.loop .ring-dots,.lp-panel .loop .spoke,.gh-graph .head{animation:none}.gh-graph .pl{display:none}}
 .lm-xl{margin-top:44px;padding-top:34px;border-top:1px solid var(--rule)}
 /* Spotlight S3 Overlay (Goldy, 2026-12-21): one frame on a night ground in both themes, the names on the canvas, Oracle-style dots (glowing round dot in the section colour) */
-.spot{--c:var(--t-dev);position:relative;min-height:320px;margin-bottom:26px;border:1px solid var(--rule);border-radius:14px;overflow:hidden;
+.spot{--c:var(--t-dev);position:relative;min-height:320px;margin-bottom:26px;border:1px solid var(--rule);overflow:hidden;
   background:radial-gradient(90% 130% at 75% 30%,color-mix(in srgb,var(--c) 20%,transparent),color-mix(in srgb,var(--c) 4%,transparent) 55%,transparent),#0d1211;transition:background .6s}
 .spot canvas{position:absolute;top:0;bottom:0;left:36%;width:64%;height:100%}
 .spot-list{position:absolute;left:30px;top:50%;transform:translateY(-50%);z-index:1;display:grid;gap:4px}
@@ -195,5 +183,5 @@
 .spot-list button[aria-selected="true"]{color:#e9f0ee;transform:translateX(10px)}
 .spot-list button[aria-selected="true"] .dot{opacity:1;box-shadow:0 0 8px var(--c)}
 .spot-list button[aria-selected="true"] .n{opacity:1}
-.spot-list button:focus-visible{outline:2px solid var(--c);outline-offset:4px;border-radius:4px}
+.spot-list button:focus-visible{outline:2px solid var(--c);outline-offset:4px;}
 @media (max-width:700px){.spot{min-height:400px}.spot-list{top:22px;left:24px;transform:none}.spot-list button{font-size:21px}.spot canvas{left:0;width:100%;top:170px;height:230px}}

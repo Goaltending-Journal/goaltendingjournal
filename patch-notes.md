@@ -12,9 +12,10 @@
 -->
 
 ## v0.49.6 · 24 December 2026
-- **One look for About.** Every About page now opens on a wide photo with its title below, then simple rows. The colored bars and cards are gone.
-- Mission & Purpose has new text for coaches, researchers and everyone, and a new photo.
+- **New look for About.** Mission & Purpose, Ethics & Standards and Donate open as slanted photo panels: pick one and it widens, with its text below. Welcome Note and Knowledge Base share the same cut.
+- Mission & Purpose has new text for coaches, researchers and everyone.
 - Open Source on GitHub moved from the Knowledge Base to Mission & Purpose.
+- Links to a single standard now open the right part of Ethics & Standards.
 
 ## v0.49.5 · 24 December 2026
 - **Start Here is a launcher.** Bigger titles, and each description now appears when you roll over it.
