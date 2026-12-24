@@ -188,7 +188,7 @@ def update(state, goalies, fetch, today, season, careers):
             continue
         new, old = totals(land, season), saved.get(pid)
         careers[pid] = career(land)
-        bio = {"born": land.get("birthDate") or "", "nat": land.get("birthCountry") or ""}
+        bio = {"born": land.get("birthDate") or "", "nat": land.get("birthCountry") or "", "num": land.get("sweaterNumber") or 0}
         if old is None:                                 # first sight is the baseline: no events
             last = next(iter(new)) if len(new) == 1 else ""
         else:
@@ -215,7 +215,7 @@ def site_data(state, events, today, season):
                         "events": [{"since": e["since"], "seen": e["seen"], "league": e["league"], "team": e["team"],
                                     "added": int(e["games_added"]), "gp": int(e["season_gp"]), "from": e["moved_from"]} for e in rows.get(pid, [])]}
     # Every goalie followed, also without games this season; nat is the country of birth
-    bios = {pid: [g["born"], g["nat"]] for pid, g in state["goalies"].items() if g.get("born") or g.get("nat")}
+    bios = {pid: [g["born"], g["nat"], g.get("num") or 0] for pid, g in state["goalies"].items() if g.get("born") or g.get("nat")}
     groups = {s["league"]: group(s["league"]) for g in goalies.values() for s in g["stops"]}
     return {"asOf": today, "season": season, "logStarted": state["started"], "groups": groups, "bios": bios, "goalies": goalies}
 
@@ -255,7 +255,7 @@ def main():
         "/* Where each goalie has played this season, NHL feed, via build_goalie_moves.py. Appearances, not call-ups:\n"
         "   an event means the goalie played there after `since` and by `seen`. `stops` has no date order.\n"
         "   `now` is the NHL club the feed lists him with today (after a trade, the new one); empty when it lists none.\n"
-        "   `bios` is id -> [birth date, country of birth]; `groups` puts each league in a Depth Charts group. */\n"
+        "   `bios` is id -> [birth date, country of birth, sweater number or 0]; `groups` puts each league in a Depth Charts group. */\n"
         "window.GOALIE_MOVES = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     lines = lambda d: ",\n".join(f'{json.dumps(k, ensure_ascii=False)}:{json.dumps(v, ensure_ascii=False, separators=(",", ":"))}' for k, v in sorted(d.items()) if v)
     careers_path.write_text("{\n" + lines(careers) + "\n}\n", encoding="utf-8")

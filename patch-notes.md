@@ -11,6 +11,14 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.49.1 · 24 December 2026
+- **Cleaner switches on NHL DataViz.** The rounded buttons are now plain words with a gold line under the one that's on.
+- **Team Dossiers heat map.** The numbers sit in one row, and each area shows the club as a glowing dot against the league's tick.
+- **Sweaters.** Every NHL goalie in Team Dossiers has a small goalie-cut sweater in the club's colors with their number.
+- **Shorter prospect list.** Prospects in Europe, college and juniors are now just their names, side by side. AHL / ECHL rows without dated games are slimmer.
+- **EBUG:** now the last row under the NHL goalies, in a 00 sweater. The date beside Play is gone.
+- **Page footer.** New About NHLDVP text, and shorter Data Usage and Data Certainty notes.
+
 ## v0.49.0 · 24 December 2026
 Team Dossiers, round four.
 - **A new goalie sidebar.** Click any goalie's name, prospects included. **Season** has league ranks, a game log, a goals-saved race against every goalie, save % by days of rest and game situations. **Shots** has the goalie's own scoring map, save % by shot type and strength, and who has scored on them most. **Career** has the bio, contract, this season's games by league and a career path: every season in every league, once the daily job has saved it.
