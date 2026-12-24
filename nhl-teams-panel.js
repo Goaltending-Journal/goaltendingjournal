@@ -1,7 +1,7 @@
 /* Team Dossiers (Depth Charts until 2026-12-22) on goalies.html. Layout "B Contract Timeline" (Goldy, 2026-12-22). The 32 clubs sit in one strip in alphabetical
    order as slanted tiles in their team colours (abbreviations, never logos), plus a gold UFA Watch tile. Clicking a club opens one
    frame: its name, division and AHL and ECHL affiliates, then a row per goalie grouped NHL, AHL / ECHL, Europe and College / Juniors
-   (North America only; European juniors count as Europe), with the nation's flag under the name; every name opens the goalie sidebar (goalie-drawer.js). Between name and contract sits the
+   (North America only; European juniors count as Europe); every name opens the goalie sidebar (goalie-drawer.js). Between name and contract sits the
    Elevator: this season's games, on one line per league the goalie has played in. Each contract is drawn across the seasons to the one it ends in, cap hit and agent at
    its end. Under the club's name: a slim plate with its goaltending staff and EBUG. Below the frame: its 5v5 Team Defense from Natural Stat Trick, with the
    club's own scoring heat map (NHL play-by-play) underneath in the same frame.
@@ -122,7 +122,7 @@
   }
   const months = () => { const out = []; for (let d = new Date(S0); +d <= S1; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) { const x = (+d - S0) / DAY / SPAN * 100; if (x < 94) out.push(`<span style="left:${x.toFixed(2)}%">${d.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" })}</span>`); } return out.join(""); };
 
-  // The nation's flag under each name (Goldy, 2026-12-24): the sheet first, then goalies-data.js, then the daily job's bios
+  // Nation for the sidebar's flag (off the rows since Goldy, 2026-12-24): the sheet first, then goalies-data.js, then the daily job's bios
   const byName = new Map(DATA.goalies.map((g) => [g.name, g]));   // sheet rows without an NHL id
   // What the sidebar needs for a goalie: the club's own row, with the NHL's id and bio where we have them
   function person(r, c) {
@@ -166,7 +166,7 @@
       const tip = `${dl.cap ? money(dl.cap) + " " : ""}to ${dl.ends || nx && nx.starts}${nx ? `, then ${nx.cap ? money(nx.cap) + " " : ""}to ${nx.ends}` : ""}`;
       const bar = y ? `<i class="tm-seg${y / far >= .5 ? " in" : ""}" style="--w:${(y / far * 100).toFixed(2)}%;--r:${(far / y - 1).toFixed(3)};--c:${col};--i:${i++}" title="${esc(tip)}">${nx && y1 ? `<u style="left:${(y1 / y * 100).toFixed(2)}%"></u>` : ""}<span>${cost || esc((nx || dl).ends)}${rep ? `<em> · ${esc(rep)}</em>` : ""}</span></i>`
         : `<span class="tm-nodeal">${dl.cap ? `<b>${money(dl.cap)}</b>` : "No deal listed"}</span>`;
-      return `<li><div class="tm-nm">${name}${flagOf(g.who.nat)}</div>${elevator(g)}<div class="tm-track">${bar}</div></li>`;
+      return `<li><div class="tm-nm">${name}</div>${elevator(g)}<div class="tm-track">${bar}</div></li>`;
     };
     stage.style.cssText = `--p:${k.primary};--s:${k.secondary};--a:${k.accent};--ny:${far}`;
     stage.innerHTML = `<div class="tm-head"><div><small>${esc(d.name)}</small><h3>${esc(k.name || c)}</h3></div>
