@@ -39,7 +39,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--serif); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16.5px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 ::selection { background: var(--accent-soft); }
 .wrap { max-width: 1120px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -73,30 +73,19 @@ h1, h2, h3 { font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0;
 .card { position: relative; display: block; padding: 22px 22px 22px 26px; border: 1px solid var(--rule); border-radius: 12px; color: var(--fg); text-decoration: none; overflow: hidden;
   background: color-mix(in srgb, var(--c) 4%, var(--bg)); transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), border-color 0.35s ease; }
 .card.wide { grid-column: span 2; }
-.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
 a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: var(--c); }
 .card small { display: block; font: 500 11px var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--c); }
 .card b { display: block; font: 600 19px/1.2 var(--display); }
 .card b + small { margin-top: 6px; }
 .card p { margin: 12px 0 0; font: 15px/1.55 var(--sans); color: var(--muted); }
-.card.says p { margin-top: 10px; font: 19px/1.5 var(--serif); color: var(--fg); }
 .feat .ors { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; font: 14px/1.5 var(--sans); color: var(--muted); }
 .feat .ors b { display: block; color: var(--fg); font: 500 12px var(--label); letter-spacing: .14em; text-transform: uppercase; }
 .head.sub { margin-top: 34px; } .h-sub { margin: 0; font: 400 26px/1.1 var(--display); }
-.set-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; margin-top: 18px; padding: 20px 22px; border: 1px solid var(--rule); border-radius: 12px; background: var(--bg); }
-.set-row b { font: 400 20px var(--display); } .set-row p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
-.seg-mode { display: inline-flex; padding: 3px; border: 1px solid var(--rule); border-radius: 999px; }
-.seg-mode button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 500 13px var(--sans); cursor: pointer; }
+.seg-mode { display: inline-flex; padding: 3px; border: 1px solid var(--rule); }
+.seg-mode button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 0; border-radius: 0; background: none; color: var(--muted); font: 500 13px var(--sans); cursor: pointer; }
 .seg-mode button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
 .seg-mode button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 @media (max-width: 560px) { .feat .ors { grid-template-columns: minmax(0, 1fr); } }
-.donate { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 28px; align-items: center; margin-top: 18px; }
-.donate-cards { display: grid; gap: 14px; min-width: 0; }
-.donate-go { display: grid; justify-items: center; gap: 14px; text-align: center; padding: 26px 18px; border: 1px solid var(--rule); border-radius: 14px; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); }
-.donate-go .tip svg { width: 92px; height: 92px; }
-.donate-go .tip span { font-size: 12.5px; }
-.donate-go p { margin: 0; font: 14px/1.55 var(--sans); color: var(--muted); }
-@media (max-width: 760px) { .donate { grid-template-columns: minmax(0, 1fr); } }
 
 
 /* How the GRP works: the learning design model loop (Goldy picked option A, 2026-11-02) */
@@ -110,7 +99,7 @@ a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: 
 .loop .nd text { font: 600 15px var(--display); fill: var(--fg); text-anchor: middle; }
 .loop .nd text.s { font: 500 9.5px var(--sans); fill: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
 .loop a.nd:hover circle.b, .loop a.nd:focus-visible circle.b { stroke-width: 3.5; }
-.loop .lbl { font: italic 400 11.5px var(--serif); fill: var(--muted); text-anchor: middle; }
+.loop .lbl { font: italic 400 11.5px var(--f-body); fill: var(--muted); text-anchor: middle; }
 .loop .hub circle { fill: var(--surface, var(--bg)); stroke: var(--rule); transition: stroke 0.2s; }
 .loop a.hub:hover circle, .loop a.hub:focus-visible circle { stroke: var(--accent); }
 .loop .travel { fill: var(--t-dev); color: var(--t-dev); filter: drop-shadow(0 0 6px currentColor); animation: loop-hue 9s linear infinite; }
@@ -156,14 +145,14 @@ a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: 
 .xl .cite{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--fog)}
 @media (prefers-reduced-motion:reduce){.xl-hex polygon,.xl-loop{animation:none}}
 /* Tables and pager (the Ethics grading table) */
-.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 12px; padding: 4px 20px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); padding: 4px 20px; }
 table { width: 100%; border-collapse: collapse; font: 14px var(--sans); min-width: 520px; }
 th, td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 tbody tr:last-child td { border-bottom: 0; }
 thead th { font-weight: 500; color: var(--muted); font-size: 12.5px; }
 .note { font: 13px var(--sans); color: var(--muted); margin: 16px 0 0; text-align: center; }
 .pager { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; padding-top: 20px; font: 14px var(--sans); }
-.pager button { min-width: 38px; height: 38px; padding: 0 12px; color: var(--fg); background: var(--bg); border: 1px solid var(--field-line); border-radius: 999px; cursor: pointer; font-size: 14px; font-variant-numeric: tabular-nums; }
+.pager button { min-width: 38px; height: 38px; padding: 0 12px; color: var(--fg); background: var(--bg); border: 1px solid var(--field-line); cursor: pointer; font-size: 14px; font-variant-numeric: tabular-nums; }
 .pager button:hover:not(:disabled) { border-color: var(--accent); }
 .pager button[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 .pager button:disabled { color: var(--muted); cursor: default; opacity: 0.55; }
@@ -174,25 +163,12 @@ td.fee { white-space: nowrap; }
 td.fee.yes { color: var(--fg); }
 td.fee.no { color: var(--muted); }
 .end { height: 40px; }
-/* Patch Notes (patch-notes.md): a timeline of versions, newest first */
-.pn { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 1px solid var(--rule); display: grid; gap: 22px; }
-.pn > li { position: relative; }
-.pn > li::before { content: ""; position: absolute; left: -28px; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: var(--jade-c); box-shadow: 0 0 8px var(--jade-c); }
-.pn > li:first-child::before { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-.pn .ver { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.pn .ver b { font: 600 20px/1.2 var(--display); letter-spacing: 0.02em; }
-.pn .ver time { font: 500 11px var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.pn .sum { margin: 4px 0 0; font: 16px/1.5 var(--serif); color: var(--fg); }
-.pn ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; font: 14.5px/1.55 var(--sans); color: var(--muted); }
-.pn ul b { color: var(--fg); font-weight: 600; }
-.pn .pn-empty { color: var(--muted); }
-.pn .pn-empty::before { display: none; }
 /* Side rail like NHL DataViz (Goldy, 2026-11-24): one section at a time beside a list of views with glowing orbs */
 .aframe { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 8px; }
 .arail { position: sticky; top: calc(var(--nav-h) + 16px); }
 .arail h5 { margin: 0 0 8px; font: 700 10px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 .views { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.views button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: none; color: var(--fg); font: 500 14px var(--sans); text-align: left; cursor: pointer; }
+.views button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; background: none; color: var(--fg); font: 500 14px var(--sans); text-align: left; cursor: pointer; }
 .views button i { --c: var(--jade-c); width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); flex: none; }
 .views button:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .views button[aria-current="true"] { background: color-mix(in srgb, var(--accent) 16%, transparent); font-weight: 700; }
@@ -209,81 +185,73 @@ td.fee.no { color: var(--muted); }
 @keyframes seed-breathe { 50% { filter: drop-shadow(0 0 18px rgba(201,164,92,.75)); } }
 @media (max-width: 640px) { .lid .lid-seed { width: 64px; height: 64px; margin-top: -32px; right: 16px; } }
 @media (prefers-reduced-motion: reduce) { .lid .lid-seed, .lid .lid-seed g { animation: none; } }
-/* The photo bands are cut close to the band.s shape (1800 x 562, about 3.2 to 1), so what was framed is what shows */
-/* Welcome to the GRP (Goldy, 2026-12-16): the note from the Director on its own card */
-.note-card{position:relative;max-width:760px;padding:clamp(56px,6vw,72px) clamp(20px,3.4vw,40px) clamp(22px,3.4vw,36px);border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--crease) 9%,var(--boards)),var(--boards) 60%);overflow:hidden;font:17px/1.65 var(--f-body);color:var(--chalk)}
-.note-card::before{content:"\201C";position:absolute;right:clamp(14px,3vw,30px);top:-18px;font:600 150px/1 var(--display);color:color-mix(in srgb,var(--crease) 22%,transparent);pointer-events:none}
-.note-card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--crease),transparent)}
-.note-card p{margin:0 0 14px;position:relative}
-.note-card .hello{font:600 clamp(19px,2vw,22px)/1.3 var(--display);color:var(--chalk);margin-bottom:18px}
-.note-card .pull{font:400 clamp(20px,2.2vw,24px)/1.3 var(--display);color:var(--crease);margin:18px 0}
-.note-card .sig{margin-top:18px;font:600 15px var(--f-body);color:var(--chalk)}
-.note-card .sig small{display:block;font-weight:400;color:var(--fog);font-size:13px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.nc-band{margin:calc(-1*clamp(56px,6vw,72px)) calc(-1*clamp(20px,3.4vw,40px)) 26px;height:clamp(180px,26vw,300px);position:relative;overflow:hidden}
-.nc-band img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
-.nc-band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--crease) 9%,var(--boards)))}
-.wl-wrap .note-card::before{display:none}
-.wl-wrap .note-card::after{z-index:2}
-.wl-wrap .pull{border-left:3px solid var(--crease);padding-left:18px}
-.nc-sign{display:flex;align-items:center;gap:14px;margin-top:22px}
-.nc-sign img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid color-mix(in srgb,var(--crease) 55%,transparent)}
-.nc-sign .sig{margin:0}
-.wl-side{display:none;margin:0}
-.wl-wrap[data-l="b"]{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start}
-.wl-wrap[data-l="b"] .nc-band{display:none}
-.wl-wrap[data-l="b"] .note-card{padding-top:clamp(56px,6vw,72px)}
-.wl-wrap[data-l="b"] .wl-side{display:block;position:sticky;top:90px}
-.wl-side img{width:100%;height:auto;border-radius:12px;display:block;border:1px solid var(--line)}
-.wl-side figcaption{font:12px var(--f-data);color:var(--fog);margin-top:8px}
-@media (max-width:760px){.wl-wrap[data-l="b"]{grid-template-columns:1fr}.wl-wrap[data-l="b"] .wl-side{position:static}}
-.note-card .go{font:600 18px var(--display);letter-spacing:.02em;color:var(--crease)}
-/* Mission & Purpose matches the Welcome Note (Goldy, 2026-12-21): each part is one card, the grayscale photo fades into the text, same body font */
-:is(#purpose,#resources,#ethics,#patch-notes) .hw-part{--pad:clamp(20px,3.4vw,40px);--cbg:color-mix(in srgb,var(--crease) 9%,var(--boards));position:relative;padding:0 var(--pad) clamp(22px,3.4vw,36px);border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,var(--cbg),var(--boards) 60%);overflow:hidden;font:17px/1.65 var(--f-body);color:var(--chalk)}
-:is(#purpose,#resources,#ethics,#patch-notes) .hw-part::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--crease),transparent);z-index:3}
-:is(#purpose,#resources,#ethics,#patch-notes) .pban{margin:0 calc(-1*var(--pad)) 22px;height:clamp(190px,26vw,300px);border-radius:0;background:transparent}
-:is(#purpose,#resources,#ethics,#patch-notes) .pban .ph{filter:grayscale(1) contrast(1.06)}
-:is(#purpose,#resources,#ethics,#patch-notes) .pban::before{background:linear-gradient(180deg,transparent 35%,var(--cbg) 100%),linear-gradient(90deg,rgba(13,18,17,.55),transparent 60%)}
-:is(#purpose,#resources,#ethics,#patch-notes) .pban::after{display:none}
-:is(#purpose,#resources,#ethics,#patch-notes) .pban figcaption{left:var(--pad);bottom:8px}
-:is(#purpose,#resources,#ethics,#patch-notes) .pban small{font:600 11px var(--f-body);letter-spacing:.16em;color:var(--fog)}
-:is(#purpose,#resources,#ethics,#patch-notes) .pban h3{font:600 clamp(24px,2.6vw,30px)/1.1 var(--display);letter-spacing:0}
-:is(#purpose,#resources,#ethics,#patch-notes) .card.says{padding:0;border:0;background:none;overflow:visible}
-:is(#purpose,#resources,#ethics,#patch-notes) .card.says::before{display:none}
-:is(#purpose,#resources,#ethics,#patch-notes) .card.says p,:is(#purpose,#resources,#ethics,#patch-notes) .part-lead{margin:0 0 14px;font:17px/1.65 var(--f-body);color:var(--chalk)}
-:is(#purpose,#resources,#ethics,#patch-notes) .steps b{font:600 17px var(--display)}
-:is(#purpose,#resources,#ethics,#patch-notes) .steps p{font:15.5px/1.6 var(--f-body);color:var(--fog)}
-.hw-part { scroll-margin-top: calc(var(--nav-h) + 16px); }
-.hw-part + .hw-part { margin-top: 44px; }
-.pban { position: relative; margin: 0 0 22px; height: clamp(150px, 17vw, 210px); border-radius: 12px; overflow: hidden; background: #0d1211; isolation: isolate; }
-.pban .ph { position: absolute; inset: -3%; background: var(--img) center / cover; animation: pb-drift 28s ease-in-out infinite alternate; }
-.hw-part:nth-child(odd) .pban .ph { animation-direction: alternate-reverse; }
-.pban::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(13,18,17,.92) 0%, rgba(13,18,17,.55) 45%, rgba(13,18,17,.05) 100%); }
-.pban::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; z-index: 2; background: linear-gradient(90deg, transparent, #c0d4d0 45%, #c9a45c 55%, transparent) no-repeat; background-size: 40% 100%; animation: pb-sweep 6s ease-in-out infinite; }
-.pban figcaption { position: absolute; z-index: 2; left: clamp(18px, 3vw, 30px); bottom: 20px; display: flex; align-items: flex-end; gap: 16px; color: #e9f0ee; }
-.pban .pn-n { font: 400 clamp(44px, 5vw, 64px)/.8 var(--display); color: transparent; -webkit-text-stroke: 1px rgba(192,212,208,.7); }
-.pban small { display: block; font: 500 11px var(--label); letter-spacing: 0.16em; text-transform: uppercase; color: #a4c7c1; margin-bottom: 6px; }
-.pban h3 { margin: 0; font: 600 clamp(26px, 3vw, 34px)/1 var(--display); letter-spacing: 0.02em; color: #e9f0ee; }
-.part-lead { margin: -6px 0 18px; font: 14.5px/1.55 var(--sans); color: var(--muted); }
-@keyframes pb-drift { from { transform: scale(1.01) translate(-1%, .5%); } to { transform: scale(1.05) translate(1%, -.5%); } }
-@keyframes pb-sweep { 0% { background-position: -60% 0; } 60%, 100% { background-position: 160% 0; } }
+/* One layout for every About view (Goldy picked "D3 Angled", 2026-12-24): slanted photo panels, square edges, no cards and no colour rail.
+   Pages with parts (Mission, Ethics, Knowledge Base, Donate): each panel is a tab; the open one widens and its text shows below (script: "About panels").
+   Welcome Note: the same slanted cuts through one still photo (.cut). Patch Notes and Settings are plain rows with no photo (Goldy). Text rows below: title in the margin, text beside it. */
+.st, .rules li, .ab-go { scroll-margin-top: calc(var(--nav-h) + 16px); }
+.st { display: flex; height: 460px; --k: 52px; --g: 6px; }
+.st button { all: unset; box-sizing: border-box; position: relative; flex: 1 1 0; min-width: 0; margin-left: calc(var(--g) - var(--k)); overflow: hidden; cursor: pointer; background: #0a0f0e; color: #fff;
+  clip-path: polygon(var(--k) 0, 100% 0, calc(100% - var(--k)) 100%, 0 100%); transition: flex-grow .55s cubic-bezier(.2,.8,.2,1); }
+.st button:first-child { margin-left: 0; clip-path: polygon(0 0, 100% 0, calc(100% - var(--k)) 100%, 0 100%); }
+.st button:last-child { clip-path: polygon(var(--k) 0, 100% 0, 100% 100%, 0 100%); }
+.st button[aria-selected="true"] { flex-grow: 4.4; }
+.st .p { position: absolute; inset: 0; background: var(--img) var(--x, 50%) 50% / var(--sz, cover); filter: grayscale(1); opacity: .42; transition: opacity .3s; }
+.st button[aria-selected="true"] .p, .st button:hover .p { opacity: 1; }
+.st b { position: absolute; z-index: 1; left: 50%; bottom: 46px; writing-mode: vertical-rl; transform: translateX(-50%) rotate(186.5deg); font: 600 22px/1 var(--display); white-space: nowrap; text-shadow: 0 0 14px #000, 0 0 4px #000; transition: opacity .2s; }
+.st button:first-child b { left: 42%; } .st button:last-child b { left: 56%; }
+.st button[aria-selected="true"] b { opacity: 0; }
+.st button:focus-visible b { opacity: 1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.st.many { --k: 26px; --g: 3px; margin-top: 26px; } .st.many b { font-size: 16px; transform: translateX(-50%) rotate(183.3deg); }
+.cut { position: relative; aspect-ratio: 1.68; max-height: 460px; width: 100%; background: var(--ice); }
+.cut i { position: absolute; inset: 0; background: var(--img) center / cover; filter: grayscale(1); clip-path: polygon(0 0, 91% 0, 84.5% 100%, 0 100%); }   /* thin cuts, so both goalies stay whole */
+.cut i:nth-child(n+2) { opacity: .42; }
+.cut i:nth-child(2) { clip-path: polygon(91.8% 0, 94.8% 0, 88.3% 100%, 85.3% 100%); }
+.cut i:nth-child(3) { clip-path: polygon(95.6% 0, 98.6% 0, 92.1% 100%, 89.1% 100%); }
+.cut i:nth-child(4) { clip-path: polygon(99.4% 0, 100% 0, 100% 100%, 92.9% 100%); }
+.pnl, .ab-out { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 14px 32px; padding-top: 28px; }
+.pnl[hidden] { display: none; }
+.pnl > h3, .ab-out > h2 { margin: 0; font: 600 25px/1.2 var(--display); letter-spacing: -.02em; color: var(--chalk); }
+.ab-t { margin: 0; font: 600 clamp(34px, 5vw, 50px)/1.02 var(--display); letter-spacing: -.02em; color: var(--chalk); }
+.ab-t + .ab-tx { margin-top: 18px; }
+.ab-tx p { margin: 0 0 15px; font: 16.5px/1.65 var(--f-body); color: var(--chalk); }
+.ab-tx > p:last-child { margin-bottom: 0; }
+.ab-rows { list-style: none; margin: 34px 0 0; padding: 0; border-bottom: 1px solid var(--line); }
+.ab-rows > * { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--line); }
+.ab-rows h3 { font: 600 19px/1.3 var(--display); color: var(--chalk); }
+.more > summary { display: inline-flex; align-items: center; gap: 12px; padding: 8px 0; cursor: pointer; list-style: none; font: 600 18px/1.2 var(--display); color: var(--crease); }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: ""; width: 13px; height: 13px; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; transition: transform .2s ease; }
+.more[open] > summary::after { transform: rotate(45deg); }
+.more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.more[open] > summary { margin-bottom: 14px; }
+@media (max-width: 720px) {
+  .st { height: 340px; --k: 26px; } .st b { font-size: 17px; bottom: 30px; }
+  .st.many { height: 300px; --k: 18px; overflow-x: auto; } .st.many button { flex: 0 0 60px; transition: flex-basis .45s; } .st.many button[aria-selected="true"] { flex-basis: 210px; } .st.many b { font-size: 15px; }
+  .pnl, .ab-out, .ab-rows > * { grid-template-columns: minmax(0, 1fr); } .ab-rows > * { padding: 20px 0; }
+}
+/* One line that links out, between two rules: GitHub on Mission, the tip jar on Donate */
+.ab-go { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; margin: 44px 0 0; padding: 20px 0; border-block: 1px solid var(--gold); color: var(--fg); text-decoration: none; font: 600 21px/1.25 var(--display); }
+#purpose, #donate { --gold: #c9a45c; }
+.hello.hello { font: 600 21px/1.3 var(--display); }
+.pull.pull { font: 400 clamp(21px, 2.5vw, 26px)/1.32 var(--display); letter-spacing: -.01em; color: var(--crease); margin: 26px 0; text-wrap: balance; }
+.nc-sign { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+.nc-sign img { width: 64px; height: 64px; object-fit: cover; object-position: 50% 30%; }
+.nc-sign .sig { margin: 0; font-weight: 600; } .nc-sign .sig small { display: block; font-weight: 400; color: var(--fog); font-size: 13px; }
+.donate-go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; margin-top: 44px; padding: 22px 0; border-block: 1px solid var(--gold); } .donate-go .tip svg { width: 76px; height: 76px; } .donate-go p { flex: 1 1 220px; margin: 0; font: 16.5px/1.6 var(--f-body); color: var(--chalk); }
+/* Patch Notes: one row per version, the older ones behind a fold */
+.pn b { color: var(--fg); font-weight: 600; } .pn time { display: block; margin-top: 4px; font: 13px var(--f-body); color: var(--fog); }
+.pn .sum { margin: 0 0 8px; font: 16px/1.5 var(--f-body); color: var(--fg); }
+.pn ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font: 15.5px/1.55 var(--f-body); color: var(--fog); }
+.pn .pn-empty { display: block; color: var(--muted); }
+#pn-more { margin-top: 18px; }
+#pn-more .pn { margin-top: 0; }
+.std-by { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin: 10px 0 0; font: 15px/1.6 var(--f-body); color: var(--fog); }
 .aviews.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s; transition-delay: var(--d, 0s); }
 .aviews.js .rv.in { opacity: 1; transform: none; }
-.hw-part a.card:hover { border-color: var(--jade-c); box-shadow: 0 0 0 1px var(--jade-c), 0 10px 30px -12px color-mix(in srgb, var(--jade-c) 60%, transparent); transform: translateY(-2px); }
-@media (prefers-reduced-motion: reduce) { .pban .ph, .pban::after { animation: none; } .aviews.js .rv { opacity: 1; transform: none; transition: none; } }
-/* Ethics & Standards v0.2 (Goldy, 2026-11-26): twelve parts as folds, numbered rules */
-.view-card { margin-bottom: 22px; } .view-card .std-by { margin: 0; font: 15px/1.6 var(--f-body); color: var(--fog); } .view-card .part-lead { margin-bottom: 0 !important; }
-.std-by { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
-.std-by span { font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-.std-parts { display: grid; gap: 10px; }
-.part { border: 1px solid var(--rule); border-radius: 12px; }
-.part summary { display: flex; align-items: baseline; gap: 14px; padding: 15px 20px; cursor: pointer; list-style: none; }
-.part summary::-webkit-details-marker { display: none; }
-.part summary::after { content: "+"; margin-left: auto; font: 400 20px/1 var(--sans); color: var(--accent); transition: transform .2s ease; }
-.part[open] summary::after { transform: rotate(45deg); }
-.part .part-n { min-width: 56px; font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-.part summary b { font: 600 18px/1.25 var(--display); }
-.rules { list-style: none; margin: 0; padding: 0 20px 16px; display: grid; gap: 12px; }
+@media (prefers-reduced-motion: reduce) { .st button, .st .p { transition: none; } .aviews.js .rv { opacity: 1; transform: none; transition: none; } }
+/* Ethics & Standards v0.2 (Goldy, 2026-11-26): twelve parts, numbered rules */
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .rules li { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 12px; align-items: baseline; }
 .rules li.lead-l, .rules li.tbl-l, .rules li.ref { grid-template-columns: minmax(0,1fr); }
 .rules li.ref { padding-left: 56px; } .rules li.ref.sub { padding-left: 80px; }
@@ -297,12 +265,12 @@ td.fee.no { color: var(--muted); }
 .std-tbl th { text-align: left; font: 600 11px/1.2 var(--sans); letter-spacing: .1em; color: var(--accent); padding: 8px 10px; border-bottom: 1px solid var(--rule); }
 .std-tbl td { padding: 9px 10px; border-bottom: 1px solid var(--rule); color: var(--muted); vertical-align: top; }
 .std-tbl td:first-child { color: var(--chalk); font-weight: 600; }
-@media (max-width: 640px) { .part summary { padding: 14px; } .rules { padding: 0 14px 14px; } .rules li { grid-template-columns: 36px minmax(0,1fr); } .rules li.ref { padding-left: 0; } .rules li.ref.sub { padding-left: 16px; } .std-tbl { margin-left: 0; } }
+@media (max-width: 640px) { .rules li { grid-template-columns: 36px minmax(0,1fr); } .rules li.ref { padding-left: 0; } .rules li.ref.sub { padding-left: 16px; } .std-tbl { margin-left: 0; } }
 @media (max-width: 880px) {
   .aframe { grid-template-columns: minmax(0, 1fr); }
   .arail { position: static; }
   .views { display: flex; flex-wrap: wrap; gap: 6px; }
-  .views button { width: auto; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 999px; font-size: 13px; }
+  .views button { width: auto; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 0; font-size: 13px; }
 }
 
 
@@ -346,18 +314,20 @@ td.fee.no { color: var(--muted); }
       <li><button type="button" data-v="donate"><i></i>Donate</button></li>
       <li><button type="button" data-v="settings"><i></i>Settings</button></li>
     </ul></nav></aside>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <symbol id="ghMark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+      </defs></svg>
     <div class="aviews" id="aviews">
   <!-- Welcome to the GRP (Goldy, 2026-12-16): the first About view. Goldy's note from the Director, moved from the Toolkits Introduction; it replaced the GRP Primer book -->
   <section class="sec" id="welcome" aria-labelledby="h-welcome">
-      <h2 id="h-welcome" class="sr-only">Welcome to the GRP</h2><!-- visible title removed (Goldy, 2026-12-21): the note opens on the photo -->
-  <div class="wl-wrap" data-l="a">
-  <div class="note-card">
-      <figure class="nc-band"><img src="photos/about/goldy-band.jpg" alt="Justin Goldman, in an Avalanche practice jersey, in the ready stance beside a young goalie at a Global Goaltending Retreat" width="1600" height="761" decoding="async"></figure>
+      <div class="cut" role="img" aria-label="Justin Goldman, in an Avalanche practice jersey, in the ready stance beside a young goalie at a Global Goaltending Retreat" style="--img: url(photos/about/goldy-band.jpg)"><i></i><i></i><i></i><i></i></div>
+      <div class="ab-out"><h2 id="h-welcome">Welcome Note</h2><div class="ab-tx">
       <p class="hello">Goalie Nation,</p>
       <p>Hello and welcome to the <b>Goaltending Research Project</b>! I'm excited to share this new open-source platform with the entire ice hockey community.</p>
       <p>From directing the <b>NetWork Goaltending</b> symposiums to hosting my private <b>Global Goaltending Retreats</b>, I'm constantly inspired by connecting researchers and coaches so we can learn, share, and evolve together.</p>
       <p>Due to its sheer rarity and importance across the goalie community, I also believe that evidence-based research in our position deserves its own home and spotlight.</p>
       <p>That is what the GRP is all about.</p>
+      <details class="more"><summary>Keep reading</summary>
       <p>As you explore everything it has to offer, I urge you to push yourself by getting a little uncomfortable with the research. It's not the easiest content to digest, but I'm committed to making it easier than ever to access. Applying even a single study or piece of evidence to your coaching can have a massive impact over time.</p>
       <p>It's also important to remember one thing:</p>
       <p class="pull"><b><i>You do not need to be a scientist to understand sports science, and you do not need a Master's degree to apply evidence-based research to your goalie coaching.</i></b></p>
@@ -365,85 +335,31 @@ td.fee.no { color: var(--muted); }
       <p>If you're a researcher and goaltenders are your focus, I hope you know that your pursuits are truly valued. The GRP is meant to be a bridge between your work and the wider coaching community, so please consider this as a domain-specific preprint server.</p>
       <p>Lastly, if you like what you see and you want to collaborate with other coaches that have similar mindsets and aspirations, then I hope to see you at one of our Workshops or Conferences very soon.</p>
       <p>Thanks for the continued support over the years and see you on the ice!</p>
+      </details>
       <div class="nc-sign"><img src="photos/about/goldy-portrait.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"><p class="sig">~Justin Goldman<small>GRP Director</small></p></div>
-  </div>
-  <figure class="wl-side"><img src="photos/about/goldy-boards.jpg" alt="Justin Goldman leaning on the boards between drills" width="900" height="1200" loading="lazy" decoding="async"><figcaption>Global Goaltending Retreat, Breckenridge</figcaption></figure>
-  </div>
+      </div></div>
   </section>
 
-    <!-- Mission & Purpose (Goldy, 2026-12-09; was How We Work): the Mission. The Loop and Coaching Design moved to Knowledge Base > Learning Design (2026-12-21) -->
-    <section class="sec" id="purpose" aria-labelledby="h-purpose">
-      <h2 id="h-purpose" class="sr-only">Mission &amp; Purpose</h2><!-- visible title and subtitle removed (Goldy, 2026-12-21): the view opens on the Mission photo -->
-    <div class="hw-part" id="mission" aria-labelledby="h-mission">
-      <figure class="pban rv" style="--img: url(photos/about/why.jpg)"><div class="ph" aria-hidden="true"></div>
-        <figcaption><div><small>Why we exist</small><h3 id="h-mission">Mission</h3></div></figcaption></figure>
-      <div class="cards" style="--n: 1">
-        <div class="card says rv" style="--c: var(--jade-a)" id="vision"><p>The GRP is dedicated to supporting evidence-based research in ice hockey goaltending. We accomplish this by hosting an open-source education platform that continually refines its knowledge base and offers goalie coaches and hockey teams practical ways to apply relevant research.</p><p>We help coaches and teams design practical uses for evidence-based research in goaltending and invite them to collaborate together through our Toolkits, Workshops, and Conferences.</p></div>
+    <!-- Mission & Purpose: Goldy's text word for word (2026-12-24); the Open source on GitHub feature moved here from the Knowledge Base the same day -->
+    <section class="sec" id="purpose" aria-label="Mission &amp; Purpose">
+      <div class="st" role="tablist" aria-label="Mission &amp; Purpose">
+        <button type="button" role="tab" id="mpt-mission" aria-controls="mp-mission" aria-selected="true"><span class="p" style="--img: url(photos/about/mission.jpg)"></span><b>Mission</b></button>
+        <button type="button" role="tab" id="mpt-coaches" aria-controls="mp-coaches" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/coaches.jpg)"></span><b>For Coaches</b></button>
+        <button type="button" role="tab" id="mpt-researchers" aria-controls="mp-researchers" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/research.jpg)"></span><b>For Researchers</b></button>
+        <button type="button" role="tab" id="mpt-everyone" aria-controls="mp-everyone" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/everyone.jpg)"></span><b>For Everyone</b></button>
       </div>
-    </div>
-    </section>
-
-    <section class="sec" id="ethics" aria-labelledby="h-ethics">
-      <!-- Goldy's revised Ethics & Standards v0.2 (2026-11-26; 5.2, 7.1 and 7.2 updated for GRP Workshops 2026-12-10), word for word from ethics/standards.md; rule ids std-1-1 etc. so pages can link "Standard 2.3" -->
-      <h2 id="h-ethics" class="sr-only">Ethics &amp; Standards</h2><!-- photo card like the Welcome Note (Goldy, 2026-12-21); eyebrow removed -->
-      <div class="hw-part view-card">
-        <figure class="pban" style="--img: url(photos/about/ethics.jpg)"><div class="ph" aria-hidden="true"></div>
-          <figcaption><div><h3>Ethics &amp; Standards</h3></div></figcaption></figure>
-        <p class="std-by">Written by: <em>Goaltending Research Project</em><span>Version 0.2</span></p>
-      </div>
-      <div class="std-parts">
-        <details class="part" open><summary><span class="part-n">Part 1</span><b>Scope</b></summary><ol class="rules"><li id="std-1-1"><span class="rn">1.1</span><p>The <em>Goaltending Research Project</em> is dedicated to ice hockey goaltending only.</p></li><li id="std-1-2"><span class="rn">1.2</span><p>Ice hockey studies of all positions appear on public evidence pages only when they report goalies separately.</p></li><li id="std-1-3"><span class="rn">1.3</span><p>Research from other sports or general motor learning appears only in the Coaching Oracle, labelled <em>General Sports</em> (see 2.5). Fabian Otte's soccer goalkeeping research, including all of his work on practice design and workload management, is an example of a recorded exception.</p></li></ol></details>
-        <details class="part"><summary><span class="part-n">Part 2</span><b>Evidence</b></summary><ol class="rules"><li id="std-2-1"><span class="rn">2.1</span><p>For the GRP, "<em>Evidence</em>" is defined as <b>[A]</b> a peer-reviewed journal article, or <b>[B]</b> an examined and accepted graduate thesis [Master's or Doctoral] with a permanent record, repository handle, or DOI.</p></li><li id="std-2-2"><span class="rn">2.2</span><p>Every evidence item shows its source type on the page: <em>Journal article</em> or <em>Graduate thesis</em>.</p></li><li id="std-2-3"><span class="rn">2.3</span><p>For the GRP, the following sources are considered <em>not evidence</em>, so they are kept off the journal. This includes conference abstracts, posters, preprints, trade, gear, or coaching magazines, undergraduate and bachelor's theses, unpublished data, blogs, podcasts, practitioner content, and unverified records. Official NHL statistics and game data (via the NHL API) are a verified data source; analysis built on them is GRP analysis (see Part 5), not evidence.</p></li><li id="std-2-4"><span class="rn">2.4</span><p>In respect to all domain-specific positions, the GRP acknowledges that <em>gray areas</em> do exist in ice hockey goaltending. We may establish a short list of exceptions (for example, the foundational book from Joan Vickers on the Quiet Eye). Each of these items show a "Gray area" label and a one-line reason, is never graded as evidence, and is added only by GRP once reviewed.</p></li><li id="std-2-5"><span class="rn">2.5</span><p>The GRP is fully transparent about the research found in the <em>General Sports</em> category, which populates the Coaching Oracle. It includes peer-reviewed work from other sports or general motor learning on Ecological Dynamics, Skill Acquisition, Motor Skill Learning and Practice Design. Peer-reviewed theory papers and narrative reviews stay too, labelled Theory. The same verification rules as 3.x. It is always labelled "General Sports" and never described as goaltending evidence.</p></li></ol></details>
-        <details class="part"><summary><span class="part-n">Part 3</span><b>Verification</b></summary><ol class="rules"><li id="std-3-1"><span class="rn">3.1</span><p>Every title, author list, year, journal and DOI is manually checked against a primary record like Crossref, OpenAlex, the provided publisher, PubMed, or the university repository.</p></li><li id="std-3-2"><span class="rn">3.2</span><p>Each record carries <em>[V]</em> verified or <em>[T]</em> title-only. Only [V] items appear on public pages.</p></li><li id="std-3-3"><span class="rn">3.3</span><p>The GRP verifies that a DOI is stored as the bare identifier (for example <code>10.1037/h0048826</code>).</p></li><li id="std-3-4"><span class="rn">3.4</span><p>Every new record gets a manual retraction check and, for journals the team doesn't know, a check that the journal is a real peer-reviewed title (not a predatory one).</p></li><li id="std-3-5"><span class="rn">3.5</span><p>If a source couldn't be confirmed during a check, the record says so and stays [T].</p></li></ol></details>
-        <details class="part"><summary><span class="part-n">Part 4</span><b>Grading</b></summary><ol class="rules"><li id="std-4-1"><span class="rn">4.1</span><p>Each finding in a Brief gets one grade. Grades map to GRADE certainty. We are including the matrix below for clarity.</p></li><li class="tbl-l"><div class="std-tbl"><table><thead><tr><th>GRP GRADE</th><th>GRADE CERTAINTY</th><th>PLAIN MEANING</th></tr></thead><tbody><tr><td>Strong</td><td>High or Moderate</td><td>Several good goalie studies agree; new work is unlikely to change standards much.</td></tr><tr><td>Emerging</td><td>Low</td><td>One or a few small goalie studies; the next study could lead to more significant change.</td></tr><tr><td>Borrowed</td><td>Indirect (rated down for indirectness)</td><td>Comes from other sports or positions; the translation to goaltending is yours to determine.</td></tr></tbody></table></div></li><li id="std-4-2"><span class="rn">4.2</span><p>Grades are judged on the <b>[GRADE]</b> domains: risk of bias, inconsistency, indirectness, imprecision and publication bias.</p></li><li id="std-4-3"><span class="rn">4.3</span><p>A coaching idea the study did not test is labelled <b>Application</b>, never as a finding.</p></li></ol></details>
-        <details class="part"><summary><span class="part-n">Part 5</span><b>Original Analysis</b></summary><ol class="rules"><li id="std-5-1"><span class="rn">5.1</span><p>In respect to the dynamic and constantly evolving position, any original goaltending analysis is always labelled "GRP analysis" with data sources, method link and limits stated. Original analysis includes the NHL DataViz project, which uses proprietary analytics tools to visualize and display accredited NHL game and season data.</p></li><li id="std-5-2"><span class="rn">5.2</span><p>Original analysis is not the same as original research. The GRP does not claim to conduct evidence-based goaltending research. Every Brief is checked before it is published: the Project Director edits it and sets its grades, and the study's author is invited to check it for accuracy. The author's check is named at the foot of the Brief.</p></li><li id="std-5-3"><span class="rn">5.3</span><p>Never, under any circumstances, is Original Analysis shown beside or counted with peer-reviewed evidence.</p></li></ol></details>
-        <details class="part"><summary><span class="part-n">Part 6</span><b>Authorship</b></summary><ol class="rules"><li id="std-6-1"><span class="rn">6.1</span><p>Any and all Briefs will name its author(s). Following ICMJE, an author meets all four criteria: a substantial contribution, drafting or critical revision, final approval, and accountability for the whole piece.</p></li><li id="std-6-2"><span class="rn">6.2</span><p>People who helped in other ways (proofreading, data sharing, review) are acknowledged, not listed as authors.</p></li><li id="std-6-3"><span class="rn">6.3</span><p>The GRP believes that AI tools are never authors. AI help with research or writing is disclosed on the page.</p></li></ol></details>
-        <details class="part"><summary><span class="part-n">Part 7</span><b>Conflicts of Interest</b></summary><ol class="rules"><li id="std-7-1"><span class="rn">7.1</span><p>Authors, the Project Director and featured Workshop researchers declare conflicts before each Brief or Workshop: own or close collaborators' studies, paid ties to equipment or training companies, and personal relationships.</p></li><li id="std-7-2"><span class="rn">7.2</span><p>Nobody grades their own study or a close collaborator's. A study's author may check a Brief for accuracy but never sets its grades.</p></li><li id="std-7-3"><span class="rn">7.3</span><p>Declared conflicts are shown on the page, or "None declared".</p></li></ol></details>
-        <details class="part"><summary><span class="part-n">Part 8</span><b>Data</b></summary><ol class="rules"><li id="std-8-1"><span class="rn">8.1</span><p>Unpublished data (for example Brief 3's net-size data, the GGR survey) is used only with the owner's written permission and, for human-participant data, a statement of ethics approval.</p></li><li id="std-8-2"><span class="rn">8.2</span><p>It is never shown as published evidence, and names are stripped.</p></li><li id="std-8-3"><span class="rn">8.3</span><p>The contacts CRM is never research data.</p></li></ol></details>
-        <details class="part"><summary><span class="part-n">Part 9</span><b>Corrections</b></summary><ol class="rules"><li id="std-9-1"><span class="rn">9.1</span><p>Any errors are fixed on the page with a dated correction note; nothing is silently changed. View our Patch Notes for standard updates.</p></li><li id="std-9-2"><span class="rn">9.2</span><p>If a cited study is retracted, it is marked Retracted at once and removed from Briefs and grades within one week.</p></li><li id="std-9-3"><span class="rn">9.3</span><p>Anyone can report an error to <a href="mailto:info@goaltendingresearch.com">info@goaltendingresearch.com</a> at any time. The Project Director reads and replies to each one personally.</p></li></ol></details>
-        <details class="part"><summary><span class="part-n">Part 10</span><b>Transparency</b></summary><ol class="rules"><li id="std-10-1"><span class="rn">10.1</span><p>The GRP states who runs the project, how reviews work, these Ethics and Standards, how to report an error, and the open-source license.</p></li><li id="std-10-2"><span class="rn">10.2</span><p>No claims of membership, endorsement, or numbers that aren't verifiable. People's names are shown only once they have agreed to be named.</p></li><li id="std-10-3"><span class="rn">10.3</span><p>The GRP has no commercial ties to equipment or training companies. We are a free service, we have no hidden or paywalled content, and no predatory micro-transactions. The only thing we charge for is attendance to our Virtual Conferences.</p></li></ol></details>
-        <details class="part"><summary><span class="part-n">Part 11</span><b>Licensing</b></summary><ol class="rules"><li id="std-11-1"><span class="rn">11.1</span><p>No reproduced figures, player photos, or paywalled data is published on our website. The GRP draws its own visuals and cites the study. NHL teams are shown on our DataViz section by team abbreviation and colour, never by logo.</p></li></ol></details>
-        <details class="part"><summary><span class="part-n">Part 12</span><b>References</b></summary><ol class="rules"><li class="lead-l"><p>Main references for our Ethics &amp; Standards document:</p></li><li class="ref"><p>ICMJE, <em>Defining the Role of Authors and Contributors</em>: <a href="https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html" target="_blank" rel="noopener noreferrer">www.icmje.org ↗</a></p></li><li class="ref"><p>GRADE certainty ratings, BMJ Best Practice <em>What is GRADE?</em>: <a href="https://bestpractice.bmj.com/info/evidence/learn-ebm/what-is-grade/" target="_blank" rel="noopener noreferrer">bestpractice.bmj.com ↗</a></p></li><li class="ref sub"><p>The GRADE handbook: <a href="https://gdt.gradepro.org/app/handbook/handbook.html" target="_blank" rel="noopener noreferrer">gdt.gradepro.org ↗</a></p></li><li class="ref"><p>COPE Core Practices: <a href="https://publicationethics.org/node/35396" target="_blank" rel="noopener noreferrer">publicationethics.org ↗</a></p></li></ol></details>
-      </div>
-    </section>
-
-      <!-- Knowledge Base (moved back to About under Ethics & Standards, Goldy 2026-12-11; was on Toolkits 2026-12-08 to 12-11). GitHub, Journals, GRP Reports (filled by sources-view.js) and Learning Design (The Loop + Learning Methods, static) -->
-    <section class="sec" id="resources" aria-labelledby="h-resources">
-      <!-- Knowledge Base (About, under Ethics & Standards since 2026-12-11). Rebuilt 2026-12-21 (Goldy): photo card first, then five tabs:
-           GitHub files (with the Open source on GitHub feature), Journals, GRP Reports (filled by sources-view.js), and Learning Methods (The Loop with the Star Bloom at its centre, then Extreme Learning; Goldy 2026-12-21) -->
-      <h2 id="h-resources" class="sr-only">Knowledge Base</h2>
-      <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
-        <symbol id="ghMark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
-        <filter id="loopBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
-        <linearGradient id="arcOB" gradientUnits="userSpaceOnUse" x1="259" y1="73" x2="340" y2="207"><stop offset="0" style="stop-color:var(--t-dev)"/><stop offset="1" style="stop-color:var(--t-psy)"/></linearGradient>
-        <linearGradient id="arcBR" gradientUnits="userSpaceOnUse" x1="280" y1="315" x2="124" y2="317"><stop offset="0" style="stop-color:var(--t-psy)"/><stop offset="1" style="stop-color:var(--t-vis)"/></linearGradient>
-        <linearGradient id="arcRO" gradientUnits="userSpaceOnUse" x1="60" y1="212" x2="136" y2="75"><stop offset="0" style="stop-color:var(--t-vis)"/><stop offset="1" style="stop-color:var(--t-dev)"/></linearGradient>
-        <marker id="loopArrowpsy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-psy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowvis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-vis)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowdev" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-dev)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
-      </defs></svg>
-      <div class="hw-part kb-card">
-        <figure class="pban" style="--img: url(photos/about/model.jpg)"><div class="ph" aria-hidden="true"></div>
-          <figcaption><div><h3>Knowledge Base</h3></div></figcaption></figure>
-        <p class="part-lead">The GRP is intentionally designed as an original and creative open-source project on GitHub. The code and data behind every study is shared in a way that is meant to be novel, valued, and useful for the goaltending community.</p>
-      </div>
-      <!-- Spotlight S3 Overlay (Goldy, 2026-12-21): the four names sit on one framed canvas; the open one slides in with its Oracle-style dot and number; kb-spot.js draws the scene -->
-      <div class="spot">
-        <canvas id="kb-spot" aria-hidden="true"></canvas>
-        <div class="src-tabs spot-list" role="tablist" aria-label="Knowledge Base" aria-orientation="vertical">
-          <button type="button" role="tab" id="srt-gh" aria-controls="srp-gh" aria-selected="true" style="--c:var(--t-dev)"><i class="dot" aria-hidden="true"></i><span class="lb">GitHub files</span><span class="n" id="src-n-gh">0</span></button>
-          <button type="button" role="tab" id="srt-jr" aria-controls="srp-jr" aria-selected="false" tabindex="-1" style="--c:var(--t-vis)"><i class="dot" aria-hidden="true"></i><span class="lb">Journals</span><span class="n" id="src-n-jr">0</span></button>
-          <button type="button" role="tab" id="srt-rp" aria-controls="srp-rp" aria-selected="false" tabindex="-1" style="--c:var(--t-bio)"><i class="dot" aria-hidden="true"></i><span class="lb">GRP Reports</span><span class="n" id="src-n-rp">0</span></button>
-          <button type="button" role="tab" id="srt-lp" aria-controls="srp-lp" aria-selected="false" tabindex="-1" style="--c:var(--gold)"><i class="dot" aria-hidden="true"></i><span class="lb">Learning Methods</span><span class="n" id="src-n-lp">0</span></button>
-        </div>
-      </div>
-      <div class="src-panel" role="tabpanel" id="srp-gh" aria-labelledby="srt-gh" tabindex="0">
-        <!-- Open source on GitHub: its own section with flair (Goldy, 2026-12-21: "one of the main features of the entire project") -->
-        <div class="gh-feat" id="open-source">
-          <div class="gh-copy">
-            <small>Built in the open</small>
-            <h3><svg class="gh-mk" aria-hidden="true"><use href="#ghMark"/></svg>Open source on GitHub</h3>
-            <p>Everything lives in a public <a href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener">GitHub repository</a>, so anyone can read it, check it and help improve it.</p>
-            <a class="gh-btn" href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ghMark"/></svg><span>View the repository</span><i aria-hidden="true">↗</i></a>
-          </div>
+      <div class="pnl" role="tabpanel" id="mp-mission" aria-labelledby="mpt-mission"><h3>Mission</h3><div class="ab-tx">
+        <p>The <b>Goaltending Research Project</b> is dedicated to making evidence-based research in ice hockey goaltending more accessible and practical. We accomplish this by building a set of curated learning modules and collaborative events that focus on providing the coaching community with creative ways to apply relevant research on the ice.</p>
+        <p>As an open-source project, the GRP also strives to encourage more research into ice hockey goaltending. We will do this by making small financial contributions to active researchers and those who show relevant, original, and high-level research within the goaltending position.</p></div></div>
+      <div class="pnl" role="tabpanel" id="mp-coaches" aria-labelledby="mpt-coaches" hidden><h3>For Coaches</h3><div class="ab-tx">
+          <p>The purpose of the GRP is to connect the goalie coaching community to the researchers that work tirelessly to provide us with domain-specific evidence. We also strive to help coaches design practical uses for the evidence and invite them to collaborate together through our Toolkits, Workshops, and Conferences.</p></div></div>
+      <div class="pnl" role="tabpanel" id="mp-researchers" aria-labelledby="mpt-researchers" hidden><h3>For Researchers</h3><div class="ab-tx">
+          <p>The GRP strives to be a high-impact server for new and emerging research in ice hockey goaltending. As an open-source project with a strong foundation in education, we want to ensure your domain-specific research is made accessible and practical to the goalie coaching community. Through our curated tools, you can connect directly with the high-impact stakeholders that lean on your work to improve their craft.</p></div></div>
+      <div class="pnl" role="tabpanel" id="mp-everyone" aria-labelledby="mpt-everyone" hidden><h3>For Everyone</h3><div class="ab-tx">
+          <p>When it comes to the user's experience, the GRP strives to find that perfect middle ground. We aim to avoid being so boring that you fall asleep browsing the project, but not so colorful and dynamic that it makes you dizzy.</p>
+          <p>Complex research is tedious and boring. Data visualization, a key principle in relating research to users, is more interactive and provides more agency. We hope to continue exploring that middle ground and appreciate your feedback and bug reports!</p></div></div>
+      <!-- Open source on GitHub, moved here from the Knowledge Base (Goldy, 2026-12-24) -->
+      <a class="ab-go gh-go" id="open-source" href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener"><svg class="gh-mk" aria-hidden="true"><use href="#ghMark"/></svg><span>Open source on GitHub</span>
           <svg class="gh-graph" viewBox="0 0 320 170" aria-hidden="true">
             <path id="ghg-main" class="br main" d="M10 85H310"/>
             <path id="ghg-a" class="br" style="--c:var(--t-dev)" d="M50 85C70 85 70 38 95 38H165C190 38 190 85 210 85"/>
@@ -454,12 +370,67 @@ td.fee.no { color: var(--muted); }
             <circle class="pl" r="3" style="--c:var(--t-dev)"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#ghg-a"/></animateMotion></circle>
             <circle class="pl" r="3" style="--c:var(--t-psy)"><animateMotion dur="3.8s" begin="-1.6s" repeatCount="indefinite"><mpath href="#ghg-b"/></animateMotion></circle>
             <circle class="pl" r="3.2" style="--c:var(--gold)"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#ghg-main"/></animateMotion></circle>
-          </svg>
-        </div>
+          </svg></a>
+    </section>
+
+    <section class="sec" id="ethics" aria-labelledby="h-ethics">
+      <!-- Goldy's revised Ethics & Standards v0.2 (2026-11-26; 5.2, 7.1 and 7.2 updated for GRP Workshops 2026-12-10), word for word from ethics/standards.md; rule ids std-1-1 etc. so pages can link "Standard 2.3" -->
+      <h2 class="ab-t" id="h-ethics">Ethics &amp; Standards</h2>
+        <p class="std-by">Written by: <em>Goaltending Research Project</em><span>Version 0.2</span></p>
+      <div class="st many" role="tablist" aria-label="Ethics &amp; Standards">
+        <button type="button" role="tab" id="ept-1" aria-controls="ep-1" aria-selected="true"><span class="p" style="--img: url(photos/about/ethics.jpg); --x: 0.0%; --sz: auto 100%"></span><b>Scope</b></button>
+        <button type="button" role="tab" id="ept-2" aria-controls="ep-2" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/ethics.jpg); --x: 9.1%; --sz: auto 100%"></span><b>Evidence</b></button>
+        <button type="button" role="tab" id="ept-3" aria-controls="ep-3" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/ethics.jpg); --x: 18.2%; --sz: auto 100%"></span><b>Verification</b></button>
+        <button type="button" role="tab" id="ept-4" aria-controls="ep-4" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/ethics.jpg); --x: 27.3%; --sz: auto 100%"></span><b>Grading</b></button>
+        <button type="button" role="tab" id="ept-5" aria-controls="ep-5" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/ethics.jpg); --x: 36.4%; --sz: auto 100%"></span><b>Original Analysis</b></button>
+        <button type="button" role="tab" id="ept-6" aria-controls="ep-6" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/ethics.jpg); --x: 45.5%; --sz: auto 100%"></span><b>Authorship</b></button>
+        <button type="button" role="tab" id="ept-7" aria-controls="ep-7" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/ethics.jpg); --x: 54.5%; --sz: auto 100%"></span><b>Conflicts of Interest</b></button>
+        <button type="button" role="tab" id="ept-8" aria-controls="ep-8" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/ethics.jpg); --x: 63.6%; --sz: auto 100%"></span><b>Data</b></button>
+        <button type="button" role="tab" id="ept-9" aria-controls="ep-9" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/ethics.jpg); --x: 72.7%; --sz: auto 100%"></span><b>Corrections</b></button>
+        <button type="button" role="tab" id="ept-10" aria-controls="ep-10" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/ethics.jpg); --x: 81.8%; --sz: auto 100%"></span><b>Transparency</b></button>
+        <button type="button" role="tab" id="ept-11" aria-controls="ep-11" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/ethics.jpg); --x: 90.9%; --sz: auto 100%"></span><b>Licensing</b></button>
+        <button type="button" role="tab" id="ept-12" aria-controls="ep-12" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/ethics.jpg); --x: 100.0%; --sz: auto 100%"></span><b>References</b></button>
+      </div>
+      <div class="pnl" role="tabpanel" id="ep-1" aria-labelledby="ept-1"><h3>Scope</h3><ol class="rules"><li id="std-1-1"><span class="rn">1.1</span><p>The <em>Goaltending Research Project</em> is dedicated to ice hockey goaltending only.</p></li><li id="std-1-2"><span class="rn">1.2</span><p>Ice hockey studies of all positions appear on public evidence pages only when they report goalies separately.</p></li><li id="std-1-3"><span class="rn">1.3</span><p>Research from other sports or general motor learning appears only in the Coaching Oracle, labelled <em>General Sports</em> (see 2.5). Fabian Otte's soccer goalkeeping research, including all of his work on practice design and workload management, is an example of a recorded exception.</p></li></ol></div>
+      <div class="pnl" role="tabpanel" id="ep-2" aria-labelledby="ept-2" hidden><h3>Evidence</h3><ol class="rules"><li id="std-2-1"><span class="rn">2.1</span><p>For the GRP, "<em>Evidence</em>" is defined as <b>[A]</b> a peer-reviewed journal article, or <b>[B]</b> an examined and accepted graduate thesis [Master's or Doctoral] with a permanent record, repository handle, or DOI.</p></li><li id="std-2-2"><span class="rn">2.2</span><p>Every evidence item shows its source type on the page: <em>Journal article</em> or <em>Graduate thesis</em>.</p></li><li id="std-2-3"><span class="rn">2.3</span><p>For the GRP, the following sources are considered <em>not evidence</em>, so they are kept off the journal. This includes conference abstracts, posters, preprints, trade, gear, or coaching magazines, undergraduate and bachelor's theses, unpublished data, blogs, podcasts, practitioner content, and unverified records. Official NHL statistics and game data (via the NHL API) are a verified data source; analysis built on them is GRP analysis (see Part 5), not evidence.</p></li><li id="std-2-4"><span class="rn">2.4</span><p>In respect to all domain-specific positions, the GRP acknowledges that <em>gray areas</em> do exist in ice hockey goaltending. We may establish a short list of exceptions (for example, the foundational book from Joan Vickers on the Quiet Eye). Each of these items show a "Gray area" label and a one-line reason, is never graded as evidence, and is added only by GRP once reviewed.</p></li><li id="std-2-5"><span class="rn">2.5</span><p>The GRP is fully transparent about the research found in the <em>General Sports</em> category, which populates the Coaching Oracle. It includes peer-reviewed work from other sports or general motor learning on Ecological Dynamics, Skill Acquisition, Motor Skill Learning and Practice Design. Peer-reviewed theory papers and narrative reviews stay too, labelled Theory. The same verification rules as 3.x. It is always labelled "General Sports" and never described as goaltending evidence.</p></li></ol></div>
+      <div class="pnl" role="tabpanel" id="ep-3" aria-labelledby="ept-3" hidden><h3>Verification</h3><ol class="rules"><li id="std-3-1"><span class="rn">3.1</span><p>Every title, author list, year, journal and DOI is manually checked against a primary record like Crossref, OpenAlex, the provided publisher, PubMed, or the university repository.</p></li><li id="std-3-2"><span class="rn">3.2</span><p>Each record carries <em>[V]</em> verified or <em>[T]</em> title-only. Only [V] items appear on public pages.</p></li><li id="std-3-3"><span class="rn">3.3</span><p>The GRP verifies that a DOI is stored as the bare identifier (for example <code>10.1037/h0048826</code>).</p></li><li id="std-3-4"><span class="rn">3.4</span><p>Every new record gets a manual retraction check and, for journals the team doesn't know, a check that the journal is a real peer-reviewed title (not a predatory one).</p></li><li id="std-3-5"><span class="rn">3.5</span><p>If a source couldn't be confirmed during a check, the record says so and stays [T].</p></li></ol></div>
+      <div class="pnl" role="tabpanel" id="ep-4" aria-labelledby="ept-4" hidden><h3>Grading</h3><ol class="rules"><li id="std-4-1"><span class="rn">4.1</span><p>Each finding in a Brief gets one grade. Grades map to GRADE certainty. We are including the matrix below for clarity.</p></li><li class="tbl-l"><div class="std-tbl"><table><thead><tr><th>GRP GRADE</th><th>GRADE CERTAINTY</th><th>PLAIN MEANING</th></tr></thead><tbody><tr><td>Strong</td><td>High or Moderate</td><td>Several good goalie studies agree; new work is unlikely to change standards much.</td></tr><tr><td>Emerging</td><td>Low</td><td>One or a few small goalie studies; the next study could lead to more significant change.</td></tr><tr><td>Borrowed</td><td>Indirect (rated down for indirectness)</td><td>Comes from other sports or positions; the translation to goaltending is yours to determine.</td></tr></tbody></table></div></li><li id="std-4-2"><span class="rn">4.2</span><p>Grades are judged on the <b>[GRADE]</b> domains: risk of bias, inconsistency, indirectness, imprecision and publication bias.</p></li><li id="std-4-3"><span class="rn">4.3</span><p>A coaching idea the study did not test is labelled <b>Application</b>, never as a finding.</p></li></ol></div>
+      <div class="pnl" role="tabpanel" id="ep-5" aria-labelledby="ept-5" hidden><h3>Original Analysis</h3><ol class="rules"><li id="std-5-1"><span class="rn">5.1</span><p>In respect to the dynamic and constantly evolving position, any original goaltending analysis is always labelled "GRP analysis" with data sources, method link and limits stated. Original analysis includes the NHL DataViz project, which uses proprietary analytics tools to visualize and display accredited NHL game and season data.</p></li><li id="std-5-2"><span class="rn">5.2</span><p>Original analysis is not the same as original research. The GRP does not claim to conduct evidence-based goaltending research. Every Brief is checked before it is published: the Project Director edits it and sets its grades, and the study's author is invited to check it for accuracy. The author's check is named at the foot of the Brief.</p></li><li id="std-5-3"><span class="rn">5.3</span><p>Never, under any circumstances, is Original Analysis shown beside or counted with peer-reviewed evidence.</p></li></ol></div>
+      <div class="pnl" role="tabpanel" id="ep-6" aria-labelledby="ept-6" hidden><h3>Authorship</h3><ol class="rules"><li id="std-6-1"><span class="rn">6.1</span><p>Any and all Briefs will name its author(s). Following ICMJE, an author meets all four criteria: a substantial contribution, drafting or critical revision, final approval, and accountability for the whole piece.</p></li><li id="std-6-2"><span class="rn">6.2</span><p>People who helped in other ways (proofreading, data sharing, review) are acknowledged, not listed as authors.</p></li><li id="std-6-3"><span class="rn">6.3</span><p>The GRP believes that AI tools are never authors. AI help with research or writing is disclosed on the page.</p></li></ol></div>
+      <div class="pnl" role="tabpanel" id="ep-7" aria-labelledby="ept-7" hidden><h3>Conflicts of Interest</h3><ol class="rules"><li id="std-7-1"><span class="rn">7.1</span><p>Authors, the Project Director and featured Workshop researchers declare conflicts before each Brief or Workshop: own or close collaborators' studies, paid ties to equipment or training companies, and personal relationships.</p></li><li id="std-7-2"><span class="rn">7.2</span><p>Nobody grades their own study or a close collaborator's. A study's author may check a Brief for accuracy but never sets its grades.</p></li><li id="std-7-3"><span class="rn">7.3</span><p>Declared conflicts are shown on the page, or "None declared".</p></li></ol></div>
+      <div class="pnl" role="tabpanel" id="ep-8" aria-labelledby="ept-8" hidden><h3>Data</h3><ol class="rules"><li id="std-8-1"><span class="rn">8.1</span><p>Unpublished data (for example Brief 3's net-size data, the GGR survey) is used only with the owner's written permission and, for human-participant data, a statement of ethics approval.</p></li><li id="std-8-2"><span class="rn">8.2</span><p>It is never shown as published evidence, and names are stripped.</p></li><li id="std-8-3"><span class="rn">8.3</span><p>The contacts CRM is never research data.</p></li></ol></div>
+      <div class="pnl" role="tabpanel" id="ep-9" aria-labelledby="ept-9" hidden><h3>Corrections</h3><ol class="rules"><li id="std-9-1"><span class="rn">9.1</span><p>Any errors are fixed on the page with a dated correction note; nothing is silently changed. View our Patch Notes for standard updates.</p></li><li id="std-9-2"><span class="rn">9.2</span><p>If a cited study is retracted, it is marked Retracted at once and removed from Briefs and grades within one week.</p></li><li id="std-9-3"><span class="rn">9.3</span><p>Anyone can report an error to <a href="mailto:info@goaltendingresearch.com">info@goaltendingresearch.com</a> at any time. The Project Director reads and replies to each one personally.</p></li></ol></div>
+      <div class="pnl" role="tabpanel" id="ep-10" aria-labelledby="ept-10" hidden><h3>Transparency</h3><ol class="rules"><li id="std-10-1"><span class="rn">10.1</span><p>The GRP states who runs the project, how reviews work, these Ethics and Standards, how to report an error, and the open-source license.</p></li><li id="std-10-2"><span class="rn">10.2</span><p>No claims of membership, endorsement, or numbers that aren't verifiable. People's names are shown only once they have agreed to be named.</p></li><li id="std-10-3"><span class="rn">10.3</span><p>The GRP has no commercial ties to equipment or training companies. We are a free service, we have no hidden or paywalled content, and no predatory micro-transactions. The only thing we charge for is attendance to our Virtual Conferences.</p></li></ol></div>
+      <div class="pnl" role="tabpanel" id="ep-11" aria-labelledby="ept-11" hidden><h3>Licensing</h3><ol class="rules"><li id="std-11-1"><span class="rn">11.1</span><p>No reproduced figures, player photos, or paywalled data is published on our website. The GRP draws its own visuals and cites the study. NHL teams are shown on our DataViz section by team abbreviation and colour, never by logo.</p></li></ol></div>
+      <div class="pnl" role="tabpanel" id="ep-12" aria-labelledby="ept-12" hidden><h3>References</h3><ol class="rules"><li class="lead-l"><p>Main references for our Ethics &amp; Standards document:</p></li><li class="ref"><p>ICMJE, <em>Defining the Role of Authors and Contributors</em>: <a href="https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html" target="_blank" rel="noopener noreferrer">www.icmje.org ↗</a></p></li><li class="ref"><p>GRADE certainty ratings, BMJ Best Practice <em>What is GRADE?</em>: <a href="https://bestpractice.bmj.com/info/evidence/learn-ebm/what-is-grade/" target="_blank" rel="noopener noreferrer">bestpractice.bmj.com ↗</a></p></li><li class="ref sub"><p>The GRADE handbook: <a href="https://gdt.gradepro.org/app/handbook/handbook.html" target="_blank" rel="noopener noreferrer">gdt.gradepro.org ↗</a></p></li><li class="ref"><p>COPE Core Practices: <a href="https://publicationethics.org/node/35396" target="_blank" rel="noopener noreferrer">publicationethics.org ↗</a></p></li></ol></div>
+    </section>
+
+      <!-- Knowledge Base (moved back to About under Ethics & Standards, Goldy 2026-12-11; was on Toolkits 2026-12-08 to 12-11). GitHub, Journals, GRP Reports (filled by sources-view.js) and Learning Design (The Loop + Learning Methods, static) -->
+    <section class="sec" id="resources" aria-labelledby="h-resources">
+      <!-- Knowledge Base (About, under Ethics & Standards since 2026-12-11). Rebuilt 2026-12-21 (Goldy): photo card first, then five tabs:
+           GitHub files, Journals, GRP Reports (filled by sources-view.js), and Learning Methods (The Loop with the Star Bloom at its centre, then Extreme Learning; Goldy 2026-12-21) -->
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+        <filter id="loopBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+        <linearGradient id="arcOB" gradientUnits="userSpaceOnUse" x1="259" y1="73" x2="340" y2="207"><stop offset="0" style="stop-color:var(--t-dev)"/><stop offset="1" style="stop-color:var(--t-psy)"/></linearGradient>
+        <linearGradient id="arcBR" gradientUnits="userSpaceOnUse" x1="280" y1="315" x2="124" y2="317"><stop offset="0" style="stop-color:var(--t-psy)"/><stop offset="1" style="stop-color:var(--t-vis)"/></linearGradient>
+        <linearGradient id="arcRO" gradientUnits="userSpaceOnUse" x1="60" y1="212" x2="136" y2="75"><stop offset="0" style="stop-color:var(--t-vis)"/><stop offset="1" style="stop-color:var(--t-dev)"/></linearGradient>
+        <marker id="loopArrowpsy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-psy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowvis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-vis)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowdev" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-dev)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      </defs></svg>
+      <!-- The four strips are the tabs (Goldy, 2026-12-24); they replaced the animated Spotlight menu. sources-view.js opens them -->
+      <div class="st kb-st" role="tablist" aria-label="Knowledge Base">
+        <button type="button" role="tab" id="srt-gh" aria-controls="srp-gh" aria-selected="true"><span class="p" style="--img: url(photos/about/github.jpg); background-position: 22% 50%"></span><b>GitHub Files</b></button>
+        <button type="button" role="tab" id="srt-jr" aria-controls="srp-jr" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/gear.jpg)"></span><b>Journals</b></button>
+        <button type="button" role="tab" id="srt-rp" aria-controls="srp-rp" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/reports.jpg)"></span><b>GRP Reports</b></button>
+        <button type="button" role="tab" id="srt-lp" aria-controls="srp-lp" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/lesson.jpg)"></span><b>Learning Methods</b></button>
+      </div>
+      <div class="ab-out kb-lead"><h2 id="h-resources">Knowledge Base</h2><div class="ab-tx">
+        <p>The GRP is intentionally designed as an original and creative open-source project on GitHub. The code behind the site and the data we keep on every study are shared in a way that is meant to be novel, valued, and useful for the goaltending community.</p>
+      </div></div>
+      <div class="src-panel" role="tabpanel" id="srp-gh" aria-labelledby="srt-gh" tabindex="0">
       </div>
       <div class="src-panel" role="tabpanel" id="srp-jr" aria-labelledby="srt-jr" tabindex="0" hidden>
-            <h3 class="j-h">Open-access sports journals</h3>
-            <p class="src-lead">Free to read. Listed automatically from the Directory of Open Access Journals, updated <span id="journals-updated"></span>, with additions by the GRP. A fee means authors pay an article processing charge; readers never pay.</p>
+            <div class="kb-r"><h3>Journals</h3><div><h4 class="j-h">Open-access sports journals</h4>
+            <p class="src-lead">Free to read. Listed automatically from the Directory of Open Access Journals, updated <span id="journals-updated"></span>, with additions by the GRP. A fee means authors pay an article processing charge; readers never pay.</p></div></div>
             <p class="count" id="j-count" role="status" aria-live="polite" tabindex="-1"></p>
             <div class="tablewrap">
               <table>
@@ -469,7 +440,7 @@ td.fee.no { color: var(--muted); }
             </div>
             <nav class="pager" id="j-pager" aria-label="Journal pages"></nav>
             <p class="note">From the subject "Sports" (which includes sports medicine) at <a href="https://doaj.org" rel="noopener">doaj.org</a>.</p>
-            <h3 class="j-h">Subscription journals with goalie studies</h3>
+            <h4 class="j-h">Subscription journals with goalie studies</h4>
             <p class="src-lead">These journals have published studies of ice hockey goaltenders. Many of their articles need a subscription, but the abstracts are free to read.</p>
             <div class="tablewrap">
               <table>
@@ -477,7 +448,7 @@ td.fee.no { color: var(--muted); }
                 <tbody id="j-goalie"></tbody>
               </table>
             </div>
-            <h3 class="j-h">Finding free papers</h3>
+            <h4 class="j-h">Finding free papers</h4>
             <p class="src-lead">Many paywalled papers have a free copy in a university repository. Open Access Australasia, which promotes open access in Australia and New Zealand, has two good places to start.</p>
             <ul class="j-free">
               <li><a href="https://oaaustralasia.org/directory-type/open-repositories/" target="_blank" rel="noopener">Open repositories directory</a><span>Links to repositories where free copies of papers are shared.</span></li>
@@ -486,8 +457,8 @@ td.fee.no { color: var(--muted); }
       </div>
       <div class="src-panel" role="tabpanel" id="srp-rp" aria-labelledby="srt-rp" tabindex="0" hidden></div>
       <div class="src-panel lp-panel" role="tabpanel" id="srp-lp" aria-labelledby="srt-lp" tabindex="0" hidden>
-        <div id="model"><h3 class="j-h">The Loop</h3>
-        <p class="src-lead">Everything the GRP builds is open source, so the research keeps moving: from the Oracle, into Toolkits, through Workshops, and back again.</p>
+        <div id="model"><div class="kb-r"><h3>Learning Methods</h3><div><h4 class="j-h">The Loop</h4>
+        <p class="src-lead">Everything the GRP builds is open source, so the research keeps moving: from the Oracle, into Toolkits, through Workshops, and back again.</p></div></div>
       <div class="model">
         <svg class="loop" viewBox="20 20 360 380" role="img" aria-label="The GRP Star Bloom at the centre. The Oracle feeds Toolkits, Toolkits lead to Workshops, and Workshops refine the Oracle.">
           <circle class="ring" cx="200" cy="200" r="140"/><circle class="ring-dots" cx="200" cy="200" r="104"/>
@@ -530,25 +501,24 @@ td.fee.no { color: var(--muted); }
     </section>
 
     <section class="sec" id="patch-notes" aria-labelledby="h-patch">
-      <h2 id="h-patch" class="sr-only">Patch Notes</h2><!-- photo card like the Welcome Note (Goldy, 2026-12-21) -->
-      <div class="hw-part view-card">
-        <figure class="pban" style="--img: url(photos/about/patch.jpg)"><div class="ph" aria-hidden="true"></div>
-          <figcaption><div><h3>Patch Notes</h3></div></figcaption></figure>
-        <p class="part-lead">Every update to the GRP, newest first. The notes live in <a href="https://github.com/Goaltending-Journal/goaltendingjournal/blob/main/patch-notes.md" target="_blank" rel="noopener">patch-notes.md</a> on GitHub.</p>
+      <h2 class="ab-t" id="h-patch">Patch Notes</h2>
+      <div class="ab-tx">
+        <p>Every update to the GRP, newest first. The notes live in <a href="https://github.com/Goaltending-Journal/goaltendingjournal/blob/main/patch-notes.md" target="_blank" rel="noopener">patch-notes.md</a> on GitHub.</p>
       </div>
-      <ol class="pn" id="pn-list"><li class="pn-empty">Loading the patch notes…</li></ol>
+      <ol class="pn ab-rows" id="pn-list"><li class="pn-empty">Loading the patch notes…</li></ol>
     </section>
 
     <!-- Donate (Goldy, 2026-11-25): the Ko-fi tip jar moved here from the page header -->
-    <section class="sec" id="donate" aria-labelledby="h-donate">
-      <div class="head" style="--c: var(--jade-a)"><small>Free and open source</small><h2 id="h-donate">Donate</h2>
-        <p>The GRP is free to use, for everyone. There is no paywall and no ads. Sign-up will always be free. Every study, brief and stat is open to read, and the code behind the site is open source on GitHub.</p></div>
-      <div class="donate">
-        <div class="donate-cards">
-          <div class="card says" style="--c: var(--jade-a)"><small>What tips do</small><p>Tips help keep the project running: the domains and email, the tools behind the Oracles, and the hours that go into checking every study.</p></div>
-          <div class="card says" style="--c: var(--jade-a)"><small>No strings</small><p>A tip never buys a place on the site. What goes into the Oracles is decided by the evidence and the GRP standards alone.</p></div>
-        </div>
-        <div class="donate-go"><a class="tip" data-kofi href="https://ko-fi.com/goldydev30" target="_blank" rel="noopener" aria-label="Leave a tip on Ko-fi" title="Leave a tip on Ko-fi">
+    <section class="sec" id="donate" aria-label="Donate">
+      <div class="st" role="tablist" aria-label="Donate">
+        <button type="button" role="tab" id="dnt-free" aria-controls="dn-free" aria-selected="true"><span class="p" style="--img: url(photos/about/donate.jpg)"></span><b>Donate</b></button>
+        <button type="button" role="tab" id="dnt-tips" aria-controls="dn-tips" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/research.jpg)"></span><b>What Tips Do</b></button>
+        <button type="button" role="tab" id="dnt-strings" aria-controls="dn-strings" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/settings.jpg)"></span><b>No Strings</b></button>
+      </div>
+      <div class="pnl" role="tabpanel" id="dn-free" aria-labelledby="dnt-free"><h3>Donate</h3><div class="ab-tx"><p>The GRP is free to use, for everyone. There is no paywall and no ads. Sign-up will always be free. Every study, brief and stat is open to read, and the code behind the site is open source on GitHub.</p></div></div>
+      <div class="pnl" role="tabpanel" id="dn-tips" aria-labelledby="dnt-tips" hidden><h3>What Tips Do</h3><div class="ab-tx"><p>Tips help keep the project running: the domains and email, the tools behind the Oracles, and the hours that go into checking every study.</p></div></div>
+      <div class="pnl" role="tabpanel" id="dn-strings" aria-labelledby="dnt-strings" hidden><h3>No Strings</h3><div class="ab-tx"><p>A tip never buys a place on the site. What goes into the Oracles is decided by the evidence and the GRP standards alone.</p></div></div>
+      <div class="donate-go"><a class="tip" data-kofi href="https://ko-fi.com/goldydev30" target="_blank" rel="noopener" aria-label="Leave a tip on Ko-fi" title="Leave a tip on Ko-fi">
       <svg viewBox="0 0 64 64" aria-hidden="true">
         <defs><linearGradient id="tipGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--jade-a)"/><stop offset=".5" style="stop-color:var(--jade-b)"/><stop offset="1" style="stop-color:var(--jade-c)"/></linearGradient></defs>
         <path class="steam" d="M22 18c-3-4 3-6 0-11"/><path class="steam" d="M31 18c-3-4 3-6 0-11"/><path class="steam" d="M40 18c-3-4 3-6 0-11"/>
@@ -560,19 +530,17 @@ td.fee.no { color: var(--muted); }
     </a>
           <p>Any amount is greatly appreciated. Thank you for supporting open goaltending research.</p>
         </div>
-      </div>
     </section>
 
     <!-- Settings (Goldy, 2026-11-25): dark is the default; light mode is a choice saved in this browser -->
     <section class="sec" id="settings" aria-labelledby="h-settings">
-      <div class="head" style="--c: var(--jade-a)"><small>Your preferences</small><h2 id="h-settings">Settings</h2>
-        <p>Choices here are saved in this browser and apply to every page of the GRP.</p></div>
-      <div class="set-row">
-        <div><b>Appearance</b><p>Dark is the default. Light mode suits bright rooms and printing.</p></div>
+      <h2 class="ab-t" id="h-settings">Settings</h2>
+      <div class="ab-tx"><p>Choices here are saved in this browser and apply to every page of the GRP.</p></div>
+      <div class="ab-rows"><div><h3>Appearance</h3><div class="ab-tx"><p>Dark is the default. Light mode suits bright rooms and printing.</p>
         <div class="seg-mode" role="group" aria-label="Appearance">
           <button type="button" data-theme-set="dark" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z"/></svg>Dark mode</button>
           <button type="button" data-theme-set="light" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg>Light mode</button>
-        </div>
+        </div></div></div>
       </div>
     </section>
 
@@ -608,24 +576,42 @@ td.fee.no { color: var(--muted); }
   const DEF = "welcome";
   const OLD = { "how-it-works": "purpose", mission: "purpose", vision: "purpose", promise: "purpose",
     // The Loop and Coaching Design moved to the Knowledge Base's Learning Design tab (Goldy, 2026-12-21)
-    model: "resources", "coaching-design": "resources", "learning-design": "resources", "extreme-learning": "resources", "open-source": "resources",
+    model: "resources", "coaching-design": "resources", "learning-design": "resources", "extreme-learning": "resources", "open-source": "purpose",
     features: DEF, "whats-here": DEF, oracles: DEF, briefs: DEF, "peer-reviews": DEF, conferences: DEF, "nhl-dataviz": DEF,
     // The Knowledge Base (was Sources, then Toolkits > Resources) is back on About under Ethics & Standards (Goldy, 2026-12-11); its id stays "resources"
     "knowledge-base": "resources", sources: "resources",
     // The GRP Primer book was retired for Welcome to the GRP (Goldy, 2026-12-16)
     primer: DEF };
   box.classList.add("js");
+  /* About panels: each strip is a tab; the open one widens and its text shows below. Arrow keys move along the strip. */
+  function openTab(b, focus) {
+    const all = [...b.parentElement.children];
+    all.forEach((x) => { const on = x === b; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+    if (focus) b.focus({ preventScroll: true });
+    const st = b.parentElement;   // on a phone the long strip scrolls sideways: keep the open panel in view
+    if (st.scrollWidth > st.clientWidth) setTimeout(() => { st.scrollLeft = b.offsetLeft - st.offsetLeft - 70; }, 460);
+  }
+  box.querySelectorAll(".st:not(.kb-st)").forEach((st) => {   // sources-view.js runs the Knowledge Base strips
+    st.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) openTab(b); });
+    st.addEventListener("keydown", (e) => { const all = [...st.children], i = all.indexOf(document.activeElement);
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (i < 0 || n == null) return;
+      e.preventDefault(); openTab(all[(n + all.length) % all.length], true); });
+  });
   function show(id, push) {
-    const part = OLD[id] && document.getElementById(id);
+    const el = !ids.includes(id) && id && document.getElementById(id === "mission" ? "mp-mission" : id);
+    const part = el && box.contains(el) ? el : null;   // old names, and parts such as #std-2-3 or #mp-coaches
+    const tab = part && part.closest(".pnl"); if (tab) openTab(document.getElementById(tab.getAttribute("aria-labelledby")));
     const pn = part && part.closest(".src-panel");   // a part inside a Knowledge Base tab opens that tab
     if (pn) { try { localStorage.setItem("grj:sources-tab", pn.getAttribute("aria-labelledby")); } catch (e) {}
       const tb = document.getElementById(pn.getAttribute("aria-labelledby")); if (pn.hidden && tb) tb.click(); }
-    id = OLD[id] || id; if (!ids.includes(id)) id = DEF;
+    id = OLD[id] || (part && !ids.includes(id) ? part.closest(".sec").id : id); if (!ids.includes(id)) id = DEF;
     box.querySelectorAll(":scope > .sec").forEach((s) => s.classList.toggle("on", s.id === id));
     btns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.v === id)));
     try { localStorage.setItem("grj:about", id); } catch (e) {}
     if (push) history.replaceState(null, "", "#" + id);
-    if (part && !push) requestAnimationFrame(() => part.scrollIntoView({ block: "start" }));
+    const at = part && part.matches(".pnl") ? part.parentElement.querySelector(".st") : part;   // a panel lands on its photos
+    if (at && !push) requestAnimationFrame(() => at.scrollIntoView({ block: "start" }));
   }
   list.addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (!b) return; show(b.dataset.v, true);
     if (matchMedia("(max-width: 880px)").matches) box.scrollIntoView({ block: "start" }); });
@@ -655,8 +641,10 @@ td.fee.no { color: var(--muted); }
     });
     if (!vers.length) throw 0;
     { const pv = document.getElementById("pn-ver"); if (pv) pv.textContent = vers[0].v; }
-    list.innerHTML = vers.map((x) => `<li><div class="ver"><b>${esc(x.v)}</b>${x.d ? `<time>${esc(x.d)}</time>` : ""}</div>` +
-      (x.sum ? `<p class="sum">${inline(x.sum)}</p>` : "") + (x.items.length ? `<ul>${x.items.map((i) => `<li>${inline(i)}</li>`).join("")}</ul>` : "") + `</li>`).join("");
+    const row = (x) => `<li><h3><span>${esc(x.v)}${x.d ? `<time>${esc(x.d)}</time>` : ""}</span></h3><div>` +
+      (x.sum ? `<p class="sum">${inline(x.sum)}</p>` : "") + (x.items.length ? `<ul>${x.items.map((i) => `<li>${inline(i)}</li>`).join("")}</ul>` : "") + `</div></li>`;
+    list.innerHTML = vers.slice(0, 5).map(row).join("");
+    if (vers.length > 5) list.insertAdjacentHTML("afterend", `<details class="more" id="pn-more"><summary>Older updates</summary><ol class="pn ab-rows">${vers.slice(5).map(row).join("")}</ol></details>`);
   }).catch(() => { list.innerHTML = `<li class="pn-empty">The patch notes could not load. Read them on <a href="https://github.com/Goaltending-Journal/goaltendingjournal/blob/main/patch-notes.md" target="_blank" rel="noopener">GitHub</a>.</li>`; });
 })();
 </script>
@@ -690,6 +678,5 @@ td.fee.no { color: var(--muted); }
 <script src="journals-picks.js"></script>
 <script src="sources-data.js"></script>
 <script src="sources-view.js" defer></script>
-<script src="kb-spot.js" defer></script>
 </body>
 </html>

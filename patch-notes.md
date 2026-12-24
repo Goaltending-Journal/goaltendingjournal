@@ -11,6 +11,13 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.49.6 · 24 December 2026
+- **New look for About.** Mission & Purpose, Ethics & Standards, Knowledge Base and Donate open as slanted photo panels: pick one and it widens, with its content below.
+- Mission & Purpose has new text for coaches, researchers and everyone.
+- Open Source on GitHub moved from the Knowledge Base to Mission & Purpose.
+- The Knowledge Base uses the same clean font as the rest of About, and its intro is clearer about what the GRP shares.
+- Links to a single standard now open the right part of Ethics & Standards.
+
 ## v0.49.5 · 24 December 2026
 - **Start Here is a launcher.** Bigger titles, and each description now appears when you roll over it.
 - New order: Research 101, Fields of Study and Monthly Briefs under Learn; Research Oracles and Research Map under Explore; Study Breakdowns and Practice Design under Apply.
