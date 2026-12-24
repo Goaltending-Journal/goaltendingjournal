@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.49.4 · 24 December 2026
+- The first Study Breakdown is now titled "Foundational Study: Origins of the Quiet Eye in Goaltending". It opens with where the idea began, in a 1996 study of basketball free throws, and how it came to the ice.
+
 ## v0.49.3 · 24 December 2026
 - **Study Breakdowns.** Peer Reviews in Toolkits are now called Study Breakdowns: single studies made simple for coaches. "Briefs" now only means the monthly report.
 - The glove positioning breakdown is gone. The study itself is still in the Oracles.
