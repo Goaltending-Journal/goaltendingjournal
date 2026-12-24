@@ -294,7 +294,7 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-aff dd{margin:0;font:500 13px/1.2 var(--f-body);color:#fff}
 .tm-head .tm-aff dd small{display:block;margin:4px 0 0;font:400 11.5px/1.35 var(--f-body);letter-spacing:0;text-transform:none;color:color-mix(in srgb,#fff 70%,transparent)}
 .tm-tl{padding:10px 28px 26px}
-.tm-yrs,.tm-tl li{display:grid;grid-template-columns:176px minmax(0,1.2fr) minmax(0,1fr);column-gap:36px;align-items:center}
+.tm-yrs,.tm-tl li{display:grid;grid-template-columns:232px minmax(0,1.2fr) minmax(0,1fr);column-gap:32px;align-items:center}
 .tm-yrs{position:sticky;top:0;padding:12px 0 8px;white-space:nowrap;border-bottom:1px solid var(--line);font:10px/1 var(--f-data);color:var(--mute);letter-spacing:.06em}
 .tm-ys{display:grid;grid-template-columns:repeat(var(--ny),minmax(0,1fr))}
 .tm-ys span{border-left:1px solid var(--line);padding-left:4px;letter-spacing:0}
@@ -325,7 +325,18 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-nm b,.tm-nm button{display:block;font:600 14px/1.2 var(--f-body);color:var(--chalk);text-align:left}
 .tm-nm button{padding:0;border:0;background:none;cursor:pointer}
 .tm-nm button:hover{color:var(--crease)}
-.tm-nm small{display:block;font-size:11.5px;line-height:1.3;color:var(--mute)}
+.tm-tl li .tm-nm{display:flex;align-items:center;gap:12px;padding-right:0}
+.tm-tl li:has(.tm-jy){padding:9px 0}
+.tm-tl li.slim{padding:7px 0}
+/* the goalie's sweater, drawn in the club's colours */
+.tm-jy{flex:none;width:55px;height:42px;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.tm-jy .ol{fill:none;stroke:color-mix(in srgb,#fff 34%,transparent);stroke-width:.9;stroke-linejoin:round}
+.tm-jy text{font:700 19px/1 var(--f-display);letter-spacing:-.03em;paint-order:stroke;stroke-width:2px;stroke-linejoin:round}
+.tm-tl li:hover .tm-jy{transform:translateY(-2px) rotate(-4deg) scale(1.08)}
+/* prospects: names only, Europe beside College / Juniors */
+.tm-pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 36px;margin-top:20px;border-top:1px solid var(--line)}
+.tm-pr h4{padding:20px 0 12px}
+.tm-pr p{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0}
 .tm-track{position:relative;height:24px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100% / var(--ny)))}
 .tm-seg{position:absolute;left:0;top:5px;height:14px;width:var(--w);border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,transparent),var(--c));box-shadow:0 0 10px color-mix(in srgb,var(--c) 40%,transparent);transform-origin:left;animation:tm-grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 60ms)}
 .tm-seg span{position:absolute;left:calc(100% + 14px);top:0;white-space:nowrap;font:500 11px/14px var(--f-data);color:var(--gold);max-width:calc(var(--r) * 100% - 14px);overflow:hidden;text-overflow:ellipsis}
@@ -352,10 +363,10 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-ufa li b{font-weight:600;color:var(--chalk)}
 .tm-ufa li span{font-size:12px;color:var(--mute);text-align:right}
 .tm-ufa li button{all:unset;cursor:pointer;font:600 11px var(--f-data);color:var(--fog)}.tm-ufa li button:hover{color:var(--gold)}
-@media (prefers-reduced-motion:reduce){.tm-seg{animation:none}.tm-head::after,.tm-adv .me .pulse{display:none}}
-@media (max-width:1100px){.tm-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.tm-yrs,.tm-tl li{grid-template-columns:150px minmax(0,1.12fr) minmax(0,1fr);column-gap:20px}.tm-seg em{display:none}.tm-adv-g{grid-template-columns:minmax(0,1fr)}.tm-adv-g section+section{border-left:0;border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){.tm-seg{animation:none}.tm-jy{transition:none}.tm-head::after,.tm-adv .me .pulse{display:none}}
+@media (max-width:1100px){.tm-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.tm-yrs,.tm-tl li{grid-template-columns:194px minmax(0,1.12fr) minmax(0,1fr);column-gap:20px}.tm-seg em{display:none}.tm-adv-g{grid-template-columns:minmax(0,1fr)}.tm-adv-g section+section{border-left:0;border-top:1px solid var(--line)}}
 @media (max-width:620px){.tm-ys span:nth-child(even){visibility:hidden}.tm-dh,.tm-adv-g section{padding-left:14px;padding-right:14px}.tm-sv strong{font-size:32px}.tm-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.tm-head,.tm-tl,.tm-ufa{padding-left:14px;padding-right:14px}.tm-crew{flex-direction:column}.tm-crew section{flex:none;padding:10px 14px}.tm-crew section+section{border-left:0;border-top:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
-  .tm-yrs,.tm-tl li{grid-template-columns:118px minmax(0,1fr);gap:8px 0}.tm-mo,.tm-tl .tm-el{grid-column:1/-1;order:3}.tm-tl .tm-el.off{display:none}.tm-ctl{grid-column:1/-1}.tm-ys{grid-column:2}.tm-seg span{font-size:10px}.tm-nm b,.tm-nm button{font-size:13px}.tm-ufa{grid-template-columns:1fr}}
+  .tm-yrs,.tm-tl li{grid-template-columns:142px minmax(0,1fr);gap:8px 0}.tm-tl li.slim .tm-el{display:none}.tm-tl li .tm-nm{gap:8px}.tm-jy{width:44px;height:34px}.tm-pr{grid-template-columns:minmax(0,1fr)}.tm-mo,.tm-tl .tm-el{grid-column:1/-1;order:3}.tm-tl .tm-el.off{display:none}.tm-ctl{grid-column:1/-1}.tm-ys{grid-column:2}.tm-seg span{font-size:10px}.tm-nm b,.tm-nm button{font-size:13px}.tm-ufa{grid-template-columns:1fr}}
 
 
 /* leaderboard: one big cumulative chart with a ranked legend beside it, and a range stepper (Vercel AI Gateway leaderboard pattern).

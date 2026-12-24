@@ -1,6 +1,6 @@
 /* Team Dossiers (Depth Charts until 2026-12-22) on goalies.html. Layout "B Contract Timeline" (Goldy, 2026-12-22). The 32 clubs sit in one strip in alphabetical
    order as slanted tiles in their team colours (abbreviations, never logos), plus a gold UFA Watch tile. Clicking a club opens one
-   frame: its name, division and AHL and ECHL affiliates, then a row per goalie grouped NHL, AHL / ECHL, Europe and College / Juniors
+   frame: its name, division and AHL and ECHL affiliates, then a row per goalie grouped NHL (with a numbered sweater) and AHL / ECHL, and just the names of the prospects in Europe and College / Juniors
    (North America only; European juniors count as Europe); every name opens the goalie sidebar (goalie-drawer.js). Between name and contract sits the
    Elevator: this season's games, on one line per league the goalie has played in. Each contract is drawn across the seasons to the one it ends in, cap hit and agent at
    its end. Under the club's name: a slim plate with its goaltending staff and EBUG. Below the frame: its 5v5 Team Defense from Natural Stat Trick, with the
@@ -11,8 +11,9 @@
   const T = window.NHL_TEAMS;
   const grid = $("#tmGrid"), stage = $("#tmStage"), adv = $("#tmAdv");
   if (!T || !grid || !stage) return;
-  let TEAMS;
-  try { TEAMS = (await (await fetch("team-colours.json")).json()).teams; } catch { return; }
+  let TEAMS, NUMS = {};
+  const read = async (f) => (await fetch(f)).json();
+  try { [{ teams: TEAMS }, { numbers: NUMS }] = await Promise.all([read("team-colours.json"), read("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} }))]); } catch { return; }
   const SEASON = "2026-27", Y0 = +SEASON.slice(0, 4), NY = 8;
   const divOf = {}; T.divisions.forEach((d) => d.teams.forEach((c) => (divOf[c] = d)));
   const CLUBS = Object.keys(divOf).sort();
@@ -120,6 +121,7 @@
     const step = (now) => { t = Math.min(SPAN, t + Math.min(.1, Math.max(0, now - last) / 1000) * SPAN / secs); last = now; setDay(t); if (t < SPAN) raf = requestAnimationFrame(step); else stop(); };
     raf = requestAnimationFrame(step);
   }
+  const dated = (g) => season(g.id || mvName.get(`${cur}|${g.n}`), 0).dated.length > 0;
   const months = () => { const out = []; for (let d = new Date(S0); +d <= S1; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) { const x = (+d - S0) / DAY / SPAN * 100; if (x < 94) out.push(`<span style="left:${x.toFixed(2)}%">${d.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" })}</span>`); } return out.join(""); };
 
   // Nation for the sidebar's flag (off the rows since Goldy, 2026-12-24): the sheet first, then goalies-data.js, then the daily job's bios
@@ -130,6 +132,19 @@
     return { id: g.id || id, name: r.name, club: c, born: [r.born, g.born, b[0]].find((x) => /^\d{4}-\d\d-\d\d$/.test(x || "")) || "", nat: r.nat || g.nat || b[1] || "", catches: r.catches || g.catches || "", draft: r.draft || g.draft || "" };
   }
   let people = [];
+
+  // A small goalie-cut sweater from the back, in the club's colours with the goalie's number (Goldy, 2026-12-24). Our own drawing: no crest, no logo, no name.
+  // The number is the NHL feed's (the daily job's bios), or data/depth/goalie-numbers.json until the job has read it.
+  const lum = (h) => { const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  // Goalie cut: broad dropped shoulders, wide sleeves and cuffs, and a body that flares to the hem over the chest protector
+  const BODY = "M22.5 4.5Q30 8.5 37.5 4.5L48.5 7.5Q51 8.5 52.3 11L59 25.5 47.8 31.5 45 26.5 48 42Q30 45.8 12 42L15 26.5 12.2 31.5 1 25.5 7.7 11Q9 8.5 11.5 7.5Z", BANDS = "M1.6 20.9 14.4 27.5M58.4 20.9 45.6 27.5M10 36.2Q30 39.8 50 36.2";
+  function sweater(c, id) {
+    const k = TEAMS[c], n = (((MV && MV.bios) || {})[id] || [])[2] || NUMS[id] || "", light = lum(k.primary) > .3, ink = light ? k.secondary : "#fff", trim = k.secondary, u = `tmJ${uid++}`;
+    return `<svg class="tm-jy" viewBox="0 0 60 46" role="img" aria-label="${n ? `Number ${n}` : "Sweater"}"><defs><clipPath id="${u}"><path d="${BODY}"/></clipPath><linearGradient id="${u}g" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".3" stop-color="#fff" stop-opacity=".1"/><stop offset=".62" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient></defs>
+      <g clip-path="url(#${u})"><path d="${BODY}" fill="${k.primary}"/><path d="${BANDS}" fill="none" stroke="#fff" stroke-width="5.4"/><path d="${BANDS}" fill="none" stroke="${trim.toUpperCase() === "#FFFFFF" ? k.primary : trim}" stroke-width="2.6"/><path d="${BODY}" fill="url(#${u}g)"/></g>
+      <path class="ol" d="${BODY}"/><path d="M22.5 4.5Q30 8.5 37.5 4.5" fill="none" stroke="${trim.toUpperCase() === "#000000" ? "#fff" : trim}" stroke-width="1.8" stroke-linecap="round"/>
+      ${n ? `<text x="30" y="30" text-anchor="middle" fill="${ink}" stroke="${light || lum(trim) > .25 ? "none" : trim}">${n}</text>` : ""}</svg>`;
+  }
 
   let cur = null;
   function select(c) {
@@ -153,10 +168,10 @@
       "Europe": rest.filter((r) => r.level === "Prospects" && at(r) !== 4).map((r) => row_(r)),
       "College / Juniors": rest.filter((r) => r.level === "Prospects" && at(r) === 4).map((r) => row_(r)),
     };
-    const aff = affiliates(c);
+    const aff = affiliates(c), pros = LV.slice(2).filter(([L]) => G[L].length);   // prospects are names only: no dated games or deals to draw (Goldy, 2026-12-24)
     let i = 0; runs = [];
     // The contract side runs to 2030-31, or as far as the club's longest deal
-    const far = Object.values(G).flat().reduce((m, g) => { const x = (T.deals || {})[g.n] || {}; return Math.max(m, seasons(x.ends), seasons((x.next || {}).ends)); }, 5);
+    const far = [...G.NHL, ...G["AHL / ECHL"]].reduce((m, g) => { const x = (T.deals || {})[g.n] || {}; return Math.max(m, seasons(x.ends), seasons((x.next || {}).ends)); }, 5);
     const row = (g, col) => {
       // A signed extension (deal.next) carries the bar on to its own end, with a notch where the current deal stops
       const dl = (T.deals || {})[g.n] || {}, y1 = seasons(dl.ends), nx = dl.next && seasons(dl.next.ends) > y1 ? dl.next : null, y = nx ? seasons(nx.ends) : y1;
@@ -166,14 +181,15 @@
       const tip = `${dl.cap ? money(dl.cap) + " " : ""}to ${dl.ends || nx && nx.starts}${nx ? `, then ${nx.cap ? money(nx.cap) + " " : ""}to ${nx.ends}` : ""}`;
       const bar = y ? `<i class="tm-seg${y / far >= .5 ? " in" : ""}" style="--w:${(y / far * 100).toFixed(2)}%;--r:${(far / y - 1).toFixed(3)};--c:${col};--i:${i++}" title="${esc(tip)}">${nx && y1 ? `<u style="left:${(y1 / y * 100).toFixed(2)}%"></u>` : ""}<span>${cost || esc((nx || dl).ends)}${rep ? `<em> · ${esc(rep)}</em>` : ""}</span></i>`
         : `<span class="tm-nodeal">${dl.cap ? `<b>${money(dl.cap)}</b>` : "No deal listed"}</span>`;
-      return `<li><div class="tm-nm">${name}</div>${elevator(g)}<div class="tm-track">${bar}</div></li>`;
+      return `<li${g.gp == null && !dated(g) ? ` class="slim"` : ""}><div class="tm-nm">${g.gp == null ? "" : sweater(c, g.who.id)}${name}</div>${elevator(g)}<div class="tm-track">${bar}</div></li>`;
     };
     stage.style.cssText = `--p:${k.primary};--s:${k.secondary};--a:${k.accent};--ny:${far}`;
     stage.innerHTML = `<div class="tm-head"><div><small>${esc(d.name)}</small><h3>${esc(k.name || c)}</h3></div>
         <dl class="tm-aff">${["AHL", "ECHL"].filter((L) => aff[L]).map((L) => `<div><dt>${L}</dt><dd>${esc(aff[L])}${((T.affiliateCoaches || {})[c]?.[L] || []).map((p) => `<small>${esc(p.name)}, ${esc(tidy(p.title))}</small>`).join("")}</dd></div>`).join("")}</dl></div>
       ${crewPlate(c, rest.filter((r) => r.level === "EBUG"))}
       <div class="tm-tl"><div class="tm-yrs"><div class="tm-ctl" aria-live="off"><button type="button" id="tmPlay">Play</button><input type="range" id="tmDay" min="0" max="${SPAN}" step="1" value="${SPAN}" aria-label="Date"><span id="tmDate" aria-hidden="true"></span></div><div class="tm-mo" aria-hidden="true"><div>${months()}</div></div><div class="tm-ys" aria-hidden="true">${Array.from({ length: far }, (_, j) => `<span>${String(Y0 + j).slice(2)}-${String(Y0 + j + 1).slice(2)}</span>`).join("")}</div></div>
-        ${LV.map(([L, col]) => G[L].length ? `<h4><i style="--c:${col}"></i>${L}</h4><ul>${G[L].map((g) => row(g, col)).join("")}</ul>` : "").join("")}</div>`;
+        ${LV.slice(0, 2).map(([L, col]) => G[L].length ? `<h4><i style="--c:${col}"></i>${L}</h4><ul>${G[L].map((g) => row(g, col)).join("")}</ul>` : "").join("")}
+        ${pros.length ? `<div class="tm-pr">${pros.map(([L, col]) => `<section><h4><i style="--c:${col}"></i>${L}</h4><p class="tm-nm">${G[L].map((g) => `<button type="button" data-w="${g.w}">${esc(g.n)}</button>`).join("")}</p></section>`).join("")}</div>` : ""}</div>`;
   }
 
   // UFA Watch: affiliate goalies with no NHL contract or prospect rights (Goldy's list); the club tag opens that club
@@ -193,7 +209,7 @@
     const l = [...((T.staff || {})[c] || [])].sort((a, b) => top(a) - top(b));
     if (!l.length && !ebug.length) return "";
     return `<div class="tm-crew">${(l.length ? `<section><h4><i style="--c:var(--gold)"></i>Team Goaltending Staff</h4><ul>${l.map((p) => `<li><b>${esc(p.name)}</b><span>${esc(tidy(p.title))}${p.level && p.level !== "Org" && !p.title.includes(p.level) ? ` · ${esc(p.level)}` : ""}</span></li>`).join("")}</ul></section>` : "")
-      + (ebug.length ? `<section><h4><i style="--c:var(--t-inj)"></i>EBUG</h4><ul>${ebug.map((r) => `<li><b>${esc(r.name)}</b><span>Emergency backup</span></li>`).join("")}</ul></section>` : "")}</div>`;
+      + (ebug.length ? `<section><h4><i style="--c:var(--t-inj)"></i>EBUG</h4><ul>${ebug.map((r) => `<li><b>${esc(r.name)}</b></li>`).join("")}</ul></section>` : "")}</div>`;
   }
 
   // Team Defense under the stage (Natural Stat Trick, 5v5, per 60 minutes); lower is better on every measure. One frame in the club's
