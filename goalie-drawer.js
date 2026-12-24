@@ -107,16 +107,21 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
     s.onload = () => { if (!box.hidden && G && (G.gi < 0 || tab === "career")) { const y = box.scrollTop; body(); box.scrollTop = y; } };
     document.head.append(s);
   }
-  const EU = /^(SHL|Sweden.*|Elitserien|Allsvenskan|HockeyAllsvenskan|HockeyEttan|Division 1|Swe.*|J1[68].*|J20.*|U1[68].*|U20.*|SuperElit|Liiga|SM-?liiga|Mestis|Suomi.*|Fin.*|Jr\. A.*|KHL|VHL|MHL|Rus.*|Czech.*|Extraliga|Slovak.*|DEL2?|Ger.*|DNL|NLA|NLB|NL|SL|Swiss.*|Austria|ICEHL|EBEL|AlpsHL|Alps.*|Denmark|Norway|Latvia|Belarus|EIHL|Ligue Magnus|Italy)$/i;
-  const NA = /^(OHL|WHL|QMJHL|NCAA|USHL|NAHL|BCHL|AJHL|SJHL|MJHL|OJHL|CCHL|GOJHL|NTDP|USNTDP|USHS.*|High.*|CEGEP|QMAAA)$/, PATHS = [["--t-dev", "NHL"], ["--t-vis", "AHL"], ["--t-bio", "ECHL"], ["--t-psy", "Europe"], ["--t-phy", "College / Juniors"], ["--mute", "Other"]];
-  function path(g, tok) {
+  // League names as the feed writes them, checked against every league in the first live file (2026-12-24). North America is tested first;
+  // anything that matches neither is grey ("Other").
+  const NA = /^(OHL|WHL|QMJHL|NCAA|USports|H-East|WCHA|CHA|NCHC|ECAC|Big Ten|USHL|NAHL.*|NCDC|USPHL.*|EHLP?|BCHL|AJHL|SJHL|MJHL|OP?JHL|CCHL2?|GOJHL|NOJHL|EOJHL|MJAHL|[KVP]IJHL|LJHL|TBJBHL|NEAJBHL|EmJHL|EJEPL.*|M-Cup|(US)?NTDP|USDP|USHS.*|High.*|CEGEP|QM.*|QB?AAA.*|QCHL|MU18HL|MMHL|S?AMHL|SMHL|SMAAAHL|UMHSEHL|MHSL.*|MDHL|GNML|GTHL|CAHS|PHC|[MP]PHL.*|HPHL.*|NAPHL.*|AYHL.*|T1E.*|BEAST.*|THF.*|CSSHL.*|AEHL.*|BCEHL.*|BCMML|WAAA.*|HEO.*|ETA.*|ALLIANCE.*|NSU.*|NBPEI.*|RSEQ.*|LHPS.*|SCTA.*|Minor-.*|ON-Jr.*|1\dU .*|U1\d AAA?)$/;
+  const EU = /^(SHL|Sweden.*|Elitserien|Allsvenskan|HockeyAllsvenskan|HockeyEttan|Division \d|Swe.*|J1[68].*|J20.*|U1[5-8].*|U2[01].*|SuperElit|Liiga|SM-?liiga|Mestis|Suomi.*|Fin.*|Jr\. [ABC].*|KHL|VHL|MHL|NMHL|RHL|Rus.*|Kazakhstan.*|Cz.*|Extraliga|Slovak.*|DHL Cup|DEL2?|Ger.*|DNL.*|NLA|NLB|NL|SL|MyHL|Elite Jr.*|Swiss.*|Austria|ICEHL|EBEL|AlpsHL|Alps.*|Den.*|Norway|Latvia.*|Belarus.*|EIHL|Ligue Magnus|Italy)$/i;
+  const FLAGGED = /^(WC\b|WJ|WHC|OG|Hlinka)/, YOUTH = /\b(U-?(9|1[0-5])|(9|1[0-5])[UO]|M1[0-5]|PW|Bantam|Brick)/i;   // national teams the feed files under a league; under-16 hockey
+  const PATHS = [["--t-dev", "NHL"], ["--t-vis", "AHL"], ["--t-bio", "ECHL"], ["--t-psy", "Europe"], ["--t-phy", "College / Juniors"], ["--mute", "Other"]];
+  function path(g, tok, born) {
     const C = window.GOALIE_CAREERS, raw = C && (C.goalies[g.id] || C.goalies[g.name]); if (!raw || !raw.length) return "";
-    const all = raw.map((a) => Object.fromEntries(C.cols.map((k, i) => [k, a[i]]))).filter((r) => r.gp).sort((a, b) => a.season.localeCompare(b.season));
-    // type: "season", "playoffs" or "country" (national team). The chart counts regular seasons only; national teams get a table of their own
+    const all = raw.map((a) => Object.fromEntries(C.cols.map((k, i) => [k, a[i]]))).filter((r) => r.gp && !(born && +r.season.slice(0, 4) < born + 16) && !YOUTH.test(`${r.league} ${r.team}`)).sort((a, b) => a.season.localeCompare(b.season));
+    all.forEach((r) => { if (FLAGGED.test(r.league)) r.type = "country"; if (r.gp === 1 && r.gaa > 15) r.gaa = null; });   // a minute or two of play makes the GAA meaningless
+    // The path starts with the season a goalie turns 16; the feed goes back to age 9. type: "season", "playoffs" or "country" (national team). The chart counts regular seasons only; national teams get a table of their own
     const rows = all.filter((r) => (r.type || "season") === "season"), club = all.filter((r) => r.type !== "country"), nation = all.filter((r) => r.type === "country");
     const lab = (s) => `${s.slice(2, 4)}-${s.slice(6, 8)}`, n = (v, f) => (v == null ? "–" : f(v));
     const table = (list, c) => { const seen = (a, i) => i && a[i - 1].season === a[i].season;
-      return `<div style="overflow-x:auto"><table class="mini gf-path"><thead><tr><th class="l">Season</th><th class="l">Team</th><th>GP</th><th>Record</th><th>SV%</th><th>GAA</th><th>SO</th></tr></thead><tbody>${list.slice().reverse().map((r, i, a) => `<tr><td class="l">${seen(a, i) ? "" : lab(r.season)}</td><td class="l" style="--c:var(${c || tok(r.league)})">${esc(r.team)}<small>${esc(r.league)}${r.type === "playoffs" ? " playoffs" : ""}</small></td><td class="num">${r.gp}</td><td class="num">${r.w == null || r.l == null ? "–" : [r.w, r.l, r.otl].filter((v) => v != null).join("-")}</td><td class="num">${n(r.svp, fmtSv)}</td><td class="num">${n(r.gaa, fmtGaa)}</td><td class="num">${n(r.so, String)}</td></tr>`).join("")}</tbody></table></div>`; };
+      return `<div style="overflow-x:auto"><table class="mini gf-path"><thead><tr><th class="l">Season</th><th class="l">Team</th><th>GP</th><th>Record</th><th>SV%</th><th>GAA</th><th>SO</th></tr></thead><tbody>${list.slice().reverse().map((r, i, a) => `<tr><td class="l">${seen(a, i) ? "" : lab(r.season)}</td><td class="l" style="--c:var(${c || tok(r.league)})">${esc(r.team)}<small>${esc(r.league)}${r.type === "playoffs" ? " playoffs" : ""}</small></td><td class="num">${r.gp}</td><td class="num">${r.w == null || r.l == null ? "–" : [r.w, r.l, r.otl].filter((v) => v != null).join("-")}</td><td class="num">${n(r.svp, fmtSv)}</td><td class="num">${n(r.gaa, fmtGaa)}</td><td class="num">${n(r.so, String)}</td></tr>`).join("")}</tbody></table></div>${list.length > 14 ? `<button type="button" class="gf-more" data-more>Show all ${list.length}</button>` : ""}`; };
     const flagged = nation.length ? sec("National team", table(nation, "--gold")) : "";
     if (!rows.length) return (club.length ? sec("Career path", table(club)) : "") + flagged;
     const years = []; for (let y = +rows[0].season.slice(0, 4); y <= +rows[rows.length - 1].season.slice(0, 4); y++) years.push(`${y}${y + 1}`);
@@ -144,7 +149,7 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
     if (P.length > 1) { const lo = Math.min(...P) - .006, hi = Math.max(...P) + .006, X = (i) => 40 + i * 440 / (P.length - 1), Y = (v) => 26 + (hi - v) / (hi - lo) * 62, k = ss.slice().reverse();
       trend = `<svg class="gf-c" viewBox="0 0 520 112" role="img" aria-label="Save percentage by season"><path class="mine" pathLength="1" d="${P.map((v, i) => `${i ? "L" : "M"}${X(i)} ${Y(v).toFixed(1)}`).join("")}"/>${P.map((v, i) => `<circle class="end" cx="${X(i)}" cy="${Y(v).toFixed(1)}" r="4.5"/><text class="now" x="${X(i)}" y="${(Y(v) - 11).toFixed(1)}" text-anchor="middle">${fmtSv(v)}</text><text x="${X(i)}" y="108" text-anchor="middle">${k[i]}</text>`).join("")}</svg>`; }
     const table = ss.length ? sec("NHL seasons", `${trend}<div style="overflow-x:auto"><table class="mini"><thead><tr><th class="l">Season</th><th class="l">Team</th><th>GP</th><th>W-L-OTL</th><th>SV%</th><th>GAA</th><th>SO</th></tr></thead><tbody>${ss.map((s) => { const d = g.seasons[s]; return `<tr><td class="l">${s}</td><td class="l">${esc(d.team)}</td><td class="num">${d.gp}</td><td class="num">${d.w}-${d.l}-${d.otl}</td><td class="num">${fmtSv(d.svp)}</td><td class="num">${fmtGaa(d.gaa)}</td><td class="num">${d.so}</td></tr>`; }).join("")}</tbody></table></div>`) : "";
-    return (facts.length ? sec("Bio", `<dl class="gf-bio">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`) : "") + deal + stops + (path(g, tok) || table);
+    return (facts.length ? sec("Bio", `<dl class="gf-bio">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`) : "") + deal + stops + (path(g, tok, +String(born || 0).slice(0, 4)) || table);
   }
 
   /* ---- The sidebar ---- */
@@ -179,6 +184,7 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
   box.addEventListener("click", (e) => {
     if (e.target.closest("#drClose")) return close();
     const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; body(); return; }
+    const more = e.target.closest("[data-more]"); if (more) { more.previousElementSibling.querySelector("table").classList.add("all"); more.previousElementSibling.setAttribute("tabindex", "-1"); more.previousElementSibling.focus({ preventScroll: true }); more.remove(); return; }
     const v = e.target.closest("[data-view]"); if (v) { view = v.dataset.view; const y = box.scrollTop; body(); box.scrollTop = y; box.querySelector(`[data-view="${view}"]`).focus({ preventScroll: true }); return; }
     const o = e.target.closest("circle[data-id]"); if (o) openGoalie(+o.dataset.id);
   });

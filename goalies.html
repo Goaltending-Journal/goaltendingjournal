@@ -535,6 +535,9 @@ tbody tr:last-child td{border-bottom:0}
 .gf-c .now{font-weight:600;font-size:12px;fill:var(--chalk)}
 .gf-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 14px!important;font:11px var(--f-data);color:var(--fog)}
 .gf-key span::before,.gf-path td small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:var(--c);box-shadow:0 0 8px var(--c)}
+.gf-path:not(.all) tbody tr:nth-child(n+15){display:none}
+.gf-more{margin-top:12px;padding:3px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fog);font:600 12px/1.2 var(--f-body);cursor:pointer}
+.gf-more:hover{color:var(--chalk);border-color:var(--gold)}
 .gf-path td{vertical-align:top}.gf-path td:first-child{white-space:nowrap}.gf-path td small{display:block;margin-top:3px;font-size:11px;color:var(--mute)}
 .gf-rest{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .gf-rest div{padding-top:12px;border-top:2px solid var(--c)}
@@ -575,7 +578,7 @@ tbody tr:last-child td{border-bottom:0}
 .gf-b p b{color:var(--chalk);font-weight:600}
 .gf-b .gf-src{padding-top:6px;font-size:12px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.drawer,.gf-c .gm,.gf-c .mine{animation:none}}
-@media (max-width:520px){.gf-h,.gf-b{padding-left:18px;padding-right:18px}.gf-tabs{padding:0 18px}.gf-rank{gap:20px 18px}.gf-rank strong{font-size:26px}.gf-n{gap:14px 22px}.gf-n dd{font-size:21px}.gf-rest{gap:8px}.gf-rest b{font-size:19px}.gf-c text{font-size:13px}.gf-c .now{font-size:15px}.gf-path th,.gf-path td{padding:7px 4px}.gf-path th{letter-spacing:.04em}.gf-path th:nth-child(4),.gf-path td:nth-child(4){display:none}.gf-div li,.gf-dots li,.gf-stops li{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:10px}.gf-b li small{display:block;margin-left:0}}
+@media (max-width:520px){.gf-h,.gf-b{padding-left:18px;padding-right:18px}.gf-tabs{padding:0 18px}.gf-rank{gap:20px 18px}.gf-rank strong{font-size:26px}.gf-n{gap:14px 22px}.gf-n dd{font-size:21px}.gf-rest{gap:8px}.gf-rest b{font-size:19px}.gf-c text{font-size:13px}.gf-c .now{font-size:15px}.gf-path th,.gf-path td{padding:7px 4px}.gf-path th{letter-spacing:.04em}.gf-path th:nth-child(4),.gf-path td:nth-child(4){display:none}.gf-path td:nth-child(2){white-space:normal;overflow-wrap:anywhere;min-width:96px}.gf-div li,.gf-dots li,.gf-stops li{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:10px}.gf-b li small{display:block;margin-left:0}}
 
 /* heat map cards: controls on top, the rink and its table side by side */
 .zone-card{margin-top:14px;background:var(--boards);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:18px}
