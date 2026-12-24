@@ -110,17 +110,22 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
   const EU = /^(SHL|Sweden.*|Elitserien|Allsvenskan|HockeyAllsvenskan|HockeyEttan|Division 1|Swe.*|J1[68].*|J20.*|U1[68].*|U20.*|SuperElit|Liiga|SM-?liiga|Mestis|Suomi.*|Fin.*|Jr\. A.*|KHL|VHL|MHL|Rus.*|Czech.*|Extraliga|Slovak.*|DEL2?|Ger.*|DNL|NLA|NLB|NL|SL|Swiss.*|Austria|ICEHL|EBEL|AlpsHL|Alps.*|Denmark|Norway|Latvia|Belarus|EIHL|Ligue Magnus|Italy)$/i;
   const NA = /^(OHL|WHL|QMJHL|NCAA|USHL|NAHL|BCHL|AJHL|SJHL|MJHL|OJHL|CCHL|GOJHL|NTDP|USNTDP|USHS.*|High.*|CEGEP|QMAAA)$/, PATHS = [["--t-dev", "NHL"], ["--t-vis", "AHL"], ["--t-bio", "ECHL"], ["--t-psy", "Europe"], ["--t-phy", "College / Juniors"], ["--mute", "Other"]];
   function path(g, tok) {
-    const C = window.GOALIE_CAREERS, raw = C && C.goalies[g.id]; if (!raw || !raw.length) return "";
-    const rows = raw.map((a) => Object.fromEntries(C.cols.map((k, i) => [k, a[i]]))).filter((r) => r.gp).sort((a, b) => a.season.localeCompare(b.season));
-    if (!rows.length) return "";
-    const lab = (s) => `${s.slice(2, 4)}-${s.slice(6, 8)}`, years = []; for (let y = +rows[0].season.slice(0, 4); y <= +rows[rows.length - 1].season.slice(0, 4); y++) years.push(`${y}${y + 1}`);
+    const C = window.GOALIE_CAREERS, raw = C && (C.goalies[g.id] || C.goalies[g.name]); if (!raw || !raw.length) return "";
+    const all = raw.map((a) => Object.fromEntries(C.cols.map((k, i) => [k, a[i]]))).filter((r) => r.gp).sort((a, b) => a.season.localeCompare(b.season));
+    // type: "season", "playoffs" or "country" (national team). The chart counts regular seasons only; national teams get a table of their own
+    const rows = all.filter((r) => (r.type || "season") === "season"), club = all.filter((r) => r.type !== "country"), nation = all.filter((r) => r.type === "country");
+    const lab = (s) => `${s.slice(2, 4)}-${s.slice(6, 8)}`, n = (v, f) => (v == null ? "–" : f(v));
+    const table = (list, c) => { const seen = (a, i) => i && a[i - 1].season === a[i].season;
+      return `<div style="overflow-x:auto"><table class="mini gf-path"><thead><tr><th class="l">Season</th><th class="l">Team</th><th>GP</th><th>Record</th><th>SV%</th><th>GAA</th><th>SO</th></tr></thead><tbody>${list.slice().reverse().map((r, i, a) => `<tr><td class="l">${seen(a, i) ? "" : lab(r.season)}</td><td class="l" style="--c:var(${c || tok(r.league)})">${esc(r.team)}<small>${esc(r.league)}${r.type === "playoffs" ? " playoffs" : ""}</small></td><td class="num">${r.gp}</td><td class="num">${r.w == null || r.l == null ? "–" : [r.w, r.l, r.otl].filter((v) => v != null).join("-")}</td><td class="num">${n(r.svp, fmtSv)}</td><td class="num">${n(r.gaa, fmtGaa)}</td><td class="num">${n(r.so, String)}</td></tr>`).join("")}</tbody></table></div>`; };
+    const flagged = nation.length ? sec("National team", table(nation, "--gold")) : "";
+    if (!rows.length) return (club.length ? sec("Career path", table(club)) : "") + flagged;
+    const years = []; for (let y = +rows[0].season.slice(0, 4); y <= +rows[rows.length - 1].season.slice(0, 4); y++) years.push(`${y}${y + 1}`);
     const by = years.map((y) => rows.filter((r) => r.season === y)), top = Math.max(...by.map((l) => sum(l, (r) => r.gp))), step = 484 / years.length, w = Math.min(30, step * .62), every = Math.ceil(years.length / 11);
     const bars = by.map((l, i) => { const x = 18 + step * (i + .5); let y = 112;
       return l.slice().sort((a, b) => PATHS.findIndex((p) => p[0] === tok(b.league)) - PATHS.findIndex((p) => p[0] === tok(a.league))).map((r) => { const h = Math.max(3, r.gp / top * 88); y -= h; return `<rect x="${(x - w / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(2, h - 2).toFixed(1)}" rx="2" style="fill:var(${tok(r.league)})" data-tip="${esc(`<b>${esc(r.team)}</b>${esc(r.league)} · ${lab(r.season)} · ${r.gp} GP`)}"/>`; }).join("")
         + (l.length ? `<text class="now" x="${x.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle">${sum(l, (r) => r.gp)}</text>` : "") + ((years.length - 1 - i) % every ? "" : `<text x="${x.toFixed(1)}" y="130" text-anchor="middle">${lab(years[i])}</text>`); }).join("");
-    const used = PATHS.filter((p) => rows.some((r) => tok(r.league) === p[0])), n = (v, f) => (v == null ? "–" : f(v));
-    return sec("Career path", `<svg class="gf-c" viewBox="0 0 520 136" role="img" aria-label="Games played each season, by league">${bars}</svg><p class="gf-key">${used.map(([t, l]) => `<span style="--c:var(${t})">${l}</span>`).join("")}</p>
-      <div style="overflow-x:auto"><table class="mini gf-path"><thead><tr><th class="l">Season</th><th class="l">Team</th><th>GP</th><th>Record</th><th>SV%</th><th>GAA</th><th>SO</th></tr></thead><tbody>${rows.slice().reverse().map((r, i, a) => `<tr><td class="l">${i && a[i - 1].season === r.season ? "" : lab(r.season)}</td><td class="l" style="--c:var(${tok(r.league)})">${esc(r.team)}<small>${esc(r.league)}</small></td><td class="num">${r.gp}</td><td class="num">${r.w == null || r.l == null ? "–" : [r.w, r.l, r.otl].filter((v) => v != null).join("-")}</td><td class="num">${n(r.svp, fmtSv)}</td><td class="num">${n(r.gaa, fmtGaa)}</td><td class="num">${n(r.so, String)}</td></tr>`).join("")}</tbody></table></div>`, "games per season");
+    const used = PATHS.filter((p) => rows.some((r) => tok(r.league) === p[0]));
+    return sec("Career path", `<svg class="gf-c" viewBox="0 0 520 136" role="img" aria-label="Games played each season, by league">${bars}</svg><p class="gf-key">${used.map(([t, l]) => `<span style="--c:var(${t})">${l}</span>`).join("")}</p>${table(club)}`, "regular season games") + flagged;
   }
   function career(g) {
     const M = MOV(), m = M && M.goalies[g.id], b = (M && M.bios && M.bios[g.id]) || [], born = g.born || b[0], dl = (CLUB().deals || {})[g.name], Y0 = +NOW.slice(0, 4);
