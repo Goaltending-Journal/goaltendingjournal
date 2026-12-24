@@ -1,7 +1,7 @@
 /* Team Dossiers (Depth Charts until 2026-12-22) on goalies.html. Layout "B Contract Timeline" (Goldy, 2026-12-22). The 32 clubs sit in one strip in alphabetical
    order as slanted tiles in their team colours (abbreviations, never logos), plus a gold UFA Watch tile. Clicking a club opens one
    frame: its name, division and AHL and ECHL affiliates, then a row per goalie grouped NHL, AHL / ECHL, Europe and College / Juniors
-   (North America only; European juniors count as Europe), with nation and age under the name. Between name and contract sits the
+   (North America only; European juniors count as Europe), with the nation's flag under the name; every name opens the goalie sidebar (goalie-drawer.js). Between name and contract sits the
    Elevator: this season's games, on one line per league the goalie has played in. Each contract is drawn across the seasons to the one it ends in, cap hit and agent at
    its end. Under the club's name: a slim plate with its goaltending staff and EBUG. Below the frame: its 5v5 Team Defense from Natural Stat Trick, with the
    club's own scoring heat map (NHL play-by-play) underneath in the same frame.
@@ -40,7 +40,7 @@
 
   // The Elevator (Goldy, 2026-12-22): this season's games on five league lanes, one dot per game. NHL dates come from the shot data
   // (goal-map-data.js). Other leagues come from the daily log (goalie-moves-data.js, which may not exist yet): games before the
-  // log began have no date, so they are hollow dots in their own column; later ones sit between the two pulls that caught them.
+  // log began have no date, so only their league's line shows (Goldy, 2026-12-24); later ones sit between the two pulls that caught them.
   // The line joins two games only when their order is known, so it never claims a move we haven't seen.
   const GM = window.GOAL_MAP || null, MV = window.GOALIE_MOVES || null;
   const LANES = [["NHL", "var(--t-dev)"], ["AHL", "var(--t-vis)"], ["ECHL", "var(--t-bio)"], ["Europe", "var(--t-psy)"], ["College / Juniors", "var(--t-phy)"]];
@@ -93,11 +93,10 @@
     S.dated.forEach((x) => n[x.l]++); S.undated.forEach((u, l) => (n[l] += u));
     const used = LANES.map((_, l) => l).filter((l) => n[l]), LY = (l) => TOP + used.indexOf(l) * GAP, H = TOP * 2 + Math.max(0, used.length - 1) * GAP;
     if (!used.length) return `<div class="tm-el off" style="height:${H}px"><u style="top:${TOP}px"></u></div>`;
-    const most = Math.max(...S.undated), gap = Math.min(6, 78 / Math.max(1, most - 1)), end = S.dated[S.dated.length - 1];
+    const end = S.dated[S.dated.length - 1];
     runs.push(S.dated.map((x) => [x.d, x.l, LY(x.l)]));
     return `<div class="tm-el" style="height:${H}px" role="img" aria-label="Games this season: ${LANES.map(([L], l) => (n[l] ? `${L} ${n[l]}` : "")).filter(Boolean).join(", ")}${end ? `. Last dated game ${label(end.d)}` : ""}">
-      ${used.map((l) => `<u class="lit" style="top:${LY(l)}px;--c:${LANES[l][1]}"></u>`).join("")}
-      <div class="tm-un">${S.undated.map((u, l) => Array.from({ length: u }, (_, j) => `<i style="left:${(j * gap).toFixed(1)}px;top:${LY(l)}px;--c:${LANES[l][1]}"></i>`).join("")).join("")}</div>
+      ${used.map((l) => `<u class="lit" style="top:${LY(l)}px;--c:${LANES[l][1]}" title="${LANES[l][0]}: ${n[l]} game${n[l] === 1 ? "" : "s"}"></u>`).join("")}
       <div class="tm-dt"><div class="tm-rv"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">${used.length > 1 ? `<defs><linearGradient id="${k}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${LY(used[0])}" y2="${LY(used[used.length - 1])}">${used.map((l, j) => `<stop offset="${(j / (used.length - 1)).toFixed(3)}" style="stop-color:${LANES[l][1]}"/>`).join("")}</linearGradient></defs>` : ""}<path d="${path(S, LY)}" style="stroke:${used.length > 1 ? `url(#${k})` : LANES[used[0]][1]}"/></svg>
         ${S.dated.map((x) => `<i style="left:${(x.d / SPAN * 100).toFixed(2)}%;top:${LY(x.l)}px;--c:${LANES[x.l][1]}" title="${esc(x.t)}"></i>`).join("")}</div>${end ? `<b></b>` : ""}</div></div>`;
   }
@@ -123,16 +122,14 @@
   }
   const months = () => { const out = []; for (let d = new Date(S0); +d <= S1; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) { const x = (+d - S0) / DAY / SPAN * 100; if (x < 94) out.push(`<span style="left:${x.toFixed(2)}%">${d.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" })}</span>`); } return out.join(""); };
 
-  // Nation and age under each name: the sheet first, then goalies-data.js, then the daily job's bios (goalie-moves-data.js)
-  const NATION = { CAN: "Canada", USA: "United States", SWE: "Sweden", FIN: "Finland", RUS: "Russia", CZE: "Czechia", SVK: "Slovakia", SUI: "Switzerland", CHE: "Switzerland", GER: "Germany", DEU: "Germany", DEN: "Denmark", DNK: "Denmark", NOR: "Norway", LAT: "Latvia", LVA: "Latvia", BLR: "Belarus", AUT: "Austria", ITA: "Italy", FRA: "France", UKR: "Ukraine", KAZ: "Kazakhstan", SLO: "Slovenia", SVN: "Slovenia", GBR: "Great Britain", NED: "Netherlands", NLD: "Netherlands", POL: "Poland", EST: "Estonia", LTU: "Lithuania", HUN: "Hungary", JPN: "Japan", UZB: "Uzbekistan" };
+  // The nation's flag under each name (Goldy, 2026-12-24): the sheet first, then goalies-data.js, then the daily job's bios
   const byName = new Map(DATA.goalies.map((g) => [g.name, g]));   // sheet rows without an NHL id
-  function bio(r) {
-    const id = r.id || mvName.get(`${cur}|${r.name}`), g = byId.get(id) || (!r.id && byName.get(r.name)) || {}, b = ((MV && MV.bios) || {})[id] || [];
-    const born = [r.born, g.born, b[0]].find((x) => /^\d{4}-\d\d-\d\d$/.test(x || "")), nat = r.nat || g.nat || b[1] || "";
-    let age = "";
-    if (born) { const [y, m, d] = born.split("-").map(Number), n = new Date(); age = n.getFullYear() - y - (n.getMonth() + 1 < m || (n.getMonth() + 1 === m && n.getDate() < d) ? 1 : 0); }
-    return [NATION[nat] || nat, age].filter(Boolean).join(" · ");
+  // What the sidebar needs for a goalie: the club's own row, with the NHL's id and bio where we have them
+  function person(r, c) {
+    const id = r.id || mvName.get(`${c}|${r.name}`) || 0, g = byId.get(id) || (!r.id && byName.get(r.name)) || {}, b = ((MV && MV.bios) || {})[id] || [];
+    return { id: g.id || id, name: r.name, club: c, born: [r.born, g.born, b[0]].find((x) => /^\d{4}-\d\d-\d\d$/.test(x || "")) || "", nat: r.nat || g.nat || b[1] || "", catches: r.catches || g.catches || "", draft: r.draft || g.draft || "" };
   }
+  let people = [];
 
   let cur = null;
   function select(c) {
@@ -148,7 +145,8 @@
     const k = TEAMS[c] || {}, d = divOf[c], list = ((T.nhl || {})[c] || []).filter((x) => !left(x.id, x.name)), all = (T.depth[c] || []).filter((r) => !left(r.id, r.name));
     const rest = all.filter((r) => !list.some((x) => (r.id && x.id === r.id) || x.name === r.name));
     const at = (r) => { const m = /\(([^()]*)\)$/.exec(r.now || ""); return lane(m ? m[1] : ""); };
-    const row_ = (r, o) => ({ n: r.name, id: r.id, sub: bio(r), ...o });
+    const row_ = (r, o) => { const who = person(r, c); return { n: r.name, id: r.id, who, w: people.push(who) - 1, ...o }; };
+    people = [];
     const G = {
       "NHL": list.map((x) => row_(x, { gp: (((byId.get(x.id) || {}).seasons || {})[SEASON] || {}).gp || 0 })),
       "AHL / ECHL": ["AHL", "ECHL"].flatMap((L) => rest.filter((r) => r.level === L)).map((r) => row_(r)),
@@ -157,22 +155,24 @@
     };
     const aff = affiliates(c);
     let i = 0; runs = [];
+    // The contract side runs to 2030-31, or as far as the club's longest deal
+    const far = Object.values(G).flat().reduce((m, g) => { const x = (T.deals || {})[g.n] || {}; return Math.max(m, seasons(x.ends), seasons((x.next || {}).ends)); }, 5);
     const row = (g, col) => {
       // A signed extension (deal.next) carries the bar on to its own end, with a notch where the current deal stops
       const dl = (T.deals || {})[g.n] || {}, y1 = seasons(dl.ends), nx = dl.next && seasons(dl.next.ends) > y1 ? dl.next : null, y = nx ? seasons(nx.ends) : y1;
       const rep = nx ? "" : (dl.agent || dl.agency || "").replace(/ \(formerly [^)]*\)/, "");   // two prices leave no room for the agent
-      const name = g.id && byId.has(g.id) ? `<button type="button" data-id="${g.id}">${esc(g.n)}</button>` : `<b>${esc(g.n)}</b>`;
+      const name = `<button type="button" data-w="${g.w}">${esc(g.n)}</button>`;
       const cost = [dl.cap && money(dl.cap), nx && nx.cap && money(nx.cap)].filter(Boolean).join(" → ");
       const tip = `${dl.cap ? money(dl.cap) + " " : ""}to ${dl.ends || nx && nx.starts}${nx ? `, then ${nx.cap ? money(nx.cap) + " " : ""}to ${nx.ends}` : ""}`;
-      const bar = y ? `<i class="tm-seg${y >= 4 ? " in" : ""}" style="--w:${(y / NY * 100).toFixed(2)}%;--c:${col};--i:${i++}" title="${esc(tip)}">${nx && y1 ? `<u style="left:${(y1 / y * 100).toFixed(2)}%"></u>` : ""}<span>${cost || esc((nx || dl).ends)}${rep ? `<em> · ${esc(rep)}</em>` : ""}</span></i>`
+      const bar = y ? `<i class="tm-seg${y / far >= .5 ? " in" : ""}" style="--w:${(y / far * 100).toFixed(2)}%;--r:${(far / y - 1).toFixed(3)};--c:${col};--i:${i++}" title="${esc(tip)}">${nx && y1 ? `<u style="left:${(y1 / y * 100).toFixed(2)}%"></u>` : ""}<span>${cost || esc((nx || dl).ends)}${rep ? `<em> · ${esc(rep)}</em>` : ""}</span></i>`
         : `<span class="tm-nodeal">${dl.cap ? `<b>${money(dl.cap)}</b>` : "No deal listed"}</span>`;
-      return `<li><div class="tm-nm">${name}${g.sub ? `<small>${esc(g.sub)}</small>` : ""}</div>${elevator(g)}<div class="tm-track">${bar}</div></li>`;
+      return `<li><div class="tm-nm">${name}${flagOf(g.who.nat)}</div>${elevator(g)}<div class="tm-track">${bar}</div></li>`;
     };
-    stage.style.cssText = `--p:${k.primary};--s:${k.secondary};--a:${k.accent}`;
+    stage.style.cssText = `--p:${k.primary};--s:${k.secondary};--a:${k.accent};--ny:${far}`;
     stage.innerHTML = `<div class="tm-head"><div><small>${esc(d.name)}</small><h3>${esc(k.name || c)}</h3></div>
         <dl class="tm-aff">${["AHL", "ECHL"].filter((L) => aff[L]).map((L) => `<div><dt>${L}</dt><dd>${esc(aff[L])}${((T.affiliateCoaches || {})[c]?.[L] || []).map((p) => `<small>${esc(p.name)}, ${esc(tidy(p.title))}</small>`).join("")}</dd></div>`).join("")}</dl></div>
       ${crewPlate(c, rest.filter((r) => r.level === "EBUG"))}
-      <div class="tm-tl"><div class="tm-yrs"><div class="tm-ctl" aria-live="off"><button type="button" id="tmPlay">Play</button><input type="range" id="tmDay" min="0" max="${SPAN}" step="1" value="${SPAN}" aria-label="Date"><span id="tmDate" aria-hidden="true"></span></div><div class="tm-mo" aria-hidden="true"><em>No date</em><div>${months()}</div></div><div class="tm-ys" aria-hidden="true">${Array.from({ length: NY }, (_, j) => `<span>${String(Y0 + j).slice(2)}-${String(Y0 + j + 1).slice(2)}</span>`).join("")}</div></div>
+      <div class="tm-tl"><div class="tm-yrs"><div class="tm-ctl" aria-live="off"><button type="button" id="tmPlay">Play</button><input type="range" id="tmDay" min="0" max="${SPAN}" step="1" value="${SPAN}" aria-label="Date"><span id="tmDate" aria-hidden="true"></span></div><div class="tm-mo" aria-hidden="true"><div>${months()}</div></div><div class="tm-ys" aria-hidden="true">${Array.from({ length: far }, (_, j) => `<span>${String(Y0 + j).slice(2)}-${String(Y0 + j + 1).slice(2)}</span>`).join("")}</div></div>
         ${LV.map(([L, col]) => G[L].length ? `<h4><i style="--c:${col}"></i>${L}</h4><ul>${G[L].map((g) => row(g, col)).join("")}</ul>` : "").join("")}</div>`;
   }
 
@@ -188,7 +188,9 @@
   // Goalie coaches (only roles the club's own staff page confirms this season) and the emergency backup, on a slim plate under the club's name
   const tidy = (t) => (/[a-z]/.test(t) && /[A-Z]/.test(t) ? t : t.toLowerCase().replace(/(^|[\s/(-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\b(Of|And|The)\b/g, (w) => w.toLowerCase()).replace(/\b(Ahl|Echl|Nhl)\b/g, (w) => w.toUpperCase()));   // some club pages list titles all in capitals or all in lower case
   function crewPlate(c, ebug) {
-    const l = (T.staff || {})[c] || [];
+    // Goldy's order (2026-12-24): Director of Goaltending always first, then the NHL coach, the development (AHL) coach and scouts
+    const top = (p) => { const t = p.title || "", r = p.role || ""; return /direct/i.test(t) ? (/develop|evaluat|scout/i.test(t) ? .5 : 0) : /\(NHL\)/.test(r) || p.level === "NHL" ? 1 : /develop|AHL/i.test(t + r) || p.level === "AHL" ? 2 : /scout/i.test(t + r) ? 4 : 3; };
+    const l = [...((T.staff || {})[c] || [])].sort((a, b) => top(a) - top(b));
     if (!l.length && !ebug.length) return "";
     return `<div class="tm-crew">${(l.length ? `<section><h4><i style="--c:var(--gold)"></i>Team Goaltending Staff</h4><ul>${l.map((p) => `<li><b>${esc(p.name)}</b><span>${esc(tidy(p.title))}${p.level && p.level !== "Org" && !p.title.includes(p.level) ? ` · ${esc(p.level)}` : ""}</span></li>`).join("")}</ul></section>` : "")
       + (ebug.length ? `<section><h4><i style="--c:var(--t-inj)"></i>EBUG</h4><ul>${ebug.map((r) => `<li><b>${esc(r.name)}</b><span>Emergency backup</span></li>`).join("")}</ul></section>` : "")}</div>`;
@@ -325,7 +327,7 @@
   grid.addEventListener("click", (e) => { const b = e.target.closest(".tm-t"); if (b) select(b.dataset.c); });
   stage.addEventListener("click", (e) => {
     const u = e.target.closest("button[data-c]"); if (u) { select(u.dataset.c); stage.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
-    const p = e.target.closest("button[data-id]"); if (p) openGoalie(+p.dataset.id);
+    const p = e.target.closest("button[data-w]"); if (p) { const w = people[+p.dataset.w]; openGoalie(w.id, w); }
   });
   stage.addEventListener("click", (e) => { if (!e.target.closest("#tmPlay")) return;
     if (raf) { stop(); return; } const t = +stage.querySelector("#tmDay").value; play(t >= SPAN ? 0 : t, 9); });

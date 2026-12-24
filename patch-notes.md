@@ -11,6 +11,14 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.49.0 · 24 December 2026
+Team Dossiers, round four.
+- **A new goalie sidebar.** Click any goalie's name, prospects included. **Season** has league ranks, a game log, a goals-saved race against every goalie, save % by days of rest and game situations. **Shots** has the goalie's own scoring map, save % by shot type and strength, and who has scored on them most. **Career** has the bio, contract, this season's games by league and NHL seasons.
+- **Flags** under each goalie's name, in place of the nation and age. Age is in the sidebar.
+- **Cleaner timeline.** Games without a date are no longer drawn, and contract years stop at 2030-31 unless the club has a longer deal.
+- **Staff order.** The Director of Goaltending always comes first, then the NHL coach, the development coach and scouts.
+- **More room** between rows and groups. The menu now says "Big Data Cup".
+
 ## v0.48.0 · 22 December 2026
 NHL DataViz, tidied up.
 - **Toolkits.** The views are now called Toolkits, and Depth Charts is now **Team Dossiers**, first on the list.
