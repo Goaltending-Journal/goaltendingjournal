@@ -3,8 +3,8 @@ BOS,NHL,1,Jeremy Swayman,8480280,L,,,,Goldy (working sheet),,8250000,2031-32,Lew
 BOS,EBUG,3,Kyle Chauvette,,R,,NHL,Boston Bruins,Goldy (working sheet),,,,,
 BOS,AHL,1,Jiri Patera,8480238,L,2017 · Rd 6 · #161 (VGK),AHL,Providence Bruins,https://www.statscrew.com/minorhockey/roster/t-10154/y-2026,2026-12-21,850000,2026-27,Joe Caligiuri,Octagon
 BOS,AHL,2,Simon Zajicek,8485538,L,Undrafted,AHL,Providence Bruins,https://www.statscrew.com/minorhockey/roster/t-10154/y-2026,2026-12-21,850000,2026-27,Gerry Johannson,
-BOS,ECHL,1,Luke Cavallin,,R,Undrafted,ECHL,Maine Mariners,https://www.statscrew.com/minorhockey/roster/t-11835/y-2026,2026-12-21,850000,2026-27,Allain Roy,
-BOS,ECHL,2,Max Lundgren,,L,Undrafted,ECHL,Maine Mariners,https://www.statscrew.com/minorhockey/roster/t-11835/y-2026,2026-12-21,952500,2026-27,,
+BOS,ECHL,1,Luke Cavallin,8483654,R,Undrafted,ECHL,Maine Mariners,https://www.statscrew.com/minorhockey/roster/t-11835/y-2026,2026-12-21,850000,2026-27,Allain Roy,
+BOS,ECHL,2,Max Lundgren,8486148,L,Undrafted,ECHL,Maine Mariners,https://www.statscrew.com/minorhockey/roster/t-11835/y-2026,2026-12-21,952500,2026-27,,
 BOS,Prospects,1,Yuri Ivanov,8486223,,2026 · Rd 2 · #56,RUSSIA-JR.,SPARTAK JR.,NHL feed draft/prospect list,,,,,
 BOS,Prospects,2,Roberto Henriquez,8486303,,2026 · Rd 6 · #170,USHL,GREEN BAY,NHL feed draft/prospect list,,,,,
 BUF,NHL,1,Ukko-Pekka Luukkonen,8480045,L,,,,Goldy (working sheet),,4750000,2028-29,,
@@ -45,8 +45,8 @@ OTT,AHL,1,Jackson Parsons,8485142,L,Undrafted,AHL,Belleville Senators,https://ww
 OTT,AHL,2,Kevin Reidler,8483762,L,2022 · Rd 5 · #151,AHL,Belleville Senators,https://www.statscrew.com/minorhockey/stats/t-11827/y-2026,2026-12-21,,,,
 OTT,Prospects,1,Lucas Beckman,8485580,L,2025 · Rd 4 · #97,QMJHL,Cape Breton Eagles,NHL feed draft/prospect list,,,,,
 OTT,Prospects,2,Elliot Lennon,8486252,L,2026 · Rd 4 · #110,USHL,Madison Capitols,NHL feed draft/prospect list,,,,,
-OTT,Prospects,3,Andrei Trofimov,8485679,L,2025 · Rd 7 · #213,MHL,Stalnye Lisy Magnitogorsk,NHL feed draft/prospect list,,,,,
-OTT,Prospects,4,Vladimir Nikitin,8484489,L,2023 · Rd 7 · #207,NAHL,New Hampshire Mountain Kings,NHL feed draft/prospect list,,,,,
+OTT,Prospects,3,Andrei Trofimov,8485679,L,2025 · Rd 7 · #213,VHL,Magnitka Magnitogorsk,https://www.vhlru.ru/en/stats/players/1306/all/14247/,,,,,
+OTT,Prospects,4,Vladimir Nikitin,8484489,L,2023 · Rd 7 · #207,Kazakhstan,Gornyak Rudny,https://eliteprospects.com/player/725105/vladimir-nikitin/print,,,,,
 TBL,NHL,1,Andrei Vasilevskiy,8476883,L,,,,Goldy (working sheet),,,,,Gold Star Hockey
 TBL,NHL,2,Dennis Hildeby,8483710,L,,,,Goldy (working sheet),,,,,Newport Sports Management
 TBL,EBUG,3,Kyle Konin,,,,,,Goldy (working sheet),,,,,
