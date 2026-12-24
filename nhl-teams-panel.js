@@ -24,6 +24,7 @@
     + ((T.ufa || []).length ? `<button type="button" class="tm-t tm-ufa-t" data-c="UFA" aria-pressed="false"><span>UFA Watch</span></button>` : "");
   const tiles = [...grid.querySelectorAll(".tm-t")];
 
+  // A coach who works for the affiliate, not the NHL club, sits under the affiliate's name (T.affiliateCoaches; Goldy, 2026-12-23)
   // AHL and ECHL affiliates: T.affiliates when the data has it, otherwise the team most of the club's AHL / ECHL goalies play for
   function affiliates(c) {
     const f = (T.affiliates || {})[c], a = {};
@@ -169,7 +170,7 @@
     };
     stage.style.cssText = `--p:${k.primary};--s:${k.secondary};--a:${k.accent}`;
     stage.innerHTML = `<div class="tm-head"><div><small>${esc(d.name)}</small><h3>${esc(k.name || c)}</h3></div>
-        <dl class="tm-aff">${["AHL", "ECHL"].filter((L) => aff[L]).map((L) => `<div><dt>${L}</dt><dd>${esc(aff[L])}</dd></div>`).join("")}</dl></div>
+        <dl class="tm-aff">${["AHL", "ECHL"].filter((L) => aff[L]).map((L) => `<div><dt>${L}</dt><dd>${esc(aff[L])}${((T.affiliateCoaches || {})[c]?.[L] || []).map((p) => `<small>${esc(p.name)}, ${esc(tidy(p.title))}</small>`).join("")}</dd></div>`).join("")}</dl></div>
       ${crewPlate(c, rest.filter((r) => r.level === "EBUG"))}
       <div class="tm-tl"><div class="tm-yrs"><div class="tm-ctl" aria-live="off"><button type="button" id="tmPlay">Play</button><input type="range" id="tmDay" min="0" max="${SPAN}" step="1" value="${SPAN}" aria-label="Date"><span id="tmDate" aria-hidden="true"></span></div><div class="tm-mo" aria-hidden="true"><em>No date</em><div>${months()}</div></div><div class="tm-ys" aria-hidden="true">${Array.from({ length: NY }, (_, j) => `<span>${String(Y0 + j).slice(2)}-${String(Y0 + j + 1).slice(2)}</span>`).join("")}</div></div>
         ${LV.map(([L, col]) => G[L].length ? `<h4><i style="--c:${col}"></i>${L}</h4><ul>${G[L].map((g) => row(g, col)).join("")}</ul>` : "").join("")}</div>`;
