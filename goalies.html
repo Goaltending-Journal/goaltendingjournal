@@ -59,8 +59,8 @@ button,input,select{font:inherit;color:inherit}
 .gframe{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
 .grail{position:sticky;top:76px;display:grid;gap:18px}   /* open rail, no box (Goldy, 2026-12-14, frame A) */
 .grail h5{margin:0 0 8px;font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--fog)}
-.grail .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:12px}
-.grail .seg button{padding-inline:4px;font-size:12.5px;border-radius:9px}
+.grail .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line)}
+.grail .seg button{padding-inline:4px;font-size:12.5px;margin-bottom:-1px}
 .views{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .views button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--chalk);font:500 14px var(--f-body);text-align:left;cursor:pointer}
 .views button i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);flex:none}
@@ -140,9 +140,15 @@ button,input,select{font:inherit;color:inherit}
 /* site top bar (site-nav.css) spans the full width despite the body padding */
 .topbar{margin-inline:calc(-1*clamp(16px,3vw,40px))}
 
-.seg{display:inline-flex;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:3px}
-.seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;cursor:pointer;color:var(--fog);font-weight:600;font-size:13px}
-.seg button[aria-pressed="true"]{background:var(--crease);color:var(--on-accent)}
+/* Switches are plain words with a gold line under the one that's on, like the goalie sidebar's tabs (Goldy, 2026-12-24: no rounded bubbles) */
+:root{--gold:#C9A45C}
+:root[data-theme="light"]{--gold:#8a6f37}
+.seg{display:inline-flex;gap:20px}
+.seg button{border:0;border-bottom:2px solid transparent;background:none;padding:7px 0 6px;cursor:pointer;color:var(--mute);font:600 13px/1.2 var(--f-body);white-space:nowrap;transition:color .15s}
+.seg button:hover{color:var(--chalk)}
+.seg button[aria-pressed="true"]{color:var(--chalk);border-color:var(--gold)}
+.seg+.seg{position:relative;padding-left:24px}
+.seg+.seg::before{content:"";position:absolute;left:0;top:8px;height:14px;width:1px;background:var(--line)}
 .sec-l{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
 .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--fog);font-size:13px;font-weight:600;user-select:none}
 .switch input{appearance:none;width:34px;height:20px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;margin:0}
@@ -235,33 +241,39 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-sc g.me text{font:700 14px var(--f-data);fill:var(--chalk)}
 /* the club's scoring heat map: a full-width row under Rank and Defensive support, in the same frame */
 .tm-adv-g .tm-hm{grid-column:1/-1;border-left:0!important;border-top:1px solid var(--line);display:block}
-.tm-hh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap}
-.tm-hh>div:first-child{flex:1 1 300px}
-.tm-hs{display:flex;gap:8px;flex-wrap:wrap}
-.tm-hg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 32px;margin-top:16px;align-items:center}
+.tm-hh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 28px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tm-adv-g .tm-hh h4{margin:0;padding-bottom:13px}
+.tm-hs{display:flex;gap:0 24px;flex-wrap:wrap}
+.tm-hs .seg button{padding:8px 0 13px;margin-bottom:-1px}
+.tm-hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 44px;margin-top:26px}
 .tm-hg .rink svg{display:block;width:100%;height:auto;max-height:620px}
-.tm-hk{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:0}
-.tm-hk dt{font-size:12px;color:var(--mute)}
-.tm-hk dd{margin:3px 0 0;font:600 28px/1 var(--f-display);color:var(--chalk)}
-.tm-hk small,.tm-ha small{font-size:12px;color:var(--mute)}
-.tm-hm h5{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 8px;font:600 13.5px/1.3 var(--f-body);color:var(--chalk)}
-.tm-hm h5 span{display:flex;align-items:center;gap:6px;font-weight:400;font-size:12px;color:var(--mute)}
-.tm-hm h5 i{width:14px;height:6px;border-radius:3px;background:var(--z-hi)}
-.tm-hm h5 i.lg{width:2px;height:12px;margin-left:8px;background:var(--chalk)}
-.tm-ha{list-style:none;margin:0;padding:0}
-.tm-ha li{display:grid;grid-template-columns:minmax(96px,1.1fr) minmax(0,1.6fr) 38px 38px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
-.tm-ha em{position:relative;height:6px;border-radius:3px;background:color-mix(in srgb,var(--chalk) 8%,transparent)}
-.tm-ha em i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--z-hi)}
-.tm-ha em u{position:absolute;top:-4px;width:2px;height:14px;margin-left:-1px;background:var(--chalk)}
-.tm-ha b,.tm-ha small{text-align:right;font-family:var(--f-data)}
-.tm-hn{margin:14px 0 0;font-size:11.5px;color:var(--mute)}
+.tm-hr{display:flex;flex-direction:column}
+.tm-hk{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:18px 20px;margin:0}
+.tm-hk div{display:flex;flex-direction:column}
+.tm-hk dt{order:2;margin-top:8px;font-size:12px;color:var(--fog)}
+.tm-hk dd{margin:0;font:600 30px/1 var(--f-display);color:var(--chalk);font-variant-numeric:tabular-nums}
+.tm-hk small{order:3;margin-top:3px;font-size:12px;color:var(--mute)}
+.tm-hm h5{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:34px 0 6px;font:600 13.5px/1.3 var(--f-body);color:var(--chalk)}
+.tm-hm h5 span{display:flex;align-items:center;gap:7px;font:500 11.5px/1 var(--f-data);color:var(--mute)}
+.tm-hm h5 i{width:9px;height:9px;border-radius:50%;background:var(--z-hi);box-shadow:0 0 8px var(--z-hi)}
+.tm-hm h5 i.lg{width:2px;height:12px;margin-left:10px;border-radius:0;box-shadow:none;background:var(--fog)}
+/* one line per area: the league's tick, the club's glowing dot, and the gap between them */
+.tm-ha{flex:1;display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
+.tm-ha li{flex:1;display:grid;grid-template-columns:minmax(104px,.8fr) minmax(0,1.6fr) 40px 36px;gap:14px;align-items:center;min-height:42px;font-size:13px;color:var(--chalk)}
+.tm-ha em{position:relative;height:1px;background:var(--line)}
+.tm-ha em s{position:absolute;top:-1px;height:3px;background:color-mix(in srgb,var(--z-hi) 55%,transparent)}
+.tm-ha em i{position:absolute;top:-5px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--z-hi);box-shadow:0 0 10px color-mix(in srgb,var(--z-hi) 75%,transparent)}
+.tm-ha em u{position:absolute;top:-7px;width:2px;height:15px;margin-left:-1px;background:var(--fog)}
+.tm-ha b,.tm-ha small{text-align:right;font:600 13px/1 var(--f-data)}
+.tm-ha small{font-weight:400;font-size:12px;color:var(--mute)}
+.tm-hn{margin:12px 0 0;font-size:11.5px;color:var(--mute)}
+@media (min-width:881px) and (max-width:1200px){.tm-hk{grid-template-columns:1fr 1fr;justify-content:stretch}}
 @media (max-width:880px){.tm-hg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.tm-hs{flex:1 1 100%;justify-content:space-between;gap:0 14px}.tm-hs .seg{gap:15px}.seg+.seg{padding-left:0}.seg+.seg::before{display:none}.tm-hk{grid-template-columns:1fr 1fr;justify-content:stretch}.tm-ha li{grid-template-columns:108px minmax(0,1fr) 36px 32px;gap:12px}}
 .tm-kind{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin:14px 0 0;font-size:13.5px;line-height:1.45;color:var(--chalk)}
 .tm-kind b{font:600 17px/1.2 var(--f-display);color:var(--c)}
 :root[data-theme="light"] .tm-adv .me .dot{stroke:#fff;filter:drop-shadow(0 0 3px rgba(0,0,0,.45))}
 :root[data-theme="light"] .tm-adv .me .pulse{stroke:var(--p)}
-#tmSec{--gold:#C9A45C}
-:root[data-theme="light"] #tmSec{--gold:#8a6f37}
 .tm-grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:8px 7px;margin:16px 0 18px;padding:0 4px}
 .tm-grid .tm-t span{font-size:clamp(12px,1.1vw,15px)}
 .tm-ufa-t{grid-column:span 4;aspect-ratio:auto;--p:#3a2d14;--s:#C9A45C;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent),0 10px 18px -8px rgba(0,0,0,.75)}
@@ -392,8 +404,8 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .panel-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .panel-h h3{margin:0;font-family:var(--f-display);font-size:19px;letter-spacing:.03em}
 .panel-h p{margin:0;color:var(--mute);font-size:12px}
-.hidebtn{border:1px solid var(--line);background:var(--glass);color:var(--fog);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
-.hidebtn:hover{color:var(--chalk);border-color:var(--mute)}
+.hidebtn{border:0;border-bottom:1px solid var(--line);background:none;color:var(--fog);padding:3px 0;font:600 12px/1.2 var(--f-body);cursor:pointer;white-space:nowrap}
+.hidebtn:hover{color:var(--chalk);border-color:var(--gold)}
 .chart{width:100%;position:relative}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart text{font-family:var(--f-body);fill:var(--fog);font-size:11px}
@@ -456,8 +468,7 @@ tbody tr:last-child td{border-bottom:0}
 .mini th{position:static;cursor:default;background:transparent}
 .mini th:hover{color:var(--mute)}
 .flag{display:block;width:20px;height:15px;border-radius:2.5px;object-fit:cover;box-shadow:0 0 0 1px color-mix(in srgb,var(--chalk) 18%,transparent)}
-.drawer{--gold:#C9A45C;position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--boards);border-left:1px solid color-mix(in srgb,var(--p) 45%,var(--line));z-index:41;overflow-y:auto;overscroll-behavior:contain;animation:gf-in .32s cubic-bezier(.2,.8,.2,1)}
-:root[data-theme="light"] .drawer{--gold:#8a6f37}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--boards);border-left:1px solid color-mix(in srgb,var(--p) 45%,var(--line));z-index:41;overflow-y:auto;overscroll-behavior:contain;animation:gf-in .32s cubic-bezier(.2,.8,.2,1)}
 .drawer[hidden]{display:none}
 @keyframes gf-in{from{transform:translateX(40px);opacity:0}}
 .gf-h{position:relative;padding:calc(26px + env(safe-area-inset-top,0px)) 28px 24px;color:#fff;background:linear-gradient(115deg,color-mix(in srgb,var(--p) 72%,#0d1211),color-mix(in srgb,var(--p) 16%,#0d1211) 70%),#0d1211}
@@ -617,7 +628,7 @@ tbody tr:last-child td{border-bottom:0}
 .gm3d-canvas{display:block;border-radius:12px;touch-action:none;cursor:grab}
 .gm3d-canvas:active{cursor:grabbing}
 .gm3d-msg{margin:0;padding:80px 16px;text-align:center;color:var(--fog);font-size:14px}
-.gm-end{display:flex;gap:10px;align-items:center;margin-left:auto}
+.gm-end{display:flex;gap:10px;align-items:center;margin-left:auto;column-gap:20px}
 .gm-stats .stats{justify-content:flex-start}
 .gm-stats .stats .kv{flex:1 1 120px}
 .gm-bar{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -663,7 +674,7 @@ tbody tr:last-child td{border-bottom:0}
 .nst-tbl th:first-child,.nst-tbl td:first-child{position:sticky;left:0;background:var(--boards);z-index:1}
 .nst-tbl th:first-child{z-index:2}
 .nst-tbl tbody tr:hover td:first-child,.nst-tbl tbody tr.on td:first-child{background:var(--glass)}
-@media (max-width:520px){ .gm-side .bar i{display:none} .gm-side .mini th,.gm-side .mini td{padding:8px 6px} .tyrow{grid-template-columns:90px minmax(0,1fr) 30px} #gmGoalie,#dzGoalie{max-width:180px} .zone-top .seg button{padding:6px 10px} }
+@media (max-width:520px){ .gm-side .bar i{display:none} .gm-side .mini th,.gm-side .mini td{padding:8px 6px} .tyrow{grid-template-columns:90px minmax(0,1fr) 30px} #gmGoalie,#dzGoalie{max-width:180px} }
 
 /* Big Data Cup (Goldy, 2026-11-24): our own synopsis of Stathletes' competition page, no logos */
 .bdc{display:grid;gap:14px;margin-top:16px;max-width:860px}
@@ -1192,9 +1203,9 @@ const divFill = d => d>=0 ? mix(ZDIV.mid, ZDIV.good, Math.min(1, d/ZDIV_MAX)) : 
 
 /* ---------- footer ---------- */
 $("#foot").innerHTML = `
-  <div><h4>The Project</h4><p>In support of NHL goaltending analytics, we are providing an open-source platform where anyone is welcome to share their dataviz work with the community. Just <a href="#subSec">submit a Toolkit</a> at any time and we'll approve it, install it, test it on the dev site, then push to prod! <a href="#panesSec">Brad's Goalie Panes</a> toolkit is a great example.</p></div>
-  <div><h4>Data Usage</h4><p>Season totals, records, and bios come from the NHL's public stats feed (api.nhle.com). Shot and goal locations for the Scoring Heat Map come from the NHL play-by-play feed (api-web.nhle.com). Note: Empty net goals and shootouts are left out. Advanced stats, expected goals, and danger levels data comes from our API key with <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener">Natural Stat Trick</a>. All data captured daily.</p></div>
-  <div><h4>Data Certainty</h4><p>All save percentage ranges are empirical Bayes estimates. Each goalie starts at the league rate, with the spread being measured from ${UN.priorGoalies} goalies with ${UN.priorShots}+ shots last season, and moves toward their own record as shots accrue. Profiles include links to QuantHockey and PuckPedia data. Full methodology can be found in the <a href="about.html#ethics">Ethics and Standards</a> section.</p></div>`;
+  <div><h4>About NHLDVP</h4><p>This project supports the NHL analytics community by offering a dedicated space to feature their goaltending related work in front of researchers and coaches. Feel free to <a href="#subSec">submit a Toolkit</a> and share your latest goalie dataviz creations with our community today!</p></div>
+  <div><h4>Data Usage</h4><p>Season totals, bios, shots and goal locations come from the NHL's public data feeds. Advanced stats, expected goals and danger levels come from <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener">Natural Stat Trick</a>. Everything updates daily.</p></div>
+  <div><h4>Data Certainty</h4><p>Save percentage ranges are empirical Bayes estimates. Each goalie starts at the league rate and moves toward their own record as shots accrue. The spread comes from ${UN.priorGoalies} goalies with ${UN.priorShots}+ shots last season. Read the full methodology in <a href="about.html#ethics">Ethics and Standards</a>.</p></div>`;
 
 function renderAll(){
   renderSeg();

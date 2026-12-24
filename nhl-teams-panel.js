@@ -283,14 +283,14 @@
     const areas = GM_ZONES.map((z) => ({ n: z.name, g: mine[z.id] || 0, a: goals.length ? (mine[z.id] || 0) / goals.length : 0, b: (all[z.id] || 0) / Math.max(1, lgG.length) })).sort((x, y) => y.g - x.g).slice(0, 6);
     const top = Math.max(.01, ...areas.flatMap((z) => [z.a, z.b]));
     const seg = (list, cur, key, label) => `<div class="seg" role="group" aria-label="${label}">${list.map(([v, t]) => `<button type="button" data-hm="${key}" data-v="${v}" aria-pressed="${v === cur}">${t}</button>`).join("")}</div>`;
-    el.innerHTML = `<div class="tm-hh"><div><h4>Scoring heat map</h4><p>${hm.view === "sv" ? "Save % from each spot against the league's from the same spot: blue is better, coral is worse. Clear ice is close to the league rate, or has too few shots to judge." : `Where the ${hm.view === "goals" ? "goals" : "shots on goal"} against the ${esc(TEAMS[c].name)} come from. Each dot is a goal.`}</p></div>
-        <div class="tm-hs">${seg(HV, hm.view, "view", "Show")}${seg(HS, hm.str, "str", "Strength")}</div></div>
+    const at = (v) => (v / top * 100).toFixed(1), day = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+    el.innerHTML = `<div class="tm-hh"><h4>Scoring Heat Map</h4><div class="tm-hs">${seg(HV, hm.view, "view", "Show")}${seg(HS, hm.str, "str", "Strength")}</div></div>
       <div class="tm-hg"><div class="rink">${gmMap(hm.cells)}</div>
-        <div><dl class="tm-hk"><div><dt>Goals against</dt><dd>${goals.length}</dd></div><div><dt>Shots on goal</dt><dd>${shots.length.toLocaleString()}</dd></div>
-          <div><dt>Save %</dt><dd>${fmtSv(svp)}</dd><small>League ${fmtSv(lsv)}</small></div><div><dt>Goals from 20 ft or closer</dt><dd>${pct(near(goals))}</dd><small>League ${pct(near(lgG))}</small></div></dl>
+        <div class="tm-hr"><dl class="tm-hk"><div><dt>Goals against</dt><dd>${goals.length}</dd></div><div><dt>Shots on goal</dt><dd>${shots.length.toLocaleString()}</dd></div>
+          <div><dt>Save %</dt><dd>${fmtSv(svp)}</dd><small>League ${fmtSv(lsv)}</small></div><div><dt>Goals within 20 ft</dt><dd>${pct(near(goals))}</dd><small>League ${pct(near(lgG))}</small></div></dl>
           <h5>Where the goals come from <span><i></i>${c}<i class="lg"></i>League</span></h5>
-          <ul class="tm-ha">${areas.map((z) => `<li><span>${esc(z.n)}</span><em><i style="width:${(z.a / top * 100).toFixed(1)}%"></i><u style="left:${(z.b / top * 100).toFixed(1)}%"></u></em><b>${pct(z.a)}</b><small>${pct(z.b)}</small></li>`).join("")}</ul>
-          <p class="tm-hn">NHL play-by-play, ${esc(GOALS.from)} to ${esc(GOALS.to)}. Empty nets and shootouts left out.</p></div></div>`;
+          <ul class="tm-ha">${areas.map((z) => `<li><span>${esc(z.n)}</span><em><s style="left:${at(Math.min(z.a, z.b))}%;width:${at(Math.abs(z.a - z.b))}%"></s><u style="left:${at(z.b)}%"></u><i style="left:${at(z.a)}%"></i></em><b>${pct(z.a)}</b><small>${pct(z.b)}</small></li>`).join("")}</ul>
+          <p class="tm-hn">${hm.view === "sv" ? "On the map, blue saves more than the league from that spot and coral saves fewer. " : ""}NHL play-by-play, ${day(GOALS.from)} to ${day(GOALS.to)}.</p></div></div>`;
   }
   if (GOALS && adv) {
     adv.addEventListener("click", (e) => { const b = e.target.closest("button[data-hm]"); if (!b) return; const k = b.dataset.hm, v = b.dataset.v;

@@ -141,7 +141,7 @@ function gmMap(c){
     s += `<g class="gdots${big?" big":""}">` + goals.map(s=>`<circle class="gd" data-gi="${s.i}" cx="${gmX(s[2]).toFixed(1)}" cy="${gmY(s[1]).toFixed(1)}" r="${big?.78:.48}" style="fill:var(${shotTok(s)})"/>`).join("") + `</g>`;
   }
   const long=c.shots.filter(s=>s[1]<25), lg=long.reduce((a,s)=>a+s[3],0);
-  s += `<text x="42.5" y="83" font-size="3" fill="var(--fog)">${long.length} shots from outside the zone · ${lg} goal${lg===1?"":"s"}</text>`;
+  s += `<text x="42.5" y="83" font-size="2.5" fill="var(--fog)">${long.length} shots from outside the zone · ${lg} goal${lg===1?"":"s"}</text>`;
   return s+`</svg>`;
 }
 // Hover anywhere on the ice: what happened within a few feet of that spot
