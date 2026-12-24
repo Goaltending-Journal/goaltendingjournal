@@ -1,5 +1,148 @@
 club,role_group,level,name,title,team,employer,source,checked
-BOS,ECHL Goalie Coach,ECHL,Fred Quistgard,Goaltending Coach,Maine Mariners,affiliate,Goldy,2026-12-23
-BUF,Head Goalie Coach (NHL),NHL,Mike Bales,Goaltending Coach,,club,Goldy,2026-12-22
-COL,AHL Goalie Coach,AHL,Matt Zaba,Goaltending Coach,Colorado Eagles,club,https://www.coloradoeagles.com/team/hockey-operations-staff,2026-12-22
-STL,Head Goalie Coach (NHL),NHL,David Alexander,Director of Goaltending,,club,https://www.nhl.com/blues/team/coaches,2026-12-22
+ANA,Director of Goaltending,Org,Sudarshan Maharaj,Director of Goaltending,,club,https://www.nhl.com/ducks/team/hockey-operations-staff,2026-12-24
+ANA,NHL Goalie Coach,NHL,Peter Budaj,Goaltending Coach,,club,https://www.nhl.com/ducks/news/ducks-name-maharaj-director-of-goaltending-hire-army-and-budaj-to-nhl-coaching-staff,2026-12-24
+ANA,Development Goalie Coach (AHL),AHL,Jeff Glass,Goaltending Coach,San Diego Gulls,club,https://www.sandiegogulls.com/team/hockey-operations,2026-12-24
+ANA,Goaltending Scout,,none,,,club,Goldy,2026-12-24
+BOS,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+BOS,NHL Goalie Coach,NHL,Bob Essensa,Goaltending Coach,,club,https://www.nhl.com/bruins/team/club-directory,2026-12-24
+BOS,Development Goalie Coach (AHL),Org,Mike Dunham,Goaltender Development Coach,,club,https://www.nhl.com/bruins/team/club-directory,2026-12-24
+BOS,Goaltending Scout,,none,,,club,Goldy,2026-12-24
+BOS,Affiliate goalie coach,ECHL,Fred Quistgard,Goaltending Coach,Maine Mariners,affiliate,Goldy,2026-12-24
+BUF,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+BUF,NHL Goalie Coach,NHL,Mike Bales,Goaltending Coach,,club,Goldy,2026-12-24
+BUF,Development Goalie Coach (AHL),AHL,Neil Conway,Goaltending Coach,Rochester Americans,club,https://www.amerks.com/team/hockey-operations-staff,2026-12-24
+BUF,Development Goalie Coach (AHL),Org,Seamus Kotyk,Goaltending Development Coach,,club,https://www.nhl.com/sabres/team/staff,2026-12-24
+BUF,Goaltending Scout,Org,Jack McNaughton,Goalie Scout,,club,https://www.nhl.com/sabres/team/staff,2026-12-24
+CAR,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+CAR,NHL Goalie Coach,NHL,Paul Schonfelder,Goaltending Coach,,club,https://www.nhl.com/hurricanes/team/staff,2026-12-24
+CAR,Development Goalie Coach (AHL),Org,Cam Ward,Assistant Goaltending Development Coach,,club,https://www.nhl.com/hurricanes/team/staff,2026-12-24
+CAR,Development Goalie Coach (AHL),Org,Jason Muzzatti,Goaltending Development Coach,,club,https://www.nhl.com/hurricanes/team/staff,2026-12-24
+CAR,Goaltending Scout,Org,Dustin Tokarski,Goalie Scout,,club,https://www.nhl.com/hurricanes/team/staff,2026-12-24
+CBJ,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+CBJ,NHL Goalie Coach,NHL,Niklas Backstrom,Goaltending Coach,,club,https://www.nhl.com/bluejackets/team/hockey-operations,2026-12-24
+CBJ,Development Goalie Coach (AHL),AHL,Brad Thiessen,Goaltending Coach,Cleveland Monsters,club,https://www.nhl.com/bluejackets/team/hockey-operations,2026-12-24
+CBJ,Goaltending Scout,,none,,,club,Goldy,2026-12-24
+CGY,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+CGY,NHL Goalie Coach,NHL,Jordan Sigalet,Senior Goaltending Coach,,club,https://www.nhl.com/flames/team/hockey-operations,2026-12-24
+CGY,NHL Goalie Coach,NHL,Jason LaBarbera,Goaltending Coach,,club,https://www.nhl.com/flames/team/hockey-operations,2026-12-24
+CGY,Development Goalie Coach (AHL),AHL,Mackenzie Skapski,Goalie Development Coach,Calgary Wranglers,club,https://calgarywranglers.com/hockey-staff/,2026-12-24
+CGY,Goaltending Scout,,none,,,club,Goldy,2026-12-24
+CHI,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+CHI,NHL Goalie Coach,NHL,Jimmy Waite,Goaltending Coach,,club,https://www.nhl.com/blackhawks/team/front-office,2026-12-24
+CHI,Development Goalie Coach (AHL),AHL,Matt Smith,"Developmental Goalie Coach, Rockford IceHogs",Rockford IceHogs,club,https://www.nhl.com/blackhawks/team/front-office,2026-12-24
+CHI,Goaltending Scout,Org,Dan Ellis,Goaltending Scout,,club,https://www.nhl.com/blackhawks/team/front-office,2026-12-24
+COL,Director of Goaltending,Org,Craig Billington,Director of Goaltending Evaluation/Special Projects,,club,https://www.nhl.com/avalanche/team/coaching-staff,2026-12-24
+COL,NHL Goalie Coach,NHL,Jussi Parkkila,Goaltending Coach,,club,https://www.nhl.com/avalanche/team/coaching-staff,2026-12-24
+COL,Development Goalie Coach (AHL),AHL,Matt Zaba,Goaltending Coach,Colorado Eagles,club,https://www.coloradoeagles.com/team/hockey-operations-staff,2026-12-24
+COL,Goaltending Scout,Org,Pavel Francouz,Goaltender Scout,,club,https://www.nhl.com/avalanche/team/coaching-staff,2026-12-24
+COL,Goaltending Scout,Org,Rick Wamsley,Goaltender Scout,,club,https://ingoalmag.com/goaltenders/rick-wamsley/,2026-12-24
+DAL,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+DAL,NHL Goalie Coach,NHL,Jeff Reese,Goaltending Coach,,club,https://www.nhl.com/stars/team/front-office,2026-12-24
+DAL,Development Goalie Coach (AHL),AHL,Ryan Daniels,"Goaltender Development Coach, Texas Stars (AHL)",Texas Stars,club,https://www.nhl.com/stars/team/front-office,2026-12-24
+DAL,Goaltending Scout,,none,,,club,Goldy,2026-12-24
+DET,Director of Goaltending,Org,Brian Daccord,Director of Goaltending & Scouting Development,,club,https://www.nhl.com/redwings/team/hockey-operations,2026-12-24
+DET,NHL Goalie Coach,NHL,Michael Leighton,Goaltending Coach,,club,https://www.nhl.com/redwings/team/hockey-operations,2026-12-24
+DET,Development Goalie Coach (AHL),AHL,Roope Koistinen,Goaltending Coach,Grand Rapids Griffins,club,https://griffinshockey.com/staff,2026-12-24
+DET,Goaltending Scout,Org,Matt Dopud,North American Goaltending Scout,,club,https://www.nhl.com/redwings/team/hockey-operations,2026-12-24
+DET,Goaltending Scout,Org,Petr Jaros,European Goaltending Scout,,club,https://www.nhl.com/redwings/team/hockey-operations,2026-12-24
+EDM,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+EDM,NHL Goalie Coach,NHL,Peter Aubry,Goaltending Coach,,club,https://www.nhl.com/oilers/team/hockey-operations,2026-12-24
+EDM,Development Goalie Coach (AHL),AHL,Piero Greco,Goaltending Coach (Bakersfield Condors),Bakersfield Condors,club,https://www.oursportscentral.com/services/releases/condors-hire-greco-as-goaltending-coach/n-6413945,2026-12-24
+EDM,Goaltending Scout,,none,,,club,Goldy,2026-12-24
+FLA,Director of Goaltending,Org,Roberto Luongo,Special Advisor to the General Manager,,club,https://www.nhl.com/panthers/info/roberto-luongo,2026-12-24
+FLA,NHL Goalie Coach,NHL,Robb Tallas,Goaltending Coach,,club,https://www.nhl.com/panthers/team/coaches,2026-12-24
+FLA,Development Goalie Coach (AHL),AHL,Patrick Dallaire,Goaltending Coach,Charlotte Checkers,club,https://www.nhl.com/panthers/team/coaches,2026-12-24
+FLA,Goaltending Scout,,none,,,club,https://www.nhl.com/panthers/team/scouts,2026-12-24
+FLA,Affiliate goalie coach,ECHL,Mike Filippone,Video/Goalie Coach,Savannah Ghost Pirates,affiliate,Goldy,2026-12-24
+FLA,Goaltending Consultant,Org,François Allaire,Goaltending Consultant,,club,https://www.nhl.com/panthers/info/roberto-luongo,2026-12-24
+LAK,Director of Goaltending,Org,Bill Ranford,Director of Goaltending,,club,https://lakingsinsider.com/2026/12/13/kings-director-of-goaltending-bill-ranford-talks-george-slukynsky-goaltending-development-process/,2026-12-24
+LAK,NHL Goalie Coach,NHL,Mike Buckley,Goaltending Coach,,club,https://www.nhl.com/kings/team/coaching-staff,2026-12-24
+LAK,Development Goalie Coach (AHL),AHL,Adam Brown,Goaltending Development Coach,Ontario Reign,club,https://ontarioreign.com/staff,2026-12-24
+LAK,Goaltending Scout,Org,Steve Mastalerz,Goaltender Development Coach and Scout,,club,https://www.nhl.com/kings/news/la-kings-announce-hockey-operations-staff-additions-2026-27-season,2026-12-24
+MIN,Director of Goaltending,Org,Sylvain Rodrigue,Director of Goaltending,,club,https://www.nhl.com/wild/team/staff-directory,2026-12-24
+MIN,NHL Goalie Coach,NHL,Frederic Chabot,Goaltending Coach,,club,https://www.nhl.com/wild/team/staff-directory,2026-12-24
+MIN,Development Goalie Coach (AHL),AHL,Richard Bachman,Goaltending Coach,Iowa Wild,club,https://www.iowawild.com/team/staff/hockey-operations-staff/,2026-12-24
+MIN,Goaltending Scout,,none,,,club,Goldy,2026-12-24
+MTL,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+MTL,NHL Goalie Coach,NHL,Marco Marciano,Goalie Coach,,club,https://www.nhl.com/canadiens/team/hockey-operations,2026-12-24
+MTL,Development Goalie Coach (AHL),AHL,Ilia Ejov,goalie coach,Laval Rocket,club,https://www.rocketlaval.com/en/press-release/presentation-coaching-staff-members/,2026-12-24
+MTL,Goaltending Scout,Org,Vincent Riendeau,Goalie and Russia Pro Scout,,club,https://www.nhl.com/canadiens/team/hockey-operations,2026-12-24
+NJD,Director of Goaltending,Org,Leo Luongo,"Director, Goaltending",,club,https://www.nhl.com/devils/team/staff-directory,2026-12-24
+NJD,NHL Goalie Coach,NHL,Dan Stewart,Goaltending Coach,,club,https://www.nhl.com/devils/team/staff-directory,2026-12-24
+NJD,Development Goalie Coach (AHL),AHL,Brian Eklund,Goaltending Coach,Utica Comets,club,https://www.uticacomets.com/team/hockey-operations,2026-12-24
+NJD,Goaltending Scout,Org,Manny Legace,Head Amateur Goalie Scout / Development Coach,,club,https://www.nhl.com/devils/team/staff-directory,2026-12-24
+NJD,Goaltending Scout,Org,Anders Nilsson,European Goalie Scout,,club,https://www.nhl.com/devils/team/staff-directory,2026-12-24
+NSH,Director of Goaltending,Org,Mitch Korn,Director Goaltending,,club,https://www.nhl.com/predators/team/hockey-operations,2026-12-24
+NSH,NHL Goalie Coach,NHL,Ben Vanderklok,Goaltending Coach,,club,https://www.nhl.com/predators/team/hockey-operations,2026-12-24
+NSH,Development Goalie Coach (AHL),AHL,Jordan DeKort,Professional Development Goaltending Coach,Milwaukee Admirals,club,https://www.nhl.com/predators/team/hockey-operations,2026-12-24
+NSH,Development Goalie Coach (AHL),Org,Jason Barron,Amateur Goaltending Development Coach,,club,https://www.nhl.com/predators/team/hockey-operations,2026-12-24
+NSH,Goaltending Scout,,none,,,club,https://www.nhl.com/predators/team/hockey-operations,2026-12-24
+NYI,Director of Goaltending,Org,Chris Terreri,Director of Goaltending Development and Scouting,,club,https://www.nhl.com/islanders/team/coaching-staff/index,2026-12-24
+NYI,NHL Goalie Coach,NHL,Sergei Naumovs,Goaltending Coach,,club,https://www.nhl.com/islanders/team/coaching-staff/index,2026-12-24
+NYI,Development Goalie Coach (AHL),,none,,,club,Goldy,2026-12-24
+NYI,Goaltending Scout,Org,Chris Terreri,Director of Goaltending Development and Scouting,,club,https://www.nhl.com/islanders/team/coaching-staff/index,2026-12-24
+NYI,Affiliate goalie coach,AHL,Kain Tisi,Goaltending Coach,Hamilton Hammers,affiliate,Goldy,2026-12-24
+NYR,Director of Goaltending,Org,Jonathan Quick,Director of Goaltending Development,,club,https://www.nhl.com/rangers/team/front-office,2026-12-24
+NYR,NHL Goalie Coach,NHL,Jeff Malcolm,Goaltending Coach,,club,https://www.nhl.com/rangers/team/front-office,2026-12-24
+NYR,Development Goalie Coach (AHL),AHL,Brendan Burke,Goaltending Coach,Hartford Wolf Pack,club,https://www.hartfordwolfpack.com/assets/doc/Wolf-Pack-2026-27-Bios-Transactions-c6ee0f9530.pdf,2026-12-24
+NYR,Goaltending Scout,Org,Scott Clemmensen,Goaltending Scout,,club,https://www.nhl.com/rangers/team/front-office,2026-12-24
+NYR,Goaltending Consultant,Org,Jean-Ian Filiatrault,Goaltending Consultant,,club,https://www.nhl.com/rangers/team/front-office,2026-12-24
+OTT,Director of Goaltending,Org,Maciej Szwoch,Coordinator of Goaltending Scouting and Development,,club,https://www.nhl.com/senators/team/hockeyops,2026-12-24
+OTT,NHL Goalie Coach,NHL,Justin Peters,Goaltending Coach,,club,https://www.nhl.com/senators/team/hockeyops,2026-12-24
+OTT,Development Goalie Coach (AHL),AHL,Paul Gibson,goaltending coach,Belleville Senators,club,https://bellevillesens.com/belleville-sens-round-out-coaching-staff-ahead-of-2026-27-season/,2026-12-24
+OTT,Goaltending Scout,Org,Maciej Szwoch,Coordinator of Goaltending Scouting and Development,,club,https://www.nhl.com/senators/team/hockeyops,2026-12-24
+PHI,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+PHI,NHL Goalie Coach,NHL,Kim Dillabaugh,Goaltending Coach,,club,https://www.nhl.com/flyers/team/staff/hockey-personnel,2026-12-24
+PHI,Development Goalie Coach (AHL),AHL,Brady Robinson,Goaltender Development Coach,Lehigh Valley Phantoms,club,https://www.phantomshockey.com/team/hockey-operations/,2026-12-24
+PHI,Goaltending Scout,Org,Ryan Cyr,Goaltender Scout & Development Consultant,,club,https://www.nhl.com/flyers/team/staff/hockey-personnel,2026-12-24
+PIT,Director of Goaltending,,none,,,club,https://www.nhl.com/penguins/team/staff,2026-12-24
+PIT,NHL Goalie Coach,NHL,Andy Chiodo,Goaltending Coach,,club,https://www.nhl.com/penguins/team/staff,2026-12-24
+PIT,Development Goalie Coach (AHL),AHL,Karel Popper,Wilkes-Barre/Scranton Goaltending Coach,Wilkes-Barre/Scranton Penguins,club,https://www.nhl.com/penguins/team/staff,2026-12-24
+PIT,Development Goalie Coach (AHL),ECHL,Anthony Butrico,Florida Everblades Goaltending Coach/Development,Florida Everblades,club,https://www.nhl.com/penguins/team/staff,2026-12-24
+PIT,Goaltending Scout,Org,Jon Elkin,"Amateur Scout, Goaltending",,club,https://www.nhl.com/penguins/team/staff,2026-12-24
+PIT,Goaltending Consultant,Org,Mike Chiasson,Goaltending Consultant,,club,https://www.nhl.com/penguins/team/staff,2026-12-24
+SEA,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+SEA,NHL Goalie Coach,NHL,Colin Zulianello,Goaltending Coach,,club,https://www.nhl.com/kraken/team/coaching-staff,2026-12-24
+SEA,Development Goalie Coach (AHL),,none,,,club,Goldy,2026-12-24
+SEA,Goaltending Scout,,none,,,club,Goldy,2026-12-24
+SEA,Affiliate goalie coach,AHL,Vince Stalletti,Goaltending Coach,Coachella Valley Firebirds,affiliate,https://cvfirebirds.com/2025/07/17/firebirds-add-vince-stalletti-to-coaching-staff/,2026-12-24
+SJS,Director of Goaltending,Org,Evgeni Nabokov,"Director, Goaltending",,club,https://www.nhl.com/sharks/team/front-office,2026-12-24
+SJS,NHL Goalie Coach,NHL,Thomas Speer,NHL Goaltending Coach,,club,https://www.nhl.com/sharks/team/front-office,2026-12-24
+SJS,Development Goalie Coach (AHL),Org,Ryan Miller,Goalie Scout & Goaltending Development,,club,https://www.nhl.com/sharks/team/front-office,2026-12-24
+SJS,Goaltending Scout,Org,Ryan Miller,Goalie Scout & Goaltending Development,,club,https://www.nhl.com/sharks/team/front-office,2026-12-24
+STL,Director of Goaltending,Org,David Alexander,Director of Goaltending,,club,https://www.nhl.com/blues/team/coaches,2026-12-24
+STL,NHL Goalie Coach,NHL,David Alexander,Director of Goaltending,,club,https://www.nhl.com/blues/team/coaches,2026-12-24
+STL,Development Goalie Coach (AHL),AHL,Brandon Wildung,Goaltending Coach,Springfield Thunderbirds,club,https://springfieldthunderbirds.com/staff,2026-12-24
+STL,Development Goalie Coach (AHL),Org,Brian Elliott,Goalie Development Coach,,club,https://www.nhl.com/blues/team/front-office,2026-12-24
+STL,Goaltending Scout,Org,Jack Caruso,Hockey Video Analyst & Goaltending Scout,,club,https://nhl.com/blues/team/front-office,2026-12-24
+TBL,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+TBL,NHL Goalie Coach,NHL,Frantz Jean,Goaltending Coach,,club,https://www.nhl.com/lightning/team/hockey-staff,2026-12-24
+TBL,Development Goalie Coach (AHL),AHL,Maxime Vaillancourt,Goaltending Coach,Syracuse Crunch,club,https://syracusecrunch.com/staff-directory?path=mhockey,2026-12-24
+TBL,Goaltending Scout,Org,Jared Waimon,Goaltending Scout,,club,https://www.nhl.com/lightning/team/hockey-staff,2026-12-24
+TOR,Director of Goaltending,Org,Curtis McElhinney,"Director, Goaltending Development and Scouting",,club,https://nhl.com/mapleleafs/team/management,2026-12-24
+TOR,NHL Goalie Coach,NHL,Curtis Sanford,Goaltending Coach,,club,https://nhl.com/mapleleafs/team/management,2026-12-24
+TOR,Development Goalie Coach (AHL),AHL,Hannu Toivonen,Goaltending Coach,Toronto Marlies,club,https://nhl.com/mapleleafs/team/management,2026-12-24
+TOR,Goaltending Scout,,none,,,club,Goldy,2026-12-24
+UTA,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+UTA,NHL Goalie Coach,NHL,Corey Schwab,Goaltending Coach,,club,https://www.nhl.com/utah/team/staff-directory,2026-12-24
+UTA,Development Goalie Coach (AHL),AHL,Jeff Hill,Goaltending Development Coach (Tucson Roadrunners),Tucson Roadrunners,club,https://www.nhl.com/utah/team/staff-directory,2026-12-24
+UTA,Goaltending Scout,Org,Clay Adams,Head of Goaltending Scouting & Development,,club,https://www.nhl.com/utah/team/staff-directory,2026-12-24
+VAN,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+VAN,NHL Goalie Coach,NHL,Marko Torenius,Goaltending Coach of the Vancouver Canucks,,club,https://www.nhl.com/canucks/news/canucks-announce-changes-to-goaltending-coaching-and-development,2026-12-24
+VAN,Development Goalie Coach (AHL),AHL,Justin Pogge,Goaltending Coach,Abbotsford Canucks,club,https://www.oursportscentral.com/services/releases/abbotsford-canucks-announce-updates-to-coaching-staff/n-6395267,2026-12-24
+VAN,Development Goalie Coach (AHL),Org,Ian Clark,Goalie Scout and Goaltending Development Coach,,club,https://www.nhl.com/canucks/news/canucks-announce-changes-to-goaltending-coaching-and-development,2026-12-24
+VAN,Goaltending Scout,Org,Ian Clark,Goalie Scout and Goaltending Development Coach,,club,https://www.nhl.com/canucks/news/canucks-announce-changes-to-goaltending-coaching-and-development,2026-12-24
+VGK,Director of Goaltending,Org,Sean Burke,"Director of Goaltending, NHL Goaltending Coach",,club,https://www.nhl.com/goldenknights/team/front-office,2026-12-24
+VGK,NHL Goalie Coach,NHL,Sean Burke,"Director of Goaltending, NHL Goaltending Coach",,club,https://www.nhl.com/goldenknights/team/front-office,2026-12-24
+VGK,Development Goalie Coach (AHL),AHL,Fred Brathwaite,Goaltending Coach,Henderson Silver Knights,club,https://www.hendersonsilverknights.com/hockey-operations/,2026-12-24
+VGK,Development Goalie Coach (AHL),Org,Mike Rosati,Manager of Goaltending Development and Scouting,,club,https://www.nhl.com/goldenknights/team/front-office,2026-12-24
+VGK,Goaltending Scout,Org,Mike Rosati,Manager of Goaltending Development and Scouting,,club,https://www.nhl.com/goldenknights/team/front-office,2026-12-24
+WPG,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+WPG,NHL Goalie Coach,NHL,Wade Flaherty,NHL Assistant Coach / Goaltending Coach,,club,https://nhl.com/jets/team/hockey-operations,2026-12-24
+WPG,Development Goalie Coach (AHL),AHL,Drew MacIntyre,Developmental Goaltending Coach,Manitoba Moose,club,https://www.nhl.com/jets/team/hockey-operations,2026-12-24
+WPG,Goaltending Scout,,none,,,club,Goldy,2026-12-24
+WSH,Director of Goaltending,,none,,,club,Goldy,2026-12-24
+WSH,NHL Goalie Coach,NHL,Scott Murray,Goaltending Coach,,club,https://www.nhl.com/capitals/team/staff,2026-12-24
+WSH,NHL Goalie Coach,NHL,Connor Leslie,Goaltending Assistant,,club,https://www.nhl.com/capitals/team/staff,2026-12-24
+WSH,Development Goalie Coach (AHL),AHL,Juha Lehtola,"Associate Goaltending Coach, Hershey Bears",Hershey Bears,club,https://www.nhl.com/capitals/team/staff,2026-12-24
+WSH,Goaltending Scout,,none,,,club,https://www.nhl.com/capitals/team/staff,2026-12-24

@@ -5,10 +5,10 @@ depth-chart.csv, built from the NHL feed: roster and prospect lists) and keeps o
 name, catches, birth year, draft and where the goalie plays now. No agents or contracts (still being verified).
 NHL-level goalies are not taken from this file: the page lists them live from goalies-data.js.
 
-Depth Charts round (Goldy, 2026-11-27): also reads the same folder's staff.csv (goalie coaches and goaltending staff;
-only rows marked confirmed with a club source page) and team-defence.csv (Natural Stat Trick 5v5 team rates against).
+Depth Charts round (Goldy, 2026-11-27): also reads the same folder's team-defence.csv (Natural Stat Trick 5v5 team rates
+against), and data/depth/goalie-coaches.csv (every club's goaltending staff in Goldy's four roles, from Goldy's sheet).
 
-    python build_nhl_teams.py path/to/depth-chart.csv path/to/staff.csv path/to/team-defence.csv
+    python build_nhl_teams.py path/to/depth-chart.csv path/to/team-defence.csv
 
 Goldy's depth sheets (2026-12-21): data/depth/*-sheet.csv hold the clubs Goldy filled in by hand (working sheet), one
 division at a time, with contracts and agents from Goldy's own research. For those clubs the sheet replaces the feed rows: EBUG, AHL, ECHL and prospects. A row is shown
@@ -27,7 +27,7 @@ DIVISIONS = [
 LEVELS = ["AHL", "ECHL", "Prospects"]
 
 src = sys.argv[1]
-staff_src, def_src = (sys.argv[2:4] + [None, None])[:2]
+def_src = (sys.argv[2:3] + [None])[0]
 SEASON = "2026-27"
 CLUBS = {t for _, _, ts in DIVISIONS for t in ts}   # drops old Arizona rows (the rights moved to Utah)
 rows = [r for r in csv.DictReader(open(src, encoding="utf-8")) if r["level"] in LEVELS and r["club"] in CLUBS]
@@ -85,34 +85,26 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "dept
 out = {"asOf": as_of, "divisions": [{"name": n, "conf": c, "teams": t} for n, c, t in DIVISIONS], "depth": depth,
        "deals": deals, "nhl": nhl, "ufa": ufa, "affiliates": affiliates, "sheet": {c: max([r["checked"] for r in rs if r["checked"]] or [""]) for c, rs in sheet.items()}}
 
-# Goaltending staff: confirmed this season on the club's own staff page; NHL bench first, then the farm, then the front office
-ROLES = ["Head Goalie Coach (NHL)", "Assistant Goalie Coach", "AHL Goalie Coach", "ECHL Goalie Coach", "Director of Goaltending",
-         "Director of Goaltending Development", "Goaltending Consultant / Video", "Goaltending Scout"]
-if staff_src:
-    srows = [r for r in csv.DictReader(open(staff_src, encoding="utf-8")) if r["season"] == SEASON and r["status"] == "confirmed"
-             and r["source_url"] and r["club"] in CLUBS and r["role_group"] in ROLES]
-    staff, links = {}, {}
-    for r in sorted(srows, key=lambda r: (r["club"], ROLES.index(r["role_group"]), r["person"])):
-        if any(p["name"] == r["person"] and p["title"] == r["title_exact"].strip() for p in staff.get(r["club"], [])): continue   # listed twice on one page
-        staff.setdefault(r["club"], []).append({"name": r["person"], "title": r["title_exact"].strip(), "level": r["level"], "role": r["role_group"]})
-        if r["source_url"] not in links.setdefault(r["club"], []): links[r["club"]].append(r["source_url"])
-    # Goldy's own coach list wins (2026-12-22): a row here replaces the club's rows for that role, and any other row for that person
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "depth", "goalie-coaches.csv"), encoding="utf-8") as f:
-        ours = [r for r in csv.DictReader(f) if r["club"] in CLUBS]
-    # employer "affiliate": works for the AHL or ECHL team, not the NHL club (Goldy, 2026-12-23), so the name goes with that team
-    farm = {}
-    for r in ours:
-        if r["employer"] == "affiliate": farm.setdefault(r["club"], {}).setdefault(r["level"], []).append({"name": r["name"], "title": r["title"]})
-    for c in {r["club"] for r in ours}:
-        mine = [r for r in ours if r["club"] == c]
-        roles, names = {r["role_group"] for r in mine}, {r["name"] for r in mine}
-        staff[c] = [p for p in staff.get(c, []) if p["role"] not in roles and p["name"] not in names] + [
-            {"name": r["name"], "title": r["title"], "level": r["level"], "role": r["role_group"]} for r in mine if r["employer"] != "affiliate"]
-        staff[c].sort(key=lambda p: ROLES.index(p["role"]))
-        for r in mine:
-            if r["source"].startswith("http") and r["source"] not in links.setdefault(c, []): links[c].append(r["source"])
-    out.update(staff=staff, affiliateCoaches=farm, staffLinks=links, staffAsOf=max(r["source_date"] or r["as_of"] for r in srows))
-    print(len(srows), "confirmed staff,", len(staff), "clubs")
+# Goaltending staff: Goldy's sheet (data/depth/goalie-coaches.csv), in Goldy's four roles (2026-12-24), Director first.
+# "none" = Goldy confirmed nobody holds the role; a role with no row at all is a gap still to fill
+ROLES = ["Director of Goaltending", "NHL Goalie Coach", "Development Goalie Coach (AHL)", "Goaltending Consultant", "Goaltending Scout"]
+staff, links, farm = {}, {}, {}
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "depth", "goalie-coaches.csv"), encoding="utf-8") as f:
+    crew = [r for r in csv.DictReader(f) if r["club"] in CLUBS and r["name"] != "none"]
+# employer "affiliate": works for the AHL or ECHL team, not the NHL club (Goldy, 2026-12-23), so the name goes with that team
+for r in crew:
+    if r["employer"] == "affiliate":
+        farm.setdefault(r["club"], {}).setdefault(r["level"], []).append({"name": r["name"], "title": r["title"]})
+for r in sorted((r for r in crew if r["employer"] != "affiliate"), key=lambda r: ROLES.index(r["role_group"])):
+    here = staff.setdefault(r["club"], [])
+    same = next((p for p in here if p["name"] == r["name"]), None)
+    if same:                                            # one person in two roles shows once, under the first
+        if r["level"] == "NHL": same["level"] = "NHL"
+    else:
+        here.append({"name": r["name"], "title": r["title"], "level": r["level"], "role": r["role_group"]})
+    if r["source"].startswith("http") and r["source"] not in links.setdefault(r["club"], []): links[r["club"]].append(r["source"])
+out.update(staff=staff, affiliateCoaches=farm, staffLinks=links, staffAsOf=max(r["checked"] for r in crew))
+print(sum(map(len, staff.values())), "goaltending staff,", len(staff), "clubs")
 # Team defence at 5v5 (Natural Stat Trick): the daily pull in data/nst/ when it is there, else the research folder's snapshot
 daily = team_defence()
 if daily:
