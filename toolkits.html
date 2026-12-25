@@ -541,7 +541,7 @@ main.wrap > .lid{margin-bottom:-24px}
   <!-- Video Analysis Guide (Goldy, 2026-12-15): step-by-step guide to building your own goalie tracking model on an RTX card; the module is video-analysis-guide.html -->
   <section class="bv" id="video" aria-labelledby="h-video">
   <div class="bd bd-vid">
-    <div class="pho"><video id="vag-clip" src="media/tracking-model.mp4" poster="media/tracking-model.jpg" muted loop playsinline preload="metadata" aria-label="A goalie in practice with the tracking model's wireframe drawn over the body"></video></div>
+    <div class="pho"><video id="vag-clip" src="photos/toolkits/tracking-model-loop.mp4" poster="photos/toolkits/tracking-model-loop.jpg" muted loop playsinline preload="metadata" aria-label="A goalie in practice with the tracking model's wireframe drawn over the body"></video></div>
     <div class="top"><h2 id="h-video">Tracking Model Guide</h2>
       <p class="lead">Build your own goalie tracking model on an NVIDIA RTX graphics card. Eight steps from setting up the machine to tracking the goalie's joints, mapping the rink, flagging posture and positioning faults, and checking the model against your own eye.</p>
       <a class="go" id="vag-go" href="video-analysis-guide.html"><span>Start the guide</span> <i>→</i></a></div>
@@ -736,7 +736,7 @@ main.wrap > .lid{margin-bottom:-24px}
 (function () {
   const v = document.getElementById("vag-clip");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { v.controls = true; return; }
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause(); }, { threshold: .25 }).observe(v);
+  new IntersectionObserver((es) => { if (es[es.length - 1].isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause(); }, { threshold: .25 }).observe(v);
 })();
 </script>
 <script>
