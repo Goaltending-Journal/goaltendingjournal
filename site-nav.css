@@ -104,11 +104,12 @@
 /* The full journal name stays for screen readers. */
 .topbar .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .topbar .brand:hover { text-decoration: none; color: var(--accent); }
-.topbar nav { display: flex; gap: 2px 22px; font-size: 14px; }
-.topbar nav a { position: relative; display: block; padding-block: 18px; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 0.15s ease; }
+/* Menu lettering matches the homepage's small labels (Goldy, 2026-12-24); every page with this bar loads JetBrains Mono */
+.topbar nav { display: flex; gap: 2px 24px; font: 500 12px/1.6 var(--f-data); letter-spacing: 0.12em; text-transform: uppercase; }
+.topbar nav a { position: relative; display: block; padding-block: 19px; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 0.15s ease; }
 .topbar nav a:hover { color: var(--fg); text-decoration: none; }
 .topbar nav a[aria-current] { color: var(--fg); }
-.topbar nav a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); }
+.topbar nav a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0.12em; bottom: -1px; height: 2px; background: var(--accent); }
 .topbar a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .skip { position: absolute; left: 16px; top: -48px; z-index: 40; background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 3px; font: 500 14px var(--sans); text-decoration: none; }
 .skip:focus { top: 8px; }
@@ -119,7 +120,7 @@
   .topbar nav { overflow-x: auto; white-space: nowrap; scrollbar-width: none; gap: 20px; padding-right: clamp(16px, 4vw, 40px); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
   .topbar nav::-webkit-scrollbar { display: none; }
   .topbar .brand { font-size: clamp(11.5px, 3.2vw, 14px); letter-spacing: 0.12em; }
-  .topbar nav a { padding-block: 12px; }
+  .topbar nav a { padding-block: 18px; }
 }
 
 /* Footer on every page but the homepage (Goldy, 2026-11-27): name and Copyright left; Built by GoldyDev30 and Settings as plain links right (no bubbles).
