@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.49.7 · 24 December 2026
+- The Knowledge Base opens on its own panel, with Open Source on GitHub back where it belongs. GitHub Files is now one of the four panels beside it, with a new photo.
+
 ## v0.49.6 · 24 December 2026
 - **New look for About.** Mission & Purpose, Ethics & Standards, Knowledge Base and Donate open as slanted photo panels: pick one and it widens, with its content below.
 - Mission & Purpose has new text for coaches, researchers and everyone.

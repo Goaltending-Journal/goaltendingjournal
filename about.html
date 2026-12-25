@@ -230,9 +230,9 @@ td.fee.no { color: var(--muted); }
   .st.many { height: 300px; --k: 18px; overflow-x: auto; } .st.many button { flex: 0 0 60px; transition: flex-basis .45s; } .st.many button[aria-selected="true"] { flex-basis: 210px; } .st.many b { font-size: 15px; }
   .pnl, .ab-out, .ab-rows > * { grid-template-columns: minmax(0, 1fr); } .ab-rows > * { padding: 20px 0; }
 }
-/* One line that links out, between two rules: GitHub on Mission, the tip jar on Donate */
+/* One line that links out, between two rules: GitHub on Knowledge Base, the tip jar on Donate */
 .ab-go { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; margin: 44px 0 0; padding: 20px 0; border-block: 1px solid var(--gold); color: var(--fg); text-decoration: none; font: 600 21px/1.25 var(--display); }
-#purpose, #donate { --gold: #c9a45c; }
+#donate { --gold: #c9a45c; }
 .hello.hello { font: 600 21px/1.3 var(--display); }
 .pull.pull { font: 400 clamp(21px, 2.5vw, 26px)/1.32 var(--display); letter-spacing: -.01em; color: var(--crease); margin: 26px 0; text-wrap: balance; }
 .nc-sign { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
@@ -359,18 +359,6 @@ td.fee.no { color: var(--muted); }
           <p>When it comes to the user's experience, the GRP strives to find that perfect middle ground. We aim to avoid being so boring that you fall asleep browsing the project, but not so colorful and dynamic that it makes you dizzy.</p>
           <p>Complex research is tedious and boring. Data visualization, a key principle in relating research to users, is more interactive and provides more agency. We hope to continue exploring that middle ground and appreciate your feedback and bug reports!</p></div></div>
       <!-- Open source on GitHub, moved here from the Knowledge Base (Goldy, 2026-12-24) -->
-      <a class="ab-go gh-go" id="open-source" href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener"><svg class="gh-mk" aria-hidden="true"><use href="#ghMark"/></svg><span>Open source on GitHub</span>
-          <svg class="gh-graph" viewBox="0 0 320 170" aria-hidden="true">
-            <path id="ghg-main" class="br main" d="M10 85H310"/>
-            <path id="ghg-a" class="br" style="--c:var(--t-dev)" d="M50 85C70 85 70 38 95 38H165C190 38 190 85 210 85"/>
-            <path id="ghg-b" class="br" style="--c:var(--t-psy)" d="M120 85C140 85 140 132 165 132H235C260 132 260 85 280 85"/>
-            <g class="cm main"><circle cx="20" cy="85" r="5"/><circle cx="50" cy="85" r="5"/><circle cx="120" cy="85" r="5"/><circle cx="210" cy="85" r="6"/><circle cx="280" cy="85" r="6"/><circle class="head" cx="305" cy="85" r="7"/></g>
-            <g class="cm" style="--c:var(--t-dev)"><circle cx="105" cy="38" r="4.5"/><circle cx="135" cy="38" r="4.5"/><circle cx="160" cy="38" r="4.5"/></g>
-            <g class="cm" style="--c:var(--t-psy)"><circle cx="175" cy="132" r="4.5"/><circle cx="205" cy="132" r="4.5"/><circle cx="230" cy="132" r="4.5"/></g>
-            <circle class="pl" r="3" style="--c:var(--t-dev)"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#ghg-a"/></animateMotion></circle>
-            <circle class="pl" r="3" style="--c:var(--t-psy)"><animateMotion dur="3.8s" begin="-1.6s" repeatCount="indefinite"><mpath href="#ghg-b"/></animateMotion></circle>
-            <circle class="pl" r="3.2" style="--c:var(--gold)"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#ghg-main"/></animateMotion></circle>
-          </svg></a>
     </section>
 
     <section class="sec" id="ethics" aria-labelledby="h-ethics">
@@ -416,17 +404,32 @@ td.fee.no { color: var(--muted); }
         <linearGradient id="arcRO" gradientUnits="userSpaceOnUse" x1="60" y1="212" x2="136" y2="75"><stop offset="0" style="stop-color:var(--t-vis)"/><stop offset="1" style="stop-color:var(--t-dev)"/></linearGradient>
         <marker id="loopArrowpsy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-psy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowvis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-vis)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowdev" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-dev)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
       </defs></svg>
-      <!-- The four strips are the tabs (Goldy, 2026-12-24); they replaced the animated Spotlight menu. sources-view.js opens them -->
+      <!-- The five strips are the tabs (Goldy, 2026-12-24); they replaced the animated Spotlight menu. sources-view.js opens them -->
       <div class="st kb-st" role="tablist" aria-label="Knowledge Base">
-        <button type="button" role="tab" id="srt-gh" aria-controls="srp-gh" aria-selected="true"><span class="p" style="--img: url(photos/about/github.jpg); background-position: 22% 50%"></span><b>GitHub Files</b></button>
+        <button type="button" role="tab" id="srt-kb" aria-controls="srp-kb" aria-selected="true"><span class="p" style="--img: url(photos/about/knowledge.jpg); --x: 22%"></span><b>Knowledge Base</b></button>
+        <button type="button" role="tab" id="srt-gh" aria-controls="srp-gh" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/files.jpg); --x: 20%"></span><b>GitHub Files</b></button>
         <button type="button" role="tab" id="srt-jr" aria-controls="srp-jr" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/gear.jpg)"></span><b>Journals</b></button>
         <button type="button" role="tab" id="srt-rp" aria-controls="srp-rp" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/reports.jpg)"></span><b>GRP Reports</b></button>
         <button type="button" role="tab" id="srt-lp" aria-controls="srp-lp" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/lesson.jpg)"></span><b>Learning Methods</b></button>
       </div>
-      <div class="ab-out kb-lead"><h2 id="h-resources">Knowledge Base</h2><div class="ab-tx">
+      <div class="src-panel" role="tabpanel" id="srp-kb" aria-labelledby="srt-kb" tabindex="0">
+      <div class="ab-out"><h2 id="h-resources">Knowledge Base</h2><div class="ab-tx">
         <p>The GRP is intentionally designed as an original and creative open-source project on GitHub. The code behind the site and the data we keep on every study are shared in a way that is meant to be novel, valued, and useful for the goaltending community.</p>
       </div></div>
-      <div class="src-panel" role="tabpanel" id="srp-gh" aria-labelledby="srt-gh" tabindex="0">
+      <a class="ab-go gh-go" id="open-source" href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener"><svg class="gh-mk" aria-hidden="true"><use href="#ghMark"/></svg><span>Open source on GitHub</span>
+          <svg class="gh-graph" viewBox="0 0 320 170" aria-hidden="true">
+            <path id="ghg-main" class="br main" d="M10 85H310"/>
+            <path id="ghg-a" class="br" style="--c:var(--t-dev)" d="M50 85C70 85 70 38 95 38H165C190 38 190 85 210 85"/>
+            <path id="ghg-b" class="br" style="--c:var(--t-psy)" d="M120 85C140 85 140 132 165 132H235C260 132 260 85 280 85"/>
+            <g class="cm main"><circle cx="20" cy="85" r="5"/><circle cx="50" cy="85" r="5"/><circle cx="120" cy="85" r="5"/><circle cx="210" cy="85" r="6"/><circle cx="280" cy="85" r="6"/><circle class="head" cx="305" cy="85" r="7"/></g>
+            <g class="cm" style="--c:var(--t-dev)"><circle cx="105" cy="38" r="4.5"/><circle cx="135" cy="38" r="4.5"/><circle cx="160" cy="38" r="4.5"/></g>
+            <g class="cm" style="--c:var(--t-psy)"><circle cx="175" cy="132" r="4.5"/><circle cx="205" cy="132" r="4.5"/><circle cx="230" cy="132" r="4.5"/></g>
+            <circle class="pl" r="3" style="--c:var(--t-dev)"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#ghg-a"/></animateMotion></circle>
+            <circle class="pl" r="3" style="--c:var(--t-psy)"><animateMotion dur="3.8s" begin="-1.6s" repeatCount="indefinite"><mpath href="#ghg-b"/></animateMotion></circle>
+            <circle class="pl" r="3.2" style="--c:var(--gold)"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#ghg-main"/></animateMotion></circle>
+          </svg></a>
+      </div>
+      <div class="src-panel" role="tabpanel" id="srp-gh" aria-labelledby="srt-gh" tabindex="0" hidden>
       </div>
       <div class="src-panel" role="tabpanel" id="srp-jr" aria-labelledby="srt-jr" tabindex="0" hidden>
             <div class="kb-r"><h3>Journals</h3><div><h4 class="j-h">Open-access sports journals</h4>
@@ -576,7 +579,7 @@ td.fee.no { color: var(--muted); }
   const DEF = "welcome";
   const OLD = { "how-it-works": "purpose", mission: "purpose", vision: "purpose", promise: "purpose",
     // The Loop and Coaching Design moved to the Knowledge Base's Learning Design tab (Goldy, 2026-12-21)
-    model: "resources", "coaching-design": "resources", "learning-design": "resources", "extreme-learning": "resources", "open-source": "purpose",
+    model: "resources", "coaching-design": "resources", "learning-design": "resources", "extreme-learning": "resources", "open-source": "resources",
     features: DEF, "whats-here": DEF, oracles: DEF, briefs: DEF, "peer-reviews": DEF, conferences: DEF, "nhl-dataviz": DEF,
     // The Knowledge Base (was Sources, then Toolkits > Resources) is back on About under Ethics & Standards (Goldy, 2026-12-11); its id stays "resources"
     "knowledge-base": "resources", sources: "resources",
@@ -603,8 +606,7 @@ td.fee.no { color: var(--muted); }
     const part = el && box.contains(el) ? el : null;   // old names, and parts such as #std-2-3 or #mp-coaches
     const tab = part && part.closest(".pnl"); if (tab) openTab(document.getElementById(tab.getAttribute("aria-labelledby")));
     const pn = part && part.closest(".src-panel");   // a part inside a Knowledge Base tab opens that tab
-    if (pn) { try { localStorage.setItem("grj:sources-tab", pn.getAttribute("aria-labelledby")); } catch (e) {}
-      const tb = document.getElementById(pn.getAttribute("aria-labelledby")); if (pn.hidden && tb) tb.click(); }
+    if (pn && pn.hidden) document.getElementById(pn.getAttribute("aria-labelledby")).click();
     id = OLD[id] || (part && !ids.includes(id) ? part.closest(".sec").id : id); if (!ids.includes(id)) id = DEF;
     box.querySelectorAll(":scope > .sec").forEach((s) => s.classList.toggle("on", s.id === id));
     btns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.v === id)));
