@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Jost:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="site-nav.css">
 <link rel="stylesheet" href="learn.css">
 <script src="theme.js"></script>
@@ -78,9 +78,9 @@ main.wrap > .lid{margin-bottom:-24px}
 .bframe{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
 .railcol{position:sticky;top:76px;display:grid;gap:14px}
 .brail{padding:2px 0}
-.brail h5{margin:0 0 8px;font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--fog)}
+.brail h5{margin:0 0 8px;font:500 11px/1 var(--f-data);letter-spacing:.12em;text-transform:uppercase;color:var(--fog)}
 .views{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.views button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--chalk);font:500 14px var(--f-body);text-align:left;cursor:pointer}
+.views button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;background:none;color:var(--chalk);font:500 14px var(--f-body);text-align:left;cursor:pointer}
 .views button i{--c:var(--jade-c);width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);flex:none}
 .views button:hover{background:color-mix(in srgb,var(--crease) 8%,transparent)}
 .views button[aria-current="true"]{background:color-mix(in srgb,var(--crease) 18%,transparent);font-weight:700}
@@ -310,7 +310,7 @@ main.wrap > .lid{margin-bottom:-24px}
 .tk-gap small{font-size:12px;color:var(--fog)}
 .tk-gap small b{color:var(--chalk);font-weight:600}
 @media (prefers-reduced-motion:reduce){.tk-st.active::before{animation:none}}
-@media (max-width:880px){.bframe{grid-template-columns:minmax(0,1fr)}.railcol{position:static}.views{display:flex;flex-wrap:wrap;gap:6px}.views button{width:auto;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}}
+@media (max-width:880px){.bframe{grid-template-columns:minmax(0,1fr)}.railcol{position:static}.views{display:flex;flex-wrap:wrap;gap:6px}.views button{width:auto;padding:7px 12px;border:1px solid var(--line);font-size:13px}}
 /* Glossary Toolkit (Goldy, 2026-12-15): every GRP term A to Z, last in the rail. Terms and the Research 101 acronyms come from
    glossary-data.js (one list for both pages). Open layout: hairline rows, no boxes. */
 /* Watch & Listen Toolkit (Goldy, 2026-12-15, layout A "Featured screen"): one featured talk that plays on the page after a

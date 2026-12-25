@@ -39,8 +39,6 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-/* The site's three fonts only (Goldy, 2026-12-24): Geist titles, Manrope reading text, JetBrains Mono labels. */
-html:root { --serif: var(--f-body); --sans: var(--f-body); --label: var(--f-data); --mono: var(--f-data); }
 .site-foot { --g: max(clamp(16px, 4vw, 40px), 50vw - 720px); }   /* lines up with the Oracle frame */
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 ::selection { background: var(--accent-soft); }
