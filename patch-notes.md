@@ -12,6 +12,7 @@
 -->
 
 ## v0.49.8 · 24 December 2026
+- Donate is now called Support, with a new [Contributions](about.html#contributions) panel on how the GRP will give back to goaltending researchers through its virtual Conferences.
 - Photo credit: the photography across the site is by Trent Swanson and Mountain Town Hockey. The credit is in Ethics & Standards, under [Licensing](about.html#std-11-2).
 - Research 101 has a new opening page: a close-up from the ice up top, then the five lessons as direct links. Lessons you've finished are marked, and the link picks up where you left off.
 - The Tracking Model Guide opens on a looping clip of the model at work: a goalie in practice with the wireframe drawn on. Its eight steps are direct links too.

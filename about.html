@@ -187,7 +187,7 @@ td.fee.no { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .lid .lid-seed, .lid .lid-seed g { animation: none; } }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* One layout for every About view (Goldy picked "D3 Angled", 2026-12-24): slanted photo panels, square edges, no cards and no colour rail.
-   Pages with parts (Mission, Ethics, Knowledge Base, Donate): each panel is a tab; the open one widens and its text shows below (script: "About panels").
+   Pages with parts (Mission, Ethics, Knowledge Base, Support): each panel is a tab; the open one widens and its text shows below (script: "About panels").
    Patch Notes and Settings are plain rows with no photo (Goldy). Text rows below: title in the margin, text beside it. */
 .st, .rules li, .ab-go { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .st { display: flex; height: 460px; --k: 52px; --g: 6px; }
@@ -209,6 +209,7 @@ td.fee.no { color: var(--muted); }
 .ab-t { margin: 0; font: 600 clamp(34px, 5vw, 50px)/1.02 var(--display); letter-spacing: -.02em; color: var(--chalk); }
 .ab-t + .ab-tx { margin-top: 18px; }
 .ab-tx p { margin: 0 0 15px; font: 16.5px/1.65 var(--f-body); color: var(--chalk); }
+.ab-tx p a { color: var(--accent); }
 .ab-tx > p:last-child { margin-bottom: 0; }
 .ab-rows { list-style: none; margin: 34px 0 0; padding: 0; border-bottom: 1px solid var(--line); }
 .ab-rows > * { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--line); }
@@ -224,9 +225,9 @@ td.fee.no { color: var(--muted); }
   .st.many { height: 300px; --k: 18px; overflow-x: auto; } .st.many button { flex: 0 0 60px; transition: flex-basis .45s; } .st.many button[aria-selected="true"] { flex-basis: 210px; } .st.many b { font-size: 15px; }
   .pnl, .ab-out, .ab-rows > * { grid-template-columns: minmax(0, 1fr); } .ab-rows > * { padding: 20px 0; }
 }
-/* One line that links out, between two rules: GitHub on Knowledge Base, the tip jar on Donate */
+/* One line that links out, between two rules: GitHub on Knowledge Base, the tip jar on Support */
 .ab-go { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; margin: 44px 0 0; padding: 20px 0; border-block: 1px solid var(--gold); color: var(--fg); text-decoration: none; font: 600 21px/1.25 var(--display); }
-#donate { --gold: #c9a45c; }
+#support { --gold: #c9a45c; }
 .hello.hello { font: 600 21px/1.3 var(--display); }
 .pull.pull { font: 400 clamp(21px, 2.5vw, 26px)/1.32 var(--display); letter-spacing: -.01em; color: var(--crease); margin: 26px 0; text-wrap: balance; }
 .nc-sign { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
@@ -304,7 +305,7 @@ td.fee.no { color: var(--muted); }
       <li><button type="button" data-v="ethics"><i></i>Ethics &amp; Standards</button></li>
       <li><button type="button" data-v="resources"><i></i>Knowledge Base</button></li>
       <li><button type="button" data-v="patch-notes"><i></i>Patch Notes</button></li>
-      <li><button type="button" data-v="donate"><i></i>Donate</button></li>
+      <li><button type="button" data-v="support"><i></i>Support</button></li>
       <li><button type="button" data-v="settings"><i></i>Settings</button></li>
     </ul></nav></aside>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -501,15 +502,20 @@ td.fee.no { color: var(--muted); }
       <ol class="pn ab-rows" id="pn-list"><li class="pn-empty">Loading the patch notes…</li></ol>
     </section>
 
-    <!-- Donate (Goldy, 2026-11-25): the Ko-fi tip jar moved here from the page header -->
-    <section class="sec" id="donate" aria-label="Donate">
-      <div class="st" role="tablist" aria-label="Donate">
-        <button type="button" role="tab" id="dnt-free" aria-controls="dn-free" aria-selected="true"><span class="p" style="--img: url(photos/about/donate.jpg)"></span><b>Donate</b></button>
+    <!-- Support (was Donate until Goldy, 2026-12-24): the Ko-fi tip jar, and how the GRP contributes to researchers -->
+    <section class="sec" id="support" aria-label="Support">
+      <div class="st" role="tablist" aria-label="Support">
+        <button type="button" role="tab" id="dnt-free" aria-controls="dn-free" aria-selected="true"><span class="p" style="--img: url(photos/about/donate.jpg)"></span><b>Support</b></button>
         <button type="button" role="tab" id="dnt-tips" aria-controls="dn-tips" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/research.jpg)"></span><b>What Tips Do</b></button>
+        <button type="button" role="tab" id="dnt-contrib" aria-controls="dn-contrib" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/contributions.jpg); --x: 60%"></span><b>Contributions</b></button>
         <button type="button" role="tab" id="dnt-strings" aria-controls="dn-strings" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/settings.jpg)"></span><b>No Strings</b></button>
       </div>
-      <div class="pnl" role="tabpanel" id="dn-free" aria-labelledby="dnt-free"><h3>Donate</h3><div class="ab-tx"><p>The GRP is free to use, for everyone. There is no paywall and no ads. Sign-up will always be free. Every study, brief and stat is open to read, and the code behind the site is open source on GitHub.</p></div></div>
+      <div class="pnl" role="tabpanel" id="dn-free" aria-labelledby="dnt-free"><h3>Support</h3><div class="ab-tx"><p>The GRP is free to use, for everyone. There is no paywall and no ads. Sign-up will always be free. Every study, brief and stat is open to read, and the code behind the site is open source on GitHub.</p></div></div>
       <div class="pnl" role="tabpanel" id="dn-tips" aria-labelledby="dnt-tips" hidden><h3>What Tips Do</h3><div class="ab-tx"><p>Tips help keep the project running: the domains and email, the tools behind the Oracles, and the hours that go into checking every study.</p></div></div>
+      <div class="pnl" role="tabpanel" id="dn-contrib" aria-labelledby="dnt-contrib" hidden><h3>Contributions</h3><div class="ab-tx">
+        <p>The GRP exists because of the researchers who study our position. To give something back, we will donate a percentage of the proceeds from our <a href="workshops.html#conference">virtual Conferences</a> to them.</p>
+        <p>These contributions are for active researchers and those who show relevant, original, and high-level research within the goaltending position. The goal is simple: encourage more research into ice hockey goaltending.</p>
+        <p>A contribution never changes how a study is checked or graded. Every study is held to the same GRP standards, whether or not its authors receive one.</p></div></div>
       <div class="pnl" role="tabpanel" id="dn-strings" aria-labelledby="dnt-strings" hidden><h3>No Strings</h3><div class="ab-tx"><p>A tip never buys a place on the site. What goes into the Oracles is decided by the evidence and the GRP standards alone.</p></div></div>
       <div class="donate-go"><a class="tip" data-kofi href="https://ko-fi.com/goldydev30" target="_blank" rel="noopener" aria-label="Leave a tip on Ko-fi" title="Leave a tip on Ko-fi">
       <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -574,8 +580,10 @@ td.fee.no { color: var(--muted); }
     // The Knowledge Base (was Sources, then Toolkits > Resources) is back on About under Ethics & Standards (Goldy, 2026-12-11); its id stays "resources"
     "knowledge-base": "resources", sources: "resources",
     // The GRP Primer book was retired for Welcome to the GRP (Goldy, 2026-12-16)
-    primer: DEF };
-  const PART = { mission: "mp-mission", welcome: "mp-welcome", primer: "mp-welcome" };   // old views that are now panels
+    primer: DEF,
+    // Donate became Support (Goldy, 2026-12-24)
+    donate: "support" };
+  const PART = { contributions: "dn-contrib", mission: "mp-mission", welcome: "mp-welcome", primer: "mp-welcome" };   // old views that are now panels
   box.classList.add("js");
   /* About panels: each strip is a tab; the open one widens and its text shows below. Arrow keys move along the strip. */
   function openTab(b, focus) {
