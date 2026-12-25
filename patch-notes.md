@@ -16,6 +16,8 @@
 - The Tracking Model Guide opens on a looping clip of the model at work: a goalie in practice with the wireframe drawn on. Its eight steps are direct links too.
 - **Fields of Study is nine color bars.** Open one for why it matters, its two key studies and its open gaps. The crease is now a circle: read both studies in a field and its piece locks in.
 - **Briefs match the rest of the site.** Each Brief is a slanted photo panel, the publishing record is one simple line, and every section has its title beside the text. No more rounded frames.
+- The menu at the top of every page now uses the same lettering as the homepage.
+- The homepage footer now runs across the bottom of every page, and every page after the homepage uses the same three fonts, side menus included.
 
 ## v0.49.7 · 24 December 2026
 - The Knowledge Base opens on its own panel, with Open Source on GitHub back where it belongs. GitHub Files is now one of the four panels beside it, with a new photo.
