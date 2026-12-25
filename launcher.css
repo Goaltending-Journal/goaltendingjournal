@@ -1,0 +1,59 @@
+/* Start Here launcher, shared by Toolkits and NHL DataViz: group in the margin, light numerals, hairline rows, no boxes. Each group sets --g. */
+.tkx{display:grid;gap:26px;max-width:860px;min-width:0}
+.tkx .tkg{min-width:0}
+.tkx h3{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font:700 11.5px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--crease)}
+.tkx h3 small{font:600 11px var(--f-body);letter-spacing:.08em;color:var(--fog)}
+.tkx ol{list-style:none;margin:0;padding:0}
+.tkx li a{position:relative;color:var(--chalk);text-decoration:none;min-width:0}
+.tkx li a:hover{text-decoration:none}
+.tkx .n{font:500 12.5px var(--f-data);color:var(--fog);transition:color .3s}
+.tkx svg{width:26px;height:26px;fill:none;stroke:var(--crease);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.tkx .tx{display:grid;gap:4px;min-width:0}
+.tkx .tx b{font:600 19px/1.2 var(--display);letter-spacing:-.005em;color:var(--chalk);transition:color .3s}
+.tkx .tx span{font:15px/1.55 var(--f-body);color:var(--fog)}
+.tkx .ar{font-style:normal;color:var(--crease);opacity:.45;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.tkx li a:hover .tx b,.tkx li a:focus-visible .tx b{color:var(--crease)}
+.tkx li a:hover .ar,.tkx li a:focus-visible .ar{opacity:1;transform:translateX(5px)}
+.tkx li a:hover svg,.tkx li a:focus-visible svg{transform:scale(1.12) rotate(-4deg)}
+.tkx li a:hover .n{color:var(--crease)}
+/* C: Start Here as a table of contents (Goldy picked concept B, 2026-12-18): group in the margin, light numerals, hairline rows, no boxes */
+@font-face{font-family:"GRP Light";src:url(fonts/geist-latin.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
+.tkx[data-s="toc"]{gap:0;max-width:900px}
+.tkx[data-s="toc"] .tkg{--g:var(--crease);display:grid;grid-template-columns:110px minmax(0,1fr);column-gap:20px;border-top:1px solid color-mix(in srgb,var(--fog) 35%,transparent)}
+.tkx[data-s="toc"] .tkg:first-of-type{border-top:0}
+.tkx[data-s="toc"] .tk-sh{margin:0;padding-bottom:14px;border-bottom:2px solid var(--chalk);font:600 clamp(28px,3.6vw,34px)/1 var(--display);letter-spacing:-.01em;color:var(--chalk)}
+.tkx[data-s="toc"] .tkg-explore{--g:var(--t-dev)}
+.tkx[data-s="toc"] .tkg-apply{--g:var(--t-bio)}
+.tkx[data-s="toc"] .tkg-build{--g:var(--t-eq)}
+.tkx[data-s="toc"] h3{margin:0;padding-top:34px;font:600 12px/1 var(--f-body);letter-spacing:.18em;color:var(--g)}
+.tkx[data-s="toc"] li+li a{border-top:1px solid var(--line)}
+.tkx[data-s="toc"] li a{display:grid;grid-template-columns:76px 30px minmax(0,1fr) 20px;gap:16px;align-items:center;padding:16px 10px;transition:background-color .25s}
+.tkx[data-s="toc"] li a:hover,.tkx[data-s="toc"] li a:focus-visible{background:color-mix(in srgb,var(--chalk) 4%,transparent)}
+.tkx[data-s="toc"] .n{font:300 48px/1 "GRP Light",var(--display);letter-spacing:-.02em;color:var(--g)}
+.tkx[data-s="toc"] li a:hover .n{color:var(--g)}
+.tkx[data-s="toc"] svg{width:24px;height:24px;stroke:var(--g);stroke-width:1.5}
+.tkx[data-s="toc"] .ar{color:var(--g)}
+.tkx[data-s="toc"] li a:hover .tx b,.tkx[data-s="toc"] li a:focus-visible .tx b{color:var(--g)}
+/* launcher rollover (Goldy, 2026-12-24): rows keep one height, so nothing jumps; the title lifts, the subtitle rises in, the icon redraws, the other rows dim */
+.tkx[data-s="toc"] li a{padding-block:0;transition:background-color .25s,opacity .3s}
+.tkx[data-s="toc"] .tx{display:block;position:relative;height:92px}
+.tkx[data-s="toc"] .tx b{position:absolute;left:0;top:50%;font-size:34px;line-height:1.1;letter-spacing:-.015em;white-space:nowrap;transform:translateY(-50%);transform-origin:0 50%;transition:transform .4s cubic-bezier(.2,.8,.2,1),color .3s}
+.tkx[data-s="toc"] .tx span{position:absolute;left:0;right:0;top:41px;font-size:14px;line-height:1.45;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.tkx[data-s="toc"] svg{width:28px;height:28px}
+.tkx[data-s="toc"] .ar{opacity:0;transform:translateX(-10px);font-size:20px}
+.tkx[data-s="toc"] li a:is(:hover,:focus-visible) .tx b{transform:translateY(calc(-50% - 21px)) scale(.76)}
+.tkx[data-s="toc"] li a:is(:hover,:focus-visible) .tx span{opacity:1;transform:none}
+.tkx[data-s="toc"] li a:is(:hover,:focus-visible) .ar{opacity:1;transform:none}
+.tkx[data-s="toc"] li a:is(:hover,:focus-visible) svg *{animation:tkdraw .8s cubic-bezier(.3,.7,.2,1)}
+@media (min-width:721px) and (max-width:1180px){.tkx[data-s="toc"] .tx{height:112px}.tkx[data-s="toc"] .tx span{top:42px}.tkx[data-s="toc"] li a:is(:hover,:focus-visible) .tx b{transform:translateY(calc(-50% - 30px)) scale(.76)}}
+@keyframes tkdraw{from{stroke-dasharray:60;stroke-dashoffset:60}to{stroke-dasharray:60;stroke-dashoffset:0}}
+@media (hover:hover){.tkx[data-s="toc"]:has(li a:hover) li a:not(:hover){opacity:.5}}
+@media (prefers-reduced-motion:reduce){.tkx[data-s="toc"] svg *{animation:none!important}}
+@media (max-width:720px){.tkx[data-s="toc"] .tkg{grid-template-columns:minmax(0,1fr)}.tkx[data-s="toc"] h3{padding:22px 0 4px}
+  .tkx[data-s="toc"] li a{grid-template-columns:48px 24px minmax(0,1fr);gap:12px;padding:14px 4px}.tkx[data-s="toc"] .n{font-size:34px}.tkx[data-s="toc"] .ar{display:none}
+  .tkx[data-s="toc"] .tx{height:64px}.tkx[data-s="toc"] .tx b{font-size:24px}.tkx[data-s="toc"] .tx span{opacity:0!important}.tkx[data-s="toc"] li a:is(:hover,:focus-visible) .tx b{transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){.tkx *,.tkx li a::before,.tkx li a::after{transition:none!important}}
+/* a credit beside a title */
+.tkx[data-s="toc"] .tx b small{margin-left:14px;font:500 14px var(--f-body);letter-spacing:0;color:var(--fog)}
+@media (max-width:1180px){.tkx[data-s="toc"] .tx b small{display:block;margin:3px 0 0;font-size:12.5px}}
+@media (min-width:721px) and (max-width:1180px){.tkx[data-s="toc"] li a:is(:hover,:focus-visible) .tx b small{display:none}}
