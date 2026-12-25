@@ -15,6 +15,7 @@
 - Research 101 has a new opening page: a close-up from the ice up top, then the five lessons as direct links. Lessons you've finished are marked, and the link picks up where you left off.
 - The Tracking Model Guide opens on a looping clip of the model at work: a goalie in practice with the wireframe drawn on. Its eight steps are direct links too.
 - **Fields of Study is nine color bars.** Open one for why it matters, its two key studies and its open gaps. The crease is now a circle: read both studies in a field and its piece locks in.
+- **Briefs match the rest of the site.** Each Brief is a slanted photo panel, the publishing record is one simple line, and every section has its title beside the text. No more rounded frames.
 
 ## v0.49.7 · 24 December 2026
 - The Knowledge Base opens on its own panel, with Open Source on GitHub back where it belongs. GitHub Files is now one of the four panels beside it, with a new photo.
