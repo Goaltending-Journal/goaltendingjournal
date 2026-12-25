@@ -1,4 +1,4 @@
-/* About > Knowledge Base (about.html#knowledge-base, under Ethics & Standards since 2026-12-11; was Toolkits > Resources and About > Sources): four photo strips as tabs (GitHub Files, Journals,
+/* About > Knowledge Base (about.html#knowledge-base, under Ethics & Standards since 2026-12-11; was Toolkits > Resources and About > Sources): five photo strips as tabs (Knowledge Base, GitHub Files, Journals,
    GRP Reports, Learning Methods). Goldy picked layout C, the Source Map (2026-11-29).
    GitHub: each data file is wired to the pages it feeds, with pulses flowing along the lines; hover or focus a file to light its lines
    (on a phone the lines fold into chips). Journals: the DOAJ table, a page at a time (journalsTable below). GRP Reports: a reading list with a bar for length and
@@ -72,7 +72,7 @@
           r.notes ? `<span class="dots" aria-hidden="true">${Array.from({ length: r.notes }, (_, j) => `<i style="--j:${j}"></i>`).join("")}</span><span>${notes(r.notes)}</span>` : ""}</div></li>`; }).join("")}</ul>
     ${S.held ? `<div class="rl-wait">${lock}<span>${S.held} more reports are waiting on editorial review and will appear here once approved.</span></div>` : ""}`;
 
-  /* Tabs: the four photo strips in about.html (arrow keys, remembered in this browser) */
+  /* Tabs: the five photo strips in about.html (arrow keys) */
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const tabs = [...box.querySelectorAll('[role="tab"]')];
   function play(panel) {   // replay the cards' rise each time a tab opens
@@ -81,15 +81,16 @@
   function pick(t, focus) {
     tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !on; });
     play($(t.getAttribute("aria-controls")));
-    try { localStorage.setItem("grj:sources-tab", t.id); } catch (e) {}
     if (focus) t.focus({ preventScroll: true });
     draw();
   }
   tabs.forEach((t, i) => { t.addEventListener("click", () => pick(t));
     t.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
       else if (e.key === "Home" || e.key === "End") { e.preventDefault(); pick(tabs[e.key === "Home" ? 0 : tabs.length - 1], true); } }); });
-  let saved = null; try { saved = localStorage.getItem("grj:sources-tab"); } catch (e) {}
-  pick(tabs.find((t) => t.id === saved) || tabs[0]);
+  // Opens on Knowledge Base, unless the link names a part inside another tab (#model, #extreme-learning)
+  const at = location.hash.length > 1 && $(location.hash.slice(1)), pn = at && at.closest(".src-panel");
+  pick(tabs.find((t) => pn && t.id === pn.getAttribute("aria-labelledby")) || tabs[0]);
+  if (pn && box.contains(pn)) requestAnimationFrame(() => at.scrollIntoView({ block: "start" }));
   // The Toolkits rail shows one view at a time; when Resources comes into view, redraw the lines
   const shown = () => { const t = tabs.find((x) => x.getAttribute("aria-selected") === "true"); draw(); if (t) play($(t.getAttribute("aria-controls"))); };
   if (window.MutationObserver) new MutationObserver(shown).observe(box, { attributes: true, attributeFilter: ["class"] });

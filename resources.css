@@ -122,14 +122,14 @@
 .ld-panel .model{margin:18px 0 8px}
 .ld-panel #coaching-design{margin-top:40px}
 .ld-panel .xl{margin-top:10px}
-/* Knowledge Base (Goldy, 2026-12-24): four photo strips, the intro, then the open tab under its name */
-.kb-lead{margin-bottom:12px}
+/* Knowledge Base (Goldy, 2026-12-24): five photo strips, then the open tab under its name */
+.kb-st{margin-bottom:-20px}   /* the grid gap: same distance to the text as the other About pages */
 #model{scroll-margin-top:90px}
-.kb-r{display:grid;grid-template-columns:196px minmax(0,1fr);gap:10px 32px;padding-top:28px;margin-bottom:14px;border-top:1px solid var(--rule)}
+.kb-r{display:grid;grid-template-columns:196px minmax(0,1fr);gap:10px 32px;padding-top:28px;margin-bottom:14px}
 .kb-r h3{margin:0;font:600 25px/1.2 var(--display);letter-spacing:-.02em;color:var(--fg)}
 .kb-r .src-lead{margin-top:4px}.kb-r .j-h+.src-lead{margin-top:0}
-@media (max-width:720px){.kb-r{grid-template-columns:minmax(0,1fr)}}
-/* Open source on GitHub: one linked line with the moving commit graph (Mission & Purpose) */
+@media (max-width:720px){.kb-r{grid-template-columns:minmax(0,1fr)}.kb-st.st{--k:18px}.kb-st.st b{font-size:16px;transform:translateX(-50%) rotate(183.3deg)}.kb-st.st button[aria-selected="true"]{flex-grow:2.6}}   /* five strips on a phone: slimmer slant, wider closed strips */
+/* Open source on GitHub: one linked line with the moving commit graph (Knowledge Base) */
 .gh-mk{width:28px;height:28px;fill:var(--fg);flex:none}
 .gh-go:hover span{color:var(--gold)}
 .gh-graph{width:250px;height:auto;overflow:visible}
