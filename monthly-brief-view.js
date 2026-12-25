@@ -1,5 +1,5 @@
-/* Monthly Brief view on the Briefs page (Goldy picked option A, 2026-12-02): a publishing record strip,
-   a journal-style masthead, and the issue's Markdown (monthly-brief/YYYY-MM.md) drawn in GRP type. */
+/* Monthly Brief view on the Briefs page (Goldy, 2026-12-24): the newest Briefs as slanted photo panels like About, a one-line
+   publishing record, and the Brief's Markdown (monthly-brief/YYYY-MM.md) with each section's title beside its text. */
 (function () {
   const box = document.getElementById("monthly"), I = window.GRJ_MONTHLY || [];
   if (!box) return;
@@ -57,46 +57,67 @@
     return out.join("\n");
   }
 
+  // Each h3 and what follows it become one row: title left, text right
+  function sections(body) {
+    [...body.querySelectorAll(":scope > h3")].forEach((h) => {
+      const sec = document.createElement("section"), d = document.createElement("div");
+      sec.className = "mb-sec"; h.before(sec);
+      while (h.nextSibling && !(h.nextSibling.matches && h.nextSibling.matches("h3, .next"))) d.append(h.nextSibling);
+      sec.append(h, d);
+    });
+  }
+
   box.innerHTML = `<h2 id="h-monthly" class="sr">Monthly Briefs</h2>
+    <div class="mb-st" id="mb-st" role="group" aria-label="Choose a Brief"></div>
     <div class="mb-rec" id="mb-rec"></div>
-    <article class="mb-issue" id="mb-issue" aria-live="polite"></article>`;
-  const rec = document.getElementById("mb-rec"), art = document.getElementById("mb-issue");
-  if (!I.length) { art.innerHTML = `<p class="note">The first Brief is on its way.</p>`; return; }
+    <article class="mb-issue" id="mb-issue" aria-live="polite"><div class="mb-body"></div></article>`;
+  const strip = document.getElementById("mb-st"), rec = document.getElementById("mb-rec"), art = document.getElementById("mb-issue");
+  if (!I.length) { strip.remove(); rec.remove(); art.innerHTML = `<div class="mb-body"><p class="note">The first Brief is on its way.</p></div>`; return; }
 
   const byKey = new Map(I.map((x) => [x.month, x]));
-  const last = ym(I[0].month), next = last[1] === 11 ? [last[0] + 1, 0] : [last[0], last[1] + 1];
-  const first = ym(I[I.length - 1].month);
-  const years = [...new Set(I.map((x) => ym(x.month)[0]).concat(next[0]))].sort((a, b) => a - b);
-  const two = (n) => String(n).padStart(2, "0");
-  const pct = (k) => ((k + 0.5) / 12) * 100;
-  // The record (Goldy, 2026-12-21: "spice up the Publishing record"): a timeline track per year.
-  // Published months are glowing nodes labelled with their Brief number, the lit line runs from Brief 1 to the latest,
-  // and next month's slot pulses until it is published.
-  function drawRec(cur) {
-    rec.innerHTML = `<div class="lab"><span>Publishing record</span><span><b>${I.length}</b> ${I.length === 1 ? "Brief" : "Briefs"}<em> · next ${M[next[1]]} ${next[0]}</em></span></div>` +
-      years.map((y) => {
-        const a = y === first[0] ? first[1] : y > first[0] ? 0 : null;
-        const litEnd = y === last[0] ? last[1] : y < last[0] ? 11 : null;
-        const lit = a != null && litEnd != null && litEnd >= a ? `<span class="lit" style="left:${y === first[0] ? pct(a) : 0}%;width:${(y < last[0] ? 100 : pct(litEnd)) - (y === first[0] ? pct(a) : 0)}%"></span>` : "";
-        const dash = y === next[0] ? `<span class="due" style="left:${y === last[0] ? pct(last[1]) : 0}%;width:${pct(next[1]) - (y === last[0] ? pct(last[1]) : 0)}%"></span>` : "";
-        return `<div class="yrow"><span class="y">${y}</span><div class="yr"><span class="trk"></span>${lit}${dash}${M.map((m, k) => {
-          const key = `${y}-${two(k + 1)}`, x = byKey.get(key), nx = y === next[0] && k === next[1];
-          if (x) return `<button type="button" class="m pub${key === cur ? " on" : ""}" data-k="${key}" aria-label="Brief ${x.issue}, ${MF[k]} ${y}"${key === cur ? ' aria-current="true"' : ""}><b>B${x.issue}</b><i></i><span>${m}</span></button>`;
-          return `<span class="m${nx ? " nx" : ""}"${nx ? ` title="Next Brief: ${MF[k]} ${y}"` : ""} aria-hidden="true"><b>${nx ? "Next" : ""}</b><i></i><span>${m}</span></span>`;
-        }).join("")}</div></div>`;
+  const num = (s) => { const [y, m] = ym(s); return y * 12 + m; };   // months as one running number
+  const key = (n) => `${Math.floor(n / 12)}-${String(n % 12 + 1).padStart(2, "0")}`;
+  const first = num(I[I.length - 1].month), last = num(I[0].month), next = last + 1;
+  const SHOWN = 4;   // newest Briefs in the photo panels; older ones open from the record and take the last place
+  let cur = null;
+
+  function drawStrip() {
+    const show = I.slice(0, SHOWN), x = byKey.get(cur);
+    if (!show.includes(x)) show[show.length - 1] = x;
+    const have = [...strip.querySelectorAll("button")].map((b) => b.dataset.k).join();
+    if (have !== show.map((b) => b.month).join()) {
+      strip.innerHTML = show.map((b) => { const [y, m] = ym(b.month);
+        return `<button type="button" data-k="${b.month}" aria-label="Brief ${b.issue}, ${MF[m]} ${y}">${b.cover ? `<img src="${esc(b.cover)}" alt="" style="--x:${esc(b.x || "50%")}">` : ""}<span class="tt"><b><span>Brief </span>${b.issue}</b><small>${MF[m]}<span> ${y}</span></small></span></button>`; }).join("")
+        + `<div class="nx"><span class="tt"><b>Next</b><small>${MF[next % 12]}</small></span></div>`;
+    }
+    strip.querySelectorAll("button").forEach((b) => { const on = b.dataset.k === cur; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  }
+  // The record: the lit line runs from Brief 1 to the latest, and next month's slot pulses until it is published
+  function drawRec() {
+    if (!rec.firstChild) {
+      const rows = Math.floor((next - first) / 12) + 1, pct = (k) => ((k + 0.5) / 12) * 100;
+      rec.innerHTML = Array.from({ length: rows }, (_, r) => {
+        const a = first + r * 12, from = r ? 0 : pct(0), to = last > a + 11 ? 100 : pct(last - a);
+        return `<div class="yr"><span class="trk"></span>${last >= a ? `<span class="lit" style="left:${from}%;width:${to - from}%"></span>` : ""}${M.map((_, k) => {
+          const n = a + k, x = byKey.get(key(n)), y = Math.floor(n / 12), t = `<i></i><span>${M[n % 12]}<small>${k === 0 || n % 12 === 0 ? y : ""}</small></span>`;
+          return x ? `<button type="button" class="m pub" data-k="${key(n)}" aria-label="Brief ${x.issue}, ${MF[n % 12]} ${y}">${t}</button>`
+            : `<span class="m${n === next ? " nx" : ""}" aria-hidden="true">${t}</span>`;
+        }).join("")}</div>`;
       }).join("");
+    }
+    rec.querySelectorAll("button").forEach((b) => { const on = b.dataset.k === cur; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"); });
   }
-  function open(key) {
-    const x = byKey.get(key) || I[0], [y, mo] = ym(x.month);
-    drawRec(x.month);
-    const MS = ["JAN.", "FEB.", "MAR.", "APR.", "MAY", "JUN.", "JUL.", "AUG.", "SEP.", "OCT.", "NOV.", "DEC."];
-    const stamp = `<span class="mb-stamp">${MS[mo]} ${String(y).slice(2)}</span>`;
-    art.innerHTML = `<header class="mb-mast">${x.cover ? `<figure class="mb-cover"><img src="${esc(x.cover)}" alt="" width="1280" height="720">${stamp}</figure>` : ""}<div class="mb-tt"><h3 class="mb-mo">Brief ${x.issue}</h3></div></header><div class="mb-body"></div>`;
-    const body = art.querySelector(".mb-body");
-    fetch(x.file, { cache: "no-cache" }).then((r) => { if (!r.ok) throw 0; return r.text(); })
-      .then((src) => { body.innerHTML = md(src); })
-      .catch(() => { body.innerHTML = `<p class="note">This Brief could not be loaded. Try again in a moment.</p>`; });
+  function open(k) {
+    if (k === cur) return;
+    cur = k; drawStrip(); drawRec();
+    const key = k, body = document.createElement("div"); body.className = "mb-body";
+    art.style.minHeight = art.offsetHeight + "px"; art.replaceChildren(body);   // hold the height so the page does not jump
+    fetch(byKey.get(k).file, { cache: "no-cache" }).then((r) => { if (!r.ok) throw 0; return r.text(); })
+      .then((src) => { if (key !== cur) return; body.innerHTML = md(src); sections(body); })
+      .catch(() => { if (key === cur) body.innerHTML = `<p class="note">This Brief could not be loaded. Try again in a moment.</p>`; })
+      .finally(() => { if (key === cur) art.style.minHeight = ""; });
   }
-  rec.addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (b) open(b.dataset.k); });
+  const pick = (e) => { const b = e.target.closest("button[data-k]"); if (b) open(b.dataset.k); };
+  strip.addEventListener("click", pick); rec.addEventListener("click", pick);
   open(I[0].month);
 })();

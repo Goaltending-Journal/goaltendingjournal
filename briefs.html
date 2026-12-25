@@ -25,72 +25,90 @@
    drawn by monthly-brief-view.js. Old briefs.html#<toolkit> links still forward to Toolkits. */
 main.wrap{max-width:1040px;margin:0 auto;display:grid;gap:56px;padding-bottom:88px}
 main.wrap > .lid{margin-bottom:-24px}
-/* Monthly Brief view (Goldy picked option A "Journal issue", 2026-12-02): publishing record, masthead, issue drawn from monthly-brief/YYYY-MM.md */
+/* Monthly Brief view: photo panels, publishing record, then the Brief drawn from monthly-brief/YYYY-MM.md */
 .monthly-v{min-width:0;position:relative}
 .monthly-v .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* Publishing record (Goldy, 2026-12-21): a glowing timeline per year; Brief numbers over published months, the next month pulses */
-.mb-rec{position:relative;margin:0 0 34px;padding:18px 22px 10px;display:grid;gap:4px;border:1px solid var(--line);border-radius:12px;
-  background:radial-gradient(120% 140% at 85% 0%,color-mix(in srgb,var(--crease) 12%,transparent),transparent 60%),color-mix(in srgb,var(--chalk) 2%,transparent);overflow:hidden}
-.mb-rec .lab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 11px var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--fog);margin-bottom:6px}
-.mb-rec .lab b{font:500 13px var(--f-data);color:var(--chalk);letter-spacing:0;margin-right:2px}
-.mb-rec .lab em{font-style:normal;color:var(--mute)}
-.mb-rec .yrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center}
-.mb-rec .y{font:500 12px var(--f-data);color:var(--mute)}
-.mb-rec .yr{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));height:74px}
-.mb-rec .trk,.mb-rec .lit,.mb-rec .due{position:absolute;top:37px;height:1px;left:0;width:100%;background:var(--line)}
-.mb-rec .lit{height:2px;top:36.5px;background:linear-gradient(90deg,color-mix(in srgb,var(--crease) 50%,transparent),var(--crease));box-shadow:0 0 10px var(--crease);transform-origin:left;animation:mbGrow 1.1s cubic-bezier(.2,.7,.2,1) both}
-.mb-rec .due{background:none;border-top:1px dashed color-mix(in srgb,var(--crease) 70%,transparent)}
-.mb-rec .m{all:unset;box-sizing:border-box;position:relative;z-index:1;display:grid;grid-template-rows:22px 16px 22px;justify-items:center;align-items:center;font:500 10.5px var(--f-data);color:var(--mute)}
-.mb-rec .m b{font:600 10.5px var(--f-data);letter-spacing:.06em;color:var(--crease);opacity:.85}
-.mb-rec .m i{width:5px;height:5px;border-radius:50%;background:var(--line)}
-.mb-rec .m.pub{cursor:pointer;color:var(--chalk)}
-.mb-rec .m.pub i{width:12px;height:12px;background:var(--crease);box-shadow:0 0 0 4px color-mix(in srgb,var(--crease) 18%,transparent),0 0 16px var(--crease);transition:transform .25s,box-shadow .25s;animation:mbPop .5s .6s both}
-.mb-rec .m.pub:hover i{transform:scale(1.25)}
-.mb-rec .m.on b{color:var(--chalk);opacity:1}
-.mb-rec .m.on i{width:16px;height:16px;background:var(--chalk);box-shadow:0 0 0 5px color-mix(in srgb,var(--crease) 35%,transparent),0 0 24px var(--crease)}
-.mb-rec .m.on span{font-weight:600}
-.mb-rec .m.nx{color:var(--fog)}
-.mb-rec .m.nx b{color:var(--fog);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:9.5px}
-.mb-rec .m.nx i{width:12px;height:12px;background:var(--bg,#0d1311);border:1.5px solid var(--crease);animation:mbPulse 2.4s ease-in-out infinite}
+/* Goldy, 2026-12-24: the About page's slanted photo panels ("D3 Angled") for the Briefs, no rounded frames, no colour rail. The open Brief is the
+   wide panel; the slim last one holds next month's place. */
+.mb-st{--k:44px;display:flex;height:380px}
+.mb-st>*{all:unset;box-sizing:border-box;position:relative;flex:1 1 0;min-width:0;margin-left:calc(var(--k)*-1 + 7px);overflow:hidden;background:var(--boards);clip-path:polygon(var(--k) 0,100% 0,calc(100% - var(--k)) 100%,0 100%);transition:flex-grow .55s cubic-bezier(.2,.8,.2,1)}
+.mb-st>:first-child{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--k)) 100%,0 100%)}
+.mb-st>:last-child{clip-path:polygon(var(--k) 0,100% 0,100% 100%,0 100%)}
+.mb-st button{cursor:pointer;background:#0a0f0e}
+.mb-st .on{flex-grow:3.6}
+.mb-st .nx{flex:0 0 150px}
+.mb-st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x,50%) 45%;opacity:.5;transition:opacity .4s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.mb-st button:is(:hover,:focus-visible) img{opacity:.8;transform:scale(1.03)}
+.mb-st .on img{opacity:1!important;transform:none!important}
+.mb-st>*::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,10,9,.86));pointer-events:none}
+.mb-st .nx::after{display:none}
+.mb-st .tt{position:absolute;z-index:1;left:26px;bottom:22px;color:#fff;white-space:nowrap}
+.mb-st>:not(:first-child) .tt{left:30px}
+.mb-st .tt b{display:block;font:600 24px/1 var(--display);letter-spacing:-.02em;transition:font-size .4s ease}
+.mb-st .on .tt b{font-size:clamp(38px,5.2vw,56px);letter-spacing:-.035em}
+.mb-st>:not(.on) .tt small span{display:none}
+.mb-st .tt small{display:block;margin-top:9px;font:500 14px/1.2 var(--f-body);color:#d3e0dd}
+.mb-st .nx .tt{color:var(--chalk)}.mb-st .nx .tt small{color:var(--fog)}
+.mb-st button:focus-visible::before{content:"";position:absolute;z-index:2;left:26px;right:60px;bottom:12px;height:3px;background:#fff}
+/* Publishing record: twelve months from the first Brief in one line, a new line each year after */
+.mb-rec{display:grid;gap:10px;margin:26px 0 0}
+.mb-rec .yr{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.mb-rec .trk,.mb-rec .lit{position:absolute;top:10px;height:1px;left:0;width:100%;background:var(--line)}
+.mb-rec .lit{height:2px;background:var(--crease);box-shadow:0 0 10px var(--crease);transform-origin:left;animation:mbGrow 1.1s cubic-bezier(.2,.7,.2,1) both}
+.mb-rec .m{all:unset;box-sizing:border-box;position:relative;z-index:1;display:grid;grid-template-rows:21px auto;gap:7px;justify-items:center;align-items:center;font:500 13px/1.2 var(--f-body);color:var(--mute);text-align:center}
+.mb-rec .m small{display:block;font-size:12px;color:var(--mute);min-height:15px}
+.mb-rec .m i{width:5px;height:5px;border-radius:50%;background:var(--fog);opacity:.45}
+.mb-rec .pub{cursor:pointer;color:var(--chalk)}
+.mb-rec .pub i{width:11px;height:11px;opacity:1;background:var(--crease);transition:transform .25s}
+.mb-rec .pub:hover i{transform:scale(1.3)}
+.mb-rec .on{font-weight:700}
+.mb-rec .on i{width:15px;height:15px;background:var(--chalk);box-shadow:0 0 0 5px color-mix(in srgb,var(--crease) 35%,transparent),0 0 24px var(--crease)}
+.mb-rec .nx{color:var(--fog)}
+.mb-rec .nx i{width:11px;height:11px;box-sizing:border-box;opacity:1;background:var(--ice);border:1.5px solid var(--crease);animation:mbPulse 2.4s ease-in-out infinite}
 .mb-rec .m:focus-visible i{outline:2px solid var(--chalk);outline-offset:4px}
 @keyframes mbGrow{from{transform:scaleX(0)}}
-@keyframes mbPop{from{transform:scale(0)}}
 @keyframes mbPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--crease) 45%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
-@media (prefers-reduced-motion:reduce){.mb-rec .lit,.mb-rec .m i{animation:none!important}}
-.mb-issue{min-width:0;max-width:78ch}
-.mb-mast{position:relative;display:grid;margin-bottom:22px}
-/* Brief cover (Goldy, 2026-12-21, layout C "Overlay"): a wide, short jade-toned GGR photo; "Brief N" on it, month stamp top right */
-.mb-cover{grid-area:1/1;position:relative;margin:0;aspect-ratio:3/1;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.4),0 0 0 1px color-mix(in srgb,var(--crease) 20%,transparent);animation:mbCover .6s ease both}
-.mb-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.mb-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(6,10,9,.88))}
-.mb-tt{grid-area:1/1;align-self:end;z-index:2;padding:0 22px 16px;pointer-events:none}
-.mb-mast .mb-mo{margin:0;font:600 clamp(30px,4.4vw,44px)/1 var(--display);color:var(--chalk);text-shadow:0 2px 16px rgba(0,0,0,.45)}
-.mb-stamp{position:absolute;z-index:1;right:16px;top:14px;font:600 13px var(--f-data);letter-spacing:.14em;color:var(--chalk);padding:6px 10px;border:1px solid color-mix(in srgb,var(--chalk) 45%,transparent);border-radius:6px;background:rgba(6,10,9,.45);backdrop-filter:blur(4px)}
-@keyframes mbCover{from{opacity:0;transform:translateY(6px)}}
-.mb-body .note{font:italic 400 16px/1.55 var(--serif);color:var(--fog);border-left:3px solid var(--crease);padding-left:14px;margin:0 0 22px;max-width:66ch}
-.mb-body h3{display:flex;gap:10px;align-items:baseline;font:400 24px/1.15 var(--display);margin:28px 0 10px}
-.mb-body h3 span{font:500 12px var(--f-data);color:var(--mute)}
-.mb-body h4{font:600 12px var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--fog);margin:20px 0 6px}
-.mb-body p,.mb-body li{font:16px/1.65 var(--serif);color:var(--chalk)}
-.mb-body p{margin:0 0 12px}
-.mb-body ul,.mb-body ol{margin:0 0 12px;padding-left:20px}
-.mb-body li{margin:6px 0}
-.mb-body li.sub{margin-left:20px;list-style-type:circle}
-.mb-body li b{font-family:var(--f-body);font-weight:600;font-size:15px}
-.mb-body a{color:inherit;text-decoration:underline;text-decoration-color:var(--crease);text-underline-offset:3px;overflow-wrap:anywhere}
+/* The Brief itself: title on the left, text on the right, a hairline between sections */
+.mb-issue{min-width:0;margin-top:44px}
+.mb-body{animation:mbIn .5s ease both}
+@keyframes mbIn{from{opacity:0;transform:translateY(8px)}}
+.mb-body .note{margin:0 0 44px;max-width:44ch;font:500 clamp(19px,2.3vw,25px)/1.42 var(--display);letter-spacing:-.015em;color:var(--chalk);text-wrap:pretty}
+.mb-sec{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px 40px;padding:32px 0 36px;border-top:1px solid var(--line)}
+.mb-sec>h3{position:sticky;top:84px;align-self:start;margin:0;font:600 28px/1.15 var(--display);letter-spacing:-.025em;color:var(--chalk)}
+.mb-sec>h3 span{display:none}
+.mb-body h4{font:600 16px var(--f-body);color:var(--chalk);margin:20px 0 6px}
+.mb-body p,.mb-body li{font:16px/1.65 var(--f-body);color:var(--fog)}
+.mb-body p{margin:0 0 14px;max-width:68ch}
+.mb-sec>div>:last-child{margin-bottom:0}
+.mb-body ul,.mb-body ol{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:18px;max-width:68ch}
+.mb-body ol{list-style:decimal;padding-left:20px}
+.mb-body li.sub{margin-left:20px}
+.mb-body li b{font-weight:600;color:var(--chalk)}
+.mb-body a{color:var(--chalk);text-decoration:underline;text-decoration-color:var(--crease);text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
 .mb-body a:hover{color:var(--crease)}
-.mb-body blockquote{margin:0 0 14px;padding:2px 0 2px 14px;border-left:3px solid var(--line);color:var(--fog)}
+.mb-body blockquote{margin:0 0 14px;padding:0 0 0 24px}
 .mb-body code{font:500 .85em var(--f-data)}
-.mb-body .tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:0 0 14px}
-.mb-body table{border-collapse:collapse;width:100%;min-width:560px;font:14px/1.45 var(--f-body)}
-.mb-body th,.mb-body td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-.mb-body th{font-weight:500;color:var(--fog);font-size:12.5px}
-.mb-body tr:last-child td{border-bottom:0}
-.mb-body td i{font-family:var(--serif)}
-.mb-body .tp{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.mb-body .tw{margin:22px 0 14px}
+.mb-body table{border-collapse:collapse;width:100%;font:15px/1.5 var(--f-body);color:var(--fog)}
+.mb-body th,.mb-body td{text-align:left;padding:16px 24px 16px 0;border-top:1px solid var(--line);vertical-align:top}
+.mb-body th{padding:0 24px 10px 0;border:0;font-weight:500;font-size:13.5px;color:var(--fog)}
+.mb-body :is(th,td):last-child{padding-right:0}
+.mb-body tbody tr:last-child td{padding-bottom:0}
+.mb-body td i{font-style:normal;font-weight:600;color:var(--chalk)}
+.mb-body .tp{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .mb-body .tp::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
-.mb-body .next{font:italic 15px var(--serif);color:var(--fog);margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
-@media (max-width:620px){.mb-rec{padding:14px 12px 6px}.mb-rec .yrow{grid-template-columns:minmax(0,1fr);gap:0}.mb-rec .m,.mb-rec .m b{font-size:8.5px}.mb-rec .m.nx b{font-size:7.5px;letter-spacing:.04em}.mb-cover{aspect-ratio:2/1}.mb-tt{padding:0 14px 12px}.mb-stamp{font-size:11px;top:10px;right:10px}}
+.mb-body .next{margin:0;padding-top:24px;border-top:1px solid var(--line);max-width:none}
+@media (max-width:900px){.mb-sec{grid-template-columns:minmax(0,1fr);gap:16px;padding:28px 0 30px}.mb-sec>h3{position:static}}
+@media (max-width:900px){.mb-st button:not(.on) .tt{left:24px!important}.mb-st button:not(.on) .tt b{font-size:19px}.mb-st>:not(.on) .tt small{display:none}}
+@media (max-width:620px){
+  .mb-st{--k:22px;height:270px}.mb-st .nx{flex:0 0 64px}.mb-st .on{flex-grow:3.4}
+  .mb-st .tt,.mb-st>:not(:first-child) .tt{left:16px;bottom:16px}.mb-st .tt b{font-size:15px}.mb-st .tt small{font-size:12px;margin-top:6px}
+  .mb-st button:not(.on) .tt b span,.mb-st>:not(.on) .tt small{display:none}.mb-st button:not(.on) .tt{left:18px!important}.mb-st button:not(.on) .tt b{font-size:24px}.mb-st .nx .tt{left:14px}.mb-st .nx .tt b{font-size:14px}
+  .mb-rec .m{font-size:11px}.mb-rec .m small{font-size:10.5px}
+  .mb-issue{margin-top:32px}.mb-body .note{margin-bottom:32px}
+  .mb-body table,.mb-body tbody,.mb-body tr,.mb-body td{display:block}.mb-body thead{display:none}
+  .mb-body tr{padding:16px 0;border-top:1px solid var(--line)}.mb-body tbody tr:last-child{padding-bottom:0}.mb-body td{padding:0;border:0}.mb-body td+td{display:inline-block;margin:8px 16px 0 0;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.mb-rec .lit,.mb-rec .m i,.mb-body{animation:none!important}.mb-st *,.mb-st>*{transition:none!important}}
 </style>
 <link rel="stylesheet" href="brand.css">
 </head>
