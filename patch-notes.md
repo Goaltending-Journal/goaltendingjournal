@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.49.8 · 24 December 2026
+- Research 101 has a new opening page: a close-up from the ice up top, then the five lessons as direct links. Lessons you've finished are marked, and the link picks up where you left off.
+- The Tracking Model Guide opens on a looping clip of the model at work: a goalie in practice with the wireframe drawn on. Its eight steps are direct links too.
+
 ## v0.49.7 · 24 December 2026
 - The Knowledge Base opens on its own panel, with Open Source on GitHub back where it belongs. GitHub Files is now one of the four panels beside it, with a new photo.
 

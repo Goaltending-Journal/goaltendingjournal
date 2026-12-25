@@ -50,16 +50,18 @@ main.wrap > .lid{margin-bottom:-24px}
 @keyframes gz{0%{opacity:0}12%,62%{opacity:1}80%,100%{opacity:0}}
 .bd .lock{fill:none;stroke:var(--c);stroke-width:5;filter:drop-shadow(0 0 8px var(--c));transform-origin:1352px 694px;animation:lk 4.2s ease-in-out infinite}
 @keyframes lk{0%,18%{opacity:0;transform:scale(1.7)}30%,64%{opacity:1;transform:scale(1)}82%,100%{opacity:0;transform:scale(1)}}
+.all.ls li b{flex-basis:0}
+.bd-101 .pho{background-image:url(photos/breakdowns/research-101.jpg)}
+.bd-101 .pho::after{background:linear-gradient(180deg,rgba(13,18,17,.1),transparent 40%,transparent 72%,var(--ice) 100%)}
+.bd-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bd-vid .pho{background:var(--boards)}.bd-vid .pho::after{pointer-events:none;background:linear-gradient(180deg,transparent 78%,var(--ice) 100%)}
+.bd .lead{font:clamp(17px,2.2cqw,19px)/1.6 var(--f-body);max-width:62ch;margin-bottom:4px}
 .bd .top{display:grid;gap:18px;margin-top:6px;position:relative;z-index:2}
 .bd .ev{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:32px;align-items:center;margin-top:34px}
 .bd .ev .t{display:grid;gap:12px;justify-items:start}
 .bd .globe{height:230px}
 @container (max-width:600px){.bd .ev{grid-template-columns:minmax(0,1fr)}.bd .globe{height:260px}.bd .meta3{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.bd .gz circle,.bd .lock{animation:none;opacity:1}}
-.feat-k{font:600 12px var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--crease)}
-.feat-go{margin-top:8px;font:600 22px var(--display);color:var(--crease)}
-.feat-go i{display:inline-block;font-style:normal;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-@media (prefers-reduced-motion:reduce){.feat-go i{transition:none}}
 .src{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font:13px var(--f-body);color:var(--fog)}
 .tdot{display:block;flex:none;align-self:center;box-sizing:border-box;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
 .tp{display:inline-flex;align-items:center;gap:8px}
@@ -315,24 +317,8 @@ main.wrap > .lid{margin-bottom:-24px}
 .sig{margin-top:18px;font:600 15px var(--f-body);color:var(--chalk)}
 .sig small{display:block;font-weight:400;color:var(--fog);font-size:13px}
 @media (max-width:620px){.ph-pair{grid-template-columns:minmax(0,1fr)}}
-/* Goalie Research 101 module card (Coursera-style module strip with a progress bar) */
-.r101{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--boards);color:var(--chalk)}
-.r101:hover{text-decoration:none;border-color:var(--crease)}
-.r101:hover .feat-go i{transform:translateX(5px)}
-.r101-txt{padding:clamp(22px,3.6vw,40px);display:grid;gap:12px;align-content:center}
-.r101 h2{margin:0;font:600 clamp(32px,4.2vw,46px)/1.02 var(--display)}
-.r101 p{margin:0;font:clamp(16px,1.7vw,18px)/1.55 var(--serif);color:var(--fog)}
-.r101-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
-.r101-bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--crease);transition:width .8s cubic-bezier(.2,.7,.2,1)}
-.r101-meta{display:flex;gap:16px;font-size:13px;color:var(--fog)}
-.r101-steps{list-style:none;margin:0;padding:clamp(18px,3vw,32px);display:grid;gap:0;align-content:center;background:color-mix(in srgb,var(--crease) 7%,var(--bg))}
-.r101-steps li{position:relative;display:flex;align-items:center;gap:14px;padding:9px 0;font:500 15px var(--f-body)}
-.r101-steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:40px;height:calc(100% - 32px);width:2px;background:var(--line)}
-.r101-steps b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);font:600 14px var(--display);color:var(--fog);background:var(--bg);flex:none;transition:all .3s ease}
-.r101-steps li.ok b{border-color:var(--crease);background:var(--crease);color:var(--bg)}
-.r101-steps li.ok::after{background:var(--crease)}
-@media (max-width:760px){.r101{grid-template-columns:minmax(0,1fr)}.tp-head{grid-template-columns:minmax(0,1fr)}.tp-sum{justify-self:center}}
-@media (prefers-reduced-motion:reduce){.tp-cr .hf,.tp-sum .wd,.r101-bar i{transition:none}.why-pop,.gp ul{animation:none}.tp-sum .wd.on,.tp-sum .sheen,.tps>li.full .tp-cr .gl{animation:none}}
+@media (max-width:760px){.tp-head{grid-template-columns:minmax(0,1fr)}.tp-sum{justify-self:center}}
+@media (prefers-reduced-motion:reduce){.tp-cr .hf,.tp-sum .wd{transition:none}.why-pop,.gp ul{animation:none}.tp-sum .wd.on,.tp-sum .sheen,.tps>li.full .tp-cr .gl{animation:none}}
 /* Research Tracker view (Goldy picked "Research Lanes", 2026-11-29): drawn flags and emblems, no logos */
 .tracker-v{display:grid;gap:16px;min-width:0}
 .tk-head h2{margin:0;font:600 34px/1 var(--display)}
@@ -530,49 +516,49 @@ main.wrap > .lid{margin-bottom:-24px}
   </div>
   </section>
 
-  <section class="r101-v bv" id="r101" aria-labelledby="h-r101">
-    <a class="r101" href="goalie-research-101.html" aria-labelledby="h-r101">
-      <div class="r101-txt">
-        <h2 id="h-r101">Research 101</h2>
-        <p>New to sports research? This toolkit includes five short lessons on the basics of sports science and how research is conducted, the various types of evidence, and how it all applies to goaltending.</p>
-        <div class="r101-bar" aria-hidden="true"><i id="r101-fill"></i></div>
-        <span class="r101-meta"><span id="r101-done">0 of 5 lessons done</span></span>
-        <span class="feat-go">Begin Part 1 <i>→</i></span>
-      </div>
-      <ol class="r101-steps" aria-label="Lessons">
-        <li data-l="1"><b>1</b><span>The Basics</span></li>
-        <li data-l="2"><b>2</b><span>Thesis vs Article</span></li>
-        <li data-l="3"><b>3</b><span>Acronyms Decoded</span></li>
-        <li data-l="4"><b>4</b><span>Foundational Studies</span></li>
-        <li data-l="5"><b>5</b><span>Continued Learning</span></li>
-      </ol>
-    </a>
+  <!-- Research 101 opener (Goldy, 2026-12-24): same treatment as Study Breakdowns -->
+  <section class="bv" id="r101" aria-labelledby="h-r101">
+  <div class="bd bd-101">
+    <div class="pho" role="img" aria-label="A blue drill marker and a drawn blue line on the ice, beside a goalie pad and the net"></div>
+    <div class="top"><h2 id="h-r101">Research 101</h2>
+      <p class="lead">New to sports research? This toolkit includes five short lessons on the basics of sports science and how research is conducted, the various types of evidence, and how it all applies to goaltending.</p>
+      <a class="go" id="r101-go" href="goalie-research-101.html"><span>Begin Lesson 1</span> <i>→</i></a></div>
+  </div>
+  <div class="all ls" aria-labelledby="h-ls">
+    <h2 id="h-ls">Lessons</h2>
+    <ol>
+      <li><a href="goalie-research-101.html#l1" data-l="1"><i class="tdot hollow" style="--c: var(--crease)"></i><b>The Basics</b><small>Lesson 1</small></a></li>
+      <li><a href="goalie-research-101.html#l2" data-l="2"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Thesis vs Article</b><small>Lesson 2</small></a></li>
+      <li><a href="goalie-research-101.html#l3" data-l="3"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Acronyms Decoded</b><small>Lesson 3</small></a></li>
+      <li><a href="goalie-research-101.html#l4" data-l="4"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Foundational Studies</b><small>Lesson 4</small></a></li>
+      <li><a href="goalie-research-101.html#l5" data-l="5"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Continued Learning</b><small>Lesson 5</small></a></li>
+    </ol>
+  </div>
   </section>
 
 
 
   <!-- Video Analysis Guide (Goldy, 2026-12-15): step-by-step guide to building your own goalie tracking model on an RTX card; the module is video-analysis-guide.html -->
-  <section class="r101-v bv" id="video" aria-labelledby="h-video">
-    <a class="r101" href="video-analysis-guide.html" aria-labelledby="h-video">
-      <div class="r101-txt">
-        <span class="feat-k">Advanced</span>
-        <h2 id="h-video">Tracking Model Guide</h2>
-        <p>Build your own goalie tracking model on an NVIDIA RTX graphics card. Eight steps from setting up the machine to tracking the goalie's joints, mapping the rink, flagging posture and positioning faults, and checking the model against your own eye.</p>
-        <div class="r101-bar" aria-hidden="true"><i id="vag-fill"></i></div>
-        <span class="r101-meta"><span id="vag-done">0 of 8 steps done</span><span>A few weekends</span></span>
-        <span class="feat-go">Start the guide <i>→</i></span>
-      </div>
-      <ol class="r101-steps vag-steps" aria-label="Steps">
-        <li data-l="1"><b>1</b><span>The big picture</span></li>
-        <li data-l="2"><b>2</b><span>Your RTX machine</span></li>
-        <li data-l="3"><b>3</b><span>Film for the model</span></li>
-        <li data-l="4"><b>4</b><span>Track the goalie</span></li>
-        <li data-l="5"><b>5</b><span>Calibrate the rink</span></li>
-        <li data-l="6"><b>6</b><span>Track the puck</span></li>
-        <li data-l="7"><b>7</b><span>Define the faults</span></li>
-        <li data-l="8"><b>8</b><span>Check it against your eye</span></li>
-      </ol>
-    </a>
+  <section class="bv" id="video" aria-labelledby="h-video">
+  <div class="bd bd-vid">
+    <div class="pho"><video id="vag-clip" src="photos/toolkits/tracking-model-loop.mp4" poster="photos/toolkits/tracking-model-loop.jpg" muted loop playsinline preload="metadata" aria-label="A goalie in practice with the tracking model's wireframe drawn over the body"></video></div>
+    <div class="top"><h2 id="h-video">Tracking Model Guide</h2>
+      <p class="lead">Build your own goalie tracking model on an NVIDIA RTX graphics card. Eight steps from setting up the machine to tracking the goalie's joints, mapping the rink, flagging posture and positioning faults, and checking the model against your own eye.</p>
+      <a class="go" id="vag-go" href="video-analysis-guide.html"><span>Start the guide</span> <i>→</i></a></div>
+  </div>
+  <div class="all ls" aria-labelledby="h-vs">
+    <h2 id="h-vs">Steps</h2>
+    <ol>
+      <li><a href="video-analysis-guide.html#s1" data-l="1"><i class="tdot hollow" style="--c: var(--crease)"></i><b>The big picture</b><small>Step 1</small></a></li>
+      <li><a href="video-analysis-guide.html#s2" data-l="2"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Your RTX machine</b><small>Step 2</small></a></li>
+      <li><a href="video-analysis-guide.html#s3" data-l="3"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Film for the model</b><small>Step 3</small></a></li>
+      <li><a href="video-analysis-guide.html#s4" data-l="4"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Track the goalie</b><small>Step 4</small></a></li>
+      <li><a href="video-analysis-guide.html#s5" data-l="5"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Calibrate the rink</b><small>Step 5</small></a></li>
+      <li><a href="video-analysis-guide.html#s6" data-l="6"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Track the puck</b><small>Step 6</small></a></li>
+      <li><a href="video-analysis-guide.html#s7" data-l="7"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Define the faults</b><small>Step 7</small></a></li>
+      <li><a href="video-analysis-guide.html#s8" data-l="8"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Check it against your eye</b><small>Step 8</small></a></li>
+    </ol>
+  </div>
   </section>
 
   <section class="topics-v bv" id="topics" aria-labelledby="h-topics">
@@ -737,19 +723,20 @@ main.wrap > .lid{margin-bottom:-24px}
   document.getElementById("tp-reset").addEventListener("click", () => { st = {}; save(st); paint(); });
   paint();
 })();
-/* Goalie Research 101 card: lessons done in this browser */
+/* Research 101 and the Tracking Model Guide: parts done in this browser fill their dot, and the link goes to the next one */
+[["r101", "grj-r101-v1", "r101-go", "l", "Lesson"], ["video", "grj-vag-v1", "vag-go", "s", "Step"]].forEach(([view, key, link, id, word]) => {
+  let d = []; try { d = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+  const rows = [...document.querySelectorAll("#" + view + " .ls a")], go = document.getElementById(link);
+  rows.forEach((a) => { if (!d.includes(+a.dataset.l)) return;
+    a.querySelector(".tdot").classList.remove("hollow"); a.querySelector("small").textContent += " · Done"; });
+  const next = rows.map((a) => +a.dataset.l).find((n) => !d.includes(n));
+  if (d.length) { go.firstElementChild.textContent = next ? "Continue with " + word + " " + next : "Read it again"; if (next) go.href += "#" + id + next; }
+});
+/* The guide's clip loops only while it's on screen; visitors who ask for less motion get the still, with play controls */
 (function () {
-  let d = []; try { d = JSON.parse(localStorage.getItem("grj-r101-v1") || "[]"); } catch (e) {}
-  document.querySelectorAll(".r101-steps:not(.vag-steps) li").forEach((li) => li.classList.toggle("ok", d.includes(+li.dataset.l)));
-  document.getElementById("r101-fill").style.width = (d.length / 5 * 100) + "%";
-  document.getElementById("r101-done").textContent = d.length + " of 5 lessons done";
-})();
-/* Video Analysis Guide card: steps done in this browser */
-(function () {
-  let d = []; try { d = JSON.parse(localStorage.getItem("grj-vag-v1") || "[]"); } catch (e) {}
-  document.querySelectorAll(".vag-steps li").forEach((li) => li.classList.toggle("ok", d.includes(+li.dataset.l)));
-  document.getElementById("vag-fill").style.width = (d.length / 8 * 100) + "%";
-  document.getElementById("vag-done").textContent = d.length + " of 8 steps done";
+  const v = document.getElementById("vag-clip");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { v.controls = true; return; }
+  new IntersectionObserver((es) => { if (es[es.length - 1].isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause(); }, { threshold: .25 }).observe(v);
 })();
 </script>
 <script>
