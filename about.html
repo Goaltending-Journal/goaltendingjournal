@@ -188,7 +188,7 @@ td.fee.no { color: var(--muted); }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* One layout for every About view (Goldy picked "D3 Angled", 2026-12-24): slanted photo panels, square edges, no cards and no colour rail.
    Pages with parts (Mission, Ethics, Knowledge Base, Donate): each panel is a tab; the open one widens and its text shows below (script: "About panels").
-   Welcome Note: the same slanted cuts through one still photo (.cut). Patch Notes and Settings are plain rows with no photo (Goldy). Text rows below: title in the margin, text beside it. */
+   Patch Notes and Settings are plain rows with no photo (Goldy). Text rows below: title in the margin, text beside it. */
 .st, .rules li, .ab-go { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .st { display: flex; height: 460px; --k: 52px; --g: 6px; }
 .st button { all: unset; box-sizing: border-box; position: relative; flex: 1 1 0; min-width: 0; margin-left: calc(var(--g) - var(--k)); overflow: hidden; cursor: pointer; background: #0a0f0e; color: #fff;
@@ -203,12 +203,6 @@ td.fee.no { color: var(--muted); }
 .st button[aria-selected="true"] b { opacity: 0; }
 .st button:focus-visible b { opacity: 1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .st.many { --k: 26px; --g: 3px; margin-top: 26px; } .st.many b { font-size: 16px; transform: translateX(-50%) rotate(183.3deg); }
-.cut { position: relative; aspect-ratio: 1.68; max-height: 460px; width: 100%; background: var(--ice); }
-.cut i { position: absolute; inset: 0; background: var(--img) center / cover; filter: grayscale(1); clip-path: polygon(0 0, 91% 0, 84.5% 100%, 0 100%); }   /* thin cuts, so both goalies stay whole */
-.cut i:nth-child(n+2) { opacity: .42; }
-.cut i:nth-child(2) { clip-path: polygon(91.8% 0, 94.8% 0, 88.3% 100%, 85.3% 100%); }
-.cut i:nth-child(3) { clip-path: polygon(95.6% 0, 98.6% 0, 92.1% 100%, 89.1% 100%); }
-.cut i:nth-child(4) { clip-path: polygon(99.4% 0, 100% 0, 100% 100%, 92.9% 100%); }
 .pnl, .ab-out { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 14px 32px; padding-top: 28px; }
 .pnl[hidden] { display: none; }
 .pnl > h3, .ab-out > h2 { margin: 0; font: 600 25px/1.2 var(--display); letter-spacing: -.02em; color: var(--chalk); }
@@ -226,7 +220,7 @@ td.fee.no { color: var(--muted); }
 .more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .more[open] > summary { margin-bottom: 14px; }
 @media (max-width: 720px) {
-  .st { height: 340px; --k: 26px; } .st b { font-size: 17px; bottom: 30px; }
+  .st { height: 340px; --k: 26px; } #mpt-mission .p { --x: 3%; } .st b { font-size: 17px; bottom: 30px; }
   .st.many { height: 300px; --k: 18px; overflow-x: auto; } .st.many button { flex: 0 0 60px; transition: flex-basis .45s; } .st.many button[aria-selected="true"] { flex-basis: 210px; } .st.many b { font-size: 15px; }
   .pnl, .ab-out, .ab-rows > * { grid-template-columns: minmax(0, 1fr); } .ab-rows > * { padding: 20px 0; }
 }
@@ -306,7 +300,6 @@ td.fee.no { color: var(--muted); }
   <header class="lid lid-photo" style="--lid-img:url(photos/about-header.jpg);--lid-pos:50%" aria-labelledby="h-about"><div class="tt"><div class="bar"></div><div class="eb">Our Story</div><h1 id="h-about">About</h1></div></header>
     <div class="aframe">
     <aside class="arail rail-open" aria-label="About views"><nav aria-label="About views"><h5>Views</h5><ul class="views" id="views">
-      <li><button type="button" data-v="welcome"><i></i>Welcome Note</button></li>
       <li><button type="button" data-v="purpose"><i></i>Mission &amp; Purpose</button></li>
       <li><button type="button" data-v="ethics"><i></i>Ethics &amp; Standards</button></li>
       <li><button type="button" data-v="resources"><i></i>Knowledge Base</button></li>
@@ -319,9 +312,27 @@ td.fee.no { color: var(--muted); }
       </defs></svg>
     <div class="aviews" id="aviews">
   <!-- Welcome to the GRP (Goldy, 2026-12-16): the first About view. Goldy's note from the Director, moved from the Toolkits Introduction; it replaced the GRP Primer book -->
-  <section class="sec" id="welcome" aria-labelledby="h-welcome">
-      <div class="cut" role="img" aria-label="Justin Goldman, in an Avalanche practice jersey, in the ready stance beside a young goalie at a Global Goaltending Retreat" style="--img: url(photos/about/goldy-band.jpg)"><i></i><i></i><i></i><i></i></div>
-      <div class="ab-out"><h2 id="h-welcome">Welcome Note</h2><div class="ab-tx">
+    <!-- Mission & Purpose: Goldy's text word for word (2026-12-24); the Open source on GitHub feature moved here from the Knowledge Base the same day -->
+    <section class="sec" id="purpose" aria-label="Mission &amp; Purpose">
+      <div class="st" role="tablist" aria-label="Mission &amp; Purpose">
+        <button type="button" role="tab" id="mpt-mission" aria-controls="mp-mission" aria-selected="true"><span class="p" style="--img: url(photos/about/mission.jpg)"></span><b>Mission</b></button>
+        <button type="button" role="tab" id="mpt-coaches" aria-controls="mp-coaches" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/coaches.jpg)"></span><b>For Coaches</b></button>
+        <button type="button" role="tab" id="mpt-researchers" aria-controls="mp-researchers" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/research.jpg)"></span><b>For Researchers</b></button>
+        <button type="button" role="tab" id="mpt-everyone" aria-controls="mp-everyone" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/everyone.jpg)"></span><b>For Everyone</b></button>
+        <button type="button" role="tab" id="mpt-welcome" aria-controls="mp-welcome" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/goldy-band.jpg); --x: 72%"></span><b>Welcome Note</b></button>
+      </div>
+      <div class="pnl" role="tabpanel" id="mp-mission" aria-labelledby="mpt-mission"><h3>Mission</h3><div class="ab-tx">
+        <p>The <b>Goaltending Research Project</b> is dedicated to making evidence-based research in ice hockey goaltending more accessible and practical. We accomplish this by building a set of curated learning modules and collaborative events that focus on providing the coaching community with creative ways to apply relevant research on the ice.</p>
+        <p>As an open-source project, the GRP also strives to encourage more research into ice hockey goaltending. We will do this by making small financial contributions to active researchers and those who show relevant, original, and high-level research within the goaltending position.</p></div></div>
+      <div class="pnl" role="tabpanel" id="mp-coaches" aria-labelledby="mpt-coaches" hidden><h3>For Coaches</h3><div class="ab-tx">
+          <p>The purpose of the GRP is to connect the goalie coaching community to the researchers that work tirelessly to provide us with domain-specific evidence. We also strive to help coaches design practical uses for the evidence and invite them to collaborate together through our Toolkits, Workshops, and Conferences.</p></div></div>
+      <div class="pnl" role="tabpanel" id="mp-researchers" aria-labelledby="mpt-researchers" hidden><h3>For Researchers</h3><div class="ab-tx">
+          <p>The GRP strives to be a high-impact server for new and emerging research in ice hockey goaltending. As an open-source project with a strong foundation in education, we want to ensure your domain-specific research is made accessible and practical to the goalie coaching community. Through our curated tools, you can connect directly with the high-impact stakeholders that lean on your work to improve their craft.</p></div></div>
+      <div class="pnl" role="tabpanel" id="mp-everyone" aria-labelledby="mpt-everyone" hidden><h3>For Everyone</h3><div class="ab-tx">
+          <p>When it comes to the user's experience, the GRP strives to find that perfect middle ground. We aim to avoid being so boring that you fall asleep browsing the project, but not so colorful and dynamic that it makes you dizzy.</p>
+          <p>Complex research is tedious and boring. Data visualization, a key principle in relating research to users, is more interactive and provides more agency. We hope to continue exploring that middle ground and appreciate your feedback and bug reports!</p></div></div>
+      <!-- Goldy's Welcome Note, a panel here since 2026-12-24 (was its own view, first in the rail) so the Mission leads -->
+      <div class="pnl" role="tabpanel" id="mp-welcome" aria-labelledby="mpt-welcome" hidden><h3>Welcome Note</h3><div class="ab-tx">
       <p class="hello">Goalie Nation,</p>
       <p>Hello and welcome to the <b>Goaltending Research Project</b>! I'm excited to share this new open-source platform with the entire ice hockey community.</p>
       <p>From directing the <b>NetWork Goaltending</b> symposiums to hosting my private <b>Global Goaltending Retreats</b>, I'm constantly inspired by connecting researchers and coaches so we can learn, share, and evolve together.</p>
@@ -338,27 +349,6 @@ td.fee.no { color: var(--muted); }
       </details>
       <div class="nc-sign"><img src="photos/about/goldy-portrait.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"><p class="sig">~Justin Goldman<small>GRP Director</small></p></div>
       </div></div>
-  </section>
-
-    <!-- Mission & Purpose: Goldy's text word for word (2026-12-24); the Open source on GitHub feature moved here from the Knowledge Base the same day -->
-    <section class="sec" id="purpose" aria-label="Mission &amp; Purpose">
-      <div class="st" role="tablist" aria-label="Mission &amp; Purpose">
-        <button type="button" role="tab" id="mpt-mission" aria-controls="mp-mission" aria-selected="true"><span class="p" style="--img: url(photos/about/mission.jpg)"></span><b>Mission</b></button>
-        <button type="button" role="tab" id="mpt-coaches" aria-controls="mp-coaches" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/coaches.jpg)"></span><b>For Coaches</b></button>
-        <button type="button" role="tab" id="mpt-researchers" aria-controls="mp-researchers" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/research.jpg)"></span><b>For Researchers</b></button>
-        <button type="button" role="tab" id="mpt-everyone" aria-controls="mp-everyone" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/everyone.jpg)"></span><b>For Everyone</b></button>
-      </div>
-      <div class="pnl" role="tabpanel" id="mp-mission" aria-labelledby="mpt-mission"><h3>Mission</h3><div class="ab-tx">
-        <p>The <b>Goaltending Research Project</b> is dedicated to making evidence-based research in ice hockey goaltending more accessible and practical. We accomplish this by building a set of curated learning modules and collaborative events that focus on providing the coaching community with creative ways to apply relevant research on the ice.</p>
-        <p>As an open-source project, the GRP also strives to encourage more research into ice hockey goaltending. We will do this by making small financial contributions to active researchers and those who show relevant, original, and high-level research within the goaltending position.</p></div></div>
-      <div class="pnl" role="tabpanel" id="mp-coaches" aria-labelledby="mpt-coaches" hidden><h3>For Coaches</h3><div class="ab-tx">
-          <p>The purpose of the GRP is to connect the goalie coaching community to the researchers that work tirelessly to provide us with domain-specific evidence. We also strive to help coaches design practical uses for the evidence and invite them to collaborate together through our Toolkits, Workshops, and Conferences.</p></div></div>
-      <div class="pnl" role="tabpanel" id="mp-researchers" aria-labelledby="mpt-researchers" hidden><h3>For Researchers</h3><div class="ab-tx">
-          <p>The GRP strives to be a high-impact server for new and emerging research in ice hockey goaltending. As an open-source project with a strong foundation in education, we want to ensure your domain-specific research is made accessible and practical to the goalie coaching community. Through our curated tools, you can connect directly with the high-impact stakeholders that lean on your work to improve their craft.</p></div></div>
-      <div class="pnl" role="tabpanel" id="mp-everyone" aria-labelledby="mpt-everyone" hidden><h3>For Everyone</h3><div class="ab-tx">
-          <p>When it comes to the user's experience, the GRP strives to find that perfect middle ground. We aim to avoid being so boring that you fall asleep browsing the project, but not so colorful and dynamic that it makes you dizzy.</p>
-          <p>Complex research is tedious and boring. Data visualization, a key principle in relating research to users, is more interactive and provides more agency. We hope to continue exploring that middle ground and appreciate your feedback and bug reports!</p></div></div>
-      <!-- Open source on GitHub, moved here from the Knowledge Base (Goldy, 2026-12-24) -->
     </section>
 
     <section class="sec" id="ethics" aria-labelledby="h-ethics">
@@ -576,7 +566,7 @@ td.fee.no { color: var(--muted); }
   const btns = [...list.querySelectorAll("button[data-v]")], ids = btns.map((b) => b.dataset.v);
   // Old links (Goldy, 2026-12-09): How We Work became Mission & Purpose; Features left because the GRP Primer covers it.
   // Old hashes open the view that now holds them, and scroll to the part when it still exists.
-  const DEF = "welcome";
+  const DEF = "purpose";
   const OLD = { "how-it-works": "purpose", mission: "purpose", vision: "purpose", promise: "purpose",
     // The Loop and Coaching Design moved to the Knowledge Base's Learning Design tab (Goldy, 2026-12-21)
     model: "resources", "coaching-design": "resources", "learning-design": "resources", "extreme-learning": "resources", "open-source": "resources",
@@ -585,6 +575,7 @@ td.fee.no { color: var(--muted); }
     "knowledge-base": "resources", sources: "resources",
     // The GRP Primer book was retired for Welcome to the GRP (Goldy, 2026-12-16)
     primer: DEF };
+  const PART = { mission: "mp-mission", welcome: "mp-welcome", primer: "mp-welcome" };   // old views that are now panels
   box.classList.add("js");
   /* About panels: each strip is a tab; the open one widens and its text shows below. Arrow keys move along the strip. */
   function openTab(b, focus) {
@@ -602,7 +593,7 @@ td.fee.no { color: var(--muted); }
       e.preventDefault(); openTab(all[(n + all.length) % all.length], true); });
   });
   function show(id, push) {
-    const el = !ids.includes(id) && id && document.getElementById(id === "mission" ? "mp-mission" : id);
+    const el = !ids.includes(id) && id && document.getElementById(PART[id] || id);
     const part = el && box.contains(el) ? el : null;   // old names, and parts such as #std-2-3 or #mp-coaches
     const tab = part && part.closest(".pnl"); if (tab) openTab(document.getElementById(tab.getAttribute("aria-labelledby")));
     const pn = part && part.closest(".src-panel");   // a part inside a Knowledge Base tab opens that tab
@@ -619,7 +610,7 @@ td.fee.no { color: var(--muted); }
     if (matchMedia("(max-width: 880px)").matches) box.scrollIntoView({ block: "start" }); });
   addEventListener("hashchange", () => show(location.hash.slice(1), false));
   let saved = null; try { saved = localStorage.getItem("grj:about"); } catch (e) {}
-  if (saved && !ids.includes(saved)) saved = null;   // a pick saved before the current views opens Welcome to the GRP
+  if (saved && !ids.includes(saved)) saved = null;   // a pick saved before the current views opens Mission & Purpose
   show(location.hash.slice(1) || saved || DEF, false);
 })();
 </script>

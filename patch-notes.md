@@ -19,6 +19,7 @@
 - The menu at the top of every page now uses the same lettering as the homepage.
 - The homepage footer is now on every page, as wide as the page it sits on. Every page after the homepage uses the same three fonts, side menus included.
 - **NHL DataViz opens on Start Here:** "What is the NHLDVP?" and "Data Usage" open at the top, then a numbered list of its seven toolkits. The notes at the bottom of the page moved there.
+- About opens on the Mission. The Welcome Note is now a slanted panel beside it in Mission & Purpose.
 
 ## v0.49.7 · 24 December 2026
 - The Knowledge Base opens on its own panel, with Open Source on GitHub back where it belongs. GitHub Files is now one of the four panels beside it, with a new photo.
