@@ -133,7 +133,6 @@ sup.cite a{font-family:var(--f-data);font-size:11px;padding:0 2px}
 .endnote{border-top:1px solid var(--line);padding-top:18px;color:var(--mute);font-size:12px;max-width:1040px;margin:48px auto 0}
 .endnote p{margin:0;max-width:75ch}
 /* Site footer: the same line on every page */
-.site-foot{max-width:1040px;margin:40px auto 0;border-top:1px solid var(--line);padding-top:24px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 
 /* ---------- Learning path additions ---------- */
 .brief h3{font-size:15px;font-weight:700;margin:18px 0 6px}
