@@ -50,6 +50,10 @@ main.wrap > .lid{margin-bottom:-24px}
 @keyframes gz{0%{opacity:0}12%,62%{opacity:1}80%,100%{opacity:0}}
 .bd .lock{fill:none;stroke:var(--c);stroke-width:5;filter:drop-shadow(0 0 8px var(--c));transform-origin:1352px 694px;animation:lk 4.2s ease-in-out infinite}
 @keyframes lk{0%,18%{opacity:0;transform:scale(1.7)}30%,64%{opacity:1;transform:scale(1)}82%,100%{opacity:0;transform:scale(1)}}
+.all.ls li b{flex-basis:0}
+.bd-101{--c:var(--t-vis)}.bd-101 .pho{background-image:url(photos/breakdowns/research-101.jpg)}
+.bd-101 .pho::after{background:linear-gradient(180deg,rgba(13,18,17,.1),transparent 40%,transparent 72%,var(--ice) 100%)}
+.bd .lead{font:clamp(17px,2.2cqw,19px)/1.6 var(--f-body);max-width:62ch;margin-bottom:4px}
 .bd .top{display:grid;gap:18px;margin-top:6px;position:relative;z-index:2}
 .bd .ev{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:32px;align-items:center;margin-top:34px}
 .bd .ev .t{display:grid;gap:12px;justify-items:start}
@@ -530,23 +534,24 @@ main.wrap > .lid{margin-bottom:-24px}
   </div>
   </section>
 
-  <section class="r101-v bv" id="r101" aria-labelledby="h-r101">
-    <a class="r101" href="goalie-research-101.html" aria-labelledby="h-r101">
-      <div class="r101-txt">
-        <h2 id="h-r101">Research 101</h2>
-        <p>New to sports research? This toolkit includes five short lessons on the basics of sports science and how research is conducted, the various types of evidence, and how it all applies to goaltending.</p>
-        <div class="r101-bar" aria-hidden="true"><i id="r101-fill"></i></div>
-        <span class="r101-meta"><span id="r101-done">0 of 5 lessons done</span></span>
-        <span class="feat-go">Begin Part 1 <i>→</i></span>
-      </div>
-      <ol class="r101-steps" aria-label="Lessons">
-        <li data-l="1"><b>1</b><span>The Basics</span></li>
-        <li data-l="2"><b>2</b><span>Thesis vs Article</span></li>
-        <li data-l="3"><b>3</b><span>Acronyms Decoded</span></li>
-        <li data-l="4"><b>4</b><span>Foundational Studies</span></li>
-        <li data-l="5"><b>5</b><span>Continued Learning</span></li>
-      </ol>
-    </a>
+  <!-- Research 101 opener (Goldy, 2026-12-24): same treatment as Study Breakdowns. The dots carry what the coaches say to the goalie -->
+  <section class="bv" id="r101" aria-labelledby="h-r101">
+  <div class="bd bd-101">
+    <div class="pho" role="img" aria-label="A goalie on one knee listens to three coaches on the ice"><svg viewBox="0 0 1800 890" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="gz"><circle style="--i:0" cx="948" cy="262" r="5.5"/><circle style="--i:1" cx="920" cy="250" r="5.7"/><circle style="--i:2" cx="892" cy="242" r="5.9"/><circle style="--i:3" cx="864" cy="237" r="6.2"/><circle style="--i:4" cx="836" cy="234" r="6.4"/><circle style="--i:5" cx="808" cy="235" r="6.6"/><circle style="--i:6" cx="781" cy="239" r="6.8"/><circle style="--i:7" cx="754" cy="246" r="7.0"/><circle style="--i:8" cx="726" cy="257" r="7.3"/><circle style="--i:9" cx="699" cy="270" r="7.5"/><circle style="--i:10" cx="672" cy="287" r="7.7"/><circle style="--i:11" cx="646" cy="306" r="7.9"/><circle style="--i:12" cx="619" cy="329" r="8.1"/><circle style="--i:13" cx="592" cy="355" r="8.4"/><circle style="--i:14" cx="566" cy="384" r="8.6"/></g></svg></div>
+    <div class="top"><h2 id="h-r101">Research 101</h2>
+      <p class="lead">New to sports research? This toolkit includes five short lessons on the basics of sports science and how research is conducted, the various types of evidence, and how it all applies to goaltending.</p>
+      <a class="go" id="r101-go" href="goalie-research-101.html"><span>Begin Lesson 1</span> <i>→</i></a></div>
+  </div>
+  <div class="all ls" aria-labelledby="h-ls">
+    <h2 id="h-ls">Lessons</h2>
+    <ol>
+      <li><a href="goalie-research-101.html#l1" data-l="1"><i class="tdot hollow" style="--c: var(--crease)"></i><b>The Basics</b><small>Lesson 1</small></a></li>
+      <li><a href="goalie-research-101.html#l2" data-l="2"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Thesis vs Article</b><small>Lesson 2</small></a></li>
+      <li><a href="goalie-research-101.html#l3" data-l="3"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Acronyms Decoded</b><small>Lesson 3</small></a></li>
+      <li><a href="goalie-research-101.html#l4" data-l="4"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Foundational Studies</b><small>Lesson 4</small></a></li>
+      <li><a href="goalie-research-101.html#l5" data-l="5"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Continued Learning</b><small>Lesson 5</small></a></li>
+    </ol>
+  </div>
   </section>
 
 
@@ -737,12 +742,13 @@ main.wrap > .lid{margin-bottom:-24px}
   document.getElementById("tp-reset").addEventListener("click", () => { st = {}; save(st); paint(); });
   paint();
 })();
-/* Goalie Research 101 card: lessons done in this browser */
+/* Research 101: lessons done in this browser fill their dot, and the link goes to the next one */
 (function () {
   let d = []; try { d = JSON.parse(localStorage.getItem("grj-r101-v1") || "[]"); } catch (e) {}
-  document.querySelectorAll(".r101-steps:not(.vag-steps) li").forEach((li) => li.classList.toggle("ok", d.includes(+li.dataset.l)));
-  document.getElementById("r101-fill").style.width = (d.length / 5 * 100) + "%";
-  document.getElementById("r101-done").textContent = d.length + " of 5 lessons done";
+  document.querySelectorAll("#r101 .ls a").forEach((a) => { if (!d.includes(+a.dataset.l)) return;
+    a.querySelector(".tdot").classList.remove("hollow"); a.querySelector("small").textContent += " · Done"; });
+  const next = [1, 2, 3, 4, 5].find((n) => !d.includes(n)), go = document.getElementById("r101-go");
+  if (d.length) { go.firstElementChild.textContent = next ? "Continue with Lesson " + next : "Read it again"; if (next) go.href += "#l" + next; }
 })();
 /* Video Analysis Guide card: steps done in this browser */
 (function () {

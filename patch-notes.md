@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.49.8 · 24 December 2026
+- Research 101 has a new opening page: a retreat photo up top, then the five lessons as direct links. Lessons you've finished are marked, and the link picks up where you left off.
+
 ## v0.49.7 · 24 December 2026
 - The Knowledge Base opens on its own panel, with Open Source on GitHub back where it belongs. GitHub Files is now one of the four panels beside it, with a new photo.
 
