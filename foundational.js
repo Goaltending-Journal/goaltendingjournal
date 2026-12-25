@@ -2,7 +2,7 @@
    Every record is in the Evidence Oracle (data.js) and was checked against OpenAlex. Shared by the Research Topics view on
    toolkits.html and Lesson 4 of goalie-research-101.html. "n" is who was studied, in plain words, for the sample-size chart:
    "num" is the number of goalies that chart plots (null when the study counted injuries, not goalies).
-   "matters" is the topic's "Why it matters" popup text, and "latest" the topic's newest goalie-specific study in the Evidence Oracle
+   "matters" is why the topic matters (Fields of Study shows its first sentence), and "latest" the topic's newest goalie-specific study in the Evidence Oracle
    (Key Topics & Gaps, 2026-12-16; null when the Foundational Study is also the newest). Check "latest" each month against data.js. */
 window.GRJ_FOUNDATIONAL = [
   { k: "hip", topic: "Hip & Groin", blurb: "The butterfly is one of the most demanding movements in sports, and longevity is crucial to the position. This field is one of the most important research areas in ice hockey goaltending.",
