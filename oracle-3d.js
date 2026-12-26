@@ -21,7 +21,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = (u) => 1 - Math.p
 
 // ---------- data ----------
 const studies = REC.slice().sort((a, b) => a.y - b.y || a.i - b.i).map((r) => ({
-  id: r.i, y: r.y, yl: r.yl || String(r.y), t: r.t, a: r.a, j: r.j, doi: r.doi, link: r.link, pmid: r.pmid,
+  rec: r, id: r.i, y: r.y, yl: r.yl || String(r.y), t: r.t, a: r.a, j: r.j, doi: r.doi, link: r.link, pmid: r.pmid,
   tp: (r.tp || []).filter((k) => k in KI)
 })).filter((s) => s.tp.length);
 const Y0 = Math.min(...studies.map((s) => s.y)), Y1 = Math.max(...studies.map((s) => s.y));
@@ -150,7 +150,7 @@ const S = { hover: null, sel: null, hotTopic: null, yr: [Y0, Y1], q: "" };
 function visible(s) {
   if (s.y < S.yr[0] || s.y > S.yr[1]) return false;
   if (S.hotTopic && !s.tp.includes(S.hotTopic)) return false;
-  if (S.q) { const q = S.q.toLowerCase(); if (!(s.t.toLowerCase().includes(q) || (s.a || "").toLowerCase().includes(q))) return false; }
+  if (S.q && !GRP_SEARCH.matches(s.rec, S.q)) return false;   // study-search.js: every author, as in the Study Database
   return true;
 }
 function paint() {

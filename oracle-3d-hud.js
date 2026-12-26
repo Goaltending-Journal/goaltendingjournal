@@ -72,12 +72,25 @@ new ResizeObserver(drawYears).observe(ticks);
 // ---------- rail: search + topics ----------
 const tlist = $("tlist"), res = $("res"), q = $("q");
 const listBtn = O.KEYS.map((k) => { const li = document.createElement("li"), b = document.createElement("button"); b.style.setProperty("--c", O.colour(k)); b.innerHTML = `<i></i>${esc(NAME[k])}`; b.onclick = () => O.topic(k); li.appendChild(b); tlist.appendChild(li); return b; });
-q.addEventListener("input", () => {
-  const hits = O.search(q.value);
-  res.innerHTML = q.value.trim() ? hits.slice().reverse().slice(0, 40).map((s) => `<li><button data-s="${O.studies.indexOf(s)}" style="--c:${O.colour(s.tp[0])}"><em>${esc(s.yl)}</em>${esc(s.t)}</button></li>`).join("") : "";
-  drawYears();
+// The same search as the Study Database (study-search.js): results name the co-author that was found, and the last row opens the full table there.
+const qx = $("qx");
+function runSearch() {
+  const term = q.value.trim(), hits = O.search(q.value);
+  if (qx) qx.hidden = !q.value;
+  res.innerHTML = !term ? "" : hits.length ? hits.slice().reverse().map((s) => {
+    const who = GRP_SEARCH.matchedAuthors(s.rec, term);
+    return `<li><button data-s="${O.studies.indexOf(s)}" style="--c:${O.colour(s.tp[0])}"><em>${esc(s.yl)} · ${esc(who.length ? who.join(", ") : s.a)}</em>${esc(s.t)}</button></li>`;
+  }).join("") + ($("db-tab") ? `<li><button class="all" data-db>Open in the Study Database →</button></li>` : "") : `<li class="none">No studies match.</li>`;
+  drawYears(); drawBug();
+}
+q.addEventListener("input", runSearch);
+q.addEventListener("keydown", (e) => { if (e.key === "Escape" && q.value) { q.value = ""; runSearch(); } });
+if (qx) qx.addEventListener("click", () => { q.value = ""; runSearch(); q.focus(); });
+res.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (!b.hasAttribute("data-db")) { O.select(O.studies[+b.dataset.s]); return; }
+  const db = document.getElementById("q"); $("db-tab").click(); db.value = q.value.trim(); db.dispatchEvent(new Event("input")); db.focus();
 });
-res.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) O.select(O.studies[+b.dataset.s]); });
 
 // ---------- filter chip (Goldy, 2026-12-18: the always-on score bug had no function) ----------
 // Hidden until something is filtered; then the slanted chip names the topic, years and search, and its × puts the whole globe back.
@@ -93,9 +106,8 @@ function drawBug() {
 }
 bug.addEventListener("click", (e) => {
   if (!e.target.closest(".b-x")) return;
-  q.value = ""; res.innerHTML = ""; O.reset(); setRange(0, SLOTS.length - 1); drawYears(); drawBug();
+  q.value = ""; res.innerHTML = ""; if (qx) qx.hidden = true; O.reset(); setRange(0, SLOTS.length - 1); drawYears(); drawBug();
 });
-q.addEventListener("input", drawBug);
 O.ev.addEventListener("topic", (e) => { O.KEYS.forEach((kk, i) => listBtn[i].classList.toggle("hot", kk === e.detail)); drawYears(); drawBug(); });
 O.ev.addEventListener("select", drawYears);
 $("zin").onclick = () => O.zoom(0.8); $("zout").onclick = () => O.zoom(1.25);
