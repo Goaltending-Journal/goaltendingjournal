@@ -9,6 +9,7 @@
    build_nhl_teams.py, owned by the NHL DataViz thread). Reuses the page's $, esc, DATA, byId and openGoalie. */
 (async () => {
   const T = window.NHL_TEAMS;
+  let frames = [];   // the goal light frames round the dossier and Team Defense
   const grid = $("#tmGrid"), stage = $("#tmStage"), adv = $("#tmAdv");
   if (!T || !grid || !stage) return;
   let TEAMS, NUMS = {};
@@ -151,6 +152,7 @@
     stop();
     cur = c;
     tiles.forEach((b) => { const on = b.dataset.c === c; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    frames.forEach((f) => f.light(c));
     if (c === "UFA") { ufaView(); if (adv) adv.hidden = true; return; }
     clubView(c); defence(c); play(0, 3.5);
   }
@@ -349,5 +351,7 @@
   stage.addEventListener("click", (e) => { if (!e.target.closest("#tmPlay")) return;
     if (raf) { stop(); return; } const t = +stage.querySelector("#tmDay").value; play(t >= SPAN ? 0 : t, 9); });
   stage.addEventListener("input", (e) => { if (e.target.id === "tmDay") { stop(); setDay(+e.target.value); } });
+  frames = [GRP_LAMP(stage.parentElement, { over: () => grid.querySelector(".tm-t.on") })];
+  if (adv) frames.push(GRP_LAMP(adv.parentElement, { lamp: false }));
   select(CLUBS[0]);
 })();

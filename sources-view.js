@@ -9,9 +9,9 @@
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const REPO = S.github.repo, blob = (f) => `${REPO}/blob/main/${f.split("/").map(encodeURIComponent).join("/")}`;
-  const GC = { Oracles: "var(--t-hip)", Toolkits: "var(--t-dev)", "NHL DataViz": "var(--t-stats)", Journals: "var(--t-vis)" };
+  const GC = { Oracles: "var(--t-hip)", Toolkits: "var(--t-dev)", "NHL Goalie DataViz": "var(--t-stats)", Journals: "var(--t-vis)" };
   const PAGE = { "research.html": "Oracles", "index.html": "Home", "toolkits.html": "Toolkits", "goalie-research-101.html": "Research 101",
-    "goalies.html": "NHL DataViz", "about.html": "About", "data/": "Data folder" };
+    "goalies.html": "NHL Goalie DataViz", "about.html": "About", "data/": "Data folder" };
   const feedsOf = (it) => (it.feeds || "").split(",").map((s) => s.trim().split(" ")[0]).filter(Boolean);
   const day = (d) => { const m = String(d || "").match(/(\d{4})-(\d\d)-(\d\d)/); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""; };
   const words = (n) => `${n.toLocaleString("en")} words`;
