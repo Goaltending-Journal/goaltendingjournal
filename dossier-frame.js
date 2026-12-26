@@ -1,4 +1,4 @@
-/* The Team Dossiers' frame (Goldy, 2026-12-25: "Goal light", version B): each club's own metal, light and wash, with a goal lamp that sits
+/* The NHL Depth Charts' frame (Goldy, 2026-12-25: "Goal light", version B): each club's own metal, light and wash, with a goal lamp that sits
    over the open club. Opening a club pulses the lamp softly and runs a glint along the top edge. Drawn to the frame's own size.
    Styles: dossier-frame.css. GRP_LAMP(el, { over: () => the open tile, lamp: false for a frame with none }) returns { light(club) } */
 window.GRP_LAMP = (() => {

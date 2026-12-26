@@ -1,4 +1,4 @@
-"""Refresh the 5v5 Team Defense on Team Dossiers from the daily Natural Stat Trick pull (Goldy, 2026-12-22).
+"""Refresh the 5v5 Team Defense on NHL Depth Charts from the daily Natural Stat Trick pull (Goldy, 2026-12-22).
 
 Reads data/nst/teams_<season>_5v5.csv (saved by fetch_nst.py) and replaces only `defence` and `defenceAsOf` in
 nhl-teams-data.js: shots, expected goals and high-danger chances against per 60 minutes. The rest of that file comes

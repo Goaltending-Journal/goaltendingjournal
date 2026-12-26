@@ -14,7 +14,7 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 | `glove-positioning.html` | Forwards old links to Study Breakdowns in Toolkits. |
 | `workshops.html` | GRP Workshops: the monthly virtual design sprint. `reviews.html` forwards here. |
 | `conference.html` | The Virtual Conference. |
-| `goalies.html` | NHL Goalie DataViz: leaders, heat map, visualizers, Impact GSAx, Team Dossiers and Brad's Goalie Panes (`panes/`). |
+| `goalies.html` | NHL Goalie DataViz: leaders, heat map, visualizers, Impact GSAx, NHL Depth Charts and Brad's Goalie Panes (`panes/`). |
 | `about.html` | About: the GRP Primer, Mission & Purpose, ethics, the Patch Notes tab (`patch-notes.md`). |
 
 Shared by every page: `site-nav.css` (top bar and every colour), `theme.js` (light/dark switch), `page-lid.js` (page title plates and night sky), `topics.js` (the nine topics and their colours), and the favicon files.
@@ -35,7 +35,7 @@ Shared by every page: `site-nav.css` (top bar and every colour), `theme.js` (lig
 `.github/workflows/update-goalie-stats.yml` runs every day at 09:00 UTC and commits whatever changed. In order:
 
 1. `build_goalies_data.py`: this season's goalie totals from the NHL stats feed into `goalies-data.js`.
-2. `fetch_nst.py`: Natural Stat Trick goalie and 5v5 team tables into `data/nst/`; `build_team_defence.py` puts the team rates on Team Dossiers (needs the `NST_KEY` secret; credit "Data courtesy of Natural Stat Trick").
+2. `fetch_nst.py`: Natural Stat Trick goalie and 5v5 team tables into `data/nst/`; `build_team_defence.py` puts the team rates on NHL Depth Charts (needs the `NST_KEY` secret; credit "Data courtesy of Natural Stat Trick").
 3. `build_uncertainty_data.py`: save % ranges into `goalies-uncertainty-data.js` (checks: `python analysis/validate_uncertainty.py`).
 4. `check_sources.py`: NHL feed vs Natural Stat Trick, into `data/checks/`.
 5. `build_goal_map.py`: every shot on goal into `goal-map-data.js` (cache in `data/goal-map/`).
