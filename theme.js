@@ -4,7 +4,7 @@
   const KEY = "grj-theme", root = document.documentElement;
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  root.dataset.theme = saved === "light" ? "light" : "dark";
+  root.dataset.theme = saved === "light" && root.dataset.always !== "dark" ? "light" : "dark";   // the Oracles page is always dark: <html data-always="dark">
   const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   const SUN = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg>';
   const MOON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z"/></svg>';

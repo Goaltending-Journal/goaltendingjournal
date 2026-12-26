@@ -1,12 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-always="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Research Oracles · The Goaltending Research Project</title>
 <meta name="description" content="A living database of evidence-based research in ice hockey goaltending.">
-<meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0d1211">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -448,7 +447,7 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
           <div id="o3-vt"></div>
           <div class="scrub"><svg id="o3-ticks"></svg><input id="o3-y0" type="range" aria-label="From year"><input id="o3-y1" type="range" aria-label="To year"><div class="o3-lab"><span>FROM <b id="o3-ly0"></b></span><span>TO <b id="o3-ly1"></b></span></div></div>
           <ul id="o3-res"></ul>
-          <input id="o3-q" type="search" placeholder="Search studies or authors" aria-label="Search studies or authors">
+          <div class="o3-find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><input id="o3-q" type="search" placeholder="Title, any author, journal…" aria-label="Search studies by title, any author, journal or DOI" autocomplete="off"><button type="button" id="o3-qx" aria-label="Clear the search" hidden>×</button></div>
         </div>
       <div class="rail-card or-rail o3-orail">
         <div class="rail-tip">
@@ -589,6 +588,7 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
 </div>
 
 <script src="data.js"></script>
+<script src="study-search.js"></script>
 <script src="researchers-data.js"></script>
 <script src="topics.js"></script>
 <script src="research.js"></script>
@@ -679,17 +679,9 @@ function matches(r) {
   }
   return true;
 }
-/* Search: every author (au, the full list), not just the first; accents and case ignored (Lötscher = lotscher) */
-const norm = (t) => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ß/g, "ss").replace(/[‐‑–—]/g, "-");
-const authorsOf = (r) => Array.isArray(r.au) ? r.au.join(", ") : (r.au || r.a || "");
-const HAY = new WeakMap();
-function hayOf(r, where) {
-  let h = HAY.get(r); if (!h) HAY.set(r, h = {});
-  if (h[where] == null) h[where] = norm(where === "title" ? r.t : where === "author" ? [authorsOf(r), r.a].join(" ") : where === "journal" ? r.j
-    : [r.t, authorsOf(r), r.a, r.j, r.doi, r.pmid, r.yl, r.nt].filter(Boolean).join(" "));
-  return h[where];
-}
-const qWords = () => norm(state.q).split(/\s+/).filter(Boolean);
+/* Search: study-search.js, shared with the Master Oracle; every author, accents and case ignored (Lötscher = lotscher) */
+const { norm, authorsOf, hayOf } = GRP_SEARCH;
+const qWords = () => GRP_SEARCH.words(state.q);
 function filtered() {
   return DATA.filter(matches).sort((a, b) => {
     if (state.sort === "az") return a.t.localeCompare(b.t);
@@ -1155,6 +1147,7 @@ addEventListener("hashchange", exFromHash); exFromHash();
 
 </script>
 <script src="coaching-oracle.js"></script>
+<script src="oracle-frame.js"></script>
 <script src="oracle-3d-layout.js"></script>
 <script>
 // Master Oracle 3D: load it where the browser has WebGL; otherwise list every study in its place

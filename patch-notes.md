@@ -13,6 +13,9 @@
 
 ## v0.49.9 · 25 December 2026
 - **Homepage:** clearer text for the Research and Learning sections. "Coaches as Designers." is now "From the Lab to the Ice.", and both buttons say "Enter the Site".
+- **Oracles:** the search under the Master Oracle now works like the Study Database. It finds every author on a study, not just the first, along with journals and DOIs, and ignores accents. Results name the author you searched for and open in the Study Database.
+- **A new frame for the Oracles:** cut corners edged in gold leaf, and a gold rail that slides to whichever Oracle is open, with a cleaner tab bar to match. No more rounded edges.
+- The Oracles page is now always dark, even if you use light mode on the rest of the site.
 
 ## v0.49.8 · 24 December 2026
 - Donate is now called Support, with a new [Contributions](about.html#contributions) panel on how the GRP will give back to goaltending researchers through its virtual Conferences.
