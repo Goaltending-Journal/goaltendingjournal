@@ -1,0 +1,7 @@
+/* The gilded frame, drawn by gilded-frame.js. Content inside keeps to the cut corners with .gild-in. */
+.gild{position:relative;isolation:isolate;border:1px solid transparent;--fr:#c9a45c;--leaf-lo:#86652f;--leaf-mid:#cfab63;--leaf-hi:#fbeec4;--cut:24px}
+[data-theme="light"] .gild{--fr:#8a6f37;--leaf-lo:#7a5f2b;--leaf-mid:#a88540;--leaf-hi:#dcbd72}
+.gild-in{clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.gild-frame{position:absolute;left:-1px;top:-1px;z-index:6;pointer-events:none;overflow:visible}
+.gild-on{position:absolute;z-index:7;top:-6px;height:6px;background:linear-gradient(90deg,var(--leaf-lo),var(--leaf-hi) 45%,var(--leaf-mid) 70%,var(--leaf-lo));clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 100%,0 100%);pointer-events:none;transition:left .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.gild-on{transition:none}}

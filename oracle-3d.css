@@ -110,7 +110,7 @@
 
 
 /* ---- one frame: tabs, rail, stage ---- */
-.o3m{--sh:clamp(560px,74svh,780px);display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-areas:"rail tabs" "rail main";grid-template-rows:auto 1fr;margin:0 0 72px;border:1px solid transparent;position:relative;isolation:isolate;--fr:#c9a45c;--leaf-lo:#86652f;--leaf-mid:#cfab63;--leaf-hi:#fbeec4;--cut:24px}
+.o3m{--sh:clamp(560px,74svh,780px);display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-areas:"rail tabs" "rail main";grid-template-rows:auto 1fr;margin:0 0 72px;}
 .o3m .or-tabs{grid-area:tabs;display:flex;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
 .o3m .or-tabs::-webkit-scrollbar{display:none}
 /* even cells with thin slanted dividers; the open tab is lit from the gold rail above it (Goldy, 2026-12-25: a cleaner bar to suit the frame) */
@@ -160,12 +160,9 @@
 .o3m #o3-stage .bug .b-x:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 @media (max-width:700px){.o3m #o3-stage .bug .b-x{height:26px;font-size:11px}}
 
-/* the frame (oracle-frame.js): cut corners, gold rail and side bars */
+/* inside the gilded frame (gilded-frame.css, oracle-frame.js) */
 .o3m::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--bg);clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
 .o3m .o3-main{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
-.o3m .o3-frame{position:absolute;left:-1px;top:-1px;z-index:6;pointer-events:none;overflow:visible}
-.o3m .o3-on{position:absolute;z-index:7;top:-6px;height:6px;background:linear-gradient(90deg,var(--leaf-lo),var(--leaf-hi) 45%,var(--leaf-mid) 70%,var(--leaf-lo));clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 100%,0 100%);pointer-events:none;transition:left .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1)}
 @media (max-width:880px){.o3m .o3-main{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}}
-@media (prefers-reduced-motion:reduce){.o3m .o3-on{transition:none}}
-@media (max-width:880px){.o3m .or-tabs{clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%,0 var(--cut));}.o3m .or-tabs button:first-child{padding-left:28px}.o3m .or-tabs button:last-child{padding-right:28px}}
+@media (prefers-reduced-motion:reduce){@media (max-width:880px){.o3m .or-tabs{clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%,0 var(--cut));}.o3m .or-tabs button:first-child{padding-left:28px}.o3m .or-tabs button:last-child{padding-right:28px}}
 @media (min-width:881px) and (max-width:1180px){.o3m .or-tabs button{padding:0 6px;font-size:12.5px}.o3m .or-tabs button:last-child{padding-right:14px}}
