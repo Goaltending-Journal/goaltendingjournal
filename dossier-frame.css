@@ -1,0 +1,15 @@
+/* The Team Dossiers' goal light frame, drawn by dossier-frame.js. --metal and --mark are the open club's colors; light mode darkens them
+   and draws the marks that sit on the page (--out) in the metal, since white would vanish there. */
+@property --metal{syntax:"<color>";inherits:true;initial-value:#d9b872}
+@property --mark{syntax:"<color>";inherits:true;initial-value:#fff3cd}
+.dos{position:relative;isolation:isolate;--k:var(--metal);--k2:var(--mark);--out:var(--k2);--lo:color-mix(in oklab,var(--k),#000 32%);--hi:color-mix(in oklab,var(--k),#fff 50%);--top:color-mix(in oklab,var(--k),#fff 75%);--glow:.5;transition:--metal .35s,--mark .35s}
+[data-theme="light"] .dos{--k:color-mix(in oklab,var(--metal),#000 22%);--out:var(--k);--glow:.3}
+.dos .tm-stage,.dos .tm-adv{background:radial-gradient(130% 1050px at 0 0,color-mix(in srgb,var(--k) 20%,transparent),color-mix(in srgb,var(--k) 8%,transparent) 45%,transparent),var(--bg)}
+[data-theme="light"] .dos .tm-stage,[data-theme="light"] .dos .tm-adv{background:radial-gradient(130% 1050px at 0 0,color-mix(in srgb,var(--k) 13%,transparent),color-mix(in srgb,var(--k) 5%,transparent) 45%,transparent),var(--bg)}
+.dos-frame{position:absolute;left:0;top:0;z-index:6;pointer-events:none;overflow:visible}
+.dos-bits{position:absolute;inset:0;z-index:7;pointer-events:none}
+.dos-lamp{position:absolute;bottom:100%;left:0;transform:translateX(-50%);transition:left .4s cubic-bezier(.2,.8,.2,1)}
+.dos-lamp b{display:block;width:34px;height:17px;border-radius:17px 17px 2px 2px;background:radial-gradient(60% 80% at 50% 70%,#fff,color-mix(in oklab,var(--k),#fff 35%) 40%,var(--k));box-shadow:0 0 12px var(--k),0 -4px 26px 2px color-mix(in srgb,var(--k) 38%,transparent)}
+.dos-lamp::after{content:"";position:absolute;bottom:0;left:50%;width:96px;height:4px;transform:translateX(-50%);z-index:-1;background:linear-gradient(90deg,transparent,var(--k) 25% 75%,transparent)}
+.dos-glint{position:absolute;top:-2px;left:0;width:16%;height:5px;opacity:0;background:radial-gradient(50% 50% at 50% 50%,#fff,color-mix(in oklab,var(--k),#fff 45%) 35%,transparent);filter:drop-shadow(0 0 8px var(--k)) drop-shadow(0 0 18px var(--k))}
+@media (prefers-reduced-motion:reduce){.dos,.dos-lamp{transition:none}}

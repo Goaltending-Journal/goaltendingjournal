@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="site-nav.css">
-<link rel="stylesheet" href="gilded-frame.css">
+<link rel="stylesheet" href="dossier-frame.css">
 <script src="theme.js"></script>
 <script src="page-lid.js" defer></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -221,8 +221,8 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-t:hover,.tm-t:focus-visible{transform:skewX(-10deg) translateY(-2px);outline:none;box-shadow:0 14px 24px -10px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.2)}
 .tm-t.on{z-index:3;transform:skewX(-10deg) translateY(-3px) scale(1.07);box-shadow:0 0 0 2px #e6cb8e,0 0 20px 1px color-mix(in srgb,#c9a45c 45%,transparent),0 18px 30px -12px rgba(0,0,0,.9)}
 /* Team Defense under the stage: one frame in the club's colours, with Rank beads and the support map (Goldy, 2026-12-22) */
-/* both frames are gilded (Goldy, 2026-12-25): gilded-frame.js; the raised gold sits under the open club, then over "Team Defense" */
-.tm-fr+.tm-fr{margin-top:40px}.tm-fr:has(>[hidden]){display:none}
+/* both frames wear the open club's colors, with a goal lamp over the first (Goldy, 2026-12-25): dossier-frame.js */
+.tm-fr+.tm-fr{margin-top:44px}.tm-fr:has(>[hidden]){display:none}
 .tm-adv{overflow:hidden;background:var(--bg)}
 .tm-dh{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap;padding:18px 24px 16px;
   background:linear-gradient(100deg,color-mix(in srgb,var(--p) 60%,transparent),color-mix(in srgb,var(--p) 12%,transparent) 55%,transparent),linear-gradient(transparent calc(100% - 2px),var(--s) calc(100% - 2px)),#0d1211}
@@ -303,7 +303,7 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-kind b{font:600 17px/1.2 var(--f-display);color:var(--c)}
 :root[data-theme="light"] .tm-adv .me .dot{stroke:#fff;filter:drop-shadow(0 0 3px rgba(0,0,0,.45))}
 :root[data-theme="light"] .tm-adv .me .pulse{stroke:var(--p)}
-.tm-grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:8px 7px;margin:16px 0 24px;padding:0 4px}
+.tm-grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:8px 7px;margin:16px 0 36px;padding:0 4px}
 .tm-grid .tm-t span{font-size:clamp(12px,1.1vw,15px)}
 .tm-ufa-t{grid-column:span 4;aspect-ratio:auto;--p:#3a2d14;--s:#C9A45C;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent),0 10px 18px -8px rgba(0,0,0,.75)}
 .tm-grid .tm-ufa-t span{font:600 11px/1 var(--f-data);letter-spacing:.14em;text-transform:uppercase;color:#e0bd78;text-shadow:none}
@@ -376,7 +376,7 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-seg{position:absolute;left:0;top:5px;height:14px;width:var(--w);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,transparent),var(--c));box-shadow:0 0 10px color-mix(in srgb,var(--c) 40%,transparent);transform-origin:left;animation:tm-grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 60ms)}
 .tm-seg span{position:absolute;left:calc(100% + 14px);top:0;white-space:nowrap;font:500 11px/14px var(--f-data);color:var(--gold);max-width:calc(var(--r) * 100% - 14px);overflow:hidden;text-overflow:ellipsis}
 .tm-seg span em{font-style:normal}
-.tm-seg.in span{max-width:none;left:auto;right:14px;color:#0d1211;font-weight:700}
+.tm-seg.in span{max-width:calc(100% - 20px);left:auto;right:14px;color:#0d1211;font-weight:700}
 .tm-seg::after{content:"";position:absolute;right:-5px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg),0 0 12px 3px var(--c)}
 .tm-seg.in::after{right:-5px}
 .tm-seg u{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;background:var(--bg)}
@@ -830,8 +830,8 @@ tbody tr:last-child td{border-bottom:0}
   <section id="tmSec">
     <div class="sec-h"><h2>Team Dossiers</h2></div>
     <div class="tm-grid" id="tmGrid" role="group" aria-label="Clubs"></div>
-    <div class="gild tm-fr" id="tmFrame"><div class="gild-in tm-stage" id="tmStage" aria-live="polite"></div></div>
-    <div class="gild tm-fr"><div class="gild-in tm-adv" id="tmAdv" hidden></div></div>
+    <div class="dos tm-fr"><div class="tm-stage" id="tmStage" aria-live="polite"></div></div>
+    <div class="dos tm-fr"><div class="tm-adv" id="tmAdv" hidden></div></div>
   </section>
 
   <section id="gmSec">
@@ -1409,7 +1409,7 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
 <script src="nhl-teams-data.js"></script>
 <script src="goalie-moves-data.js"></script><!-- written by the daily job; the view works without it -->
 <script src="goalie-drawer.js"></script>
-<script src="gilded-frame.js"></script>
+<script src="dossier-frame.js"></script>
 <script src="nhl-teams-panel.js"></script>
 <script src="impact-data.js"></script>
 <script src="impact-panel.js"></script>

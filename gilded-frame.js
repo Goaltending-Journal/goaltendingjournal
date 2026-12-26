@@ -1,4 +1,4 @@
-/* The gilded frame (Goldy, 2026-12-25; first on the Oracles, then the Team Dossiers): cut corners in gold leaf with a faint second line
+/* The gilded frame (Goldy, 2026-12-25; first on the Oracles): cut corners in gold leaf with a faint second line
    inside and a bar on each side, fading toward the bottom. Drawn to the frame's own size, so nothing stretches. A raised piece of the
    top rail sits over whatever is open and slides with it. Styles: gilded-frame.css.
    GRP_GILD(el, { over: () => the open tab or tile, within: its scrolling row, dots: () => room for the dots? }) returns { rail } */
