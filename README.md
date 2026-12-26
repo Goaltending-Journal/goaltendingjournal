@@ -6,7 +6,7 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The home page: a bold title with a GGR photo, a scrolling topic strip, the nine topics as full-width colour bands (study counts from `data.js`, researcher count from `researchers-data.js`), doors to Briefs (featured), the Oracles, Peer Reviews, Conferences and NHL DataViz, and a "Welcome" end. Photos are in `photos/home/` (`oracle-globe.jpg` is a still of the Master Oracle). |
+| `index.html` | The home page: a bold title with a GGR photo, a scrolling topic strip, the nine topics as full-width colour bands (study counts from `data.js`, researcher count from `researchers-data.js`), doors to Briefs (featured), the Oracles, Peer Reviews, Conferences and NHL Goalie DataViz, and a "Welcome" end. Photos are in `photos/home/` (`oracle-globe.jpg` is a still of the Master Oracle). |
 | `primer.html` | Forwards to Welcome to the GRP on About (the GRP Primer book was retired on 2026-12-16; it is in git history). |
 | `research.html` | The Oracles page: the Master Oracle (`constellation.js`), the Evidence Oracle table, the Researcher Network Map and Heatmap, and the Coaching Oracle tab (`coaching-oracle.js`). |
 | `toolkits.html` | Briefs: Introduction, Research 101, Key Topics & Gaps, Active Research, Monthly Briefs, Study Reviews (with every brief listed) and the Knowledge Base (GitHub source map, open-access journals, GRP reports; `resources.css`, `sources-view.js`). Base styles in `learn.css`. |
@@ -14,7 +14,7 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 | `glove-positioning.html` | Forwards old links to Study Breakdowns in Toolkits. |
 | `workshops.html` | GRP Workshops: the monthly virtual design sprint. `reviews.html` forwards here. |
 | `conference.html` | The Virtual Conference. |
-| `goalies.html` | NHL DataViz: leaders, heat map, visualizers, Impact GSAx, Team Dossiers and Brad's Goalie Panes (`panes/`). |
+| `goalies.html` | NHL Goalie DataViz: leaders, heat map, visualizers, Impact GSAx, Team Dossiers and Brad's Goalie Panes (`panes/`). |
 | `about.html` | About: the GRP Primer, Mission & Purpose, ethics, the Patch Notes tab (`patch-notes.md`). |
 
 Shared by every page: `site-nav.css` (top bar and every colour), `theme.js` (light/dark switch), `page-lid.js` (page title plates and night sky), `topics.js` (the nine topics and their colours), and the favicon files.
