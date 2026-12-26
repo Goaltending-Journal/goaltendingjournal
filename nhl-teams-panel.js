@@ -287,7 +287,15 @@
   // for every shot on goal this club's goalies faced. GOAL_MAP.faced says which club was in net, so traded goalies count for the right one.
   const GOALS = window.GOAL_MAP && window.GOAL_MAP.faced && typeof gmCells === "function" ? window.GOAL_MAP : null;
   const HV = [["goals", "Goals"], ["shots", "Shots"], ["sv", "Save %"]], HS = [["all", "All"], ["0", "5v5"], ["1", "Penalty kill"]];
-  const hm = { view: "goals", str: "all", c: null, cells: null };
+  // The dots' colours (--gs-*, set for this map in goalies.html), named and counted in the legend above the rink. Click one to see only those goals.
+  const HT = [["--gs-wrist", "Wrist"], ["--gs-snap", "Snap"], ["--gs-slap", "Slap"], ["--gs-back", "Backhand"], ["--gs-tip", "Tip / deflection"], ["--gs-wrap", "Wraparound"], ["--gs-other", "Other"]];
+  const typeOf = (s) => { const t = shotTok(s); return HT.some(([k]) => k === t) ? t : "--gs-other"; };
+  const hm = { view: "goals", str: "all", type: null, c: null, cells: null };
+  function onlyType(el) {
+    el.querySelectorAll(".gd").forEach((d) => d.classList.toggle("off", !!hm.type && typeOf(GOALS.shots[+d.dataset.gi]) !== hm.type));
+    el.querySelectorAll("button[data-ht]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.ht === hm.type));
+    el.querySelector(".tm-ht")?.classList.toggle("one", !!hm.type);
+  }
   function heatMap(c) {
     const el = adv.querySelector("#tmHeat"); if (!el) return;
     hm.c = c; zPalette();
@@ -300,18 +308,24 @@
     const areas = GM_ZONES.map((z) => ({ n: z.name, g: mine[z.id] || 0, a: goals.length ? (mine[z.id] || 0) / goals.length : 0, b: (all[z.id] || 0) / Math.max(1, lgG.length) })).sort((x, y) => y.g - x.g).slice(0, 6);
     const top = Math.max(.01, ...areas.flatMap((z) => [z.a, z.b]));
     const seg = (list, cur, key, label) => `<div class="seg" role="group" aria-label="${label}">${list.map(([v, t]) => `<button type="button" data-hm="${key}" data-v="${v}" aria-pressed="${v === cur}">${t}</button>`).join("")}</div>`;
+    const drawn = goals.filter((s) => s[1] >= 25), types = HT.map(([k, n]) => [k, n, drawn.filter((s) => typeOf(s) === k).length]).filter((t) => t[2]);
+    if (!types.some((t) => t[0] === hm.type)) hm.type = null;
+    const key = hm.view === "sv" || !types.length ? "" : `<div class="tm-ht"><p>Each dot is a goal. Click a shot type to see it alone.</p><div role="group" aria-label="Show one shot type">${types.map(([k, n, v]) => `<button type="button" data-ht="${k}" aria-pressed="false" style="--c:var(${k})"><i></i>${n}<b>${v}</b></button>`).join("")}</div></div>`;
     const at = (v) => (v / top * 100).toFixed(1), day = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
     el.innerHTML = `<div class="tm-hh"><h4>Scoring Heat Map</h4><div class="tm-hs">${seg(HV, hm.view, "view", "Show")}${seg(HS, hm.str, "str", "Strength")}</div></div>
-      <div class="tm-hg"><div class="rink">${gmMap(hm.cells)}</div>
+      <div class="tm-hg"><div>${key}<div class="rink">${gmMap(hm.cells)}</div></div>
         <div class="tm-hr"><dl class="tm-hk"><div><dt>Goals against</dt><dd>${goals.length}</dd></div><div><dt>Shots on goal</dt><dd>${shots.length.toLocaleString()}</dd></div>
           <div><dt>Save %</dt><dd>${fmtSv(svp)}</dd><small>League ${fmtSv(lsv)}</small></div><div><dt>Goals within 20 ft</dt><dd>${pct(near(goals))}</dd><small>League ${pct(near(lgG))}</small></div></dl>
           <h5>Where the goals come from <span><i></i>${c}<i class="lg"></i>League</span></h5>
           <ul class="tm-ha">${areas.map((z) => `<li><span>${esc(z.n)}</span><em><s style="left:${at(Math.min(z.a, z.b))}%;width:${at(Math.abs(z.a - z.b))}%"></s><u style="left:${at(z.b)}%"></u><i style="left:${at(z.a)}%"></i></em><b>${pct(z.a)}</b><small>${pct(z.b)}</small></li>`).join("")}</ul>
           <p class="tm-hn">${hm.view === "sv" ? "On the map, blue saves more than the league from that spot and coral saves fewer. " : ""}NHL play-by-play, ${day(GOALS.from)} to ${day(GOALS.to)}.</p></div></div>`;
+    onlyType(el);
   }
   if (GOALS && adv) {
     adv.addEventListener("click", (e) => { const b = e.target.closest("button[data-hm]"); if (!b) return; const k = b.dataset.hm, v = b.dataset.v;
       hm[k] = v; heatMap(hm.c); adv.querySelector(`button[data-hm="${k}"][data-v="${v}"]`).focus(); });
+    adv.addEventListener("click", (e) => { const b = e.target.closest("button[data-ht]"); if (!b) return;
+      hm.type = hm.type === b.dataset.ht ? null : b.dataset.ht; onlyType(adv.querySelector("#tmHeat")); });
     adv.addEventListener("mousemove", (e) => { if (e.target.closest("#tmHeat .rink")) gmHover(e, hm.cells); else if (e.target.closest("#tmHeat")) hideTip(); });
     adv.addEventListener("mouseleave", hideTip);
     const redraw = () => hm.c && heatMap(hm.c);   // the map's colours follow light and dark mode
