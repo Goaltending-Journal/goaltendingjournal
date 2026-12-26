@@ -19,7 +19,7 @@ const GM_VIEWS = [["goals","Goals"],["shots","Shots"],["sv","Save %"]];
 const GM_STR = [["all","All"],["0","5v5"],["1","Power play against"],["2","Short-handed"]];
 const GM_BLUR = {goals:3, shots:2.5, sv:4.5};   // how far each shot spreads into the heat, in feet
 const GM_MIN = {goalie:6, league:25};             // fewest shots around a spot to colour it by save %
-// Each shot type gets a Broadcast Steel colour (Goldy's pick 2026-12-16, --gs-* in goalies.html), so goal marks on the map
+// Each shot type gets one bold colour on every map and in the goalie sidebar (Goldy, 2026-12-25, --gs-* in goalies.html), so goal marks on the map
 // match the bars under "How the goals went in"
 const SHOT_TOK = {wrist:"--gs-wrist",snap:"--gs-snap",slap:"--gs-slap",backhand:"--gs-back","tip-in":"--gs-tip",deflected:"--gs-tip","wrap-around":"--gs-wrap",poke:"--gs-other",bat:"--gs-other"};
 const shotTok = s => SHOT_TOK[GM.shotTypes[s[5]]] || "--fog";

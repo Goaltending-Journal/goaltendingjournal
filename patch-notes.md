@@ -13,6 +13,7 @@
 
 ## v0.49.9 · 25 December 2026
 - **Homepage:** clearer text for the Research and Learning sections. "Coaches as Designers." is now "From the Lab to the Ice.", and both buttons say "Enter the Site".
+- **Team Dossiers:** the Scoring Heat Map now names its dots. A legend shows each shot type with its color and goal count, and clicking one shows only those goals. The same bolder shot colors are on the main Scoring Heat Map and in the goalie sidebar.
 - **Oracles:** the search under the Master Oracle now works like the Study Database. It finds every author on a study, not just the first, along with journals and DOIs, and ignores accents. Results name the author you searched for and open in the Study Database.
 - **A new frame for the Oracles:** cut corners edged in gold leaf, and a gold rail that slides to whichever Oracle is open, with a cleaner tab bar to match. No more rounded edges.
 - The Oracles page is now always dark, even if you use light mode on the rest of the site.
