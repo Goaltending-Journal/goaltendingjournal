@@ -161,7 +161,6 @@
 @media (max-width:700px){.o3m #o3-stage .bug .b-x{height:26px;font-size:11px}}
 
 /* the frame (oracle-frame.js): cut corners, gold rail and side bars */
-[data-theme="light"] .o3m{--fr:#8a6f37;--leaf-lo:#7a5f2b;--leaf-mid:#a88540;--leaf-hi:#dcbd72}
 .o3m::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--bg);clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
 .o3m .o3-main{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
 .o3m .o3-frame{position:absolute;left:-1px;top:-1px;z-index:6;pointer-events:none;overflow:visible}
