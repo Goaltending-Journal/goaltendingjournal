@@ -209,7 +209,7 @@ button,input,select{font:inherit;color:inherit}
 h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.03em;margin:0}
 .note{color:var(--mute);font-size:12px}
 
-/* Team Dossiers, layout "B Contract Timeline" (Goldy, 2026-12-22): one strip of slanted team-colour tiles A to Z plus UFA Watch, then one frame per club with a contract timeline */
+/* NHL Depth Charts, layout "B Contract Timeline" (Goldy, 2026-12-22): one strip of slanted team-colour tiles A to Z plus UFA Watch, then one frame per club with a contract timeline */
 .gm-dz{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
 .gm-dz .sec-h h3{margin:0;font:600 20px var(--display)}
 .tm-t{position:relative;aspect-ratio:5/4;padding:0;border:0;cursor:pointer;transform:skewX(-10deg);overflow:hidden;isolation:isolate;
@@ -793,7 +793,7 @@ tbody tr:last-child td{border-bottom:0}
     <!-- "Toolkits", their names and their order: Goldy, 2026-12-22. Gold dots are outside submissions -->
     <nav aria-label="Toolkits"><h5>Toolkits</h5><ul class="views" id="views">
       <li><button type="button" data-v="stSec" style="--c:var(--jade-a)"><i></i>Start Here</button></li>
-      <li><button type="button" data-v="tmSec" style="--c:var(--jade-a)"><i></i>Team Dossiers</button></li>
+      <li><button type="button" data-v="tmSec" style="--c:var(--jade-a)"><i></i>NHL Depth Charts</button></li>
       <li><button type="button" data-v="orSec" style="--c:var(--jade-a)"><i></i>Goalie Oracle</button></li>
       <li><button type="button" data-v="nstSec" style="--c:var(--jade-a)"><i></i>Advanced Stats</button></li>
       <li><button type="button" data-v="gmSec" style="--c:var(--jade-a)"><i></i>Scoring Heat Map</button></li>
@@ -818,7 +818,7 @@ tbody tr:last-child td{border-bottom:0}
       <details><summary>Data Usage<i class="pm" aria-hidden="true"></i></summary><div class="in two"><div><p>Season totals, bios, shots and goal locations come from the NHL's public data feeds. Advanced stats, expected goals and danger levels come from <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a>. Everything updates daily.</p></div><div><h4>Data Certainty</h4><p>Save percentage ranges are empirical Bayes estimates. Each goalie starts at the league rate and moves toward their own record as shots accrue. The spread comes from <span id="st-pg"></span> goalies with <span id="st-ps"></span>+ shots last season. Read the full methodology in <a href="about.html#ethics">Ethics and Standards</a>.</p></div></div></details>
     </div>
         <section class="tkg" aria-label="Explore"><h3>Explore</h3><ol>
-          <li><a href="#tmSec"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9 11.5h6M9 14.5h6"/></svg><span class="tx"><b>Team Dossiers</b><span>Every club's goalie depth chart, contracts and goaltending staff, plus how its team defense holds up.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#tmSec"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9 11.5h6M9 14.5h6"/></svg><span class="tx"><b>NHL Depth Charts</b><span>Every club's goalies, contracts and goaltending staff, plus how its team defense holds up.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#orSec"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg><span class="tx"><b>Goalie Oracle</b><span>Every goalie on one globe. Pick a name to see their season at a glance.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#nstSec"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V5M17 20v-9"/></svg><span class="tx"><b>Advanced Stats</b><span>Goals saved above expected, danger zones, workload and save percentage ranges.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#gmSec"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20V6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V20"/><circle cx="9" cy="11" r="1.600"/><circle cx="15" cy="15.500" r="1.600"/></svg><span class="tx"><b>Scoring Heat Map</b><span>Where goals are scored from, for the whole league or one goalie, in 2D or 3D.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
@@ -843,9 +843,9 @@ tbody tr:last-child td{border-bottom:0}
     <p class="orh-note" id="orh-note"></p>
   </section>
 
-  <!-- Team Dossiers (Depth Charts until 2026-12-22; Goldy, 2026-11-26; layout "B Contract Timeline" 2026-12-22): clubs A to Z, each club's goalies on a contract timeline, its goaltending staff and EBUG, then its 5v5 Team Defense and scoring heat map; nhl-teams-panel.js -->
+  <!-- NHL Depth Charts (Team Dossiers 2026-12-22 to 2026-12-25; Goldy, 2026-11-26; layout "B Contract Timeline" 2026-12-22): clubs A to Z, each club's goalies on a contract timeline, its goaltending staff and EBUG, then its 5v5 Team Defense and scoring heat map; nhl-teams-panel.js -->
   <section id="tmSec">
-    <div class="sec-h"><h2>Team Dossiers</h2></div>
+    <div class="sec-h"><h2>NHL Depth Charts</h2></div>
     <div class="tm-grid" id="tmGrid" role="group" aria-label="Clubs"></div>
     <div class="dos tm-fr"><div class="tm-stage" id="tmStage" aria-live="polite"></div></div>
     <div class="dos tm-fr"><div class="tm-adv" id="tmAdv" hidden></div></div>

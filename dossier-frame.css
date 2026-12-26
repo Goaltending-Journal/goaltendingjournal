@@ -1,4 +1,4 @@
-/* The Team Dossiers' goal light frame, drawn by dossier-frame.js. --metal and --mark are the open club's colors; light mode darkens them
+/* The NHL Depth Charts' goal light frame, drawn by dossier-frame.js. --metal and --mark are the open club's colors; light mode darkens them
    and draws the marks that sit on the page (--out) in the metal, since white would vanish there. */
 @property --metal{syntax:"<color>";inherits:true;initial-value:#d9b872}
 @property --mark{syntax:"<color>";inherits:true;initial-value:#fff3cd}

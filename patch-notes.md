@@ -19,6 +19,7 @@
 - The Oracles page is now always dark, even if you use light mode on the rest of the site.
 - **Team Dossiers light up in team colors.** Each club gets its own metal edge, glow and faded wash, and a goal lamp slides over the club you pick and lights up.
 - **NHLDVP is now DataViz** in the menu, and the page is called NHL Goalie DataViz. Start Here explains what DataViz and Goalie DataViz are.
+- **Team Dossiers is now NHL Depth Charts**, first on the DataViz page as before.
 
 ## v0.49.8 · 24 December 2026
 - Donate is now called Support, with a new [Contributions](about.html#contributions) panel on how the GRP will give back to goaltending researchers through its virtual Conferences.

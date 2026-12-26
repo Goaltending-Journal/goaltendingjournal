@@ -3,7 +3,7 @@
      Season: rank beads against every goalie with 150+ shots, a game log, a goals-saved race, rest days and game situations
      Shots:  the goalie's own scoring map, save % by shot type and strength, and who has scored on them most
      Career: bio, contract, this season's games by league, and every season in every league
-   Goalies without NHL games (Team Dossiers prospects) get the Career side alone.
+   Goalies without NHL games (NHL Depth Charts prospects) get the Career side alone.
    Data: goalies-data.js, goal-map-data.js, impact-data.js, goalie-moves-data.js, goalie-careers-data.js (NHL feeds), oracle-hud-data.js (Natural Stat Trick),
    nhl-teams-data.js. Reuses the page's $, esc, byId, TEAMS, fmtSv, fmtGaa, showTip and goalies-advanced.js's gmMap. */
 
@@ -162,7 +162,7 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
     const credit = gi >= 0 && tab === "season" && html.includes("gf-rank") ? `Rank data courtesy of <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a>. ` : "";
     el.innerHTML = (html || `<p>No numbers for this goalie yet.</p>`) + `<p class="gf-src">${credit}${g.id ? `<a href="https://www.nhl.com/player/${g.id}" target="_blank" rel="noopener noreferrer">NHL.com profile ↗</a>` : ""}</p>`;
   }
-  // extra: what Team Dossiers knows about a goalie who isn't in goalies-data.js ({id, name, club, born, nat, catches, draft})
+  // extra: what NHL Depth Charts knows about a goalie who isn't in goalies-data.js ({id, name, club, born, nat, catches, draft})
   window.openGoalie = function (id, extra) {
     const known = byId.get(id), M = MOV(), b = (M && M.bios && M.bios[id]) || []; if (!known && !extra) return;
     const g = known || { seasons: {}, team: extra.club, ...extra }, gi = GMAP && id ? GMAP.goalies.findIndex((x) => x[0] === id) : -1;

@@ -76,7 +76,7 @@ function gmAt(a, x, y){
   const X=Math.max(0,Math.min(GF_W-1.001,x*GF)), Y=Math.max(0,Math.min(GF_H-1.001,y*GF)), i=X|0, j=Y|0, u=X-i, v=Y-j, k=j*GF_W+i;
   return (a[k]*(1-u)+a[k+1]*u)*(1-v)+(a[k+GF_W]*(1-u)+a[k+GF_W+1]*u)*v;
 }
-// o is a map other than the Scoring Heat Map's own (Team Dossiers): {g, view, dots, shots, league, id}
+// o is a map other than the Scoring Heat Map's own (NHL Depth Charts): {g, view, dots, shots, league, id}
 function gmCells(o){
   const g=o?o.g:gmGoalie(), view=o?o.view:gm.view, shots=o?o.shots:gmShots(!!g);
   return {g, view, shots, league: view==="sv"&&g ? (o?o.league:gmShots(false)) : null, dots:o?o.dots:gm.dots, id:o?o.id:"gm"};
