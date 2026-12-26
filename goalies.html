@@ -273,12 +273,8 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-hs .seg button{padding:8px 0 13px;margin-bottom:-1px}
 .tm-hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 44px;margin-top:26px}
 .tm-hg .rink svg{display:block;width:100%;height:auto;max-height:620px}
-/* shot types on the team map: its own, more distinct colours (Goldy, 2026-12-25) and a legend that names them */
-#tmHeat{--gs-wrist:#34424a;--gs-snap:#0284c7;--gs-slap:#6d28d9;--gs-back:#c79a00;--gs-tip:#15803d;--gs-wrap:#d1249a;--gs-other:#8a949a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #tmHeat{--gs-wrist:#fff;--gs-snap:#2fb4ff;--gs-slap:#9d6bff;--gs-back:#ffd91a;--gs-tip:#2fdc6e;--gs-wrap:#ff6fd0;--gs-other:#8d989e}}
-:root[data-theme="dark"] #tmHeat{--gs-wrist:#fff;--gs-snap:#2fb4ff;--gs-slap:#9d6bff;--gs-back:#ffd91a;--gs-tip:#2fdc6e;--gs-wrap:#ff6fd0;--gs-other:#8d989e}
+/* legend naming the shot types on the team map (Goldy, 2026-12-25) */
 .tm-ht{margin:0 0 20px}
-.tm-ht p{margin:0 0 8px;font-size:12px;color:var(--mute)}
 .tm-ht div{display:flex;flex-wrap:wrap;gap:2px 24px}
 .tm-ht button{display:flex;align-items:center;padding:6px 0;border:0;background:none;font:500 13.5px/1.2 var(--f-body);color:var(--chalk);cursor:pointer}
 .tm-ht i{width:12px;height:12px;margin-right:8px;border-radius:50%;background:var(--c)}
@@ -664,9 +660,9 @@ tbody tr:last-child td{border-bottom:0}
 .zone-grid.is3d .rink{max-width:none}
 .zone-grid.is3d .gm-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 /* Broadcast Steel goal colours (Goldy 2026-12-16), brighter on the dark ground, deeper on light ice */
-#gmSec,#tmAdv,#drawer{--gs-wrist:#4f5b62;--gs-snap:#3d6f96;--gs-slap:#2c4f80;--gs-back:#a8740f;--gs-tip:#3d8a55;--gs-wrap:#b04040;--gs-other:#6f7c82}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#gmSec,#tmAdv,#drawer){--gs-wrist:#e6eef2;--gs-snap:#9cc6e8;--gs-slap:#6f9fd8;--gs-back:#f2c25c;--gs-tip:#a8dcb8;--gs-wrap:#e57373;--gs-other:#aab4ba}}
-:root[data-theme="dark"] :is(#gmSec,#tmAdv,#drawer){--gs-wrist:#e6eef2;--gs-snap:#9cc6e8;--gs-slap:#6f9fd8;--gs-back:#f2c25c;--gs-tip:#a8dcb8;--gs-wrap:#e57373;--gs-other:#aab4ba}
+#gmSec,#tmAdv,#drawer{--gs-wrist:#34424a;--gs-snap:#0284c7;--gs-slap:#6d28d9;--gs-back:#c79a00;--gs-tip:#15803d;--gs-wrap:#d1249a;--gs-other:#8a949a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#gmSec,#tmAdv,#drawer){--gs-wrist:#fff;--gs-snap:#2fb4ff;--gs-slap:#9d6bff;--gs-back:#ffd91a;--gs-tip:#2fdc6e;--gs-wrap:#ff6fd0;--gs-other:#8d989e}}
+:root[data-theme="dark"] :is(#gmSec,#tmAdv,#drawer){--gs-wrist:#fff;--gs-snap:#2fb4ff;--gs-slap:#9d6bff;--gs-back:#ffd91a;--gs-tip:#2fdc6e;--gs-wrap:#ff6fd0;--gs-other:#8d989e}
 /* 3D heat map HUD: score bug, lock-on reticle, lower third (goal-map-3d.js) */
 .gm3d-host{position:relative}
 .gm3d-bug{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;font:700 12px var(--f-data);pointer-events:none;z-index:2}

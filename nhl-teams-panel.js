@@ -287,7 +287,7 @@
   // for every shot on goal this club's goalies faced. GOAL_MAP.faced says which club was in net, so traded goalies count for the right one.
   const GOALS = window.GOAL_MAP && window.GOAL_MAP.faced && typeof gmCells === "function" ? window.GOAL_MAP : null;
   const HV = [["goals", "Goals"], ["shots", "Shots"], ["sv", "Save %"]], HS = [["all", "All"], ["0", "5v5"], ["1", "Penalty kill"]];
-  // The dots' colours (--gs-*, set for this map in goalies.html), named and counted in the legend above the rink. Click one to see only those goals.
+  // The dots' colours (--gs-* in goalies.html), named and counted in the legend above the rink. Click one to see only those goals.
   const HT = [["--gs-wrist", "Wrist"], ["--gs-snap", "Snap"], ["--gs-slap", "Slap"], ["--gs-back", "Backhand"], ["--gs-tip", "Tip / deflection"], ["--gs-wrap", "Wraparound"], ["--gs-other", "Other"]];
   const typeOf = (s) => { const t = shotTok(s); return HT.some(([k]) => k === t) ? t : "--gs-other"; };
   const hm = { view: "goals", str: "all", type: null, c: null, cells: null };
@@ -310,7 +310,7 @@
     const seg = (list, cur, key, label) => `<div class="seg" role="group" aria-label="${label}">${list.map(([v, t]) => `<button type="button" data-hm="${key}" data-v="${v}" aria-pressed="${v === cur}">${t}</button>`).join("")}</div>`;
     const drawn = goals.filter((s) => s[1] >= 25), types = HT.map(([k, n]) => [k, n, drawn.filter((s) => typeOf(s) === k).length]).filter((t) => t[2]);
     if (!types.some((t) => t[0] === hm.type)) hm.type = null;
-    const key = hm.view === "sv" || !types.length ? "" : `<div class="tm-ht"><p>Each dot is a goal. Click a shot type to see it alone.</p><div role="group" aria-label="Show one shot type">${types.map(([k, n, v]) => `<button type="button" data-ht="${k}" aria-pressed="false" style="--c:var(${k})"><i></i>${n}<b>${v}</b></button>`).join("")}</div></div>`;
+    const key = hm.view === "sv" || !types.length ? "" : `<div class="tm-ht"><div role="group" aria-label="Show one shot type">${types.map(([k, n, v]) => `<button type="button" data-ht="${k}" aria-pressed="false" style="--c:var(${k})"><i></i>${n}<b>${v}</b></button>`).join("")}</div></div>`;
     const at = (v) => (v / top * 100).toFixed(1), day = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
     el.innerHTML = `<div class="tm-hh"><h4>Scoring Heat Map</h4><div class="tm-hs">${seg(HV, hm.view, "view", "Show")}${seg(HS, hm.str, "str", "Strength")}</div></div>
       <div class="tm-hg"><div>${key}<div class="rink">${gmMap(hm.cells)}</div></div>
