@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.49.9 · 25 December 2026
+- **Homepage:** clearer text for the Research and Learning sections. "Coaches as Designers." is now "From the Lab to the Ice.", and both buttons say "Enter the Site".
+
 ## v0.49.8 · 24 December 2026
 - Donate is now called Support, with a new [Contributions](about.html#contributions) panel on how the GRP will give back to goaltending researchers through its virtual Conferences.
 - Photo credit: the photography across the site is by Trent Swanson and Mountain Town Hockey. The credit is in Ethics & Standards, under [Licensing](about.html#std-11-2).
