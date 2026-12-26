@@ -2,7 +2,9 @@
 
 Reads this season's Natural Stat Trick all-situations file (data/nst/, saved each morning by fetch_nst.py) and the NHL
 snapshot in goalies-data.js (ids, clubs, records, catches), and writes one row for every goalie who has played this season:
-GSAx (expected goals against minus goals against), GSAA, GSAR, high- and medium-danger save % and the shots behind them.
+GSAx (expected goals against minus goals against), GSAA, GSAR, high-, medium- and low-danger save % and the shots behind them
+(hd/hdn, md/mdn, ld/ldn), and the workload: minutes (toi), shots, rebound and rush attempts against per 60 (sa60, reb60, rush60),
+expected goals per shot (xgs) and average shot distance in feet (dist). None where there is nothing to divide.
 
 `goalies` holds those with 150+ shots faced, with percentiles; `more` holds everyone else (Goldy, 2026-12-26: "include
 everyone"), same fields but no percentiles, because a rank on a handful of shots says nothing.
@@ -52,6 +54,10 @@ def load_nhl():
     data = json.loads(src[src.index("{"):src.rindex("}") + 1])
     norm = lambda s: re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())   # Meriläinen = Merilainen
     return {norm(g["name"]): g for g in data["goalies"]}, norm
+
+
+def per(a, b, scale=1, digits=2):
+    return round(scale * a / b, digits) if a is not None and b else None
 
 
 def pct_ranks(goalies, key):
@@ -129,7 +135,12 @@ def main():
         g = {"n": r["Player"], "id": b.get("id"), "t": club[r["Player"]], "c": b.get("catches"), "gp": int(r["GP"]), "sa": int(sa),
              "w": s.get("w"), "l": s.get("l"), "otl": s.get("otl"),
              "gsax": round(xga - ga, 2), "gsaa": num(r["GSAA"]), "gsar": round(sa * (1 - rep_sv) - ga, 2),
-             "hd": num(r["HDSV%"]), "md": num(r["MDSV%"]), "hdn": int(num(r["HD Shots Against"]) or 0), "mdn": int(num(r["MD Shots Against"]) or 0)}
+             "hd": num(r["HDSV%"]), "md": num(r["MDSV%"]), "hdn": int(num(r["HD Shots Against"]) or 0), "mdn": int(num(r["MD Shots Against"]) or 0),
+             "ld": num(r["LDSV%"]), "ldn": int(num(r["LD Shots Against"]) or 0)}
+        toi = num(r["TOI"])                                # minutes
+        g.update(toi=round(toi, 1) if toi is not None else None, sa60=per(sa, toi, 60), xgs=per(xga, sa, 1, 4),
+                 reb60=per(num(r["Rebound Attempts Against"]), toi, 60), rush60=per(num(r["Rush Attempts Against"]), toi, 60),
+                 dist=num(r["Avg. Shot Distance"]))
         if r["Player"] in gear:
             g["gear"] = gear[r["Player"]]
         (goalies if sa >= MIN_SA else more).append(g)
