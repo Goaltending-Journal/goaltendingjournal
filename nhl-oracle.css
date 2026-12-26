@@ -1,20 +1,20 @@
 /* Goalie Oracle on goalies.html (nhl-oracle.js). A ladder of light winding down a globe of stardust, best to worst.
    Dark in both themes. The frame of light rests in jade; gold frames belong to the Oracles page (Goldy, 2026-12-25). */
 .go{--go-fg:#eef4f2;--go-fog:#a9bab6;--go-mute:#8a9c98;--go-line:#ffffff1c;--go-gold:#d9b56a;--go-d:var(--display);--go-b:var(--f-body);--go-m:var(--f-data);
-  position:relative;isolation:isolate;scroll-margin-top:72px;margin-top:18px;padding:11px;border:1.5px solid #8fdbc24d;box-shadow:0 0 26px -6px #8fdbc230,inset 0 0 16px -8px #8fdbc240;color:var(--go-fg);font:14px/1.5 var(--go-b)}
+  position:relative;isolation:isolate;scroll-margin-top:72px;margin:18px -12px 0;padding:14px;border:1.5px solid #8fdbc24d;box-shadow:0 0 26px -6px #8fdbc230,inset 0 0 16px -8px #8fdbc240;color:var(--go-fg);font:14px/1.5 var(--go-b)}
 :root[data-theme="light"] .go{border-color:#3f8f79;background:#0d1211}
 .go *{box-sizing:border-box}
 .go button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;min-height:0;cursor:pointer;text-align:left}
 .go button:focus-visible{outline:1px solid var(--go-gold);outline-offset:4px}
 .go-fx{position:absolute;left:-10px;top:-10px;pointer-events:none;z-index:8}
-.go-stage{position:relative;height:850px;overflow:hidden;background:radial-gradient(70% 60% at 50% 42%,#0f201d,#0a1211 58%,#080d0c)}
+.go-stage{position:relative;height:884px;overflow:hidden;background:radial-gradient(70% 60% at 50% 42%,#0f201d,#0a1211 58%,#080d0c)}
 .go-stage:focus{outline:0}.go-stage:focus-visible{outline:1px solid var(--go-gold);outline-offset:-4px}
 .go-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#060b0bb0,transparent 15%,transparent 70%,#060b0bd9 88%)}
 .go.open .go-stage::after{background:linear-gradient(180deg,#060b0bb0,transparent 15%,transparent 66%,#060b0be6 84%),linear-gradient(90deg,transparent 50%,#060b0bd9 72%)}
 .go-cv{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 .go-hud{position:absolute;inset:0;width:100%;pointer-events:none;z-index:2}
 /* search and the stat to rank by */
-.go-top{position:absolute;z-index:7;left:22px;right:22px;top:16px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.go-top{position:absolute;z-index:7;left:36px;right:36px;top:28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .go-find{position:relative;width:190px}
 .go-find input{width:100%;background:none;border:0;border-bottom:1px solid #ffffff40;border-radius:0;color:var(--go-fg);font:500 14px var(--go-b);padding:7px 0 8px 24px;outline:0}
 .go-find input::placeholder{color:var(--go-fog);opacity:1}.go-find input:focus{border-color:var(--go-gold)}
@@ -26,7 +26,7 @@
 .go .go-lens button{padding:10px 0;position:relative;white-space:nowrap}
 .go-lens button::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--go-gold);transform:scaleX(0);transition:.3s}
 .go .go-lens button[aria-pressed=true]{color:#fff}.go-lens button[aria-pressed=true]::after{transform:none}
-.go-key{position:absolute;z-index:6;left:22px;top:68px;display:flex;align-items:center;gap:8px;font:500 11px/1 var(--go-m);color:var(--go-mute);pointer-events:none}
+.go-key{position:absolute;z-index:6;left:36px;top:82px;display:flex;align-items:center;gap:8px;font:500 11px/1 var(--go-m);color:var(--go-mute);pointer-events:none}
 .go-key b{color:var(--go-fg);font-weight:500;margin-right:8px}.go-key i{width:9px;height:9px;border-radius:50%;background:#fff}.go-key span{white-space:nowrap}
 /* names on the orb */
 .go-tip{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 30px));pointer-events:none;white-space:nowrap;text-align:center;font:500 12px/1.5 var(--go-b);color:var(--go-fog);text-shadow:0 1px 8px #000,0 0 3px #000}
@@ -36,7 +36,7 @@
 .go-face{position:absolute;z-index:3;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;opacity:0;pointer-events:none;background:radial-gradient(circle at 50% 30%,#29443e,#0c1413 75%);display:grid;place-items:center;box-shadow:0 0 0 2px var(--c,var(--go-gold)),0 0 44px color-mix(in srgb,var(--c,#2fe08a) 45%,transparent)}
 .go:not(.open) .go-face{display:none}.go-face b{font:600 34px var(--go-d);color:#a4c7c1}.go-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%}
 /* the locked-on goalie */
-.go-dash{position:absolute;z-index:5;right:26px;top:74px;width:352px;opacity:0;visibility:hidden;transform:translateX(24px);transition:.5s .15s}
+.go-dash{position:absolute;z-index:5;right:38px;top:88px;width:352px;opacity:0;visibility:hidden;transform:translateX(24px);transition:.5s .15s}
 .go.open .go-dash{opacity:1;visibility:visible;transform:none}
 .go .go-x{position:absolute;right:0;top:0;font:300 28px/1 var(--go-b);color:var(--go-fog);width:32px;height:32px;text-align:right}.go .go-x:hover{color:var(--go-gold)}
 .go-dash h3{margin:0;font:600 30px/1.05 var(--go-d);padding-right:36px;color:var(--go-fg)}
@@ -56,12 +56,12 @@
 .go-lad i{font:500 11px/1.6 var(--go-m);color:var(--go-mute)}.go-lad b{font:500 12px/1.6 var(--go-m);color:var(--c)}
 .go .go-lad [aria-current]{color:#fff;font-weight:600}.go-lad [aria-current] i{color:var(--go-gold)}.go .go-lad button:hover{color:var(--go-gold)}
 /* the folded panels along the bottom: open on rollover, focus or a tap */
-.go-foot{position:absolute;z-index:6;left:22px;right:22px;bottom:14px;display:flex;gap:30px}.go.open .go-foot{right:410px}
+.go-foot{position:absolute;z-index:6;left:36px;right:36px;bottom:26px;display:flex;gap:30px}.go.open .go-foot{right:424px}
 .go-fold{position:relative}
 .go .go-fd{font:500 12px/1 var(--go-m);color:var(--go-fog);padding:10px 0}
 .go-fd::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 2px 9px;border:solid var(--go-gold);border-width:1px 0 0 1px;transform:rotate(45deg);transition:.25s}
 .go .go-fd:hover,.go .go-fd[aria-expanded=true]{color:#fff}
-.go-pop{position:absolute;left:-18px;bottom:100%;width:290px;padding:0 18px 12px;visibility:hidden;opacity:0;transform:translateY(8px);transition:.22s;background:linear-gradient(#070c0c00,#070c0ce8 18%)}
+.go-pop{position:absolute;left:-18px;bottom:100%;width:290px;padding:0 18px 12px;visibility:hidden;opacity:0;transform:translateY(8px);transition:.22s;background:linear-gradient(#070c0c00,#070c0cfa 14%)}
 .go-pop>div{padding-top:40px}.go-pop p{margin:0 0 6px;font:500 11px/1.4 var(--go-m);color:var(--go-mute)}
 .go-fd[aria-expanded=true]+.go-pop,.go-fold:focus-within .go-pop{visibility:visible;opacity:1;transform:none}
 @media(hover:hover){.go-fold:hover .go-pop{visibility:visible;opacity:1;transform:none}}
@@ -79,10 +79,10 @@
 .go-list button{display:grid!important;grid-template-columns:28px 1fr auto;width:100%;padding:7px 0!important;border-bottom:1px solid var(--go-line)!important}
 .go-list i{font:500 11px/1.8 var(--go-m);color:var(--go-mute)}.go-list b{font:500 12px/1.8 var(--go-m);color:var(--c)}.go-list li{break-inside:avoid}.go .go-list button:hover{color:var(--go-gold)}
 /* narrow: .nar is set by the script from the room there is, not the screen */
-.go.nar{padding:7px}
+.go.nar{padding:8px;margin-inline:0}
 .go.nar:not(.flat) .go-stage{height:auto;padding:104px 0 18px}
 .nar .go-wrap{position:relative}.nar .go-cv{position:relative;inset:auto;display:block;height:440px}
-.nar .go-top{flex-direction:column;align-items:stretch;gap:6px;left:14px;right:14px}.nar .go-find{width:100%}.nar .go-find input{font-size:16px}
+.nar .go-top{flex-direction:column;align-items:stretch;gap:6px;left:14px;right:14px;top:16px}.nar .go-find{width:100%}.nar .go-find input{font-size:16px}
 .nar .go-lens{overflow-x:auto;scrollbar-width:none;gap:18px}
 .nar .go-key{flex-wrap:wrap;position:relative;left:auto;top:auto;margin:0 14px}
 .nar .go-tags{display:none}.nar .go-face b{font-size:20px}

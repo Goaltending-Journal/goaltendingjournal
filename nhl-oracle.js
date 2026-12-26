@@ -75,7 +75,7 @@
     const level = () => { const f = V(0, 0, 1).applyQuaternion(q.clone().invert()); return new T.Quaternion().setFromEuler(new T.Euler(TILT, -Math.atan2(f.x, f.z), 0)); };
     let q = new T.Quaternion().setFromEuler(new T.Euler(TILT, 0, 0)), goal = null, vx = 0, vy = 0, drag = null, moved = 0, ox = 0, oy = 0, tx = 0, ty = 0, zoom = 1, tz = 1, dim = 1;
     const spin = (dx, dy) => { q.premultiply(Q.setFromAxisAngle(V(0, 1, 0), dx)); q.premultiply(Q.setFromAxisAngle(V(1, 0, 0), dy)); };
-    function place() { tx = sel >= 0 && wide ? -(W * .5 - (W - 392) * .5 - 4) : 0; ty = wide ? (sel >= 0 ? -H * .02 : H * .02) : 0; tz = sel >= 0 ? (wide ? .98 : 1.2) : wide ? 1.22 : 1.3; }   // middle, or left of the dashboard
+    function place() { tx = sel >= 0 && wide ? -(W * .5 - (W - 408) * .5 - 4) : 0; ty = wide ? (sel >= 0 ? -H * .02 : H * .02) : 0; tz = sel >= 0 ? (wide ? .98 : 1.2) : wide ? 1.22 : 1.3; }   // middle, or left of the dashboard
     function size() {
       const w = root.clientWidth; if (!w) { W = 0; return; } wide = w > 845; root.classList.toggle("nar", !wide);
       const r = st.getBoundingClientRect(); W = r.width; H = wide ? r.height : 440; R.setSize(W, H, false); cv.style.height = H + "px"; cam.aspect = W / H;
@@ -129,7 +129,7 @@
       } else if (hov >= 0) { const [x, y] = at(hov, 1); tip.style.left = x + "px"; tip.style.top = y + "px"; ring(x, y, 13, "#eaf6f1b0"); }
       if (!wide) return; crew(t);
       for (const p of shown) { [p.x, p.y] = at(p.i, 1); p.o += ((hov >= 0 && hov !== p.i ? .25 : 1) * p.want - p.o) * (calm ? 1 : .09); }
-      for (const s of [-1, 1]) { let above = 100; shown.filter((p) => p.side === s).sort((a, b) => a.y - b.y).forEach((p) => { const y = Math.max(cy + Math.max(-1, Math.min(1, (p.y - cy) / Rg)) * Rr * .92, above + 42); above = y; p.yy = p.yy == null || calm ? y : p.yy + (y - p.yy) * .14; }); }
+      for (const s of [-1, 1]) { let above = 112; shown.filter((p) => p.side === s).sort((a, b) => a.y - b.y).forEach((p) => { const y = Math.max(cy + Math.max(-1, Math.min(1, (p.y - cy) / Rg)) * Rr * .92, above + 42); above = y; p.yy = p.yy == null || calm ? y : p.yy + (y - p.yy) * .14; }); }
       for (const p of shown) {
         const s = p.side, w = p.b.offsetWidth, x = cx + s * Math.min(W / 2 - 16 - w, Math.max(Rg * .62, Math.sqrt(Math.max(0, Rr * Rr - (p.yy - cy) ** 2))) + 26), a = Math.atan2(p.yy - p.y, x - s * 12 - p.x), g = 11;
         p.b.style.cssText = `left:${s < 0 ? x - w : x}px;top:${p.yy}px;opacity:${p.o};text-align:${s < 0 ? "right" : "left"}`;
@@ -226,28 +226,21 @@
   /* The frame's light sits where the orb is facing, so it swings as the orb spins or is dragged. Point at a goalie and it swings to
      their side in their color; lock on and it flares, then holds it. */
   function light(read) {
-    const c = $("fx"), x = c.getContext("2d"), PAD = 10, REST = [143, 219, 194]; let W = 0, H = 0, P = 0, last = -1, kick = 0, prev = 0, th = null, tint = REST.slice(), hold = 0, lag = null;
-    const size = (r) => { const d = Math.min(2, devicePixelRatio); W = r.width - 1.5; H = r.height - 1.5; P = 2 * (W + H); c.width = (r.width + PAD * 2) * d; c.height = (r.height + PAD * 2) * d; c.style.width = r.width + PAD * 2 + "px"; c.style.height = r.height + PAD * 2 + "px"; x.setTransform(d, 0, 0, d, PAD * d, PAD * d); };
-    const at = (s) => s < W ? [s, 0] : s < W + H ? [W, s - W] : s < 2 * W + H ? [2 * W + H - s, H] : [0, P - s], rgb = (a, k) => `rgb(${a.map((v) => Math.round(v + (255 - v) * k)).join()})`;
+    const c = $("fx"), x = c.getContext("2d"), PAD = 10, REST = [143, 219, 194]; let W = 0, H = 0, last = -1, kick = 0, prev = 0, th = null, tint = REST.slice(), hold = 0, lag = null, gap = 0;
+    const size = (r) => { const d = Math.min(2, devicePixelRatio); gap = parseFloat(getComputedStyle(root).paddingLeft) - .5; W = r.width - 1.5; H = r.height - 1.5; c.width = (r.width + PAD * 2) * d; c.height = (r.height + PAD * 2) * d; c.style.width = r.width + PAD * 2 + "px"; c.style.height = r.height + PAD * 2 + "px"; x.setTransform(d, 0, 0, d, PAD * d, PAD * d); };
+    const rgb = (a, k) => `rgb(${a.map((v) => Math.round(v + (255 - v) * k)).join()})`;
     requestAnimationFrame(function draw(t) {
       requestAnimationFrame(draw); if (document.hidden) return; const r = root.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return; if (Math.abs(r.width - 1.5 - W) > .5 || Math.abs(r.height - 1.5 - H) > .5) size(r);
       const o = read(), dt = Math.min(50, t - prev), e = calm ? 1 : 1 - Math.pow(.992, dt); prev = t; if (o.sel !== last) { if (o.sel >= 0 && !calm) kick = 1; last = o.sel; } kick *= Math.pow(.997, dt);
       const go = o.aim ?? (calm ? 0 : o.yaw), want = o.color ? [1, 3, 5].map((i) => parseInt(o.color.slice(i, i + 2), 16)) : REST; th = th === null ? go : th + Math.atan2(Math.sin(go - th), Math.cos(go - th)) * e;
       tint = tint.map((v, i) => v + (want[i] - v) * e); hold += ((o.color ? 1 : 0) - hold) * e;
       x.clearRect(-PAD, -PAD, W + PAD * 2 + 2, H + PAD * 2 + 2); x.globalCompositeOperation = "lighter"; const soft = rgb(tint, 0), core = rgb(tint, .35), hot = rgb(tint, .72);
-      const FR = window.goFrame || 1, B = 5.5, lagT = lag = lag === null ? th : lag + Math.atan2(Math.sin(th - lag), Math.cos(th - lag)) * e * .45;
+      lag = lag === null ? th : lag + Math.atan2(Math.sin(th - lag), Math.cos(th - lag)) * e * .45;
       const pow = (a, b, dir) => { const k = Math.cos(Math.atan2(a - W / 2, (b - H / 2) * W / H) - dir); return Math.min(1, Math.pow(Math.max(0, k), 9 - 2.5 * hold) + .55 * (1 - .5 * hold) * Math.pow(Math.max(0, -k), 9) + .16 * hold + kick * .9); };
-      const edge = (inset, step, f) => { const w = W - inset * 2, h = H - inset * 2; for (const [x0, y0, ux, uy, len] of [[inset, inset, 1, 0, w], [inset + w, inset, 0, 1, h], [inset + w, inset + h, -1, 0, w], [inset, inset + h, 0, -1, h]]) { const n = Math.round(len / step); for (let i = 0; i < n; i++) { const u = len * i / n, z = len * (i + 1) / n; f(x0 + ux * u, y0 + uy * u, x0 + ux * z, y0 + uy * z, ux, uy, i, n); } } };
-      const line = (inset, dir, coats) => edge(inset, 9, (a, b, p, q) => { const v = pow((a + p) / 2, (b + q) / 2, dir); if (v < .01) return; x.beginPath(); x.moveTo(a, b); x.lineTo(p, q); for (const [w, al, col] of coats(v)) { x.globalAlpha = v * al; x.lineWidth = w; x.strokeStyle = col; x.stroke(); } });
-      const main = (v) => [[16, .1, soft], [6, .26, soft], [2.2, 1, v > .75 ? hot : core]];
-      // 1 Double: a second line inside the first; its light trails a beat behind
-      if (FR === 1) { line(0, th, main); x.globalAlpha = .28; x.strokeStyle = soft; x.lineWidth = 1; x.strokeRect(10.5, 10.5, W - 21, H - 21); line(10.5, lagT, () => [[8, .16, soft], [1.4, .95, core]]); }
-      // 2 Stardust: the frame is beads of light that swell and brighten where the light is
-      if (FR === 2) { for (const [inset, k0, off] of [[0, 1, 0], [B + .5, .62, .5], [11, .4, .25]]) edge(inset, 9, (a, b, p, q, ux, uy, i) => { const cx = a + (p - a) * off, cy = b + (q - b) * off, v = pow(cx, cy, inset ? lagT : th), tw = calm ? .8 : .7 + .3 * Math.sin(t * .002 + i * 2.4 + inset), r = (.7 + 2 * v) * k0 + .25; x.globalAlpha = (.24 + .76 * v) * k0 * tw + .05; x.fillStyle = v > .85 ? core : soft; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); if (v > .2) { x.globalAlpha = v * .2 * k0; x.beginPath(); x.arc(cx, cy, r * 3, 0, 7); x.fill(); } }); }
-      // 3 Power rail: fine gauge marks all the way around; a solid bar of light slides along them
-      if (FR === 3) { line(0, th, main); edge(B + .5, 12, (a, b, p, q, ux, uy, i, n) => { if (!i) return; const v = pow(a, b, th), g = 1.5 + 3 * v; x.globalAlpha = .22 + .78 * v; x.strokeStyle = v > .9 ? core : soft; x.lineWidth = 1 + 2 * v * v; x.beginPath(); x.moveTo(a - uy * g, b + ux * g); x.lineTo(a + uy * g, b - ux * g); x.stroke(); }); }
-      // 4 Spill: a heavier line whose light washes into the picture on that side
-      if (FR === 4) { line(0, th, (v) => [[18, .12, soft], [8, .28, soft], [3.4, 1, v > .7 ? hot : core]]); const D = 170; edge(0, 18, (a, b, p, q, ux, uy) => { const v = pow((a + p) / 2, (b + q) / 2, th); if (v < .02) return; const g = x.createLinearGradient(a, b, a - uy * D, b + ux * D); for (const [s, al] of [[0, .3], [.25, .13], [.6, .03], [1, 0]]) g.addColorStop(s, `rgba(${tint.map(Math.round).join()},${al})`); x.globalAlpha = v; x.fillStyle = g; x.beginPath(); x.moveTo(a, b); x.lineTo(p, q); x.lineTo(p - uy * D, q + ux * D); x.lineTo(a - uy * D, b + ux * D); x.fill(); }); }
+      const edge = (inset, f) => { const w = W - inset * 2, h = H - inset * 2; for (const [x0, y0, ux, uy, len] of [[inset, inset, 1, 0, w], [inset + w, inset, 0, 1, h], [inset + w, inset + h, -1, 0, w], [inset, inset + h, 0, -1, h]]) { const n = Math.round(len / 9); for (let i = 0; i < n; i++) { const u = len * i / n, z = len * (i + 1) / n; f(x0 + ux * u, y0 + uy * u, x0 + ux * z, y0 + uy * z); } } };
+      const line = (inset, dir, coats) => edge(inset, (a, b, p, q) => { const v = pow((a + p) / 2, (b + q) / 2, dir); if (v < .01) return; x.beginPath(); x.moveTo(a, b); x.lineTo(p, q); for (const [w, al, col] of coats(v)) { x.globalAlpha = v * al; x.lineWidth = w; x.strokeStyle = col; x.stroke(); } });
+      // two lines (Goldy's pick, "Double"): the inner one's light trails a beat behind
+      line(0, th, (v) => [[16, .1, soft], [6, .26, soft], [2.2, 1, v > .75 ? hot : core]]); x.globalAlpha = .28; x.strokeStyle = soft; x.lineWidth = 1; x.strokeRect(gap, gap, W - gap * 2, H - gap * 2); line(gap, lag, () => [[8, .16, soft], [1.4, .95, core]]);
       x.globalAlpha = 1; x.globalCompositeOperation = "source-over";
     });
   }
