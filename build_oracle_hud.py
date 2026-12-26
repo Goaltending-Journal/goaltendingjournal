@@ -1,8 +1,13 @@
 """Goalie Oracle HUD data (Goldy's League Strip pick, 2026-12-16) -> oracle-hud-data.js.
 
 Reads this season's Natural Stat Trick all-situations file (data/nst/, saved each morning by fetch_nst.py) and the NHL
-snapshot in goalies-data.js (ids, records, catches), and writes one row per goalie with 150+ shots faced:
-GSAx (expected goals against minus goals against), GSAA, GSAR, high- and medium-danger save %, plus percentiles.
+snapshot in goalies-data.js (ids, clubs, records, catches), and writes one row for every goalie who has played this season:
+GSAx (expected goals against minus goals against), GSAA, GSAR, high-, medium- and low-danger save % and the shots behind them
+(hd/hdn, md/mdn, ld/ldn), and the workload: minutes (toi), shots, rebound and rush attempts against per 60 (sa60, reb60, rush60),
+expected goals per shot (xgs) and average shot distance in feet (dist). None where there is nothing to divide.
+
+`goalies` holds those with 150+ shots faced, with percentiles; `more` holds everyone else (Goldy, 2026-12-26: "include
+everyone"), same fields but no percentiles, because a rank on a handful of shots says nothing.
 
 GSAR, goals saved above replacement, is our own construction (NST has no WAR): replacement level is the pooled save %
 of every goalie outside the top 64 by shots faced; wins above replacement = GSAR / 6.
@@ -51,6 +56,10 @@ def load_nhl():
     return {norm(g["name"]): g for g in data["goalies"]}, norm
 
 
+def per(a, b, scale=1, digits=2):
+    return round(scale * a / b, digits) if a is not None and b else None
+
+
 def pct_ranks(goalies, key):
     vals = sorted(g[key] for g in goalies if g[key] is not None)
     for g in goalies:
@@ -73,7 +82,7 @@ def update_history(rows, day):
     return hist
 
 
-def movers(hist, day, names):
+def movers(hist, day, names, club):
     days = sorted({h["date"] for h in hist})
     back = [d for d in days if d <= (date.fromisoformat(day) - timedelta(days=7)).isoformat()]
     if not back:
@@ -87,7 +96,7 @@ def movers(hist, day, names):
     out = []
     for n in names:
         if n in now and n in then:
-            out.append({"n": n, "t": now[n]["team"], "d": round(gsax(now[n]) - gsax(then[n]), 2),
+            out.append({"n": n, "t": club[n], "d": round(gsax(now[n]) - gsax(then[n]), 2),
                         "gp": int(num(now[n]["gp"]) - num(then[n]["gp"])), "rk": ro[n] - rn[n]})
     played = [o for o in out if o["gp"] >= 2]
     return {"since": since,
@@ -116,32 +125,37 @@ def main():
     rep_sa = sum(num(r["Shots Against"]) for r in rep)
     rep_sv = 1 - sum(num(r["Goals Against"]) for r in rep) / rep_sa if rep_sa >= 200 else league_sv - 0.008
     gear = load_gear()
-    goalies = []
+    goalies, more, club = [], [], {}
     for r in rows:
-        sa = num(r["Shots Against"])
-        if sa is None or sa < MIN_SA:
-            continue
+        sa = num(r["Shots Against"]) or 0
         ga, xga = num(r["Goals Against"]), num(r["xG Against"])
         b = nhl.get(norm(r["Player"]), {})
         s = b.get("seasons", {}).get(sk, {})
-        g = {"n": r["Player"], "id": b.get("id"), "t": r["Team"], "c": b.get("catches"), "gp": int(r["GP"]), "sa": int(sa),
+        club[r["Player"]] = b.get("team") or r["Team"]      # the NHL's code (TBL, not T.B) and the latest club after a trade
+        g = {"n": r["Player"], "id": b.get("id"), "t": club[r["Player"]], "c": b.get("catches"), "gp": int(r["GP"]), "sa": int(sa),
              "w": s.get("w"), "l": s.get("l"), "otl": s.get("otl"),
              "gsax": round(xga - ga, 2), "gsaa": num(r["GSAA"]), "gsar": round(sa * (1 - rep_sv) - ga, 2),
-             "hd": num(r["HDSV%"]), "md": num(r["MDSV%"])}
+             "hd": num(r["HDSV%"]), "md": num(r["MDSV%"]), "hdn": int(num(r["HD Shots Against"]) or 0), "mdn": int(num(r["MD Shots Against"]) or 0),
+             "ld": num(r["LDSV%"]), "ldn": int(num(r["LD Shots Against"]) or 0)}
+        toi = num(r["TOI"])                                # minutes
+        g.update(toi=round(toi, 1) if toi is not None else None, sa60=per(sa, toi, 60), xgs=per(xga, sa, 1, 4),
+                 reb60=per(num(r["Rebound Attempts Against"]), toi, 60), rush60=per(num(r["Rush Attempts Against"]), toi, 60),
+                 dist=num(r["Avg. Shot Distance"]))
         if r["Player"] in gear:
             g["gear"] = gear[r["Player"]]
-        goalies.append(g)
+        (goalies if sa >= MIN_SA else more).append(g)
     for k in ("gsax", "gsaa", "gsar", "hd", "md"):
         pct_ranks(goalies, k)
     goalies.sort(key=lambda g: -g["gsax"])
+    more.sort(key=lambda g: -g["sa"])
     hist = update_history(rows, day)
     out = {"asOf": day, "season": season, "lg": round(league_sv, 4), "rep": round(rep_sv, 4), "minSA": MIN_SA,
-           "goalies": goalies, "movers": movers(hist, day, [g["n"] for g in goalies])}
+           "goalies": goalies, "more": more, "movers": movers(hist, day, [g["n"] for g in goalies], club)}
     with open(os.path.join(ROOT, "oracle-hud-data.js"), "w", encoding="utf-8") as f:
         f.write("/* Goalie Oracle HUD data, built by build_oracle_hud.py from data/nst (Data courtesy of Natural Stat Trick),\n"
                 "   goalies-data.js and data/oracle/. GSAR is our own construction. */\n")
         f.write("window.ORACLE_HUD = " + json.dumps(out, separators=(",", ":")) + ";\n")
-    print(f"Oracle HUD: {len(goalies)} goalies, replacement save % {rep_sv:.3f}, movers since "
+    print(f"Oracle HUD: {len(goalies)} goalies with {MIN_SA}+ shots and {len(more)} more, replacement save % {rep_sv:.3f}, movers since "
           f"{out['movers']['since'] if out['movers'] else 'none yet'}")
 
 
