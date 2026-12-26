@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="site-nav.css">
 <link rel="stylesheet" href="dossier-frame.css">
+<link rel="stylesheet" href="nhl-oracle.css">
 <script src="theme.js"></script>
 <script src="page-lid.js" defer></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -74,65 +75,6 @@ button,input,select{font:inherit;color:inherit}
 .gviews{min-width:0}
 .gviews>section{scroll-margin-top:80px}   /* clear of the sticky menu */
 .gviews>section:not(.on){display:none}
-/* Goalie Oracle (nhl-oracle.js): League Strip HUD, Goldy's pick 2026-12-16. A broadcast stage, dark in both themes. */
-#orSec{--orh-good:#3ddc97;--orh-mid:#ffc65c;--orh-bad:#ff5d6c;--orh-ac:#a4c7c1;--orh-fg:#e9f0ee;--orh-mu:#9fb0ad;--orh-ru:#233130}
-.orh-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
-.orh-bar select{font:500 16px var(--sans);color:var(--fg);background:var(--glass);border:1px solid var(--rule);border-radius:4px;min-height:44px;padding:0 12px;max-width:100%}
-.orh-bar span{font:13px var(--sans);color:var(--muted)}
-.orh{position:relative;height:clamp(600px,62vw,740px);background:radial-gradient(120% 90% at 50% 40%,#16302b 0,#0b1110 70%);border:1px solid var(--orh-ru);overflow:hidden;color:var(--orh-fg);font-family:var(--sans)}
-.orh:focus-visible{outline:2px solid var(--orh-mid);outline-offset:2px}
-.orh canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
-.orh-bug{position:absolute;left:18px;top:16px;display:flex;font:700 13px var(--f-data);z-index:5}
-.orh-bug span{padding:6px 12px;background:#0d1211e6;border:1px solid var(--orh-ru)}
-.orh-bug span:first-child{background:var(--orh-ac);color:#0d1211;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
-.orh .ctr{position:absolute;transform:translate(-50%,-50%);opacity:0;transition:opacity .5s;z-index:2}
-.orh.live .ctr{opacity:1}
-.orh .shot{width:clamp(120px,15vw,200px);aspect-ratio:1}
-.orh .ph{position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2a4440,#101917 70%);border:2px solid var(--orh-ac);box-shadow:0 0 30px #a4c7c155,inset 0 0 30px #0008;display:grid;place-items:center;overflow:hidden}
-.orh .ph b{font:600 30px var(--display);color:var(--orh-fg)}
-.orh .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%}
-.orh .fr{position:absolute;z-index:3;background:linear-gradient(100deg,#0f1a18f2,#132422e6);border:1px solid #a4c7c140;padding:10px 18px 8px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);opacity:0;transform:translateX(var(--fx,-30px));transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
-.orh .fr.on{opacity:1;transform:none}
-.orh .fr small{display:block;font:600 12px var(--sans);color:var(--orh-mu);padding-right:36px}
-.orh .fr b.v{display:block;font:700 clamp(24px,2.8vw,34px)/1.1 var(--f-data)}
-.orh .fr em{font:500 12px var(--f-data);color:var(--orh-ac);font-style:normal}
-.orh .rk{position:absolute;right:18px;top:8px;font:800 15px var(--f-data);color:var(--c)}
-.orh .scan{position:absolute;inset:0;background:linear-gradient(90deg,transparent,#a4c7c133,transparent);transform:translateX(-100%);pointer-events:none}
-.orh .fr.on .scan{animation:orhScan 1.1s .2s ease-out}
-@keyframes orhScan{to{transform:translateX(100%)}}
-.orh .trk{position:relative;height:40px;margin-top:6px}
-.orh .trk .ln{position:absolute;left:0;right:0;bottom:17px;height:3px;background:linear-gradient(90deg,var(--c) var(--w),var(--orh-ru) var(--w))}
-.orh .trk i{position:absolute;bottom:13px;width:1px;height:11px;background:var(--orh-mu)}
-.orh .trk i.md{height:15px;bottom:11px;background:var(--orh-fg)}
-.orh .trk b{position:absolute;bottom:12px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c),0 0 0 3px #0d1211}
-.orh .trk span{position:absolute;left:0;right:0;bottom:-4px;display:flex;justify-content:space-between;font:500 10px var(--f-data);color:var(--orh-mu)}
-.orh .trk em{color:inherit;font:inherit}
-.orh .gf ul{list-style:none;margin:4px 0;padding:0;display:grid;grid-template-columns:1.4fr 1fr;gap:4px 14px}
-.orh .gf li{display:flex;flex-direction:column}.orh .gf li span{color:var(--orh-mu);font-size:11px}.orh .gf li b{font:600 13px var(--sans)}
-.orh .gf li.tr b{color:var(--orh-mid)}.orh .gf .ng{margin:6px 0 4px;color:var(--orh-mu);font-size:13px}
-.orh svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.orh svg.lines path{fill:none;stroke:#a4c7c188;stroke-width:1.2;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset .9s .15s}
-.orh svg.lines circle{fill:var(--orh-ac)}
-.orh svg.lines.on path{stroke-dashoffset:0}
-.orh .lt{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;opacity:0;transform:translateY(20px);transition:.5s .2s;z-index:4}
-.orh .lt.on{opacity:1;transform:none}
-.orh .lt>div{display:flex;align-items:stretch;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);max-width:96%}
-.orh .lt .tm{background:var(--orh-ac);color:#0d1211;font:800 20px var(--display);padding:10px 22px;display:grid;place-items:center}
-.orh .lt .nm{background:#0d1211f0;padding:8px 26px;border-top:1px solid var(--orh-ru)}
-.orh .lt .nm b{font:800 clamp(20px,2.6vw,30px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em}
-.orh .lt .nm span{display:block;font:500 13px var(--f-data);color:var(--orh-mu)}
-.orh .lt .sl{display:grid;place-items:center;padding:0 24px;background:var(--orh-mid);color:#0d1211;font:800 14px var(--sans);max-width:380px;text-align:center}
-.orh-mv{margin-top:14px;background:var(--surface);border:1px solid var(--rule);padding:16px 18px}
-.orh-mv h3{margin:0 0 10px;font:600 19px var(--display)}
-.orh-mv .mvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.orh-mv h4{margin:0 0 6px;font:600 14px var(--sans);display:flex;flex-direction:column}.orh-mv h4 small{font:12px var(--sans);color:var(--muted)}
-.orh-mv button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;background:none;border:0;border-top:1px solid var(--rule);color:var(--fg);font:14px var(--sans);cursor:pointer;padding:0 4px;text-align:left}
-.orh-mv button:hover,.orh-mv button:focus-visible{background:var(--glass)}.orh-mv button small{color:var(--muted)}
-.orh-mv b{font:700 14px var(--f-data)}.orh-mv b.hot,.orh-mv b.up{color:var(--good)}.orh-mv b.cold,.orh-mv b.down{color:var(--bad)}
-.orh-mv p{margin:6px 0;color:var(--muted);font-size:13px}
-.orh-note{margin:10px 0 0;font:13px/1.5 var(--sans);color:var(--muted);max-width:90ch}
-@media (max-width:760px){.orh{height:auto}#orh-hud{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:350px 6px 8px}.orh .fr{position:relative;padding:8px 12px 6px}.orh .fr small{padding-right:30px}.orh .trk span em:nth-child(2){display:none}.orh .lt{position:relative;bottom:auto;grid-column:1/-1;margin-top:4px}.orh .lt .sl{display:none}}
-@media (prefers-reduced-motion:reduce){.orh *{animation:none!important;transition:none!important}}
 .panes{display:block;width:100%;height:min(860px,calc(100vh - 120px));min-height:560px;border:0;border-radius:12px;margin-top:12px;background:var(--panel,transparent)}
 @media (max-width:880px){
   .gframe{grid-template-columns:minmax(0,1fr)}
@@ -821,7 +763,7 @@ tbody tr:last-child td{border-bottom:0}
           <li><a href="#tmSec"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9 11.5h6M9 14.5h6"/></svg><span class="tx"><b>NHL Depth Charts</b><span>Every club's goalies, contracts and goaltending staff, plus how its team defense holds up.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#orSec"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg><span class="tx"><b>Goalie Oracle</b><span>Every goalie on one globe. Pick a name to see their season at a glance.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#nstSec"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V5M17 20v-9"/></svg><span class="tx"><b>Advanced Stats</b><span>Goals saved above expected, danger zones, workload and save percentage ranges.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#gmSec"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20V6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V20"/><circle cx="9" cy="11" r="1.600"/><circle cx="15" cy="15.500" r="1.600"/></svg><span class="tx"><b>Scoring Heat Map</b><span>Where goals are scored from, for the whole league or one goalie, in 2D or 3D.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#gmSec"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20V6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V20"/><circle cx="9" cy="11" r="1.600"/><circle cx="15" cy="15.5" r="1.600"/></svg><span class="tx"><b>Scoring Heat Map</b><span>Where goals are scored from, for the whole league or one goalie, in 2D or 3D.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
         </ol></section>
         <section class="tkg tkg-out" aria-label="Community"><h3>Community</h3><ol>
           <li><a href="#panesSec"><span class="n">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l8.500 4.500-8.500 4.500L3.500 8z"/><path d="M3.500 12l8.500 4.500 8.500-4.500M3.500 16l8.500 4.500 8.500-4.500"/></svg><span class="tx"><b>Back-to-Back Panes <small>submission by BradThe3rd</small></b><span>Every goalie start this season as a 3D stack of team panes, showing back-to-backs.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
@@ -833,14 +775,17 @@ tbody tr:last-child td{border-bottom:0}
 
   <section id="orSec">
     <div class="sec-h"><h2>Goalie Oracle</h2><span class="note">Data courtesy of <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a></span></div>
-    <div class="orh-bar"><select id="orh-pick" aria-label="Pick a goalie"></select><span>Or click a goalie on the globe, or use the arrow keys.</span></div>
-    <div class="orh" id="orh" tabindex="0" role="group" aria-label="Goalie Oracle: one goalie's season, with their league ranks">
-      <canvas id="orh-cv" aria-hidden="true"></canvas>
-      <div class="orh-bug"><span>GRP</span><span id="orh-season">NHL</span><span id="orh-asof"></span></div>
-      <div id="orh-hud" aria-live="polite"></div>
+    <div class="go" id="go">
+      <canvas class="go-fx" aria-hidden="true"></canvas>
+      <div class="go-stage" tabindex="0" role="group" aria-label="Goalie Oracle: every goalie this season, best to worst. Use the left and right arrow keys to go through them.">
+        <div class="go-top"><div class="go-find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5l6 6"/></svg><input type="text" placeholder="Find a goalie" aria-label="Find a goalie" autocomplete="off" spellcheck="false"><div class="go-res"></div></div><div class="go-lens" role="group" aria-label="Stat to rank by"></div></div>
+        <div class="go-key"></div>
+        <div class="go-wrap"><canvas class="go-cv" aria-hidden="true"></canvas><canvas class="go-hud" aria-hidden="true"></canvas><div class="go-tip" hidden></div><div class="go-face"></div><div class="go-tags"></div></div>
+        <div class="go-dash" aria-live="polite"></div>
+        <div class="go-foot"></div>
+      </div>
     </div>
-    <div class="orh-mv" id="orh-mv"></div>
-    <p class="orh-note" id="orh-note"></p>
+    <p class="go-src">Every goalie who has played this season, as of <span id="go-asof">today</span>. Ranks need 150+ shots.</p>
   </section>
 
   <!-- NHL Depth Charts (Team Dossiers 2026-12-22 to 2026-12-25; Goldy, 2026-11-26; layout "B Contract Timeline" 2026-12-22): clubs A to Z, each club's goalies on a contract timeline, its goaltending staff and EBUG, then its 5v5 Team Defense and scoring heat map; nhl-teams-panel.js -->

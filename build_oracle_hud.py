@@ -9,6 +9,8 @@ expected goals per shot (xgs) and average shot distance in feet (dist). None whe
 `goalies` holds those with 150+ shots faced, with percentiles; `more` holds everyone else (Goldy, 2026-12-26: "include
 everyone"), same fields but no percentiles, because a rank on a handful of shots says nothing.
 
+`days` and each goalie's `h` hold GSAx on every saved day (up to 60), for the trend line in the Goalie Oracle.
+
 GSAR, goals saved above replacement, is our own construction (NST has no WAR): replacement level is the pooled save %
 of every goalie outside the top 64 by shots faced; wins above replacement = GSAR / 6.
 
@@ -132,7 +134,7 @@ def main():
         b = nhl.get(norm(r["Player"]), {})
         s = b.get("seasons", {}).get(sk, {})
         club[r["Player"]] = b.get("team") or r["Team"]      # the NHL's code (TBL, not T.B) and the latest club after a trade
-        g = {"n": r["Player"], "id": b.get("id"), "t": club[r["Player"]], "c": b.get("catches"), "gp": int(r["GP"]), "sa": int(sa),
+        g = {"n": r["Player"], "id": b.get("id"), "t": club[r["Player"]], "c": b.get("catches"), "gp": int(r["GP"]), "sa": int(sa), "ga": int(ga),
              "w": s.get("w"), "l": s.get("l"), "otl": s.get("otl"),
              "gsax": round(xga - ga, 2), "gsaa": num(r["GSAA"]), "gsar": round(sa * (1 - rep_sv) - ga, 2),
              "hd": num(r["HDSV%"]), "md": num(r["MDSV%"]), "hdn": int(num(r["HD Shots Against"]) or 0), "mdn": int(num(r["MD Shots Against"]) or 0),
@@ -149,7 +151,11 @@ def main():
     goalies.sort(key=lambda g: -g["gsax"])
     more.sort(key=lambda g: -g["sa"])
     hist = update_history(rows, day)
-    out = {"asOf": day, "season": season, "lg": round(league_sv, 4), "rep": round(rep_sv, 4), "minSA": MIN_SA,
+    days = sorted({h["date"] for h in hist})           # the GSAx trend line: one value per saved day, None before a goalie's first game
+    snap = {(h["name"], h["date"]): round(num(h["xga"]) - num(h["ga"]), 1) for h in hist}
+    for g in goalies + more:
+        g["h"] = [snap.get((g["n"], d)) for d in days]
+    out = {"asOf": day, "days": days, "season": season, "lg": round(league_sv, 4), "rep": round(rep_sv, 4), "minSA": MIN_SA,
            "goalies": goalies, "more": more, "movers": movers(hist, day, [g["n"] for g in goalies], club)}
     with open(os.path.join(ROOT, "oracle-hud-data.js"), "w", encoding="utf-8") as f:
         f.write("/* Goalie Oracle HUD data, built by build_oracle_hud.py from data/nst (Data courtesy of Natural Stat Trick),\n"

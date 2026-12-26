@@ -1,146 +1,254 @@
-/* Goalie Oracle on goalies.html: the League Strip HUD Goldy picked (2026-12-16), current season only.
-   Every goalie with 150+ shots faced is a glowing dot on a slowly turning globe. Pick one (click a dot, the menu, the arrow
-   keys or a name in Movers) and the globe turns them to the front and zooms in: their NHL headshot (Goldy's exception for
-   this view) sits in the middle with six broadcast frames around it, GSAx, GSAA and GSAR on the left, high- and
-   medium-danger save % and Gear on the right. Each stat frame has a Clean Track: one line filled up to the goalie, with the
-   league quartiles and median marked. A lower third names the goalie with a storyline from their league ranks. Below, the
-   Movers box lists hot and cold streaks, climbers and fallers over the last week.
-   Data: oracle-hud-data.js (build_oracle_hud.py). Data courtesy of Natural Stat Trick. GSAR is our own construction.
-   Reduced motion skips the turning and count-ups; drawing stops while the view is hidden. */
+/* Goalie Oracle on goalies.html (Goldy's picks, 2026-12-25): a ladder of light winding down a globe of stardust, best to worst.
+   Every goalie who has played this season is on it; those with 150+ shots faced are ranked, the rest sit below the last rung.
+   Opens on the turning orb with nobody picked. Names pop up as goalies swing to the front. Pick a stat and the ladder re-sorts.
+   Click a goalie (or search, or use the arrow keys) to lock on: their NHL headshot (Goldy's exception for this view) sits inside
+   a galaxy with one dot per shot faced. The count of shots and goals in each danger band is real; where a dot sits in its band is not
+   a rink location. The frame's light follows the spin, and takes the color of the goalie you point at. It rests in jade:
+   the gold frame belongs to the Oracles page.
+   Data: oracle-hud-data.js (build_oracle_hud.py; Data courtesy of Natural Stat Trick) and impact-data.js (goals by situation, NHL feed).
+   three.js loads the first time the view opens; without 3D the same ladder shows as a list. */
 (function () {
-  const sec = document.getElementById("orSec"), H = window.ORACLE_HUD; if (!sec || !H || !H.goalies.length) return;
-  const $ = (id) => document.getElementById(id), st = $("orh"), G = H.goalies, N = G.length, TAU = Math.PI * 2;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const root = document.getElementById("go"), D = window.ORACLE_HUD; if (!root || !D || !D.goalies.length) return;
+  const sec = root.closest("section"), $ = (c) => root.querySelector(".go-" + c), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const sgn = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1), sv = (v) => v == null ? "–" : v.toFixed(3).replace(/^0/, "");
-  const ord = (n) => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
-  const S = [
-    { k: "gsax", l: "Goals saved above expected (GSAx)", f: sgn },
-    { k: "gsaa", l: "Goals saved above average (GSAA)", f: sgn },
-    { k: "gsar", l: "Goals saved above replacement (GSAR)", f: sgn, x: (g) => "≈ " + (g.gsar / 6).toFixed(1) + " wins · " },
-    { k: "hd", l: "High-danger save %", f: sv },
-    { k: "md", l: "Medium-danger save %", f: sv }];
-  const NM = { gsax: "GSAx", gsaa: "GSAA", gsar: "goals saved above replacement", hd: "high-danger save %", md: "medium-danger save %" };
-  const rank = (g, k) => 1 + G.filter((o) => o[k] > g[k]).length;
-  const col = (p) => p >= 67 ? "var(--orh-good)" : p >= 34 ? "var(--orh-mid)" : "var(--orh-bad)";
-  const sorted = Object.fromEntries(S.map((s) => [s.k, G.map((o) => o[s.k]).filter((v) => v != null).sort((a, b) => a - b)]));
-  const q = (k, p) => { const a = sorted[k]; return a[Math.floor(p * (a.length - 1))]; };
+  const fx = (f) => (v) => v == null ? "–" : f(v);
+  const sg = fx((v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1)), sv = fx((v) => v.toFixed(3).replace(/^0/, "")), one = fx((v) => v.toFixed(1));
+  const ord = (n) => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+  const imp = Object.fromEntries(((window.IMPACT || {}).goalies || []).map((g) => [g[0], g[7].map((c) => c[2] - c[1])]));
+  const G = D.goalies.map((g) => ({ ...g, rk: 1 })).concat((D.more || []).map((g) => ({ ...g, rk: 0 }))).map((g) => ({
+    ...g, reb: g.reb60, xps: g.xgs == null ? null : 100 * g.xgs, imp: imp[g.id], rec: g.w == null ? "" : `${g.w}-${g.l}-${g.otl}`,
+    bd: [["hdn", "hd"], ["mdn", "md"], ["ldn", "ld"]].map(([n, s]) => [g[n] || 0, g[s] == null ? 0 : Math.round(g[n] * (1 - g[s]))]),
+    hist: (g.h || []).map((v, i) => [D.days[i], v]).filter((d) => d[1] != null) }));
+  const N = G.length, KN = D.goalies.length, K1 = Math.max(1, KN - 1);
 
-  function track(g, s) {
-    const a = sorted[s.k], lo = a[0], hi = a[a.length - 1], x = (v) => (100 * (v - lo) / (hi - lo || 1)).toFixed(1), c = col(g["p_" + s.k]);
-    return `<div class="trk"><div class="ln" style="--w:${x(g[s.k])}%;--c:${c}"></div>${[.25, .5, .75].map((p, i) => `<i class="${i === 1 ? "md" : ""}" style="left:${x(q(s.k, p))}%"></i>`).join("")}<b style="left:${x(g[s.k])}%;--c:${c}"></b><span><em>${s.f(lo)}</em><em>median ${s.f(q(s.k, .5))}</em><em>${s.f(hi)}</em></span></div>`;
-  }
-  const frame = (g, s, i) => `<div class="fr" data-i="${i}"><i class="scan"></i><span class="rk" style="--c:${col(g["p_" + s.k])}">#${rank(g, s.k)}</span><small>${s.l}</small><b class="v" data-v="${g[s.k]}" data-k="${i}">${s.f(g[s.k])}</b><em>${s.x ? s.x(g) : ""}${ord(rank(g, s.k))} of ${N}</em>${track(g, s)}</div>`;
-  function gearFrame(g) {
-    const gr = g.gear;
-    const body = gr ? `<ul class="gear">${gr.items.map(([k, v]) => `<li class="${/^TRUE\b/i.test(v) ? "tr" : ""}"><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join("")}</ul><em>${esc(gr.src)}${gr.checked ? " · " + esc(gr.checked) : ""}</em>`
-      : `<p class="ng">Gear for ${esc(g.n)} is not in our list yet.</p>`;
-    return `<div class="fr gf" data-i="5"><i class="scan"></i><small>Gear</small>${body}</div>`;
-  }
-  const ini = (n) => n.split(" ").map((w) => w[0]).join("").slice(0, 2);
-  const shot = (g) => `<div class="shot"><div class="ph"><b>${esc(ini(g.n))}</b>${g.id ? `<img src="https://assets.nhle.com/mugs/nhl/${esc(H.season)}/${esc(g.t)}/${g.id}.png" alt="${esc(g.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</div></div>`;
-  function story(g) {
-    const top = S.filter((s) => rank(g, s.k) <= 3).map((s) => ({ k: s.k, r: rank(g, s.k) })), lead = top.filter((t) => t.r === 1).map((t) => NM[t.k]);
-    if (lead.length) return "Leads the NHL in " + lead.join(", ").replace(/, ([^,]*)$/, " and $1");
-    if (top.length) return ord(top[0].r) + " in the NHL in " + NM[top[0].k];
-    return `${ord(rank(g, "gsax"))} of ${N} in GSAx this season`;
-  }
-  const rec = (g) => g.w != null ? `${g.w}-${g.l}-${g.otl} · ` : "";
-  const lt = (g) => `<div class="lt"><div><span class="tm">${esc(g.t)}</span><span class="nm"><b>${esc(g.n)}</b><span>${g.gp} GP · ${rec(g)}${g.sa} shots${g.c ? " · catches " + esc(g.c) : ""}</span></span><span class="sl">${esc(story(g))}</span></div></div>`;
+  // skill: more is better. The last three are context: what a goalie faced, not how well they played
+  const L = { gsaa: ["GSAA", sg, "Goals saved above average"], gsax: ["GSAx", sg, "Goals saved above expected"], hd: ["HD", sv, "High-danger save %"], md: ["MD", sv, "Medium-danger save %"], ld: ["LD", sv, "Low-danger save %"],
+    sa60: ["Workload", one, "Shots faced per 60", 1], xps: ["Shot quality", (v) => one(v) + (v == null ? "" : "%"), "Goal chance per shot faced", 1], reb: ["Rebounds", one, "Rebound attempts against per 60", 1] };
+  const rank = {}, sorted = {};
+  for (const k of [...Object.keys(L), "gsar"]) { const R = G.filter((g) => g.rk && g[k] != null); sorted[k] = R.map((g) => g[k]).sort((a, b) => a - b); rank[k] = G.map((g) => !g.rk ? 999 : g[k] == null ? KN : 1 + R.filter((o) => o[k] > g[k]).length); }
+  const TONE = ["#ff4b57", "#ffb03a", "#45c4d6", "#2fe08a"], CTX = ["#33443f", "#7d6b3f", "#c9a45c", "#fff0c0"];   // by quarter of the league
+  const tone = (i, k) => !G[i].rk ? "#5d6f6a" : (L[k] && L[k][3] ? CTX : TONE)[Math.min(3, Math.floor(4 * (KN - rank[k][i]) / KN))];
+  const order = (k) => { const a = G.map((g, i) => i); return a.filter((i) => G[i].rk).sort((x, y) => rank[k][x] - rank[k][y]).concat(a.filter((i) => !G[i].rk).sort((x, y) => G[y].sa - G[x].sa)); };
 
-  function count() {
-    if (still) return;
-    st.querySelectorAll("b.v").forEach((b) => {
-      const v = +b.dataset.v, s = S[+b.dataset.k], pc = s.k === "hd" || s.k === "md", t0 = performance.now();
-      const step = (t) => { const u = Math.min(1, (t - t0) / 900), e = 1 - (1 - u) ** 3; b.textContent = s.f(pc ? v * (.85 + .15 * e) : v * e); if (u < 1 && b.isConnected) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
+  const asOf = document.getElementById("go-asof"); if (asOf) asOf.textContent = new Date(D.asOf + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" });
+
+  // the first time the view opens
+  let begun = false;
+  const begin = () => { if (begun || !root.getBoundingClientRect().width) return; begun = true;
+    import("./vendor/three/three.module.min.js").then(orb).catch((e) => { console.warn("Goalie Oracle: no 3D here, showing the list", e); flat(); }); };
+  new MutationObserver(begin).observe(sec, { attributes: true, attributeFilter: ["class"] }); addEventListener("resize", begin); begin();
+
+  function flat() {
+    root.classList.add("flat"); root.classList.remove("open");
+    $("stage").innerHTML = `<ol class="go-list">${order("gsaa").map((i, n) => `<li><button type="button" data-g="${i}" style="--c:${tone(i, "gsaa")}"><i>${G[i].rk ? n + 1 : ""}</i><span>${esc(G[i].n)}</span><b>${sg(G[i].gsaa)}</b></button></li>`).join("")}</ol>`;
+    $("stage").insertAdjacentHTML("afterbegin", `<p class="go-who" style="margin:0 0 12px">Goals saved above average, best to worst</p>`);
+    $("stage").addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (b && window.openGoalie && G[+b.dataset.g].id) window.openGoalie(G[+b.dataset.g].id); });
+  }
+
+  function orb(T) {
+    const V = (x, y, z) => new T.Vector3(x, y, z), st = $("stage"), cv = $("cv"), dash = $("dash"), tip = $("tip"), face = $("face"), tags = $("tags"), foot = $("foot"), res = $("res"), q0 = root.querySelector("input");
+    let lens = "gsaa", sel = -1, hov = -1, aim = -1, W = 0, H = 0, wide = true, state = { yaw: 0, sel: -1, aim: null, color: null };
+
+    // ---------- scene ----------
+    const R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); R.setPixelRatio(Math.min(2, devicePixelRatio));
+    const S = new T.Scene(), cam = new T.PerspectiveCamera(27, 1, .1, 50), ball = new T.Group(); cam.position.z = 6.4; S.add(ball);
+    const add = { transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending }, U = { px: { value: 1 }, far: { value: .22 } };
+    // a point with a hard bright center and a soft glow around it; the far side of the globe fades
+    const dotsM = new T.ShaderMaterial({ ...add, uniforms: U,
+      vertexShader: "attribute vec4 col;attribute float size;uniform float px,far;varying vec4 c;float fade(float z){return mix(far,1.,smoothstep(-7.0,-5.7,z));}void main(){vec4 m=modelViewMatrix*vec4(position,1.);c=vec4(col.rgb,col.a*fade(m.z));gl_PointSize=size*px/-m.z;gl_Position=projectionMatrix*m;}",
+      fragmentShader: "varying vec4 c;void main(){const float g=.2;float d=length(gl_PointCoord-.5)*2.;float core=smoothstep(g+.06,g-.06,d);float glow=pow(max(0.,1.-d),2.6)*.55;gl_FragColor=vec4(mix(c.rgb,vec3(1.),core*smoothstep(g,0.,d)*.75),c.a*max(core,glow));}" });
+    const cloud = (n) => { const g = new T.BufferGeometry(); for (const [k, s] of [["position", 3], ["col", 4], ["size", 1]]) g.setAttribute(k, new T.BufferAttribute(new Float32Array(n * s), s)); const p = new T.Points(g, dotsM); p.frustumCulled = false; ball.add(p); return { pos: g.attributes.position, col: g.attributes.col, size: g.attributes.size }; };
+    // seats: equal steps along one coil winding down the globe, the best at the crown, everyone under 150 shots below the last rung
+    const TURNS = 6.5, coil = (u) => { const y = .985 - 1.5 * u, w = Math.sqrt(1 - y * y), a = Math.PI * 2 * TURNS * Math.acos(y) / Math.acos(-.515); return V(Math.sin(a) * w, y, Math.cos(a) * w); };
+    const rung = (() => { const n = 4000, p = [coil(0)], at = [0]; let len = 0; for (let i = 1; i <= n; i++) { p.push(coil(i / n)); at.push(len += p[i].distanceTo(p[i - 1])); } return (f) => { const t = f * len; let lo = 0, hi = n; while (hi - lo > 1) { const m = (lo + hi) >> 1; at[m] < t ? lo = m : hi = m; } return p[lo].clone().lerp(p[hi], (t - at[lo]) / (at[hi] - at[lo] || 1)).normalize(); }; })();
+    const seatOf = (k) => { const s = []; order(k).forEach((i, n) => { if (n < KN) s[i] = rung(n / K1); else { const y = -.74 - .22 * (n - KN + .5) / (N - KN), a = n * 2.399963, w = Math.sqrt(1 - y * y); s[i] = V(Math.sin(a) * w, y, Math.cos(a) * w); } }); return s; };
+    const TILT = .5; let seats = seatOf(lens), lad = order(lens);
+    const dirs = seats.map((d) => d.clone()), Q = new T.Quaternion(), col = new T.Color(), cur = G.map(() => new T.Color("#8fc7ba")), lit = new Float32Array(N).fill(1), open = new Float32Array(N);
+    const nodes = cloud(N), run = cloud(4), DN = 2600, dust = cloud(DN), BN = 720, bead = cloud(BN);
+    for (let i = 0; i < DN; i++) { const y = 1 - 2 * (i + .5) / DN, w = Math.sqrt(1 - y * y), a = i * 2.399963; dust.pos.array.set([Math.cos(a) * w * .955, y * .955, Math.sin(a) * w * .955], i * 3); dust.size.array[i] = .013 + .014 * ((i * .618) % 1); }
+    for (let i = 0; i < BN; i++) { bead.pos.array.set(rung(i / (BN - 1)).toArray(), i * 3); bead.size.array[i] = .024; }
+    const soft = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); [[0, 1], [.3, .36], [.65, .08], [1, 0]].forEach(([p, a]) => g.addColorStop(p, `rgba(255,255,255,${a})`)); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c); })();
+    const haze = new T.Sprite(new T.SpriteMaterial({ ...add, map: soft, color: "#2a8a72", opacity: .2 })); haze.scale.setScalar(3.6); haze.renderOrder = -2; S.add(haze);
+    const hc = $("hud"), hx = hc.getContext("2d"), GR = .96;
+
+    // ---------- turning ----------
+    const level = () => { const f = V(0, 0, 1).applyQuaternion(q.clone().invert()); return new T.Quaternion().setFromEuler(new T.Euler(TILT, -Math.atan2(f.x, f.z), 0)); };
+    let q = new T.Quaternion().setFromEuler(new T.Euler(TILT, 0, 0)), goal = null, vx = 0, vy = 0, drag = null, moved = 0, ox = 0, oy = 0, tx = 0, ty = 0, zoom = 1, tz = 1, dim = 1;
+    const spin = (dx, dy) => { q.premultiply(Q.setFromAxisAngle(V(0, 1, 0), dx)); q.premultiply(Q.setFromAxisAngle(V(1, 0, 0), dy)); };
+    function place() { tx = sel >= 0 && wide ? -(W * .5 - (W - 392) * .5 - 4) : 0; ty = wide ? (sel >= 0 ? -H * .02 : H * .02) : 0; tz = sel >= 0 ? (wide ? .98 : 1.2) : wide ? 1.22 : 1.3; }   // middle, or left of the dashboard
+    function size() {
+      const w = root.clientWidth; if (!w) { W = 0; return; } wide = w > 845; root.classList.toggle("nar", !wide);
+      const r = st.getBoundingClientRect(); W = r.width; H = wide ? r.height : 440; R.setSize(W, H, false); cv.style.height = H + "px"; cam.aspect = W / H;
+      const d = Math.min(2, devicePixelRatio); hc.width = W * d; hc.height = H * d; hc.style.height = H + "px"; hx.setTransform(d, 0, 0, d, 0, 0); place();
+    }
+    const at = (i, r) => { const p = dirs[i].clone().multiplyScalar(r).applyQuaternion(q).add(ball.position), f = p.z, s = p.project(cam); return [(s.x + 1) / 2 * W, (1 - s.y) / 2 * H, f]; };
+    const rad = () => (H / 2) / Math.tan(cam.fov * Math.PI / 360);
+    let last = 0;
+    function frame(t) {
+      requestAnimationFrame(frame); if (!W || document.hidden) return; const box = root.getBoundingClientRect(); if (box.bottom < 0 || box.top > innerHeight) return;
+      const dt = Math.min(3, (t - last) / 16.7 || 1); last = t; const ez = (k) => calm ? 1 : 1 - Math.pow(1 - k, dt), e = ez(.09), e2 = ez(.07);   // the same speed on every screen
+      if (goal) { q.slerp(goal, ez(.075)); if (q.angleTo(goal) < .004 && !drag) { q.copy(goal); if (sel < 0) goal = null; } } else if (!drag) { spin(vx * dt, vy * dt); vx *= Math.pow(.94, dt); vy *= Math.pow(.94, dt); if (!calm && hov < 0) q.multiply(Q.setFromAxisAngle(V(0, 1, 0), .0019 * dt)); }
+      ox += (tx - ox) * e; oy += (ty - oy) * e; zoom += (tz - zoom) * e;
+      cam.fov = 27 / zoom * (W < 520 ? 1.15 : 1); cam.setViewOffset(W, H, -ox, -oy, W, H); cam.updateProjectionMatrix(); ball.quaternion.copy(q); ball.position.y = calm ? 0 : Math.sin(t * .0008) * .018;
+      haze.position.set(0, ball.position.y, -1); U.px.value = R.domElement.height / 2 / Math.tan(cam.fov * Math.PI / 360);
+      for (let i = 0; i < N; i++) {
+        const d = dirs[i], g = G[i], on = i === sel || i === hov || i === aim; if (d.distanceToSquared(seats[i]) > 1e-7) d.lerp(seats[i], ez(.06));
+        cur[i].lerp(col.set(tone(i, lens)), e2); lit[i] += ((sel >= 0 && i !== sel ? .2 : 1) - lit[i]) * e2; open[i] += ((i === sel ? 1 : 0) - open[i]) * e2;
+        const c = cur[i], top = g.rk ? 1 - (rank[lens][i] - 1) / K1 : 0; nodes.pos.array.set([d.x, d.y, d.z], i * 3);
+        nodes.size.array[i] = (g.rk ? .13 + .13 * top * top : .09) * (on ? 1.5 : 1); nodes.col.array.set([c.r, c.g, c.b, lit[i] * (i === sel ? 1 - open[i] : g.rk ? 1 : .6)], i * 4);
+      }
+      dim += ((sel >= 0 ? .3 : 1) - dim) * e2;
+      for (let n = 0; n < 4; n++) { const u = 1 - ((calm ? .5 : t * .000035) + n / 4) % 1, d = rung(u); run.pos.array.set([d.x, d.y, d.z], n * 3); run.size.array[n] = .06; run.col.array.set([1, .95, .82, .8 * dim * Math.sin(Math.PI * u)], n * 4); }
+      for (let i = 0; i < DN; i++) { const tw = calm ? .6 : .45 + .35 * Math.sin(t * .0011 + i * 1.7); dust.col.array.set([.56, .86, .76, tw * (i % 7 ? .35 : 1) * (.5 + .5 * dim) * 1.15], i * 4); }
+      for (let i = 0; i < BN; i++) { const c = cur[lad[Math.round(i / (BN - 1) * (KN - 1))]]; bead.col.array.set([c.r, c.g, c.b, .75 * dim], i * 4); }
+      dust.col.needsUpdate = bead.col.needsUpdate = true; for (const c of [nodes, run]) c.pos.needsUpdate = c.col.needsUpdate = c.size.needsUpdate = true;
+      R.render(S, cam); overlay(t);
+      const f = V(0, 0, 1).applyQuaternion(q), i = hov >= 0 ? hov : aim >= 0 ? aim : sel; let th = null; if (i >= 0 && i !== sel) { const [x, y] = at(i, 1); th = Math.atan2(x - W / 2, (y - H / 2) * W / H); }
+      state = { yaw: Math.atan2(f.x, f.z), sel, aim: th, color: i >= 0 ? tone(i, i === sel ? "gsaa" : lens) : null };
+    }
+
+    // ---------- names pop up on hairline leaders as goalies swing around to the front, and leave as they turn away ----------
+    let shown = [], nextAt = 0;
+    const callouts = () => { shown = []; nextAt = 0; tags.innerHTML = ""; };
+    function crew(t) {
+      for (const p of shown) p.want = sel < 0 && at(p.i, 1)[2] > .22 ? 1 : 0;
+      shown = shown.filter((p) => { if (!p.want && p.o < .02) { p.b.remove(); return false; } return true; });
+      if (sel >= 0 || t < nextAt || shown.filter((p) => p.want).length >= 6) return; nextAt = t + (calm ? 0 : 420);
+      const cx = W / 2 + ox, have = new Set(shown.map((p) => p.i)), n = { "-1": 0, 1: 0 }; for (const p of shown) if (p.want) n[p.side]++;
+      let best = null;   // well around to the front, three a side, not on top of another name, better goalies first
+      for (let i = 0; i < N; i++) { if (!G[i].rk || have.has(i)) continue; const [x, y, d] = at(i, 1); if (d < .4) continue; const side = x < cx ? -1 : 1; if (n[side] >= 3 || shown.some((p) => p.want && p.side === side && Math.abs(p.y - y) < 46)) continue; const s = rank[lens][i] - (side < 0 ? 14 : 0); if (!best || s < best.s) best = { i, side, s, y }; }
+      if (!best) return; const g = G[best.i], b = document.createElement("button"); b.type = "button"; b.dataset.i = best.i; b.style.opacity = 0;
+      b.innerHTML = `<b>${esc(g.n.split(" ").slice(1).join(" ") || g.n)}</b><small><i>${rank[lens][best.i]}</i> <span style="color:${tone(best.i, lens)}">${L[lens][1](g[lens])}</span></small>`; tags.append(b); shown.push({ ...best, b, o: 0, want: 1, yy: null });
+    }
+    const ring = (x, y, r, c, w = 1) => { hx.beginPath(); hx.arc(x, y, r, 0, 7); hx.strokeStyle = c; hx.lineWidth = w; hx.stroke(); };
+    function overlay(t) {
+      hx.clearRect(0, 0, W, H); const cx = W / 2 + ox, cy = H / 2 + oy - ball.position.y * rad() / 6.4, Rg = GR * rad() / Math.sqrt(6.4 * 6.4 - GR * GR), Rr = Rg * 1.2;
+      if (sel >= 0) {
+        const [ax, ay] = at(sel, 1), k = Math.min(1, Math.max(0, open[sel] * 1.6 - .3)), d = 2 * Rg * (wide ? .19 : .22), x = ax + (cx - ax) * k, y = ay + (cy - ay) * k;
+        for (const [p, v] of [["left", x + "px"], ["top", y + "px"], ["width", d + "px"], ["height", d + "px"], ["opacity", Math.min(1, k * 1.6)]]) face.style[p] = v; galaxy(x, y, d / 2, Rg, k, t);
+      } else if (hov >= 0) { const [x, y] = at(hov, 1); tip.style.left = x + "px"; tip.style.top = y + "px"; ring(x, y, 13, "#eaf6f1b0"); }
+      if (!wide) return; crew(t);
+      for (const p of shown) { [p.x, p.y] = at(p.i, 1); p.o += ((hov >= 0 && hov !== p.i ? .25 : 1) * p.want - p.o) * (calm ? 1 : .09); }
+      for (const s of [-1, 1]) { let above = 100; shown.filter((p) => p.side === s).sort((a, b) => a.y - b.y).forEach((p) => { const y = Math.max(cy + Math.max(-1, Math.min(1, (p.y - cy) / Rg)) * Rr * .92, above + 42); above = y; p.yy = p.yy == null || calm ? y : p.yy + (y - p.yy) * .14; }); }
+      for (const p of shown) {
+        const s = p.side, w = p.b.offsetWidth, x = cx + s * Math.min(W / 2 - 16 - w, Math.max(Rg * .62, Math.sqrt(Math.max(0, Rr * Rr - (p.yy - cy) ** 2))) + 26), a = Math.atan2(p.yy - p.y, x - s * 12 - p.x), g = 11;
+        p.b.style.cssText = `left:${s < 0 ? x - w : x}px;top:${p.yy}px;opacity:${p.o};text-align:${s < 0 ? "right" : "left"}`;
+        hx.globalAlpha = p.o * .75; hx.strokeStyle = "#cfe9e0"; hx.lineWidth = 1; hx.beginPath(); hx.moveTo(p.x + Math.cos(a) * g, p.y + Math.sin(a) * g); hx.lineTo(x - s * 14, p.yy); hx.lineTo(x - s * 4, p.yy); hx.stroke(); ring(p.x, p.y, g, "#cfe9e0"); hx.globalAlpha = 1;
+      }
+    }
+
+    // ---------- the locked-on goalie's season: one dot per shot faced, high danger closest in, low danger farthest out; white dots went in ----------
+    const BAND = [["hd", "High danger"], ["md", "Medium danger"], ["ld", "Low danger"]], puff = {}, MOST = Math.max(...G.map((g) => g.sa)), mono = getComputedStyle(root).getPropertyValue("--f-data") || "monospace";
+    const dot = (c) => puff[c] ||= (() => { const k = document.createElement("canvas"); k.width = k.height = 48; const x = k.getContext("2d"), g = x.createRadialGradient(24, 24, 0, 24, 24, 24); g.addColorStop(0, "#fff"); g.addColorStop(.2, c); g.addColorStop(.42, c); g.addColorStop(.5, c + "55"); g.addColorStop(1, c + "00"); x.fillStyle = g; x.fillRect(0, 0, 48, 48); return k; })();
+    let gal = null;
+    function plan(i) {   // shots Natural Stat Trick gives no danger level go on the outside in gray
+      const g = G[i], sum = (n) => g.bd.reduce((a, b) => a + b[n], 0), pts = [], bands = []; let j = 0;
+      [...g.bd, [Math.max(0, g.sa - sum(0)), Math.max(0, g.ga - sum(1))]].forEach(([n, ga], b) => { const c = b < 3 && g.rk ? tone(i, BAND[b][0]) : "#6f837d", from = j; for (let k = 0; k < n; k++, j++) pts.push([j, b, Math.floor((k + .5) * ga / n + .5) !== Math.floor((k - .5) * ga / n + .5) ? "#ffffff" : c]); bands.push([from, j, n, ga]); });
+      return { i, pts, bands };
+    }
+    function galaxy(x, y, r0, Rg, k, t) {
+      if (!gal || gal.i !== sel) gal = plan(sel); const R0 = r0 + 13, room = (Rg * .93) ** 2 - R0 * R0, rAt = (j, b) => Math.sqrt(R0 * R0 + room * .8 * j / MOST) + b * Rg * .028, ease = 1 - (1 - k) ** 3, turn = calm ? 0 : t * .00004;
+      const sh = hx.createRadialGradient(x, y, 0, x, y, Rg); sh.addColorStop(0, `rgba(5,11,11,${.92 * k})`); sh.addColorStop(.8, `rgba(5,11,11,${.8 * k})`); sh.addColorStop(1, "rgba(5,11,11,0)"); hx.fillStyle = sh; hx.beginPath(); hx.arc(x, y, Rg, 0, 7); hx.fill();
+      const s = Math.sqrt(Math.PI * room * .8 / MOST) * 1.25; hx.globalCompositeOperation = "lighter";
+      for (const [j, b, c] of gal.pts) { const r = R0 + (rAt(j + .5, b) - R0) * ease, a = j * 2.399963 + turn + (1 - ease) * 1.6, w = c === "#ffffff", z = s * (w ? 1.3 : 1); hx.globalAlpha = k * (w ? 1 : .78); hx.drawImage(dot(c), x + Math.cos(a) * r - z / 2, y + Math.sin(a) * r - z / 2, z, z); }
+      hx.globalCompositeOperation = "source-over"; hx.globalAlpha = 1; if (!wide) return;
+      hx.font = "500 11.5px " + mono; hx.textBaseline = "middle"; hx.textAlign = "center";
+      gal.bands.slice(0, 3).forEach(([from, to, n, ga], b) => { if (!n) return; const lx = x + [0, -128, 128][b], ly = y + Rg + 34, rr = rAt((from + to) / 2, b), off = Math.max(-rr * .8, Math.min(rr * .8, lx - x)), px = x + off, py = y + Math.sqrt(rr * rr - off * off);
+        hx.globalAlpha = k * .8; hx.strokeStyle = "#e6f5ef"; ring(px, py, 6, "#e6f5ef"); hx.beginPath(); hx.moveTo(px, py + 6); hx.lineTo(lx, y + Rg + 8); hx.lineTo(lx, ly - 10); hx.stroke(); hx.globalAlpha = k; hx.fillStyle = "#eef4f2"; hx.fillText(BAND[b][1], lx, ly); hx.fillStyle = "#a9bab6"; hx.fillText(`${n} shots, ${ga} in`, lx, ly + 16); }); hx.globalAlpha = 1;
+    }
+
+    // ---------- dashboard ----------
+    const strip = (i, k) => { const g = G[i], a = sorted[k]; if (g[k] == null || a.length < 2) return ""; const lo = a[0], hi = a[a.length - 1], x = (v) => Math.max(0, Math.min(100, 100 * (v - lo) / (hi - lo || 1))).toFixed(1);
+      return `<div class="go-row" style="--c:${tone(i, k)}"><span>${L[k][2]}</span><b>${L[k][1](g[k])}</b><em>${!g.rk ? "" : ord(rank[k][i]) + (L[k][3] ? " most" : "")}</em><div class="go-sp">${a.map((v) => `<i style="left:${x(v)}%"></i>`).join("")}<u style="left:${x(a[a.length >> 1])}%"></u><s style="left:${x(g[k])}%"></s></div></div>`; };
+    function trend(h) { const w = 300, t = 84, v = h.map((d) => d[1]), lo = Math.min(0, ...v), hi = Math.max(1, ...v), x = (i) => 4 + i * (w - 12) / (h.length - 1), y = (n) => 8 + (hi - n) / (hi - lo) * (t - 16), p = v.map((n, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(n).toFixed(1)}`).join(""), z = v.length - 1;
+      return `<svg viewBox="0 0 ${w} ${t}" role="img" aria-label="GSAx from ${sg(v[0])} to ${sg(v[z])}"><path class="z" d="M4 ${y(0)}H${w - 4}"/><path class="ar" d="${p}L${x(z)} ${y(0)}L4 ${y(0)}Z"/><path class="ln" d="${p}"/><circle cx="${x(z)}" cy="${y(v[z])}" r="4"/></svg><p><span>${h[0][0].slice(5).replace("-", "/")}</span><span>${h[z][0].slice(5).replace("-", "/")}</span></p>`; }
+    const SIT = ["Penalty kill", "Close, late", "Close, early", "Two-goal game", "Blowout"], IMX = Math.max(1, ...G.flatMap((g) => (g.imp || []).map(Math.abs)));   // same order as impact-data.js
+    const press = (g) => g.imp ? "<p>Goals saved above expected by game situation</p>" + g.imp.map((v, i) => `<div class="go-pr"><span>${SIT[i]}</span><i><u style="${v < 0 ? "right" : "left"}:50%;width:${(50 * Math.abs(v) / IMX).toFixed(1)}%;background:${v < 0 ? TONE[0] : TONE[3]}"></u></i><b>${sg(v)}</b></div>`).join("") : "<p>Not enough shots yet</p>";
+    function peers(i) { if (!G[i].rk) return ""; const o = order("gsaa").slice(0, KN), a = Math.max(0, Math.min(KN - 5, o.indexOf(i) - 2));   // the two right above and the two right below
+      return `<h4>Value ladder, GSAA</h4><div class="go-lad">${o.slice(a, a + 5).map((k) => `<button type="button" data-i="${k}" style="--c:${tone(k, "gsaa")}"${k === i ? ' aria-current="true"' : ""}><i>${rank.gsaa[k]}</i><span>${esc(G[k].n)}</span><b>${sg(G[k].gsaa)}</b></button>`).join("")}</div>`; }
+    const fold = (t, h) => `<div class="go-fold"><button type="button" class="go-fd" aria-expanded="false">${t}</button><div class="go-pop"><div>${h}</div></div></div>`;
+    const movers = () => !D.movers ? "" : [["hot", "Hot this week"], ["cold", "Cold this week"], ["up", "Climbers"], ["down", "Fallers"]].map(([k, t]) => { const mv = k === "up" || k === "down";
+      return fold(t, `<p>${mv ? "Places moved in GSAx" : "GSAx"}, last 7 days</p>` + (D.movers[k].map((r) => `<button type="button" data-i="${G.findIndex((g) => g.n === r.n)}">${esc(r.n)}<b class="go-${k}">${mv ? (r.rk > 0 ? "▲" : "▼") + Math.abs(r.rk) : sg(r.d)}</b></button>`).join("") || "<p>Nobody this week</p>")); }).join("");
+    function bar() {
+      $("lens").innerHTML = Object.keys(L).map((k) => `<button type="button" data-l="${k}" aria-pressed="${k === lens}">${L[k][0]}</button>`).join("");
+      $("key").innerHTML = sel >= 0 ? "<b>Every shot faced</b><i></i><span>Goal against</span>" : `<b>${L[lens][2]}</b><span>${L[lens][3] ? "most to least" : "best to worst"}</span>`;
+    }
+    function pick(i) {
+      const had = root.contains(document.activeElement); aim = hov = -1; sel = i; tip.hidden = true; root.classList.toggle("open", i >= 0); place(); bar();
+      if (i < 0) { callouts(); goal = level(); dash.innerHTML = ""; foot.innerHTML = movers(); }
+      else {
+        const g = G[i], f = Q.setFromUnitVectors(seats[i].clone().normalize(), V(0, 0, 1)).clone(), up = V(0, 1, 0).applyQuaternion(f); goal = new T.Quaternion().setFromAxisAngle(V(0, 0, 1), Math.atan2(up.x, up.y)).multiply(f);
+        face.style.setProperty("--c", tone(i, "gsaa"));
+        face.innerHTML = `<b>${esc(g.n.split(" ").map((w) => w[0]).join("").slice(0, 2))}</b>` + (g.id ? `<img src="https://assets.nhle.com/mugs/nhl/${esc(D.season)}/${esc(g.t)}/${g.id}.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : "");
+        dash.innerHTML = `<button type="button" class="go-x" aria-label="Back to the whole league">×</button><h3>${esc(g.n)}</h3><p class="go-who">${esc(g.t)} · ${g.gp} GP${g.rec ? " · " + g.rec : ""}${g.c ? " · catches " + esc(g.c) : ""}</p>
+          <div class="go-big" style="--c:${tone(i, "gsaa")}"><b>${sg(g.gsaa)}</b><span>goals saved above average<em>${g.rk ? ord(rank.gsaa[i]) + " of " + KN : `Not ranked yet: ${g.sa} shot${g.sa === 1 ? "" : "s"}`}</em></span></div>
+          <div class="go-two"><div><b>${sg(g.gsax)}</b><span>above expected${g.rk ? " · " + ord(rank.gsax[i]) : ""}</span></div><div><b>${sg(g.gsar)}</b><span>above replacement${g.rk ? " · " + ord(rank.gsar[i]) : ""}</span></div></div>
+          <h4>Against the league</h4>${["hd", "md", "ld"].map((k) => strip(i, k)).join("")}<h4>What they face</h4>${["sa60", "xps", "reb"].map((k) => strip(i, k)).join("")}${peers(i)}`;
+        foot.innerHTML = fold("GSAx trend", `<div class="go-tr">${g.hist.length > 1 ? trend(g.hist) : "<p>Too few days yet</p>"}</div>`) + fold("Under pressure", press(g));
+      }
+      if (had && !root.contains(document.activeElement)) st.focus({ preventScroll: true });   // the button just pressed is gone: keep the arrow keys and Escape working
+    }
+
+    // ---------- pointing, dragging, typing ----------
+    function hit(e) { if (sel >= 0) return -1; const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let m = -1, d = 28 * 28; for (let i = 0; i < N; i++) { const [a, c, z] = at(i, 1); if (z < .12) continue; const k = (a - x) ** 2 + (c - y) ** 2; if (k < d) { d = k; m = i; } } return m; }
+    cv.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY]; moved = 0; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", (e) => {
+      if (drag) { const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; moved += Math.abs(dx) + Math.abs(dy); if (moved > 5 && sel < 0) { goal = null; vx = dx * .005; vy = dy * .005; spin(vx, vy); } drag = [e.clientX, e.clientY]; return; }
+      const h = hit(e); if (h === hov) return; hov = h; cv.style.cursor = h < 0 ? "grab" : "pointer"; tip.hidden = h < 0 || sel >= 0;
+      if (h >= 0) tip.innerHTML = `<b>${esc(G[h].n)}</b> ${esc(G[h].t)}<span>${L[lens][0]} ${L[lens][1](G[h][lens])} · ${G[h].rk ? ord(rank[lens][h]) : G[h].gp + " GP"}</span>`;
+    });
+    cv.addEventListener("pointerup", (e) => { drag = null; if (moved < 6) { const h = hit(e); h >= 0 ? pick(h) : sel >= 0 && pick(-1); } });
+    cv.addEventListener("pointercancel", () => { drag = null; });
+    cv.addEventListener("pointerleave", () => { if (!drag) { hov = -1; tip.hidden = true; } });
+    // a name in a list or on a leader counts as pointing at that goalie
+    for (const [on, off] of [["pointerover", "pointerout"], ["focusin", "focusout"]]) { root.addEventListener(on, (e) => { const b = e.target.closest("[data-i]"); if (b) aim = +b.dataset.i; }); root.addEventListener(off, (e) => { if (e.target.closest("[data-i]")) aim = -1; }); }
+    const clear = () => { res.innerHTML = ""; q0.value = ""; };
+    document.addEventListener("click", (e) => { if (!e.target.closest(".go-find")) res.innerHTML = ""; const fd = e.target.closest(".go-fd"); root.querySelectorAll(".go-fd").forEach((b) => b.setAttribute("aria-expanded", b === fd && b.getAttribute("aria-expanded") !== "true")); });
+    root.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-i]"), l = e.target.closest("[data-l]");
+      if (b) { pick(+b.dataset.i); clear(); if (!wide) root.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); }
+      else if (e.target.closest(".go-x")) pick(-1);
+      else if (l) { lens = l.dataset.l; seats = seatOf(lens); lad = order(lens); if (sel >= 0) pick(-1); else { bar(); callouts(); } root.querySelector(`[data-l="${lens}"]`).focus({ preventScroll: true }); }
+    });
+    root.addEventListener("keydown", (e) => {
+      if (e.target === q0) { if (e.key === "Enter") res.querySelector("button")?.click(); if (e.key === "Escape") clear(); return; }
+      const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (e.key === "Escape" && sel >= 0) pick(-1);
+      if (n) { e.preventDefault(); const o = order(lens); pick(o[((sel < 0 ? (n > 0 ? -1 : 0) : o.indexOf(sel)) + n + N) % N]); }   // down and up the ladder
+    });
+    const bare = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    q0.addEventListener("input", () => { const v = bare(q0.value.trim()); const m = v ? G.map((g, i) => [g, i]).filter(([g]) => bare(g.n + " " + g.t).includes(v)).slice(0, 7) : [];
+      res.innerHTML = !v ? "" : m.map(([g, i]) => `<button type="button" data-i="${i}">${esc(g.n)}<small>${esc(g.t)}</small></button>`).join("") || "<p>No NHL games this season</p>"; });
+
+    bar(); foot.innerHTML = movers(); size(); addEventListener("resize", size); new ResizeObserver(() => { if (root.clientWidth !== seen) { seen = root.clientWidth; size(); } }).observe(root); let seen = 0;
+    requestAnimationFrame(frame); light(() => state);
+  }
+
+  /* The frame's light sits where the orb is facing, so it swings as the orb spins or is dragged. Point at a goalie and it swings to
+     their side in their color; lock on and it flares, then holds it. */
+  function light(read) {
+    const c = $("fx"), x = c.getContext("2d"), PAD = 10, REST = [143, 219, 194]; let W = 0, H = 0, P = 0, last = -1, kick = 0, prev = 0, th = null, tint = REST.slice(), hold = 0, lag = null;
+    const size = (r) => { const d = Math.min(2, devicePixelRatio); W = r.width - 1.5; H = r.height - 1.5; P = 2 * (W + H); c.width = (r.width + PAD * 2) * d; c.height = (r.height + PAD * 2) * d; c.style.width = r.width + PAD * 2 + "px"; c.style.height = r.height + PAD * 2 + "px"; x.setTransform(d, 0, 0, d, PAD * d, PAD * d); };
+    const at = (s) => s < W ? [s, 0] : s < W + H ? [W, s - W] : s < 2 * W + H ? [2 * W + H - s, H] : [0, P - s], rgb = (a, k) => `rgb(${a.map((v) => Math.round(v + (255 - v) * k)).join()})`;
+    requestAnimationFrame(function draw(t) {
+      requestAnimationFrame(draw); if (document.hidden) return; const r = root.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return; if (Math.abs(r.width - 1.5 - W) > .5 || Math.abs(r.height - 1.5 - H) > .5) size(r);
+      const o = read(), dt = Math.min(50, t - prev), e = calm ? 1 : 1 - Math.pow(.992, dt); prev = t; if (o.sel !== last) { if (o.sel >= 0 && !calm) kick = 1; last = o.sel; } kick *= Math.pow(.997, dt);
+      const go = o.aim ?? (calm ? 0 : o.yaw), want = o.color ? [1, 3, 5].map((i) => parseInt(o.color.slice(i, i + 2), 16)) : REST; th = th === null ? go : th + Math.atan2(Math.sin(go - th), Math.cos(go - th)) * e;
+      tint = tint.map((v, i) => v + (want[i] - v) * e); hold += ((o.color ? 1 : 0) - hold) * e;
+      x.clearRect(-PAD, -PAD, W + PAD * 2 + 2, H + PAD * 2 + 2); x.globalCompositeOperation = "lighter"; const soft = rgb(tint, 0), core = rgb(tint, .35), hot = rgb(tint, .72);
+      const FR = window.goFrame || 1, B = 5.5, lagT = lag = lag === null ? th : lag + Math.atan2(Math.sin(th - lag), Math.cos(th - lag)) * e * .45;
+      const pow = (a, b, dir) => { const k = Math.cos(Math.atan2(a - W / 2, (b - H / 2) * W / H) - dir); return Math.min(1, Math.pow(Math.max(0, k), 9 - 2.5 * hold) + .55 * (1 - .5 * hold) * Math.pow(Math.max(0, -k), 9) + .16 * hold + kick * .9); };
+      const edge = (inset, step, f) => { const w = W - inset * 2, h = H - inset * 2; for (const [x0, y0, ux, uy, len] of [[inset, inset, 1, 0, w], [inset + w, inset, 0, 1, h], [inset + w, inset + h, -1, 0, w], [inset, inset + h, 0, -1, h]]) { const n = Math.round(len / step); for (let i = 0; i < n; i++) { const u = len * i / n, z = len * (i + 1) / n; f(x0 + ux * u, y0 + uy * u, x0 + ux * z, y0 + uy * z, ux, uy, i, n); } } };
+      const line = (inset, dir, coats) => edge(inset, 9, (a, b, p, q) => { const v = pow((a + p) / 2, (b + q) / 2, dir); if (v < .01) return; x.beginPath(); x.moveTo(a, b); x.lineTo(p, q); for (const [w, al, col] of coats(v)) { x.globalAlpha = v * al; x.lineWidth = w; x.strokeStyle = col; x.stroke(); } });
+      const main = (v) => [[16, .1, soft], [6, .26, soft], [2.2, 1, v > .75 ? hot : core]];
+      // 1 Double: a second line inside the first; its light trails a beat behind
+      if (FR === 1) { line(0, th, main); x.globalAlpha = .28; x.strokeStyle = soft; x.lineWidth = 1; x.strokeRect(10.5, 10.5, W - 21, H - 21); line(10.5, lagT, () => [[8, .16, soft], [1.4, .95, core]]); }
+      // 2 Stardust: the frame is beads of light that swell and brighten where the light is
+      if (FR === 2) { for (const [inset, k0, off] of [[0, 1, 0], [B + .5, .62, .5], [11, .4, .25]]) edge(inset, 9, (a, b, p, q, ux, uy, i) => { const cx = a + (p - a) * off, cy = b + (q - b) * off, v = pow(cx, cy, inset ? lagT : th), tw = calm ? .8 : .7 + .3 * Math.sin(t * .002 + i * 2.4 + inset), r = (.7 + 2 * v) * k0 + .25; x.globalAlpha = (.24 + .76 * v) * k0 * tw + .05; x.fillStyle = v > .85 ? core : soft; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); if (v > .2) { x.globalAlpha = v * .2 * k0; x.beginPath(); x.arc(cx, cy, r * 3, 0, 7); x.fill(); } }); }
+      // 3 Power rail: fine gauge marks all the way around; a solid bar of light slides along them
+      if (FR === 3) { line(0, th, main); edge(B + .5, 12, (a, b, p, q, ux, uy, i, n) => { if (!i) return; const v = pow(a, b, th), g = 1.5 + 3 * v; x.globalAlpha = .22 + .78 * v; x.strokeStyle = v > .9 ? core : soft; x.lineWidth = 1 + 2 * v * v; x.beginPath(); x.moveTo(a - uy * g, b + ux * g); x.lineTo(a + uy * g, b - ux * g); x.stroke(); }); }
+      // 4 Spill: a heavier line whose light washes into the picture on that side
+      if (FR === 4) { line(0, th, (v) => [[18, .12, soft], [8, .28, soft], [3.4, 1, v > .7 ? hot : core]]); const D = 170; edge(0, 18, (a, b, p, q, ux, uy) => { const v = pow((a + p) / 2, (b + q) / 2, th); if (v < .02) return; const g = x.createLinearGradient(a, b, a - uy * D, b + ux * D); for (const [s, al] of [[0, .3], [.25, .13], [.6, .03], [1, 0]]) g.addColorStop(s, `rgba(${tint.map(Math.round).join()},${al})`); x.globalAlpha = v; x.fillStyle = g; x.beginPath(); x.moveTo(a, b); x.lineTo(p, q); x.lineTo(p - uy * D, q + ux * D); x.lineTo(a - uy * D, b + ux * D); x.fill(); }); }
+      x.globalAlpha = 1; x.globalCompositeOperation = "source-over";
     });
   }
-
-  // ---------- globe: every goalie as a dot, best GSAx at the top of the spiral ----------
-  const P = G.map((g, i) => { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [Math.cos(a) * r, y, Math.sin(a) * r]; });
-  const dotCol = (g) => g.gsax >= 5 ? "#3ddc97" : g.gsax >= 1.5 ? "#a4c7c1" : g.gsax > -1.5 ? "#c0d4d0" : g.gsax > -5 ? "#ffc65c" : "#ff5d6c";
-  const cv = $("orh-cv"), cx = cv.getContext("2d");
-  let W = 0, Hh = 0, rot = 0, tilt = -.3, tt = -.3, tr = null, zoom = 1, tz = 1, cur = 0, on = false, raf = 0;
-  function fit() { const r = st.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; Hh = r.height; if (!W) return false; cv.width = W * d; cv.height = Hh * d; cx.setTransform(d, 0, 0, d, 0, 0); return true; }
-  const narrow = () => W < 760;
-  const centre = () => [W / 2, narrow() ? 190 : Hh * .46];
-  function pr([x, y, z], R) {
-    const c = Math.cos(rot), s = Math.sin(rot); [x, z] = [x * c - z * s, x * s + z * c];
-    const c2 = Math.cos(tilt), s2 = Math.sin(tilt); [y, z] = [y * c2 - z * s2, y * s2 + z * c2];
-    const f = 2.8 / (2.8 - z), [ox, oy] = centre(); return [ox + x * R * f, oy + y * R * f, z];
-  }
-  const radius = () => (narrow() ? Math.min(W, 380) * .4 : Math.min(W, Hh) * .36) * zoom;
-  function draw(t) {
-    if (tr != null) { const d = ((tr - rot) % TAU + TAU * 1.5) % TAU - TAU / 2; rot += still ? d : d * .06; if (Math.abs(d) < .002) tr = null; } else if (!still) rot += .0012;
-    tilt += still ? tt - tilt : (tt - tilt) * .06; zoom += still ? tz - zoom : (tz - zoom) * .05;
-    const R = radius(), [ox, oy] = centre(), a = on ? .35 : 1;
-    cx.clearRect(0, 0, W, Hh); cx.globalAlpha = a;
-    for (let k = 0; k < 3; k++) { cx.beginPath(); cx.ellipse(ox, oy, R * (1.05 + k * .07), R * (.3 + k * .12), k * .5 - .4 + (still ? 0 : t * .00004 * (k % 2 ? 1 : -1)), 0, TAU); cx.strokeStyle = `rgba(164,199,193,${.16 - k * .04})`; cx.lineWidth = 1; cx.stroke(); }
-    const gr = cx.createRadialGradient(ox, oy, 0, ox, oy, R); gr.addColorStop(0, "rgba(164,199,193,.16)"); gr.addColorStop(1, "rgba(164,199,193,0)"); cx.fillStyle = gr; cx.beginPath(); cx.arc(ox, oy, R, 0, TAU); cx.fill();
-    P.map((p, i) => [...pr(p, R), i]).sort((m, n) => m[2] - n[2]).forEach(([x, y, z, i]) => {
-      const sel = i === cur, s = (2 + Math.sqrt(G[i].sa) / 6) * (.6 + (z + 1) * .3) * (sel ? 1.6 : 1);
-      cx.globalAlpha = a * (.3 + (z + 1) * .35); cx.fillStyle = dotCol(G[i]); cx.shadowColor = dotCol(G[i]); cx.shadowBlur = sel ? 24 : 8;
-      cx.beginPath(); cx.arc(x, y, s, 0, TAU); cx.fill();
-    });
-    cx.shadowBlur = 0; cx.globalAlpha = 1;
-  }
-  function focus(i) { const [x, y, z] = P[i]; tr = Math.atan2(-x, z); tt = -Math.atan2(y, Math.hypot(x, z)); tz = 1.25; }
-  const visible = () => sec.classList.contains("on") && sec.offsetParent !== null && !document.hidden;
-  function loop() { cancelAnimationFrame(raf); const f = (t) => { if (!visible()) { raf = 0; return; } draw(t); raf = still && tr == null ? 0 : requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
-
-  // ---------- HUD ----------
-  let showT = 0;
-  function render() {
-    if (!fit()) return;
-    const g = G[cur]; on = false; clearTimeout(showT); st.classList.remove("live");
-    $("orh-hud").innerHTML = `<svg class="lines" id="orh-ln" aria-hidden="true"></svg><div class="ctr" id="orh-ctr">${shot(g)}</div>${S.map((s, i) => frame(g, s, i)).join("")}${gearFrame(g)}${lt(g)}`;
-    $("orh-pick").value = cur;
-    const fr = [...st.querySelectorAll(".fr")];
-    fr.forEach((el, i) => {
-      const L = i < 3, r = i % 3; el.style.setProperty("--fx", L ? "-40px" : "40px");
-      if (!narrow()) { el.style[L ? "left" : "right"] = "2.5%"; el.style.top = (11 + r * 25) + "%"; el.style.width = "29%"; }
-    });
-    fit(); const [ox, oy] = centre(), c = $("orh-ctr"); c.style.left = ox + "px"; c.style.top = oy + "px";
-    focus(cur); loop();
-    showT = setTimeout(() => {
-      on = true; st.classList.add("live"); if (still) draw(0);
-      fr.forEach((el, i) => setTimeout(() => el.classList.add("on"), still ? 0 : i * 110));
-      st.querySelector(".lt").classList.add("on"); count();
-      if (narrow()) return;
-      const sb = st.getBoundingClientRect(), cb = c.querySelector(".shot").getBoundingClientRect(), cx0 = cb.left - sb.left + cb.width / 2, cy0 = cb.top - sb.top + cb.height / 2, R = cb.width / 2 + 6;
-      $("orh-ln").innerHTML = fr.map((el, i) => {
-        const b = el.getBoundingClientRect(), L = i < 3, x = (L ? b.right : b.left) - sb.left, y = b.top - sb.top + b.height / 2, a = Math.atan2(y - cy0, x - cx0);
-        return `<path d="M${x} ${y}H${x + (L ? 24 : -24)}L${cx0 + Math.cos(a) * R} ${cy0 + Math.sin(a) * R}"/><circle cx="${cx0 + Math.cos(a) * R}" cy="${cy0 + Math.sin(a) * R}" r="3"/>`;
-      }).join("");
-      requestAnimationFrame(() => $("orh-ln").classList.add("on"));
-    }, still ? 0 : 900);
-  }
-  function set(i) { cur = (i + N) % N; render(); }
-
-  // ---------- Movers ----------
-  function movers() {
-    const M = H.movers, box = $("orh-mv"); if (!M) { box.hidden = true; return; }
-    const row = (r, k) => `<button type="button" data-n="${esc(r.n)}"><span>${esc(r.n)} <small>${esc(r.t)}</small></span><b class="${k}">${k === "up" || k === "down" ? (r.rk > 0 ? "▲ " : "▼ ") + Math.abs(r.rk) : sgn(r.d)}</b></button>`;
-    const cols = [["hot", "Hot streak", "GSAx gained, 2+ games"], ["cold", "Cold streak", "GSAx lost, 2+ games"], ["up", "Climbers", "Places up the GSAx list"], ["down", "Fallers", "Places down the GSAx list"]];
-    box.innerHTML = `<h3>Movers since ${esc(M.since)}</h3><div class="mvg">${cols.map(([k, t, n]) => `<div><h4>${t}<small>${n}</small></h4>${M[k].length ? M[k].map((r) => row(r, k)).join("") : "<p>None this week</p>"}</div>`).join("")}</div>`;
-    box.addEventListener("click", (e) => { const b = e.target.closest("button[data-n]"); if (!b) return; const i = G.findIndex((o) => o.n === b.dataset.n); if (i >= 0) { set(i); st.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "nearest" }); } });
-  }
-
-  $("orh-pick").innerHTML = G.map((g, i) => `<option value="${i}">${esc(g.n)} · ${esc(g.t)} · GSAx ${sgn(g.gsax)}</option>`).join("");
-  $("orh-pick").addEventListener("change", (e) => set(+e.target.value));
-  $("orh-asof").textContent = "as of " + H.asOf; $("orh-season").textContent = `NHL ${H.season.slice(0, 4)}-${H.season.slice(6)}`;
-  $("orh-note").textContent = `${N} goalies with ${H.minSA}+ shots faced, all situations, as of ${H.asOf}. GSAx = expected goals against minus goals against. GSAR (goals saved above replacement) is our own measure: replacement level is the pooled save % (${sv(H.rep)}) of the goalies outside the top 64 by shots faced; wins ≈ GSAR ÷ 6. Each track runs from the league's lowest to highest; the small marks are the quartiles and the tall one the median.`;
-  cv.addEventListener("click", (e) => {
-    const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, R = radius(); let best = -1, bd = 900;
-    P.forEach((p, i) => { const [px, py, z] = pr(p, R); const d = (px - x) ** 2 + (py - y) ** 2; if (z > -.2 && d < bd) { bd = d; best = i; } });
-    if (best >= 0) set(best);
-  });
-  st.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); set(cur + 1); } if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); set(cur - 1); } });
-  movers();
-  let rs; addEventListener("resize", () => { clearTimeout(rs); rs = setTimeout(() => visible() && render(), 200); });
-  // the page shows one view at a time (sections get class "on"): draw when this one opens
-  new MutationObserver(() => { if (visible()) render(); else { cancelAnimationFrame(raf); raf = 0; } }).observe(sec, { attributes: true, attributeFilter: ["class"] });
-  document.addEventListener("visibilitychange", () => { if (visible() && !raf) loop(); });
-  if (visible()) render();
 })();
