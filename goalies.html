@@ -201,6 +201,10 @@ button,input,select{font:inherit;color:inherit}
 .st-more p{margin:0;max-width:72ch;font:15.5px/1.6 var(--f-body);color:var(--fog)}
 @media (max-width:720px){.st-more .two{grid-template-columns:minmax(0,1fr)}.st-more summary{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.st-more *,.st-more details::details-content{transition:none!important}}
+/* What is DataViz: the same dots on a chart, then in a net (Goldy, 2026-12-25) */
+.st-more .dv svg{display:block;width:150px;height:78px;margin:4px 0 14px;fill:var(--crease);overflow:visible}
+.st-more .dv svg path{fill:none;stroke:var(--fog);stroke-width:1.2}.st-more .dv svg .post{stroke:#d8434e;stroke-width:2.6;stroke-linejoin:round}.st-more .dv svg .ice{stroke:var(--line)}
+.st-more .dv .dv-f{grid-column:1/-1;max-width:none;padding-right:calc(100% - 72ch);margin:4px 0 0;padding-top:18px;border-top:1px solid var(--line)}.st-more .dv .dv-f b{color:var(--chalk);font-weight:600}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
 h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.03em;margin:0}
 .note{color:var(--mute);font-size:12px}
@@ -797,7 +801,11 @@ tbody tr:last-child td{border-bottom:0}
         <h2 class="tk-sh" id="h-st">Start Here</h2>
     <!-- Expandable rows, above the list (Goldy, 2026-12-24). -->
     <div class="st-more">
-      <details><summary>What is NHL Goalie DataViz?<i class="pm" aria-hidden="true"></i></summary><div class="in"><p>This project supports the NHL analytics community by offering a dedicated space to feature their goaltending related work in front of researchers and coaches. Feel free to <a href="#subSec">submit a Toolkit</a> and share your latest goalie dataviz creations with our community today!</p></div></details>
+      <details><summary>What is DataViz and Goalie DataViz?<i class="pm" aria-hidden="true"></i></summary><div class="in two dv">
+        <div><svg viewBox="0 0 100 52" aria-hidden="true"><path d="M4 3v43h92"/><circle cx="12" cy="37" r="2.3"/><circle cx="23" cy="30" r="2.3"/><circle cx="31" cy="34" r="2.3"/><circle cx="42" cy="22" r="2.3"/><circle cx="54" cy="26" r="2.3"/><circle cx="64" cy="13" r="2.3"/><circle cx="76" cy="17" r="2.3"/><circle cx="86" cy="8" r="2.3"/></svg><h4>DataViz</h4><p>Short for data visualization. It turns numbers into pictures, so patterns are easier to see.</p></div>
+        <div><svg viewBox="0 0 100 52" aria-hidden="true"><path class="ice" d="M2 48h96"/><path class="post" d="M15 48V4h70v44"/><circle cx="20" cy="12" r="2.3"/><circle cx="25" cy="16" r="2.3"/><circle cx="76" cy="11" r="2.3"/><circle cx="79" cy="17" r="2.3"/><circle cx="22" cy="38" r="2.3"/><circle cx="30" cy="40" r="2.3"/><circle cx="74" cy="39" r="2.3"/><circle cx="80" cy="34" r="2.3"/><circle cx="49" cy="41" r="2.3"/></svg><h4>Goalie DataViz</h4><p>The same idea, used only for goaltending: where goals go in, how workloads add up and how seasons compare.</p></div>
+        <p class="dv-f"><b>This project is focused solely on Goalie DataViz.</b> It supports the NHL analytics community by offering a dedicated space to feature their goaltending related work in front of researchers and coaches. Feel free to <a href="#subSec">submit a Toolkit</a> and share your latest goalie dataviz creations with our community today!</p>
+      </div></details>
       <details><summary>Data Usage<i class="pm" aria-hidden="true"></i></summary><div class="in two"><div><p>Season totals, bios, shots and goal locations come from the NHL's public data feeds. Advanced stats, expected goals and danger levels come from <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a>. Everything updates daily.</p></div><div><h4>Data Certainty</h4><p>Save percentage ranges are empirical Bayes estimates. Each goalie starts at the league rate and moves toward their own record as shots accrue. The spread comes from <span id="st-pg"></span> goalies with <span id="st-ps"></span>+ shots last season. Read the full methodology in <a href="about.html#ethics">Ethics and Standards</a>.</p></div></div></details>
     </div>
         <section class="tkg" aria-label="Explore"><h3>Explore</h3><ol>
