@@ -68,6 +68,15 @@ for c, rs in sheet.items():
         "src": r["source"] if r["source"].startswith("http") else "",
         **({"status": r["status"]} if r.get("status") else {}),   # e.g. out for the season
     } for r in sorted(rs, key=lambda r: (["EBUG"] + LEVELS).index(r["level"]))]
+# Emergency backups' pop-ups (Goldy, 2026-12-27): short facts in our own words, a source for each. `path` = stops, newest first: years~team~league~note
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "depth", "ebug-profiles.csv"), encoding="utf-8") as f:
+    for r in csv.DictReader(f):
+        g = next((g for g in depth[r["club"]] if g["level"] == "EBUG" and g["name"] == r["name"]), None)
+        if not g:                                       # the club changed its emergency backup: leave the old profile out
+            print("No emergency backup named", r["name"], "at", r["club"])
+            continue
+        g["ebug"] = {k: r[k] for k in ("age", "home", "drafted", "job", "called_on") if r[k]}
+        g["ebug"].update(path=[(s.split("~") + ["", ""])[:4] for s in r["path"].split(";") if s], src=r["source"].split(), asOf=r["checked"])
 # UFA watch (Goldy, 2026-12-22): goalies on an affiliate's roster with no NHL contract and no prospect rights
 ufa_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "depth", "ufa-watch.csv")
 ufa = [{"name": r["name"], "team": r["team_now"], "league": r["league"], "club": r["affiliate_of"], "src": r["source"]}

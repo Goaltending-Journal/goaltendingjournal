@@ -320,7 +320,8 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .ebug span{font:600 9px/1 var(--f-data);letter-spacing:.14em;color:color-mix(in srgb,var(--t-inj) 80%,transparent)}
 /* the EBUG sits a step behind the NHL goalies (Goldy, 2026-12-24) */
 .tm-tl li.ebug{padding:7px 0}
-.tm-tl .ebug .tm-nm b{font-size:12.5px;font-weight:500;color:var(--fog)}
+.tm-tl .ebug .tm-nm :is(b,button){font-size:12.5px;font-weight:500;color:var(--fog)}
+.tm-tl .ebug .tm-nm button:hover{color:var(--crease)}
 .ebug .tm-jy{opacity:.5;filter:saturate(.7);transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
 .ebug:hover .tm-jy{opacity:.85}
 /* prospects: names only, Europe beside College / Juniors */
@@ -517,6 +518,10 @@ tbody tr:last-child td{border-bottom:0}
 @keyframes gf-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .gf-c .end{fill:var(--crease);filter:drop-shadow(0 0 5px var(--crease))}
 .gf-c .now{font-weight:600;font-size:12px;fill:var(--chalk)}
+.gf-b .gf-say{margin:0;font-size:14.5px;color:var(--chalk)}
+.gf-way li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:9px 0;font-size:13.5px;color:var(--chalk)}
+.gf-way span{font:12px/1.5 var(--f-data);color:var(--mute)}
+.gf-way b{font-weight:600}.gf-b .gf-way li small{display:block;margin:3px 0 0;font-weight:400;color:var(--fog)}
 .gf-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 14px!important;font:11px var(--f-data);color:var(--fog)}
 .gf-key span::before,.gf-path td small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:var(--c);box-shadow:0 0 8px var(--c)}
 .gf-path:not(.all) tbody tr:nth-child(n+15){display:none}

@@ -13,6 +13,7 @@
 
 ## v0.49.10 · 27 December 2026
 - **Join the GRP:** free sign-up is open. Leave your first name and email, and tick the box if you want the Monthly Brief by email. Members get the meeting link for the monthly Workshops.
+- **NHL Depth Charts:** every club now has its emergency backup, and each one opens a page of their own: day job, hockey path and the nights they were on call.
 
 ## v0.49.9 · 25 December 2026
 - **Homepage:** clearer text for the Research and Learning sections. "Coaches as Designers." is now "From the Lab to the Ice.", and both buttons say "Enter the Site".
