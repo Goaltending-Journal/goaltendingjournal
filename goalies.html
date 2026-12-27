@@ -835,6 +835,15 @@ tbody tr:last-child td{border-bottom:0}
       <p>The numbers analysts use to judge goalies today. Pick a goalie to follow.</p></header>
     <div class="s1-follow"><label for="s1Goalie">Follow</label><select id="s1Goalie"></select><button type="button" id="s1Open">Profile</button>
       <nav aria-label="Lessons"><ol id="s1Nav"></ol></nav></div>
+    <article class="s1-l" id="s1-primer" aria-labelledby="h-s1-primer">
+      <img class="s1-ph" src="photos/dataviz/primer.jpg" width="1700" height="1332" alt="A goalie in orange and navy TRUE pads stands tall with both arms spread wide">
+      <span class="s1-n" aria-hidden="true"></span>
+      <div class="s1-b">
+        <header><h3 id="h-s1-primer">Primer</h3></header>
+        <div class="s1-t"><p>This toolkit walks you through the key goalie stats, one at a time. Each one answers a question the last one couldn’t. The goalie you pick above stays with you the whole way, so you can see every number worked out from a real season.</p></div>
+        <ol class="s1-path"><li><a href="#s1-gsaa"><b>GSAA</b><span>Better than average?</span></a></li><li><a href="#s1-hd"><b>Shot Quality</b><span>How hard were the shots?</span></a></li><li><a href="#gsaxSec"><b>GSAx</b><span>Better than expected?</span></a></li><li><a href="#s1-war"><b>WAR</b><span>How many wins?</span></a></li><li><a href="#impSec"><b>Impact</b><span>Did the saves matter?</span></a></li><li><a href="#rangeBox"><b>Sample Size</b><span>Can we trust it yet?</span></a></li><li><a href="#s1-sv"><b>Basics</b><span>Where did it start?</span></a></li></ol>
+      </div>
+    </article>
     <article class="s1-l" id="s1-gsaa" aria-labelledby="h-s1-gsaa">
       <span class="s1-n" aria-hidden="true">01</span>
       <div class="s1-b">
@@ -851,8 +860,8 @@ tbody tr:last-child td{border-bottom:0}
     <article class="s1-l" id="s1-hd" aria-labelledby="h-s1-hd">
       <span class="s1-n" aria-hidden="true">02</span>
       <div class="s1-b">
-        <header><h3 id="h-s1-hd">Shot Danger</h3><p>High-, Medium- and Low-Danger Save %</p></header>
-        <div class="s1-t"><p>Shots are sorted by where they come from. The closest areas score the most, so each level gets its own Save %.</p></div>
+        <header><h3 id="h-s1-hd">Shot Quality</h3><p>High-, Medium- and Low-Danger Save %</p></header>
+        <div class="s1-t"><p>Some shots are far more likely to score than others. The simplest way to account for that is to sort shots by location, then give each danger level its own Save %.</p></div>
         <div class="s1-sum" data-sum="3" aria-live="polite"></div>
         <div class="s1-dz" id="s1-dz"></div>
         <div class="viz" id="s1-hdBox"><h4>High Danger vs. Everything Else</h4><div class="chart" id="c-s1hd"></div></div>
@@ -910,7 +919,7 @@ tbody tr:last-child td{border-bottom:0}
         <div><h4>Every Modern Stat Is an Upgrade</h4>
         <dl class="s1-src s1-fix">
           <div><dt>Is that Save % any good?</dt><dd><a href="#s1-gsaa">GSAA</a> compares it with the league average, in goals.</dd></div>
-          <div><dt>How hard were the shots?</dt><dd><a href="#s1-hd">Shot Danger</a> sorts them by location, and <a href="#gsaxSec">GSAx</a> gives each one a chance of going in.</dd></div>
+          <div><dt>How hard were the shots?</dt><dd><a href="#s1-hd">Shot Quality</a> sorts them by location, and <a href="#gsaxSec">GSAx</a> gives each one a chance of going in.</dd></div>
           <div><dt>What was the goalie worth?</dt><dd><a href="#s1-war">WAR</a> turns those goals into wins.</dd></div>
           <div><dt>Did the saves matter?</dt><dd><a href="#impSec">Impact GSAx</a> counts each one by the game situation.</dd></div>
           <div><dt>Is it skill or luck?</dt><dd><a href="#rangeBox">Sample Size</a> shows how much of the number to trust.</dd></div>
@@ -933,7 +942,7 @@ tbody tr:last-child td{border-bottom:0}
       <h3>Who Publishes What?</h3>
       <p class="s1-t">Every site builds its own xG model, so GSAx differs from one to the next. Pick one and stick with it.</p>
       <dl class="s1-src">
-        <div><dt><a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a></dt><dd>GSAA, xG and Save % by shot danger. Our main source.</dd></div>
+        <div><dt><a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a></dt><dd>GSAA, xG and Save % by shot quality. Our main source.</dd></div>
         <div><dt><a href="https://hockeystats.com/stats/goalies" target="_blank" rel="noopener noreferrer">HockeyStats</a></dt><dd>GSAx and WAR. Our WAR follows the approach in <a href="https://hockeystats.com/methodology/war" target="_blank" rel="noopener noreferrer">their published method</a>, using our own data.</dd></div>
         <div><dt><a href="https://www.moneypuck.com/glossary.htm" target="_blank" rel="noopener noreferrer">MoneyPuck</a></dt><dd>GSAx, Expected Save %, rebounds and freezes.</dd></div>
         <div><dt><a href="https://evolving-hockey.com" target="_blank" rel="noopener noreferrer">Evolving-Hockey</a></dt><dd>GSAx and dFSv%, the same idea shown as a Save %.</dd></div>

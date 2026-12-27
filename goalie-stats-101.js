@@ -90,7 +90,7 @@
 
   /* ---------- lesson names in the bar ---------- */
   const less = [...sec.querySelectorAll(".s1-l")];
-  const NAMES = ["GSAA", "Shot Danger", "GSAx", "WAR", "Impact", "Sample Size", "Basics"];
+  const NAMES = ["Primer", "GSAA", "Shot Quality", "GSAx", "WAR", "Impact", "Sample Size", "Basics"];
   $("#s1Nav").innerHTML = less.map((l, i) => `<li><a href="#${l.id}">${NAMES[i]}</a></li>`).join("");
   const links = [...sec.querySelectorAll("#s1Nav a")];
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a, i) => a.toggleAttribute("aria-current", less[i] === e.target)); const on = links.find((a) => a.hasAttribute("aria-current")), ol = $("#s1Nav"); if (on && ol.scrollWidth > ol.clientWidth) ol.scrollLeft = on.offsetLeft - (ol.clientWidth - on.offsetWidth) / 2; }), { rootMargin: "-30% 0px -65% 0px" });
