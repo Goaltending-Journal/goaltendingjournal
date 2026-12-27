@@ -1,7 +1,7 @@
 /* Join form (join.html) -> the private sign-up Google Sheet, through an Apps Script web app.
    ENDPOINT is that web app's URL (it ends in /exec). It is not a secret. */
 (function () {
-  const ENDPOINT = "PASTE_WEB_APP_URL_HERE";
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbyqFNNdja7caGS2RfZEq7BG3YZuu5VEaWabJatW25zLhJOvhdnhh-8HD6jIpmPtzbZYBg/exec";
   const form = document.getElementById("join"), done = document.getElementById("done"), err = document.getElementById("join-err");
   if (!form) return;
   const btn = form.querySelector('button[type="submit"]'), word = btn.querySelector("span");
