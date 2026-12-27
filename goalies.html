@@ -22,6 +22,7 @@
 <script src="page-lid.js" defer></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="stylesheet" href="goalie-stats-101.css">
+<link rel="stylesheet" href="super-grid.css">
 <link rel="stylesheet" href="launcher.css">
 <style>
 [hidden]{display:none!important}
@@ -675,13 +676,6 @@ tbody tr:last-child td{border-bottom:0}
 #dzCard .dz-rink{max-width:380px;width:100%;margin-inline:auto}
 #dzCard .field{background:var(--ice)}
 .chart circle.sel{stroke-width:2}
-.nst-tbl{max-height:560px;overflow:auto}
-.nst-who{display:block;margin-top:2px;color:var(--mute);font-size:11.5px;font-weight:400;white-space:nowrap}
-.nst-tbl table{min-width:1500px}
-.nst-tbl tbody tr.on{background:var(--crease-dim)}
-.nst-tbl th:first-child,.nst-tbl td:first-child{position:sticky;left:0;background:var(--boards);z-index:1}
-.nst-tbl th:first-child{z-index:2}
-.nst-tbl tbody tr:hover td:first-child,.nst-tbl tbody tr.on td:first-child{background:var(--glass)}
 @media (max-width:520px){ .gm-side .bar i{display:none} .gm-side .mini th,.gm-side .mini td{padding:8px 6px} .tyrow{grid-template-columns:90px minmax(0,1fr) 30px} #gmGoalie,#dzGoalie{max-width:180px} }
 
 /* Big Data Cup (Goldy, 2026-11-24): our own synopsis of Stathletes' competition page, no logos */
@@ -738,6 +732,7 @@ tbody tr:last-child td{border-bottom:0}
       <li><button type="button" data-v="tmSec" style="--c:var(--jade-a)"><i></i>NHL Depth Charts</button></li>
       <li><button type="button" data-v="orSec" style="--c:var(--jade-a)"><i></i>Goalie Oracle</button></li>
       <li><button type="button" data-v="nstSec" style="--c:var(--jade-a)"><i></i>Advanced Stats 101</button></li>
+      <li><button type="button" data-v="sgSec" style="--c:var(--jade-a)"><i></i>Super Grid</button></li>
       <li><button type="button" data-v="gmSec" style="--c:var(--jade-a)"><i></i>Scoring Heat Map</button></li>
       <li><button type="button" data-v="panesSec" style="--c:var(--outside)"><i></i>Back-to-Back Panes</button></li>
       <li><button type="button" data-v="bdcSec" style="--c:var(--outside)"><i></i>Big Data Cup Info</button></li>
@@ -757,18 +752,19 @@ tbody tr:last-child td{border-bottom:0}
         <div><svg viewBox="0 0 100 52" aria-hidden="true"><path class="ice" d="M2 48h96"/><path class="post" d="M15 48V4h70v44"/><circle cx="20" cy="12" r="2.3"/><circle cx="25" cy="16" r="2.3"/><circle cx="76" cy="11" r="2.3"/><circle cx="79" cy="17" r="2.3"/><circle cx="22" cy="38" r="2.3"/><circle cx="30" cy="40" r="2.3"/><circle cx="74" cy="39" r="2.3"/><circle cx="80" cy="34" r="2.3"/><circle cx="49" cy="41" r="2.3"/></svg><h4>Goalie DataViz</h4><p>The same idea, used only for goaltending: where goals go in, how workloads add up and how seasons compare.</p></div>
         <p class="dv-f"><b>This project is focused solely on Goalie DataViz.</b> It supports the NHL analytics community by offering a dedicated space to feature their goaltending related work in front of researchers and coaches. Feel free to <a href="#subSec">submit a Toolkit</a> and share your latest goalie dataviz creations with our community today!</p>
       </div></details>
-      <details><summary>Data Usage<i class="pm" aria-hidden="true"></i></summary><div class="in two"><div><p>Season totals, bios, shots and goal locations come from the NHL's public data feeds. Advanced stats, Expected Goals (xG) and danger levels come from <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a>. Everything updates daily.</p><h4 style="margin-top:20px">League Ranks</h4><p>Ranks in the Goalie Oracle and goalie profiles only count goalies who have faced 150+ shots this season. Anyone below that keeps their own stats, without a rank.</p><h4 style="margin-top:20px">WAR and Impact GSAx</h4><p>Both are our own calculations. WAR compares each goalie with everyone outside the league's 64 busiest goalies. Impact GSAx runs on our own shot model, so its GSAx won't match Natural Stat Trick's exactly.</p></div><div><h4>Data Certainty</h4><p>Bars in the GSAx chart show a rough 90% range, and about 1 goalie in 10 lands outside it by luck alone. Save % ranges are empirical Bayes estimates. Each goalie starts at the league rate and moves toward their own record as shots accrue. The spread comes from <span id="st-pg"></span> goalies with <span id="st-ps"></span>+ shots last season. Read the full methodology in <a href="about.html#ethics">Ethics and Standards</a>.</p></div></div></details>
+      <details><summary>Data Usage<i class="pm" aria-hidden="true"></i></summary><div class="in two"><div><p>Season totals, bios, shots and goal locations come from the NHL's public data feeds. Advanced stats, Expected Goals (xG) and danger levels come from <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a>. Everything updates daily.</p><h4 style="margin-top:20px">League Ranks</h4><p>Ranks in the Goalie Oracle, the Super Grid and goalie profiles only count goalies who have faced 150+ shots this season. Anyone below that keeps their own stats, without a rank. In the Super Grid, a Save % on fewer than 25 shots gets no rank or color either.</p><h4 style="margin-top:20px">WAR and Impact GSAx</h4><p>Both are our own calculations. WAR compares each goalie with everyone outside the league's 64 busiest goalies. Impact GSAx runs on our own shot model, so its GSAx won't match Natural Stat Trick's exactly.</p></div><div><h4>Data Certainty</h4><p>Bars in the GSAx chart show a rough 90% range, and about 1 goalie in 10 lands outside it by luck alone. Save % ranges are empirical Bayes estimates. Each goalie starts at the league rate and moves toward their own record as shots accrue. The spread comes from <span id="st-pg"></span> goalies with <span id="st-ps"></span>+ shots last season. Read the full methodology in <a href="about.html#ethics">Ethics and Standards</a>.</p></div></div></details>
     </div>
         <section class="tkg" aria-label="Explore"><h3>Explore</h3><ol>
           <li><a href="#tmSec"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9 11.5h6M9 14.5h6"/></svg><span class="tx"><b>NHL Depth Charts</b><span>Every club's goalies, contracts and goaltending staff, plus how its team defense holds up.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#orSec"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg><span class="tx"><b>Goalie Oracle</b><span>Every goalie on one globe. Pick a name to see their season at a glance.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#nstSec"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V5M17 20v-9"/></svg><span class="tx"><b>Advanced Stats 101</b><span>The numbers analysts use to judge goalies today, worked out with a goalie you pick.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#gmSec"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20V6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V20"/><circle cx="9" cy="11" r="1.600"/><circle cx="15" cy="15.5" r="1.600"/></svg><span class="tx"><b>Scoring Heat Map</b><span>Where goals are scored from, for the whole league or one goalie, in 2D or 3D.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#sgSec"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.500h17v15h-17zM3.500 9.500h17M3.500 14.500h17M9 4.500v15M15 4.500v15"/></svg><span class="tx"><b>Super Grid</b><span>Every number we track for every goalie, in one table you can sort and compare.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#gmSec"><span class="n">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20V6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V20"/><circle cx="9" cy="11" r="1.600"/><circle cx="15" cy="15.5" r="1.600"/></svg><span class="tx"><b>Scoring Heat Map</b><span>Where goals are scored from, for the whole league or one goalie, in 2D or 3D.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
         </ol></section>
         <section class="tkg tkg-out" aria-label="Community"><h3>Community</h3><ol>
-          <li><a href="#panesSec"><span class="n">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l8.500 4.500-8.500 4.500L3.500 8z"/><path d="M3.500 12l8.500 4.500 8.500-4.500M3.500 16l8.500 4.500 8.500-4.500"/></svg><span class="tx"><b>Back-to-Back Panes <small>submission by BradThe3rd</small></b><span>Every goalie start this season as a 3D stack of team panes, showing back-to-backs.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#bdcSec"><span class="n">06</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 4h9v5a4.500 4.500 0 0 1-9 0z"/><path d="M7.500 5.500H4.500c0 3 1.200 4.500 3.200 4.800M16.500 5.500h3c0 3-1.200 4.500-3.200 4.800M12 13.500V17M8.500 20h7M9.500 20c0-2 1-3 2.500-3s2.500 1 2.500 3"/></svg><span class="tx"><b>Big Data Cup Info</b><span>An open hockey analytics competition, with a goalie dataset for 2027.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#subSec"><span class="n">07</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M8 12h8"/></svg><span class="tx"><b>Submit Your DataViz</b><span>Share your own goalie dataviz and get credited on this page.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#panesSec"><span class="n">06</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l8.500 4.500-8.500 4.500L3.500 8z"/><path d="M3.500 12l8.500 4.500 8.500-4.500M3.500 16l8.500 4.500 8.500-4.500"/></svg><span class="tx"><b>Back-to-Back Panes <small>submission by BradThe3rd</small></b><span>Every goalie start this season as a 3D stack of team panes, showing back-to-backs.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#bdcSec"><span class="n">07</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 4h9v5a4.500 4.500 0 0 1-9 0z"/><path d="M7.500 5.500H4.500c0 3 1.200 4.500 3.200 4.800M16.500 5.500h3c0 3-1.200 4.500-3.200 4.800M12 13.500V17M8.500 20h7M9.500 20c0-2 1-3 2.500-3s2.500 1 2.500 3"/></svg><span class="tx"><b>Big Data Cup Info</b><span>An open hockey analytics competition, with a goalie dataset for 2027.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#subSec"><span class="n">08</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M8 12h8"/></svg><span class="tx"><b>Submit Your DataViz</b><span>Share your own goalie dataviz and get credited on this page.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
         </ol></section>
     </div>
   </section>
@@ -829,7 +825,7 @@ tbody tr:last-child td{border-bottom:0}
   </div>
   </section>
 
-  <!-- Advanced Stats 101 (Goldy, 2026-12-27; was Advanced Stats): seven lessons that build on each other, all following one goalie, then a lookup table and who publishes what. No frames. goalie-stats-101.js/.css; the older charts keep their own scripts and ids, so old links (#lbSec, #gsaxSec, #impSec, #scatterSec, #nstTbl) still land here -->
+  <!-- Advanced Stats 101 (Goldy, 2026-12-27; was Advanced Stats): seven lessons that build on each other, all following one goalie, then who publishes what. No frames. goalie-stats-101.js/.css; the older charts keep their own scripts and ids, so old links (#lbSec, #gsaxSec, #impSec, #scatterSec, #nstTbl) still land here -->
   <section id="nstSec" class="s1" aria-labelledby="h-s1">
     <header class="s1-h"><h2 id="h-s1">Advanced Stats 101</h2>
       <p>The numbers analysts use to judge goalies today. Pick a goalie to follow.</p></header>
@@ -932,12 +928,6 @@ tbody tr:last-child td{border-bottom:0}
       </div>
     </article>
 
-    <div class="s1-end" id="s1-all">
-      <h3>Look Up Any Goalie</h3>
-      <div class="s1-bar"><div class="seg" role="group" aria-label="Situation" id="nstStr"></div><input id="nstQ" type="search" placeholder="Name or team" aria-label="Search goalies"></div>
-      <div class="tbl-wrap nst-tbl"><table id="nstTbl"><thead><tr></tr></thead><tbody></tbody></table></div>
-    </div>
-
     <div class="s1-end" id="s1-who">
       <h3>Who Publishes What?</h3>
       <p class="s1-t">Every site builds its own xG model, so GSAx differs from one to the next. Pick one and stick with it.</p>
@@ -948,8 +938,19 @@ tbody tr:last-child td{border-bottom:0}
         <div><dt><a href="https://evolving-hockey.com" target="_blank" rel="noopener noreferrer">Evolving-Hockey</a></dt><dd>GSAx and dFSv%, the same idea shown as a Save %.</dd></div>
       </dl>
       <p class="s1-go"><a href="#orSec">See every stat for one goalie in the Goalie Oracle →</a></p>
+      <p class="s1-go"><a href="#sgSec">Compare every goalie in the Super Grid →</a></p>
       <p class="s1-cap" id="nstNote"></p>
     </div>
+  </section>
+
+  <!-- Super Grid (Goldy, 2026-12-27): every number for every goalie, moved out of Advanced Stats 101. super-grid.js/.css, data by build_super_grid.py -->
+  <section id="sgSec" aria-labelledby="h-sg">
+    <span id="s1-all"></span><span id="nstTbl"></span><!-- old links to the table in Advanced Stats 101 -->
+    <header class="sg-h"><div><h2 id="h-sg">Super Grid</h2><p>Every number we track, for every goalie in the NHL this season.</p></div></header>
+    <div id="sgGroups" role="group" aria-label="Stats to show"></div>
+    <div class="sg-bar"><input id="sgQ" type="search" placeholder="Name or team" aria-label="Search goalies"><select id="sgTeam" aria-label="Team"></select><select id="sgMin" aria-label="Shots faced"></select><button type="button" id="sgClear" hidden>Clear Pins</button><div class="seg" role="group" aria-label="View" id="sgView"></div><button type="button" id="sgFull">Full Screen</button></div>
+    <div id="sgWrap" tabindex="0" role="region" aria-label="Super Grid table"><table id="sgTbl"><thead></thead><tbody></tbody></table></div>
+    <p class="s1-cap" style="margin-top:12px">Data courtesy of <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a></p>
   </section>
 
 
@@ -1420,6 +1421,8 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
 <script src="oracle-hud-data.js"></script>
 <script src="nhl-oracle.js"></script>
 <script src="goalie-stats-101.js"></script>
+<script src="super-grid-data.js"></script><!-- written by the daily job -->
+<script src="super-grid.js"></script>
 
 <script>
 /* Toolkits: the rail shows one section at a time; the choice is kept in the address (#gmSec) and in this browser */

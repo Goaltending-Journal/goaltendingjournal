@@ -18,7 +18,7 @@
 /* a lesson */
 .s1-l{display:grid;grid-template-columns:76px minmax(0,1fr);padding:44px 0 40px;scroll-margin-top:112px}
 .s1-l+.s1-l,.s1-end{border-top:1px solid var(--hair)}
-.s1 :is(#workBox,#scatterSec,#lbSec,#gaxSec,#nstTbl){scroll-margin-top:130px}
+.s1 :is(#workBox,#scatterSec,#lbSec,#gaxSec){scroll-margin-top:130px}
 .s1-n{font:300 48px/1 "GRP Light",var(--display);letter-spacing:-.02em;color:var(--crease)}
 .s1-b{min-width:0;display:grid;gap:22px}
 .s1-b>*{min-width:0}
@@ -75,9 +75,8 @@
 .s1 .lb-list li{border-radius:0}
 .s1-lb>.s1-cap:last-child{margin:12px 0 0}
 .s1 .tbl-wrap{border:0;border-radius:0;background:none;margin:0}
-.s1 .tbl-wrap :is(thead th,.nst-tbl td:first-child){background:var(--ice)}
-.s1 .nst-tbl :is(th,td):first-child{background:var(--ice)}
-.s1 #impTbl+*,.s1 .imp-tbl+.s1-cap,.s1 .nst-tbl+.s1-cap{margin:12px 0 0}
+.s1 .tbl-wrap thead th{background:var(--ice)}
+.s1 #impTbl+*,.s1 .imp-tbl+.s1-cap{margin:12px 0 0}
 .s1 .imp-tbl{max-height:470px}
 /* after the lessons */
 .s1-end{display:grid;gap:18px;padding:40px 0;scroll-margin-top:112px}

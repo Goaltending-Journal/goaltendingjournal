@@ -62,8 +62,9 @@ def season_start(today):
 
 
 def finished_games(start_year, today):
-    """Every finished regular-season game id from 1 October to today, read week by week."""
-    ids, day = {}, date(start_year, 10, 1)
+    """Every finished regular-season game id from mid-September to today, read week by week.
+    The 2026-27 season opened in September; starting at 1 October missed its first eight games."""
+    ids, day = {}, date(start_year, 9, 15)
     while day <= today:
         sched = get(f"{API}/schedule/{day.isoformat()}")
         for wk in sched.get("gameWeek", []):
