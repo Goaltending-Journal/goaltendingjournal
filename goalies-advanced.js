@@ -266,18 +266,6 @@ renderGoalMap();
 /* ======================= Natural Stat Trick ======================= */
 const NST_DIR = "data/nst/";
 const NST_STR = [["all","All situations"],["5v5","5v5"]];
-// Rank-by options: value from a row, how to show it, whether higher is better, and whether it is centred on zero.
-const NST_METRICS = [
-  {k:"gsaa", t:"Goals saved above average", s:"GSAA", v:r=>r.gsaa, f:v=>signed(v,2), hi:true, zero:true},
-  {k:"gsax", t:"Goals saved above expected", s:"GSAx", v:r=>r.xga-r.ga, f:v=>signed(v,2), hi:true, zero:true},
-  {k:"svp", t:"Save %", s:"SV%", v:r=>r.svp, f:fmtSv, hi:true},
-  {k:"hdsv", t:"High-danger save %", s:"HDSV%", v:r=>r.hdsv, f:fmtSv, hi:true},
-  {k:"hdgsaa", t:"High-danger goals saved above average", s:"HDGSAA", v:r=>r.hdgsaa, f:v=>signed(v,2), hi:true, zero:true},
-  {k:"mdsv", t:"Medium-danger save %", s:"MDSV%", v:r=>r.mdsv, f:fmtSv, hi:true},
-  {k:"ldsv", t:"Low-danger save %", s:"LDSV%", v:r=>r.ldsv, f:fmtSv, hi:true},
-  {k:"gaa", t:"Goals-against average", s:"GAA", v:r=>r.gaa, f:v=>v==null?"–":v.toFixed(2), hi:false},
-  {k:"reb", t:"Rebound attempts against per 60", s:"Reb/60", v:r=>r.toi?r.reb*60/r.toi:null, f:v=>v==null?"–":v.toFixed(2), hi:false},
-];
 const DANGER = [
   {k:"hd", t:"High danger", s:"HD"}, {k:"md", t:"Medium danger", s:"MD"}, {k:"ld", t:"Low danger", s:"LD"}
 ];
@@ -287,25 +275,25 @@ const DANGER_SHAPE = {
   md: `M20.5 11 H64.5 V46 H53 V58 H32 V46 H20.5 Z`,
 };
 // Record and shutouts come from the NHL feed (all situations) so this table also covers what the old All goaltenders view showed
+const HUD_WAR = { get: id => id==null ? null : (HUD_WAR.m ||= new Map((window.ORACLE_HUD ? [...ORACLE_HUD.goalies, ...ORACLE_HUD.more] : []).map(g=>[g.id, g.war]))).get(id) };   // WAR from build_oracle_hud.py, all situations
 const NHL_REC = r => (r.nhl!=null && byId.get(r.nhl)?.seasons[state.season]) || null;
 const NST_COLS = [
   {k:"name",t:"Goaltender",l:true},{k:"team",t:"Team",l:true},{k:"gp",t:"GP"},
   {k:"w",t:"W",rec:true},{k:"l",t:"L",rec:true},{k:"otl",t:"OTL",rec:true},{k:"so",t:"SO",rec:true},
   {k:"toi",t:"TOI",f:v=>Math.round(v)},
   {k:"sa",t:"SA"},{k:"ga",t:"GA"},{k:"svp",t:"SV%",f:fmtSv},{k:"gaa",t:"GAA",f:v=>v.toFixed(2)},
-  {k:"gsaa",t:"GSAA",f:v=>signed(v,2),c:true},{k:"xga",t:"xGA",f:v=>v.toFixed(2)},{k:"gsax",t:"GSAx",f:v=>signed(v,2),c:true},
+  {k:"gsaa",t:"GSAA",f:v=>signed(v,2),c:true},{k:"xga",t:"xGA",f:v=>v.toFixed(2)},{k:"gsax",t:"GSAx",f:v=>signed(v,2),c:true},{k:"war",t:"WAR",f:v=>signed(v,2),c:true,rec:true,own:true},
   {k:"hdsa",t:"HD SA"},{k:"hdga",t:"HD GA"},{k:"hdsv",t:"HDSV%",f:fmtSv},{k:"hdgsaa",t:"HD GSAA",f:v=>signed(v,2),c:true},
   {k:"mdsa",t:"MD SA"},{k:"mdga",t:"MD GA"},{k:"mdsv",t:"MDSV%",f:fmtSv},{k:"mdgsaa",t:"MD GSAA",f:v=>signed(v,2),c:true},
   {k:"ldsa",t:"LD SA"},{k:"ldga",t:"LD GA"},{k:"ldsv",t:"LDSV%",f:fmtSv},{k:"ldgsaa",t:"LD GSAA",f:v=>signed(v,2),c:true},
   {k:"rush",t:"Rush att."},{k:"reb",t:"Rebound att."},{k:"sdist",t:"Avg shot ft",f:v=>v.toFixed(1)},{k:"gdist",t:"Avg goal ft",f:v=>v.toFixed(1)},
 ];
 const nst = {
-  str: store.get("nst:str","all"), metric: store.get("nst:metric","gsaa"), min: store.get("nst:min", null),
+  str: store.get("nst:str","all"),
   id: store.get("nst:goalie",""), hidden: store.get("nst:hidden", []), sort:{k:"gsaa",dir:-1}, q:"",
   data:{}, summary:null, failed:false
 };
 if(!NST_STR.some(s=>s[0]===nst.str)) nst.str="all";
-if(!NST_METRICS.some(m=>m.k===nst.metric)) nst.metric="gsaa";
 
 function parseCsv(text){
   const out=[]; let row=[], cell="", q=false;
@@ -332,51 +320,19 @@ function nstRow(r){
     ldsa:n("LD Shots Against"), ldga:n("LD Goals Against"), ldsv:n("LDSV%"), ldgsaa:n("LDGSAA"),
     rush:n("Rush Attempts Against"), reb:n("Rebound Attempts Against"), sdist:n("Avg. Shot Distance"), gdist:n("Avg. Goal Distance")};
   o.gsax = o.xga!=null&&o.ga!=null ? o.xga-o.ga : null;
-  const rest=(o.mdsa||0)+(o.ldsa||0); o.restsv = rest ? 1-((o.mdga||0)+(o.ldga||0))/rest : null;
   o.key = normName(o.name)+"|"+o.team;
   o.nhl = NHL_BY_NAME.get(normName(o.name)) ?? null;
   return o;
 }
 const nstRows = () => nst.data[nst.str] || [];
-const nstMaxSa = () => Math.max(0,...nstRows().map(r=>r.sa||0));
-const nstDefaultMin = () => Math.max(20, Math.round(nstMaxSa()*.3/10)*10);
-const nstMin = () => nst.min ?? nstDefaultMin();
-const nstQual = () => nstRows().filter(r=>(r.sa||0)>=nstMin());
-const nstMetric = () => NST_METRICS.find(m=>m.k===nst.metric);
 function nstLeague(){
   const all=nstRows(), o={};
   for(const d of ["hd","md","ld"]){ const sa=all.reduce((a,r)=>a+(r[d+"sa"]||0),0), ga=all.reduce((a,r)=>a+(r[d+"ga"]||0),0); o[d]={sa,ga,sv:sa?1-ga/sa:null}; }
   const sa=all.reduce((a,r)=>a+(r.sa||0),0), ga=all.reduce((a,r)=>a+(r.ga||0),0); o.sv=sa?1-ga/sa:null; o.sa=sa;
-  const rs=o.md.sa+o.ld.sa; o.restsv = rs ? 1-(o.md.ga+o.ld.ga)/rs : null;
   return o;
 }
 const nstGoalie = () => nstRows().find(r=>r.key===nst.id) || null;
 
-function nstTop(){
-  const el=$("#c-nsttop"), M=nstMetric();
-  const list=nstQual().filter(r=>M.v(r)!=null).sort((a,b)=>(M.hi?M.v(b)-M.v(a):M.v(a)-M.v(b))).slice(0,15);
-  $("#nstTopSub").textContent = `Top 15 by ${M.t.toLowerCase()}, goalies with ${nstMin()}+ shots against. Click a goalie to see their danger zones.`;
-  if(!list.length){ el.innerHTML=`<div class="empty">No goalies with ${nstMin()}+ shots yet. Lower Min shots.</div>`; return; }
-  const W=chartW(el), narrow=W<560, row=24, m={l:narrow?110:160,r:58,t:6,b:24}, H=m.t+m.b+list.length*row;
-  const vals=list.map(M.v);
-  let lo, hi;
-  if(M.zero){ const e=Math.max(...vals.map(Math.abs))||1; lo=Math.min(0,...vals); hi=Math.max(0,...vals); const pad=e*.05; lo-=lo<0?pad:0; hi+=pad; }
-  else { const L=nstLeague(); const ref=M.k==="svp"?L.sv:M.k==="hdsv"?L.hd.sv:M.k==="mdsv"?L.md.sv:M.k==="ldsv"?L.ld.sv:null;
-    lo=Math.min(...vals,ref??Infinity); hi=Math.max(...vals,ref??-Infinity); const pad=(hi-lo)*.12||.01; lo-=pad; hi+=pad*.3; if(!M.hi){ lo=Math.max(0,lo); } }
-  const X=v=>m.l+(v-lo)/(hi-lo)*(W-m.l-m.r), base=M.zero?X(0):m.l;
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Top goalies by ${esc(M.t)}">`;
-  s+=nice(lo,hi,narrow?3:5).map(v=>`<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}"/><text class="ax" x="${X(v)}" y="${H-6}" text-anchor="middle">${M.zero?signed(v,0):M.f(v)}</text>`).join("");
-  list.forEach((r,i)=>{
-    const y=m.t+i*row, v=M.v(r), x=X(v), sel=r.key===nst.id;
-    const fill = M.zero ? (v>=0?"var(--good)":"var(--bad)") : i===0||sel ? "var(--crease)" : "var(--series-b)";
-    s+=`<g class="dot" data-nk="${esc(r.key)}"><rect x="0" y="${y}" width="${W}" height="${row}" fill="${sel?"var(--crease-dim)":"transparent"}"/>
-      <text x="${m.l-8}" y="${y+row/2+4}" text-anchor="end" style="fill:var(--chalk)"><tspan style="fill:var(--mute)">${i+1}</tspan> ${esc(last(r.name))} <tspan style="fill:var(--mute)">${esc(teamOf(r.team))}</tspan></text>
-      <rect x="${Math.min(base,x)}" y="${y+5}" width="${Math.max(1,Math.abs(x-base))}" height="${row-10}" rx="3" fill="${fill}" fill-opacity="${M.zero?.85:1}"/>
-      <text x="${Math.max(base,x)+6}" y="${y+row/2+4}" style="fill:var(--chalk);font-family:var(--f-data)">${M.f(v)}</text></g>`;
-  });
-  if(M.zero) s+=`<line x1="${base}" x2="${base}" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)"/>`;
-  el.innerHTML=s+`</svg>`;
-}
 function nstDanger(){
   const g=nstGoalie(), L=nstLeague();
   const cells=DANGER.map(d=>{
@@ -406,85 +362,46 @@ function nstDanger(){
   $("#dzTbl thead").innerHTML = `<tr><th class="l">Danger</th><th>Shots</th><th>Share</th><th>GA</th><th>SV%</th>${g?"<th>League</th><th>GSAA</th>":""}</tr>`;
   $("#dzTbl tbody").innerHTML = cells.map(c=>`<tr data-dz="${c.k}"><td class="l">${state.gfx?`<i style="background:${c.thin||c.sv==null?ZC.hatch:c.fill}"></i>`:""}${c.t}</td><td class="num">${c.sa}</td><td class="num">${pct(c.share)}</td><td class="num">${c.ga}</td><td class="num">${c.sv==null?"–":fmtSv(c.sv)}</td>${g?`<td class="num">${fmtSv(c.lsv)}</td><td class="num ${c.gsaa>0?"good":c.gsaa<0?"bad":""}">${signed(c.gsaa,2)}</td>`:""}</tr>`).join("");
 }
-function nstScatter(){
-  const el=$("#c-nstscatter"), q=nstQual().filter(r=>r.hdsv!=null&&r.restsv!=null&&r.hdsa>0), L=nstLeague();
-  if(q.length<2){ el.innerHTML=`<div class="empty">Not enough goalies with ${nstMin()}+ shots. Lower Min shots.</div>`; return; }
-  const W=chartW(el), narrow=W<560, H=narrow?320:380, m={l:52,r:20,t:14,b:40};
-  let x0=Math.min(...q.map(r=>r.hdsv),L.hd.sv), x1=Math.max(...q.map(r=>r.hdsv),L.hd.sv), y0=Math.min(...q.map(r=>r.restsv),L.restsv), y1=Math.max(...q.map(r=>r.restsv),L.restsv);
-  const px=(x1-x0)*.08||.01, py=(y1-y0)*.08||.005; x0-=px;x1+=px;y0-=py;y1+=py;
-  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r), Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
-  const maxSa=Math.max(...q.map(r=>r.sa)), R=sa=>3.5+9*Math.sqrt(sa/maxSa);
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="High-danger save percentage against save percentage on all other shots">`;
-  s+=nice(x0,x1,narrow?4:6).map(v=>`<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}"/><text class="ax" x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${fmtSv(v)}</text>`).join("");
-  s+=nice(y0,y1,5).map(v=>`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${m.l-8}" y="${Y(v)+3}" text-anchor="end">${fmtSv(v)}</text>`).join("");
-  s+=`<line x1="${X(L.hd.sv)}" x2="${X(L.hd.sv)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" stroke-dasharray="4 4"/><line x1="${m.l}" x2="${W-m.r}" y1="${Y(L.restsv)}" y2="${Y(L.restsv)}" stroke="var(--mute)" stroke-dasharray="4 4"/>`;
-  s+=`<text class="ax" x="${W-m.r}" y="${H-6}" text-anchor="end">${narrow?"HD SAVE % →":"HIGH-DANGER SAVE % →"}</text><text class="ax" x="${m.l}" y="${H-6}">${narrow?"↑ OTHER SHOTS":"↑ SAVE % ON EVERYTHING ELSE"}</text>`;
-  s+=`<text class="ax" x="${W-m.r-4}" y="${m.t+12}" text-anchor="end" style="fill:var(--good)">STRONG EVERYWHERE</text>${narrow?"":`<text class="ax" x="${m.l+6}" y="${H-m.b-8}" style="fill:var(--bad)">BELOW AVERAGE ON BOTH</text>`}`;
-  s+=[...q].sort((a,b)=>b.sa-a.sa).map(r=>`<circle class="dot${r.key===nst.id?" sel":""}" data-nk="${esc(r.key)}" cx="${X(r.hdsv).toFixed(1)}" cy="${Y(r.restsv).toFixed(1)}" r="${R(r.sa).toFixed(1)}" fill="${color(r.team)}" fill-opacity=".85" stroke="${r.key===nst.id?"var(--chalk)":"var(--ice)"}" stroke-width="${r.key===nst.id?2:1}"/>`).join("");
-  const score=r=>(r.hdsv-L.hd.sv)/(x1-x0)+(r.restsv-L.restsv)/(y1-y0);
-  const lab=[...q].sort((a,b)=>score(b)-score(a)).slice(0,narrow?3:5).concat(q.filter(r=>r.key===nst.id));
-  s+=lab.filter((r,i,a)=>a.indexOf(r)===i).map(r=>`<text x="${X(r.hdsv)+R(r.sa)+4}" y="${Y(r.restsv)+4}" style="fill:var(--chalk);font-weight:600;font-size:11px;pointer-events:none">${esc(last(r.name))}</text>`).join("");
-  el.innerHTML=s+`</svg>`;
-}
 function nstTable(){
   const rec = nst.str==="all", COLS = NST_COLS.filter(c=>rec||!c.rec);
   if(!COLS.some(c=>c.k===nst.sort.k)) nst.sort={k:"gsaa",dir:-1};
   const t=nst.q.trim().toLowerCase(), c=COLS.find(c=>c.k===nst.sort.k);
-  const val=(r,k)=>{ const c=COLS.find(c=>c.k===k); return c&&c.rec ? NHL_REC(r)?.[k] : r[k]; };
+  const val=(r,k)=>{ const c=COLS.find(c=>c.k===k); return c&&c.own ? HUD_WAR.get(r.nhl) : c&&c.rec ? NHL_REC(r)?.[k] : r[k]; };
   const list=nstRows().filter(r=>!t||r.name.toLowerCase().includes(t)||r.team.toLowerCase().includes(t))
     .sort((a,b)=>{ const A=val(a,c.k),B=val(b,c.k); if(A==null) return 1; if(B==null) return -1; return (typeof A==="string"?A.localeCompare(B):A-B)*nst.sort.dir; });
   $("#nstRecNote").hidden = !rec;
   $("#nstTbl thead tr").innerHTML = COLS.map(c=>`<th data-k="${c.k}" class="${c.l?"l":""}" ${c.k===nst.sort.k?`aria-sort="${nst.sort.dir<0?"descending":"ascending"}"`:""}>${c.t}</th>`).join("");
-  $("#nstTbl tbody").innerHTML = list.length ? list.map(r=>`<tr data-nk="${esc(r.key)}" class="${r.key===nst.id?"on":""}">`+COLS.map(c=>{
+  $("#nstTbl tbody").innerHTML = list.length ? list.map(r=>`<tr${r.nhl!=null?` data-id="${r.nhl}"`:""}>`+COLS.map(c=>{
     const v=val(r,c.k);
     if(c.k==="name"){ const g=r.nhl!=null&&byId.get(r.nhl); return `<td class="l"><b>${esc(v)}</b>${g?`<small class="nst-who">${g.catches==="R"?"Catches right":"Catches left"}${g.born?` · ${age(g.born)} yrs`:""} · <a href="#" data-open="${g.id}">Profile</a></small>`:""}</td>`; }
     if(c.l) return `<td class="l">${esc(v)}</td>`;
     const txt = v==null ? "–" : c.f ? c.f(v) : v;
     return `<td class="num ${c.c&&v!=null?(v>0?"good":v<0?"bad":""):""}">${txt}</td>`;
   }).join("")+`</tr>`).join("") : `<tr><td class="empty" colspan="${COLS.length}">No goalies match.</td></tr>`;
-  $("#nstCount").textContent = `${list.length} goalies · click a column to sort, a row to see danger zones, Profile for the full profile`;
+  $("#nstCount").textContent = `${list.length} goalies. Click a column to sort, or a row to follow that goalie.`;
 }
 function renderNst(){
-  if(nst.failed){   // the GSAx Analysis, Leaderboard, Workload and SV% Ranges have their own data, so they stay
-    const body=$("#nstBody"); if(body.querySelector(".nst-off")) return;
-    [...body.children].forEach(el=>{ if(!el.matches(".sub-viz")) el.hidden=true, el.style.display="none"; });
-    body.insertAdjacentHTML("afterbegin",`<div class="empty nst-off">The Natural Stat Trick tables could not be loaded. They appear once the morning stats run has saved them.</div>`); return; }
+  if(nst.failed){   // the lessons have their own data, so they stay
+    const wrap=$("#nstSec .nst-tbl"); wrap.className="empty nst-tbl"; wrap.textContent="The Natural Stat Trick table could not be loaded. It appears once the morning stats run has saved it."; return; }
   if(!nst.data.all) return;
   const S=nst.summary;
-  $("#nstNote").innerHTML = `${esc(S?.season||"")} regular season · fetched ${esc((S?.fetched_at||"").slice(0,10))} · Data courtesy of <a href="https://www.naturalstattrick.com" rel="noopener">Natural Stat Trick</a>`;
+  $("#nstNote").innerHTML = `${esc(S?.season||"")} regular season, through ${esc((S?.fetched_at||"").slice(0,10))} · Data courtesy of <a href="https://www.naturalstattrick.com" rel="noopener">Natural Stat Trick</a>`;
   $("#nstStr").innerHTML = $("#dzStr").innerHTML = segBtns(NST_STR, nst.str);
-  $("#nstMetric").innerHTML = NST_METRICS.map(m=>`<option value="${m.k}" ${m.k===nst.metric?"selected":""}>${esc(m.t)}</option>`).join("");
-  const mx=Math.max(50, Math.ceil(nstMaxSa()/10)*10); $("#nstMin").max=mx; $("#nstMin").value=Math.min(nstMin(),mx); $("#nstMinV").textContent=nstMin();
   const opts=[...nstRows()].sort((a,b)=>last(a.name).localeCompare(last(b.name)));
   $("#dzGoalie").innerHTML = `<option value="">All goalies (league)</option>` + opts.map(r=>`<option value="${esc(r.key)}" ${r.key===nst.id?"selected":""}>${esc(r.name)} · ${esc(r.team)} (${r.sa} shots)</option>`).join("");
-  const gfx=state.gfx;
-  document.querySelectorAll("#nstSec [data-nst]").forEach(p=>{ p.hidden = !gfx || nst.hidden.includes(p.dataset.nst); });
-  const hid=nst.hidden.filter(k=>k!=="dmap");
-  $("#nstCollapsed").hidden = !gfx || !hid.length;
-  $("#nstCollapsed").innerHTML = hid.length ? `Hidden:` + hid.map(k=>`<button type="button" data-nshow="${k}">Show ${k==="top"?"Top goaltenders":"High danger vs everything else"}</button>`).join("") : "";
-  if(gfx && !nst.hidden.includes("top")) nstTop();
-  if(gfx && !nst.hidden.includes("scatter")) nstScatter();
   nstDanger(); nstTable();
 }
-function nstSelect(key){ nst.id = nst.id===key ? "" : key; store.set("nst:goalie",nst.id); renderNst(); }
 ["#nstSec","#dzSec"].forEach(sel=>$(sel).addEventListener("click",e=>{
   const a=e.target.closest("[data-open]"); if(a){ e.preventDefault(); openGoalie(+a.dataset.open); return; }
   const sb=e.target.closest("#nstStr button, #dzStr button"); if(sb){ nst.str=sb.dataset.v; store.set("nst:str",nst.str); if(!nstRows().some(r=>r.key===nst.id)) nst.id=""; renderNst(); return; }
-  const h=e.target.closest("[data-nhide]"); if(h){ nst.hidden=[...new Set([...nst.hidden,h.dataset.nhide])]; store.set("nst:hidden",nst.hidden); hideTip(); renderNst(); return; }
-  const s=e.target.closest("[data-nshow]"); if(s){ nst.hidden=nst.hidden.filter(k=>k!==s.dataset.nshow); store.set("nst:hidden",nst.hidden); renderNst(); return; }
   if(e.target.closest("#dzHide")){ nst.hidden = nst.hidden.includes("dmap") ? nst.hidden.filter(k=>k!=="dmap") : [...nst.hidden,"dmap"]; store.set("nst:hidden",nst.hidden); renderNst(); return; }
   const th=e.target.closest("#nstTbl th"); if(th){ const k=th.dataset.k; nst.sort = nst.sort.k===k ? {k,dir:-nst.sort.dir} : {k,dir:(NST_COLS.find(c=>c.k===k).l?1:-1)}; nstTable(); return; }
-  // Picking a goalie in Advanced stats opens their danger zones (their own view on the rail)
-  const r=e.target.closest("[data-nk]"); if(r){ const wasOn=nst.id===r.dataset.nk; nstSelect(r.dataset.nk); if(!r.closest("#dzSec") && !wasOn && window.grjShowView){ window.grjShowView("dzSec"); $("#dzSec").scrollIntoView({block:"start"}); } }
+  const r=e.target.closest("#nstTbl tr[data-id]"); if(r) window.STATS_101?.follow(+r.dataset.id);
 }));
-$("#nstMetric").addEventListener("change",e=>{ nst.metric=e.target.value; store.set("nst:metric",nst.metric); renderNst(); });
-$("#nstMin").addEventListener("input",e=>{ nst.min=+e.target.value; store.set("nst:min",nst.min); renderNst(); });
 $("#nstQ").addEventListener("input",e=>{ nst.q=e.target.value; nstTable(); });
 $("#dzGoalie").addEventListener("change",e=>{ nst.id=e.target.value; store.set("nst:goalie",nst.id); renderNst(); });
 ["#nstSec","#dzSec"].forEach(sel=>$(sel).addEventListener("mousemove",e=>{
-  const d=e.target.closest("svg [data-nk]"), z=e.target.closest("svg [data-dz]");
-  if(d){ const r=nstRows().find(r=>r.key===d.dataset.nk); if(!r) return hideTip();
-    return showTip(e,`<b>${esc(r.name)}</b>${esc(r.team)} · ${r.gp} GP · ${r.sa} shots<br>SV% ${fmtSv(r.svp)} · GSAA ${signed(r.gsaa,2)}<br>High danger ${fmtSv(r.hdsv)} on ${r.hdsa} · everything else ${fmtSv(r.restsv)}`); }
+  const z=e.target.closest("svg [data-dz]");
   if(z){ const g=nstGoalie(), L=nstLeague(), k=z.dataset.dz, D=DANGER.find(d=>d.k===k);
     const sa=g?g[k+"sa"]:L[k].sa, ga=g?g[k+"ga"]:L[k].ga;
     return showTip(e,`<b>${D.t}</b>${ga} goals on ${sa} shots · SV% ${sa?fmtSv(1-ga/sa):"–"}${g?`<br>League ${fmtSv(L[k].sv)} · GSAA ${signed(g[k+"gsaa"],2)}`:""}`); }
@@ -492,8 +409,6 @@ $("#dzGoalie").addEventListener("change",e=>{ nst.id=e.target.value; store.set("
 }));
 ["#nstSec","#dzSec"].forEach(sel=>$(sel).addEventListener("mouseleave",hideTip));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",renderNst);
-let nstRz; addEventListener("resize",()=>{ clearTimeout(nstRz); nstRz=setTimeout(()=>{ if(nst.data.all){ if(state.gfx&&!nst.hidden.includes("top")) nstTop(); if(state.gfx&&!nst.hidden.includes("scatter")) nstScatter(); } },150); });
-
 (async function loadNst(){
   try{
     const S = await fetch(NST_DIR+"summary.json",{cache:"no-cache"}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
@@ -510,3 +425,4 @@ let nstRz; addEventListener("resize",()=>{ clearTimeout(nstRz); nstRz=setTimeout
   renderNst();
   dispatchEvent(new Event("grj-nst"));   // other views listen for this; the Goalie Oracle reads oracle-hud-data.js
 })();
+addEventListener("stats101",()=>{ if(nst.data.all) nstTable(); });

@@ -130,7 +130,7 @@
   // What the sidebar needs for a goalie: the club's own row, with the NHL's id and bio where we have them
   function person(r, c) {
     const id = r.id || mvName.get(`${c}|${r.name}`) || 0, g = byId.get(id) || (!r.id && byName.get(r.name)) || {}, b = ((MV && MV.bios) || {})[id] || [];
-    return { id: g.id || id, name: r.name, club: c, born: [r.born, g.born, b[0]].find((x) => /^\d{4}-\d\d-\d\d$/.test(x || "")) || "", nat: r.nat || g.nat || b[1] || "", catches: r.catches || g.catches || "", draft: r.draft || g.draft || "" };
+    return { id: g.id || id, name: r.name, club: c, born: [r.born, g.born, b[0]].find((x) => /^\d{4}-\d\d-\d\d$/.test(x || "")) || "", nat: r.nat || g.nat || b[1] || "", catches: r.catches || g.catches || "", draft: r.draft || g.draft || "", ebug: r.ebug };
   }
   let people = [];
 
@@ -171,7 +171,7 @@
       "College / Juniors": rest.filter((r) => r.level === "Prospects" && at(r) === 4).map((r) => row_(r)),
     };
     // The emergency backup closes the NHL list, always in 00 (Goldy, 2026-12-24)
-    const ebugs = rest.filter((r) => r.level === "EBUG").map((r) => `<li class="ebug"><div class="tm-nm">${sweater(c, 0, "00")}<b>${esc(r.name)}</b><span>EBUG</span></div></li>`).join("");
+    const ebugs = rest.filter((r) => r.level === "EBUG").map((r) => `<li class="ebug"><div class="tm-nm">${sweater(c, 0, "00")}${r.ebug ? `<button type="button" data-w="${people.push(person(r, c)) - 1}">${esc(r.name)}</button>` : `<b>${esc(r.name)}</b>`}<span>EBUG</span></div></li>`).join("");
     const aff = affiliates(c), pros = LV.slice(2).filter(([L]) => G[L].length);   // prospects are names only: no dated games or deals to draw (Goldy, 2026-12-24)
     let i = 0; runs = [];
     // The contract side runs to 2030-31, or as far as the club's longest deal

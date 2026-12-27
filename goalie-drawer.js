@@ -152,17 +152,26 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
     return (facts.length ? sec("Bio", `<dl class="gf-bio">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`) : "") + deal + stops + (path(g, tok, +String(born || 0).slice(0, 4)) || table);
   }
 
+  /* ---- Emergency backups (Goldy, 2026-12-27): data/depth/ebug-profiles.csv, by way of build_nhl_teams.py ---- */
+  function ebug(g) {
+    const e = g.ebug, facts = [["Age", e.age], ["From", e.home], ["Catches", g.catches === "R" ? "Right" : g.catches === "L" ? "Left" : ""], ["Drafted", e.drafted]].filter((x) => x[1]);
+    return (facts.length ? sec("Bio", `<dl class="gf-bio">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`) : "")
+      + (e.job ? sec("Day job", `<p class="gf-say">${esc(e.job)}</p>`) : "") + (e.called_on ? sec("On call", `<p class="gf-say">${esc(e.called_on)}</p>`) : "")
+      + (e.path.length ? sec("Hockey path", `<ul class="gf-way">${e.path.map(([y, t, l, n]) => `<li><span>${esc(y)}</span><b>${esc(t)}<small>${esc(l)}${n ? ` · ${esc(n)}` : ""}</small></b></li>`).join("")}</ul>`) : "")
+      + `<p>An emergency backup dresses in No. 00, and only plays if the club's goalies can't.</p>`;
+  }
+
   /* ---- The sidebar ---- */
   let tab = "season";
   const TABS = [["season", "Season"], ["shots", "Shots"], ["career", "Career"]];
   function body() {
     const g = G.g, gi = G.gi, el = $("#gfBody");
     box.querySelectorAll("[data-tab]").forEach((b) => { const on = b.dataset.tab === tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
-    const html = gi < 0 || tab === "career" ? career(g) : tab === "shots" ? shotsTab(gi) : ranks(g.id) + games(gi) + race(gi) + rest(gi) + moments(g.id);
+    const html = g.ebug ? ebug(g) : gi < 0 || tab === "career" ? career(g) : tab === "shots" ? shotsTab(gi) : ranks(g.id) + games(gi) + race(gi) + rest(gi) + moments(g.id);
     const credit = gi >= 0 && tab === "season" && html.includes("gf-rank") ? `Rank data courtesy of <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a>. ` : "";
-    el.innerHTML = (html || `<p>No numbers for this goalie yet.</p>`) + `<p class="gf-src">${credit}${g.id ? `<a href="https://www.nhl.com/player/${g.id}" target="_blank" rel="noopener noreferrer">NHL.com profile ↗</a>` : ""}</p>`;
+    el.innerHTML = (html || `<p>No numbers for this goalie yet.</p>`) + `<p class="gf-src">${credit}${g.id ? `<a href="https://www.nhl.com/player/${g.id}" target="_blank" rel="noopener noreferrer">NHL.com profile ↗</a>` : ""}${g.ebug ? `Source: ${g.ebug.src.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${{ "nhl.com": "NHL.com", "dailyfaceoff.com": "Daily Faceoff", "prohockeyrumors.com": "Pro Hockey Rumors" }[new URL(u).hostname.replace("www.", "")] || "link"} ↗</a>`).join(" ")}` : ""}</p>`;
   }
-  // extra: what NHL Depth Charts knows about a goalie who isn't in goalies-data.js ({id, name, club, born, nat, catches, draft})
+  // extra: what NHL Depth Charts knows about a goalie who isn't in goalies-data.js ({id, name, club, born, nat, catches, draft, ebug})
   window.openGoalie = function (id, extra) {
     const known = byId.get(id), M = MOV(), b = (M && M.bios && M.bios[id]) || []; if (!known && !extra) return;
     const g = known || { seasons: {}, team: extra.club, ...extra }, gi = GMAP && id ? GMAP.goalies.findIndex((x) => x[0] === id) : -1;
@@ -171,7 +180,7 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
     G = { g: { ...g, id }, gi: gi >= 0 && GMAP.daily[gi].length ? gi : -1 };
     const nums = s ? [[s.gp, "Games"], [`${s.w}-${s.l}-${s.otl}`, "Record"], [fmtSv(s.svp), "Save %"], [fmtGaa(s.gaa), "GAA"], ...(h ? [[plus(h.gsax), "GSAx"]] : [])] : [];
     box.style.setProperty("--p", (TEAMS[club] || ["", "#33465e"])[1]);
-    box.innerHTML = `<header class="gf-h"><button class="close" id="drClose" aria-label="Close profile">×</button><small>${esc((TEAMS[club] || [club])[0])}</small><h2 id="drName">${esc(g.name)}</h2><div class="gf-id">${flagOf(g.nat || b[1])}</div>
+    box.innerHTML = `<header class="gf-h"><button class="close" id="drClose" aria-label="Close profile">×</button><small>${esc((TEAMS[club] || [club])[0])}</small><h2 id="drName">${esc(g.name)}</h2><div class="gf-id">${g.ebug ? "Emergency backup · No. 00" : flagOf(g.nat || b[1])}</div>
         ${nums.length ? `<dl class="gf-n">${nums.map(([v, l]) => `<div><dd>${v}</dd><dt>${l}</dt></div>`).join("")}</dl>` : ""}</header>
       ${G.gi >= 0 ? `<div class="gf-tabs" role="tablist" aria-label="Goalie profile">${TABS.map(([k, t]) => `<button type="button" role="tab" id="gf-${k}" data-tab="${k}" aria-controls="gfBody">${t}</button>`).join("")}</div>` : ""}
       <div class="gf-b" id="gfBody"${G.gi >= 0 ? ` role="tabpanel"` : ""}></div>`;
