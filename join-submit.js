@@ -10,11 +10,16 @@
     email: "That email doesn't look right. Check it and try again.",
     name: "Please add your first name and try again.",
   };
+  // The script quietly drops anything with "website" filled in (a trap for bots). Browsers and password managers can autofill
+  // hidden fields too, so the trap only counts when nobody has really clicked or typed in the form.
+  let person = false;
+  for (const t of ["pointerdown", "keydown"]) form.addEventListener(t, (e) => { if (e.isTrusted) person = true; });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     busy(true); err.textContent = "";
     const fd = new FormData(form);
     fd.set("brief", form.elements.brief.checked ? "yes" : "no");
+    fd.set("website", person ? "" : fd.get("grp_blank")); fd.delete("grp_blank");
     fd.set("source", location.pathname.split("/").pop() || "join.html");
     try {
       // A form-encoded POST is a "simple" request, so the browser sends it without a CORS preflight.
