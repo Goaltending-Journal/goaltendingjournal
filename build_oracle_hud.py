@@ -11,8 +11,12 @@ everyone"), same fields but no percentiles, because a rank on a handful of shots
 
 `days` and each goalie's `h` hold GSAx on every saved day (up to 60), for the trend line in the Goalie Oracle.
 
-GSAR, goals saved above replacement, is our own construction (NST has no WAR): replacement level is the pooled save %
-of every goalie outside the top 64 by shots faced; wins above replacement = GSAR / 6.
+GSAR and WAR, goals saved and wins above replacement, are our own construction (NST has neither). Replacement level is the
+pooled GSAx per shot of every goalie outside the top 64 by shots faced (two per club); GSAR is a goalie's GSAx minus what
+that group would have on the same number of shots. WAR = GSAR / goals per win. Goals per win follows from the Pythagorean win
+formula: 2 x league goals a game / 2.022, the exponent HockeyStats publishes (hockeystats.com/methodology/war); empty-net and
+shootout goals are not in it. Both stay None until the replacement group has faced 200 shots. The page reads `repx` (their
+GSAx per shot), `gpg` (league goals a game) and `gpw` (goals per win).
 
 Movers: each run adds today's line per goalie to data/oracle/gsax-history.csv, and hot/cold streaks, climbers and fallers
 (among the goalies shown, ranked by GSAx) compare today with the newest day at least seven days back. Gear comes from data/oracle/gear.csv, our own list
@@ -29,7 +33,8 @@ from datetime import date, datetime, timedelta
 ROOT = os.path.dirname(os.path.abspath(__file__))
 MIN_SA = 150
 REPLACEMENT_RANK = 64      # goalies outside the top 64 by shots faced set replacement level
-GOALS_PER_WIN = 6
+MIN_REPLACEMENT_SA = 200   # fewer shots than this and replacement level is not worth stating
+PYTHAGOREAN = 2.022        # win-percentage exponent, from HockeyStats' published WAR method
 KEEP_DAYS = 60
 HIST = os.path.join(ROOT, "data", "oracle", "gsax-history.csv")
 GEAR = os.path.join(ROOT, "data", "oracle", "gear.csv")
@@ -125,18 +130,22 @@ def main():
     league_sv = 1 - sum(num(r["Goals Against"]) for r in rows) / sum(num(r["Shots Against"]) for r in rows)
     rep = srt[REPLACEMENT_RANK:]
     rep_sa = sum(num(r["Shots Against"]) for r in rep)
-    rep_sv = 1 - sum(num(r["Goals Against"]) for r in rep) / rep_sa if rep_sa >= 200 else league_sv - 0.008
+    rep_gsax = sum(num(r["xG Against"]) - num(r["Goals Against"]) for r in rep) / rep_sa if rep_sa >= MIN_REPLACEMENT_SA else None
+    goals_game = 2 * 60 * sum(num(r["Goals Against"]) for r in rows) / sum(num(r["TOI"]) for r in rows)   # both teams
+    goals_win = 2 * goals_game / PYTHAGOREAN
     gear = load_gear()
     goalies, more, club = [], [], {}
     for r in rows:
         sa = num(r["Shots Against"]) or 0
         ga, xga = num(r["Goals Against"]), num(r["xG Against"])
+        gsar = xga - ga - rep_gsax * sa if rep_gsax is not None else None
         b = nhl.get(norm(r["Player"]), {})
         s = b.get("seasons", {}).get(sk, {})
         club[r["Player"]] = b.get("team") or r["Team"]      # the NHL's code (TBL, not T.B) and the latest club after a trade
         g = {"n": r["Player"], "id": b.get("id"), "t": club[r["Player"]], "c": b.get("catches"), "gp": int(r["GP"]), "sa": int(sa), "ga": int(ga),
              "w": s.get("w"), "l": s.get("l"), "otl": s.get("otl"),
-             "gsax": round(xga - ga, 2), "gsaa": num(r["GSAA"]), "gsar": round(sa * (1 - rep_sv) - ga, 2),
+             "gsax": round(xga - ga, 2), "gsaa": num(r["GSAA"]), "gsar": round(gsar, 2) if gsar is not None else None,
+             "war": round(gsar / goals_win, 2) if gsar is not None else None,
              "hd": num(r["HDSV%"]), "md": num(r["MDSV%"]), "hdn": int(num(r["HD Shots Against"]) or 0), "mdn": int(num(r["MD Shots Against"]) or 0),
              "ld": num(r["LDSV%"]), "ldn": int(num(r["LD Shots Against"]) or 0)}
         toi = num(r["TOI"])                                # minutes
@@ -146,7 +155,7 @@ def main():
         if r["Player"] in gear:
             g["gear"] = gear[r["Player"]]
         (goalies if sa >= MIN_SA else more).append(g)
-    for k in ("gsax", "gsaa", "gsar", "hd", "md"):
+    for k in ("gsax", "gsaa", "gsar", "war", "hd", "md"):
         pct_ranks(goalies, k)
     goalies.sort(key=lambda g: -g["gsax"])
     more.sort(key=lambda g: -g["sa"])
@@ -155,13 +164,14 @@ def main():
     snap = {(h["name"], h["date"]): round(num(h["xga"]) - num(h["ga"]), 1) for h in hist}
     for g in goalies + more:
         g["h"] = [snap.get((g["n"], d)) for d in days]
-    out = {"asOf": day, "days": days, "season": season, "lg": round(league_sv, 4), "rep": round(rep_sv, 4), "minSA": MIN_SA,
+    out = {"asOf": day, "days": days, "season": season, "lg": round(league_sv, 4), "repx": round(rep_gsax, 5) if rep_gsax is not None else None,
+           "gpg": round(goals_game, 2), "gpw": round(goals_win, 2), "minSA": MIN_SA,
            "goalies": goalies, "more": more, "movers": movers(hist, day, [g["n"] for g in goalies], club)}
     with open(os.path.join(ROOT, "oracle-hud-data.js"), "w", encoding="utf-8") as f:
         f.write("/* Goalie Oracle HUD data, built by build_oracle_hud.py from data/nst (Data courtesy of Natural Stat Trick),\n"
-                "   goalies-data.js and data/oracle/. GSAR is our own construction. */\n")
+                "   goalies-data.js and data/oracle/. GSAR and WAR are our own construction. */\n")
         f.write("window.ORACLE_HUD = " + json.dumps(out, separators=(",", ":")) + ";\n")
-    print(f"Oracle HUD: {len(goalies)} goalies with {MIN_SA}+ shots and {len(more)} more, replacement save % {rep_sv:.3f}, movers since "
+    print(f"Oracle HUD: {len(goalies)} goalies with {MIN_SA}+ shots and {len(more)} more, {goals_win:.2f} goals per win, movers since "
           f"{out['movers']['since'] if out['movers'] else 'none yet'}")
 
 

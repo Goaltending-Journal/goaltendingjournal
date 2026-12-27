@@ -1,0 +1,87 @@
+/* Advanced Goalie Stats 101 (#nstSec on goalies.html): the toolkit look without frames. Light numerals in the margin and hairlines between lessons, as in launcher.css. */
+.s1{--hair:color-mix(in srgb,var(--fog) 35%,transparent)}
+.s1-h{padding-bottom:22px}
+.s1-h h2{margin:0;font:600 clamp(30px,4vw,44px)/1.05 var(--display);letter-spacing:-.015em;color:var(--chalk)}
+.s1-h p{margin:12px 0 0;max-width:62ch;font:17px/1.55 var(--f-body);color:var(--fog)}
+/* the goalie being followed, and the lesson numbers: stays in view while you read */
+.s1-follow{position:sticky;top:var(--s1-top,56px);z-index:5;display:flex;align-items:center;gap:14px;padding:12px 0;background:var(--ice);border-block:1px solid var(--hair)}
+.s1-follow label{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--fog)}
+.s1-follow select{min-width:0;max-width:260px;border:0;border-bottom:2px solid var(--gold);border-radius:0;background:var(--ice);color:var(--chalk);font:600 17px/1.2 var(--display);padding:5px 2px;cursor:pointer}
+.s1-follow button{border:0;background:none;padding:6px 0;color:var(--crease);font:600 13.5px/1 var(--f-body);cursor:pointer}
+.s1-follow button:hover{color:var(--chalk)}
+.s1-follow nav{margin-left:auto}
+.s1-follow ol{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+.s1-follow a{display:block;padding:6px 9px;border-bottom:2px solid transparent;color:var(--mute);font:500 14px/1 var(--f-data);text-decoration:none}
+.s1-follow a:hover{color:var(--chalk)}
+.s1-follow a[aria-current]{color:var(--chalk);border-color:var(--gold)}
+.s1 :is(select,button,a,input):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* a lesson */
+.s1-l{display:grid;grid-template-columns:76px minmax(0,1fr);padding:44px 0 40px;scroll-margin-top:112px}
+.s1-l+.s1-l,.s1-end{border-top:1px solid var(--hair)}
+.s1 :is(#workBox,#scatterSec,#lbSec,#gaxSec,#nstTbl){scroll-margin-top:130px}
+.s1-n{font:300 48px/1 "GRP Light",var(--display);letter-spacing:-.02em;color:var(--crease)}
+.s1-b{min-width:0;display:grid;gap:22px}
+.s1-b>*{min-width:0}
+.s1-b header h3,.s1-end h3{margin:0;font:600 34px/1.1 var(--display);letter-spacing:-.015em;color:var(--chalk)}
+.s1-b header p{margin:6px 0 0;font:15px/1.4 var(--f-body);color:var(--crease)}
+.s1-t p,p.s1-t{margin:0;max-width:66ch;font:16.5px/1.6 var(--f-body);color:var(--chalk)}
+.s1-t p+p{margin-top:10px}
+.s1 h4{margin:0 0 8px;font:600 17px/1.3 var(--display);color:var(--chalk)}
+.s1-cap{margin:0 0 10px;max-width:80ch;font:13px/1.5 var(--f-body);color:var(--fog)}
+.s1 .viz{margin:0}
+.s1 .flegend{margin:0 0 10px}
+.s1 .hidebtn{margin-top:12px}
+.s1-lab{font-weight:600;fill:var(--chalk)!important;pointer-events:none}
+/* the worked sum */
+.s1-eq{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 22px}
+.s1-eq b{display:block;font:600 34px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--chalk);width:max-content;padding-bottom:5px;border-bottom:2px solid transparent}
+.s1-eq span{display:block;margin-top:8px;font:13px/1.35 var(--f-body);color:var(--fog)}
+.s1-eq i{font:300 30px/1.1 var(--display);font-style:normal;color:var(--mute)}
+.s1-eq .s1-r b{border-color:var(--gold)}
+.s1-eq .good b{color:var(--good)}.s1-eq .bad b{color:var(--bad)}
+/* what it tells you, what it misses, for coaches */
+.s1-use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin:6px 0 0}
+.s1-use dt{margin-bottom:6px;font:600 13.5px/1.3 var(--f-body);color:var(--crease)}
+.s1-use dd{margin:0;font:15px/1.55 var(--f-body);color:var(--fog)}
+.s1 :is(.s1-use,.s1-src,.s1-t) a{color:var(--chalk);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.s1-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px}
+.s1-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:12px}
+/* danger levels: a dot against the league tick */
+.s1-dz{display:grid;gap:16px}
+.s1-dr{display:grid;grid-template-columns:140px minmax(0,1fr) 58px 92px;align-items:center;gap:20px;font:600 15px/1.3 var(--f-body);color:var(--chalk)}
+.s1-dr small{display:block;font:12.5px/1.4 var(--f-body);color:var(--fog)}
+.s1-dr b{font:500 17px/1 var(--f-data);text-align:right}.s1-dr em{font:13px/1 var(--f-body);color:var(--fog)}
+.s1-tr{position:relative;height:18px}
+.s1-tr::before{content:"";position:absolute;inset:8.5px 0 auto;height:1px;background:var(--hair)}
+.s1-tr u{position:absolute;top:0;width:2px;height:18px;margin-left:-1px;background:var(--fog)}
+.s1-tr i{position:absolute;top:3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);transition:left .5s cubic-bezier(.2,.8,.2,1)}
+.s1-tr .good{--c:var(--good)}.s1-tr .bad{--c:var(--bad)}
+/* the older charts, frames off */
+.s1 .lb-card{padding:0;border:0;background:none;border-radius:0}
+.s1 .lb-range{padding:0;border:0;background:none}
+.s1 .lb-range button{border-radius:0}
+.s1 .lb-list li{border-radius:0}
+.s1-lb>.s1-cap:last-child{margin:12px 0 0}
+.s1 .tbl-wrap{border:0;border-radius:0;background:none;margin:0}
+.s1 .tbl-wrap :is(thead th,.nst-tbl td:first-child){background:var(--ice)}
+.s1 .nst-tbl :is(th,td):first-child{background:var(--ice)}
+.s1 #impTbl+*,.s1 .imp-tbl+.s1-cap,.s1 .nst-tbl+.s1-cap{margin:12px 0 0}
+.s1 .imp-tbl{max-height:470px}
+/* after the lessons */
+.s1-end{display:grid;gap:18px;padding:40px 0;scroll-margin-top:112px}
+.s1-end>*{min-width:0}
+.s1-bar input[type=search]{width:220px;max-width:100%;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:none;color:var(--chalk);font:15px/1.2 var(--f-body);padding:7px 2px}
+.s1-src{margin:0}
+.s1-src div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.s1-src dt{font:600 17px/1.4 var(--display)}.s1-src dd{margin:0;font:15px/1.55 var(--f-body);color:var(--fog)}
+.s1-go{margin:0}.s1-go a{padding-bottom:4px;border-bottom:2px solid var(--gold);color:var(--chalk);font:600 17px/1.5 var(--display);text-decoration:none}
+@media (max-width:1100px){.s1-two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){
+  .s1-l{grid-template-columns:minmax(0,1fr);gap:8px;padding:32px 0}.s1-n{font-size:34px}.s1-b header h3,.s1-end h3{font-size:28px}
+  .s1-follow{flex-wrap:wrap;gap:4px 12px;padding:8px 0}.s1-follow nav{flex:1 1 100%;margin:0}.s1-follow ol{justify-content:space-between}.s1-follow select{flex:1}
+  .s1-l,.s1-end{scroll-margin-top:150px}
+  .s1-eq{flex-wrap:nowrap;gap:10px}.s1-eq b{font-size:23px}.s1-eq i{font-size:20px}.s1-eq>div{min-width:0;max-width:104px}.s1-eq span{font-size:12px}
+  .s1-use{grid-template-columns:minmax(0,1fr)}.s1-src div{grid-template-columns:minmax(0,1fr)}
+  .s1-dr{grid-template-columns:minmax(0,1fr) 56px 90px;gap:6px 12px}.s1-dr .s1-tr{grid-column:1/-1;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){.s1-tr i{transition:none}}
