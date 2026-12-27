@@ -369,7 +369,6 @@ function nstTable(){
   const val=(r,k)=>{ const c=COLS.find(c=>c.k===k); return c&&c.own ? HUD_WAR.get(r.nhl) : c&&c.rec ? NHL_REC(r)?.[k] : r[k]; };
   const list=nstRows().filter(r=>!t||r.name.toLowerCase().includes(t)||r.team.toLowerCase().includes(t))
     .sort((a,b)=>{ const A=val(a,c.k),B=val(b,c.k); if(A==null) return 1; if(B==null) return -1; return (typeof A==="string"?A.localeCompare(B):A-B)*nst.sort.dir; });
-  $("#nstRecNote").hidden = !rec;
   $("#nstTbl thead tr").innerHTML = COLS.map(c=>`<th data-k="${c.k}" class="${c.l?"l":""}" ${c.k===nst.sort.k?`aria-sort="${nst.sort.dir<0?"descending":"ascending"}"`:""}>${c.t}</th>`).join("");
   $("#nstTbl tbody").innerHTML = list.length ? list.map(r=>`<tr${r.nhl!=null?` data-id="${r.nhl}"`:""}>`+COLS.map(c=>{
     const v=val(r,c.k);
@@ -378,14 +377,12 @@ function nstTable(){
     const txt = v==null ? "–" : c.f ? c.f(v) : v;
     return `<td class="num ${c.c&&v!=null?(v>0?"good":v<0?"bad":""):""}">${txt}</td>`;
   }).join("")+`</tr>`).join("") : `<tr><td class="empty" colspan="${COLS.length}">No goalies match.</td></tr>`;
-  $("#nstCount").textContent = `${list.length} goalies. Click a column to sort, or a row to follow that goalie.`;
 }
 function renderNst(){
   if(nst.failed){   // the lessons have their own data, so they stay
     const wrap=$("#nstSec .nst-tbl"); wrap.className="empty nst-tbl"; wrap.textContent="The Natural Stat Trick table could not be loaded. It appears once the morning stats run has saved it."; return; }
   if(!nst.data.all) return;
-  const S=nst.summary;
-  $("#nstNote").innerHTML = `${esc(S?.season||"")} regular season, through ${esc((S?.fetched_at||"").slice(0,10))} · Data courtesy of <a href="https://www.naturalstattrick.com" rel="noopener">Natural Stat Trick</a>`;
+  $("#nstNote").innerHTML = `Data courtesy of <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a>`;
   $("#nstStr").innerHTML = $("#dzStr").innerHTML = segBtns(NST_STR, nst.str);
   const opts=[...nstRows()].sort((a,b)=>last(a.name).localeCompare(last(b.name)));
   $("#dzGoalie").innerHTML = `<option value="">All goalies (league)</option>` + opts.map(r=>`<option value="${esc(r.key)}" ${r.key===nst.id?"selected":""}>${esc(r.name)} · ${esc(r.team)} (${r.sa} shots)</option>`).join("");

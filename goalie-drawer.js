@@ -42,7 +42,7 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
     const h = HUD(); if (!h) return "";
     const all = h.goalies.map((g) => { const s = byId.get(g.id)?.seasons[NOW]; return { id: g.id, n: g.n, sv: s && s.sa ? s.sv / s.sa : null, gsax: g.gsax, hd: g.hd, md: g.md }; });
     if (!all.some((g) => g.id === id)) return "";
-    const rows = [["sv", "Save\u00a0%", fmtSv], ["gsax", "Goals saved above expected", (v) => plus(v)], ["hd", "High-danger save\u00a0%", fmtSv], ["md", "Medium-danger save\u00a0%", fmtSv]].map(([k, name, f]) => {
+    const rows = [["sv", "Save\u00a0%", fmtSv], ["gsax", "Goals Saved Above Expected", (v) => plus(v)], ["hd", "High-Danger Save\u00a0%", fmtSv], ["md", "Medium-Danger Save\u00a0%", fmtSv]].map(([k, name, f]) => {
       const l = all.filter((g) => g[k] != null).sort((a, b) => b[k] - a[k]), i = l.findIndex((g) => g.id === id); if (i < 0) return "";
       const r = 1 + l.filter((g) => g[k] > l[i][k]).length, lo = l[l.length - 1][k], hi = l[0][k], W = 300, x = (v) => 9 + (hi - v) / (hi - lo || 1) * (W - 18), put = [[x(l[i][k]), 0, 10.5]];
       const beads = l.map((g, j) => { if (g.id === id) return ""; const cx = x(g[k]), y = [0, -5.4, 5.4, -10.8, 10.8].find((dy) => put.every(([a, b, q]) => Math.hypot(a - cx, b - dy) >= q)) ?? 0; put.push([cx, y, 5.2]);
@@ -60,23 +60,23 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
     return sec("Game log", `<svg class="gf-c" viewBox="0 0 ${W} ${H}" role="img" aria-label="Save percentage in each of ${d.length} games, against the league's ${fmtSv(L.sv)}">
       ${[1, .9, .8].map((v) => `<text x="0" y="${(Y(v) + 3).toFixed(1)}">${v === 1 ? "1.000" : fmtSv(v)}</text>`).join("")}<line class="lg" x1="${l}" x2="${W - r}" y1="${Y(L.sv).toFixed(1)}" y2="${Y(L.sv).toFixed(1)}"/>${pts}${months(X, H - 4)}</svg>`, last5);
   }
-  // The race: goals saved above average, added up game by game, with every other goalie faint behind
+  // The race: goals Saved Above Average, added up game by game, with every other goalie faint behind
   function race(gi) {
     const L = league(), me = L.race[gi], v = L.race.flatMap((p) => p.map((q) => q[1])), lo = Math.min(...v), hi = Math.max(...v), W = 520, H = 170, l = 34, r = 40, X = (x) => l + x / L.span * (W - l - r), Y = (y) => 8 + (hi - y) / (hi - lo || 1) * (H - 34);
     const line = (p) => p.map(([x, y], i) => `${i ? "L" : "M"}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join(""), end = me[me.length - 1];
-    return sec("Goals saved above average", `<svg class="gf-c" viewBox="0 0 ${W} ${H}" role="img" aria-label="Goals saved above average through the season: ${plus(end[1])} now"><line class="lg" x1="${l}" x2="${W - r}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}"/>
+    return sec("Goals Saved Above Average", `<svg class="gf-c" viewBox="0 0 ${W} ${H}" role="img" aria-label="Goals Saved Above Average through the season: ${plus(end[1])} now"><line class="lg" x1="${l}" x2="${W - r}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}"/>
       ${nice(lo, hi, 4).map((t) => `<text x="0" y="${(Y(t) + 3).toFixed(1)}">${t > 0 ? "+" : ""}${String(t).replace("-", "−")}</text>`).join("")}<path class="all" d="${L.race.filter((p, i) => i !== gi && p.length > 1).map(line).join("")}"/><path class="mine" pathLength="1" d="${line(me)}"/><circle class="end" cx="${X(end[0]).toFixed(1)}" cy="${Y(end[1]).toFixed(1)}" r="5"/><text class="now" x="${(X(end[0]) + 9).toFixed(1)}" y="${(Y(end[1]) + 4).toFixed(1)}">${plus(end[1])}</text>${months(X, H - 4)}</svg>`, "against every goalie");
   }
   function rest(gi) {
     const L = league(), d = GMAP.daily[gi], b = [["Back to back", 0, 0], ["1 day", 0, 0], ["2 days", 0, 0], ["3 or more", 0, 0]];
     d.forEach(([i, n, g], j) => { if (!j) return; const k = Math.min(3, Math.max(0, L.D(i) - L.D(d[j - 1][0]) - 1)); b[k][1] += n; b[k][2] += g; });
     return sec("Rest between games", `<div class="gf-rest">${b.map(([t, n, g]) => { const sv = n ? 1 - g / n : null, thin = n < 60;
-      return `<div class="${thin || sv == null ? "thin" : sv >= L.sv ? "up" : "dn"}"><b>${fmtSv(sv)}</b><span>${t}</span><small>${n} shot${n === 1 ? "" : "s"}</small></div>`; }).join("")}</div>`, "save %");
+      return `<div class="${thin || sv == null ? "thin" : sv >= L.sv ? "up" : "dn"}"><b>${fmtSv(sv)}</b><span>${t}</span><small>${n} shot${n === 1 ? "" : "s"}</small></div>`; }).join("")}</div>`, "Save %");
   }
   function moments(id) {
     const I = IMP(), g = I && I.goalies.find((x) => x[0] === id); if (!g) return "";
     const v = g[7].map(([n, ga, xg]) => [n, xg - ga]), m = Math.max(6, ...I.goalies.flatMap((x) => x[7].map((c) => Math.abs(c[2] - c[1]))));
-    return sec("When it matters", `<ul class="gf-div">${v.map(([n, x], i) => `<li><span>${esc(I.situations[i][1])}<small>${n} shots</small></span><div><i class="${x >= 0 ? "up" : "dn"}" style="--w:${(Math.min(1, Math.abs(x) / m) * 50).toFixed(1)}%"></i></div><b>${plus(x)}</b></li>`).join("")}</ul>`, "goals saved above expected");
+    return sec("When it matters", `<ul class="gf-div">${v.map(([n, x], i) => `<li><span>${esc(I.situations[i][1])}<small>${n} shots</small></span><div><i class="${x >= 0 ? "up" : "dn"}" style="--w:${(Math.min(1, Math.abs(x) / m) * 50).toFixed(1)}%"></i></div><b>${plus(x)}</b></li>`).join("")}</ul>`, "goals Saved Above Expected");
   }
 
   /* ---- Shots ---- */
@@ -92,8 +92,8 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
     const by = {}; mine.forEach((s) => { if (s[3] && s[6] != null) by[s[6]] = (by[s[6]] || 0) + 1; });
     const top = Object.entries(by).sort((a, b) => b[1] - a[1]).filter((x) => x[1] > 1).slice(0, 4);
     return sec("Scoring map", `<div class="gf-seg" role="group" aria-label="Map">${GM_VIEWS.map(([k, t]) => `<button type="button" data-view="${k}" aria-pressed="${k === view}">${t}</button>`).join("")}</div><div class="rink gf-map">${map}</div><p>${key}.</p>`)
-      + sec("By shot type", `<ul class="gf-dots">${table(5, (i) => SHOT_NAMES[GMAP.shotTypes[i]] || GMAP.shotTypes[i] || "Other", L.type, (i) => SHOT_TOK[GMAP.shotTypes[i]] || "--fog")}</ul>`, "save %, line = league")
-      + sec("By strength", `<ul class="gf-dots">${table(4, (i) => ["5v5", "Opponent's power play", "Opponent short-handed", "4v4 and 3v3"][i], L.str)}</ul>`, "save %, line = league")
+      + sec("By shot type", `<ul class="gf-dots">${table(5, (i) => SHOT_NAMES[GMAP.shotTypes[i]] || GMAP.shotTypes[i] || "Other", L.type, (i) => SHOT_TOK[GMAP.shotTypes[i]] || "--fog")}</ul>`, "Save %, line = league")
+      + sec("By strength", `<ul class="gf-dots">${table(4, (i) => ["5v5", "Opponent's power play", "Opponent short-handed", "4v4 and 3v3"][i], L.str)}</ul>`, "Save %, line = league")
       + (top.length ? sec("Scored on most by", `<ul class="gf-top">${top.map(([i, n]) => `<li><b>${esc(GMAP.shooters[i])}</b><span>${"<i></i>".repeat(n)}<em>${n}</em></span></li>`).join("")}</ul>`) : "");
   }
 

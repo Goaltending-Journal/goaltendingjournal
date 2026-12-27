@@ -22,7 +22,7 @@
   const N = G.length, KN = D.goalies.length, K1 = Math.max(1, KN - 1);
 
   // skill: more is better. The last three are context: what a goalie faced, not how well they played
-  const L = { gsaa: ["GSAA", sg, "Goals saved above average"], gsax: ["GSAx", sg, "Goals saved above expected"], hd: ["HD", sv, "High-danger save %"], md: ["MD", sv, "Medium-danger save %"], ld: ["LD", sv, "Low-danger save %"],
+  const L = { gsaa: ["GSAA", sg, "Goals Saved Above Average"], gsax: ["GSAx", sg, "Goals Saved Above Expected"], hd: ["HD", sv, "High-Danger Save %"], md: ["MD", sv, "Medium-Danger Save %"], ld: ["LD", sv, "Low-Danger Save %"],
     sa60: ["Workload", one, "Shots faced per 60", 1], xps: ["Shot quality", (v) => one(v) + (v == null ? "" : "%"), "Goal chance per shot faced", 1], reb: ["Rebounds", one, "Rebound attempts against per 60", 1] };
   const rank = {}, sorted = {};
   for (const k of [...Object.keys(L), "gsar", "war"]) { const R = G.filter((g) => g.rk && g[k] != null); sorted[k] = R.map((g) => g[k]).sort((a, b) => a - b); rank[k] = G.map((g) => !g.rk ? 999 : g[k] == null ? KN : 1 + R.filter((o) => o[k] > g[k]).length); }
@@ -163,7 +163,7 @@
     function trend(h) { const w = 300, t = 84, v = h.map((d) => d[1]), lo = Math.min(0, ...v), hi = Math.max(1, ...v), x = (i) => 4 + i * (w - 12) / (h.length - 1), y = (n) => 8 + (hi - n) / (hi - lo) * (t - 16), p = v.map((n, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(n).toFixed(1)}`).join(""), z = v.length - 1;
       return `<svg viewBox="0 0 ${w} ${t}" role="img" aria-label="GSAx from ${sg(v[0])} to ${sg(v[z])}"><path class="z" d="M4 ${y(0)}H${w - 4}"/><path class="ar" d="${p}L${x(z)} ${y(0)}L4 ${y(0)}Z"/><path class="ln" d="${p}"/><circle cx="${x(z)}" cy="${y(v[z])}" r="4"/></svg><p><span>${h[0][0].slice(5).replace("-", "/")}</span><span>${h[z][0].slice(5).replace("-", "/")}</span></p>`; }
     const SIT = ["Penalty kill", "Close, late", "Close, early", "Two-goal game", "Blowout"], IMX = Math.max(1, ...G.flatMap((g) => (g.imp || []).map(Math.abs)));   // same order as impact-data.js
-    const press = (g) => g.imp ? "<p>Goals saved above expected by game situation</p>" + g.imp.map((v, i) => `<div class="go-pr"><span>${SIT[i]}</span><i><u style="${v < 0 ? "right" : "left"}:50%;width:${(50 * Math.abs(v) / IMX).toFixed(1)}%;background:${v < 0 ? TONE[0] : TONE[3]}"></u></i><b>${sg(v)}</b></div>`).join("") : "<p>Not enough shots yet</p>";
+    const press = (g) => g.imp ? "<p>Goals Saved Above Expected, by game situation</p>" + g.imp.map((v, i) => `<div class="go-pr"><span>${SIT[i]}</span><i><u style="${v < 0 ? "right" : "left"}:50%;width:${(50 * Math.abs(v) / IMX).toFixed(1)}%;background:${v < 0 ? TONE[0] : TONE[3]}"></u></i><b>${sg(v)}</b></div>`).join("") : "<p>Not enough shots yet</p>";
     function peers(i) { if (!G[i].rk) return ""; const o = order("gsaa").slice(0, KN), a = Math.max(0, Math.min(KN - 5, o.indexOf(i) - 2));   // the two right above and the two right below
       return `<h4>Value ladder, GSAA</h4><div class="go-lad">${o.slice(a, a + 5).map((k) => `<button type="button" data-i="${k}" style="--c:${tone(k, "gsaa")}"${k === i ? ' aria-current="true"' : ""}><i>${rank.gsaa[k]}</i><span>${esc(G[k].n)}</span><b>${sg(G[k].gsaa)}</b></button>`).join("")}</div>`; }
     const fold = (t, h) => `<div class="go-fold"><button type="button" class="go-fd" aria-expanded="false">${t}</button><div class="go-pop"><div>${h}</div></div></div>`;
@@ -181,8 +181,8 @@
         face.style.setProperty("--c", tone(i, "gsaa"));
         face.innerHTML = `<b>${esc(g.n.split(" ").map((w) => w[0]).join("").slice(0, 2))}</b>` + (g.id ? `<img src="https://assets.nhle.com/mugs/nhl/${esc(D.season)}/${esc(g.t)}/${g.id}.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : "");
         dash.innerHTML = `<button type="button" class="go-x" aria-label="Back to the whole league">×</button><h3>${esc(g.n)}</h3><p class="go-who">${esc(g.t)} · ${g.gp} GP${g.rec ? " · " + g.rec : ""}${g.c ? " · catches " + esc(g.c) : ""}</p>
-          <div class="go-big" style="--c:${tone(i, "gsaa")}"><b>${sg(g.gsaa)}</b><span>goals saved above average<em>${g.rk ? ord(rank.gsaa[i]) + " of " + KN : `Not ranked yet: ${g.sa} shot${g.sa === 1 ? "" : "s"}`}</em></span></div>
-          <div class="go-two"><div><b>${sg(g.gsax)}</b><span>above expected${g.rk ? " · " + ord(rank.gsax[i]) : ""}</span></div><div><b>${sg(g.gsar)}</b><span>above replacement${g.rk ? " · " + ord(rank.gsar[i]) : ""}</span></div><div><b>${sg(g.war)}</b><span>WAR${g.rk ? " · " + ord(rank.war[i]) : ""}</span></div></div>
+          <div class="go-big" style="--c:${tone(i, "gsaa")}"><b>${sg(g.gsaa)}</b><span>Goals Saved Above Average<em>${g.rk ? ord(rank.gsaa[i]) + " of " + KN : `Not ranked yet: ${g.sa} shot${g.sa === 1 ? "" : "s"}`}</em></span></div>
+          <div class="go-two"><div><b>${sg(g.gsax)}</b><span>Above Expected${g.rk ? " · " + ord(rank.gsax[i]) : ""}</span></div><div><b>${sg(g.gsar)}</b><span>Above Replacement${g.rk ? " · " + ord(rank.gsar[i]) : ""}</span></div><div><b>${sg(g.war)}</b><span>WAR${g.rk ? " · " + ord(rank.war[i]) : ""}</span></div></div>
           <h4>Against the league</h4>${["hd", "md", "ld"].map((k) => strip(i, k)).join("")}<h4>What they face</h4>${["sa60", "xps", "reb"].map((k) => strip(i, k)).join("")}${peers(i)}`;
         foot.innerHTML = fold("GSAx trend", `<div class="go-tr">${g.hist.length > 1 ? trend(g.hist) : "<p>Too few days yet</p>"}</div>`) + fold("Under pressure", press(g));
       }
