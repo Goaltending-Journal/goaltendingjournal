@@ -12,6 +12,7 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 | `toolkits.html` | Briefs: Introduction, Research 101, Key Topics & Gaps, Active Research, Monthly Briefs, Study Reviews (with every brief listed) and the Knowledge Base (GitHub source map, open-access journals, GRP reports; `resources.css`, `sources-view.js`). Base styles in `learn.css`. |
 | `gaze-behaviors.html` | The first Study Breakdown, "Foundational Study: Origins of the Quiet Eye in Goaltending" (Panchuk & Vickers 2006). |
 | `glove-positioning.html` | Forwards old links to Study Breakdowns in Toolkits. |
+| `join.html` | Free sign-up form. `join-submit.js` sends it to the private sign-up Google Sheet through an Apps Script web app. |
 | `workshops.html` | GRP Workshops: the monthly virtual design sprint. `reviews.html` forwards here. |
 | `conference.html` | The Virtual Conference. |
 | `goalies.html` | NHL Goalie DataViz: leaders, heat map, visualizers, Impact GSAx, NHL Depth Charts and Brad's Goalie Panes (`panes/`). |
