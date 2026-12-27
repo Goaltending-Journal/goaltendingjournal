@@ -11,6 +11,9 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.49.10 · 27 December 2026
+- **Join the GRP:** free sign-up is open. Leave your first name and email, and tick the box if you want the Monthly Brief by email. Members get the meeting link for the monthly Workshops.
+
 ## v0.49.9 · 25 December 2026
 - **Homepage:** clearer text for the Research and Learning sections. "Coaches as Designers." is now "From the Lab to the Ice.", and both buttons say "Enter the Site".
 - **Team Dossiers:** the Scoring Heat Map now names its dots. A legend shows each shot type with its color and goal count, and clicking one shows only those goals. The same bolder shot colors are on the main Scoring Heat Map and in the goalie sidebar.
