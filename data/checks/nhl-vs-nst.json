@@ -1,37 +1,37 @@
 {
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "season": "2026-27",
- "nhlAsOf": "2026-12-26",
- "nstAsOf": "2026-12-26",
- "goalies": 84,
- "matched": 51,
+ "nhlAsOf": "2026-12-27",
+ "nstAsOf": "2026-12-27",
+ "goalies": 85,
+ "matched": 52,
  "minor": [
   {
    "name": "Alex Nedeljkovic",
    "team": "SJS",
    "nhl": {
-    "gp": 16,
-    "sa": 464,
-    "ga": 53
+    "gp": 17,
+    "sa": 491,
+    "ga": 56
    },
    "nst": {
-    "gp": 17,
-    "sa": 462,
-    "ga": 53
+    "gp": 18,
+    "sa": 489,
+    "ga": 56
    }
   },
   {
    "name": "Andrei Vasilevskiy",
    "team": "TBL",
    "nhl": {
-    "gp": 26,
-    "sa": 613,
-    "ga": 61
+    "gp": 27,
+    "sa": 655,
+    "ga": 65
    },
    "nst": {
-    "gp": 26,
-    "sa": 614,
-    "ga": 61
+    "gp": 27,
+    "sa": 656,
+    "ga": 65
    }
   },
   {
@@ -52,14 +52,14 @@
    "name": "Arturs Silovs",
    "team": "PIT",
    "nhl": {
-    "gp": 21,
-    "sa": 551,
-    "ga": 66
+    "gp": 22,
+    "sa": 581,
+    "ga": 74
    },
    "nst": {
-    "gp": 21,
-    "sa": 552,
-    "ga": 66
+    "gp": 22,
+    "sa": 582,
+    "ga": 74
    }
   },
   {
@@ -206,14 +206,14 @@
    "name": "Jet Greaves",
    "team": "CBJ",
    "nhl": {
-    "gp": 19,
-    "sa": 503,
-    "ga": 57
+    "gp": 20,
+    "sa": 535,
+    "ga": 62
    },
    "nst": {
-    "gp": 19,
-    "sa": 501,
-    "ga": 57
+    "gp": 20,
+    "sa": 533,
+    "ga": 62
    }
   },
   {
@@ -290,14 +290,14 @@
    "name": "Juuse Saros",
    "team": "NSH",
    "nhl": {
-    "gp": 28,
-    "sa": 797,
-    "ga": 72
+    "gp": 29,
+    "sa": 815,
+    "ga": 73
    },
    "nst": {
-    "gp": 28,
-    "sa": 798,
-    "ga": 72
+    "gp": 29,
+    "sa": 816,
+    "ga": 73
    }
   },
   {
@@ -318,28 +318,28 @@
    "name": "Logan Thompson",
    "team": "WSH",
    "nhl": {
-    "gp": 27,
-    "sa": 655,
-    "ga": 70
+    "gp": 28,
+    "sa": 683,
+    "ga": 74
    },
    "nst": {
-    "gp": 27,
-    "sa": 656,
-    "ga": 70
+    "gp": 28,
+    "sa": 684,
+    "ga": 74
    }
   },
   {
    "name": "Michael DiPietro",
    "team": "BOS",
    "nhl": {
-    "gp": 12,
-    "sa": 325,
-    "ga": 26
+    "gp": 13,
+    "sa": 351,
+    "ga": 28
    },
    "nst": {
-    "gp": 12,
-    "sa": 324,
-    "ga": 26
+    "gp": 13,
+    "sa": 350,
+    "ga": 28
    }
   },
   {
@@ -360,14 +360,14 @@
    "name": "Pyotr Kochetkov",
    "team": "CAR",
    "nhl": {
-    "gp": 21,
-    "sa": 437,
-    "ga": 38
+    "gp": 22,
+    "sa": 454,
+    "ga": 40
    },
    "nst": {
-    "gp": 22,
-    "sa": 437,
-    "ga": 38
+    "gp": 23,
+    "sa": 454,
+    "ga": 40
    }
   },
   {
@@ -430,14 +430,14 @@
    "name": "Stuart Skinner",
    "team": "WPG",
    "nhl": {
-    "gp": 26,
-    "sa": 712,
-    "ga": 75
+    "gp": 27,
+    "sa": 744,
+    "ga": 77
    },
    "nst": {
-    "gp": 26,
-    "sa": 711,
-    "ga": 75
+    "gp": 27,
+    "sa": 743,
+    "ga": 77
    }
   },
   {
@@ -460,14 +460,14 @@
    "name": "Jesper Wallstedt",
    "team": "MIN",
    "nhl": {
-    "gp": 32,
-    "sa": 793,
-    "ga": 76
+    "gp": 33,
+    "sa": 822,
+    "ga": 79
    },
    "nst": {
-    "gp": 32,
-    "sa": 790,
-    "ga": 76
+    "gp": 33,
+    "sa": 819,
+    "ga": 79
    }
   }
  ]
