@@ -44,7 +44,7 @@
 #s1-primer{position:relative;isolation:isolate;padding-top:0}
 #s1-primer .s1-b header{padding-top:clamp(90px,11vw,170px)}
 #s1-primer .s1-t{max-width:370px;margin-bottom:clamp(56px,7vw,110px)}
-.s1-ph{position:absolute;z-index:-1;top:0;right:0;width:66%;height:calc(100% - 100px);object-fit:cover;object-position:50% 30%;filter:brightness(.82);
+.s1-ph{position:absolute;z-index:-1;top:0;right:0;width:66%;height:calc(100% - 100px);object-fit:cover;object-position:50% 50%;
   -webkit-mask:linear-gradient(90deg,transparent 4%,#000 48%),linear-gradient(#000 82%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 4%,#000 48%),linear-gradient(#000 82%,transparent);mask-composite:intersect}
 .s1-path{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 18px;margin:0;padding:0}
 .s1-path a{display:block;height:100%;padding:12px 0 0;border-top:2px solid var(--hair);color:var(--chalk);text-decoration:none;transition:border-color .2s}
@@ -89,7 +89,7 @@
 .s1-src dt{font:600 17px/1.4 var(--display)}.s1-src dd{margin:0;font:15px/1.55 var(--f-body);color:var(--fog)}
 .s1-go{margin:0}.s1-go a{padding-bottom:4px;border-bottom:2px solid var(--gold);color:var(--chalk);font:600 17px/1.5 var(--display);text-decoration:none}
 @media (max-width:1180px){.s1-two{grid-template-columns:minmax(0,1fr)}.s1-path{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 18px}
-  .s1-ph{position:static;grid-column:1/-1;width:100%;height:auto;aspect-ratio:2/1;object-position:50% 12%;margin-bottom:20px;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+  .s1-ph{position:static;grid-column:1/-1;width:100%;height:auto;aspect-ratio:2/1;object-position:50% 48%;margin-bottom:20px;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
   #s1-primer .s1-b header{padding-top:0}#s1-primer .s1-t{max-width:none;margin-bottom:0}}
 @media (max-width:720px){
   .s1-ph{aspect-ratio:4/3}#s1-primer .s1-n{display:none}
