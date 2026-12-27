@@ -1,17 +1,17 @@
-/* Advanced Goalie Stats 101 (#nstSec on goalies.html): the toolkit look without frames. Light numerals in the margin and hairlines between lessons, as in launcher.css. */
+/* Advanced Stats 101 (#nstSec on goalies.html): the toolkit look without frames. Light numerals in the margin and hairlines between lessons, as in launcher.css. */
 .s1{--hair:color-mix(in srgb,var(--fog) 35%,transparent)}
 .s1-h{padding-bottom:22px}
 .s1-h h2{margin:0;font:600 clamp(30px,4vw,44px)/1.05 var(--display);letter-spacing:-.015em;color:var(--chalk)}
 .s1-h p{margin:12px 0 0;max-width:62ch;font:17px/1.55 var(--f-body);color:var(--fog)}
-/* the goalie being followed, and the lesson numbers: stays in view while you read */
+/* the goalie being followed, and the lesson names: stays in view while you read */
 .s1-follow{position:sticky;top:var(--s1-top,56px);z-index:5;display:flex;align-items:center;gap:14px;padding:12px 0;background:var(--ice);border-block:1px solid var(--hair)}
 .s1-follow label{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--fog)}
 .s1-follow select{min-width:0;max-width:260px;border:0;border-bottom:2px solid var(--gold);border-radius:0;background:var(--ice);color:var(--chalk);font:600 17px/1.2 var(--display);padding:5px 2px;cursor:pointer}
 .s1-follow button{border:0;background:none;padding:6px 0;color:var(--crease);font:600 13.5px/1 var(--f-body);cursor:pointer}
 .s1-follow button:hover{color:var(--chalk)}
 .s1-follow nav{margin-left:auto}
-.s1-follow ol{list-style:none;display:flex;gap:4px;margin:0;padding:0}
-.s1-follow a{display:block;padding:6px 9px;border-bottom:2px solid transparent;color:var(--mute);font:500 14px/1 var(--f-data);text-decoration:none}
+.s1-follow ol{position:relative;list-style:none;display:flex;gap:2px;margin:0;padding:0}
+.s1-follow a{display:block;padding:6px 9px;border-bottom:2px solid transparent;color:var(--mute);font:600 13.5px/1 var(--f-body);white-space:nowrap;text-decoration:none}
 .s1-follow a:hover{color:var(--chalk)}
 .s1-follow a[aria-current]{color:var(--chalk);border-color:var(--gold)}
 .s1 :is(select,button,a,input):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -79,8 +79,8 @@
 .s1-go{margin:0}.s1-go a{padding-bottom:4px;border-bottom:2px solid var(--gold);color:var(--chalk);font:600 17px/1.5 var(--display);text-decoration:none}
 @media (max-width:1100px){.s1-two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){
-  .s1-l{grid-template-columns:minmax(0,1fr);gap:8px;padding:32px 0}.s1-n{font-size:34px}.s1-b header h3,.s1-end h3{font-size:28px}
-  .s1-follow{flex-wrap:wrap;gap:4px 12px;padding:8px 0}.s1-follow nav{flex:1 1 100%;margin:0}.s1-follow ol{justify-content:space-between}.s1-follow select{flex:1}
+  .s1-l{grid-template-columns:minmax(0,1fr);gap:8px;padding:32px 0}.s1-n:empty{display:none}.s1-n{font-size:34px}.s1-b header h3,.s1-end h3{font-size:28px}
+  .s1-follow{flex-wrap:wrap;gap:4px 12px;padding:8px 0}.s1-follow nav{flex:1 1 100%;min-width:0;margin:0}.s1-follow ol{overflow-x:auto;scrollbar-width:none}.s1-follow select{flex:1}
   .s1-l,.s1-end{scroll-margin-top:150px}
   .s1-eq{flex-wrap:nowrap;gap:10px}.s1-eq b{font-size:23px}.s1-eq i{font-size:20px}.s1-eq>div{min-width:0;max-width:104px}.s1-eq span{font-size:12px}
   .s1-use{grid-template-columns:minmax(0,1fr)}.s1-src div{grid-template-columns:minmax(0,1fr)}

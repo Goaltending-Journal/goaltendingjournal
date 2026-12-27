@@ -653,7 +653,6 @@ tbody tr:last-child td{border-bottom:0}
 .tyrow b{text-align:right;font-family:var(--f-data);font-weight:500}
 #gmGoalie,#dzGoalie{max-width:250px}
 /* Impact GSAx heatmap */
-.imp-lede{margin:14px 0 12px;color:var(--fog);font-size:14px;max-width:68ch}
 .imp-key{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:11px;color:var(--mute)}
 .imp-key i{width:90px;height:8px;border-radius:4px}
 .imp-tbl{margin-top:12px;max-height:620px;overflow:auto}
@@ -693,11 +692,6 @@ tbody tr:last-child td{border-bottom:0}
 .bdc-facts div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
 .bdc-facts dt{font:700 10.5px/1.6 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--fog)}
 .bdc-facts dd{margin:0;font-size:14.5px;line-height:1.55}
-.sub-viz{margin-top:30px}
-.sub-viz.first{margin-top:14px}
-.sub-viz h3{margin:0;font:600 20px/1.2 var(--display)}
-.sub-viz .sub-viz{margin-top:22px}
-.sub-viz h4{margin:0;font:600 16px/1.2 var(--display)}
 .bdc-go{display:flex;flex-wrap:wrap;gap:10px 22px;margin:4px 0 0;font-weight:600}
 @media (max-width:620px){.bdc-facts div{grid-template-columns:minmax(0,1fr)}}
 /* Site footer: the same line on every page */
@@ -763,12 +757,12 @@ tbody tr:last-child td{border-bottom:0}
         <div><svg viewBox="0 0 100 52" aria-hidden="true"><path class="ice" d="M2 48h96"/><path class="post" d="M15 48V4h70v44"/><circle cx="20" cy="12" r="2.3"/><circle cx="25" cy="16" r="2.3"/><circle cx="76" cy="11" r="2.3"/><circle cx="79" cy="17" r="2.3"/><circle cx="22" cy="38" r="2.3"/><circle cx="30" cy="40" r="2.3"/><circle cx="74" cy="39" r="2.3"/><circle cx="80" cy="34" r="2.3"/><circle cx="49" cy="41" r="2.3"/></svg><h4>Goalie DataViz</h4><p>The same idea, used only for goaltending: where goals go in, how workloads add up and how seasons compare.</p></div>
         <p class="dv-f"><b>This project is focused solely on Goalie DataViz.</b> It supports the NHL analytics community by offering a dedicated space to feature their goaltending related work in front of researchers and coaches. Feel free to <a href="#subSec">submit a Toolkit</a> and share your latest goalie dataviz creations with our community today!</p>
       </div></details>
-      <details><summary>Data Usage<i class="pm" aria-hidden="true"></i></summary><div class="in two"><div><p>Season totals, bios, shots and goal locations come from the NHL's public data feeds. Advanced stats, expected goals and danger levels come from <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a>. Everything updates daily.</p><h4 style="margin-top:20px">League Ranks</h4><p>Ranks in the Goalie Oracle and goalie profiles only count goalies who have faced 150+ shots this season. Anyone below that keeps their own stats, without a rank.</p></div><div><h4>Data Certainty</h4><p>Save percentage ranges are empirical Bayes estimates. Each goalie starts at the league rate and moves toward their own record as shots accrue. The spread comes from <span id="st-pg"></span> goalies with <span id="st-ps"></span>+ shots last season. Read the full methodology in <a href="about.html#ethics">Ethics and Standards</a>.</p></div></div></details>
+      <details><summary>Data Usage<i class="pm" aria-hidden="true"></i></summary><div class="in two"><div><p>Season totals, bios, shots and goal locations come from the NHL's public data feeds. Advanced stats, Expected Goals (xG) and danger levels come from <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a>. Everything updates daily.</p><h4 style="margin-top:20px">League Ranks</h4><p>Ranks in the Goalie Oracle and goalie profiles only count goalies who have faced 150+ shots this season. Anyone below that keeps their own stats, without a rank.</p><h4 style="margin-top:20px">WAR and Impact GSAx</h4><p>Both are our own calculations. WAR compares each goalie with everyone outside the league's 64 busiest goalies. Impact GSAx runs on our own shot model, so its GSAx won't match Natural Stat Trick's exactly.</p></div><div><h4>Data Certainty</h4><p>Bars in the GSAx chart show a rough 90% range, and about 1 goalie in 10 lands outside it by luck alone. Save % ranges are empirical Bayes estimates. Each goalie starts at the league rate and moves toward their own record as shots accrue. The spread comes from <span id="st-pg"></span> goalies with <span id="st-ps"></span>+ shots last season. Read the full methodology in <a href="about.html#ethics">Ethics and Standards</a>.</p></div></div></details>
     </div>
         <section class="tkg" aria-label="Explore"><h3>Explore</h3><ol>
           <li><a href="#tmSec"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9 11.5h6M9 14.5h6"/></svg><span class="tx"><b>NHL Depth Charts</b><span>Every club's goalies, contracts and goaltending staff, plus how its team defense holds up.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#orSec"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg><span class="tx"><b>Goalie Oracle</b><span>Every goalie on one globe. Pick a name to see their season at a glance.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#nstSec"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V5M17 20v-9"/></svg><span class="tx"><b>Advanced Goalie Stats 101</b><span>Seven short lessons on the numbers analysts use, worked out with a goalie you pick.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#nstSec"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V5M17 20v-9"/></svg><span class="tx"><b>Advanced Stats 101</b><span>The numbers analysts use to judge goalies today, worked out with a goalie you pick.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#gmSec"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20V6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V20"/><circle cx="9" cy="11" r="1.600"/><circle cx="15" cy="15.5" r="1.600"/></svg><span class="tx"><b>Scoring Heat Map</b><span>Where goals are scored from, for the whole league or one goalie, in 2D or 3D.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
         </ol></section>
         <section class="tkg tkg-out" aria-label="Community"><h3>Community</h3><ol>
@@ -835,68 +829,65 @@ tbody tr:last-child td{border-bottom:0}
   </div>
   </section>
 
-  <!-- Advanced Goalie Stats 101 (Goldy, 2026-12-27; was Advanced Stats): seven lessons that build on each other, all following one goalie, then a lookup table and who publishes what. No frames. goalie-stats-101.js/.css; the older charts keep their own scripts and ids, so old links (#lbSec, #gsaxSec, #impSec, #scatterSec, #nstTbl) still land here -->
+  <!-- Advanced Stats 101 (Goldy, 2026-12-27; was Advanced Stats): seven lessons that build on each other, all following one goalie, then a lookup table and who publishes what. No frames. goalie-stats-101.js/.css; the older charts keep their own scripts and ids, so old links (#lbSec, #gsaxSec, #impSec, #scatterSec, #nstTbl) still land here -->
   <section id="nstSec" class="s1" aria-labelledby="h-s1">
-    <header class="s1-h"><h2 id="h-s1">Advanced Goalie Stats 101</h2>
-      <p>The numbers hockey analysts use to judge goalies today, and why they replaced save % and GAA. Pick a goalie to follow and see how each number is worked out.</p></header>
+    <header class="s1-h"><h2 id="h-s1">Advanced Stats 101</h2>
+      <p>The numbers analysts use to judge goalies today. Pick a goalie to follow.</p></header>
     <div class="s1-follow"><label for="s1Goalie">Follow</label><select id="s1Goalie"></select><button type="button" id="s1Open">Profile</button>
       <nav aria-label="Lessons"><ol id="s1Nav"></ol></nav></div>
     <article class="s1-l" id="s1-gsaa" aria-labelledby="h-s1-gsaa">
       <span class="s1-n" aria-hidden="true">01</span>
       <div class="s1-b">
-        <header><h3 id="h-s1-gsaa">GSAA</h3><p>Goals saved above average</p></header>
-        <div class="s1-t"><p>Take the shots a goalie faced and ask how many goals a league-average goalie would have allowed on them. The difference is GSAA. Above zero is better than average.</p></div>
+        <header><h3 id="h-s1-gsaa">GSAA</h3><p>Goals Saved Above Average</p></header>
+        <div class="s1-t"><p>How many goals would an average goalie have allowed on the same number of shots? The difference is GSAA.</p></div>
         <div class="s1-sum" data-sum="2" aria-live="polite"></div>
         <div class="viz s1-lb" id="lbSec">
           <div class="s1-bar"><div class="seg" role="group" aria-label="Leaderboard measure" id="lbMetric"></div><div class="lb-range" role="group" aria-label="Date range"><button type="button" id="lbPrev" aria-label="Shorter range">‹</button><b id="lbRange" aria-live="polite"></b><button type="button" id="lbNext" aria-label="Longer range">›</button></div></div>
-          <h4 id="lbTitle"></h4><p class="s1-cap" id="lbSub"></p>
           <div class="lb-card"><div class="lb-plot" id="lbPlot"></div><ol class="lb-list" id="lbList"></ol></div>
-          <p class="s1-cap" id="lbFoot"></p>
         </div>
-        <dl class="s1-use"><div><dt>What it tells you</dt><dd>How far a goalie is from average, in goals.</dd></div><div><dt>What it misses</dt><dd>Shot quality. A tap-in and a long wrist shot still count the same. It also grows with playing time, so starters can pull away in both directions.</dd></div><div><dt>For coaches</dt><dd>Goals are easier to talk about than decimals: “you saved us five goals.”</dd></div></dl>
+        <dl class="s1-use"><div><dt>What it tells you</dt><dd>How far a goalie is from average, in goals.</dd></div><div><dt>What it misses</dt><dd>Shot quality. A tap-in and a long wrist shot count the same.</dd></div><div><dt>For coaches</dt><dd>Easier to talk about than decimals: “you saved us five goals.”</dd></div></dl>
       </div>
     </article>
     <article class="s1-l" id="s1-hd" aria-labelledby="h-s1-hd">
       <span class="s1-n" aria-hidden="true">02</span>
       <div class="s1-b">
-        <header><h3 id="h-s1-hd">Shot Danger</h3><p>High-, medium- and low-danger save %</p></header>
-        <div class="s1-t"><p>Not every shot is equal, so analysts sort them by where they come from. High-danger shots come from the areas closest to the net, where the most goals are scored. Each level then gets its own save %.</p></div>
+        <header><h3 id="h-s1-hd">Shot Danger</h3><p>High-, Medium- and Low-Danger Save %</p></header>
+        <div class="s1-t"><p>Shots are sorted by where they come from. The closest areas score the most, so each level gets its own Save %.</p></div>
         <div class="s1-sum" data-sum="3" aria-live="polite"></div>
         <div class="s1-dz" id="s1-dz"></div>
-        <div class="viz" id="s1-hdBox"><h4>High danger against everything else</h4><p class="s1-cap">Top right stops both the hard chances and the routine ones. Bubble size is shots faced, and dashed lines are the league rates. Goalies with 150+ shots.</p><div class="chart" id="c-s1hd"></div></div>
-        <dl class="s1-use"><div><dt>What it tells you</dt><dd>Which kinds of shots a goalie handles well.</dd></div><div><dt>What it misses</dt><dd>Screens, passes and who is shooting. Each level is also a much smaller sample.</dd></div><div><dt>For coaches</dt><dd>Look for the level that stands out, then go to the video to find out why. <a href="#dzSec">See the danger zones map</a>.</dd></div></dl>
+        <div class="viz" id="s1-hdBox"><h4>High Danger vs. Everything Else</h4><div class="chart" id="c-s1hd"></div></div>
+        <dl class="s1-use"><div><dt>What it tells you</dt><dd>Which kinds of shots a goalie handles well.</dd></div><div><dt>What it misses</dt><dd>Screens, passes and who is shooting.</dd></div><div><dt>For coaches</dt><dd>Find the level that stands out, then <a href="#dzSec">see where it happens</a> and go to the video.</dd></div></dl>
       </div>
     </article>
     <article class="s1-l" id="gsaxSec" aria-labelledby="h-gsaxSec">
       <span class="s1-n" aria-hidden="true">03</span>
       <div class="s1-b">
-        <header><h3 id="h-gsaxSec">GSAx</h3><p>Goals saved above expected</p></header>
-        <div class="s1-t"><p>An expected goals (xG) model gives every shot a chance of going in. A 0.10 shot scores about one time in ten. Add up every shot a goalie faced, subtract the goals allowed, and you have GSAx.</p><p id="s1-look"></p></div>
+        <header><h3 id="h-gsaxSec">GSAx</h3><p>Goals Saved Above Expected</p></header>
+        <div class="s1-t"><p>An Expected Goals (xG) model gives every shot a chance of going in. Add those up, subtract the goals allowed, and you have GSAx.</p><p id="s1-look"></p></div>
         <div class="s1-sum" data-sum="4" aria-live="polite"></div>
-        <div class="viz" id="gaxSec"><h4>Who has saved more than expected?</h4><p class="s1-cap" id="gsaxSub"></p><div class="flegend" id="gsaxKey"></div><div class="chart" id="c-gsax"></div><button class="hidebtn" data-more="gsax" hidden></button></div>
-        <dl class="s1-use"><div><dt>What it tells you</dt><dd>How a goalie did against the shots they actually faced.</dd></div><div><dt>What it misses</dt><dd>Public models don’t have the passes before a shot, so they can only estimate that movement. Every site’s model is different, too.</dd></div><div><dt>For coaches</dt><dd>Use it with GSAA. When the two disagree, the shots were easier or harder than usual.</dd></div></dl>
+        <div class="viz" id="gaxSec"><div class="flegend" id="gsaxKey"></div><div class="chart" id="c-gsax"></div><button class="hidebtn" data-more="gsax" hidden></button></div>
+        <dl class="s1-use"><div><dt>What it tells you</dt><dd>How a goalie did against the shots they actually faced.</dd></div><div><dt>What it misses</dt><dd>The passes before a shot. Public models can only estimate them.</dd></div><div><dt>For coaches</dt><dd>Start here when you compare goalies.</dd></div></dl>
       </div>
     </article>
     <article class="s1-l" id="s1-war" aria-labelledby="h-s1-war">
       <span class="s1-n" aria-hidden="true">04</span>
       <div class="s1-b">
-        <header><h3 id="h-s1-war">WAR</h3><p>Wins above replacement</p></header>
-        <div class="s1-t"><p>WAR turns goals into wins. It compares a goalie with a replacement, the kind of goalie a club could call up. Ours is everyone outside the league’s 64 busiest goalies. <span id="s1-gpw"></span></p></div>
+        <header><h3 id="h-s1-war">WAR</h3><p>Wins Above Replacement</p></header>
+        <div class="s1-t"><p>WAR compares a goalie with one a club could call up, then turns the goals into wins. <span id="s1-gpw"></span></p></div>
         <div class="s1-sum" data-sum="5" aria-live="polite"></div>
-        <div class="viz" id="s1-warBox"><h4>Wins above replacement</h4><p class="s1-cap">Top 15 this season, goalies with 150+ shots.</p><div class="chart" id="c-s1war"></div></div>
-        <dl class="s1-use"><div><dt>What it tells you</dt><dd>What a goalie’s season has been worth, in wins.</dd></div><div><dt>What it misses</dt><dd>Everything GSAx misses. Sites also set replacement level differently, so their numbers won’t match ours.</dd></div><div><dt>For coaches</dt><dd>Compare tiers, not decimals. A few tenths of a win can disappear in one bad night.</dd></div></dl>
+        <div class="viz" id="s1-warBox"><div class="chart" id="c-s1war"></div></div>
+        <dl class="s1-use"><div><dt>What it tells you</dt><dd>What a season has been worth, in wins.</dd></div><div><dt>What it misses</dt><dd>Everything GSAx misses.</dd></div><div><dt>For coaches</dt><dd>Compare tiers, not decimals.</dd></div></dl>
       </div>
     </article>
     <article class="s1-l" id="impSec" aria-labelledby="h-impSec">
       <span class="s1-n" aria-hidden="true">05</span>
       <div class="s1-b">
-        <header><h3 id="h-impSec">Impact GSAx</h3><p>Which saves mattered most?</p></header>
-        <div class="s1-t"><p>A save in a tied third period matters more than one in a 6-1 game. Impact GSAx counts each save by how much a goal there would have changed the game. Close means a one-goal or tied game, and late is the 3rd period or overtime.</p></div>
+        <header><h3 id="h-impSec">Impact GSAx</h3><p>Goals Saved Above Expected, by Game Situation</p></header>
+        <div class="s1-t"><p>A save in a tied third period matters more than one in a 6-1 game. Impact GSAx counts each save by how much a goal would have changed the game.</p></div>
         <div class="s1-sum" data-sum="6" aria-live="polite"></div>
         <div class="s1-bar"><div class="seg" role="group" aria-label="Sort by" id="impSort"></div><span class="imp-key" id="impKey" aria-hidden="true"></span></div>
         <div class="tbl-wrap imp-tbl"><table id="impTbl"><thead></thead><tbody></tbody></table></div>
-        <p class="s1-cap" id="impNote"></p>
-        <dl class="s1-use"><div><dt>What it tells you</dt><dd>When a goalie’s best and worst stretches came.</dd></div><div><dt>What it misses</dt><dd>Skill. It shows which saves mattered, not who is the better goalie.</dd></div><div><dt>For coaches</dt><dd>Good for reviewing a season: did the big saves come on the penalty kill, or late in close games?</dd></div></dl>
+        <dl class="s1-use"><div><dt>What it tells you</dt><dd>Which saves mattered most.</dd></div><div><dt>What it misses</dt><dd>Skill. A big save isn’t proof of a better goalie.</dd></div><div><dt>For coaches</dt><dd>Did the big saves come on the penalty kill, or late in close games?</dd></div></dl>
       </div>
     </article>
     <article class="s1-l" id="rangeBox" aria-labelledby="h-rangeBox">
@@ -905,30 +896,30 @@ tbody tr:last-child td{border-bottom:0}
         <header><h3 id="h-rangeBox">Sample Size</h3><p>How sure can we be?</p></header>
         <div class="s1-t"><p id="shrinkSub"></p></div>
         <div class="s1-sum" data-sum="7" aria-live="polite"></div>
-        <div class="viz"><h4>Where each goalie’s true save % most likely sits</h4><div class="flegend" id="shrinkKey"></div><div class="chart" id="c-shrink"></div><button class="hidebtn" data-more="shrink" hidden></button></div>
-        <dl class="s1-use"><div><dt>What it tells you</dt><dd>How much of a goalie’s save % you can trust yet.</dd></div><div><dt>What it misses</dt><dd>Why it happened. A range can’t separate health, workload or team defense.</dd></div><div><dt>For coaches</dt><dd>Be patient with a hot or cold start. When two ranges overlap a lot, you can’t yet say who is better.</dd></div></dl>
+        <div class="viz"><div class="flegend" id="shrinkKey"></div><div class="chart" id="c-shrink"></div><button class="hidebtn" data-more="shrink" hidden></button></div>
+        <dl class="s1-use"><div><dt>What it tells you</dt><dd>How much of a goalie’s Save % to trust yet.</dd></div><div><dt>What it misses</dt><dd>Why it happened.</dd></div><div><dt>For coaches</dt><dd>Be patient with hot and cold starts.</dd></div></dl>
       </div>
     </article>
 
     <article class="s1-l" id="s1-sv" aria-labelledby="h-s1-sv">
-      <span class="s1-n" aria-hidden="true">07</span>
+      <span class="s1-n" aria-hidden="true"></span>
       <div class="s1-b">
-        <header><h3 id="h-s1-sv">The Basics: Save % and GAA</h3><p>Where it all started, and why the game moved on</p></header>
-        <div class="s1-t"><p>Save % is saves divided by shots on goal. GAA is goals allowed per 60 minutes. For decades, these two numbers were how goalies were judged.</p><p>Both are out of date as a measure of a goalie’s own value. Neither one accounts for shot quality or the team’s defensive environment, so a goalie behind a leaky defense can look worse than they are, and a sheltered goalie can look better.</p><p id="s1-pair"></p></div>
+        <header><h3 id="h-s1-sv">Basics: Save % and GAA</h3><p>Save Percentage and Goals-Against Average</p></header>
+        <div class="s1-t"><p>For decades, these two numbers were how goalies were judged. Both are out of date as a measure of a goalie’s own value, because neither accounts for shot quality or the team’s defensive environment.</p><p id="s1-pair"></p></div>
         <div class="s1-sum" data-sum="1" aria-live="polite"></div>
-        <div><h4>Every modern stat is an upgrade on these two</h4>
+        <div><h4>Every Modern Stat Is an Upgrade</h4>
         <dl class="s1-src s1-fix">
-          <div><dt>Is that save % any good?</dt><dd><a href="#s1-gsaa">GSAA</a> compares it with the league average, in goals.</dd></div>
+          <div><dt>Is that Save % any good?</dt><dd><a href="#s1-gsaa">GSAA</a> compares it with the league average, in goals.</dd></div>
           <div><dt>How hard were the shots?</dt><dd><a href="#s1-hd">Shot Danger</a> sorts them by location, and <a href="#gsaxSec">GSAx</a> gives each one a chance of going in.</dd></div>
           <div><dt>What was the goalie worth?</dt><dd><a href="#s1-war">WAR</a> turns those goals into wins.</dd></div>
           <div><dt>Did the saves matter?</dt><dd><a href="#impSec">Impact GSAx</a> counts each one by the game situation.</dd></div>
           <div><dt>Is it skill or luck?</dt><dd><a href="#rangeBox">Sample Size</a> shows how much of the number to trust.</dd></div>
         </dl></div>
         <div class="s1-two">
-          <div class="viz" id="workBox"><h4>Shots faced: saves and goals against</h4><div class="chart" id="c-workload"></div></div>
-          <div class="viz" id="scatterSec"><h4>Save % against GAA</h4><div class="chart" id="c-scatter"></div></div>
+          <div class="viz" id="workBox"><h4>Saves and Goals Against</h4><div class="chart" id="c-workload"></div></div>
+          <div class="viz" id="scatterSec"><h4>Save % vs. GAA</h4><div class="chart" id="c-scatter"></div></div>
         </div>
-        <dl class="s1-use"><div><dt>What it tells you</dt><dd>What happened on the scoreboard: how many shots were stopped and how many goals went in.</dd></div><div><dt>What it misses</dt><dd>Shot quality and team defense. GAA also climbs when a team simply gives up more shots.</dd></div><div><dt>For coaches</dt><dd>Don’t judge or compare goalies on these two alone. Check GSAx first.</dd></div></dl>
+        <dl class="s1-use"><div><dt>What it tells you</dt><dd>What happened on the scoreboard.</dd></div><div><dt>What it misses</dt><dd>Shot quality and team defense.</dd></div><div><dt>For coaches</dt><dd>Don’t judge or compare goalies on these two alone.</dd></div></dl>
       </div>
     </article>
 
@@ -936,17 +927,16 @@ tbody tr:last-child td{border-bottom:0}
       <h3>Look Up Any Goalie</h3>
       <div class="s1-bar"><div class="seg" role="group" aria-label="Situation" id="nstStr"></div><input id="nstQ" type="search" placeholder="Name or team" aria-label="Search goalies"></div>
       <div class="tbl-wrap nst-tbl"><table id="nstTbl"><thead><tr></tr></thead><tbody></tbody></table></div>
-      <p class="s1-cap"><span id="nstCount"></span> <span id="nstRecNote" hidden>Record and shutouts come from the NHL feed. WAR is our own calculation.</span></p>
     </div>
 
     <div class="s1-end" id="s1-who">
       <h3>Who Publishes What?</h3>
-      <p class="s1-t">Each site builds its own expected goals model, so the same goalie can have a different GSAx on each one. Pick one site and stick with it when you compare goalies.</p>
+      <p class="s1-t">Every site builds its own xG model, so GSAx differs from one to the next. Pick one and stick with it.</p>
       <dl class="s1-src">
-        <div><dt><a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a></dt><dd>GSAA, expected goals and save % by shot danger. Our main source.</dd></div>
+        <div><dt><a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a></dt><dd>GSAA, xG and Save % by shot danger. Our main source.</dd></div>
         <div><dt><a href="https://hockeystats.com/stats/goalies" target="_blank" rel="noopener noreferrer">HockeyStats</a></dt><dd>GSAx and WAR. Our WAR follows the approach in <a href="https://hockeystats.com/methodology/war" target="_blank" rel="noopener noreferrer">their published method</a>, using our own data.</dd></div>
-        <div><dt><a href="https://www.moneypuck.com/glossary.htm" target="_blank" rel="noopener noreferrer">MoneyPuck</a></dt><dd>GSAx, expected save %, and expected rebounds and freezes.</dd></div>
-        <div><dt><a href="https://evolving-hockey.com" target="_blank" rel="noopener noreferrer">Evolving-Hockey</a></dt><dd>GSAx and dFSv%, the same idea shown as a save percentage.</dd></div>
+        <div><dt><a href="https://www.moneypuck.com/glossary.htm" target="_blank" rel="noopener noreferrer">MoneyPuck</a></dt><dd>GSAx, Expected Save %, rebounds and freezes.</dd></div>
+        <div><dt><a href="https://evolving-hockey.com" target="_blank" rel="noopener noreferrer">Evolving-Hockey</a></dt><dd>GSAx and dFSv%, the same idea shown as a Save %.</dd></div>
       </dl>
       <p class="s1-go"><a href="#orSec">See every stat for one goalie in the Goalie Oracle →</a></p>
       <p class="s1-cap" id="nstNote"></p>
@@ -1145,7 +1135,7 @@ function workload(){
 const UN = window.GOALIE_UNCERTAINTY;
 const more = {shrink:false, gsax:false};
 const ROWS_DEFAULT = 20;
-const followed = () => window.STATS_101 ? window.STATS_101.id : null;   // the goalie picked in Advanced Goalie Stats 101
+const followed = () => window.STATS_101 ? window.STATS_101.id : null;   // the goalie picked in Advanced Stats 101
 const withFollowed = (list, all, id) => { const me = followed(), f = me==null || list.some(x=>x&&id(x)===me) ? null : all.find(x=>id(x)===me); return f ? [...list, f] : list; };
 const chartW = el => Math.max(340, Math.round(el.clientWidth || 640));
 const keySvg = inner => `<svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true">${inner}</svg>`;
@@ -1166,7 +1156,7 @@ function shrink(){
   const el=$("#c-shrink"), S=UN.seasons[state.season];
   const k=S&&S.k, rel=n=>Math.round(100*n/(n+k));
   $("#shrinkSub").textContent = S
-    ? `Save % is noisy. At 1,000 shots, only about ${rel(1000)}% of the gap between goalies is skill, and it takes about ${k.toLocaleString()} shots to reach half. So we pull small samples toward the league rate, then show the range each goalie's true save % most likely sits in (90%).`
+    ? `Save % is noisy. It takes about ${k.toLocaleString()} shots before even half of the gap between goalies is skill. Each bar is where a goalie's true Save % most likely sits.`
     : "";
   $("#shrinkKey").innerHTML = S ? [
     `${keySvg(`<rect x="1" y="2" width="20" height="6" rx="3" fill="var(--good)"/>`)}Clearly above league`,
@@ -1210,7 +1200,6 @@ function gsaxTip(id){
 }
 function gsax(){
   const el=$("#c-gsax");
-  $("#gsaxSub").textContent = `Through ${GX.asOf}, goalies with ${GX_MIN}+ shots. About 1 goalie in 10 lands outside the range by luck alone, so a colored bar is a lead to check, not a verdict.`;
   $("#gsaxKey").innerHTML = [
     `${keySvg(`<rect x="1" y="2" width="20" height="6" rx="1" fill="var(--good)"/>`)}Saved more than expected, beyond chance`,
     `${keySvg(`<rect x="1" y="2" width="20" height="6" rx="1" fill="var(--series-b)"/>`)}Within luck`,
@@ -1295,9 +1284,9 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
   const GM = window.GOAL_MAP;
   if(!GM || !GM.daily || !GM.dates.length){ $("#lbSec").hidden = true; return; }
   const METRICS = [
-    {k:"gsaa", t:"Goals saved", title:"Goals saved above average", sub:"Saves minus what a league-average goalie would have saved on the same shots, added up day by day. Above zero is better than average.", f:v=>(v>0?"+":"")+v.toFixed(1)},
-    {k:"sv", t:"Saves", title:"Saves", sub:"Shots on goal stopped, added up day by day.", f:v=>Math.round(v).toLocaleString()},
-    {k:"svp", t:"Save %", title:"Save %", sub:"Save % to date. Ranked among goalies who faced at least a set number of shots in the range.", f:v=>fmtSv(v)}
+    {k:"gsaa", t:"GSAA", title:"Goals Saved Above Average", f:v=>(v>0?"+":"")+v.toFixed(1)},
+    {k:"sv", t:"Saves", title:"Saves", f:v=>Math.round(v).toLocaleString()},
+    {k:"svp", t:"Save %", title:"Save %", f:v=>fmtSv(v)}
   ];
   const RANGES = [{d:7,t:"Last 7 days"},{d:14,t:"Last 14 days"},{d:0,t:"Season"}];
   const SLOTS = 5, TOP = 10;
@@ -1342,10 +1331,6 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
     $("#lbMetric").innerHTML = METRICS.map(m=>`<button type="button" data-k="${m.k}" aria-pressed="${m.k===lb.m}">${m.t}</button>`).join("");
     $("#lbRange").textContent = C.R.t;
     $("#lbPrev").disabled = lb.r===0; $("#lbNext").disabled = lb.r===RANGES.length-1;
-    const span = `${day(GM.dates[C.from])} – ${day(GM.dates[N-1])}`;
-    $("#lbTitle").textContent = `${M.title}, ${C.R.t.toLowerCase()}`;
-    $("#lbSub").textContent = M.sub + (lb.m==="svp" ? ` Minimum ${C.minShots} shots.` : "");
-    $("#lbFoot").textContent = `${span} · League save % ${fmtSv(C.lsv)} · NHL play-by-play shots on goal, empty nets and shootouts left out · updated ${GM.asOf}`;
     assignSlots(C.rows);
     drawPlot(C, M);
     $("#lbList").innerHTML = C.rows.length ? C.rows.map((r,i)=>`<li tabindex="0" data-id="${r.id}" title="Follow ${esc(r.name)}"><span class="rk">${i+1}</span><i style="background:${col(r.id)}"></i><span class="nm">${esc(r.name.split(" ").slice(-1)[0])}<small>${esc(r.team)}</small></span><b>${M.f(r.val)}</b><span class="lb-go" aria-hidden="true">›</span></li>`).join("")

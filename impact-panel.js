@@ -13,7 +13,6 @@
   const signed = (v) => Math.abs(v) < .05 ? "0.0" : (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toFixed(1);
   const fill = (d) => d >= 0 ? mix(ZDIV.mid, ZDIV.good, Math.min(1, d / CELL_MAX)) : mix(ZDIV.mid, ZDIV.bad, Math.min(1, -d / CELL_MAX));
   const ink = (bg) => lum(bg) > 0.35 ? "#1b1d2e" : "#f4f5fb";
-  $("#impNote").textContent = `Goalies with ${MIN}+ shots, ${D.games} games, through ${D.asOf}. This table runs on our own shot model, so its GSAx won't match Natural Stat Trick's exactly.`;
 
   function render() {
     zPalette();

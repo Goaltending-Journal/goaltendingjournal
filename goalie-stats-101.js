@@ -1,4 +1,4 @@
-/* Advanced Goalie Stats 101 on goalies.html (#nstSec): one followed goalie runs through every lesson. Each lesson opens with
+/* Advanced Stats 101 on goalies.html (#nstSec): one followed goalie runs through every lesson. Each lesson opens with
    that goalie's own sum, and every chart on the page marks them in gold. Clicking a goalie in any chart follows them.
    Data: oracle-hud-data.js (Natural Stat Trick, all situations), impact-data.js and goalies-uncertainty-data.js. The charts
    for GSAA, GSAx, Impact GSAx, save % ranges, workload and save % against GAA keep their own scripts; they ask followed()
@@ -21,13 +21,13 @@
   const row = (...p) => `<div class="s1-eq">${p.map((x) => typeof x === "string" ? `<i>${x}</i>` : `<div${x[2] ? ` class="${x[2]}"` : ""}><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`;
   const tone = (v) => "s1-r " + (v > 0 ? "good" : v < 0 ? "bad" : "");
   const SUMS = {
-    1: (g, n) => row([g.sa - g.ga, `saves by ${n}`], "÷", [g.sa, "shots faced"], "=", [fmtSv((g.sa - g.ga) / g.sa), `save %, league ${fmtSv(D.lg)}`, "s1-r"])
+    1: (g, n) => row([g.sa - g.ga, `saves by ${n}`], "÷", [g.sa, "shots faced"], "=", [fmtSv((g.sa - g.ga) / g.sa), `Save %, league ${fmtSv(D.lg)}`, "s1-r"])
       + (g.toi ? row([g.ga, `${g.ga === 1 ? "goal" : "goals"} allowed`], "÷", [one(g.toi / 60), "60-minute games"], "=", [(60 * g.ga / g.toi).toFixed(2), "GAA", "s1-r"]) : ""),
     2: (g, n) => row([one(g.ga + g.gsaa), "goals an average goalie allows"], "−", [g.ga, `${g.ga === 1 ? "goal" : "goals"} ${n} allowed`], "=", [sg(g.gsaa), "GSAA", tone(g.gsaa)]),
-    4: (g, n) => row([one(g.ga + g.gsax), "expected goals against"], "−", [g.ga, `${g.ga === 1 ? "goal" : "goals"} ${n} allowed`], "=", [sg(g.gsax), "GSAx", tone(g.gsax)]),
-    5: (g) => g.war == null ? "" : row([sg(g.gsar), "goals above replacement"], "÷", [D.gpw.toFixed(1), "goals per win"], "=", [sg(g.war), "WAR", tone(g.war)]),
+    4: (g, n) => row([one(g.ga + g.gsax), "Expected Goals against"], "−", [g.ga, `${g.ga === 1 ? "goal" : "goals"} ${n} allowed`], "=", [sg(g.gsax), "GSAx", tone(g.gsax)]),
+    5: (g) => g.war == null ? "" : row([sg(g.gsar), "Goals Above Replacement"], "÷", [D.gpw.toFixed(1), "goals per win"], "=", [sg(g.war), "WAR", tone(g.war)]),
     6: (g, n) => { const m = (window.IMPACT?.goalies || []).find((x) => x[0] === g.id); return m ? row([sg(m[5]), `GSAx for ${n}`], "→", [sg(m[6]), "Impact GSAx", tone(m[6])]) : ""; },
-    7: (g, n) => { const S = UN.seasons[state.season], u = S && S.goalies[g.id]; return u ? row([fmtSv((g.sa - g.ga) / g.sa), `${n} so far`], "→", [`${fmtSv(u.lo)} to ${fmtSv(u.hi)}`, "likely true save %", "s1-r"]) : ""; }
+    7: (g, n) => { const S = UN.seasons[state.season], u = S && S.goalies[g.id]; return u ? row([fmtSv((g.sa - g.ga) / g.sa), `${n} so far`], "→", [`${fmtSv(u.lo)} to ${fmtSv(u.hi)}`, "likely true Save %", "s1-r"]) : ""; }
   };
 
   /* ---------- lesson 3: a goalie's three danger levels against the league, then everyone ---------- */
@@ -48,6 +48,7 @@
       + nice(x0, x1, nar ? 4 : 6).map((v) => `<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}"/><text class="ax" x="${X(v)}" y="${H - m.b + 18}" text-anchor="middle">${fmtSv(v)}</text>`).join("")
       + nice(y0, y1, 5).map((v) => `<line class="gl" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${m.l - 8}" y="${Y(v) + 3}" text-anchor="end">${fmtSv(v)}</text>`).join("")
       + `<path d="M${X(LG.hd)} ${m.t}V${H - m.b}M${m.l} ${Y(LG.rest)}H${W - m.r}" stroke="var(--mute)" stroke-dasharray="4 4"/><text class="ax" x="${W - m.r}" y="${H - 6}" text-anchor="end">HIGH-DANGER SAVE % →</text><text class="ax" x="${m.l}" y="${H - 6}">↑ ${nar ? "OTHER SHOTS" : "SAVE % ON EVERYTHING ELSE"}</text>`
+      + (nar ? "" : `<text class="ax" x="${W - m.r - 4}" y="${m.t + 12}" text-anchor="end">STRONG EVERYWHERE</text>`)
       + [...q].sort((a, b) => b.sa - a.sa).map((g) => `<circle class="dot" data-id="${g.id}" data-k="hd" cx="${X(g.hd).toFixed(1)}" cy="${Y(rest(g)).toFixed(1)}" r="${R(g).toFixed(1)}" fill="${color(g.t)}" fill-opacity=".85" stroke="var(--ice)"/>`).join("")
       + [...lab].filter((g) => q.includes(g)).map((g) => { const end = X(g.hd) > W - 90; return `<text x="${X(g.hd) + (end ? -1 : 1) * (R(g) + 4)}" y="${Y(rest(g)) + 4}"${end ? ' text-anchor="end"' : ""} class="s1-lab">${esc(last(g.n))}</text>`; }).join("") + "</svg>";
   }
@@ -58,7 +59,7 @@
     const me = find(api.id), list = all.slice(0, 15); if (!list.includes(me)) list.push(me);
     const W = chartW(el), nar = W < 560, r = 26, m = { l: nar ? 116 : 170, r: 52, t: 4, b: 24 }, H = m.t + m.b + list.length * r, lo = Math.min(0, ...list.map((g) => g.war)), hi = Math.max(...list.map((g) => g.war), .5);
     const X = (v) => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r);
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Wins above replacement, top 15 goalies">` + nice(lo, hi, nar ? 3 : 5).map((v) => `<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}"/><text class="ax" x="${X(v)}" y="${H - 6}" text-anchor="middle">${v}</text>`).join("")
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Wins Above Replacement, top 15 goalies">` + nice(lo, hi, nar ? 3 : 5).map((v) => `<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}"/><text class="ax" x="${X(v)}" y="${H - 6}" text-anchor="middle">${v}</text>`).join("")
       + list.map((g, i) => { const y = m.t + i * r, c = y + r / 2, rk = all.indexOf(g); return `<g class="dot" data-id="${g.id}" data-k="war"><rect x="0" y="${y}" width="${W}" height="${r}" fill="transparent"/><text x="${m.l - 8}" y="${c + 4}" text-anchor="end" style="fill:var(--chalk)"><tspan style="fill:var(--mute)">${rk < 0 ? "–" : rk + 1}</tspan> ${esc(last(g.n))} <tspan style="fill:var(--mute)">${esc(g.t)}</tspan></text><rect x="${X(Math.min(0, g.war))}" y="${c - 4}" width="${Math.max(1.5, Math.abs(X(g.war) - X(0)))}" height="8" fill="${g.war < 0 ? "var(--bad)" : "var(--good)"}"/><text x="${X(Math.max(0, g.war)) + 7}" y="${c + 4}" style="fill:var(--chalk);font-family:var(--f-data)">${g.war.toFixed(1)}</text></g>`; }).join("") + "</svg>";
   }
 
@@ -70,13 +71,13 @@
     mark.textContent = `#nstSec circle.dot[data-id="${g.id}"]{stroke:var(--gold);stroke-width:3}#nstSec g.dot[data-id="${g.id}"]>rect:first-child{fill:color-mix(in srgb,var(--gold) 20%,transparent)}#nstSec .ln[data-id="${g.id}"]{stroke:var(--gold)!important;stroke-width:3}#nstSec li[data-id="${g.id}"] .nm,#impTbl tr:has([data-id="${g.id}"]) .imp-who,#nstTbl tr[data-id="${g.id}"] td:first-child b{color:var(--gold)}`;
     sec.querySelectorAll(".s1-sum").forEach((el) => { const h = SUMS[el.dataset.sum]?.(g, esc(n)) || ""; el.innerHTML = h; el.hidden = !h; });
     const x = (g.gsax + g.ga) / g.sa, d = x - LG.xgs;
-    $("#s1-look").textContent = `The shots ${n} faced had an average goal chance of ${(100 * x).toFixed(1)}%, against ${(100 * LG.xgs).toFixed(1)}% for the league. That’s ${Math.abs(d) < .002 ? "about the usual mix" : d < 0 ? "an easier mix than most" : "a harder mix than most"}.`;
+    $("#s1-look").textContent = `The shots ${n} faced had an average goal chance of ${(100 * x).toFixed(1)}%, against ${(100 * LG.xgs).toFixed(1)}% for the league: ${Math.abs(d) < .002 ? "about the usual mix" : d < 0 ? "an easier mix than most" : "a harder mix than most"}.`;
     danger(g); hdPlot(); warBars();
   }
   /* The Basics: the two goalies with nearly the same save % and the widest gap in GSAx, 300+ shots each */
   const pool = KN.filter((g) => g.sa >= 300), svp = (g) => 1 - g.ga / g.sa; let pair = null;
   for (const a of pool) for (const b of pool) if (a.gsax > 1 && b.gsax < -1 && Math.abs(svp(a) - svp(b)) <= .002 && (!pair || a.gsax - b.gsax > pair[0].gsax - pair[1].gsax)) pair = [a, b];
-  if (pair) $("#s1-pair").textContent = `This season, ${pair.map((g) => `${g.n} (${fmtSv(svp(g))})`).join(" and ")} have nearly the same save %. Once shot quality counts, ${last(pair[0].n)} has saved ${one(pair[0].gsax)} goals more than expected, and ${last(pair[1].n)} has allowed ${one(-pair[1].gsax)} more than expected.`;
+  if (pair) $("#s1-pair").textContent = `This season, ${pair.map((g) => `${g.n} (${fmtSv(svp(g))})`).join(" and ")} have nearly the same Save %. Once shot quality counts, ${last(pair[0].n)} has saved ${one(pair[0].gsax)} goals more than expected, and ${last(pair[1].n)} has allowed ${one(-pair[1].gsax)} more than expected.`;
   const pick = $("#s1Goalie");
   pick.innerHTML = [...ALL].sort((a, b) => last(a.n).localeCompare(last(b.n))).map((g) => `<option value="${g.id}">${esc(g.n)} · ${esc(g.t)}</option>`).join("");
   pick.addEventListener("change", () => follow(+pick.value));
@@ -87,11 +88,12 @@
     showTip(e, `<b>${esc(g.n)}</b>${esc(g.t)} · ${g.gp} GP · ${g.sa} shots<br>` + (c.dataset.k === "hd" ? `High danger ${fmtSv(g.hd)} on ${g.hdn} · everything else ${fmtSv(rest(g))}` : `WAR ${sg(g.war, 2)} · GSAx ${sg(g.gsax)}`));
   });
 
-  /* ---------- lesson numbers in the bar ---------- */
+  /* ---------- lesson names in the bar ---------- */
   const less = [...sec.querySelectorAll(".s1-l")];
-  $("#s1Nav").innerHTML = less.map((l, i) => `<li><a href="#${l.id}" aria-label="Lesson ${i + 1}: ${esc(l.querySelector("h3").textContent)}" title="${esc(l.querySelector("h3").textContent)}">${i + 1}</a></li>`).join("");
+  const NAMES = ["GSAA", "Shot Danger", "GSAx", "WAR", "Impact", "Sample Size", "Basics"];
+  $("#s1Nav").innerHTML = less.map((l, i) => `<li><a href="#${l.id}">${NAMES[i]}</a></li>`).join("");
   const links = [...sec.querySelectorAll("#s1Nav a")];
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a, i) => a.toggleAttribute("aria-current", less[i] === e.target)); }), { rootMargin: "-30% 0px -65% 0px" });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a, i) => a.toggleAttribute("aria-current", less[i] === e.target)); const on = links.find((a) => a.hasAttribute("aria-current")), ol = $("#s1Nav"); if (on && ol.scrollWidth > ol.clientWidth) ol.scrollLeft = on.offsetLeft - (ol.clientWidth - on.offsetWidth) / 2; }), { rootMargin: "-30% 0px -65% 0px" });
   less.forEach((l) => io.observe(l));
 
   let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { hdPlot(); warBars(); }, 150); });

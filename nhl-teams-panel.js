@@ -221,9 +221,9 @@
   const DF = T.defence || {}, clubs = Object.keys(DF);
   const M = [
     { k: "sa60", h: "Shots against", u: "per 60 at 5v5", w: "fewest", d: 1 },
-    { k: "xga60", h: "Expected goals against", u: "per 60 at 5v5", w: "lowest", d: 2 },
+    { k: "xga60", h: "Expected Goals Against", u: "per 60 at 5v5", w: "lowest", d: 2 },
     { k: "hdca60", h: "High-danger chances against", u: "per 60 at 5v5", w: "fewest", d: 1 },
-    { k: "xgs", h: "Expected goals per shot", u: "shot quality", w: "lowest", d: 3 },
+    { k: "xgs", h: "Expected Goals per shot", u: "shot quality", w: "lowest", d: 3 },
   ];
   clubs.forEach((c) => (DF[c].xgs = DF[c].xga60 / DF[c].sa60));
   const med = (k) => { const v = clubs.map((c) => DF[c][k]).sort((a, b) => a - b), n = v.length; return n % 2 ? v[n >> 1] : (v[n / 2 - 1] + v[n / 2]) / 2; };
@@ -283,7 +283,7 @@
       ${rest.map((o) => `<g class="o" data-c="${o}" style="--c:${kind(o)[2]}"><title>${nameOf(o)}</title><circle class="hit" cx="${at[o][0].toFixed(1)}" cy="${at[o][1].toFixed(1)}" r="9"/><circle cx="${at[o][0].toFixed(1)}" cy="${at[o][1].toFixed(1)}" r="4"/>${lab[o] ? `<text x="${(lab[o][0] + lab[o][2] / 2).toFixed(1)}" y="${(lab[o][1] + 9).toFixed(1)}" text-anchor="middle">${o}${twin[o] ? ` <tspan class="o" data-c="${twin[o]}">${twin[o]}</tspan>` : ""}</text>` : ""}</g>`).join("")}
       ${marker(cx, cy, 9).replace("</g>", `<text x="${(cx + (cx > X - 52 ? -15 : 15)).toFixed(1)}" y="${(cy + 5).toFixed(1)}" text-anchor="${cx > X - 52 ? "end" : "start"}">${c}</text></g>`)}
       <text class="ax" x="${(L + X) / 2}" y="${H - 8}" text-anchor="middle">Shots against per 60 → more</text>
-      <text class="ax" transform="translate(13 ${(Tp + Y) / 2}) rotate(-90)" text-anchor="middle">Expected goals per shot → more dangerous</text></svg>`;
+      <text class="ax" transform="translate(13 ${(Tp + Y) / 2}) rotate(-90)" text-anchor="middle">Expected Goals per shot → more dangerous</text></svg>`;
   }
   // Scoring heat map for the club in net (Goldy, 2026-12-22): the Scoring Heat Map's own contour lines and goal dots (goalies-advanced.js),
   // for every shot on goal this club's goalies faced. GOAL_MAP.faced says which club was in net, so traded goalies count for the right one.
