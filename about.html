@@ -168,9 +168,10 @@ td.fee.no { color: var(--muted); }
 .arail { position: sticky; top: calc(var(--nav-h) + 16px); }
 .arail h5 { margin: 0 0 8px; font: 500 11px/1 var(--f-data); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .views { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.views button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; background: none; color: var(--fg); font: 500 14px var(--sans); text-align: left; cursor: pointer; }
-.views button i { --c: var(--jade-c); width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); flex: none; }
-.views button:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.views :is(button, a) { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; background: none; color: var(--fg); font: 500 14px var(--sans); text-align: left; text-decoration: none; cursor: pointer; }
+.views :is(button, a) i { --c: var(--jade-c); width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); flex: none; }
+.views a i { --c: #c9a45c; }   /* Join is a page of its own, so its dot is gold */
+.views :is(button, a):hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .views button[aria-current="true"] { background: color-mix(in srgb, var(--accent) 16%, transparent); font-weight: 700; }
 .aviews { min-width: 0; }
 .aviews > .sec { padding-block: 4px 8px; }
@@ -265,7 +266,7 @@ td.fee.no { color: var(--muted); }
   .aframe { grid-template-columns: minmax(0, 1fr); }
   .arail { position: static; }
   .views { display: flex; flex-wrap: wrap; gap: 6px; }
-  .views button { width: auto; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 0; font-size: 13px; }
+  .views :is(button, a) { width: auto; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 0; font-size: 13px; }
 }
 
 
@@ -306,7 +307,7 @@ td.fee.no { color: var(--muted); }
       <li><button type="button" data-v="resources"><i></i>Knowledge Base</button></li>
       <li><button type="button" data-v="patch-notes"><i></i>Patch Notes</button></li>
       <li><button type="button" data-v="support"><i></i>Support</button></li>
-      <li><button type="button" data-v="settings"><i></i>Settings</button></li>
+      <li><a href="join.html"><i></i>Join</a></li>
     </ul></nav></aside>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
         <symbol id="ghMark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
@@ -569,7 +570,7 @@ td.fee.no { color: var(--muted); }
 /* About rail: one section at a time; the hash or the last pick decides which (like NHL DataViz) */
 (function views() {
   const box = document.getElementById("aviews"), list = document.getElementById("views");
-  const btns = [...list.querySelectorAll("button[data-v]")], ids = btns.map((b) => b.dataset.v);
+  const btns = [...list.querySelectorAll("button[data-v]")], ids = [...btns.map((b) => b.dataset.v), "settings"];   // Settings opens from the footer (Goldy, 2026-12-27)
   // Old links (Goldy, 2026-12-09): How We Work became Mission & Purpose; Features left because the GRP Primer covers it.
   // Old hashes open the view that now holds them, and scroll to the part when it still exists.
   const DEF = "purpose";
@@ -609,7 +610,7 @@ td.fee.no { color: var(--muted); }
     id = OLD[id] || (part && !ids.includes(id) ? part.closest(".sec").id : id); if (!ids.includes(id)) id = DEF;
     box.querySelectorAll(":scope > .sec").forEach((s) => s.classList.toggle("on", s.id === id));
     btns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.v === id)));
-    try { localStorage.setItem("grj:about", id); } catch (e) {}
+    if (id !== "settings") try { localStorage.setItem("grj:about", id); } catch (e) {}
     if (push) history.replaceState(null, "", "#" + id);
     const at = part && part.matches(".pnl") ? part.parentElement.querySelector(".st") : part;   // a panel lands on its photos
     if (at && !push) requestAnimationFrame(() => at.scrollIntoView({ block: "start" }));
@@ -618,7 +619,7 @@ td.fee.no { color: var(--muted); }
     if (matchMedia("(max-width: 880px)").matches) box.scrollIntoView({ block: "start" }); });
   addEventListener("hashchange", () => show(location.hash.slice(1), false));
   let saved = null; try { saved = localStorage.getItem("grj:about"); } catch (e) {}
-  if (saved && !ids.includes(saved)) saved = null;   // a pick saved before the current views opens Mission & Purpose
+  if (saved === "settings" || !ids.includes(saved)) saved = null;   // a pick saved before the current views opens Mission & Purpose
   show(location.hash.slice(1) || saved || DEF, false);
 })();
 </script>

@@ -185,9 +185,9 @@ main:has(> .lid-photo) { grid-template-columns: minmax(0, 1fr); }   /* grid page
 /* Open rail (Goldy, 2026-12-14, frame A): pages drop the framed panel and the boxed rail card. The rail is a plain column with
    one hairline beside it, the open view gets a jade edge, and content sits on the page ground. Pages use .frame-open helpers below. */
 .rail-open { border-right: 1px solid var(--rule); padding: 2px 20px 2px 0; align-self: stretch; align-content: start; }
-.rail-open .views button { border-radius: 0; }
-.rail-open .views button i { box-shadow: none; }
-.rail-open .views button:hover { background: none; color: var(--fg); }
+.rail-open .views :is(button, a) { border-radius: 0; }
+.rail-open .views :is(button, a) i { box-shadow: none; }
+.rail-open .views :is(button, a):hover { background: none; color: var(--fg); }
 .rail-open .views button[aria-current="true"] { background: none; color: var(--accent); box-shadow: inset 2px 0 0 var(--accent); }
 @media (max-width: 880px) { .rail-open { border-right: 0; border-bottom: 1px solid var(--rule); padding: 0 0 14px; } }
 .spectrum { background-image: linear-gradient(90deg, #c0d4d0, #78a09a, #c0d4d0, #78a09a, #c0d4d0); text-shadow: none; }
