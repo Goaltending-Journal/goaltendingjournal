@@ -274,23 +274,9 @@ const DANGER_SHAPE = {
   hd: `M33 11 H52 V37 H33 Z`,
   md: `M20.5 11 H64.5 V46 H53 V58 H32 V46 H20.5 Z`,
 };
-// Record and shutouts come from the NHL feed (all situations) so this table also covers what the old All goaltenders view showed
-const HUD_WAR = { get: id => id==null ? null : (HUD_WAR.m ||= new Map((window.ORACLE_HUD ? [...ORACLE_HUD.goalies, ...ORACLE_HUD.more] : []).map(g=>[g.id, g.war]))).get(id) };   // WAR from build_oracle_hud.py, all situations
-const NHL_REC = r => (r.nhl!=null && byId.get(r.nhl)?.seasons[state.season]) || null;
-const NST_COLS = [
-  {k:"name",t:"Goaltender",l:true},{k:"team",t:"Team",l:true},{k:"gp",t:"GP"},
-  {k:"w",t:"W",rec:true},{k:"l",t:"L",rec:true},{k:"otl",t:"OTL",rec:true},{k:"so",t:"SO",rec:true},
-  {k:"toi",t:"TOI",f:v=>Math.round(v)},
-  {k:"sa",t:"SA"},{k:"ga",t:"GA"},{k:"svp",t:"SV%",f:fmtSv},{k:"gaa",t:"GAA",f:v=>v.toFixed(2)},
-  {k:"gsaa",t:"GSAA",f:v=>signed(v,2),c:true},{k:"xga",t:"xGA",f:v=>v.toFixed(2)},{k:"gsax",t:"GSAx",f:v=>signed(v,2),c:true},{k:"war",t:"WAR",f:v=>signed(v,2),c:true,rec:true,own:true},
-  {k:"hdsa",t:"HD SA"},{k:"hdga",t:"HD GA"},{k:"hdsv",t:"HDSV%",f:fmtSv},{k:"hdgsaa",t:"HD GSAA",f:v=>signed(v,2),c:true},
-  {k:"mdsa",t:"MD SA"},{k:"mdga",t:"MD GA"},{k:"mdsv",t:"MDSV%",f:fmtSv},{k:"mdgsaa",t:"MD GSAA",f:v=>signed(v,2),c:true},
-  {k:"ldsa",t:"LD SA"},{k:"ldga",t:"LD GA"},{k:"ldsv",t:"LDSV%",f:fmtSv},{k:"ldgsaa",t:"LD GSAA",f:v=>signed(v,2),c:true},
-  {k:"rush",t:"Rush att."},{k:"reb",t:"Rebound att."},{k:"sdist",t:"Avg shot ft",f:v=>v.toFixed(1)},{k:"gdist",t:"Avg goal ft",f:v=>v.toFixed(1)},
-];
 const nst = {
   str: store.get("nst:str","all"),
-  id: store.get("nst:goalie",""), hidden: store.get("nst:hidden", []), sort:{k:"gsaa",dir:-1}, q:"",
+  id: store.get("nst:goalie",""), hidden: store.get("nst:hidden", []),
   data:{}, summary:null, failed:false
 };
 if(!NST_STR.some(s=>s[0]===nst.str)) nst.str="all";
@@ -362,40 +348,20 @@ function nstDanger(){
   $("#dzTbl thead").innerHTML = `<tr><th class="l">Danger</th><th>Shots</th><th>Share</th><th>GA</th><th>SV%</th>${g?"<th>League</th><th>GSAA</th>":""}</tr>`;
   $("#dzTbl tbody").innerHTML = cells.map(c=>`<tr data-dz="${c.k}"><td class="l">${state.gfx?`<i style="background:${c.thin||c.sv==null?ZC.hatch:c.fill}"></i>`:""}${c.t}</td><td class="num">${c.sa}</td><td class="num">${pct(c.share)}</td><td class="num">${c.ga}</td><td class="num">${c.sv==null?"–":fmtSv(c.sv)}</td>${g?`<td class="num">${fmtSv(c.lsv)}</td><td class="num ${c.gsaa>0?"good":c.gsaa<0?"bad":""}">${signed(c.gsaa,2)}</td>`:""}</tr>`).join("");
 }
-function nstTable(){
-  const rec = nst.str==="all", COLS = NST_COLS.filter(c=>rec||!c.rec);
-  if(!COLS.some(c=>c.k===nst.sort.k)) nst.sort={k:"gsaa",dir:-1};
-  const t=nst.q.trim().toLowerCase(), c=COLS.find(c=>c.k===nst.sort.k);
-  const val=(r,k)=>{ const c=COLS.find(c=>c.k===k); return c&&c.own ? HUD_WAR.get(r.nhl) : c&&c.rec ? NHL_REC(r)?.[k] : r[k]; };
-  const list=nstRows().filter(r=>!t||r.name.toLowerCase().includes(t)||r.team.toLowerCase().includes(t))
-    .sort((a,b)=>{ const A=val(a,c.k),B=val(b,c.k); if(A==null) return 1; if(B==null) return -1; return (typeof A==="string"?A.localeCompare(B):A-B)*nst.sort.dir; });
-  $("#nstTbl thead tr").innerHTML = COLS.map(c=>`<th data-k="${c.k}" class="${c.l?"l":""}" ${c.k===nst.sort.k?`aria-sort="${nst.sort.dir<0?"descending":"ascending"}"`:""}>${c.t}</th>`).join("");
-  $("#nstTbl tbody").innerHTML = list.length ? list.map(r=>`<tr${r.nhl!=null?` data-id="${r.nhl}"`:""}>`+COLS.map(c=>{
-    const v=val(r,c.k);
-    if(c.k==="name"){ const g=r.nhl!=null&&byId.get(r.nhl); return `<td class="l"><b>${esc(v)}</b>${g?`<small class="nst-who">${g.catches==="R"?"Catches right":"Catches left"}${g.born?` · ${age(g.born)} yrs`:""} · <a href="#" data-open="${g.id}">Profile</a></small>`:""}</td>`; }
-    if(c.l) return `<td class="l">${esc(v)}</td>`;
-    const txt = v==null ? "–" : c.f ? c.f(v) : v;
-    return `<td class="num ${c.c&&v!=null?(v>0?"good":v<0?"bad":""):""}">${txt}</td>`;
-  }).join("")+`</tr>`).join("") : `<tr><td class="empty" colspan="${COLS.length}">No goalies match.</td></tr>`;
-}
 function renderNst(){
-  if(nst.failed){   // the lessons have their own data, so they stay
-    const wrap=$("#nstSec .nst-tbl"); wrap.className="empty nst-tbl"; wrap.textContent="The Natural Stat Trick table could not be loaded. It appears once the morning stats run has saved it."; return; }
+  if(nst.failed) return;   // the lessons have their own data, so they stay
   if(!nst.data.all) return;
   $("#nstNote").innerHTML = `Data courtesy of <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a>`;
-  $("#nstStr").innerHTML = $("#dzStr").innerHTML = segBtns(NST_STR, nst.str);
+  $("#dzStr").innerHTML = segBtns(NST_STR, nst.str);
   const opts=[...nstRows()].sort((a,b)=>last(a.name).localeCompare(last(b.name)));
   $("#dzGoalie").innerHTML = `<option value="">All goalies (league)</option>` + opts.map(r=>`<option value="${esc(r.key)}" ${r.key===nst.id?"selected":""}>${esc(r.name)} · ${esc(r.team)} (${r.sa} shots)</option>`).join("");
-  nstDanger(); nstTable();
+  nstDanger();
 }
 ["#nstSec","#dzSec"].forEach(sel=>$(sel).addEventListener("click",e=>{
   const a=e.target.closest("[data-open]"); if(a){ e.preventDefault(); openGoalie(+a.dataset.open); return; }
-  const sb=e.target.closest("#nstStr button, #dzStr button"); if(sb){ nst.str=sb.dataset.v; store.set("nst:str",nst.str); if(!nstRows().some(r=>r.key===nst.id)) nst.id=""; renderNst(); return; }
+  const sb=e.target.closest("#dzStr button"); if(sb){ nst.str=sb.dataset.v; store.set("nst:str",nst.str); if(!nstRows().some(r=>r.key===nst.id)) nst.id=""; renderNst(); return; }
   if(e.target.closest("#dzHide")){ nst.hidden = nst.hidden.includes("dmap") ? nst.hidden.filter(k=>k!=="dmap") : [...nst.hidden,"dmap"]; store.set("nst:hidden",nst.hidden); renderNst(); return; }
-  const th=e.target.closest("#nstTbl th"); if(th){ const k=th.dataset.k; nst.sort = nst.sort.k===k ? {k,dir:-nst.sort.dir} : {k,dir:(NST_COLS.find(c=>c.k===k).l?1:-1)}; nstTable(); return; }
-  const r=e.target.closest("#nstTbl tr[data-id]"); if(r) window.STATS_101?.follow(+r.dataset.id);
 }));
-$("#nstQ").addEventListener("input",e=>{ nst.q=e.target.value; nstTable(); });
 $("#dzGoalie").addEventListener("change",e=>{ nst.id=e.target.value; store.set("nst:goalie",nst.id); renderNst(); });
 ["#nstSec","#dzSec"].forEach(sel=>$(sel).addEventListener("mousemove",e=>{
   const z=e.target.closest("svg [data-dz]");
@@ -422,4 +388,3 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",renderNst);
   renderNst();
   dispatchEvent(new Event("grj-nst"));   // other views listen for this; the Goalie Oracle reads oracle-hud-data.js
 })();
-addEventListener("stats101",()=>{ if(nst.data.all) nstTable(); });

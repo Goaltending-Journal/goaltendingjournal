@@ -1,0 +1,77 @@
+/* Super Grid (#sgSec on goalies.html): one table for every number. No frame: hairlines, a frozen name column and league-rank color. */
+#sgSec{--hair:color-mix(in srgb,var(--fog) 35%,transparent);--sg-mix:58;--sg-bg:var(--ice)}
+.sg-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 28px;padding-bottom:18px}
+.sg-h h2{margin:0;font:600 clamp(30px,4vw,44px)/1.05 var(--display);letter-spacing:-.015em;color:var(--chalk)}
+.sg-h p{margin:12px 0 0;font:17px/1.55 var(--f-body);color:var(--fog)}
+#sgSec button{cursor:pointer}
+#sgSec :is(button,select,input,#sgWrap):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#sgGroups{display:flex;overflow-x:auto;scrollbar-width:none;border-block:1px solid var(--hair)}
+#sgGroups button{flex:none;border:0;border-bottom:2px solid transparent;background:none;padding:13px 10px 11px;color:var(--mute);font:600 13.5px/1 var(--f-body);white-space:nowrap}
+#sgGroups button:first-child{padding-left:0}
+#sgGroups button:hover{color:var(--chalk)}
+#sgGroups button[aria-pressed="true"]{color:var(--chalk);border-color:var(--gold)}
+.sg-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:12px 0}
+.sg-bar :is(input,select){border:0;border-bottom:1px solid var(--hair);border-radius:0;background:var(--sg-bg);color:var(--chalk);font:14.5px/1.2 var(--f-body);padding:7px 2px}
+.sg-bar input{width:170px}.sg-bar input::placeholder{color:var(--mute)}
+.sg-bar .seg{margin-left:auto}
+#sgFull,#sgClear{border:0;background:none;padding:7px 0 6px;color:var(--crease);font:600 13px/1.2 var(--f-body)}
+#sgFull:hover,#sgClear:hover{color:var(--chalk)}
+/* the table */
+#sgWrap{overflow:auto;max-height:calc(100vh - 130px);min-height:320px;border-bottom:1px solid var(--hair);scrollbar-width:thin;scrollbar-color:var(--hair) transparent;overscroll-behavior-x:contain}
+#sgTbl{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font:500 13.5px/1 var(--mono,ui-monospace,monospace);font-variant-numeric:tabular-nums}
+#sgTbl :is(th,td){height:34px;padding:0 11px;border:0;border-bottom:1px solid color-mix(in srgb,var(--fog) 14%,transparent);text-align:right;white-space:nowrap;color:var(--chalk)}
+#sgTbl thead :is(th,td){position:sticky;z-index:2;background:var(--sg-bg);text-transform:none;letter-spacing:0}
+#sgTbl .sg-g :is(th,td){top:0;height:28px;text-align:left;border-bottom:0}
+#sgTbl .sg-g th span{position:sticky;left:234px;font:600 14px/1 var(--display);color:var(--chalk)}
+#sgTbl .sg-c th{top:28px;height:34px;padding:0;border-bottom:1px solid var(--hair)}
+#sgTbl .sg-c button{width:100%;height:100%;border:0;background:none;padding:0 11px;color:var(--fog);font:600 12px/1 var(--f-body);text-align:right}
+#sgTbl .sg-c button:hover{color:var(--chalk)}
+#sgTbl .sg-c [aria-sort] button{color:var(--gold)}
+#sgTbl .sg-c [aria-sort]::after{content:none}
+#sgTbl .sg-c [aria-sort="descending"]{box-shadow:inset 0 -2px var(--gold)}
+#sgTbl .sg-c [aria-sort="ascending"]{box-shadow:inset 0 2px var(--gold)}
+#sgTbl .sg-c .f,#sgTbl .sg-g th{border-left:1px solid var(--hair)}
+#sgTbl tr>:first-child{position:sticky;left:0;z-index:1;width:222px;min-width:222px;max-width:222px;overflow:hidden;padding:0 10px 0 0;background:var(--sg-bg);text-align:left;border-right:1px solid var(--hair);font-family:var(--f-body)}
+#sgTbl thead tr>:first-child{z-index:3}
+#sgTbl .sg-c th:first-child button{padding-left:34px;text-align:left}
+#sgTbl tbody th i{display:inline-block;width:24px;margin-right:10px;text-align:right;font:500 11.5px/1 var(--mono,ui-monospace,monospace);color:var(--mute)}
+#sgTbl tbody th button{white-space:nowrap;border:0;background:none;padding:0;color:var(--chalk);font:600 13.5px/1.2 var(--f-body)}
+#sgTbl tbody th button:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+#sgTbl tbody th small{margin-left:7px;color:var(--mute);font:500 11px/1 var(--f-body)}
+#sgTbl tbody tr{cursor:pointer}
+#sgTbl tbody tr:hover>*{box-shadow:inset 0 1px var(--fog),inset 0 -1px var(--fog)}
+#sgTbl .hi{background:color-mix(in srgb,var(--z-good) calc(var(--a)*var(--sg-mix)*.01%),transparent)}
+#sgTbl .lo{background:color-mix(in srgb,var(--z-bad) calc(var(--a)*var(--sg-mix)*.01%),transparent)}
+#sgTbl :is(.no,.thin){color:var(--mute)}
+#sgTbl .pin th button,#sgTbl .pin i{color:var(--gold)}
+#sgTbl .pin i::before{content:"•"}
+#sgTbl .pin:has(+tr:not(.pin))>*{border-bottom:2px solid var(--gold)}
+#sgTbl .sg-none{padding:28px 0;text-align:left;color:var(--fog);font-family:var(--f-body)}
+/* Heat Wall: the whole league at once, color only */
+.wall #sgWrap{max-height:none}
+.wall #sgTbl{width:100%;table-layout:fixed}
+.wall #sgTbl tbody :is(th,td){height:14px;padding:0;border-bottom:1px solid var(--sg-bg)}
+.wall #sgTbl tbody td{border-left:1px solid var(--sg-bg);font-size:0}
+.wall #sgTbl :is(.no,.thin){background:color-mix(in srgb,var(--fog) 9%,transparent)}
+.wall #sgSec,.wall{--sg-mix:100}
+.wall #sgTbl tr>:first-child{width:178px;min-width:178px;max-width:178px}
+.wall #sgTbl tbody th button{font-size:11px;line-height:13px}.wall #sgTbl tbody th small{font-size:9.5px;margin-left:5px}.wall #sgTbl tbody th i{width:18px;margin-right:6px;font-size:9.5px}
+.wall #sgTbl .sg-g th{overflow:hidden;padding:0 0 0 4px}.wall #sgTbl .sg-g th span{position:static;font-size:11px}
+.wall #sgTbl .sg-c th{height:104px;vertical-align:bottom}
+.wall #sgTbl .sg-c th:not(:first-child) button{padding:6px 0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;text-align:left}
+.wall #sgTbl .sg-c th:first-child button{height:34px;padding-left:24px}
+/* full screen */
+#sgSec.full{position:fixed;inset:0;z-index:35;display:flex;flex-direction:column;padding:16px 22px;background:var(--sg-bg)}
+#sgSec.full .sg-h{padding-bottom:12px}#sgSec.full .sg-h h2{font-size:26px}#sgSec.full .sg-h p{display:none}
+#sgSec.full #sgWrap{flex:1;max-height:none;min-height:0}
+.sg-lock{overflow:hidden}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #sgSec{--sg-mix:42}:root:not([data-theme="dark"]) #sgSec.wall{--sg-mix:90}}
+:root[data-theme="light"] #sgSec{--sg-mix:42}:root[data-theme="light"] #sgSec.wall{--sg-mix:90}
+:root[data-theme="dark"] #sgSec{--sg-mix:58}:root[data-theme="dark"] #sgSec.wall{--sg-mix:100}
+@media (max-width:700px){
+  .sg-bar input{flex:1 1 100%;width:auto}.sg-bar .seg{margin-left:0}
+  #sgTbl tr>:first-child{width:138px;min-width:138px;max-width:138px}#sgTbl tbody th i{display:none}#sgTbl .sg-c th:first-child button{padding-left:0}#sgTbl .sg-g th span{left:148px}
+  #sgTbl tbody th button{font-size:12.5px}
+  .wall #sgTbl{width:max-content}.wall #sgTbl :is(th,td):not(:first-child):not([colspan]){width:16px;min-width:16px}
+  #sgSec.full{padding:12px 14px}
+}
