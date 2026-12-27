@@ -36,6 +36,7 @@
 .s1-eq{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 22px}
 .s1-eq b{display:block;font:600 34px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--chalk);width:max-content;padding-bottom:5px;border-bottom:2px solid transparent}
 .s1-eq span{display:block;margin-top:8px;font:13px/1.35 var(--f-body);color:var(--fog)}
+.s1-eq+.s1-eq{margin-top:20px}
 .s1-eq i{font:300 30px/1.1 var(--display);font-style:normal;color:var(--mute)}
 .s1-eq .s1-r b{border-color:var(--gold)}
 .s1-eq .good b{color:var(--good)}.s1-eq .bad b{color:var(--bad)}
@@ -73,6 +74,7 @@
 .s1-bar input[type=search]{width:220px;max-width:100%;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:none;color:var(--chalk);font:15px/1.2 var(--f-body);padding:7px 2px}
 .s1-src{margin:0}
 .s1-src div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.s1-fix div{grid-template-columns:250px minmax(0,1fr)}
 .s1-src dt{font:600 17px/1.4 var(--display)}.s1-src dd{margin:0;font:15px/1.55 var(--f-body);color:var(--fog)}
 .s1-go{margin:0}.s1-go a{padding-bottom:4px;border-bottom:2px solid var(--gold);color:var(--chalk);font:600 17px/1.5 var(--display);text-decoration:none}
 @media (max-width:1100px){.s1-two{grid-template-columns:minmax(0,1fr)}}

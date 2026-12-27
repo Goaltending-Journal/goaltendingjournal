@@ -21,7 +21,8 @@
   const row = (...p) => `<div class="s1-eq">${p.map((x) => typeof x === "string" ? `<i>${x}</i>` : `<div${x[2] ? ` class="${x[2]}"` : ""}><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`;
   const tone = (v) => "s1-r " + (v > 0 ? "good" : v < 0 ? "bad" : "");
   const SUMS = {
-    1: (g, n) => row([g.sa - g.ga, `saves by ${n}`], "÷", [g.sa, "shots faced"], "=", [fmtSv((g.sa - g.ga) / g.sa), `save %, league ${fmtSv(D.lg)}`, "s1-r"]),
+    1: (g, n) => row([g.sa - g.ga, `saves by ${n}`], "÷", [g.sa, "shots faced"], "=", [fmtSv((g.sa - g.ga) / g.sa), `save %, league ${fmtSv(D.lg)}`, "s1-r"])
+      + (g.toi ? row([g.ga, `${g.ga === 1 ? "goal" : "goals"} allowed`], "÷", [one(g.toi / 60), "60-minute games"], "=", [(60 * g.ga / g.toi).toFixed(2), "GAA", "s1-r"]) : ""),
     2: (g, n) => row([one(g.ga + g.gsaa), "goals an average goalie allows"], "−", [g.ga, `${g.ga === 1 ? "goal" : "goals"} ${n} allowed`], "=", [sg(g.gsaa), "GSAA", tone(g.gsaa)]),
     4: (g, n) => row([one(g.ga + g.gsax), "expected goals against"], "−", [g.ga, `${g.ga === 1 ? "goal" : "goals"} ${n} allowed`], "=", [sg(g.gsax), "GSAx", tone(g.gsax)]),
     5: (g) => g.war == null ? "" : row([sg(g.gsar), "goals above replacement"], "÷", [D.gpw.toFixed(1), "goals per win"], "=", [sg(g.war), "WAR", tone(g.war)]),
@@ -72,6 +73,10 @@
     $("#s1-look").textContent = `The shots ${n} faced had an average goal chance of ${(100 * x).toFixed(1)}%, against ${(100 * LG.xgs).toFixed(1)}% for the league. That’s ${Math.abs(d) < .002 ? "about the usual mix" : d < 0 ? "an easier mix than most" : "a harder mix than most"}.`;
     danger(g); hdPlot(); warBars();
   }
+  /* The Basics: the two goalies with nearly the same save % and the widest gap in GSAx, 300+ shots each */
+  const pool = KN.filter((g) => g.sa >= 300), svp = (g) => 1 - g.ga / g.sa; let pair = null;
+  for (const a of pool) for (const b of pool) if (a.gsax > 1 && b.gsax < -1 && Math.abs(svp(a) - svp(b)) <= .002 && (!pair || a.gsax - b.gsax > pair[0].gsax - pair[1].gsax)) pair = [a, b];
+  if (pair) $("#s1-pair").textContent = `This season, ${pair.map((g) => `${g.n} (${fmtSv(svp(g))})`).join(" and ")} have nearly the same save %. Once shot quality counts, ${last(pair[0].n)} has saved ${one(pair[0].gsax)} goals more than expected, and ${last(pair[1].n)} has allowed ${one(-pair[1].gsax)} more than expected.`;
   const pick = $("#s1Goalie");
   pick.innerHTML = [...ALL].sort((a, b) => last(a.n).localeCompare(last(b.n))).map((g) => `<option value="${g.id}">${esc(g.n)} · ${esc(g.t)}</option>`).join("");
   pick.addEventListener("change", () => follow(+pick.value));

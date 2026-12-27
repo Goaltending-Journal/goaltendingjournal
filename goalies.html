@@ -838,24 +838,11 @@ tbody tr:last-child td{border-bottom:0}
   <!-- Advanced Goalie Stats 101 (Goldy, 2026-12-27; was Advanced Stats): seven lessons that build on each other, all following one goalie, then a lookup table and who publishes what. No frames. goalie-stats-101.js/.css; the older charts keep their own scripts and ids, so old links (#lbSec, #gsaxSec, #impSec, #scatterSec, #nstTbl) still land here -->
   <section id="nstSec" class="s1" aria-labelledby="h-s1">
     <header class="s1-h"><h2 id="h-s1">Advanced Goalie Stats 101</h2>
-      <p>The numbers hockey analysts use to judge goalies, explained one at a time. Pick a goalie to follow and see how each number is worked out.</p></header>
+      <p>The numbers hockey analysts use to judge goalies today, and why they replaced save % and GAA. Pick a goalie to follow and see how each number is worked out.</p></header>
     <div class="s1-follow"><label for="s1Goalie">Follow</label><select id="s1Goalie"></select><button type="button" id="s1Open">Profile</button>
       <nav aria-label="Lessons"><ol id="s1Nav"></ol></nav></div>
-    <article class="s1-l" id="s1-sv" aria-labelledby="h-s1-sv">
-      <span class="s1-n" aria-hidden="true">01</span>
-      <div class="s1-b">
-        <header><h3 id="h-s1-sv">Save % and GAA</h3><p>Save percentage and goals-against average</p></header>
-        <div class="s1-t"><p>Save % is saves divided by shots on goal. GAA is goals allowed per 60 minutes. Every other stat on this page starts from these two.</p></div>
-        <div class="s1-sum" data-sum="1" aria-live="polite"></div>
-        <div class="s1-two">
-          <div class="viz" id="workBox"><h4>Shots faced: saves and goals against</h4><div class="chart" id="c-workload"></div></div>
-          <div class="viz" id="scatterSec"><h4>Save % against GAA</h4><div class="chart" id="c-scatter"></div></div>
-        </div>
-        <dl class="s1-use"><div><dt>What it tells you</dt><dd>How often a goalie stops the puck.</dd></div><div><dt>What it misses</dt><dd>Shot quality. A tap-in and a long wrist shot count the same.</dd></div><div><dt>For coaches</dt><dd>Treat it as a starting point, not a verdict.</dd></div></dl>
-      </div>
-    </article>
     <article class="s1-l" id="s1-gsaa" aria-labelledby="h-s1-gsaa">
-      <span class="s1-n" aria-hidden="true">02</span>
+      <span class="s1-n" aria-hidden="true">01</span>
       <div class="s1-b">
         <header><h3 id="h-s1-gsaa">GSAA</h3><p>Goals saved above average</p></header>
         <div class="s1-t"><p>Take the shots a goalie faced and ask how many goals a league-average goalie would have allowed on them. The difference is GSAA. Above zero is better than average.</p></div>
@@ -866,11 +853,11 @@ tbody tr:last-child td{border-bottom:0}
           <div class="lb-card"><div class="lb-plot" id="lbPlot"></div><ol class="lb-list" id="lbList"></ol></div>
           <p class="s1-cap" id="lbFoot"></p>
         </div>
-        <dl class="s1-use"><div><dt>What it tells you</dt><dd>How far a goalie is from average, in goals.</dd></div><div><dt>What it misses</dt><dd>Shot quality again. It also grows with playing time, so starters can pull away in both directions.</dd></div><div><dt>For coaches</dt><dd>Goals are easier to talk about than decimals: “you saved us five goals.”</dd></div></dl>
+        <dl class="s1-use"><div><dt>What it tells you</dt><dd>How far a goalie is from average, in goals.</dd></div><div><dt>What it misses</dt><dd>Shot quality. A tap-in and a long wrist shot still count the same. It also grows with playing time, so starters can pull away in both directions.</dd></div><div><dt>For coaches</dt><dd>Goals are easier to talk about than decimals: “you saved us five goals.”</dd></div></dl>
       </div>
     </article>
     <article class="s1-l" id="s1-hd" aria-labelledby="h-s1-hd">
-      <span class="s1-n" aria-hidden="true">03</span>
+      <span class="s1-n" aria-hidden="true">02</span>
       <div class="s1-b">
         <header><h3 id="h-s1-hd">Shot Danger</h3><p>High-, medium- and low-danger save %</p></header>
         <div class="s1-t"><p>Not every shot is equal, so analysts sort them by where they come from. High-danger shots come from the areas closest to the net, where the most goals are scored. Each level then gets its own save %.</p></div>
@@ -881,7 +868,7 @@ tbody tr:last-child td{border-bottom:0}
       </div>
     </article>
     <article class="s1-l" id="gsaxSec" aria-labelledby="h-gsaxSec">
-      <span class="s1-n" aria-hidden="true">04</span>
+      <span class="s1-n" aria-hidden="true">03</span>
       <div class="s1-b">
         <header><h3 id="h-gsaxSec">GSAx</h3><p>Goals saved above expected</p></header>
         <div class="s1-t"><p>An expected goals (xG) model gives every shot a chance of going in. A 0.10 shot scores about one time in ten. Add up every shot a goalie faced, subtract the goals allowed, and you have GSAx.</p><p id="s1-look"></p></div>
@@ -891,7 +878,7 @@ tbody tr:last-child td{border-bottom:0}
       </div>
     </article>
     <article class="s1-l" id="s1-war" aria-labelledby="h-s1-war">
-      <span class="s1-n" aria-hidden="true">05</span>
+      <span class="s1-n" aria-hidden="true">04</span>
       <div class="s1-b">
         <header><h3 id="h-s1-war">WAR</h3><p>Wins above replacement</p></header>
         <div class="s1-t"><p>WAR turns goals into wins. It compares a goalie with a replacement, the kind of goalie a club could call up. Ours is everyone outside the league’s 64 busiest goalies. <span id="s1-gpw"></span></p></div>
@@ -901,7 +888,7 @@ tbody tr:last-child td{border-bottom:0}
       </div>
     </article>
     <article class="s1-l" id="impSec" aria-labelledby="h-impSec">
-      <span class="s1-n" aria-hidden="true">06</span>
+      <span class="s1-n" aria-hidden="true">05</span>
       <div class="s1-b">
         <header><h3 id="h-impSec">Impact GSAx</h3><p>Which saves mattered most?</p></header>
         <div class="s1-t"><p>A save in a tied third period matters more than one in a 6-1 game. Impact GSAx counts each save by how much a goal there would have changed the game. Close means a one-goal or tied game, and late is the 3rd period or overtime.</p></div>
@@ -913,13 +900,35 @@ tbody tr:last-child td{border-bottom:0}
       </div>
     </article>
     <article class="s1-l" id="rangeBox" aria-labelledby="h-rangeBox">
-      <span class="s1-n" aria-hidden="true">07</span>
+      <span class="s1-n" aria-hidden="true">06</span>
       <div class="s1-b">
         <header><h3 id="h-rangeBox">Sample Size</h3><p>How sure can we be?</p></header>
         <div class="s1-t"><p id="shrinkSub"></p></div>
         <div class="s1-sum" data-sum="7" aria-live="polite"></div>
         <div class="viz"><h4>Where each goalie’s true save % most likely sits</h4><div class="flegend" id="shrinkKey"></div><div class="chart" id="c-shrink"></div><button class="hidebtn" data-more="shrink" hidden></button></div>
         <dl class="s1-use"><div><dt>What it tells you</dt><dd>How much of a goalie’s save % you can trust yet.</dd></div><div><dt>What it misses</dt><dd>Why it happened. A range can’t separate health, workload or team defense.</dd></div><div><dt>For coaches</dt><dd>Be patient with a hot or cold start. When two ranges overlap a lot, you can’t yet say who is better.</dd></div></dl>
+      </div>
+    </article>
+
+    <article class="s1-l" id="s1-sv" aria-labelledby="h-s1-sv">
+      <span class="s1-n" aria-hidden="true">07</span>
+      <div class="s1-b">
+        <header><h3 id="h-s1-sv">The Basics: Save % and GAA</h3><p>Where it all started, and why the game moved on</p></header>
+        <div class="s1-t"><p>Save % is saves divided by shots on goal. GAA is goals allowed per 60 minutes. For decades, these two numbers were how goalies were judged.</p><p>Both are out of date as a measure of a goalie’s own value. Neither one accounts for shot quality or the team’s defensive environment, so a goalie behind a leaky defense can look worse than they are, and a sheltered goalie can look better.</p><p id="s1-pair"></p></div>
+        <div class="s1-sum" data-sum="1" aria-live="polite"></div>
+        <div><h4>Every modern stat is an upgrade on these two</h4>
+        <dl class="s1-src s1-fix">
+          <div><dt>Is that save % any good?</dt><dd><a href="#s1-gsaa">GSAA</a> compares it with the league average, in goals.</dd></div>
+          <div><dt>How hard were the shots?</dt><dd><a href="#s1-hd">Shot Danger</a> sorts them by location, and <a href="#gsaxSec">GSAx</a> gives each one a chance of going in.</dd></div>
+          <div><dt>What was the goalie worth?</dt><dd><a href="#s1-war">WAR</a> turns those goals into wins.</dd></div>
+          <div><dt>Did the saves matter?</dt><dd><a href="#impSec">Impact GSAx</a> counts each one by the game situation.</dd></div>
+          <div><dt>Is it skill or luck?</dt><dd><a href="#rangeBox">Sample Size</a> shows how much of the number to trust.</dd></div>
+        </dl></div>
+        <div class="s1-two">
+          <div class="viz" id="workBox"><h4>Shots faced: saves and goals against</h4><div class="chart" id="c-workload"></div></div>
+          <div class="viz" id="scatterSec"><h4>Save % against GAA</h4><div class="chart" id="c-scatter"></div></div>
+        </div>
+        <dl class="s1-use"><div><dt>What it tells you</dt><dd>What happened on the scoreboard: how many shots were stopped and how many goals went in.</dd></div><div><dt>What it misses</dt><dd>Shot quality and team defense. GAA also climbs when a team simply gives up more shots.</dd></div><div><dt>For coaches</dt><dd>Don’t judge or compare goalies on these two alone. Check GSAx first.</dd></div></dl>
       </div>
     </article>
 
