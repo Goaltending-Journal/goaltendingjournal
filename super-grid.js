@@ -7,7 +7,7 @@
   if (!D || !D.rows.length) { sec.hidden = true; return; }
   const COLS = D.cols.map((c, i) => ({ ...c, i })), GROUPS = [...new Set(COLS.map((c) => c.g))], at = Object.fromEntries(COLS.map((c) => [c.k, c.i]));
   const ROWS = D.rows.map(([id, name, team, v]) => ({ id, name, team, v }));
-  const st = { group: store.get("sg:group", "All"), wall: store.get("sg:wall", false), pins: store.get("sg:pins", []), sort: { i: at.war, dir: -1 }, q: "", team: "", min: 0 };
+  const st = { group: store.get("sg:group", "All"), wall: store.get("sg:wall", true), pins: store.get("sg:pins", []), sort: { i: at.war, dir: -1 }, q: "", team: "", min: 0 };
   if (st.group !== "All" && !GROUPS.includes(st.group)) st.group = "All";
 
   /* ---------- league ranks: 1 is best ---------- */
@@ -53,7 +53,7 @@
     table.tBodies[0].innerHTML = rows.map((r) => { const pin = st.pins.includes(r.id); return `<tr data-id="${r.id ?? ""}"${pin ? ' class="pin"' : ""}><th scope="row"><i>${pin ? "" : ++n}</i><button type="button" data-open="${r.id ?? ""}">${esc(r.name)}</button><small>${esc(r.team)}</small></th>${cols.map((c) => cell(r, c)).join("")}</tr>`; }).join("")
       || `<tr><td class="sg-none" colspan="${cols.length + 1}">No goalies match.</td></tr>`;
     $("#sgGroups").innerHTML = ["All", ...GROUPS.filter((g) => !st.wall || COLS.some((c) => c.g === g && c.b && c.of >= 25))].map((g) => `<button type="button" data-g="${g}" aria-pressed="${g === st.group}">${g}</button>`).join("");
-    $("#sgView").innerHTML = segBtns([["grid", "Numbers"], ["wall", "Heat Wall"]], st.wall ? "wall" : "grid");
+    $("#sgView").innerHTML = segBtns([["wall", "Heat Wall"], ["grid", "Numbers"]], st.wall ? "wall" : "grid");
     $("#sgClear").hidden = !st.pins.length;
   }
   $("#sgTeam").innerHTML = `<option value="">All teams</option>` + [...new Set(ROWS.map((r) => r.team))].sort().map((t) => `<option>${esc(t)}</option>`).join("");
