@@ -154,7 +154,7 @@
       hx.globalCompositeOperation = "source-over"; hx.globalAlpha = 1; if (!wide) return;
       hx.font = "500 11.5px " + mono; hx.textBaseline = "middle"; hx.textAlign = "center";
       gal.bands.slice(0, 3).forEach(([from, to, n, ga], b) => { if (!n) return; const lx = x + [0, -128, 128][b], ly = y + Rg + 34, rr = rAt((from + to) / 2, b), off = Math.max(-rr * .8, Math.min(rr * .8, lx - x)), px = x + off, py = y + Math.sqrt(rr * rr - off * off);
-        hx.globalAlpha = k * .8; hx.strokeStyle = "#e6f5ef"; ring(px, py, 6, "#e6f5ef"); hx.beginPath(); hx.moveTo(px, py + 6); hx.lineTo(lx, y + Rg + 8); hx.lineTo(lx, ly - 10); hx.stroke(); hx.globalAlpha = k; hx.fillStyle = "#eef4f2"; hx.fillText(BAND[b][1], lx, ly); hx.fillStyle = "#a9bab6"; hx.fillText(`${n} shots, ${ga} in`, lx, ly + 16); }); hx.globalAlpha = 1;
+        hx.globalAlpha = k * .8; hx.strokeStyle = "#e6f5ef"; ring(px, py, 6, "#e6f5ef"); hx.beginPath(); hx.moveTo(px, py + 6); hx.lineTo(lx, y + Rg + 8); hx.lineTo(lx, ly - 10); hx.stroke(); hx.globalAlpha = k; hx.fillStyle = "#eef4f2"; hx.fillText(BAND[b][1], lx, ly); hx.fillStyle = "#a9bab6"; hx.fillText(`${n} ${n === 1 ? "shot" : "shots"}, ${ga} in`, lx, ly + 16); }); hx.globalAlpha = 1;
     }
 
     // ---------- dashboard ----------
