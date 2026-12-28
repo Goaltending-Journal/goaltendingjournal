@@ -13,7 +13,8 @@
 
 ## v0.49.10 · 27 December 2026
 - **Join the GRP:** free sign-up is open. Leave your first name and email, and tick the box if you want the Monthly Brief by email. Members get the meeting link for the monthly Workshops.
-- **About:** Join is now on the left rail in place of Settings. Settings is still at the bottom of every page.
+- **About:** Join is now on the left rail in place of Settings. Settings is still at the bottom of every page. Mission, For Coaches, For Researchers and For Everyone have new wording.
+- **Contact:** a contact form is now in Settings, at the bottom of every page.
 - **NHL Depth Charts:** every club now has its emergency backup, and each one opens a page of their own: day job, hockey path and the nights they were on call.
 - **Advanced Stats 101:** Advanced Stats is now seven short lessons on the numbers that replaced Save % and GAA. Pick a goalie to follow, and every lesson works out the number with that goalie's season. A short Primer at the top shows the route.
 - **Stats Super Grid:** a new Toolkit with every number we track for every goalie in the NHL this season, in one table. Sort any column, pin goalies to compare them, or see the whole league at once on the Heat Wall.
@@ -31,7 +32,7 @@
 - **A new Goalie Oracle.** Every goalie who has played this season on one turning ladder of light, best to worst, re-sorted by whichever stat you pick. Click a goalie to see every shot they have faced as a galaxy of dots, with goals against in white. The frame's light follows the spin and takes the color of the goalie you point at.
 
 ## v0.49.8 · 24 December 2026
-- Donate is now called Support, with a new [Contributions](about.html#contributions) panel on how the GRP will give back to goaltending researchers through its virtual Conferences.
+- Donate is now called Support.
 - Photo credit: the photography across the site is by Trent Swanson and Mountain Town Hockey. The credit is in Ethics & Standards, under [Licensing](about.html#std-11-2).
 - Research 101 has a new opening page: a close-up from the ice up top, then the five lessons as direct links. Lessons you've finished are marked, and the link picks up where you left off.
 - The Tracking Model Guide opens on a looping clip of the model at work: a goalie in practice with the wireframe drawn on. Its eight steps are direct links too.
