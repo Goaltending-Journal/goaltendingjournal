@@ -39,6 +39,6 @@ All four are free under the SIL Open Font License. Retired: Fjalla One, Jost, So
 ## Words (Goldy, 2026-12-28)
 - Tagline: **Goaltending research made practical.**
 - Second line, for headlines and posts: **From the Lab to the Crease**
-- Description: An open-source project dedicated to evidence-based ice hockey goaltending research.
+- Description: An open-source project dedicated to supporting ice hockey goaltending research.
 
 The Instagram photo is `grp-ring-icon.svg`.
