@@ -8,10 +8,10 @@
 "nat": "RUS",
 "now": "NYI",
 "num": 40,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"NHL|New York Islanders": 15
+"NHL|New York Islanders": 16
 }
 },
 "8474593": {
@@ -22,7 +22,7 @@
 "nat": "SWE",
 "now": "FLA",
 "num": 25,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Florida Panthers": 24
@@ -36,10 +36,10 @@
 "nat": "CAN",
 "now": "NJD",
 "num": 34,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"NHL|New Jersey Devils": 14
+"NHL|New Jersey Devils": 15
 }
 },
 "8475311": {
@@ -50,7 +50,7 @@
 "nat": "CAN",
 "now": "LAK",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Los Angeles Kings": 21
@@ -64,10 +64,10 @@
 "nat": "CAN",
 "now": "CBJ",
 "num": 33,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"NHL|Columbus Blue Jackets": 20
+"NHL|Columbus Blue Jackets": 21
 }
 },
 "8475683": {
@@ -78,7 +78,7 @@
 "nat": "RUS",
 "now": "TOR",
 "num": 72,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Toronto Maple Leafs": 20
@@ -92,7 +92,7 @@
 "nat": "CAN",
 "now": "MIN",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Iowa Wild": 4,
@@ -107,10 +107,10 @@
 "nat": "CAN",
 "now": "COL",
 "num": 41,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"NHL|Colorado Avalanche": 12
+"NHL|Colorado Avalanche": 13
 }
 },
 "8475831": {
@@ -121,7 +121,7 @@
 "nat": "DEU",
 "now": "SEA",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Seattle Kraken": 20
@@ -135,22 +135,22 @@
 "nat": "DNK",
 "now": "EDM",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {}
 },
 "8476316": {
 "born": "1993-03-23",
 "club": "ANA",
-"last": "",
+"last": "AHL|San Diego Gulls",
 "name": "Laurent Brossoit",
 "nat": "CAN",
 "now": "ANA",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|San Diego Gulls": 13,
+"AHL|San Diego Gulls": 14,
 "NHL|Anaheim Ducks": 8
 }
 },
@@ -162,7 +162,7 @@
 "nat": "SWE",
 "now": "LAK",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Los Angeles Kings": 16
@@ -176,7 +176,7 @@
 "nat": "CAN",
 "now": "STL",
 "num": 50,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|St. Louis Blues": 12
@@ -190,7 +190,7 @@
 "nat": "USA",
 "now": "DET",
 "num": 36,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Detroit Red Wings": 19
@@ -204,7 +204,7 @@
 "nat": "RUS",
 "now": "TBL",
 "num": 88,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Tampa Bay Lightning": 27
@@ -213,16 +213,16 @@
 "8476914": {
 "born": "1994-04-28",
 "club": "NYR",
-"last": "",
+"last": "NHL|New York Rangers",
 "name": "Joonas Korpisalo",
 "nat": "FIN",
 "now": "NYR",
 "num": 70,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Hartford Wolf Pack": 1,
-"NHL|New York Rangers": 12
+"NHL|New York Rangers": 13
 }
 },
 "8476932": {
@@ -233,7 +233,7 @@
 "nat": "USA",
 "now": "TOR",
 "num": 41,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Toronto Maple Leafs": 20
@@ -247,7 +247,7 @@
 "nat": "USA",
 "now": "NJD",
 "num": 37,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|New Jersey Devils": 22
@@ -261,24 +261,24 @@
 "nat": "SWE",
 "now": "OTT",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"NHL|Ottawa Senators": 23
+"NHL|Ottawa Senators": 24
 }
 },
 "8477035": {
 "born": "1994-06-19",
 "club": "EDM",
-"last": "",
+"last": "AHL|Bakersfield Condors",
 "name": "Matt Tomkins",
 "nat": "CAN",
 "now": "EDM",
 "num": 90,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|Bakersfield Condors": 12,
+"AHL|Bakersfield Condors": 13,
 "NHL|Edmonton Oilers": 2
 }
 },
@@ -288,9 +288,9 @@
 "last": "AHL|Hershey Bears",
 "name": "Cal Petersen",
 "nat": "USA",
-"now": "",
+"now": "DAL",
 "num": 40,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Hershey Bears": 10
@@ -304,7 +304,7 @@
 "nat": "FIN",
 "now": "NSH",
 "num": 74,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Nashville Predators": 29
@@ -318,7 +318,7 @@
 "nat": "CAN",
 "now": "EDM",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Edmonton Oilers": 14
@@ -332,7 +332,7 @@
 "nat": "CAN",
 "now": "SJS",
 "num": 1,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|San Jose Barracuda": 17
@@ -346,7 +346,7 @@
 "nat": "CAN",
 "now": "CHI",
 "num": 41,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Hartford Wolf Pack": 4,
@@ -361,7 +361,7 @@
 "nat": "USA",
 "now": "CBJ",
 "num": 29,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Cleveland Monsters": 14
@@ -375,7 +375,7 @@
 "nat": "USA",
 "now": "VAN",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {}
 },
@@ -387,7 +387,7 @@
 "nat": "USA",
 "now": "SJS",
 "num": 33,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|San Jose Sharks": 17
@@ -401,7 +401,7 @@
 "nat": "CZE",
 "now": "NYI",
 "num": 41,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Hamilton Hammers": 15
@@ -415,7 +415,7 @@
 "nat": "USA",
 "now": "DAL",
 "num": 33,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Texas Stars": 19
@@ -429,7 +429,7 @@
 "nat": "LVA",
 "now": "TOR",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {}
 },
@@ -441,7 +441,7 @@
 "nat": "RUS",
 "now": "NYI",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|New York Islanders": 26
@@ -455,10 +455,10 @@
 "nat": "FIN",
 "now": "ANA",
 "num": 33,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"NHL|Anaheim Ducks": 16
+"NHL|Anaheim Ducks": 17
 }
 },
 "8478039": {
@@ -469,10 +469,10 @@
 "nat": "FIN",
 "now": "MTL",
 "num": 34,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|Laval Rocket": 17
+"AHL|Laval Rocket": 18
 }
 },
 "8478048": {
@@ -483,7 +483,7 @@
 "nat": "RUS",
 "now": "NYR",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|New York Rangers": 5
@@ -497,7 +497,7 @@
 "nat": "CAN",
 "now": "COL",
 "num": 39,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Colorado Avalanche": 20
@@ -511,7 +511,7 @@
 "nat": "CZE",
 "now": "PHI",
 "num": 80,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Philadelphia Flyers": 15
@@ -525,10 +525,10 @@
 "nat": "CAN",
 "now": "DET",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|Grand Rapids Griffins": 2
+"AHL|Grand Rapids Griffins": 3
 }
 },
 "8478492": {
@@ -539,10 +539,10 @@
 "nat": "RUS",
 "now": "SJS",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|San Jose Barracuda": 11
+"AHL|San Jose Barracuda": 12
 }
 },
 "8478499": {
@@ -553,7 +553,7 @@
 "nat": "CAN",
 "now": "VGK",
 "num": 33,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Vegas Golden Knights": 20
@@ -567,7 +567,7 @@
 "nat": "CZE",
 "now": "UTA",
 "num": 70,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Utah Mammoth": 28
@@ -581,7 +581,7 @@
 "nat": "USA",
 "now": "SEA",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Seattle Kraken": 19
@@ -595,7 +595,7 @@
 "nat": "CAN",
 "now": "",
 "num": 50,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Cincinnati Cyclones": 2
@@ -609,7 +609,7 @@
 "nat": "USA",
 "now": "DAL",
 "num": 1,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Dallas Stars": 10
@@ -623,7 +623,7 @@
 "nat": "FIN",
 "now": "",
 "num": 73,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Wheeling Nailers": 7
@@ -637,7 +637,7 @@
 "nat": "USA",
 "now": "WSH",
 "num": 79,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Washington Capitals": 8
@@ -651,7 +651,7 @@
 "nat": "USA",
 "now": "BUF",
 "num": 34,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Buffalo Sabres": 5
@@ -665,7 +665,7 @@
 "nat": "CAN",
 "now": "CAR",
 "num": 39,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Chicago Wolves": 13
@@ -679,10 +679,10 @@
 "nat": "USA",
 "now": "PHI",
 "num": 53,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"NHL|Philadelphia Flyers": 23
+"NHL|Philadelphia Flyers": 24
 }
 },
 "8479394": {
@@ -693,7 +693,7 @@
 "nat": "CAN",
 "now": "VGK",
 "num": 79,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Vegas Golden Knights": 20
@@ -707,7 +707,7 @@
 "nat": "SWE",
 "now": "MIN",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Iowa Wild": 1,
@@ -722,10 +722,10 @@
 "nat": "CZE",
 "now": "NJD",
 "num": 33,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|Utica Comets": 16
+"AHL|Utica Comets": 17
 }
 },
 "8479549": {
@@ -736,7 +736,7 @@
 "nat": "RUS",
 "now": "NSH",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {}
 },
@@ -748,7 +748,7 @@
 "nat": "CAN",
 "now": "WPG",
 "num": 74,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Winnipeg Jets": 27
@@ -762,7 +762,7 @@
 "nat": "USA",
 "now": "",
 "num": 80,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Reading Royals": 10
@@ -776,10 +776,10 @@
 "nat": "USA",
 "now": "DAL",
 "num": 29,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"NHL|Dallas Stars": 28
+"NHL|Dallas Stars": 29
 }
 },
 "8480022": {
@@ -790,10 +790,10 @@
 "nat": "CAN",
 "now": "BOS",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"NHL|Boston Bruins": 13
+"NHL|Boston Bruins": 14
 }
 },
 "8480045": {
@@ -804,7 +804,7 @@
 "nat": "FIN",
 "now": "BUF",
 "num": 1,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Buffalo Sabres": 21
@@ -818,10 +818,10 @@
 "nat": "USA",
 "now": "CAR",
 "num": 55,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|Chicago Wolves": 15
+"AHL|Chicago Wolves": 16
 }
 },
 "8480191": {
@@ -832,7 +832,7 @@
 "nat": "CAN",
 "now": "BUF",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Rochester Americans": 23
@@ -846,7 +846,7 @@
 "nat": "RUS",
 "now": "DET",
 "num": 80,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Detroit Red Wings": 16
@@ -860,7 +860,7 @@
 "nat": "CZE",
 "now": "BOS",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Providence Bruins": 16
@@ -874,7 +874,7 @@
 "nat": "USA",
 "now": "BOS",
 "num": 1,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Boston Bruins": 27
@@ -888,7 +888,7 @@
 "nat": "CAN",
 "now": "WSH",
 "num": 48,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Washington Capitals": 28
@@ -902,7 +902,7 @@
 "nat": "USA",
 "now": "SJS",
 "num": 36,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {}
 },
@@ -914,10 +914,10 @@
 "nat": "CZE",
 "now": "ANA",
 "num": 1,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"NHL|Anaheim Ducks": 19
+"NHL|Anaheim Ducks": 20
 }
 },
 "8480867": {
@@ -928,7 +928,7 @@
 "nat": "CAN",
 "now": "",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Laval Rocket": 13
@@ -942,10 +942,10 @@
 "nat": "CAN",
 "now": "TBL",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|Syracuse Crunch": 15
+"AHL|Syracuse Crunch": 16
 }
 },
 "8480947": {
@@ -956,7 +956,7 @@
 "nat": "FIN",
 "now": "VAN",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Vancouver Canucks": 15
@@ -970,10 +970,10 @@
 "nat": "CAN",
 "now": "STL",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"NHL|St. Louis Blues": 28
+"NHL|St. Louis Blues": 29
 }
 },
 "8481007": {
@@ -984,7 +984,7 @@
 "nat": "RUS",
 "now": "COL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {}
 },
@@ -996,7 +996,7 @@
 "nat": "FIN",
 "now": "NSH",
 "num": 29,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Nashville Predators": 11
@@ -1010,7 +1010,7 @@
 "nat": "CHE",
 "now": "FLA",
 "num": 40,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Florida Panthers": 14
@@ -1024,7 +1024,7 @@
 "nat": "SWE",
 "now": "OTT",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Ottawa Senators": 14
@@ -1038,7 +1038,7 @@
 "nat": "USA",
 "now": "WSH",
 "num": 78,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Hershey Bears": 8
@@ -1052,10 +1052,10 @@
 "nat": "USA",
 "now": "CHI",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"NHL|Chicago Blackhawks": 26
+"NHL|Chicago Blackhawks": 27
 }
 },
 "8481520": {
@@ -1066,7 +1066,7 @@
 "nat": "USA",
 "now": "",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|New Mexico Goatheads": 10
@@ -1080,7 +1080,7 @@
 "nat": "CAN",
 "now": "PIT",
 "num": 33,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Wilkes-Barre/Scranton Penguins": 15
@@ -1094,7 +1094,7 @@
 "nat": "CAN",
 "now": "COL",
 "num": 50,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Colorado Eagles": 9
@@ -1108,7 +1108,7 @@
 "nat": "DNK",
 "now": "TBL",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Syracuse Crunch": 16,
@@ -1123,7 +1123,7 @@
 "nat": "CAN",
 "now": "BUF",
 "num": 92,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Buffalo Sabres": 15
@@ -1137,7 +1137,7 @@
 "nat": "SWE",
 "now": "TBL",
 "num": 60,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "Liiga|HIFK": 21
@@ -1151,7 +1151,7 @@
 "nat": "RUS",
 "now": "CAR",
 "num": 52,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Carolina Hurricanes": 22
@@ -1165,7 +1165,7 @@
 "nat": "LVA",
 "now": "PIT",
 "num": 37,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Pittsburgh Penguins": 22
@@ -1179,10 +1179,10 @@
 "nat": "CAN",
 "now": "",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"ECHL|Florida Everblades": 2
+"ECHL|Florida Everblades": 3
 }
 },
 "8481692": {
@@ -1193,7 +1193,7 @@
 "nat": "USA",
 "now": "CGY",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Calgary Flames": 24
@@ -1207,7 +1207,7 @@
 "nat": "SWE",
 "now": "PHI",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Ontario Reign": 8
@@ -1221,7 +1221,7 @@
 "nat": "USA",
 "now": "NSH",
 "num": 1,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Atlanta Gladiators": 17
@@ -1235,7 +1235,7 @@
 "nat": "CAN",
 "now": "DET",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Toledo Walleye": 11
@@ -1249,7 +1249,7 @@
 "nat": "DEU",
 "now": "WPG",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|New Jersey Devils": 4,
@@ -1264,7 +1264,7 @@
 "nat": "SVK",
 "now": "TOR",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Toronto Marlies": 14
@@ -1278,7 +1278,7 @@
 "nat": "USA",
 "now": "CHI",
 "num": 33,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Rockford IceHogs": 7,
@@ -1293,7 +1293,7 @@
 "nat": "RUS",
 "now": "SJS",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|San Jose Sharks": 27
@@ -1307,7 +1307,7 @@
 "nat": "CAN",
 "now": "",
 "num": 68,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Hershey Bears": 1,
@@ -1322,7 +1322,7 @@
 "nat": "CAN",
 "now": "NYR",
 "num": 33,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|New York Rangers": 23
@@ -1336,7 +1336,7 @@
 "nat": "CAN",
 "now": "STL",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Springfield Thunderbirds": 14
@@ -1350,10 +1350,10 @@
 "nat": "CAN",
 "now": "EDM",
 "num": 27,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"NHL|Edmonton Oilers": 23
+"NHL|Edmonton Oilers": 24
 }
 },
 "8482411": {
@@ -1364,7 +1364,7 @@
 "nat": "USA",
 "now": "",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "KHL|Barys Astana": 13
@@ -1378,7 +1378,7 @@
 "nat": "USA",
 "now": "CGY",
 "num": 1,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Calgary Flames": 17
@@ -1392,10 +1392,10 @@
 "nat": "FIN",
 "now": "PIT",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|Wilkes-Barre/Scranton Penguins": 14
+"AHL|Wilkes-Barre/Scranton Penguins": 15
 }
 },
 "8482447": {
@@ -1406,7 +1406,7 @@
 "nat": "FIN",
 "now": "VAN",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Vancouver Canucks": 28
@@ -1420,7 +1420,7 @@
 "nat": "CAN",
 "now": "WSH",
 "num": 1,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Texas Stars": 3
@@ -1434,10 +1434,10 @@
 "nat": "FIN",
 "now": "NYI",
 "num": 70,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"ECHL|Trenton Ironhawks": 12
+"ECHL|Trenton Ironhawks": 13
 }
 },
 "8482487": {
@@ -1448,7 +1448,7 @@
 "nat": "CZE",
 "now": "MTL",
 "num": 75,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Montréal Canadiens": 16
@@ -1462,7 +1462,7 @@
 "nat": "RUS",
 "now": "CGY",
 "num": 40,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {}
 },
@@ -1474,10 +1474,10 @@
 "nat": "RUS",
 "now": "TOR",
 "num": 70,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|Toronto Marlies": 15
+"AHL|Toronto Marlies": 16
 }
 },
 "8482657": {
@@ -1488,7 +1488,7 @@
 "nat": "CAN",
 "now": "UTA",
 "num": 33,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Utah Mammoth": 15
@@ -1502,7 +1502,7 @@
 "nat": "SWE",
 "now": "MIN",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Minnesota Wild": 33
@@ -1516,7 +1516,7 @@
 "nat": "SWE",
 "now": "VGK",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Henderson Silver Knights": 15
@@ -1530,7 +1530,7 @@
 "nat": "BLR",
 "now": "PHI",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Lehigh Valley Phantoms": 15,
@@ -1545,7 +1545,7 @@
 "nat": "SWE",
 "now": "NYR",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Rockford IceHogs": 2,
@@ -1560,10 +1560,10 @@
 "nat": "CZE",
 "now": "NJD",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|Utica Comets": 11
+"AHL|Utica Comets": 12
 }
 },
 "8482869": {
@@ -1574,10 +1574,10 @@
 "nat": "CAN",
 "now": "",
 "num": 40,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|Rochester Americans": 7
+"AHL|Rochester Americans": 8
 }
 },
 "8482870": {
@@ -1588,7 +1588,7 @@
 "nat": "SWE",
 "now": "BOS",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Wheeling Nailers": 9
@@ -1602,7 +1602,7 @@
 "nat": "FIN",
 "now": "VAN",
 "num": 36,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Kalamazoo Wings": 13
@@ -1616,7 +1616,7 @@
 "nat": "RUS",
 "now": "SEA",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "KHL|Salavat Yulaev Ufa": 34
@@ -1630,7 +1630,7 @@
 "nat": "RUS",
 "now": "FLA",
 "num": 80,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Charlotte Checkers": 15
@@ -1644,7 +1644,7 @@
 "nat": "RUS",
 "now": "CGY",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Calgary Wranglers": 8,
@@ -1659,7 +1659,7 @@
 "nat": "CAN",
 "now": "CBJ",
 "num": 73,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Columbus Blue Jackets": 20
@@ -1673,7 +1673,7 @@
 "nat": "CAN",
 "now": "EDM",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Bakersfield Condors": 4
@@ -1687,7 +1687,7 @@
 "nat": "CAN",
 "now": "",
 "num": 34,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Idaho Steelheads": 6
@@ -1701,7 +1701,7 @@
 "nat": "CAN",
 "now": "WPG",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Manitoba Moose": 15
@@ -1715,7 +1715,7 @@
 "nat": "CAN",
 "now": "",
 "num": 51,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Greensboro Gargoyles": 2
@@ -1729,7 +1729,7 @@
 "nat": "FIN",
 "now": "BUF",
 "num": 50,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Idaho Steelheads": 6
@@ -1743,7 +1743,7 @@
 "nat": "CAN",
 "now": "VGK",
 "num": 39,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Henderson Silver Knights": 12
@@ -1757,7 +1757,7 @@
 "nat": "USA",
 "now": "UTA",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Tucson Roadrunners": 15
@@ -1771,7 +1771,7 @@
 "nat": "CAN",
 "now": "WSH",
 "num": 33,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Hershey Bears": 3,
@@ -1787,7 +1787,7 @@
 "nat": "CAN",
 "now": "",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Trenton Ironhawks": 11
@@ -1801,7 +1801,7 @@
 "nat": "USA",
 "now": "CAR",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Carolina Hurricanes": 15
@@ -1815,7 +1815,7 @@
 "nat": "CAN",
 "now": "NSH",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Milwaukee Admirals": 19,
@@ -1830,7 +1830,7 @@
 "nat": "GBR",
 "now": "BOS",
 "num": 60,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Maine Mariners": 14
@@ -1844,7 +1844,7 @@
 "nat": "CAN",
 "now": "WPG",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Bloomington Bison": 16
@@ -1853,15 +1853,15 @@
 "8483668": {
 "born": "2004-03-14",
 "club": "SEA",
-"last": "",
+"last": "AHL|Coachella Valley Firebirds",
 "name": "Nikke Kokko",
 "nat": "FIN",
 "now": "SEA",
 "num": 39,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|Coachella Valley Firebirds": 15,
+"AHL|Coachella Valley Firebirds": 16,
 "NHL|Seattle Kraken": 4
 }
 },
@@ -1873,7 +1873,7 @@
 "nat": "RUS",
 "now": "PIT",
 "num": 1,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Pittsburgh Penguins": 16
@@ -1887,7 +1887,7 @@
 "nat": "SWE",
 "now": "TBL",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NHL|Tampa Bay Lightning": 11
@@ -1901,7 +1901,7 @@
 "nat": "CAN",
 "now": "WPG",
 "num": 50,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Manitoba Moose": 19
@@ -1910,16 +1910,16 @@
 "8483736": {
 "born": "2004-07-01",
 "club": "FLA",
-"last": "",
+"last": "ECHL|Savannah Ghost Pirates",
 "name": "Tyler Muszelik",
 "nat": "USA",
 "now": "FLA",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Charlotte Checkers": 4,
-"ECHL|Savannah Ghost Pirates": 13
+"ECHL|Savannah Ghost Pirates": 14
 }
 },
 "8483738": {
@@ -1930,7 +1930,7 @@
 "nat": "RUS",
 "now": "CBJ",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "KHL|SKA St. Petersburg": 17
@@ -1944,7 +1944,7 @@
 "nat": "RUS",
 "now": "ANA",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "KHL|Shanghai Dragons": 3
@@ -1958,7 +1958,7 @@
 "nat": "CAN",
 "now": "VAN",
 "num": 85,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Abbotsford Canucks": 10
@@ -1972,23 +1972,25 @@
 "nat": "CZE",
 "now": "",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"Czechia2|HC Dynamo Pardubice B": 15
+"Czechia2|HC Dynamo Pardubice B": 16
 }
 },
 "8483758": {
 "born": "2004-06-13",
 "club": "DAL",
-"last": "",
+"last": "VHL|Magnitka Magnitogorsk",
 "name": "Maxim Mayorov",
 "nat": "RUS",
 "now": "DAL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
-"totals": {}
+"totals": {
+"VHL|Magnitka Magnitogorsk": 1
+}
 },
 "8483762": {
 "born": "2004-09-02",
@@ -1998,7 +2000,7 @@
 "nat": "SWE",
 "now": "OTT",
 "num": 39,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Belleville Senators": 5
@@ -2012,7 +2014,7 @@
 "nat": "CAN",
 "now": "MTL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Dartmouth College": 12
@@ -2026,7 +2028,7 @@
 "nat": "USA",
 "now": "",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "Czechia|HC Plzeň": 23
@@ -2040,7 +2042,7 @@
 "nat": "SWE",
 "now": "EDM",
 "num": 33,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Fort Wayne Komets": 1
@@ -2054,7 +2056,7 @@
 "nat": "CAN",
 "now": "CBJ",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Wheeling Nailers": 13
@@ -2068,10 +2070,10 @@
 "nat": "CZE",
 "now": "ANA",
 "num": 78,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"ECHL|Tulsa Oilers": 7
+"ECHL|Tulsa Oilers": 8
 }
 },
 "8483918": {
@@ -2082,7 +2084,7 @@
 "nat": "CAN",
 "now": "MIN",
 "num": 50,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Iowa Wild": 12
@@ -2096,10 +2098,10 @@
 "nat": "USA",
 "now": "",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"ECHL|Kansas City Mavericks": 9
+"ECHL|Kansas City Mavericks": 10
 }
 },
 "8484141": {
@@ -2110,7 +2112,7 @@
 "nat": "USA",
 "now": "DET",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Grand Rapids Griffins": 17
@@ -2124,7 +2126,7 @@
 "nat": "CAN",
 "now": "PHI",
 "num": 64,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Lehigh Valley Phantoms": 8
@@ -2133,16 +2135,16 @@
 "8484170": {
 "born": "2004-11-24",
 "club": "MTL",
-"last": "",
+"last": "NHL|Montréal Canadiens",
 "name": "Jacob Fowler",
 "nat": "USA",
 "now": "MTL",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Laval Rocket": 2,
-"NHL|Montréal Canadiens": 23
+"NHL|Montréal Canadiens": 24
 }
 },
 "8484171": {
@@ -2153,7 +2155,7 @@
 "nat": "SVK",
 "now": "CHI",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Indy Fuel": 14
@@ -2167,10 +2169,10 @@
 "nat": "CZE",
 "now": "UTA",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|Tucson Roadrunners": 15
+"AHL|Tucson Roadrunners": 16
 }
 },
 "8484199": {
@@ -2181,7 +2183,7 @@
 "nat": "USA",
 "now": "UTA",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Univ. of St. Thomas": 4
@@ -2195,10 +2197,10 @@
 "nat": "CAN",
 "now": "BUF",
 "num": 34,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"ECHL|Orlando Solar Bears": 15
+"ECHL|Orlando Solar Bears": 16
 }
 },
 "8484268": {
@@ -2209,7 +2211,7 @@
 "nat": "BLR",
 "now": "VAN",
 "num": 60,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Abbotsford Canucks": 20,
@@ -2224,7 +2226,7 @@
 "nat": "CAN",
 "now": "",
 "num": 60,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Reading Royals": 6
@@ -2238,10 +2240,10 @@
 "nat": "RUS",
 "now": "STL",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|Springfield Thunderbirds": 15
+"AHL|Springfield Thunderbirds": 16
 }
 },
 "8484391": {
@@ -2252,7 +2254,7 @@
 "nat": "ITA",
 "now": "ANA",
 "num": 68,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|San Diego Gulls": 14
@@ -2266,7 +2268,7 @@
 "nat": "RUS",
 "now": "PHI",
 "num": 97,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "KHL|Metallurg Magnitogorsk": 17
@@ -2280,7 +2282,7 @@
 "nat": "CAN",
 "now": "MTL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Western Michigan Univ.": 17
@@ -2294,10 +2296,10 @@
 "nat": "USA",
 "now": "LAK",
 "num": 50,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|Ontario Reign": 12
+"AHL|Ontario Reign": 13
 }
 },
 "8484423": {
@@ -2308,7 +2310,7 @@
 "nat": "SWE",
 "now": "UTA",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "SHL|Färjestad BK": 13
@@ -2322,7 +2324,7 @@
 "nat": "RUS",
 "now": "MTL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "VHL|Khimik Voskresensk": 13
@@ -2336,7 +2338,7 @@
 "nat": "SWE",
 "now": "FLA",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "Liiga|HIFK": 3
@@ -2350,11 +2352,11 @@
 "nat": "RUS",
 "now": "CAR",
 "num": 80,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Chicago Wolves": 1,
-"ECHL|Greensboro Gargoyles": 15
+"ECHL|Greensboro Gargoyles": 16
 }
 },
 "8484441": {
@@ -2365,7 +2367,7 @@
 "nat": "SWE",
 "now": "CBJ",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Univ. of Minnesota": 6
@@ -2379,7 +2381,7 @@
 "nat": "DEU",
 "now": "DAL",
 "num": 50,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Texas Stars": 4
@@ -2393,7 +2395,7 @@
 "nat": "FIN",
 "now": "SEA",
 "num": 33,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "Liiga|Kärpät": 9
@@ -2407,7 +2409,7 @@
 "nat": "CAN",
 "now": "DET",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Harvard Univ.": 4
@@ -2421,10 +2423,10 @@
 "nat": "CAN",
 "now": "EDM",
 "num": 40,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"ECHL|Fort Wayne Komets": 13
+"ECHL|Fort Wayne Komets": 14
 }
 },
 "8484459": {
@@ -2435,7 +2437,7 @@
 "nat": "RUS",
 "now": "CGY",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Miami Univ. (Ohio)": 3
@@ -2449,7 +2451,7 @@
 "nat": "FRA",
 "now": "WSH",
 "num": 60,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NL|HC Ajoie": 23
@@ -2463,7 +2465,7 @@
 "nat": "KAZ",
 "now": "OTT",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {}
 },
@@ -2475,7 +2477,7 @@
 "nat": "RUS",
 "now": "CAR",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Greensboro Gargoyles": 12
@@ -2500,10 +2502,10 @@
 "nat": "USA",
 "now": "",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"ECHL|South Carolina Stingrays": 13
+"ECHL|South Carolina Stingrays": 14
 }
 },
 "8484843": {
@@ -2514,7 +2516,7 @@
 "nat": "RUS",
 "now": "NJD",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Boston Univ.": 19
@@ -2528,7 +2530,7 @@
 "nat": "CAN",
 "now": "LAK",
 "num": 70,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Ontario Reign": 11,
@@ -2543,7 +2545,7 @@
 "nat": "FIN",
 "now": "EDM",
 "num": 60,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Fort Wayne Komets": 10
@@ -2557,7 +2559,7 @@
 "nat": "CAN",
 "now": "",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Hartford Wolf Pack": 3
@@ -2571,7 +2573,7 @@
 "nat": "USA",
 "now": "FLA",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Charlotte Checkers": 16,
@@ -2586,7 +2588,7 @@
 "nat": "SWE",
 "now": "SEA",
 "num": 1,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Coachella Valley Firebirds": 16
@@ -2600,7 +2602,7 @@
 "nat": "RUS",
 "now": "COL",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Colorado Eagles": 14,
@@ -2615,7 +2617,7 @@
 "nat": "CAN",
 "now": "CBJ",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Cleveland Monsters": 15
@@ -2629,10 +2631,10 @@
 "nat": "BLR",
 "now": "VGK",
 "num": 83,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"ECHL|Tahoe Knight Monsters": 15
+"ECHL|Tahoe Knight Monsters": 16
 }
 },
 "8485003": {
@@ -2643,7 +2645,7 @@
 "nat": "FIN",
 "now": "SEA",
 "num": 45,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "Liiga|HPK": 25
@@ -2657,7 +2659,7 @@
 "nat": "CZE",
 "now": "NSH",
 "num": 39,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Ohio State Univ.": 15
@@ -2671,7 +2673,7 @@
 "nat": "RUS",
 "now": "CGY",
 "num": 40,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Calgary Wranglers": 15
@@ -2685,7 +2687,7 @@
 "nat": "CHE",
 "now": "SJS",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Quinnipiac Univ.": 14
@@ -2699,7 +2701,7 @@
 "nat": "RUS",
 "now": "NYI",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "KHL|CSKA Moskva": 21
@@ -2713,7 +2715,7 @@
 "nat": "USA",
 "now": "WSH",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Univ. of Notre Dame": 7
@@ -2727,7 +2729,7 @@
 "nat": "CAN",
 "now": "COL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Boston College": 16
@@ -2741,10 +2743,10 @@
 "nat": "RUS",
 "now": "COL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"VHL|Rubin Tyumen": 23
+"VHL|Rubin Tyumen": 24
 }
 },
 "8485037": {
@@ -2755,10 +2757,10 @@
 "nat": "CAN",
 "now": "MIN",
 "num": 95,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"ECHL|Jacksonville Icemen": 12
+"ECHL|Jacksonville Icemen": 13
 }
 },
 "8485038": {
@@ -2769,7 +2771,7 @@
 "nat": "LVA",
 "now": "MTL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "BCHL|Victoria Grizzlies": 25
@@ -2783,7 +2785,7 @@
 "nat": "FIN",
 "now": "NJD",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Univ. of Connecticut": 11
@@ -2797,7 +2799,7 @@
 "nat": "SWE",
 "now": "STL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "HockeyAllsvenskan|Leksands IF": 17
@@ -2811,7 +2813,7 @@
 "nat": "RUS",
 "now": "TOR",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Cincinnati Cyclones": 15
@@ -2825,10 +2827,10 @@
 "nat": "RUS",
 "now": "SJS",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"ECHL|Wichita Thunder": 6
+"ECHL|Wichita Thunder": 7
 }
 },
 "8485094": {
@@ -2839,7 +2841,7 @@
 "nat": "RUS",
 "now": "FLA",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "KHL|Sibir Novosibirsk": 1,
@@ -2854,10 +2856,10 @@
 "nat": "CAN",
 "now": "OTT",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"AHL|Belleville Senators": 17
+"AHL|Belleville Senators": 18
 }
 },
 "8485373": {
@@ -2868,7 +2870,7 @@
 "nat": "CAN",
 "now": "SJS",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Michigan State Univ.": 15
@@ -2882,7 +2884,7 @@
 "nat": "CAN",
 "now": "NSH",
 "num": 34,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Univ. of Michigan": 17
@@ -2896,7 +2898,7 @@
 "nat": "RUS",
 "now": "VAN",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "OHL|London Knights": 8
@@ -2910,7 +2912,7 @@
 "nat": "SWE",
 "now": "DAL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "HockeyAllsvenskan|BIK Karlskoga": 13
@@ -2924,10 +2926,10 @@
 "nat": "CHE",
 "now": "ANA",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"SL|HC Thurgau": 23
+"SL|HC Thurgau": 24
 }
 },
 "8485465": {
@@ -2938,7 +2940,7 @@
 "nat": "CAN",
 "now": "",
 "num": 80,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "ECHL|Rapid City Rush": 4
@@ -2952,7 +2954,7 @@
 "nat": "SWE",
 "now": "NSH",
 "num": 30,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Milwaukee Admirals": 11
@@ -2966,7 +2968,7 @@
 "nat": "CAN",
 "now": "NYR",
 "num": 98,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Hartford Wolf Pack": 16
@@ -2979,8 +2981,8 @@
 "name": "Simon Zajicek",
 "nat": "CZE",
 "now": "BOS",
-"num": 85,
-"pulled": "2026-12-27",
+"num": 34,
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Providence Bruins": 15
@@ -2994,7 +2996,7 @@
 "nat": "CZE",
 "now": "DET",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Grand Rapids Griffins": 12,
@@ -3009,7 +3011,7 @@
 "nat": "RUS",
 "now": "CBJ",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "KHL|HK Sochi": 26
@@ -3023,7 +3025,7 @@
 "nat": "RUS",
 "now": "CAR",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "MHL|MHK Spartak Moskva": 13
@@ -3037,7 +3039,7 @@
 "nat": "SVK",
 "now": "DET",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Colorado College": 5
@@ -3051,7 +3053,7 @@
 "nat": "CAN",
 "now": "PIT",
 "num": 35,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {}
 },
@@ -3063,7 +3065,7 @@
 "nat": "BLR",
 "now": "MTL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "QMJHL|Val-d'Or Foreurs": 17
@@ -3077,7 +3079,7 @@
 "nat": "CAN",
 "now": "OTT",
 "num": 32,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "QMJHL|Cape Breton Eagles": 24
@@ -3091,7 +3093,7 @@
 "nat": "CAN",
 "now": "NJD",
 "num": 74,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "OHL|Flint Firebirds": 17
@@ -3105,7 +3107,7 @@
 "nat": "CAN",
 "now": "BUF",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "QMJHL|Saint John Sea Dogs": 22
@@ -3119,7 +3121,7 @@
 "nat": "RUS",
 "now": "UTA",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "OHL|Sarnia Sting": 24
@@ -3133,7 +3135,7 @@
 "nat": "CAN",
 "now": "MTL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Univ. of Wisconsin": 11
@@ -3147,7 +3149,7 @@
 "nat": "FIN",
 "now": "LAK",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "Liiga|Kiekko-Espoo": 27
@@ -3161,10 +3163,10 @@
 "nat": "CAN",
 "now": "NYI",
 "num": 79,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"WHL|Vancouver Giants": 23
+"WHL|Vancouver Giants": 24
 }
 },
 "8485649": {
@@ -3175,7 +3177,7 @@
 "nat": "SWE",
 "now": "STL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "HockeyAllsvenskan|Södertälje SK": 21
@@ -3189,10 +3191,10 @@
 "nat": "RUS",
 "now": "CHI",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"VHL|AKM Tula Region": 20
+"VHL|AKM Tula Region": 21
 }
 },
 "8485657": {
@@ -3203,7 +3205,7 @@
 "nat": "USA",
 "now": "TBL",
 "num": 70,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Univ. of North Dakota": 9
@@ -3217,7 +3219,7 @@
 "nat": "FIN",
 "now": "EDM",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "Liiga|Lukko": 26
@@ -3231,7 +3233,7 @@
 "nat": "BLR",
 "now": "BUF",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "MHL|Dinamo-Shinnik Bobruysk": 1
@@ -3245,7 +3247,7 @@
 "nat": "RUS",
 "now": "OTT",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {}
 },
@@ -3257,7 +3259,7 @@
 "nat": "RUS",
 "now": "FLA",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "MHL|MHK Spartak-MAH Moskva": 2
@@ -3271,7 +3273,7 @@
 "nat": "RUS",
 "now": "CHI",
 "num": 31,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Rockford IceHogs": 13
@@ -3285,7 +3287,7 @@
 "nat": "CAN",
 "now": "FLA",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "QMJHL|Newfoundland Regiment": 20
@@ -3299,7 +3301,7 @@
 "nat": "RUS",
 "now": "TBL",
 "num": 33,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "OHL|Saginaw Spirit": 13
@@ -3313,7 +3315,7 @@
 "nat": "CAN",
 "now": "SJS",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "OHL|Saginaw Spirit": 21
@@ -3327,7 +3329,7 @@
 "nat": "RUS",
 "now": "NSH",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "MHL|Loko-76 Yaroslavl": 14
@@ -3341,7 +3343,7 @@
 "nat": "CZE",
 "now": "DET",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "WHL|Prince Albert Raiders": 20
@@ -3355,7 +3357,7 @@
 "nat": "CZE",
 "now": "CGY",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Univ. of Massachusetts": 5
@@ -3369,7 +3371,7 @@
 "nat": "CZE",
 "now": "COL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "WHL|Wenatchee Wild": 19
@@ -3383,7 +3385,7 @@
 "nat": "CAN",
 "now": "NYI",
 "num": 60,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Hamilton Hammers": 19,
@@ -3398,10 +3400,10 @@
 "nat": "SWE",
 "now": "BOS",
 "num": 80,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"ECHL|Maine Mariners": 11
+"ECHL|Maine Mariners": 12
 }
 },
 "8486206": {
@@ -3412,7 +3414,7 @@
 "nat": "RUS",
 "now": "COL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "AHL|Colorado Eagles": 7
@@ -3426,7 +3428,7 @@
 "nat": "RUS",
 "now": "BOS",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "MHL|MHK Spartak Moskva": 17,
@@ -3441,7 +3443,7 @@
 "nat": "KAZ",
 "now": "NYR",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "QMJHL|Gatineau Olympiques": 26
@@ -3455,10 +3457,10 @@
 "nat": "CZE",
 "now": "PHI",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"WHL|Saskatoon Blades": 23
+"WHL|Saskatoon Blades": 24
 }
 },
 "8486228": {
@@ -3469,7 +3471,7 @@
 "nat": "SVK",
 "now": "WPG",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "USHL|Fargo Force": 23
@@ -3483,7 +3485,7 @@
 "nat": "RUS",
 "now": "VAN",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "MHL|Omskie Yastreby": 22
@@ -3497,7 +3499,7 @@
 "nat": "FIN",
 "now": "TOR",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "U20 SM-sarja|Jokerit U20": 14
@@ -3511,7 +3513,7 @@
 "nat": "RUS",
 "now": "LAK",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "QMJHL|Moncton Wildcats": 18
@@ -3525,7 +3527,7 @@
 "nat": "CAN",
 "now": "OTT",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "USHL|Madison Capitols": 15
@@ -3539,7 +3541,7 @@
 "nat": "LVA",
 "now": "TOR",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "QMJHL|Chicoutimi Saguenéens": 11
@@ -3553,7 +3555,7 @@
 "nat": "SWE",
 "now": "UTA",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Univ. of Minnesota-Duluth": 18
@@ -3567,7 +3569,7 @@
 "nat": "CZE",
 "now": "PHI",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "WHL|Seattle Thunderbirds": 13
@@ -3581,10 +3583,10 @@
 "nat": "RUS",
 "now": "STL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"WHL|Victoria Royals": 13
+"WHL|Victoria Royals": 14
 }
 },
 "8486266": {
@@ -3595,7 +3597,7 @@
 "nat": "USA",
 "now": "CAR",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Penn State Univ.": 8
@@ -3609,10 +3611,10 @@
 "nat": "CZE",
 "now": "MIN",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"WHL|Brandon Wheat Kings": 25
+"WHL|Brandon Wheat Kings": 26
 }
 },
 "8486278": {
@@ -3623,10 +3625,10 @@
 "nat": "CAN",
 "now": "CBJ",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
-"WHL|Edmonton Oil Kings": 18
+"WHL|Edmonton Oil Kings": 19
 }
 },
 "8486285": {
@@ -3637,7 +3639,7 @@
 "nat": "BLR",
 "now": "NJD",
 "num": 51,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "MHL|Dinamo-Shinnik Bobruysk": 27
@@ -3651,7 +3653,7 @@
 "nat": "BLR",
 "now": "PIT",
 "num": 60,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "OHL|Barrie Colts": 19
@@ -3665,7 +3667,7 @@
 "nat": "CAN",
 "now": "CAR",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "OHL|Guelph Storm": 18
@@ -3679,7 +3681,7 @@
 "nat": "SVK",
 "now": "BOS",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Boston College": 3
@@ -3693,7 +3695,7 @@
 "nat": "DNK",
 "now": "DAL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "U20 Nationell|Linköping HC U20": 18
@@ -3707,7 +3709,7 @@
 "nat": "RUS",
 "now": "ANA",
 "num": 79,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "MHL|Taifun Primorsky Krai": 25
@@ -3721,7 +3723,7 @@
 "nat": "USA",
 "now": "VGK",
 "num": 80,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "OHL|Kingston Frontenacs": 15
@@ -3735,7 +3737,7 @@
 "nat": "USA",
 "now": "EDM",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "USHL|Sioux Falls Stampede": 17
@@ -3749,7 +3751,7 @@
 "nat": "CAN",
 "now": "COL",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "QMJHL|Rouyn-Noranda Huskies": 23
@@ -3763,7 +3765,7 @@
 "nat": "USA",
 "now": "WPG",
 "num": 0,
-"pulled": "2026-12-27",
+"pulled": "2026-12-28",
 "season": "20262027",
 "totals": {
 "NCAA|Providence College": 15

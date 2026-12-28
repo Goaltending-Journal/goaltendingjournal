@@ -1,25 +1,11 @@
 {
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "season": "2026-27",
- "nhlAsOf": "2026-12-27",
- "nstAsOf": "2026-12-27",
+ "nhlAsOf": "2026-12-28",
+ "nstAsOf": "2026-12-28",
  "goalies": 85,
- "matched": 52,
+ "matched": 51,
  "minor": [
-  {
-   "name": "Alex Nedeljkovic",
-   "team": "SJS",
-   "nhl": {
-    "gp": 17,
-    "sa": 491,
-    "ga": 56
-   },
-   "nst": {
-    "gp": 18,
-    "sa": 489,
-    "ga": 56
-   }
-  },
   {
    "name": "Andrei Vasilevskiy",
    "team": "TBL",
@@ -32,6 +18,20 @@
     "gp": 27,
     "sa": 656,
     "ga": 65
+   }
+  },
+  {
+   "name": "Anthony Stolarz",
+   "team": "TOR",
+   "nhl": {
+    "gp": 20,
+    "sa": 586,
+    "ga": 55
+   },
+   "nst": {
+    "gp": 20,
+    "sa": 585,
+    "ga": 55
    }
   },
   {
@@ -66,14 +66,14 @@
    "name": "Cam Talbot",
    "team": "CBJ",
    "nhl": {
-    "gp": 20,
-    "sa": 509,
-    "ga": 53
+    "gp": 21,
+    "sa": 538,
+    "ga": 57
    },
    "nst": {
-    "gp": 20,
-    "sa": 507,
-    "ga": 53
+    "gp": 21,
+    "sa": 536,
+    "ga": 57
    }
   },
   {
@@ -136,14 +136,14 @@
    "name": "Devon Levi",
    "team": "EDM",
    "nhl": {
-    "gp": 23,
-    "sa": 605,
-    "ga": 57
+    "gp": 24,
+    "sa": 634,
+    "ga": 60
    },
    "nst": {
-    "gp": 24,
-    "sa": 604,
-    "ga": 57
+    "gp": 25,
+    "sa": 632,
+    "ga": 60
    }
   },
   {
@@ -178,28 +178,28 @@
    "name": "Jacob Fowler",
    "team": "MTL",
    "nhl": {
-    "gp": 23,
-    "sa": 654,
-    "ga": 61
+    "gp": 24,
+    "sa": 672,
+    "ga": 63
    },
    "nst": {
-    "gp": 23,
-    "sa": 652,
-    "ga": 61
+    "gp": 24,
+    "sa": 670,
+    "ga": 63
    }
   },
   {
    "name": "Jake Allen",
    "team": "NJD",
    "nhl": {
-    "gp": 14,
-    "sa": 375,
-    "ga": 45
+    "gp": 15,
+    "sa": 391,
+    "ga": 49
    },
    "nst": {
-    "gp": 14,
-    "sa": 374,
-    "ga": 45
+    "gp": 15,
+    "sa": 390,
+    "ga": 49
    }
   },
   {
@@ -262,14 +262,14 @@
    "name": "Joonas Korpisalo",
    "team": "NYR",
    "nhl": {
-    "gp": 12,
-    "sa": 346,
-    "ga": 38
+    "gp": 13,
+    "sa": 375,
+    "ga": 40
    },
    "nst": {
-    "gp": 12,
-    "sa": 347,
-    "ga": 38
+    "gp": 13,
+    "sa": 376,
+    "ga": 40
    }
   },
   {
@@ -304,14 +304,14 @@
    "name": "Linus Ullmark",
    "team": "OTT",
    "nhl": {
-    "gp": 23,
-    "sa": 556,
-    "ga": 40
+    "gp": 24,
+    "sa": 584,
+    "ga": 42
    },
    "nst": {
-    "gp": 23,
-    "sa": 555,
-    "ga": 40
+    "gp": 24,
+    "sa": 583,
+    "ga": 42
    }
   },
   {
@@ -332,14 +332,14 @@
    "name": "Michael DiPietro",
    "team": "BOS",
    "nhl": {
-    "gp": 13,
-    "sa": 351,
-    "ga": 28
+    "gp": 14,
+    "sa": 386,
+    "ga": 29
    },
    "nst": {
-    "gp": 13,
-    "sa": 350,
-    "ga": 28
+    "gp": 14,
+    "sa": 384,
+    "ga": 29
    }
   },
   {
@@ -456,6 +456,20 @@
   }
  ],
  "flagged": [
+  {
+   "name": "Alex Nedeljkovic",
+   "team": "SJS",
+   "nhl": {
+    "gp": 17,
+    "sa": 492,
+    "ga": 56
+   },
+   "nst": {
+    "gp": 18,
+    "sa": 489,
+    "ga": 56
+   }
+  },
   {
    "name": "Jesper Wallstedt",
    "team": "MIN",
