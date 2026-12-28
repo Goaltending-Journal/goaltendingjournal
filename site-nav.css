@@ -91,7 +91,8 @@
 }
 
 .topbar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--rule); line-height: 1.6; font-family: var(--sans); }
-.site-bar { max-width: 1120px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); display: flex; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 56px; }
+/* The bar's logo and menu line up with the page's own content, like the footer: 1040px, or the page's --bar-w (Goldy, 2026-12-28) */
+.site-bar { box-sizing: border-box; padding-inline: max(clamp(16px, 4vw, 40px), calc((100% - var(--bar-w, 1040px)) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 56px; }
 .topbar .brand { font: 500 14px/1 var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg); white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
 /* The sunflower logo (Goldy, 2026-11-04): the homepage "Explore the Oracle" seed spiral in the topic colours, turning slowly beside "The GRP" */
 .topbar .brand-sun { width: 30px; height: 30px; flex: none; overflow: visible; transition: transform 0.35s ease; }

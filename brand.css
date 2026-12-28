@@ -4,13 +4,17 @@
 @font-face { font-family: "GRP Wordmark"; src: url(fonts/unbounded-700-latin.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 .grp-brand { --seed: #c9a45c; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; white-space: nowrap; letter-spacing: 0; text-transform: none; }
 :root[data-theme="light"] .grp-brand { --seed: #8a6f37; }
-.grp-brand .grp-disc { width: 36px; height: 36px; flex: none; color: var(--seed); overflow: visible; transition: transform .35s ease; }
+/* The spiral is about 1.35 times the lettering size everywhere, so the two read as one logo (Goldy, 2026-12-28: "A and C") */
+.grp-brand .grp-disc { width: 34px; height: 34px; flex: none; color: var(--seed); overflow: visible; transition: transform .35s ease; }
 .grp-brand .grp-disc g { fill: currentColor; transform-origin: 48px 48px; animation: grp-disc-spin 45s linear infinite; }
-.grp-brand .grp-word { font: 700 24px/1 "GRP Wordmark", "Unbounded", system-ui, sans-serif; letter-spacing: -0.02em; }
+.grp-brand .grp-word { font: 700 25px/1 "GRP Wordmark", "Unbounded", system-ui, sans-serif; letter-spacing: -0.02em; }
 .grp-brand .grp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Every page but the homepage spells the name out beside the logo; tablets and phones keep just the spiral and GRP. The link already carries the name for screen readers, so this copy is silent. */
+.topbar .grp-brand::after { content: "The Goaltending\A Research Project"; content: "The Goaltending\A Research Project" / ""; white-space: pre; font: 600 11px/1.25 "GRJ Display", "Geist", system-ui, sans-serif; letter-spacing: 0; text-transform: none; border-left: 1px solid var(--rule); padding: 2px 0 2px 12px; margin-left: 2px; }
+@media (max-width: 1080px) { .topbar .grp-brand::after { content: none; } }
 .grp-brand:hover { text-decoration: none; }
 .grp-brand:hover .grp-disc { transform: rotate(-20deg) scale(1.1); }
 @keyframes grp-disc-spin { to { transform: rotate(360deg); } }
 /* a little larger so the mark reads clearly (Goldy, 2026-12-06); phones keep the original size so the nav fits */
-@media (max-width: 700px) { .grp-brand .grp-disc { width: 30px; height: 30px; } .grp-brand .grp-word { font-size: 20px; } }
+@media (max-width: 700px) { .grp-brand .grp-disc { width: 28px; height: 28px; } .grp-brand .grp-word { font-size: 21px; } }
 @media (prefers-reduced-motion: reduce) { .grp-brand .grp-disc g { animation: none; } .grp-brand .grp-disc { transition: none; } }
