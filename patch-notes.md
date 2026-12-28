@@ -12,7 +12,7 @@
 -->
 
 ## v0.49.11 · 28 December 2026
-- **Brand:** the homepage now uses the same reading font as every other page, and the GRP logo files match the fonts on the site.
+- **Brand:** the homepage now says "From the Lab to the Crease" and uses the same reading font as every other page, and the GRP logo files match the fonts on the site.
 
 ## v0.49.10 · 27 December 2026
 - **Join the GRP:** free sign-up is open. Leave your first name and email, and tick the box if you want the Monthly Brief by email. Members get the meeting link for the monthly Workshops.
