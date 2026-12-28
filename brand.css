@@ -3,7 +3,7 @@
    One file so every page draws the same logo at the same size. */
 @font-face { font-family: "GRP Wordmark"; src: url(fonts/unbounded-700-latin.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 .grp-brand { --seed: #c9a45c; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; white-space: nowrap; letter-spacing: 0; text-transform: none; }
-:root[data-theme="light"] .grp-brand { --seed: #9c7a2c; }
+:root[data-theme="light"] .grp-brand { --seed: #8a6f37; }
 .grp-brand .grp-disc { width: 36px; height: 36px; flex: none; color: var(--seed); overflow: visible; transition: transform .35s ease; }
 .grp-brand .grp-disc g { fill: currentColor; transform-origin: 48px 48px; animation: grp-disc-spin 45s linear infinite; }
 .grp-brand .grp-word { font: 700 24px/1 "GRP Wordmark", "Unbounded", system-ui, sans-serif; letter-spacing: -0.02em; }
