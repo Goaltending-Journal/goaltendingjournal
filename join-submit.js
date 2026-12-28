@@ -1,22 +1,29 @@
-/* Join form (join.html) and Unsubscribe button (unsubscribe.html) -> the private sign-up Google Sheet, through an Apps Script web app.
+/* Join form (join.html), Unsubscribe button (unsubscribe.html) and Contact form (about.html#contact) -> the private GRP Google Sheet, through an Apps Script web app.
    ENDPOINT is that web app's URL (it ends in /exec). It is not a secret. */
 (function () {
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbyqFNNdja7caGS2RfZEq7BG3YZuu5VEaWabJatW25zLhJOvhdnhh-8HD6jIpmPtzbZYBg/exec";
-  const join = document.getElementById("join"), form = join || document.getElementById("unsub");
+  const join = document.getElementById("join"), contact = document.getElementById("contact-form"), form = join || contact || document.getElementById("unsub");
   if (!form) return;
   const done = document.getElementById("done"), err = document.getElementById("join-err");
   const btn = form.querySelector('button[type="submit"]'), word = btn.querySelector("span"), idle = word.textContent;
-  const busy = (on) => { btn.disabled = on; word.textContent = on ? (join ? "Joining" : "Unsubscribing") : idle; };
+  const busy = (on) => { btn.disabled = on; word.textContent = on ? (join ? "Joining" : contact ? "Sending" : "Unsubscribing") : idle; };
   const say = {
     email: "That email doesn't look right. Check it and try again.",
     name: "Please add your first name and try again.",
+    from: "Please check your name, email and message, then try again.",
     token: "This link isn't valid anymore. Reply to any GRP email and we'll take you off the list.",
   };
   // The script quietly drops anything with "website" filled in (a trap for bots). Browsers and password managers can autofill
   // hidden fields too, so the trap only counts when nobody has really clicked or typed in the form.
   let person = false;
   for (const t of ["pointerdown", "keydown"]) form.addEventListener(t, (e) => { if (e.isTrusted) person = true; });
+  if (contact) delete say.email;   // only a script without the contact part answers "email" here: show the general message
   function fields() {
+    if (contact) {   // from_name and from_email, never first_name and email, so a message can't be saved as a sign-up
+      const fd = new FormData(form);
+      fd.set("action", "contact"); fd.set("website", person ? "" : fd.get("grp_blank")); fd.delete("grp_blank");
+      return fd;
+    }
     if (!join) {
       const u = new URLSearchParams(location.search).get("u");
       if (!u) throw new Error("token");

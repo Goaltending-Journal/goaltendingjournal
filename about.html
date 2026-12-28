@@ -211,6 +211,20 @@ td.fee.no { color: var(--muted); }
 .ab-t + .ab-tx { margin-top: 18px; }
 .ab-tx p { margin: 0 0 15px; font: 16.5px/1.65 var(--f-body); color: var(--chalk); }
 .ab-tx p a { color: var(--accent); }
+/* Contact form in Settings: same underlined fields as join.html */
+#contact { scroll-margin-top: 96px; }
+.cf { --gd: #c9a45c; }[data-theme=light] .cf { --gd: #8a6f37; }
+.cf[hidden] { display: none; } .cf-done { outline: 0; }
+.cf .f { display: block; margin: 0 0 24px; }
+.cf .f > span { display: block; font: 500 11px/1 var(--f-data); letter-spacing: .12em; text-transform: uppercase; color: var(--fog); }
+.cf input, .cf textarea { box-sizing: border-box; display: block; width: 100%; margin-top: 6px; padding: 8px 0 10px; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; color: var(--chalk); font: 500 18px/1.4 var(--f-body); outline: 0; transition: border-color .2s; }
+.cf textarea { resize: vertical; min-height: 120px; }
+.cf input:focus, .cf textarea:focus { border-color: var(--gd); box-shadow: 0 1px 0 var(--gd); }
+.cf .go { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; padding: 6px 0; font: 600 22px/1.1 var(--display); color: var(--gd); }
+.cf .go i { font-style: normal; transition: transform .25s; } .cf .go:hover i { transform: translateX(6px); }
+.cf .go:focus-visible { outline: 2px solid var(--gd); outline-offset: 6px; } .cf .go:disabled { cursor: default; opacity: .6; }
+.cf .err { margin: 12px 0 0; font-weight: 600; } .cf .err:empty { display: none; }
+.cf .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ab-tx > p:last-child { margin-bottom: 0; }
 .ab-rows { list-style: none; margin: 34px 0 0; padding: 0; border-bottom: 1px solid var(--line); }
 .ab-rows > * { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--line); }
@@ -330,7 +344,9 @@ td.fee.no { color: var(--muted); }
           <p>Our purpose is to help goalie coaches apply relevant evidence-based research on the ice. We stay away from trends on social media and use learning design methods to help connect the goalie coaching community directly to the researchers who work tirelessly to provide us with domain-specific evidence.</p>
           <p>We also strive to help coaches design practical uses for the evidence by sharing ideas on key development topics through our Workshops and Conferences. The number of in-person events for goalie coaches is extremely limited, so we help fill the gap with our virtual workshops and future offerings.</p></div></div>
       <div class="pnl" role="tabpanel" id="mp-researchers" aria-labelledby="mpt-researchers" hidden><h3>For Researchers</h3><div class="ab-tx">
-          <p>The GRP strives to be a high-impact server for new and emerging research in ice hockey goaltending. As an open-source project with a strong foundation in education, we want to ensure your domain-specific research is made accessible and practical to the goalie coaching community. Through our curated tools, you can connect directly with the high-impact stakeholders that lean on your work to improve their craft.</p></div></div>
+          <p>The GRP strives to act as an open-source server for evidence-based research in ice hockey goaltending.</p>
+          <p>With a strong background in education and learning design, our purpose is to help make sure all domain-specific research is accessible to the same community it aims to serve.</p>
+          <p>If you would like to share or distribute research, pre-prints, volunteer opportunities, or anything else related to your domain-specific work, please <a href="#contact">reach out</a> anytime.</p></div></div>
       <div class="pnl" role="tabpanel" id="mp-everyone" aria-labelledby="mpt-everyone" hidden><h3>For Everyone</h3><div class="ab-tx">
           <p>When it comes to the user's experience, the GRP strives to find that perfect middle ground. We aim to avoid being so boring that you fall asleep browsing the project, but not so colorful and dynamic that it makes you dizzy.</p>
           <p>Complex research is tedious and boring. Data visualization, a key principle in relating research to users, is more interactive and provides more agency. We hope to continue exploring that middle ground and appreciate your feedback and bug reports!</p></div></div>
@@ -531,12 +547,23 @@ td.fee.no { color: var(--muted); }
     <!-- Settings (Goldy, 2026-11-25): dark is the default; light mode is a choice saved in this browser -->
     <section class="sec" id="settings" aria-labelledby="h-settings">
       <h2 class="ab-t" id="h-settings">Settings</h2>
-      <div class="ab-tx"><p>Choices here are saved in this browser and apply to every page of the GRP.</p></div>
-      <div class="ab-rows"><div><h3>Appearance</h3><div class="ab-tx"><p>Dark is the default. Light mode suits bright rooms and printing.</p>
+      <div class="ab-rows"><div><h3>Appearance</h3><div class="ab-tx"><p>Dark is the default. Light mode suits bright rooms and printing. Your choice is saved in this browser.</p>
         <div class="seg-mode" role="group" aria-label="Appearance">
           <button type="button" data-theme-set="dark" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z"/></svg>Dark mode</button>
           <button type="button" data-theme-set="light" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg>Light mode</button>
         </div></div></div>
+        <!-- Contact form (Goldy, 2026-12-27): join-submit.js sends it to the same Apps Script as the Join form, which emails Goldy -->
+        <div id="contact"><h3>Contact</h3><div class="ab-tx">
+          <form id="contact-form" class="cf">
+            <label class="f"><span>Name</span><input name="from_name" maxlength="80" autocomplete="name" required></label>
+            <label class="f"><span>Email</span><input name="from_email" type="email" maxlength="200" autocomplete="email" required></label>
+            <label class="f"><span>Message</span><textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+            <div class="hp"><label>Leave this empty<input name="grp_blank" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore></label></div>
+            <button class="go" type="submit"><span>Send</span> <i aria-hidden="true">→</i></button>
+            <p class="err" id="join-err" role="alert"></p>
+          </form>
+          <div class="cf cf-done" id="done" tabindex="-1" hidden><p><b>Message sent.</b> Thanks for reaching out. We'll reply by email.</p></div>
+        </div></div>
       </div>
     </section>
 
@@ -676,5 +703,6 @@ td.fee.no { color: var(--muted); }
 <script src="journals-picks.js"></script>
 <script src="sources-data.js"></script>
 <script src="sources-view.js" defer></script>
+<script src="join-submit.js"></script>
 </body>
 </html>
