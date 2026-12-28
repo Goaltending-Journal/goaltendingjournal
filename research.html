@@ -39,6 +39,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+.site-bar { padding-inline: calc((100% - min(1440px, calc(100vw - 2 * clamp(16px, 4vw, 40px)))) / 2); }   /* lines up with the Oracle frame */
 .site-foot { --page-w: none; --fw: min(1440px, calc(100vw - 2 * clamp(16px, 4vw, 40px))); width: var(--fw); margin-inline: calc((100% - var(--fw)) / 2); }   /* lines up with the Oracle frame */
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 ::selection { background: var(--accent-soft); }

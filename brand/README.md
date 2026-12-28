@@ -2,7 +2,7 @@
 
 Logo files for The Goaltending Research Project (Goldy, 2026-12-06). The main mark is the **Star Bloom** (T1, Goldy 2026-12-21): 170 solid gold dots on a golden-angle spiral with a slight twist, growing toward the edge and thinning to small specks at the rim, with no ring and no glow. It replaced the Seed Disc (D1, a gold ring around 69 seeds). The wordmark is **GRP** in Unbounded Bold (700) with -2% letter spacing, with no full stop (the gold seed full stop from S2 was dropped everywhere, Goldy 2026-12-07). All letters are converted to outlines, so no font is needed. The lockup's second line is Geist SemiBold (600) in capitals (was Jost until 2026-12-28). Gold is #C9A45C on dark, #8A6F37 on light pages.
 
-On the site, every page draws the same logo top left from `../brand.css` (disc 36px, wordmark 24px; 30px and 20px on phones, served font `../fonts/unbounded-700-latin.woff2`).
+On the site, every page draws the same logo top left from `../brand.css` (served font `../fonts/unbounded-700-latin.woff2`). The spiral is always about 1.35 times the lettering size: 34px and 25px, 28px and 21px on phones; the homepage uses 46px and 34px, 34px and 25px on phones. Every page but the homepage adds "The Goaltending Research Project" beside it on screens wider than 1080px.
 
 | File | Use |
 | --- | --- |
