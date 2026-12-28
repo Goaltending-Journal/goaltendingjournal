@@ -35,3 +35,10 @@ Deep jade #3B5D58 tints photos. The nine field colors (`--t-*` in `../site-nav.c
 | JetBrains Mono (400, 500) | Menu, small labels and numbers, in spaced capitals |
 
 All four are free under the SIL Open Font License. Retired: Fjalla One, Jost, Source Serif 4, IBM Plex Sans.
+
+## Words (Goldy, 2026-12-28)
+- Tagline: **Goaltending research made practical.**
+- Second line, for headlines and posts: **From the Lab to the Crease**
+- Description: An open-source project dedicated to evidence-based ice hockey goaltending research.
+
+The Instagram photo is `grp-ring-icon.svg`.
