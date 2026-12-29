@@ -14,7 +14,7 @@ window.GRP_LAMP = (() => {
   const SHEEN = [[0, "lo"], [0.12, "hi"], [0.25, "k"], [0.5, "top"], [0.7, "lo"], [0.9, "hi"], [1, "lo"]];   // uneven on purpose, the way metal catches light
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), wide = matchMedia("(min-width: 881px)");
   let n = 0;
-  const frame = (el, { over, lamp = true } = {}) => {
+  return (el, { over, lamp = true } = {}) => {
     const id = "dos" + ++n, svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), bits = document.createElement("div");
     svg.setAttribute("class", "dos-frame"); svg.setAttribute("aria-hidden", "true");
     bits.className = "dos-bits"; bits.setAttribute("aria-hidden", "true"); bits.innerHTML = `${lamp ? '<div class="dos-lamp"><b></b></div>' : ""}<i class="dos-glint"></i>`;
@@ -58,6 +58,4 @@ window.GRP_LAMP = (() => {
     if (document.fonts) document.fonts.ready.then(place);
     return { light };
   };
-  frame.metal = METAL;   // goalie-wire.js uses the same club colors
-  return frame;
 })();
