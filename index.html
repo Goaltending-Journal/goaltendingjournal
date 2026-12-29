@@ -116,7 +116,7 @@ a{color:inherit;text-decoration:none}
 
 /* doors (Cloudstudio work grid) */
 .doors{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border:1px solid var(--line);margin:clamp(30px,4vw,50px) var(--gut) 0}
-.door{position:relative;display:block;min-height:clamp(280px,34vw,460px);overflow:hidden;background:var(--panel)}
+.door{position:relative;display:block;min-height:clamp(280px,34vw,460px);overflow:hidden;overflow:clip;background:var(--panel)}
 .door.wide{grid-column:1 / -1;min-height:clamp(320px,40vw,560px)}
 .door .ph{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.15) brightness(.55);transform:scale(1.04);transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}
 .door .tint{position:absolute;inset:0;background:var(--jade-d);mix-blend-mode:color;opacity:.9}
