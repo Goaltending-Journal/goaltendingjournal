@@ -121,6 +121,17 @@ a{color:inherit;text-decoration:none}
 .door .ph{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.15) brightness(.55);transform:scale(1.04);transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}
 .door .tint{position:absolute;inset:0;background:var(--jade-d);mix-blend-mode:color;opacity:.9}
 .door .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,9,.15) 30%,rgba(7,10,9,.88))}
+/* GRP Briefs tile: the Quiet Eye photo with its sightline from mask to puck, as on briefs.html (Goldy, 2026-12-29) */
+.door.brief .ph,.door .gaze{inset:0 0 23% 0;transform-origin:50% 0}
+.door.brief .ph{-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.door.brief p{text-wrap:balance}
+.door .gaze{position:absolute;width:100%;height:77%;transform:scale(1.04);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.door:hover .gaze{transform:none}
+.gz circle{fill:#4fd8cf;filter:drop-shadow(0 0 6px #4fd8cf);opacity:0;animation:gz 4.2s ease-in-out infinite;animation-delay:calc(var(--i)*.09s)}
+@keyframes gz{0%{opacity:0}12%,62%{opacity:1}80%,100%{opacity:0}}
+.door .lock{fill:none;stroke:#4fd8cf;stroke-width:5;filter:drop-shadow(0 0 8px #4fd8cf);transform-origin:1352px 694px;animation:lk 4.2s ease-in-out infinite}
+@keyframes lk{0%,18%{opacity:0;transform:scale(1.7)}30%,64%{opacity:1;transform:scale(1)}82%,100%{opacity:0;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.gz circle,.door .lock{animation:none;opacity:1}}
 .door:hover .ph{transform:scale(1.0);filter:grayscale(1) contrast(1.2) brightness(.72)}
 .door .num{position:absolute;top:18px;left:20px}
 .door .tag{position:absolute;top:14px;right:18px;font-family:var(--m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(233,239,233,.35);padding:6px 9px;color:var(--ink)}
@@ -277,7 +288,7 @@ a{color:inherit;text-decoration:none}
       <div class="ph" style="background-image:url(photos/home/g3321.jpg);background-position:62% 40%"></div><div class="tint"></div><div class="shade"></div>
       <span class="mono num">01</span><span class="tag">Always free</span>
       <div class="tx"><div><h3>Toolkits</h3><p>Simple learning modules for coaches at all levels.</p>
-        <ul class="chips"><li>Research 101</li><li>Fields of Study</li><li>Research Map</li><li>Study Breakdowns</li><li>Practice Design</li></ul></div>
+        <ul class="chips"><li>Research 101</li><li>Fields of Study</li><li>Research Map</li><li>Monthly Journal</li><li>Practice Design</li></ul></div>
         <div class="big"><span class="go"><span>Start Here</span><i>→</i></span></div></div>
     </a>
     <a class="door oracle" href="research.html">
@@ -285,15 +296,15 @@ a{color:inherit;text-decoration:none}
       <span class="mono num">02</span><span class="tag">Unique to the GRP</span>
       <div class="tx"><div><h3>Oracles</h3><p>Every evidence-based research study as a living oracle.</p></div></div>
     </a>
+    <a class="door brief" href="briefs.html">
+      <div class="ph" style="background-image:url(photos/breakdowns/gaze.jpg);background-position:100% 50%"></div><div class="tint"></div><div class="shade"></div><svg class="gaze" viewBox="0 0 1800 890" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="gz"><circle style="--i:0" cx="1044" cy="481" r="5.5"/><circle style="--i:1" cx="1072" cy="501" r="5.8"/><circle style="--i:2" cx="1100" cy="520" r="6.1"/><circle style="--i:3" cx="1128" cy="539" r="6.4"/><circle style="--i:4" cx="1156" cy="558" r="6.7"/><circle style="--i:5" cx="1184" cy="578" r="7.0"/><circle style="--i:6" cx="1212" cy="597" r="7.3"/><circle style="--i:7" cx="1240" cy="616" r="7.6"/><circle style="--i:8" cx="1268" cy="636" r="7.9"/></g><circle class="lock" cx="1352" cy="694" r="80"/></svg>
+      <span class="mono num">03</span><span class="tag">Study breakdowns</span>
+      <div class="tx"><div><h3>GRP Briefs</h3><p>Unique breakdowns of goaltending research along with actionable steps on applying it to the ice.</p></div></div>
+    </a>
     <a class="door" href="workshops.html">
       <div class="ph" style="background-image:url(photos/home/g3381.jpg)"></div><div class="tint"></div><div class="shade"></div>
-      <span class="mono num">03</span><span class="tag">Monthly sprints</span>
+      <span class="mono num">04</span><span class="tag">Monthly sprints</span>
       <div class="tx"><div><h3>GRP Workshops</h3><p>Monthly design sprints where coaches work in small groups with a featured researcher.</p></div></div>
-    </a>
-    <a class="door" href="workshops.html#conference">
-      <div class="ph" style="background-image:url(photos/home/g3080.jpg)"></div><div class="tint"></div><div class="shade"></div>
-      <span class="mono num">04</span><span class="tag">Virtual</span>
-      <div class="tx"><div><h3>Conferences</h3><p>Learn from researchers, connect with coaches, and discuss key topics together.</p></div></div>
     </a>
     <a class="door" href="goalies.html">
       <div class="ph" style="background-image:url(photos/home/g3851.jpg)"></div><div class="tint"></div><div class="shade"></div>

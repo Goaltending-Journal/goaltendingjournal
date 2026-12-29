@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.51.0 · 29 December 2026
+- **GRP Briefs:** the Briefs page is now home to our breakdowns of research papers and studies, from foundational studies to emerging research. They also have their own spot on the homepage.
+- **Monthly Journal:** the Monthly Briefs are now the Monthly Journal, a Toolkit. It is the first step toward a preprint journal for new goaltending research.
+
 ## v0.50.1 · 29 December 2026
 - **Credits:** a new page in About for Trent Swanson and Mountain Town Hockey, who shot the photos on this site, and for the sources behind our stats.
 - **Get Involved:** Join, Contact, Report a Bug and the Tip Jar now sit together in About. Settings stays at the bottom of every page.

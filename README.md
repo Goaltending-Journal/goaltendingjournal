@@ -6,12 +6,13 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The home page: a bold title with a GGR photo, a scrolling topic strip, the nine topics as full-width colour bands (study counts from `data.js`, researcher count from `researchers-data.js`), doors to Briefs (featured), the Oracles, Peer Reviews, Conferences and NHL Goalie DataViz, and a "Welcome" end. Photos are in `photos/home/` (`oracle-globe.jpg` is a still of the Master Oracle). |
+| `index.html` | The home page: a bold title with a GGR photo, a scrolling topic strip, the nine topics as full-width colour bands (study counts from `data.js`, researcher count from `researchers-data.js`), doors to Toolkits (featured), the Oracles, GRP Briefs, Workshops and NHL Goalie DataViz, and a "Welcome" end. Photos are in `photos/home/` (`oracle-globe.jpg` is a still of the Master Oracle). |
 | `primer.html` | Forwards to Welcome to the GRP on About (the GRP Primer book was retired on 2026-12-16; it is in git history). |
 | `research.html` | The Oracles page: the Master Oracle (`constellation.js`), the Evidence Oracle table, the Researcher Network Map and Heatmap, and the Coaching Oracle tab (`coaching-oracle.js`). |
-| `toolkits.html` | Briefs: Introduction, Research 101, Key Topics & Gaps, Active Research, Monthly Briefs, Study Reviews (with every brief listed) and the Knowledge Base (GitHub source map, open-access journals, GRP reports; `resources.css`, `sources-view.js`). Base styles in `learn.css`. |
-| `gaze-behaviors.html` | The first Study Breakdown, "Foundational Study: Origins of the Quiet Eye in Goaltending" (Panchuk & Vickers 2006). |
-| `glove-positioning.html` | Forwards old links to Study Breakdowns in Toolkits. |
+| `toolkits.html` | Toolkits: Start Here, Research 101, Fields of Study, Monthly Journal (`monthly-brief.js`, `monthly-brief-view.js`, `monthly-journal.css`, issues in `monthly-brief/`), Research Map, Practice Design, Tracking Model Guide and Glossary. Base styles in `learn.css`. |
+| `briefs.html` | GRP Briefs: our breakdowns of research papers and studies. Styles in `study-feature.css`. |
+| `gaze-behaviors.html` | The first GRP Brief, "Foundational Study: Origins of the Quiet Eye in Goaltending" (Panchuk & Vickers 2006). |
+| `glove-positioning.html` | Forwards old links to GRP Briefs. |
 | `join.html` | Free sign-up form. `join-submit.js` sends it to the private sign-up Google Sheet through an Apps Script web app. |
 | `unsubscribe.html` | Opened by the Unsubscribe link in GRP emails (`?u=` member code). Uses `join-submit.js`. |
 | `workshops.html` | GRP Workshops: the monthly virtual design sprint. `reviews.html` forwards here. |
