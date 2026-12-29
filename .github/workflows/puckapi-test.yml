@@ -1,0 +1,17 @@
+# One-off look at what PuckAPI returns (Goldy, 2026-12-28). Lives on the claude/puckapi-test branch only; not for main.
+# Prints field coverage and counts as notices. Saves nothing and never prints the key.
+name: PuckAPI test
+on:
+  push:
+    branches: [claude/puckapi-test]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/puckapi_test.py
+        env:
+          PUCKAPI_KEY: ${{ secrets.PUCKAPI_KEY }}
