@@ -170,7 +170,7 @@ td.fee.no { color: var(--muted); }
 .views { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .views :is(button, a) { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; background: none; color: var(--fg); font: 500 14px var(--sans); text-align: left; text-decoration: none; cursor: pointer; }
 .views :is(button, a) i { --c: var(--jade-c); width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); flex: none; }
-.views a i { --c: #c9a45c; }   /* Join is a page of its own, so its dot is gold */
+.views [data-v="involved"] i { --c: #c9a45c; }   /* the one that asks for something: Join, Contact, Report a Bug, Tip Jar */
 .views :is(button, a):hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .views button[aria-current="true"] { background: color-mix(in srgb, var(--accent) 16%, transparent); font-weight: 700; }
 .aviews { min-width: 0; }
@@ -188,7 +188,7 @@ td.fee.no { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .lid .lid-seed, .lid .lid-seed g { animation: none; } }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* One layout for every About view (Goldy picked "D3 Angled", 2026-12-24): slanted photo panels, square edges, no cards and no colour rail.
-   Pages with parts (Mission, Ethics, Knowledge Base, Support): each panel is a tab; the open one widens and its text shows below (script: "About panels").
+   Pages with parts (Mission, Ethics, Knowledge Base, Get Involved): each panel is a tab; the open one widens and its text shows below (script: "About panels").
    Patch Notes and Settings are plain rows with no photo (Goldy). Text rows below: title in the margin, text beside it. */
 .st, .rules li, .ab-go { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .st { display: flex; height: 460px; --k: 52px; --g: 6px; }
@@ -211,7 +211,16 @@ td.fee.no { color: var(--muted); }
 .ab-t + .ab-tx { margin-top: 18px; }
 .ab-tx p { margin: 0 0 15px; font: 16.5px/1.65 var(--f-body); color: var(--chalk); }
 .ab-tx p a { color: var(--accent); }
-/* Contact form in Settings: same underlined fields as join.html */
+/* Credits: one photo, then who did what (after the AI in Design Report on Mobbin) */
+.cr-ph { height: 340px; margin-top: 26px; background: url(photos/about/credits.jpg) 100% 40% / cover; }
+.ab-rows.cr { margin-top: 0; }.cr > div:first-child { border-top: 0; }
+.cr .nm { margin: 0 0 4px; font: 600 25px/1.2 var(--display); letter-spacing: -.02em; }
+.cr dl { margin: 0; display: grid; gap: 12px; }.cr dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 2px 24px; }
+.cr dt { font: 600 16.5px/1.6 var(--f-body); }.cr dt a { color: var(--accent); }.cr dd { margin: 0; font: 16.5px/1.6 var(--f-body); color: var(--chalk); }
+/* Get Involved: one gold line to act on in each panel */
+.gi-go a { display: inline-flex; gap: 10px; padding-bottom: 5px; border-bottom: 2px solid #c9a45c; color: var(--chalk) !important; font: 600 20px/1.2 var(--display); text-decoration: none; }
+.gi-go i { font-style: normal; transition: transform .25s; }.gi-go a:hover i { transform: translateX(5px); }
+/* Contact form in Get Involved: same underlined fields as join.html */
 #contact { scroll-margin-top: 96px; }
 .cf { --gd: #c9a45c; }[data-theme=light] .cf { --gd: #8a6f37; }
 .cf[hidden] { display: none; } .cf-done { outline: 0; }
@@ -239,6 +248,7 @@ td.fee.no { color: var(--muted); }
   .st { height: 340px; --k: 26px; } #mpt-mission .p { --x: 3%; } .st b { font-size: 17px; bottom: 30px; }
   .st.many { height: 300px; --k: 18px; overflow-x: auto; } .st.many button { flex: 0 0 60px; transition: flex-basis .45s; } .st.many button[aria-selected="true"] { flex-basis: 210px; } .st.many b { font-size: 15px; }
   .pnl, .ab-out, .ab-rows > * { grid-template-columns: minmax(0, 1fr); } .ab-rows > * { padding: 20px 0; }
+  .cr-ph { height: 240px; background-position: 42% 50%; } .cr dl > div { grid-template-columns: minmax(0, 1fr); }
 }
 /* One line that links out, between two rules: GitHub on Knowledge Base, the tip jar on Support */
 .ab-go { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; margin: 44px 0 0; padding: 20px 0; border-block: 1px solid var(--gold); color: var(--fg); text-decoration: none; font: 600 21px/1.25 var(--display); }
@@ -305,7 +315,7 @@ td.fee.no { color: var(--muted); }
       <a href="research.html">Oracles</a>
       <a href="briefs.html">Briefs</a>
       <a href="workshops.html">Workshops</a>
-      <a href="goalies.html">DataViz</a>
+      <a href="goalies.html" aria-label="NHL Data"><span class="nhl">NHL</span>Data</a>
       <a href="about.html" aria-current="page">About</a>
     </nav>
   </div>
@@ -320,8 +330,8 @@ td.fee.no { color: var(--muted); }
       <li><button type="button" data-v="ethics"><i></i>Ethics &amp; Standards</button></li>
       <li><button type="button" data-v="resources"><i></i>Knowledge Base</button></li>
       <li><button type="button" data-v="patch-notes"><i></i>Patch Notes</button></li>
-      <li><button type="button" data-v="support"><i></i>Support</button></li>
-      <li><a href="join.html"><i></i>Join</a></li>
+      <li><button type="button" data-v="credits"><i></i>Credits</button></li>
+      <li><button type="button" data-v="involved"><i></i>Get Involved</button></li>
     </ul></nav></aside>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
         <symbol id="ghMark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
@@ -399,7 +409,7 @@ td.fee.no { color: var(--muted); }
       <div class="pnl" role="tabpanel" id="ep-8" aria-labelledby="ept-8" hidden><h3>Data</h3><ol class="rules"><li id="std-8-1"><span class="rn">8.1</span><p>Unpublished data (for example Brief 3's net-size data, the GGR survey) is used only with the owner's written permission and, for human-participant data, a statement of ethics approval.</p></li><li id="std-8-2"><span class="rn">8.2</span><p>It is never shown as published evidence, and names are stripped.</p></li><li id="std-8-3"><span class="rn">8.3</span><p>The contacts CRM is never research data.</p></li></ol></div>
       <div class="pnl" role="tabpanel" id="ep-9" aria-labelledby="ept-9" hidden><h3>Corrections</h3><ol class="rules"><li id="std-9-1"><span class="rn">9.1</span><p>Any errors are fixed on the page with a dated correction note; nothing is silently changed. View our Patch Notes for standard updates.</p></li><li id="std-9-2"><span class="rn">9.2</span><p>If a cited study is retracted, it is marked Retracted at once and removed from Briefs and grades within one week.</p></li><li id="std-9-3"><span class="rn">9.3</span><p>Anyone can report an error to <a href="mailto:info@goaltendingresearch.com">info@goaltendingresearch.com</a> at any time. The Project Director reads and replies to each one personally.</p></li></ol></div>
       <div class="pnl" role="tabpanel" id="ep-10" aria-labelledby="ept-10" hidden><h3>Transparency</h3><ol class="rules"><li id="std-10-1"><span class="rn">10.1</span><p>The GRP states who runs the project, how reviews work, these Ethics and Standards, how to report an error, and the open-source license.</p></li><li id="std-10-2"><span class="rn">10.2</span><p>No claims of membership, endorsement, or numbers that aren't verifiable. People's names are shown only once they have agreed to be named.</p></li><li id="std-10-3"><span class="rn">10.3</span><p>The GRP has no commercial ties to equipment or training companies. We are a free service, we have no hidden or paywalled content, and no predatory micro-transactions. The only thing we charge for is attendance to our Virtual Conferences.</p></li></ol></div>
-      <div class="pnl" role="tabpanel" id="ep-11" aria-labelledby="ept-11" hidden><h3>Licensing</h3><ol class="rules"><li id="std-11-1"><span class="rn">11.1</span><p>No reproduced figures, NHL player photos, or paywalled data is published on our website. The one exception is the headshots in the Season Oracle, which load from NHL.com. The GRP draws its own visuals and cites the study. NHL teams are shown on our DataViz section by team abbreviation and colour, never by logo.</p></li><li id="std-11-2"><span class="rn">11.2</span><p>Photography across the GRP is by <a href="https://trentswanson.smugmug.com/" target="_blank" rel="noopener noreferrer">Trent Swanson</a> and Mountain Town Hockey, unless noted. See the <a href="https://trentswanson.smugmug.com/MTN-Town-Hockey-Pics/The-Goalie-Guild" target="_blank" rel="noopener noreferrer">full gallery</a>.</p></li></ol></div>
+      <div class="pnl" role="tabpanel" id="ep-11" aria-labelledby="ept-11" hidden><h3>Licensing</h3><ol class="rules"><li id="std-11-1"><span class="rn">11.1</span><p>No reproduced figures, NHL player photos, or paywalled data is published on our website. The one exception is the headshots in the Season Oracle, which load from NHL.com. The GRP draws its own visuals and cites the study. NHL teams are shown on our DataViz section by team abbreviation and colour, never by logo.</p></li><li id="std-11-2"><span class="rn">11.2</span><p>Photography across the GRP is by <a href="https://trentswanson.smugmug.com/" target="_blank" rel="noopener noreferrer">Trent Swanson</a> and Mountain Town Hockey, unless noted. See <a href="#credits">Credits</a>.</p></li></ol></div>
       <div class="pnl" role="tabpanel" id="ep-12" aria-labelledby="ept-12" hidden><h3>References</h3><ol class="rules"><li class="lead-l"><p>Main references for our Ethics &amp; Standards document:</p></li><li class="ref"><p>ICMJE, <em>Defining the Role of Authors and Contributors</em>: <a href="https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html" target="_blank" rel="noopener noreferrer">www.icmje.org ↗</a></p></li><li class="ref"><p>GRADE certainty ratings, BMJ Best Practice <em>What is GRADE?</em>: <a href="https://bestpractice.bmj.com/info/evidence/learn-ebm/what-is-grade/" target="_blank" rel="noopener noreferrer">bestpractice.bmj.com ↗</a></p></li><li class="ref sub"><p>The GRADE handbook: <a href="https://gdt.gradepro.org/app/handbook/handbook.html" target="_blank" rel="noopener noreferrer">gdt.gradepro.org ↗</a></p></li><li class="ref"><p>COPE Core Practices: <a href="https://publicationethics.org/node/35396" target="_blank" rel="noopener noreferrer">publicationethics.org ↗</a></p></li></ol></div>
     </section>
 
@@ -521,17 +531,45 @@ td.fee.no { color: var(--muted); }
       <ol class="pn ab-rows" id="pn-list"><li class="pn-empty">Loading the patch notes…</li></ol>
     </section>
 
-    <!-- Support (was Donate until Goldy, 2026-12-24): the Ko-fi tip jar -->
-    <section class="sec" id="support" aria-label="Support">
-      <div class="st" role="tablist" aria-label="Support">
-        <button type="button" role="tab" id="dnt-free" aria-controls="dn-free" aria-selected="true"><span class="p" style="--img: url(photos/about/donate.jpg)"></span><b>Support</b></button>
-        <button type="button" role="tab" id="dnt-tips" aria-controls="dn-tips" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/research.jpg)"></span><b>What Tips Do</b></button>
-        <button type="button" role="tab" id="dnt-strings" aria-controls="dn-strings" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/settings.jpg)"></span><b>No Strings</b></button>
+    <!-- Credits (Goldy, 2026-12-29): Trent Swanson's photos first, then where the stats and studies come from -->
+    <section class="sec" id="credits" aria-labelledby="h-credits">
+      <h2 class="ab-t" id="h-credits">Credits</h2>
+      <div class="cr-ph" role="img" aria-label="A coach on the ice holds up a painted goalie mask"></div>
+      <div class="ab-rows cr">
+        <div><h3>Photography</h3><div class="ab-tx"><p class="nm"><a href="https://trentswanson.smugmug.com/" target="_blank" rel="noopener noreferrer">Trent Swanson</a></p><p>Mountain Town Hockey. All photos on the GRP, unless noted. See the <a href="https://trentswanson.smugmug.com/MTN-Town-Hockey-Pics/The-Goalie-Guild" target="_blank" rel="noopener noreferrer">full gallery</a>.</p></div></div>
+        <div><h3>Stats</h3><dl>
+          <div><dt><a href="https://www.nhl.com/stats/" target="_blank" rel="noopener noreferrer">NHL</a></dt><dd>Season totals, bios, shots, goal locations and Season Oracle headshots</dd></div>
+          <div><dt><a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a></dt><dd>Advanced stats, Expected Goals (xG) and danger levels</dd></div>
+          <div><dt><a href="https://puckapi.com" target="_blank" rel="noopener noreferrer">PuckAPI</a></dt><dd>Goalie moves, injuries, and AHL and ECHL games</dd></div>
+        </dl></div>
+        <div><h3>Research</h3><div class="ab-tx"><p>Every study is checked against its original record. The data files, journals and reports behind the GRP are in the <a href="#knowledge-base">Knowledge Base</a>.</p></div></div>
+        <div><h3>Website</h3><div class="ab-tx"><p>Built by <a href="https://github.com/goldydev30" target="_blank" rel="noopener noreferrer">GoldyDev</a>, open source on <a href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener noreferrer">GitHub</a>.</p></div></div>
       </div>
-      <div class="pnl" role="tabpanel" id="dn-free" aria-labelledby="dnt-free"><h3>Support</h3><div class="ab-tx"><p>The GRP is free to use, for everyone. There is no paywall and no ads. Sign-up will always be free. Every study, brief and stat is open to read, and the code behind the site is open source on GitHub.</p></div></div>
-      <div class="pnl" role="tabpanel" id="dn-tips" aria-labelledby="dnt-tips" hidden><h3>What Tips Do</h3><div class="ab-tx"><p>Tips help keep the project running: the domains and email, the tools behind the Oracles, and the hours that go into checking every study.</p></div></div>
-      <div class="pnl" role="tabpanel" id="dn-strings" aria-labelledby="dnt-strings" hidden><h3>No Strings</h3><div class="ab-tx"><p>A tip never buys a place on the site. What goes into the Oracles is decided by the evidence and the GRP standards alone.</p></div></div>
-      <div class="donate-go"><a class="tip" data-kofi href="https://ko-fi.com/goldydev30" target="_blank" rel="noopener" aria-label="Leave a tip on Ko-fi" title="Leave a tip on Ko-fi">
+    </section>
+
+    <!-- Get Involved (Goldy, 2026-12-29): Join, Contact, Report a Bug and the Ko-fi tip jar in one place; Settings stays in the footer -->
+    <section class="sec" id="involved" aria-label="Get Involved">
+      <div class="st" role="tablist" aria-label="Get Involved">
+        <button type="button" role="tab" id="git-join" aria-controls="gi-join" aria-selected="true"><span class="p" style="--img: url(photos/join.jpg)"></span><b>Join</b></button>
+        <button type="button" role="tab" id="git-contact" aria-controls="gi-contact" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/contact.jpg); --x: 22%"></span><b>Contact</b></button>
+        <button type="button" role="tab" id="git-bug" aria-controls="gi-bug" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/bug.jpg)"></span><b>Report a Bug</b></button>
+        <button type="button" role="tab" id="git-tips" aria-controls="gi-tips" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/donate.jpg)"></span><b>Tip Jar</b></button>
+      </div>
+      <div class="pnl" role="tabpanel" id="gi-join" aria-labelledby="git-join"><h3>Join</h3><div class="ab-tx"><p>The GRP is free to use, for everyone. There is no paywall and no ads. Sign-up will always be free. Every study, brief and stat is open to read, and the code behind the site is open source on GitHub.</p><p class="gi-go"><a href="join.html"><span>Join the GRP</span> <i aria-hidden="true">→</i></a></p></div></div>
+      <div class="pnl" role="tabpanel" id="gi-contact" aria-labelledby="git-contact" hidden><h3 id="contact">Contact</h3><div class="ab-tx">
+          <!-- join-submit.js sends this to the same Apps Script as the Join form, which emails Goldy -->
+          <form id="contact-form" class="cf">
+            <label class="f"><span>Name</span><input name="from_name" maxlength="80" autocomplete="name" required></label>
+            <label class="f"><span>Email</span><input name="from_email" type="email" maxlength="200" autocomplete="email" required></label>
+            <label class="f"><span>Message</span><textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+            <div class="hp"><label>Leave this empty<input name="grp_blank" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore></label></div>
+            <button class="go" type="submit"><span>Send</span> <i aria-hidden="true">→</i></button>
+            <p class="err" id="join-err" role="alert"></p>
+          </form>
+          <div class="cf cf-done" id="done" tabindex="-1" hidden><p><b>Message sent.</b> Thanks for reaching out. We'll reply by email.</p></div>
+      </div></div>
+      <div class="pnl" role="tabpanel" id="gi-bug" aria-labelledby="git-bug" hidden><h3>Report a Bug</h3><div class="ab-tx"><p>Something broken, or a stat that looks wrong? Tell us which page you were on and what you saw.</p><p class="gi-go"><a href="https://github.com/Goaltending-Journal/goaltendingjournal/issues/new?title=Bug%3A%20" target="_blank" rel="noopener noreferrer"><span>Report it on GitHub</span> <i aria-hidden="true">↗</i></a></p><p>No GitHub account? <a href="#contact">Send us a message</a> instead.</p></div></div>
+      <div class="pnl" role="tabpanel" id="gi-tips" aria-labelledby="git-tips" hidden><h3>Tip Jar</h3><div class="ab-tx"><p>The GRP is personally built and developed by Goldy. Any tips are greatly appreciated and go a long way in keeping the project open-sourced and accessible to all.</p><p>Contributions will never impact the GRP <a href="#ethics">Ethics and Standards</a>. If you would like to contribute in another way, feel free to make a donation to <a href="https://thegoalieguild.gitbook.io/home/foundation/donate" target="_blank" rel="noopener noreferrer">The Goalie Guild</a> (a 501-c3 nonprofit) instead!</p><div class="donate-go"><a class="tip" data-kofi href="https://ko-fi.com/goldydev30" target="_blank" rel="noopener" aria-label="Leave a tip on Ko-fi" title="Leave a tip on Ko-fi">
       <svg viewBox="0 0 64 64" aria-hidden="true">
         <defs><linearGradient id="tipGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--jade-a)"/><stop offset=".5" style="stop-color:var(--jade-b)"/><stop offset="1" style="stop-color:var(--jade-c)"/></linearGradient></defs>
         <path class="steam" d="M22 18c-3-4 3-6 0-11"/><path class="steam" d="M31 18c-3-4 3-6 0-11"/><path class="steam" d="M40 18c-3-4 3-6 0-11"/>
@@ -541,8 +579,7 @@ td.fee.no { color: var(--muted); }
       </svg>
       <span>Leave a tip on Ko-fi</span>
     </a>
-          <p>Any amount is greatly appreciated. Thank you for supporting open goaltending research.</p>
-        </div>
+        </div></div></div>
     </section>
 
     <!-- Settings (Goldy, 2026-11-25): dark is the default; light mode is a choice saved in this browser -->
@@ -553,18 +590,6 @@ td.fee.no { color: var(--muted); }
           <button type="button" data-theme-set="dark" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z"/></svg>Dark mode</button>
           <button type="button" data-theme-set="light" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg>Light mode</button>
         </div></div></div>
-        <!-- Contact form (Goldy, 2026-12-27): join-submit.js sends it to the same Apps Script as the Join form, which emails Goldy -->
-        <div id="contact"><h3>Contact</h3><div class="ab-tx">
-          <form id="contact-form" class="cf">
-            <label class="f"><span>Name</span><input name="from_name" maxlength="80" autocomplete="name" required></label>
-            <label class="f"><span>Email</span><input name="from_email" type="email" maxlength="200" autocomplete="email" required></label>
-            <label class="f"><span>Message</span><textarea name="message" rows="5" maxlength="4000" required></textarea></label>
-            <div class="hp"><label>Leave this empty<input name="grp_blank" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore></label></div>
-            <button class="go" type="submit"><span>Send</span> <i aria-hidden="true">→</i></button>
-            <p class="err" id="join-err" role="alert"></p>
-          </form>
-          <div class="cf cf-done" id="done" tabindex="-1" hidden><p><b>Message sent.</b> Thanks for reaching out. We'll reply by email.</p></div>
-        </div></div>
       </div>
     </section>
 
@@ -606,9 +631,9 @@ td.fee.no { color: var(--muted); }
     "knowledge-base": "resources", sources: "resources",
     // The GRP Primer book was retired for Welcome to the GRP (Goldy, 2026-12-16)
     primer: DEF,
-    // Donate became Support (Goldy, 2026-12-24)
-    donate: "support", contributions: "support" };
-  const PART = { mission: "mp-mission", welcome: "mp-welcome", primer: "mp-welcome" };   // old views that are now panels
+    // Support (was Donate) and Contact are panels in Get Involved (Goldy, 2026-12-29)
+    support: "involved", donate: "involved", contributions: "involved" };
+  const PART = { mission: "mp-mission", welcome: "mp-welcome", primer: "mp-welcome", support: "gi-tips", donate: "gi-tips", contributions: "gi-tips" };   // old views that are now panels
   box.classList.add("js");
   /* About panels: each strip is a tab; the open one widens and its text shows below. Arrow keys move along the strip. */
   function openTab(b, focus) {
@@ -642,6 +667,8 @@ td.fee.no { color: var(--muted); }
   list.addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (!b) return; show(b.dataset.v, true);
     if (matchMedia("(max-width: 880px)").matches) box.scrollIntoView({ block: "start" }); });
   addEventListener("hashchange", () => show(location.hash.slice(1), false));
+  // A link to the part already in the address (say, back to Contact from Report a Bug) fires no hashchange
+  box.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) show(a.hash.slice(1), false); });
   let saved = null; try { saved = localStorage.getItem("grj:about"); } catch (e) {}
   if (saved === "settings" || !ids.includes(saved)) saved = null;   // a pick saved before the current views opens Mission & Purpose
   show(location.hash.slice(1) || saved || DEF, false);
