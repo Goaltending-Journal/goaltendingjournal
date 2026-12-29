@@ -22,7 +22,7 @@
 #gwWho b{color:var(--chalk);margin-right:6px}
 /* steel, dark in both themes */
 .gw-b{padding:12px 14px 14px;background:linear-gradient(#66747a,#2f393e 7%,#1b2225 50%,#12181a 93%,#4b575c);color:#f3f7f8}
-.gw-r{display:grid;grid-template-columns:78px 60px 34px minmax(0,1.5fr) minmax(0,1.3fr) 96px 90px;align-items:center;height:44px;margin-top:3px;background:linear-gradient(#2d373b 0 49%,#0b0f11 49% 51%,#20282c 51%);font:600 16px/1.2 var(--f-display);transform-origin:50% 50%}
+.gw-r{display:grid;grid-template-columns:78px 60px 34px minmax(0,1.5fr) minmax(0,1.3fr) 96px 90px;align-items:center;height:44px;margin-top:3px;background:linear-gradient(#2e383d 50%,#222b2f 50%);font:600 16px/1.2 var(--f-display);transform-origin:50% 50%}
 .gw-r>*{padding:0 10px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gw-r b{align-self:stretch;display:grid;place-items:center;padding:0;background:color-mix(in srgb,var(--c) 78%,#000);font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}
 .gw-r i{font-style:normal;color:#b9c6ca}.gw-r i.up{color:#5fd6b4}.gw-r i.down{color:#f59a76}
