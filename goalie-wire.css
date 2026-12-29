@@ -13,11 +13,12 @@
 #gwLift .cl:is(:hover,:focus-visible) text{fill:var(--gold)}
 .gw-j{cursor:pointer;outline:none;transition:transform .55s cubic-bezier(.3,1.25,.5,1),opacity .3s}
 .gw-j.off{opacity:0;pointer-events:none}
-.gw-j .bn{fill:none;stroke:#fff;stroke-width:4.6}
+.gw-j :is(.hi,.lo){transition:opacity .3s}
+.gw-j:not(.down) .lo,.gw-j.down .hi{opacity:0}
 .gw-j .ol{fill:none;stroke:rgba(255,255,255,.4);stroke-width:1.2}
 .gw-j.hot .ol{stroke:#f0cf8c;stroke-width:3}
 .gw-j:is(:hover,:focus-visible) .ol{stroke:#fff;stroke-width:3}
-.gw-j text{font:700 18px/1 var(--f-display)}
+.gw-j text{font:700 19px/1 var(--f-display);letter-spacing:-.03em;paint-order:stroke;stroke-width:2px;stroke-linejoin:round}
 #gwWho{margin:12px 0 0;min-height:22px;font-size:14px;line-height:1.5;color:var(--fog)}
 #gwWho b{color:var(--chalk);margin-right:6px}
 /* steel, dark in both themes */

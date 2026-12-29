@@ -6,6 +6,7 @@
 
 From PuckAPI. The first run lists the season's games (5 credits a page, 500 games a page). After that the schedule and each
 game's detail are free, so a normal day costs nothing. A goalie new to the depth sheet triggers one more full read.
+Sweater numbers go in data/minors/numbers.json: a goalie whose latest team has none there is looked up once (2 credits), a few a day.
 Only goalies on our sheet are kept, never whole games. Never print a reply.
 
 Shots faced: the goalie's saves plus the goals the team allowed, so an empty-net goal can add one. When two goalies played for
@@ -69,6 +70,11 @@ def lines(d, names):
     return out
 
 
+def worn(goalies, numbers):
+    """Goalies whose latest AHL or ECHL team has no number on file yet: [[name, "AHL:SD"]]. A number not found is kept as 0, so it is asked once."""
+    return [[n, k] for n, l in goalies.items() for k in [f"{l[-1][0]}:{l[-1][2]}"] if k not in numbers.get(n, {})]
+
+
 def main():
     key = os.environ.get("PUCKAPI_KEY", "").strip()
     if not key:
@@ -127,6 +133,14 @@ def main():
     new["goalies"] = {n: sorted(l, key=lambda x: x[1]) for n, l in sorted(new["goalies"].items()) if n in names}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(new, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    path = HERE / "data/minors/numbers.json"
+    numbers = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    for n, k in worn(new["goalies"], numbers)[:8]:
+        L, team = k.split(":")
+        r = ask("search_players", league=L.lower(), query=SPELLED.get(n, n).split()[-1], active=False, limit=50)
+        hit = [p for p in r.get("players", []) if by.get(plain(p["name"])) == n and p["team"] == team]
+        numbers.setdefault(n, {})[k] = (hit[0].get("jerseyNumber") or 0) if hit else 0
+    path.write_text(json.dumps({n: numbers[n] for n in sorted(numbers)}, ensure_ascii=False, indent=0), encoding="utf-8")
     feed = (HERE / "goalie-moves-data.js").read_text(encoding="utf-8")   # a goalie the NHL feed has down there and we don't: check SPELLED
     feed = json.JSONDecoder().raw_decode(feed[feed.index("{", feed.index("window.")):])[0]["goalies"].values()
     miss = sorted(g["name"] for g in feed if g["name"] in names and g["name"] not in new["goalies"] and any(x["gp"] and x["league"] in ("AHL", "ECHL") for x in g["stops"]))
@@ -152,6 +166,7 @@ def test():
     assert plain("Mads Søgaard") == plain("Mads Sogaard")
     d["game"]["gameState"] = "LIVE"
     assert lines(d, names) is None, "not finished: ask again tomorrow"
+    assert worn({"A": [["AHL", "d", "SD"], ["ECHL", "e", "TUL"]], "B": [["AHL", "d", "SD"]]}, {"A": {"AHL:SD": 1}, "B": {"AHL:SD": 0}}) == [["A", "ECHL:TUL"]]
     print("all good")
 
 

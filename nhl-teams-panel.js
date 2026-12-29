@@ -2,7 +2,7 @@
    order as slanted tiles in their team colours (abbreviations, never logos), plus gold Goalie Moves (goalie-wire.js), Injury Tracker (goalie-out.js) and UFA Watch tiles. Clicking a club opens one
    frame: its name, division and AHL and ECHL affiliates, then a row per goalie grouped NHL (with a numbered sweater, the EBUG last), AHL and ECHL (apart again since Goldy, 2026-12-29), and just the names of the prospects in Europe and College / Juniors
    (North America only; European juniors count as Europe); every name opens the goalie sidebar (goalie-drawer.js). Beside each name runs the
-   workload tracker (workload-forensics.js): the shots that goalie has faced this season, as a wave or as game blocks. Contracts are in the sidebar only (Goldy, 2026-12-29).
+   workload tracker (workload-forensics.js): the shots that goalie has faced through the season, with a dot per game. Contracts are in the sidebar only (Goldy, 2026-12-29).
    Under the club's name: a slim plate with its goaltending staff. Below the frame: its 5v5 Team Defense from Natural Stat Trick, with the
    club's own scoring heat map (NHL play-by-play) underneath in the same frame.
    Who is on which club, and in what order, is Goldy's depth sheet (NHL_TEAMS.nhl and .depth in nhl-teams-data.js, built by
@@ -12,9 +12,9 @@
   let wire = null, road = null, work = null, frames = [];   // the goal light frames round the dossier and Team Defense
   const grid = $("#tmGrid"), stage = $("#tmStage"), adv = $("#tmAdv");
   if (!T || !grid || !stage) return;
-  let TEAMS, NUMS = {};
+  let TEAMS, NUMS = {}, MINOR = {}, MNUM = {};   // MINOR: AHL and ECHL team colors by "AHL:SD"; MNUM: the numbers goalies wear there
   const read = async (f) => (await fetch(f)).json();
-  try { [{ teams: TEAMS }, { numbers: NUMS }] = await Promise.all([read("team-colours.json"), read("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} }))]); } catch { return; }
+  try { [{ teams: TEAMS }, { numbers: NUMS }, { teams: MINOR }, MNUM] = await Promise.all([read("team-colours.json"), read("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} })), read("data/depth/minor-colours.json").catch(() => ({ teams: {} })), read("data/minors/numbers.json").catch(() => ({}))]); } catch { return; }
   const divOf = {}; T.divisions.forEach((d) => d.teams.forEach((c) => (divOf[c] = d)));
   const CLUBS = Object.keys(divOf).sort();
 
@@ -61,12 +61,22 @@
   const lum = (h) => { const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
   // Goalie cut: broad dropped shoulders, wide sleeves and cuffs, and a body that flares to the hem over the chest protector
   const BODY = "M22.5 4.5Q30 8.5 37.5 4.5L48.5 7.5Q51 8.5 52.3 11L59 25.5 47.8 31.5 45 26.5 48 42Q30 45.8 12 42L15 26.5 12.2 31.5 1 25.5 7.7 11Q9 8.5 11.5 7.5Z", BANDS = "M1.6 20.9 14.4 27.5M58.4 20.9 45.6 27.5M10 36.2Q30 39.8 50 36.2";
-  function sweater(c, id, no) {
-    const k = TEAMS[c], n = no || (((MV && MV.bios) || {})[id] || [])[2] || NUMS[id] || "", light = lum(k.primary) > .3, ink = light ? k.secondary : "#fff", trim = k.secondary, u = `tmJ${uid++}`;
-    return `<svg class="tm-jy" viewBox="0 0 60 46" role="img" aria-label="${n ? `Number ${n}` : "Sweater"}"><defs><clipPath id="${u}"><path d="${BODY}"/></clipPath><linearGradient id="${u}g" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".3" stop-color="#fff" stop-opacity=".1"/><stop offset=".62" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient></defs>
+  const number = (id) => (((MV && MV.bios) || {})[id] || [])[2] || NUMS[id] || "";
+  // The one sweater drawing: the depth charts, Goalie Moves and the Injury Tracker all use it
+  function art(k, n) {
+    const light = lum(k.primary) > .3, far = (lum(k.primary) + .05) / (lum(k.secondary) + .05) > 2, ink = !light ? "#fff" : far ? k.secondary : "#0d1211", trim = k.secondary, u = `tmJ${uid++}`;
+    return `<defs><clipPath id="${u}"><path d="${BODY}"/></clipPath><linearGradient id="${u}g" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".3" stop-color="#fff" stop-opacity=".1"/><stop offset=".62" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient></defs>
       <g clip-path="url(#${u})"><path d="${BODY}" fill="${k.primary}"/><path d="${BANDS}" fill="none" stroke="#fff" stroke-width="5.4"/><path d="${BANDS}" fill="none" stroke="${trim.toUpperCase() === "#FFFFFF" ? k.primary : trim}" stroke-width="2.6"/><path d="${BODY}" fill="url(#${u}g)"/></g>
       <path class="ol" d="${BODY}"/><path d="M22.5 4.5Q30 8.5 37.5 4.5" fill="none" stroke="${trim.toUpperCase() === "#000000" ? "#fff" : trim}" stroke-width="1.8" stroke-linecap="round"/>
-      ${n ? `<text x="30" y="30" text-anchor="middle" fill="${ink}" stroke="${light || lum(trim) > .25 ? "none" : trim}">${n}</text>` : ""}</svg>`;
+      ${n ? `<text x="30" y="30" text-anchor="middle" fill="${ink}" stroke="${light || lum(trim) > .25 ? "none" : trim}">${n}</text>` : ""}`;
+  }
+  const svg = (k, n, team = "") => `<svg class="tm-jy" viewBox="0 0 60 46" role="img" aria-label="${team ? esc(team) + " s" : "S"}weater${n ? `, number ${n}` : ""}">${art(k, n)}</svg>`;
+  const sweater = (c, id, no) => svg(TEAMS[c], no || number(id));
+  // An AHL or ECHL goalie wears the team of their latest game there, or the club's affiliate before a first game. No number found: a blank sweater
+  const farm = (c, L) => Object.keys(MINOR).find((t) => t.startsWith(L + ":") && MINOR[t].name === affiliates(c)[L]) || "";
+  function minor(c, L, name) {
+    const at = work && work.team(name), t = at && at.startsWith(L + ":") && MINOR[at] ? at : farm(c, L);
+    return t ? svg(MINOR[t], (MNUM[name] || {})[t] || "", MINOR[t].name) : "";
   }
 
   let cur = null;
@@ -93,15 +103,15 @@
     people = [];
     const G = {
       "NHL": list.map((x) => row_(x, { top: true })),
-      "AHL": rest.filter((r) => down(r) === "AHL").map((r) => row_(r)),
-      "ECHL": rest.filter((r) => down(r) === "ECHL").map((r) => row_(r)),
+      "AHL": rest.filter((r) => down(r) === "AHL").map((r) => row_(r, { low: "AHL" })),
+      "ECHL": rest.filter((r) => down(r) === "ECHL").map((r) => row_(r, { low: "ECHL" })),
       "Europe": rest.filter((r) => r.level === "Prospects" && at(r) !== 4).map((r) => row_(r)),
       "College / Juniors": rest.filter((r) => r.level === "Prospects" && at(r) === 4).map((r) => row_(r)),
     };
     // The emergency backup closes the NHL list, always in 00 (Goldy, 2026-12-24)
     const ebugs = rest.filter((r) => r.level === "EBUG").map((r) => `<li class="ebug"><div class="tm-nm">${sweater(c, 0, "00")}${r.ebug ? `<button type="button" data-w="${people.push(person(r, c)) - 1}">${esc(r.name)}</button>` : `<b>${esc(r.name)}</b>`}<span>EBUG</span></div></li>`).join("");
     const aff = affiliates(c), pros = LV.slice(3).filter(([L]) => G[L].length);   // prospects are names only: no dated games or deals to draw (Goldy, 2026-12-24)
-    const row = (g) => `<li><div class="tm-nm">${g.top ? sweater(c, g.who.id) : ""}<button type="button" data-w="${g.w}">${esc(g.n)}</button></div>${work ? work.cell(g.who.id, g.n) : ""}</li>`;
+    const row = (g) => `<li><div class="tm-nm">${g.top ? sweater(c, g.who.id) : minor(c, g.low, g.n)}<button type="button" data-w="${g.w}">${esc(g.n)}</button></div>${work ? work.cell(g.who.id, g.n) : ""}</li>`;
     stage.style.cssText = `--p:${k.primary};--s:${k.secondary};--a:${k.accent}`;
     stage.innerHTML = `<div class="tm-head"><div><small>${esc(d.name)}</small><h3>${esc(k.name || c)}</h3></div>
         ${aff.AHL || aff.ECHL ? `<div class="tm-affs"><small>Affiliates</small>` : "<div>"}<dl class="tm-aff">${["AHL", "ECHL"].filter((L) => aff[L]).map((L) => `<div><dt>${L}</dt><dd>${esc(aff[L])}${((T.affiliateCoaches || {})[c]?.[L] || []).map((p) => `<small>${esc(p.name)}, ${esc(tidy(p.title))}</small>`).join("")}</dd></div>`).join("")}</dl></div></div>
@@ -280,7 +290,7 @@
   frames = [GRP_LAMP(stage.parentElement, { over: () => grid.querySelector(".tm-t.on") })];
   if (adv) frames.push(GRP_LAMP(adv.parentElement, { lamp: false }));
   // Goalie Moves (Goldy, 2026-12-28) opens first: every club's call-ups and assignments; goalie-wire.js
-  const views = { teams: TEAMS, body: BODY, bands: BANDS, lum, number: (id) => (((MV && MV.bios) || {})[id] || [])[2] || NUMS[id] || "",
+  const views = { teams: TEAMS, body: BODY, art, number, farm: (c, name) => { const t = farm(c, "AHL"); return t ? { ...MINOR[t], n: (MNUM[name] || {})[t] || "" } : null; },
     open: (id, name, club) => { const r = [...(T.depth[club] || []), ...((T.nhl || {})[club] || [])].find((x) => (id && x.id === id) || x.name === name) || { id, name }, w = person(r, club); openGoalie(w.id, w); } };
   wire = window.GOALIE_WIRE ? GRP_WIRE(stage, views) : null;
   road = window.GOALIE_OUT ? GRP_OUT(stage, views) : null;   // Injury Tracker (Goldy, 2026-12-28): who is out and when they are expected back

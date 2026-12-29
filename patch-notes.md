@@ -12,7 +12,8 @@
 -->
 
 ## v0.50.0 · 28 December 2026
-- **NHL Depth Charts:** a workload tracker now runs beside every NHL, AHL and ECHL goalie. Watch the shots pile up as a wave or as one block per game, with the color changing when a goalie is called up or sent down. Every club has its own ECHL group.
+- **NHL Depth Charts:** Workload now runs beside every NHL, AHL and ECHL goalie. Watch the shots pile up through the season, with a solid dot for every start and a hollow one for coming off the bench. The color changes when a goalie is called up or sent down. Every club has its own ECHL group, and AHL and ECHL goalies wear their team's sweater and number.
+- **Goalie Moves:** the same sweaters as the depth charts, and a goalie changes into the AHL team's sweater on the way down.
 - **Goalie sidebar:** contracts now live here, along with new Workload numbers and who gets the start against top teams, in the division, on back-to-backs, at home and on the road.
 
 ## v0.49.11 · 28 December 2026
