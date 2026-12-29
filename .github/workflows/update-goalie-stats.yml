@@ -15,7 +15,7 @@ jobs:
       - name: Read the depth chart goalies' AHL and ECHL games
         env:
           PUCKAPI_KEY: ${{ secrets.PUCKAPI_KEY }}
-        run: python3 build_minors.py
+        run: python3 build_minors.py --refill
       - name: Commit
         run: |
           git config user.name "goalie-stats-bot"

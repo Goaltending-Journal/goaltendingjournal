@@ -27,10 +27,13 @@ HERE = Path(__file__).parent
 SEASON, START = "20262027", "2026-09-25"
 OUT = HERE / f"data/minors/{SEASON}.json"
 LEAGUES = ("ahl", "echl")
+# PuckAPI's spelling where it differs from the sheet's by more than accents (checked with search_players, 2026-12-29)
+SPELLED = {"Egor Velmakin": "Yegor Velmakin", "Yaroslav Korostelyov": "Yaroslav Korostelev", "Nikita Novosyolov": "Nikita Novoselov",
+           "Mitchell Gibson": "Mitch Gibson", "Matt Villalta": "Matthew Villalta"}
 
 
 def plain(name):
-    s = "".join(c for c in unicodedata.normalize("NFKD", name) if not unicodedata.combining(c))
+    s = "".join(c for c in unicodedata.normalize("NFKD", name.translate({0xf8: "o", 0xd8: "O"})) if not unicodedata.combining(c))
     return re.sub(r"[^a-z]", "", s.lower())
 
 
@@ -89,7 +92,7 @@ def main():
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     full = "--refill" in sys.argv or not old or bool(set(names) - set(old["names"]))
     new = {"asOf": str(today), "names": names, "waiting": {}, "goalies": {} if full else old["goalies"]}
-    by, read, lost, odd = {plain(n): n for n in names}, 0, 0, 0
+    by, read, lost, odd = {plain(x): n for n in names for x in (n, SPELLED.get(n, n))}, 0, 0, 0
     for L in LEAGUES:
         wait = {} if full else dict(old["waiting"].get(L, {}))
         at = 0 if full else None
@@ -124,6 +127,11 @@ def main():
     new["goalies"] = {n: sorted(l, key=lambda x: x[1]) for n, l in sorted(new["goalies"].items()) if n in names}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(new, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    feed = (HERE / "goalie-moves-data.js").read_text(encoding="utf-8")   # a goalie the NHL feed has down there and we don't: check SPELLED
+    feed = json.JSONDecoder().raw_decode(feed[feed.index("{", feed.index("window.")):])[0]["goalies"].values()
+    miss = sorted(g["name"] for g in feed if g["name"] in names and g["name"] not in new["goalies"] and any(x["gp"] and x["league"] in ("AHL", "ECHL") for x in g["stops"]))
+    if miss:
+        print("In the NHL feed's AHL or ECHL totals but not found here:", ", ".join(miss))
     print(f"{read} AHL and ECHL games read, {lost} given up, {odd} unreadable, {len(new['goalies'])} goalies with games")
 
 
@@ -141,6 +149,7 @@ def test():
     d["box_score"]["goalies"][0]["name"] = None
     d["goalie_starts"]["homeGoalieName"] = "Joel Blomqvist"
     assert lines(d, names)[0][0] == "Joel Blomqvist", "no name in the box score: the starter's name"
+    assert plain("Mads Søgaard") == plain("Mads Sogaard")
     d["game"]["gameState"] = "LIVE"
     assert lines(d, names) is None, "not finished: ask again tomorrow"
     print("all good")
