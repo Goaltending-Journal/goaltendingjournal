@@ -9,9 +9,6 @@
 .grp-brand .grp-disc g { fill: currentColor; transform-origin: 48px 48px; animation: grp-disc-spin 45s linear infinite; }
 .grp-brand .grp-word { font: 700 25px/1 "GRP Wordmark", "Unbounded", system-ui, sans-serif; letter-spacing: -0.02em; }
 .grp-brand .grp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* Every page but the homepage spells the name out beside the logo; tablets and phones keep just the spiral and GRP. The link already carries the name for screen readers, so this copy is silent. */
-.topbar .grp-brand::after { content: "The Goaltending\A Research Project"; content: "The Goaltending\A Research Project" / ""; white-space: pre; font: 600 11px/1.25 "GRJ Display", "Geist", system-ui, sans-serif; letter-spacing: 0; text-transform: none; border-left: 1px solid var(--rule); padding: 2px 0 2px 12px; margin-left: 2px; }
-@media (max-width: 1080px) { .topbar .grp-brand::after { content: none; } }
 .grp-brand:hover { text-decoration: none; }
 .grp-brand:hover .grp-disc { transform: rotate(-20deg) scale(1.1); }
 @keyframes grp-disc-spin { to { transform: rotate(360deg); } }
