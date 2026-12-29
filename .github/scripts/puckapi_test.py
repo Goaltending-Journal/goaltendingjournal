@@ -30,5 +30,5 @@ for t in rows:
             for n in names: out.append("|".join([t["date"][5:10], t["team"] or "", verb, n, dest[0][0] if dest else "", dest[0][1] if dest else "", flags.strip()]))
         else: odd.append(s[:120])
 note("summary", json.dumps({"rows": len(rows), "goalie_moves": len(out), "unread": len(odd), "from": min(t["date"] for t in rows), "credits_left": left}))
-for i in range(0, min(len(out), 900), 130): note(f"moves {i}", "\n".join(out[i:i + 130]))
+for i in range(0, min(len(out), 900), 60): note(f"moves {i}", "\n".join(out[i:i + 60]))
 if odd: note("unread", "\n".join(odd[:25]))
