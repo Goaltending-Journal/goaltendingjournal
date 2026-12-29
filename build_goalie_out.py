@@ -1,4 +1,4 @@
-"""NHL goalies who are out, and when they are expected back (Goldy, 2026-12-28: "Road back for sure!").
+"""NHL goalies who are out, and when they are expected back (Injury Tracker; Goldy, 2026-12-28).
 
 Reads the NHL injury report through PuckAPI (https://puckapi.com, get_injuries, 2 credits a run; free plan: 500 a month).
 Needs the key in PUCKAPI_KEY. Without it nothing changes. Never print a reply.

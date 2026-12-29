@@ -1,5 +1,5 @@
 /* NHL Depth Charts (Team Dossiers 2026-12-22 to 2026-12-25) on goalies.html. Layout "B Contract Timeline" (Goldy, 2026-12-22). The 32 clubs sit in one strip in alphabetical
-   order as slanted tiles in their team colours (abbreviations, never logos), plus gold Goalie Moves (goalie-wire.js), Road Back (goalie-out.js) and UFA Watch tiles. Clicking a club opens one
+   order as slanted tiles in their team colours (abbreviations, never logos), plus gold Goalie Moves (goalie-wire.js), Injury Tracker (goalie-out.js) and UFA Watch tiles. Clicking a club opens one
    frame: its name, division and AHL and ECHL affiliates, then a row per goalie grouped NHL (with a numbered sweater, the EBUG last) and AHL / ECHL, and just the names of the prospects in Europe and College / Juniors
    (North America only; European juniors count as Europe); every name opens the goalie sidebar (goalie-drawer.js). Between name and contract sits the
    Elevator: this season's games, on one line per league the goalie has played in. Each contract is drawn across the seasons to the one it ends in, cap hit and agent at
@@ -20,11 +20,11 @@
   const CLUBS = Object.keys(divOf).sort();
 
 
-  // The strip: 32 clubs A to Z, then Goalie Moves, Road Back and UFA Watch
+  // The strip: 32 clubs A to Z, then Goalie Moves, Injury Tracker and UFA Watch
   const sheet = T.sheet || {};
   grid.innerHTML = CLUBS.map((c) => { const k = TEAMS[c] || {}; return `<button type="button" class="tm-t" data-c="${c}" style="--p:${k.primary};--s:${k.secondary};--a:${k.accent}" aria-label="${esc(k.name || c)}" aria-pressed="false"><span>${c}</span></button>`; }).join("")
     + (window.GOALIE_WIRE ? `<button type="button" class="tm-t tm-ufa-t" data-c="MOVES" aria-pressed="false"><span>Goalie<br>Moves</span></button>` : "")
-    + (window.GOALIE_OUT ? `<button type="button" class="tm-t tm-ufa-t" data-c="OUT" aria-pressed="false"><span>Road<br>Back</span></button>` : "")
+    + (window.GOALIE_OUT ? `<button type="button" class="tm-t tm-ufa-t" data-c="OUT" aria-pressed="false"><span>Injury<br>Tracker</span></button>` : "")
     + ((T.ufa || []).length ? `<button type="button" class="tm-t tm-ufa-t" data-c="UFA" aria-pressed="false"><span>UFA<br>Watch</span></button>` : "");
   const tiles = [...grid.querySelectorAll(".tm-t")];
 
@@ -376,6 +376,6 @@
   const views = { teams: TEAMS, body: BODY, bands: BANDS, lum, number: (id) => (((MV && MV.bios) || {})[id] || [])[2] || NUMS[id] || "",
     open: (id, name, club) => { const r = [...(T.depth[club] || []), ...((T.nhl || {})[club] || [])].find((x) => (id && x.id === id) || x.name === name) || { id, name }, w = person(r, club); openGoalie(w.id, w); } };
   wire = window.GOALIE_WIRE ? GRP_WIRE(stage, views) : null;
-  road = window.GOALIE_OUT ? GRP_OUT(stage, views) : null;   // Road Back (Goldy, 2026-12-28): who is out and when they are expected back
+  road = window.GOALIE_OUT ? GRP_OUT(stage, views) : null;   // Injury Tracker (Goldy, 2026-12-28): who is out and when they are expected back
   select(wire ? "MOVES" : CLUBS[0]);
 })();
