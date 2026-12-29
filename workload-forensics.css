@@ -36,5 +36,6 @@
 @keyframes wf-bd{50%{box-shadow:0 0 22px 9px var(--c)}}
 [data-theme="light"] .wf-r .gl{display:none}
 [data-theme="light"] .wf-p u{background:var(--c);box-shadow:0 0 0 2px #fff,0 0 10px 2px var(--c)}
-@media (max-width:620px){.wf-k small{flex:1 0 calc(100% - 110px)}.wf-p{height:52px}.wf-r svg{height:52px}.wf-b::before,.wf-ax>div:first-child,.wf-p.no{display:none}.wf-ax>div:last-child,.wf-p{margin-left:28px}.wf-r>i{width:6px;height:6px;margin:-3px}}
+@media (max-width:1100px){.wf-k small{flex:1 0 calc(100% - 110px)}}
+@media (max-width:620px){.wf-p{height:52px}.wf-r svg{height:52px}.wf-b::before,.wf-ax>div:first-child,.wf-p.no{display:none}.wf-ax>div:last-child,.wf-p{margin-left:28px}.wf-r>i{width:6px;height:6px;margin:-3px}}
 @media (prefers-reduced-motion:reduce){.wf-r .gl,.wf-p u{animation:none!important}}
