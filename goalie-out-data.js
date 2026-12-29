@@ -1,13 +1,13 @@
 /* NHL goalies who are out and when they are expected back, NHL injury report via PuckAPI, by build_goalie_out.py.
    [NHL id, name, club, status, out since, expected back, 1 if out since before the reports began], soonest back first */
-window.GOALIE_OUT = {"asOf": "2026-12-28", "from": "2026-09-28", "to": "2027-04-10", "goalies": [
-[8475311, "Darcy Kuemper", "LAK", "Injured Reserve", "2026-12-18", "2026-12-28", 0],
-[8482076, "Nico Daws", "WPG", "Injured Reserve", "2026-12-20", "2026-12-28", 0],
-[8480045, "Ukko-Pekka Luukkonen", "BUF", "Day-To-Day", "2026-12-23", "2026-12-28", 0],
-[8478024, "Ville Husso", "ANA", "Out", "2026-12-28", "2026-12-29", 0],
-[8478009, "Ilya Sorokin", "NYI", "Out", "2026-12-21", "2026-12-30", 0],
-[8480280, "Jeremy Swayman", "BOS", "Out", "2026-12-27", "2026-12-30", 0],
+window.GOALIE_OUT = {"asOf": "2026-12-29", "from": "2026-09-28", "to": "2027-04-10", "goalies": [
+[8478024, "Ville Husso", "ANA", "Day-To-Day", "2026-12-28", "2026-12-29", 0],
+[8475311, "Darcy Kuemper", "LAK", "Injured Reserve", "2026-12-18", "2026-12-30", 0],
+[8478009, "Ilya Sorokin", "NYI", "Day-To-Day", "2026-12-21", "2026-12-30", 0],
+[8480045, "Ukko-Pekka Luukkonen", "BUF", "Out", "2026-12-23", "2026-12-30", 0],
+[8480280, "Jeremy Swayman", "BOS", "Day-To-Day", "2026-12-27", "2026-12-30", 0],
 [8478470, "Samuel Montembeault", "DET", "Injured Reserve", "2026-12-16", "2026-12-31", 0],
+[8482076, "Nico Daws", "WPG", "Injured Reserve", "2026-12-20", "2027-01-04", 0],
 [8477967, "Thatcher Demko", "VAN", "Injured Reserve", "2026-09-28", "2027-01-09", 0],
 [8482137, "Yaroslav Askarov", "SJS", "Injured Reserve", "2026-12-20", "2027-01-09", 0],
 [8478406, "Mackenzie Blackwood", "COL", "Out", "2026-12-06", "2027-01-16", 0],

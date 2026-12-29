@@ -1,23 +1,23 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "season": "2026-27",
- "nhlAsOf": "2026-12-28",
- "nstAsOf": "2026-12-28",
- "goalies": 85,
- "matched": 51,
+ "nhlAsOf": "2026-12-29",
+ "nstAsOf": "2026-12-29",
+ "goalies": 86,
+ "matched": 52,
  "minor": [
   {
    "name": "Andrei Vasilevskiy",
    "team": "TBL",
    "nhl": {
-    "gp": 27,
-    "sa": 655,
-    "ga": 65
+    "gp": 28,
+    "sa": 666,
+    "ga": 69
    },
    "nst": {
-    "gp": 27,
-    "sa": 656,
-    "ga": 65
+    "gp": 28,
+    "sa": 667,
+    "ga": 69
    }
   },
   {
@@ -142,7 +142,7 @@
    },
    "nst": {
     "gp": 25,
-    "sa": 632,
+    "sa": 633,
     "ga": 60
    }
   },
@@ -318,14 +318,14 @@
    "name": "Logan Thompson",
    "team": "WSH",
    "nhl": {
-    "gp": 28,
-    "sa": 683,
-    "ga": 74
+    "gp": 29,
+    "sa": 707,
+    "ga": 76
    },
    "nst": {
-    "gp": 28,
-    "sa": 684,
-    "ga": 74
+    "gp": 29,
+    "sa": 708,
+    "ga": 76
    }
   },
   {
@@ -360,14 +360,14 @@
    "name": "Pyotr Kochetkov",
    "team": "CAR",
    "nhl": {
-    "gp": 22,
-    "sa": 454,
-    "ga": 40
+    "gp": 23,
+    "sa": 471,
+    "ga": 42
    },
    "nst": {
-    "gp": 23,
-    "sa": 454,
-    "ga": 40
+    "gp": 24,
+    "sa": 471,
+    "ga": 42
    }
   },
   {
@@ -430,28 +430,28 @@
    "name": "Stuart Skinner",
    "team": "WPG",
    "nhl": {
-    "gp": 27,
-    "sa": 744,
-    "ga": 77
+    "gp": 28,
+    "sa": 753,
+    "ga": 82
    },
    "nst": {
-    "gp": 27,
-    "sa": 743,
-    "ga": 77
+    "gp": 28,
+    "sa": 752,
+    "ga": 82
    }
   },
   {
    "name": "Tristan Jarry",
    "team": "EDM",
    "nhl": {
-    "gp": 14,
-    "sa": 378,
-    "ga": 35
+    "gp": 15,
+    "sa": 407,
+    "ga": 38
    },
    "nst": {
-    "gp": 14,
-    "sa": 379,
-    "ga": 35
+    "gp": 15,
+    "sa": 408,
+    "ga": 38
    }
   }
  ],
@@ -460,13 +460,13 @@
    "name": "Alex Nedeljkovic",
    "team": "SJS",
    "nhl": {
-    "gp": 17,
-    "sa": 492,
+    "gp": 18,
+    "sa": 521,
     "ga": 56
    },
    "nst": {
-    "gp": 18,
-    "sa": 489,
+    "gp": 19,
+    "sa": 518,
     "ga": 56
    }
   },
