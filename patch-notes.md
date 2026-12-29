@@ -16,6 +16,7 @@
 - **Homepage:** a slightly bigger top bar, the pulsing gold dot now sits under the title, and there is new wording under the title and in the first two sections.
 - **Research 101:** a clearer introduction, and a cleaner lesson page. One lesson at a time, and each question opens and closes.
 - **Brand:** the homepage now says "From the Lab to the Crease" and uses the same reading font as every other page, and the GRP logo files match the fonts on the site.
+- **NHL Depth Charts:** Goalie Moves opens first. Watch every goalie's sweater ride between the NHL and the AHL, day by day, with the latest call-ups and assignments on the board underneath. Injury Tracker shows every goalie who is out and when they are expected back.
 
 ## v0.49.10 · 27 December 2026
 - **Join the GRP:** free sign-up is open. Leave your first name and email, and tick the box if you want the Monthly Brief by email. Members get the meeting link for the monthly Workshops.
