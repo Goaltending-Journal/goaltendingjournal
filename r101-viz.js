@@ -88,7 +88,7 @@
       ["Ask a question", "Ask", "A clear, specific question about a group of athletes."],
       ["Pick a design", "Design", "One that fits the question, the athletes and the time available."],
       ["Collect data", "Collect", "Measure, test, film, survey or track athletes as planned."],
-      ["Analyse", "Analyse", "Use statistics to see what the data show and how sure we can be."],
+      ["Analyze", "Analyze", "Use statistics to see what the data show and how sure we can be."],
       ["Peer review", "Review", "Outside experts check the work before it is published."],
       ["Publish and repeat", "Publish", "Others read it, test it again and build on it."],
     ];
@@ -160,6 +160,7 @@
     });
     const fx = el("g", {}, svg), dotsG = el("g", {}, svg);
     const dots = Array.from({ length: N }, () => el("circle", { class: "d", r: 7 }, dotsG));
+    dots.forEach((d) => { d.style.opacity = 0; });
     const place = (d, x, y, s = 1, o = 1) => { d.style.transform = `translate(${x}px, ${y}px) scale(${s})`; d.style.opacity = o; };
     const grid = (cols, x0, y0, gx, gy) => (i) => [x0 + (i % cols) * gx, y0 + Math.floor(i / cols) * gy];
     let timers = [], cur = 0, started = false;
@@ -179,7 +180,7 @@
       cross() {
         const g = grid(8, 120, 60, 40, 44);
         dots.forEach((d, i) => { const [x, y] = g(i); place(d, x, y); });
-        const scan = el("rect", { class: "scan", x: 0, y: 30, width: 22, height: 150, rx: 6 }, fx);
+        const scan = el("rect", { class: "scan", x: 0, y: 30, width: 22, height: 150 }, fx);
         scan.style.transform = "translateX(90px)"; scan.style.transition = reduce ? "none" : "transform 1.8s linear";
         later(300, () => { scan.style.transform = "translateX(410px)"; });
         dots.forEach((d, i) => later(300 + ((i % 8) / 8) * 1800 + 120, () => d.classList.add("lit")));
@@ -211,7 +212,7 @@
       sr() {
         dots.forEach((d, i) => place(d, 260, 115, 0.2, 0));
         const cards = Array.from({ length: 8 }, (_, i) => {
-          const g = el("g", {}, fx), r = el("rect", { class: "scard", width: 70, height: 48, rx: 6 }, g);
+          const g = el("g", {}, fx), r = el("rect", { class: "scard", width: 70, height: 48 }, g);
           el("line", { class: "card-l", x1: 10, y1: 16, x2: 56, y2: 16 }, g); el("line", { class: "card-l", x1: 10, y1: 26, x2: 48, y2: 26 }, g); el("line", { class: "card-l", x1: 10, y1: 36, x2: 40, y2: 36 }, g);
           g.style.transition = reduce ? "none" : "transform 1s cubic-bezier(.2,.7,.2,1)";
           g.style.transform = `translate(${20 + Math.random() * 430}px, ${10 + Math.random() * 150}px) rotate(${(Math.random() - 0.5) * 40}deg)`;
