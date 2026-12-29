@@ -18,6 +18,8 @@ window.GRP_WORK = (el) => {
   const games = (id, name) => [...(nhl[id] || []), ...((D.minors || {})[name] || []).map((g) => [g[1], g[5], g[0], g[6], g[4], g[3]])].map((g) => [at(g[0]), ...g.slice(1)]).filter((g) => g[0] >= 0 && g[0] <= N).sort((a, b) => a[0] - b[0]);
   const load = (l) => Array.from({ length: N + 1 }, (_, d) => l.reduce((n, g) => n + (g[0] <= d && g[0] > d - WIN ? g[1] : 0), 0));
   const top = 1.04 * Math.max(1, ...Object.values(nhl).map((l) => Math.max(...load(l.map((g) => [at(g[0]), g[1]])))), ...Object.keys(D.minors || {}).map((n) => Math.max(...load(games(0, n)))));
+  // The shots scale, the same for the whole league so rows compare: values and faint lines on every row (Goldy, 2026-12-29)
+  const by = [50, 100, 200, 250, 500].find((s) => top / s < 4) || 1000, marks = [0, 1, 2, 3].map((i) => i * by).filter((s) => s <= top);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, H = 64, Y = (s) => H - 2 - s / top * (H - 6);
   let R = [], raf = 0, seen = false, on = false, uid = 0;
 
@@ -47,11 +49,12 @@ window.GRP_WORK = (el) => {
     const t0 = performance.now(), step = (t) => { const p = Math.min(1, Math.max(0, t - t0) / 5500); set(p * N); if (p < 1) raf = requestAnimationFrame(step); else el.classList.add("done"); };
     raf = requestAnimationFrame(step);
   }
-  const inner = (r) => (r.g.length ? `<div class="wf-r">${wave(r)}${dots(r)}</div><u></u>` : "");
+  const scale = `<div class="wf-y" aria-hidden="true">${marks.map((s) => `<i style="top:${(Y(s) / H * 100).toFixed(1)}%"><b>${s}</b></i>`).join("")}</div>`;
+  const inner = (r) => (r.g.length ? `${scale}<div class="wf-r">${wave(r)}${dots(r)}</div><u></u>` : "");
   function axis() {
     const months = []; for (let d = new Date(S0); +d <= S0 + N * DAY; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) if (d.getUTCDate() < 20) months.push(`<span style="left:${((+d - S0) / DAY / N * 100).toFixed(2)}%">${d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" })}</span>`);
     R = [];   // a new chart starts here
-    return `<div class="wf-ax"><div><b>Workload</b><small>Shots faced, last 14 days</small></div><div><div class="wf-k"><span><i></i>Start</span><span><i class="re"></i>Off the bench</span></div><div class="wf-mo" aria-hidden="true">${months.join("")}<b></b></div></div></div>`;
+    return `<div class="wf-ax"><div></div><div><div class="wf-k"><b>Workload</b><small>Shots faced, last 14 days</small><span><i></i>Start</span><span><i class="re"></i>Off the bench</span></div><div class="wf-mo" aria-hidden="true">${months.join("")}<b></b></div></div></div>`;
   }
   function cell(id, name) {
     const g = games(id, name), r = { g, v: load(g) }, i = R.push(r) - 1;

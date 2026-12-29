@@ -116,8 +116,8 @@
     stage.innerHTML = `<div class="tm-head"><div><small>${esc(d.name)}</small><h3>${esc(k.name || c)}</h3></div>
         ${aff.AHL || aff.ECHL ? `<div class="tm-affs"><small>Affiliates</small>` : "<div>"}<dl class="tm-aff">${["AHL", "ECHL"].filter((L) => aff[L]).map((L) => `<div><dt>${L}</dt><dd>${esc(aff[L])}${((T.affiliateCoaches || {})[c]?.[L] || []).map((p) => `<small>${esc(p.name)}, ${esc(tidy(p.title))}</small>`).join("")}</dd></div>`).join("")}</dl></div></div>
       ${crewPlate(c)}
-      <div class="tm-tl">${work ? work.axis() : ""}
-        ${LV.slice(0, 3).map(([L, col]) => G[L].length || (L === "ECHL" && aff.ECHL) ? `<h4><i style="--c:${col}"></i>${L}</h4>${G[L].length ? `<ul>${G[L].map(row).join("")}${L === "NHL" ? ebugs : ""}</ul>` : `<p class="tm-none">No goalies there now</p>`}` : "").join("")}
+      <div class="tm-tl"><div class="${work ? "wf-b" : ""}">${work ? work.axis() : ""}
+        ${LV.slice(0, 3).map(([L, col]) => G[L].length || (L === "ECHL" && aff.ECHL) ? `<h4><i style="--c:${col}"></i>${L}</h4>${G[L].length ? `<ul>${G[L].map(row).join("")}${L === "NHL" ? ebugs : ""}</ul>` : `<p class="tm-none">No goalies there now</p>`}` : "").join("")}</div>
         ${pros.length ? `<div class="tm-pr">${pros.map(([L, col]) => `<section><h4><i style="--c:${col}"></i>${L}</h4><p class="tm-nm">${G[L].map((g) => `<button type="button" data-w="${g.w}">${esc(g.n)}</button>`).join("")}</p></section>`).join("")}</div>` : ""}</div>`;
   }
 
