@@ -135,7 +135,6 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
   function career(g) {
     const M = MOV(), m = M && M.goalies[g.id], b = (M && M.bios && M.bios[g.id]) || [], born = g.born || b[0], dl = (CLUB().deals || {})[g.name], Y0 = +NOW.slice(0, 4);
     const facts = [["Age", born && age(born)], ["Born", born && day(born, { day: "numeric", month: "short", year: "numeric" })], ["Catches", g.catches === "R" ? "Right" : g.catches === "L" ? "Left" : ""], ["Height", g.ht && ht(g.ht)], ["Weight", g.wt && `${g.wt} lb`], ["Draft", g.draft]].filter((x) => x[1]);
-    const usd = (v) => (v >= 1e6 ? `$${+(v / 1e6).toFixed(2)}M` : `$${Math.round(v / 1e3)}K`);
     let deal = "";
     if (dl && (dl.ends || dl.cap)) {
       const e1 = +(dl.ends || "").slice(0, 4) || (dl.next ? +dl.next.starts.slice(0, 4) - 1 : Y0), e2 = dl.next ? +dl.next.ends.slice(0, 4) : e1;
@@ -179,6 +178,13 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
   }
 
   /* ---- The sidebar ---- */
+  // The contract in one line under the name, on every tab (Goldy, 2026-12-29: contracts live in the sidebar, not on the chart); Career has it year by year
+  const usd = (v) => (v >= 1e6 ? `$${+(v / 1e6).toFixed(2)}M` : `$${Math.round(v / 1e3)}K`);
+  function deal(name) {
+    const d = (CLUB().deals || {})[name]; if (!d || !(d.ends || d.cap || d.next)) return "";
+    const one = (x) => [x.cap && `<b>${usd(x.cap)}</b>`, x.ends && `through ${esc(x.ends)}`].filter(Boolean).join(" ");
+    return `<p class="gf-pay">${[one(d), d.next && one(d.next)].filter(Boolean).join(", then ")}</p>`;
+  }
   let tab = "season";
   const TABS = [["season", "Season"], ["shots", "Shots"], ["career", "Career"]];
   function body() {
@@ -197,7 +203,7 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
     G = { club, g: { ...g, id }, gi: gi >= 0 && GMAP.daily[gi].length ? gi : -1 };
     const nums = s ? [[s.gp, "Games"], [`${s.w}-${s.l}-${s.otl}`, "Record"], [fmtSv(s.svp), "Save %"], [fmtGaa(s.gaa), "GAA"], ...(h ? [[plus(h.gsax), "GSAx"]] : [])] : [];
     box.style.setProperty("--p", (TEAMS[club] || ["", "#33465e"])[1]);
-    box.innerHTML = `<header class="gf-h"><button class="close" id="drClose" aria-label="Close profile">×</button><small>${esc((TEAMS[club] || [club])[0])}</small><h2 id="drName">${esc(g.name)}</h2><div class="gf-id">${g.ebug ? "Emergency backup · No. 00" : flagOf(g.nat || b[1])}</div>
+    box.innerHTML = `<header class="gf-h"><button class="close" id="drClose" aria-label="Close profile">×</button><small>${esc((TEAMS[club] || [club])[0])}</small><h2 id="drName">${esc(g.name)}</h2><div class="gf-id">${g.ebug ? "Emergency backup · No. 00" : flagOf(g.nat || b[1])}</div>${g.ebug ? "" : deal(g.name)}
         ${nums.length ? `<dl class="gf-n">${nums.map(([v, l]) => `<div><dd>${v}</dd><dt>${l}</dt></div>`).join("")}</dl>` : ""}</header>
       ${G.gi >= 0 ? `<div class="gf-tabs" role="tablist" aria-label="Goalie profile">${TABS.map(([k, t]) => `<button type="button" role="tab" id="gf-${k}" data-tab="${k}" aria-controls="gfBody">${t}</button>`).join("")}</div>` : ""}
       <div class="gf-b" id="gfBody"${G.gi >= 0 ? ` role="tabpanel"` : ""}></div>`;

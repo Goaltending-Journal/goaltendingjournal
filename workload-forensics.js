@@ -1,10 +1,14 @@
-/* Workload Forensics on NHL Depth Charts (Goldy, 2026-12-29): how each club deploys its NHL, AHL and ECHL goalies. One row per goalie,
-   colored by the league each game was played in, so a call-up shows as a change of color. Two views:
+/* The workload tracker in the NHL Depth Charts (Goldy, 2026-12-29): how each club deploys its NHL, AHL and ECHL goalies. It draws the
+   track beside each name, colored by the league each game was played in, so a call-up shows as a change of color. Two views:
      Load Wave:   shots faced over the trailing 14 days
      Game Blocks: one block per game, taller for more shots, hollow in relief
-   It draws itself when it scrolls into view; pointing at any row moves the date for every row. Names open the goalie sidebar.
-   Data: workload-data.js (build_workload.py). GRP_WORK(el, { rows, sweater, open }) returns { open(club), hide() } */
-window.GRP_WORK = (el, V) => {
+   It draws itself when it scrolls into view; pointing at any track moves the date for every goalie.
+   Data: workload-data.js (build_workload.py). GRP_WORK(stage) returns
+     axis()         the switch and the months, for the top of the chart
+     cell(id, name) one goalie's track
+     last(name)     the league of a goalie's latest AHL or ECHL game
+     start(), stop() */
+window.GRP_WORK = (el) => {
   const D = window.WORKLOAD, DAY = 864e5, ms = (d) => Date.parse(d + "T00:00:00Z"), WIN = 14;
   const COL = { NHL: "var(--t-dev)", AHL: "var(--t-vis)", ECHL: "var(--t-bio)" };
   const nhl = {};   // goalie id -> [date, shots, league, started]
@@ -15,7 +19,7 @@ window.GRP_WORK = (el, V) => {
   const load = (l) => Array.from({ length: N + 1 }, (_, d) => l.reduce((n, g) => n + (g[0] <= d && g[0] > d - WIN ? g[1] : 0), 0));
   const top = 1.04 * Math.max(1, ...Object.values(nhl).map((l) => Math.max(...load(l.map((g) => [at(g[0]), g[1]])))), ...Object.keys(D.minors || {}).map((n) => Math.max(...load(games(0, n)))));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, H = 64, Y = (s) => H - 2 - s / top * (H - 6);
-  let mode = "wave", club = null, R = [], raf = 0, seen = false, uid = 0;
+  let mode = "wave", R = [], raf = 0, seen = false, on = false, uid = 0;
 
   function wave(r) {
     const v = r.v, k = `wf${uid++}`, X = (d) => (d / N * 600).toFixed(1), p = v.map((s, d) => `${X(d)} ${Y(s).toFixed(1)}`).join("L");
@@ -36,7 +40,7 @@ window.GRP_WORK = (el, V) => {
     });
     const last = (l) => { const g = l.filter((x) => x[0] <= d + .01).pop(); return g && g[2] === "NHL" && g[3] ? g[0] : -1; }, best = Math.max(...R.map((r) => last(r.g)));
     R.forEach((r) => r.li.classList.toggle("on", best >= 0 && last(r.g) === best));   // the club's latest starter lights up
-    const b = el.querySelector(".wf-mo b"); b.textContent = label(Math.round(d)); b.style.left = `clamp(26px,${d / N * 100}%,calc(100% - 26px))`;
+    const b = el.querySelector(".wf-mo b"); if (!b) return; b.textContent = label(Math.round(d)); b.style.left = `clamp(26px,${d / N * 100}%,calc(100% - 26px))`;
   }
   function run() {
     cancelAnimationFrame(raf); el.classList.remove("done");
@@ -44,24 +48,35 @@ window.GRP_WORK = (el, V) => {
     const t0 = performance.now(), step = (t) => { const p = Math.min(1, Math.max(0, t - t0) / 5500); set(p * N); if (p < 1) raf = requestAnimationFrame(step); else el.classList.add("done"); };
     raf = requestAnimationFrame(step);
   }
-  function draw() {
-    const rows = V.rows(club); R = [];
+  const SAYS = { wave: "Shots faced, last 14 days", blocks: "Shots faced, each game" };
+  const inner = (r) => (r.g.length ? `<div class="wf-r">${mode === "wave" ? wave(r) : blocks(r)}</div>${mode === "wave" ? "<u></u>" : ""}` : "");
+  function axis() {
     const months = []; for (let d = new Date(S0); +d <= S0 + N * DAY; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) if (d.getUTCDate() < 20) months.push(`<span style="left:${((+d - S0) / DAY / N * 100).toFixed(2)}%">${d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" })}</span>`);
-    el.innerHTML = `<div class="tm-dh"><h3>Workload Forensics</h3><div class="wf-v">${[["wave", "Load Wave"], ["blocks", "Game Blocks"]].map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${mode === k}">${t}</button>`).join("")}</div></div>
-      <div class="wf-b ${mode}"><div class="wf-ax"><span>${mode === "wave" ? "Shots faced, last 14 days" : "Shots faced, each game"}</span><div class="wf-mo" aria-hidden="true">${months.join("")}<b></b></div></div>
-      ${["NHL", "AHL", "ECHL"].map((L) => { const l = rows.filter((r) => r.L === L); return l.length ? `<h4><i style="--c:${COL[L]}"></i>${L}</h4><ul>${l.map((r) => { const g = games(r.id, r.name), q = { ...r, g, v: load(g) }, i = R.push(q) - 1;
-        const n = ["NHL", "AHL", "ECHL"].map((x) => [x, g.filter((y) => y[2] === x).length]).filter((x) => x[1]).map((x) => `${x[1]} ${x[0]} games`).join(", ");
-        return `<li data-i="${i}"><div class="tm-nm">${L === "NHL" ? V.sweater(club, r.id) : ""}<button type="button" data-n="${i}">${esc(r.name)}</button></div><div class="wf-p${g.length ? "" : " no"}" role="img" aria-label="${n || "No games yet"}">${g.length ? `<div class="wf-r">${mode === "wave" ? wave(q) : blocks(q)}</div>${mode === "wave" ? `<u></u>` : ""}` : ""}</div></li>`; }).join("")}</ul>` : ""; }).join("")}</div>`;
-    el.querySelectorAll("li[data-i]").forEach((li) => { const r = R[+li.dataset.i]; r.li = li; r.el = li.querySelector(".wf-p"); r.bead = li.querySelector("u"); });
+    R = [];   // a new chart starts here
+    return `<div class="wf-ax"><div><div class="wf-v">${[["wave", "Load Wave"], ["blocks", "Game Blocks"]].map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${mode === k}">${t}</button>`).join("")}</div><small>${SAYS[mode]}</small></div><div class="wf-mo" aria-hidden="true">${months.join("")}<b></b></div></div>`;
+  }
+  function cell(id, name) {
+    const g = games(id, name), r = { g, v: load(g) }, i = R.push(r) - 1;
+    const n = ["NHL", "AHL", "ECHL"].map((x) => [x, g.filter((y) => y[2] === x).length]).filter((x) => x[1]).map((x) => `${x[1]} ${x[0]} games`).join(", ");
+    return `<div class="wf-p${g.length ? "" : " no"}" data-i="${i}" role="img" aria-label="${n || "No games yet"}">${inner(r)}</div>`;
+  }
+  function bind() {
+    const tl = el.querySelector(".tm-tl"); if (tl) tl.classList.toggle("wave", mode === "wave");
+    el.classList.remove("done", "held");
+    el.querySelectorAll(".wf-p").forEach((p) => { const r = R[+p.dataset.i]; r.el = p; r.li = p.closest("li"); r.bead = p.querySelector("u"); });
     set(0); if (seen) run();
   }
-  new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !seen) { seen = true; if (club) run(); } else if (!e.isIntersecting) seen = false; }), { threshold: .2 }).observe(el);
-  const move = (e) => { const p = e.target.closest(".wf-p"); if (!p) return; const b = p.getBoundingClientRect(); cancelAnimationFrame(raf); el.classList.add("done", "held"); set(Math.max(0, Math.min(N, (e.clientX - b.left) / b.width * N))); };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !seen) { seen = true; if (on) run(); } else if (!e.isIntersecting) seen = false; }), { threshold: .1 });
+  const move = (e) => { const p = e.target.closest(".wf-p:not(.no)"); if (!on || !p) return; const b = p.getBoundingClientRect(); cancelAnimationFrame(raf); el.classList.add("done", "held"); set(Math.max(0, Math.min(N, (e.clientX - b.left) / b.width * N))); };
   el.addEventListener("pointermove", move); el.addEventListener("pointerdown", move);
   el.addEventListener("pointerleave", () => { if (el.classList.contains("held")) { el.classList.remove("held"); set(N); } });
   el.addEventListener("click", (e) => {
-    const m = e.target.closest("button[data-m]"); if (m) { if (m.dataset.m !== mode) { mode = m.dataset.m; seen = true; draw(); el.querySelector(`[data-m="${mode}"]`).focus({ preventScroll: true }); } return; }
-    const n = e.target.closest("button[data-n]"); if (n) { const r = R[+n.dataset.n]; V.open(r.id, r.name, club); }
+    const m = e.target.closest("button[data-m]"); if (!m || m.dataset.m === mode) return;
+    mode = m.dataset.m; el.querySelectorAll("button[data-m]").forEach((b) => b.setAttribute("aria-pressed", b === m));
+    el.querySelector(".wf-ax small").textContent = SAYS[mode];
+    R.forEach((r) => (r.el.innerHTML = inner(r))); seen = true; bind();
   });
-  return { open(c) { club = c; el.hidden = false; const k = V.team(c); el.style.cssText = `--p:${k.primary};--s:${k.secondary};--a:${k.accent}`; draw(); }, hide() { cancelAnimationFrame(raf); club = null; el.hidden = true; } };
+  return { axis, cell, last: (name) => { const l = (D.minors || {})[name]; return l && l.length ? l[l.length - 1][0] : ""; },
+    start() { on = true; seen = false; bind(); io.disconnect(); io.observe(el.querySelector(".tm-tl")); },
+    stop() { on = false; cancelAnimationFrame(raf); io.disconnect(); el.classList.remove("done", "held"); } };
 };
