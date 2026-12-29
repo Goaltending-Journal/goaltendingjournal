@@ -97,7 +97,7 @@ def main():
             wait.update({g["id"]: g["gameDate"] for g in r["games"]})
             at = r.get("next_offset")
         r = ask("get_schedule", league=L, days=14)
-        wait.update({str(g["id"]): g["gameDate"] for g in r["games"] if g.get("gameType", "regular") == "regular"})
+        wait.update({str(g["id"]): g["gameDate"] for g in r["upcoming_games"] if g.get("gameType", "regular") == "regular"})
         due = sorted(i for i, d in wait.items() if d < str(today))
         for k in range(0, len(due), 7):
             r = ask("get_game_detail", league=L, game_ids=due[k:k + 7])
