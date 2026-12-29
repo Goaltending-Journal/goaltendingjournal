@@ -1,21 +1,14 @@
 /* Injury Tracker (Goldy, 2026-12-28; the look was called "Road Back"): every NHL goalie who is out, a steel bar for the time missed and a lit road from today to the expected return.
    Data: goalie-out-data.js (build_goalie_out.py). GRP_OUT(stage, opts) draws it, with the same opts as GRP_WIRE (goalie-wire.js);
    open(id, name, club) shows a goalie's profile. nhl-teams-panel.js opens it from the Injury Tracker tile. */
-window.GRP_OUT = (stage, { teams, body, bands, number, open }) => {
+window.GRP_OUT = (stage, { teams, art, number, open }) => {
   const D = window.GOALIE_OUT, METAL = GRP_LAMP.metal, ms = (d) => Date.parse(d + "T00:00:00Z"), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   const day = (d) => new Date(ms(d)).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   const NEXT = D.to.slice(0, 4) + "-07-01", now = ms(D.asOf), A = Math.min(ms(D.from), now - 864e5);
   const Z = Math.max(ms(D.to), now + 14 * 864e5, ...D.goalies.map((g) => (g[5] && g[5] < NEXT ? ms(g[5]) : 0)));
   const TODAY = 26, END = 86;   // percent across: today, and the last day before "Next season"
   const x = (d) => { const t = ms(d); return t <= now ? Math.max(0, ((t - A) / (now - A)) * TODAY) : TODAY + ((t - now) / (Z - now)) * (END - TODAY); };
-  const lum = (c) => { const n = parseInt(c.slice(1), 16); return (.3 * (n >> 16) + .59 * ((n >> 8) & 255) + .11 * (n & 255)) / 255; };
-  let u = 0;
-  const sweater = (c, id) => {
-    const k = teams[c], n = number(id), i = `rbJ${u++}`, trim = k.secondary.toUpperCase() === "#FFFFFF" ? k.primary : k.secondary;
-    return `<svg class="rb-jy" viewBox="0 0 60 46" aria-hidden="true"><defs><clipPath id="${i}"><path d="${body}"/></clipPath><linearGradient id="${i}g" x1="0" x2="1"><stop offset="0" stop-opacity=".34"/><stop offset=".3" stop-color="#fff" stop-opacity=".1"/><stop offset=".62" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-opacity=".38"/></linearGradient></defs>
-      <g clip-path="url(#${i})"><path d="${body}" fill="${k.primary}"/><path d="${bands}" fill="none" stroke="#fff" stroke-width="5.4"/><path d="${bands}" fill="none" stroke="${trim}" stroke-width="2.6"/><path d="${body}" fill="url(#${i}g)"/></g>
-      <path class="ol" d="${body}"/>${n ? `<text x="30" y="30" text-anchor="middle" fill="${lum(k.primary) > .5 ? "#0d1211" : "#fff"}">${n}</text>` : ""}</svg>`;
-  };
+  const sweater = (c, id) => `<svg class="rb-jy" viewBox="0 0 60 46" aria-hidden="true">${art(teams[c], number(id))}</svg>`;
   // Month names, leaving room round Today; a phone keeps fewer (class m)
   let ticks = "", last = -99, wide = -99;
   for (let d = new Date(A + 6048e5); d <= Z; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) {

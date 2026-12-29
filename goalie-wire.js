@@ -4,7 +4,7 @@
    Only goalies who have moved since the season began are here. The wire says who moved, not where everyone started, so a goalie's
    first floor is read back from the first move: a recall means the goalie began in the AHL.
    GRP_WIRE(stage, opts) returns { open, stop }; nhl-teams-panel.js opens it from the Goalie Moves tile. */
-window.GRP_WIRE = (stage, { teams, body, bands, lum, number, open: profile }) => {
+window.GRP_WIRE = (stage, { teams, body, art, number, farm, open: profile }) => {
   const W = window.GOALIE_WIRE, METAL = GRP_LAMP.metal, DAY = 864e5, ms = (d) => Date.parse(d + "T00:00:00Z"), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const S0 = ms((window.GOAL_MAP && GOAL_MAP.from) || "2026-09-28"), END = Math.round((ms(W.asOf) - S0) / DAY), at = (d) => Math.round((ms(d) - S0) / DAY);
@@ -37,14 +37,14 @@ window.GRP_WIRE = (stage, { teams, body, bands, lum, number, open: profile }) =>
   let cur = END, raf = 0, per = 0, flaps = "";
   const $ = (s) => stage.querySelector(s);
 
-  // Shafts, in one bank on a wide screen and more on a phone
-  const CW = 43, TOP = 34, H = 322;
+  // Shafts, in two banks on a wide screen and more on a phone, so a sweater is as big here as beside the names in a club's depth chart
+  const CW = 43, TOP = 34, H = 216;
   function sweater(g, i, club) {
-    const k = teams[club], light = lum(k.primary) > .3;
-    return `<g class="gw-j" data-g="${i}" data-c="${club}" role="button" aria-label="${h(g.name)}"><g transform="translate(-20.4 -16) scale(.68)"><path d="${body}" fill="${k.primary}"/><path class="bn" d="${bands}"/><path class="ol" d="${body}"/><text x="30" y="31" text-anchor="middle" fill="${light ? "#0d1211" : "#fff"}">${number(g.id)}</text></g></g>`;
+    const low = farm(club, g.name) || { ...teams[club], n: "" };   // on the AHL floor a goalie wears the affiliate's sweater, blank until we know the number
+    return `<g class="gw-j" data-g="${i}" data-c="${club}" role="button" aria-label="${h(g.name)}"><g transform="translate(-20.4 -16) scale(.68)"><g class="hi">${art(teams[club], number(g.id))}</g><g class="lo">${art(low, low.n)}</g></g></g>`;
   }
   function shafts() {
-    const n = stage.clientWidth < 620 ? 8 : stage.clientWidth < 900 ? 13 : used.length; if (n === per) return; per = n;
+    const n = stage.clientWidth < 620 ? 8 : stage.clientWidth < 900 ? 13 : Math.ceil(used.length / 2); if (n === per) return; per = n;
     const banks = []; for (let i = 0; i < used.length; i += n) banks.push(used.slice(i, i + n));
     $("#gwLift").innerHTML = banks.map((b) => { const L = 44, w = L + Math.max(n, b.length) * CW, x = (j) => L + j * CW;
       return `<svg viewBox="0 0 ${w} ${H + 24}" role="group" aria-label="${b.join(", ")}"><text class="fl" x="0" y="${TOP + 5}">NHL</text><text class="fl" x="0" y="${H - 14}">AHL</text>
@@ -58,7 +58,7 @@ window.GRP_WIRE = (stage, { teams, body, bands, lum, number, open: profile }) =>
       const p = where(G[+el.dataset.g], d), on = p.club === el.dataset.c; el.classList.toggle("off", !on); el.tabIndex = on ? 0 : -1;
       if (!on) return;
       const k = p.club + p.up, j = n[k] = (n[k] ?? -1) + 1, step = 34;
-      el.style.transform = `translateY(${p.up ? TOP - 8 + j * step : H - 20 - j * step}px)`; el.classList.toggle("hot", !!p.move && d - p.d <= 3);
+      el.style.transform = `translateY(${p.up ? TOP - 8 + j * step : H - 20 - j * step}px)`; el.classList.toggle("down", !p.up); el.classList.toggle("hot", !!p.move && d - p.d <= 3);
     });
   }
   function board(d) {

@@ -1,0 +1,328 @@
+{
+ "note": "Sweater (primary) and trim (secondary) of each AHL and ECHL team, for NHL Depth Charts. Hex values from teamcolorcodes.com; which color comes first follows that list or, where it is out of date, the team's color line on Wikipedia. Hamilton uses the Islanders' own blue and orange. \"matched\": no published hex found, so the shade was picked to fit the team's named colors. Teams are keyed league:code, with PuckAPI's codes.",
+ "sources": [
+  "https://teamcolorcodes.com/american-hockey-league/",
+  "https://echl.com/news/2026/08/gladiators-unveil-updated-color-scheme",
+  "https://echl.com/news/2026/07/knight-monsters-unveil-new-colors",
+  "https://gargoyleshockey.com/news/2025/08/gargoyles-unveil-inaugural-season-jerseys-at-greensboro-coliseum-special-events-center",
+  "https://thesunpapers.com/2026/09/15/trenton-ironhawks-show-off-blue-and-white-uniforms-before-first-ever-home-opener/",
+  "https://en.wikipedia.org/wiki/Hamilton_Hammers"
+ ],
+ "read": "2026-12-29",
+ "teams": {
+  "AHL:ABB": {
+   "name": "Abbotsford Canucks",
+   "primary": "#047835",
+   "secondary": "#1C407B"
+  },
+  "AHL:BAK": {
+   "name": "Bakersfield Condors",
+   "primary": "#152342",
+   "secondary": "#DF4E10"
+  },
+  "AHL:BEL": {
+   "name": "Belleville Senators",
+   "primary": "#E3173E",
+   "secondary": "#000000"
+  },
+  "AHL:CGY": {
+   "name": "Calgary Wranglers",
+   "primary": "#C2273D",
+   "secondary": "#F3BD48"
+  },
+  "AHL:CHI": {
+   "name": "Chicago Wolves",
+   "primary": "#6E1F33",
+   "secondary": "#C9A24B",
+   "matched": true
+  },
+  "AHL:CLE": {
+   "name": "Cleveland Monsters",
+   "primary": "#005695",
+   "secondary": "#FDBB30"
+  },
+  "AHL:CLT": {
+   "name": "Charlotte Checkers",
+   "primary": "#E51A38",
+   "secondary": "#000000"
+  },
+  "AHL:COL": {
+   "name": "Colorado Eagles",
+   "primary": "#19398A",
+   "secondary": "#6F263D",
+   "matched": true
+  },
+  "AHL:CV": {
+   "name": "Coachella Valley Firebirds",
+   "primary": "#C8102E",
+   "secondary": "#FF681D"
+  },
+  "AHL:GR": {
+   "name": "Grand Rapids Griffins",
+   "primary": "#000000",
+   "secondary": "#E51636"
+  },
+  "AHL:HAM": {
+   "name": "Hamilton Hammers",
+   "primary": "#003087",
+   "secondary": "#FC4C02"
+  },
+  "AHL:HER": {
+   "name": "Hershey Bears",
+   "primary": "#472A2B",
+   "secondary": "#E7D2AD"
+  },
+  "AHL:HFD": {
+   "name": "Hartford Wolf Pack",
+   "primary": "#00548E",
+   "secondary": "#EF3E42"
+  },
+  "AHL:HSK": {
+   "name": "Henderson Silver Knights",
+   "primary": "#C2C4C6",
+   "secondary": "#000000"
+  },
+  "AHL:IA": {
+   "name": "Iowa Wild",
+   "primary": "#144733",
+   "secondary": "#DFCAA3"
+  },
+  "AHL:LAV": {
+   "name": "Laval Rocket",
+   "primary": "#001E61",
+   "secondary": "#FFFFFF"
+  },
+  "AHL:LV": {
+   "name": "Lehigh Valley Phantoms",
+   "primary": "#F58220",
+   "secondary": "#000000"
+  },
+  "AHL:MB": {
+   "name": "Manitoba Moose",
+   "primary": "#041E41",
+   "secondary": "#A4A9AD"
+  },
+  "AHL:MIL": {
+   "name": "Milwaukee Admirals",
+   "primary": "#0E2B58",
+   "secondary": "#83C2EC"
+  },
+  "AHL:ONT": {
+   "name": "Ontario Reign",
+   "primary": "#000000",
+   "secondary": "#A4A9AD"
+  },
+  "AHL:PRO": {
+   "name": "Providence Bruins",
+   "primary": "#000000",
+   "secondary": "#FBB337"
+  },
+  "AHL:RFD": {
+   "name": "Rockford IceHogs",
+   "primary": "#DB1931",
+   "secondary": "#000000"
+  },
+  "AHL:ROC": {
+   "name": "Rochester Americans",
+   "primary": "#393A87",
+   "secondary": "#DE2944"
+  },
+  "AHL:SD": {
+   "name": "San Diego Gulls",
+   "primary": "#000000",
+   "secondary": "#FF4C00"
+  },
+  "AHL:SJ": {
+   "name": "San Jose Barracuda",
+   "primary": "#266B73",
+   "secondary": "#DD8943"
+  },
+  "AHL:SPR": {
+   "name": "Springfield Thunderbirds",
+   "primary": "#005CB9",
+   "secondary": "#FFC425"
+  },
+  "AHL:SYR": {
+   "name": "Syracuse Crunch",
+   "primary": "#1D427C",
+   "secondary": "#AAA9AC"
+  },
+  "AHL:TEX": {
+   "name": "Texas Stars",
+   "primary": "#1B6031",
+   "secondary": "#A5A6A8"
+  },
+  "AHL:TOR": {
+   "name": "Toronto Marlies",
+   "primary": "#003E7E",
+   "secondary": "#FFFFFF"
+  },
+  "AHL:TUC": {
+   "name": "Tucson Roadrunners",
+   "primary": "#8E0A26",
+   "secondary": "#EEE2BE"
+  },
+  "AHL:UTC": {
+   "name": "Utica Comets",
+   "primary": "#CF2031",
+   "secondary": "#000000"
+  },
+  "AHL:WBS": {
+   "name": "Wilkes-Barre/Scranton Penguins",
+   "primary": "#000000",
+   "secondary": "#FEC23D"
+  },
+  "ECHL:ADK": {
+   "name": "Adirondack Thunder",
+   "primary": "#D2202F",
+   "secondary": "#000000"
+  },
+  "ECHL:ALN": {
+   "name": "Allen Americans",
+   "primary": "#0B2240",
+   "secondary": "#AB1A2D"
+  },
+  "ECHL:ATL": {
+   "name": "Atlanta Gladiators",
+   "primary": "#6B1A2F",
+   "secondary": "#000000",
+   "matched": true
+  },
+  "ECHL:BLM": {
+   "name": "Bloomington Bison",
+   "primary": "#C8202F",
+   "secondary": "#1F3F7F",
+   "matched": true
+  },
+  "ECHL:CIN": {
+   "name": "Cincinnati Cyclones",
+   "primary": "#000000",
+   "secondary": "#DE0E2C"
+  },
+  "ECHL:FLA": {
+   "name": "Florida Everblades",
+   "primary": "#00703C",
+   "secondary": "#003E7E"
+  },
+  "ECHL:FW": {
+   "name": "Fort Wayne Komets",
+   "primary": "#000000",
+   "secondary": "#ED5816"
+  },
+  "ECHL:GSO": {
+   "name": "Greensboro Gargoyles",
+   "primary": "#4B2A7B",
+   "secondary": "#C9A227",
+   "matched": true
+  },
+  "ECHL:GVL": {
+   "name": "Greenville Swamp Rabbits",
+   "primary": "#C06128",
+   "secondary": "#11244B"
+  },
+  "ECHL:IDH": {
+   "name": "Idaho Steelheads",
+   "primary": "#000000",
+   "secondary": "#00457C"
+  },
+  "ECHL:IND": {
+   "name": "Indy Fuel",
+   "primary": "#000000",
+   "secondary": "#B92A30"
+  },
+  "ECHL:JAX": {
+   "name": "Jacksonville Icemen",
+   "primary": "#0C1E3F",
+   "secondary": "#9CA8B0"
+  },
+  "ECHL:KAL": {
+   "name": "Kalamazoo Wings",
+   "primary": "#D72E3A",
+   "secondary": "#283C82"
+  },
+  "ECHL:KC": {
+   "name": "Kansas City Mavericks",
+   "primary": "#000000",
+   "secondary": "#F16024"
+  },
+  "ECHL:MNE": {
+   "name": "Maine Mariners",
+   "primary": "#00354F",
+   "secondary": "#00AC43"
+  },
+  "ECHL:NM": {
+   "name": "New Mexico Goatheads",
+   "primary": "#A63A2A",
+   "secondary": "#E3C9A0",
+   "matched": true
+  },
+  "ECHL:ORL": {
+   "name": "Orlando Solar Bears",
+   "primary": "#4B2A91",
+   "secondary": "#F36717"
+  },
+  "ECHL:RC": {
+   "name": "Rapid City Rush",
+   "primary": "#000000",
+   "secondary": "#C41230"
+  },
+  "ECHL:REA": {
+   "name": "Reading Royals",
+   "primary": "#000000",
+   "secondary": "#5C3896"
+  },
+  "ECHL:SAV": {
+   "name": "Savannah Ghost Pirates",
+   "primary": "#000000",
+   "secondary": "#4DBD6A",
+   "matched": true
+  },
+  "ECHL:SC": {
+   "name": "South Carolina Stingrays",
+   "primary": "#003466",
+   "secondary": "#C4112F"
+  },
+  "ECHL:TAH": {
+   "name": "Tahoe Knight Monsters",
+   "primary": "#5AA9DC",
+   "secondary": "#C5B358",
+   "matched": true
+  },
+  "ECHL:TOL": {
+   "name": "Toledo Walleye",
+   "primary": "#002B5C",
+   "secondary": "#FFC425"
+  },
+  "ECHL:TR": {
+   "name": "Trois-Rivières Lions",
+   "primary": "#1E4183",
+   "secondary": "#D0D2CD"
+  },
+  "ECHL:TRE": {
+   "name": "Trenton Ironhawks",
+   "primary": "#1F4E8C",
+   "secondary": "#C8202F",
+   "matched": true
+  },
+  "ECHL:TUL": {
+   "name": "Tulsa Oilers",
+   "primary": "#111E3A",
+   "secondary": "#792131"
+  },
+  "ECHL:WHL": {
+   "name": "Wheeling Nailers",
+   "primary": "#000000",
+   "secondary": "#B5A167"
+  },
+  "ECHL:WIC": {
+   "name": "Wichita Thunder",
+   "primary": "#000000",
+   "secondary": "#0059AB"
+  },
+  "ECHL:WOR": {
+   "name": "Worcester Railers",
+   "primary": "#002856",
+   "secondary": "#ADB2B7"
+  }
+ }
+}
