@@ -14,7 +14,7 @@
 ## v0.50.1 · 29 December 2026
 - **Credits:** a new page in About for Trent Swanson and Mountain Town Hockey, who shot the photos on this site, and for the sources behind our stats.
 - **Get Involved:** Join, Contact, Report a Bug and the Tip Jar now sit together in About. Settings stays at the bottom of every page.
-- **NHLDATA:** the new name for DataViz in the top menu.
+- **NHLDATA:** the new name for DataViz in the top menu. The homepage tile is now NHL DataViz, with a clearer description.
 
 ## v0.50.0 · 28 December 2026
 - **NHL Depth Charts:** Workload now runs beside every NHL, AHL and ECHL goalie. Watch the shots pile up through the season, with a solid dot for every start and a hollow one for coming off the bench. Every row has a shots scale, so you can compare goalies at a glance. The color changes when a goalie is called up or sent down. Every club has its own ECHL group, and AHL and ECHL goalies wear their team's sweater and number.
