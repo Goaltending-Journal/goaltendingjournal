@@ -14,6 +14,7 @@
 ## v0.49.11 · 28 December 2026
 - **Top bar:** the logo has a better balance, with the spiral sized to match GRP. The logo and menu line up with the page below, the same as the footer.
 - **Homepage:** a slightly bigger top bar, the pulsing gold dot now sits under the title, and there is new wording under the title and in the first two sections.
+- **Research 101:** a clearer introduction, and a cleaner lesson page. One lesson at a time, and each question opens and closes.
 - **Brand:** the homepage now says "From the Lab to the Crease" and uses the same reading font as every other page, and the GRP logo files match the fonts on the site.
 
 ## v0.49.10 · 27 December 2026
