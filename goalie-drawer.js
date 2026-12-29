@@ -50,7 +50,7 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
       return `<li><div><b>${name}</b><em>${f(l[i][k])}</em></div><strong style="--c:${heat(r, l.length)}">${r}<sup>${ord(r).slice(-2)}</sup></strong><svg viewBox="0 0 ${W} 32" role="img" aria-label="${name}: ${f(l[i][k])}, ${ord(r)} of ${l.length}"><line x1="6" x2="${W - 6}" y1="16" y2="16"/>${beads}<circle class="me" cx="${x(l[i][k]).toFixed(1)}" cy="16" r="6.5"/></svg></li>`; }).join("");
     return sec("Rank", `<ul class="gf-rank">${rows}</ul>`, `of ${all.length} goalies with ${h.minSA}+ shots`);
   }
-  const months = (X, y) => { const out = []; for (let d = new Date(GMAP.from + "T00:00:00Z"); +d <= Date.parse(GMAP.to); d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) out.push(`<text x="${X((+d - Date.parse(GMAP.from)) / 864e5).toFixed(1)}" y="${y}">${d.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" })}</text>`); return out.join(""); };
+  const months = (X, y) => { const out = []; for (let d = new Date(GMAP.from + "T00:00:00Z"); +d <= Date.parse(GMAP.to); d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) if (d.getUTCDate() <= 20) out.push(`<text x="${X((+d - Date.parse(GMAP.from)) / 864e5).toFixed(1)}" y="${y}">${d.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" })}</text>`); return out.join(""); };
   // Game log: a stem from the league's save % to the goalie's, for every date they faced a shot
   function games(gi) {
     const L = league(), d = GMAP.daily[gi], W = 520, H = 150, l = 34, r = 8, X = (v) => l + v / L.span * (W - l - r), lo = .75, Y = (v) => 10 + (1 - Math.max(lo, v)) / (1 - lo) * (H - 34);
