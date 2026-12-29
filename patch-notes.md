@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.50.0 · 28 December 2026
+- **Workload Forensics:** a new section on NHL Depth Charts, above Team Defense. See how every club deploys its NHL, AHL and ECHL goalies, game by game. Watch the shots pile up as a wave or as one block per game, with the color changing when a goalie is called up or sent down.
+- **Goalie sidebar:** new Workload numbers, and who gets the start against top teams, in the division, on back-to-backs, at home and on the road.
+
 ## v0.49.11 · 28 December 2026
 - **Top bar:** the logo has a better balance, with the spiral sized to match GRP. The logo and menu line up with the page below, the same as the footer.
 - **Homepage:** a slightly bigger top bar, the pulsing gold dot now sits under the title, and there is new wording under the title and in the first two sections.

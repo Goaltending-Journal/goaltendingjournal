@@ -1,6 +1,6 @@
 /* The goalie sidebar on goalies.html (Goldy, 2026-12-24: "that popup sidebar is excellent, let's enhance that"). Clicking a goalie's
    name anywhere on the page opens it. Three tabs:
-     Season: rank beads against every goalie with 150+ shots, a game log, a goals-saved race, rest days and game situations
+     Season: workload and who gets the start, rank beads against every goalie with 150+ shots, a game log, a goals-saved race, rest days and game situations
      Shots:  the goalie's own scoring map, save % by shot type and strength, and who has scored on them most
      Career: bio, contract, this season's games by league, and every season in every league
    Goalies without NHL games (NHL Depth Charts prospects) get the Career side alone.
@@ -161,13 +161,30 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
       + `<p>An emergency backup dresses in No. 00, and only plays if the club's goalies can't.</p>`;
   }
 
+  /* ---- Workload (Goldy, 2026-12-29): workload-data.js ---- */
+  function workload(g, club) {
+    const W = window.WORKLOAD; if (!W) return "";
+    const mine = (c) => (W.clubs[c] || []).filter((x) => x[4].some((y) => y[0] === g.id && y[3])), clubs = Object.keys(W.clubs).filter((c) => mine(c).length), end = Date.parse(W.asOf), recent = (d) => end - Date.parse(d) < 14 * 864e5;
+    const li = (t, n, of, c = "--t-dev") => (of ? `<li style="--c:var(${c})"><span>${t}</span><div><i style="--w:${(n / of * 100).toFixed(1)}%"></i></div><b>${n}/${of}</b></li>` : "");
+    let out = "";
+    if (clubs.length) {
+      const c = clubs.includes(club) ? club : clubs.sort((a, b) => (mine(a).pop()[0] < mine(b).pop()[0] ? 1 : -1))[0], st = mine(c), all = clubs.length > 1 ? W.clubs[c].filter((x) => x[0] >= st[0][0]) : W.clubs[c];
+      const sa = sum(st, (x) => x[4].find((y) => y[0] === g.id)[1]), R = (x) => W.rank[x[1]], cut = (t, f) => li(t, st.filter(f).length, all.filter(f).length);
+      out += sec("Workload", `<dl class="gf-bio"><div><dt>Starts</dt><dd>${st.length} of ${all.length}</dd></div><div><dt>Shots a start</dt><dd>${(sa / st.length).toFixed(1)}</dd></div><div><dt>Starts, last 14 days</dt><dd>${st.filter((x) => recent(x[0])).length}</dd></div></dl>`)
+        + sec("Who gets the start", `<ul class="gf-stops">${cut("Top-10 teams", (x) => R(x) <= 10)}${cut("Middle 10", (x) => R(x) > 10 && R(x) <= 20)}${cut("Bottom 12", (x) => R(x) > 20)}${cut("Division games", (x) => W.div[x[1]] === W.div[c])}${cut("Back-to-backs", (x) => x[5])}${cut("Home", (x) => x[2])}${cut("Road", (x) => !x[2])}</ul>`, `share of ${esc(c)} games`);
+    }
+    const m = (W.minors || {})[g.name] || [];
+    if (m.length) out += sec("AHL and ECHL workload", `<dl class="gf-bio"><div><dt>Games</dt><dd>${m.length}</dd></div><div><dt>Shots a game</dt><dd>${(sum(m, (x) => x[5]) / m.length).toFixed(1)}</dd></div><div><dt>Games, last 14 days</dt><dd>${m.filter((x) => recent(x[1])).length}</dd></div></dl>`);
+    return out;
+  }
+
   /* ---- The sidebar ---- */
   let tab = "season";
   const TABS = [["season", "Season"], ["shots", "Shots"], ["career", "Career"]];
   function body() {
     const g = G.g, gi = G.gi, el = $("#gfBody");
     box.querySelectorAll("[data-tab]").forEach((b) => { const on = b.dataset.tab === tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
-    const html = g.ebug ? ebug(g) : gi < 0 || tab === "career" ? career(g) : tab === "shots" ? shotsTab(gi) : ranks(g.id) + games(gi) + race(gi) + rest(gi) + moments(g.id);
+    const html = g.ebug ? ebug(g) : gi < 0 ? workload(g, G.club) + career(g) : tab === "career" ? career(g) : tab === "shots" ? shotsTab(gi) : workload(g, G.club) + ranks(g.id) + games(gi) + race(gi) + rest(gi) + moments(g.id);
     const credit = gi >= 0 && tab === "season" && html.includes("gf-rank") ? `Rank data courtesy of <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a>. ` : "";
     el.innerHTML = (html || `<p>No numbers for this goalie yet.</p>`) + `<p class="gf-src">${credit}${g.id ? `<a href="https://www.nhl.com/player/${g.id}" target="_blank" rel="noopener noreferrer">NHL.com profile ↗</a>` : ""}${g.ebug ? `Source: ${g.ebug.src.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${{ "nhl.com": "NHL.com", "dailyfaceoff.com": "Daily Faceoff", "prohockeyrumors.com": "Pro Hockey Rumors" }[new URL(u).hostname.replace("www.", "")] || "link"} ↗</a>`).join(" ")}` : ""}</p>`;
   }
@@ -177,7 +194,7 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
     const g = known || { seasons: {}, team: extra.club, ...extra }, gi = GMAP && id ? GMAP.goalies.findIndex((x) => x[0] === id) : -1;
     const club = (extra && extra.club) || teamOf(g.team), s = (g.seasons || {})[NOW], h = HUD()?.goalies.find((x) => x.id === id), again = !box.hidden;
     if (!again) lastFocus = document.activeElement;
-    G = { g: { ...g, id }, gi: gi >= 0 && GMAP.daily[gi].length ? gi : -1 };
+    G = { club, g: { ...g, id }, gi: gi >= 0 && GMAP.daily[gi].length ? gi : -1 };
     const nums = s ? [[s.gp, "Games"], [`${s.w}-${s.l}-${s.otl}`, "Record"], [fmtSv(s.svp), "Save %"], [fmtGaa(s.gaa), "GAA"], ...(h ? [[plus(h.gsax), "GSAx"]] : [])] : [];
     box.style.setProperty("--p", (TEAMS[club] || ["", "#33465e"])[1]);
     box.innerHTML = `<header class="gf-h"><button class="close" id="drClose" aria-label="Close profile">×</button><small>${esc((TEAMS[club] || [club])[0])}</small><h2 id="drName">${esc(g.name)}</h2><div class="gf-id">${g.ebug ? "Emergency backup · No. 00" : flagOf(g.nat || b[1])}</div>

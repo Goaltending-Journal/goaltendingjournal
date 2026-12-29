@@ -3,13 +3,13 @@
    frame: its name, division and AHL and ECHL affiliates, then a row per goalie grouped NHL (with a numbered sweater, the EBUG last), AHL and ECHL (apart again since Goldy, 2026-12-29), and just the names of the prospects in Europe and College / Juniors
    (North America only; European juniors count as Europe); every name opens the goalie sidebar (goalie-drawer.js). Between name and contract sits the
    Elevator: this season's games, on one line per league the goalie has played in. Each contract is drawn across the seasons to the one it ends in, cap hit and agent at
-   its end. Under the club's name: a slim plate with its goaltending staff. Below the frame: its 5v5 Team Defense from Natural Stat Trick, with the
+   its end. Under the club's name: a slim plate with its goaltending staff. Below the frame: Workload Forensics (workload-forensics.js), then its 5v5 Team Defense from Natural Stat Trick, with the
    club's own scoring heat map (NHL play-by-play) underneath in the same frame.
    Who is on which club, and in what order, is Goldy's depth sheet (NHL_TEAMS.nhl and .depth in nhl-teams-data.js, built by
    build_nhl_teams.py, owned by the NHL DataViz thread). Reuses the page's $, esc, DATA, byId and openGoalie. */
 (async () => {
   const T = window.NHL_TEAMS;
-  let wire = null, road = null, frames = [];   // the goal light frames round the dossier and Team Defense
+  let wire = null, road = null, work = null, frames = [];   // the goal light frames round the dossier and Team Defense
   const grid = $("#tmGrid"), stage = $("#tmStage"), adv = $("#tmAdv");
   if (!T || !grid || !stage) return;
   let TEAMS, NUMS = {};
@@ -149,6 +149,13 @@
       ${n ? `<text x="30" y="30" text-anchor="middle" fill="${ink}" stroke="${light || lum(trim) > .25 ? "none" : trim}">${n}</text>` : ""}</svg>`;
   }
 
+  // The club's NHL, AHL and ECHL goalies in the sheet's order, without anyone the feed lists with another club today
+  function clubRows(c) {
+    const here = (r) => { const m = MV && MV.goalies[r.id || mvName.get(`${c}|${r.name}`)]; return !(m && m.now && m.now !== c); };
+    const top = ((T.nhl || {})[c] || []).filter(here).map((r) => ({ L: "NHL", id: r.id, name: r.name }));
+    return [...top, ...(T.depth[c] || []).filter((r) => (r.level === "AHL" || r.level === "ECHL") && here(r) && !top.some((x) => (r.id && x.id === r.id) || x.name === r.name)).map((r) => ({ L: r.level, id: r.id, name: r.name }))];
+  }
+
   let cur = null;
   function select(c) {
     stop();
@@ -156,10 +163,11 @@
     tiles.forEach((b) => { const on = b.dataset.c === c; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     frames.forEach((f) => f.light(c));
     if (wire) wire.stop();
+    if (work && !divOf[c]) work.hide();
     if (c === "MOVES") { wire.open(); if (adv) adv.hidden = true; return; }
     if (c === "OUT") { road.open(); if (adv) adv.hidden = true; return; }
     if (c === "UFA") { ufaView(); if (adv) adv.hidden = true; return; }
-    clubView(c); defence(c); play(0, 3.5);
+    clubView(c); if (work) work.open(c); defence(c); play(0, 3.5);
   }
 
   function clubView(c) {
@@ -378,5 +386,11 @@
     open: (id, name, club) => { const r = [...(T.depth[club] || []), ...((T.nhl || {})[club] || [])].find((x) => (id && x.id === id) || x.name === name) || { id, name }, w = person(r, club); openGoalie(w.id, w); } };
   wire = window.GOALIE_WIRE ? GRP_WIRE(stage, views) : null;
   road = window.GOALIE_OUT ? GRP_OUT(stage, views) : null;   // Injury Tracker (Goldy, 2026-12-28): who is out and when they are expected back
+  // Workload Forensics (Goldy, 2026-12-29), above Team Defense: the same NHL, AHL and ECHL goalies as the chart; workload-forensics.js
+  const workEl = $("#tmWork");
+  if (window.WORKLOAD && workEl) {
+    frames.splice(1, 0, GRP_LAMP(workEl.parentElement, { lamp: false }));
+    work = GRP_WORK(workEl, { ...views, sweater, team: (c) => TEAMS[c], rows: (c) => clubRows(c).map((r) => ({ ...r, id: r.id || mvName.get(`${c}|${r.name}`) || 0 })) });
+  }
   select(wire ? "MOVES" : CLUBS[0]);
 })();

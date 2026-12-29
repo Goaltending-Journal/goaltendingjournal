@@ -84,10 +84,12 @@ def main():
     d = build(games, panes, points, {c: v["name"] for v in divs for c in v["teams"]})
     if len(d["rank"]) != 32 or len(d["clubs"]) != 32:
         sys.exit(f"Expected 32 clubs, got {len(d['rank'])} ranked and {len(d['clubs'])} with games. Left workload-data.js alone.")
-    d = {"asOf": max(g["date"] for g in games), **d}
+    f = HERE / f"data/minors/{SEASON}.json"   # build_minors.py: AHL and ECHL games, by the sheet's names
+    d = {"asOf": max(g["date"] for g in games), **d, "minors": json.loads(f.read_text(encoding="utf-8"))["goalies"] if f.exists() else {}}
     (HERE / "workload-data.js").write_text(
         "/* How each NHL club uses its goalies this season. Rebuilt by build_workload.py.\n"
-        "   rank: by points percentage (Natural Stat Trick). clubs: [date, opponent, home, starter id, [[goalie id, shots, goals, started]], back-to-back] per game. */\n"
+        "   rank: by points percentage (Natural Stat Trick). clubs: [date, opponent, home, starter id, [[goalie id, shots, goals, started]], back-to-back] per game.\n"
+        "   minors: [league, date, team, opponent, home, shots, started] per AHL and ECHL game (PuckAPI). */\n"
         f"window.WORKLOAD = {json.dumps(d, separators=(',', ':'))};\n", encoding="utf-8")
     print(f"{sum(map(len, d['clubs'].values())) // 2} games, through {d['asOf']}.")
 
