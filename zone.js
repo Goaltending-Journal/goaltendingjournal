@@ -1,11 +1,11 @@
-/* NHL Goalie Zone, the full-screen page (goalie-zone.html; Goldy, 2026-12-30): layouts "Control Room" and "The Wall" sharing one left panel of games.
+/* NHL Goalie Zone, the full-screen page (nhl/index.html; Goldy, 2026-12-30): layouts "Control Room" and "The Wall" sharing one left panel of games.
    Reads the NHL's live feed through our own relay (live-relay/worker.js on Cloudflare), with live-read.js for the shots and expected goals.
    If the feed is down the relay's backup (PuckAPI) still gives saves and goals against. The rink is zone-rink.js, the look is zone.css, the jerseys goalie-jersey.js.
-   The address keeps the game on screen: goalie-zone.html#2026020640; #replay starts the latest night again. */
+   The address keeps the game on screen: /nhl/#2026020640; #replay starts the latest night again. */
 (async () => {
-  const RELAY = "https://live-goalie-zone.goalieresearch.workers.dev", SCALE = (window.IMPACT || {}).scale || 1, HUGE = .2, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const HERE = document.currentScript.src, RELAY = "https://live-goalie-zone.goalieresearch.workers.dev", SCALE = (window.IMPACT || {}).scale || 1, HUGE = .2, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const q = (s, e = document) => e.querySelector(s), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), sum = (a, f) => a.reduce((n, x) => n + f(x), 0);
-  const json = (f) => fetch(f).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), read = async (p) => { const r = await fetch(RELAY + p, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
+  const json = (f) => fetch(new URL(f, HERE)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), read = async (p) => { const r = await fetch(RELAY + p, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
   const root = q("#zone"), set = (e, html) => { if (e.was !== html) { e.innerHTML = html; e.was = html; return true; } };
   let model, TEAMS, NUMS;
   try { [model, { teams: TEAMS }, { numbers: NUMS }] = await Promise.all([json("data/impact/impact-model.json").then((m) => m.xg), json("team-colours.json"), json("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} }))]); }
@@ -202,7 +202,7 @@
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && tv) television(false); });
 
   /* ---------- the controls ---------- */
-  const keepAddress = () => history.replaceState(null, "", on ? `#${on}` : location.pathname);
+  const keepAddress = () => history.replaceState(null, "", location.pathname + (on ? `#${on}` : ""));
   const go = (id, p = 0) => { on = id; one = p; tvAt = Date.now() + 3e4; keepAddress(); draw(); if (innerWidth < 900) q("#znMain").scrollIntoView({ block: "start" }); };
   root.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
