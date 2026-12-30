@@ -17,7 +17,7 @@
 - **Oracles:** the gold frame has cleaner lines, and the three dots from our GRP ring logo now sit on each corner.
 - **NHL Depth Charts:** the page now opens on the Anaheim Ducks, and the extra title above the team tiles is gone. All the tiles now share one font.
 - **Skins:** the team frames now come in three designs, Bracket, Edge and Seam, each lit in all 32 club colors. Pick one at the top right and we'll remember it. A new skin arrives in January.
-- **Daily Moves:** the new name for Goalie Moves. The Depth Charts update every day, and the date of the latest update is now at the top.
+- **Daily Moves:** the new name for Goalie Moves. The Depth Charts update every day, and the date of the latest update is now at the top. A dot on the Daily Moves tile means the latest update brought a new move.
 
 ## v0.50.1 · 29 December 2026
 - **Credits:** a new page in About for Trent Swanson and Mountain Town Hockey, who shot the photos on this site, and for the sources behind our stats.

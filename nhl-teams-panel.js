@@ -22,7 +22,7 @@
   // The strip: 32 clubs A to Z, then Daily Moves, Injury Tracker and UFA Watch
   const sheet = T.sheet || {};
   grid.innerHTML = CLUBS.map((c) => { const k = TEAMS[c] || {}; return `<button type="button" class="tm-t" data-c="${c}" style="--p:${k.primary};--s:${k.secondary};--a:${k.accent}" aria-label="${esc(k.name || c)}" aria-pressed="false"><span>${c}</span></button>`; }).join("")
-    + (window.GOALIE_WIRE ? `<button type="button" class="tm-t tm-ufa-t" data-c="MOVES" aria-pressed="false"><span>Daily<br>Moves</span></button>` : "")
+    + (window.GOALIE_WIRE ? `<button type="button" class="tm-t tm-ufa-t${GOALIE_WIRE.moves.some((m) => m[0] === GOALIE_WIRE.asOf) ? " new" : ""}" data-c="MOVES" aria-pressed="false"><span>Daily<br>Moves</span></button>` : "")
     + (window.GOALIE_OUT ? `<button type="button" class="tm-t tm-ufa-t" data-c="OUT" aria-pressed="false"><span>Injury<br>Tracker</span></button>` : "")
     + ((T.ufa || []).length ? `<button type="button" class="tm-t tm-ufa-t" data-c="UFA" aria-pressed="false"><span>UFA<br>Watch</span></button>` : "");
   const tiles = [...grid.querySelectorAll(".tm-t")];
