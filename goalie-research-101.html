@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Research 101 · Toolkits · The Goaltending Research Project</title>
-<meta name="description" content="A four-lesson learning module for goalie coaches new to research: what counts as evidence, thesis vs journal article, the acronyms in sports science papers, the nine Foundational Studies, and where to start reading.">
+<meta name="description" content="A five-lesson learning module for goalie coaches new to research: what counts as evidence, thesis vs journal article, the acronyms in sports science papers, the nine Foundational Studies, and how to take research to the ice.">
 <meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -188,6 +188,24 @@ article:not(.js) .lesson+.lesson{margin-top:72px}
 .res .terms a b::after{content:"\a0↗";color:var(--gold)}
 .res .terms a:hover{text-decoration:none}.res .terms a:hover b{color:var(--crease)}
 .terms span a{color:var(--chalk);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+/* lesson 5: a bridge from the study to the ice */
+#bridge-svg{width:100%;height:auto;overflow:visible}
+.b-bank{fill:color-mix(in srgb,var(--gold) 16%,var(--boards));transition:fill .8s .4s}.b-ice{fill:color-mix(in srgb,var(--t-vis) 22%,var(--boards))}
+.b-bank.lit{fill:color-mix(in srgb,var(--gold) 65%,var(--boards))}.b-ice.lit{fill:color-mix(in srgb,var(--t-vis) 62%,var(--boards))}
+.b-t{fill:var(--fog);font:600 13px var(--f-body);text-anchor:middle}
+.b-arch,.b-rod,.b-deck{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:1;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.7,.2,1)}
+.b-rod{stroke-width:1.2;transition:stroke-dashoffset .5s calc(.5s + var(--i)*60ms)}
+.b-deck{stroke-width:3}
+.wait :is(.b-arch,.b-rod,.b-deck){stroke-dashoffset:1}
+.bridge.back .b-lit{transform-origin:570px 0}
+.b-lit{stroke:var(--gold);stroke-width:3;transform-origin:70px 0;transition:transform .9s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 0 4px var(--gold))}
+.b-puck{fill:var(--chalk);transition:transform .9s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 0 5px var(--gold))}
+.bridge .c-node.on circle{fill:var(--gold);stroke:var(--gold)}.bridge .c-node.on .rip{fill:none}.bridge .c-node.done circle{stroke:var(--gold)}.bridge .c-node.done text.n{fill:var(--gold)}
+.bridge .c-node .lbl{font-size:13px}
+.bridge-read{min-height:7.4em;padding-top:14px;border-top:1px solid var(--rule)}
+.bridge-read small{display:block;font-size:14px;color:color-mix(in srgb,var(--gold) 68%,var(--chalk))}
+.bridge-read b{display:block;margin:3px 0 5px;max-width:34em;font:600 21px/1.3 var(--f-display)}
+.bridge-read span{font-size:15px;color:var(--fog)}
 /* every goalie study, one dot each */
 .found-key{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--fog)}
 .found-key span{display:inline-flex;align-items:center;gap:9px}.found-key i{width:9px;height:9px;border-radius:50%;background:var(--c)}
@@ -203,7 +221,7 @@ article:not(.js) .lesson+.lesson{margin-top:72px}
 .fd.on .o{fill-opacity:1;transform:scale(1.35);filter:drop-shadow(0 0 5px var(--c))}
 .fd:focus-visible .o{stroke:var(--chalk);stroke-width:2}
 .found-read{min-height:7.6em;padding-top:14px;border-top:1px solid var(--rule)}
-.found-read small{display:block;font-size:14px;color:var(--c)}
+.found-read small{display:block;font-size:14px;color:color-mix(in srgb,var(--c) 68%,var(--chalk))}
 .found-read b{display:block;margin:3px 0 5px;max-width:36em;font:600 19px/1.3 var(--f-display)}
 .found-read span{font-size:15px;color:var(--fog)}
 .refs{gap:0;padding-top:0}
@@ -326,11 +344,12 @@ article:not(.js) .lesson+.lesson{margin-top:72px}
   #lab-svg .tx{font-size:17px;letter-spacing:.04em}
   .fields,.cycle,.pyr,.pv-read{grid-template-columns:minmax(0,1fr)}
   .fields svg,.cycle svg{max-width:360px;margin-inline:auto}
+  .bridge .c-node .lbl,.b-t{font-size:20px}.bridge .c-node text.n{font-size:18px}
   #pv-svg text{font-size:14px}
   .terms li{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
-  .qa::details-content,.qa>summary::after,.face,#per-svg .bar,#lab-svg .d,.go i{transition:none}
+  .qa::details-content,.qa>summary::after,.face,#per-svg .bar,#lab-svg .d,.go i,.b-puck,.b-lit{transition:none}
   #lab-svg .ring,.venn .vdot,.sort-card.pop,.bin li,.cta::before,.c-node.on .rip{animation:none}
 }
 </style>
@@ -363,8 +382,9 @@ article:not(.js) .lesson+.lesson{margin-top:72px}
       <li><a href="#l2" data-l="2"><i></i><span>Thesis vs Article</span></a></li>
       <li><a href="#l3" data-l="3"><i></i><span>Acronyms Decoded</span></a></li>
       <li><a href="#l4" data-l="4"><i></i><span>Foundational Studies</span></a></li>
+      <li><a href="#l5" data-l="5"><i></i><span>Bridging the Gap</span></a></li>
     </ol>
-    <span class="ls-count" id="ls-count">0 of 4 done</span>
+    <span class="ls-count" id="ls-count">0 of 5 done</span>
     <a class="res-link" href="#resources">Toolkit Resources</a>
   </nav></div>
 
@@ -655,10 +675,72 @@ article:not(.js) .lesson+.lesson{margin-top:72px}
       <p><a class="go" href="toolkits.html#topics"><span>See all nine in Fields of Study</span> <i>→</i></a></p>
       </div>
     </details>
-    <div class="lend"><button type="button" class="done" data-l="4"><i></i><span>Mark lesson 4 done</span></button><a class="go" href="#resources"><span>Toolkit Resources</span> <i>→</i></a></div>
+    <div class="lend"><button type="button" class="done" data-l="4"><i></i><span>Mark lesson 4 done</span></button><a class="go" href="#l5"><span>Lesson 5: Bridging the Gap</span> <i>→</i></a></div>
   </section>
 
-  <!-- Toolkit Resources, opened from the rail: every source behind the lessons, then the continued learning list (was Lesson 5) -->
+  <!-- Lesson 5 (Goldy, 2026-12-29): how coaches turn research into practice; learning design; the Coaching Oracle -->
+  <section class="lesson" id="l5" aria-labeledby="h-l5">
+    <header><span class="lnum">Lesson 5</span><h2 id="h-l5">Bridging the Gap</h2></header>
+    <details class="qa" open>
+      <summary><h3>How does research get to the ice?</h3></summary>
+      <div class="a">
+      <p>Lessons 1 to 4 showed you how to find a study and judge it. This lesson is about using it, and it goes both ways: putting research into action on the ice, and doing things on the ice that help researchers.</p>
+      <p>We help bridge the gap between the lab and the rink by inviting researchers and goalie coaches to connect and collaborate together.</p>
+      <p>From the lab to the crease, start with three questions. A study rarely tells you which drill to run at your next practice, so that part is up to you.</p>
+      <ul class="terms">
+        <li><b>Does it fit my goalie?</b><span>Compare the age, level and number of goalies in the study with the goalie in front of you.</span></li>
+        <li><b>What did it really find?</b><span>Say it in one plain sentence. If you can't, read it again.</span></li>
+        <li><b>What didn't it test?</b><span>That part is your coaching idea. Treat it as something to try, not something proven.</span></li>
+      </ul>
+      </div>
+    </details>
+    <details class="qa">
+      <summary><h3>What is Learning Design?</h3></summary>
+      <div class="a">
+      <p><b>Learning design</b> means planning practice around how people learn, so the work a goalie does in practice shows up in games. It is the bridge between the paper and the drill.</p>
+      <p>One useful idea is <b>representative learning design</b>: practice should keep the information and actions an athlete meets in competition (Pinder et al. 2011). For a goalie, that means a real shooter, a real release and a real decision to read.</p>
+      <p>Another is to <b>change the drill before you add more instruction</b>. A coach can adjust the task or the space and let the athlete find the solution (Renshaw et al. 2010).</p>
+      <p>More game-like isn't automatically better, though. In a six-week study of 33 junior tennis players, the most game-like serving practice led players to favor placement over speed on second serves, while the other groups favored speed. The authors' advice was to fit the practice to the athlete (Krause et al. 2019).</p>
+      <p class="viz-sub">The first two are theory papers and the third is General Sports research. None of them is goaltending evidence.</p>
+      </div>
+    </details>
+    <details class="qa">
+      <summary><h3>How can coaches help researchers?</h3></summary>
+      <div class="a">
+      <p>From the crease back to the lab, coaches have what researchers need: goalies, ice time and good questions. Many goalie studies test only 8 to 14 goalies, so every team that takes part makes a difference.</p>
+      <ul class="terms">
+        <li><b>Bring the question</b><span>Share the problems you keep seeing on the ice. A good study can start with one.</span></li>
+        <li><b>Keep steady notes</b><span>Track the same few things the same way each week. Notes that change every time are hard to compare.</span></li>
+        <li><b>Open the door</b><span>Offer your team, camp or ice time to a study. Goalies choose whether to take part, and a parent or guardian agrees for minors.</span></li>
+        <li><b>Report back</b><span>Tell researchers what worked on the ice and what didn't.</span></li>
+      </ul>
+      <p><a class="go" href="about.html#contact"><span>Reach out to the GRP</span> <i>→</i></a></p>
+      </div>
+    </details>
+    <details class="qa">
+      <summary><h3>How do I make it actionable?</h3></summary>
+      <div class="a">
+      <p>Change one thing at a time, write down what you saw, and keep what helps. Here is one example in each direction.</p>
+      <p class="cta">Pick a direction, then tap a step to cross the bridge.</p>
+      <div class="viz bridge" id="bridge">
+      <div class="seg" role="group" aria-label="Direction"><button type="button" data-d="0" aria-pressed="true">Lab to Crease</button><button type="button" data-d="1" aria-pressed="false">Crease to Lab</button></div>
+      <svg viewBox="0 0 640 190" id="bridge-svg" role="group" aria-label="A bridge between the lab and the crease, in four steps each way"></svg>
+      <div class="bridge-read" id="bridge-read" aria-live="polite"></div>
+    </div>
+      </div>
+    </details>
+    <details class="qa">
+      <summary><h3>Where do I find ideas to use?</h3></summary>
+      <div class="a">
+      <p>Start with the <b>Coaching Oracle</b>. It holds research on how athletes learn: skill acquisition, practice design and ecological dynamics. It covers many sports, so every work is labeled and none of it is called goaltending evidence.</p>
+      <p>The two Oracles work together. Use the <b>Evidence Oracle</b> for what matters to goalies, and the <b>Coaching Oracle</b> for how to teach it.</p>
+      <p><a class="go" href="research.html#coaching"><span>Open the Coaching Oracle</span> <i>→</i></a></p>
+      </div>
+    </details>
+    <div class="lend"><button type="button" class="done" data-l="5"><i></i><span>Mark lesson 5 done</span></button><a class="go" href="#resources"><span>Toolkit Resources</span> <i>→</i></a></div>
+  </section>
+
+  <!-- Toolkit Resources, opened from the rail: every source behind the lessons, then the continued learning list -->
   <section class="lesson" id="resources" aria-labeledby="h-res">
     <header><h2 id="h-res">Toolkit Resources</h2></header>
     <details class="qa" open>
@@ -674,6 +756,10 @@ article:not(.js) .lesson+.lesson{margin-top:72px}
     <p class="src">Epstein DM, McHugh M, Yorio M, Neri B. Intra-articular hip injuries in National Hockey League players: a descriptive epidemiological study. <i>American Journal of Sports Medicine</i>. 2013;41(2):343–348. <a href="https://doi.org/10.1177/0363546512467612" rel="noopener">doi:10.1177/0363546512467612</a></p>
     <p class="src">Wasserstein RL, Lazar NA. The ASA statement on p-values: context, process, and purpose. <i>The American Statistician</i>. 2016. <a href="https://doi.org/10.1080/00031305.2016.1154108" rel="noopener">doi:10.1080/00031305.2016.1154108</a></p>
     <p class="src">Rogerson LJ, Hrycaiko DW. Enhancing competitive performance of ice hockey goaltenders using centering and self-talk. <i>Journal of Applied Sport Psychology</i>. 2002;14(1):14–26. <a href="https://doi.org/10.1080/10413200209339008" rel="noopener">doi:10.1080/10413200209339008</a></p>
+    <p class="src">Panchuk D, Vickers JN. Gaze behaviors of goaltenders under spatial–temporal constraints. <i>Human Movement Science</i>. 2006;25(6):733–752. <a href="https://doi.org/10.1016/j.humov.2006.07.001" rel="noopener">doi:10.1016/j.humov.2006.07.001</a></p>
+    <p class="src">Pinder RA, Davids K, Renshaw I, Araújo D. Representative learning design and functionality of research and practice in sport. <i>Journal of Sport and Exercise Psychology</i>. 2011;33(1):146–155. <a href="https://doi.org/10.1123/jsep.33.1.146" rel="noopener">doi:10.1123/jsep.33.1.146</a></p>
+    <p class="src">Renshaw I, Chow JY, Davids K, Hammond J. A constraints-led perspective to understanding skill acquisition and game play: a basis for integration of motor learning theory and physical education praxis? <i>Physical Education and Sport Pedagogy</i>. 2010;15(2):117–137. <a href="https://doi.org/10.1080/17408980902791586" rel="noopener">doi:10.1080/17408980902791586</a></p>
+    <p class="src">Krause L, Farrow D, Pinder R, Buszard T, Kovalchik S, Reid M. Enhancing skill transfer in tennis using representative learning design. <i>Journal of Sports Sciences</i>. 2019;37(22):2560–2568. <a href="https://doi.org/10.1080/02640414.2019.1647739" rel="noopener">doi:10.1080/02640414.2019.1647739</a></p>
     <p class="src">International Committee of Medical Journal Editors (ICMJE). <i>Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals</i>, part II.C. <a href="https://icmje.org/recommendations/browse/roles-and-responsibilities/responsibilities-in-the-submission-and-peer-peview-process.html" rel="noopener">icmje.org</a></p>
     <p class="src">McGill University, Graduate and Postdoctoral Studies. General requirements for Master's and doctoral theses. <a href="https://www.mcgill.ca/gps/thesis/thesis-guidelines/general-requirements" rel="noopener">mcgill.ca</a></p>
     <p class="src">The nine Foundational Studies are listed in full on <a href="toolkits.html#topics">Fields of Study</a>. GRP Ethics &amp; Standards v0.2, Parts 2 and 4.</p>
@@ -738,14 +824,14 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const slideIn = (box) => { if (!calm) [...box.children].forEach((n, i) => n.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: i * 70, fill: "backwards", easing: "cubic-bezier(.2,.7,.2,1)" })); };
 
-// Lessons: one on screen at a time (the address keeps #l1 to #l4), with done marks shared with the list on toolkits.html
+// Lessons: one on screen at a time (the address keeps #l1 to #l5), with done marks shared with the list on toolkits.html
 (function () {
-  const KEY = "grj-r101-v1"; let done = store.get(KEY, []).filter((n) => n < 5); // lesson 5 became Toolkit Resources
+  const KEY = "grj-r101-v1"; let done = store.get(KEY, []);
   const links = [...document.querySelectorAll(".lessons a")], btns = [...document.querySelectorAll("button.done")], lessons = [...document.querySelectorAll(".lesson")];
   function paint() {
     links.forEach((a) => a.classList.toggle("ok", done.includes(+a.dataset.l)));
     btns.forEach((b) => { const on = done.includes(+b.dataset.l); b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "Lesson " + b.dataset.l + " done" : "Mark lesson " + b.dataset.l + " done"; });
-    $("ls-count").textContent = done.length + " of 4 done";
+    $("ls-count").textContent = done.length + " of 5 done";
   }
   btns.forEach((b) => b.addEventListener("click", () => {
     const n = +b.dataset.l; done = done.includes(n) ? done.filter((x) => x !== n) : [...done, n].sort(); store.set(KEY, done); paint();
@@ -756,7 +842,7 @@ const slideIn = (box) => { if (!calm) [...box.children].forEach((n, i) => n.anim
     links.forEach((a) => { const on = a.getAttribute("href") === "#" + id; a.classList.toggle("here", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
   }
   function follow() {
-    const id = location.hash.slice(1).replace(/^(src|l5)$/, "resources");
+    const id = location.hash.slice(1).replace(/^src$/, "resources");
     if (lessons.some((s) => s.id === id)) { open(id); $(id).scrollIntoView(); }
     else if (!id) open("l1");
   }
@@ -984,6 +1070,55 @@ const slideIn = (box) => { if (!calm) [...box.children].forEach((n, i) => n.anim
     slideIn(read);
   }
   const first = dots.find((d) => d.s.i === 12) || dots[0]; pick(first.s, first.g, first.kind);
+})();
+
+// Lesson 5: the bridge between the lab and the crease, four steps each way (the study is Panchuk & Vickers 2006; the rest are coaching ideas)
+(function () {
+  const svg = $("bridge-svg"), read = $("bridge-read"), box = $("bridge"), D = 128, L = 70, W = 500, X = [130, 257, 383, 510];
+  const IDEA = "A coaching idea built on the study. The study didn't test this drill.", MINE = "An example of what a coach could do.";
+  const WAYS = [[
+    ["Finding", "The finding", "Eight elite goalies held a longer, steadier look at the puck and stick before saves than before goals.", "Panchuk & Vickers 2006, a goaltending study."],
+    ["Goal", "One goal for your goalie", "Find the blade early, and keep the eyes still until the release.", IDEA],
+    ["Change", "One change to the drill", "On a 2-on-1, the puck carrier decides late to shoot or pass, so there is a real release to read.", IDEA],
+    ["Check", "Check it", "Ask \"What did you see at release?\" after the rep. Then look for it again next week, and in a game.", IDEA]
+  ], [
+    ["Notice", "Notice a pattern", "Your goalies read clean shots well, but lose the puck when there is a screen.", MINE],
+    ["Ask", "Turn it into a question", "Where do goalies look when they can't see the release?", MINE],
+    ["Track", "Track it the same way", "For a month, note each screened shot: did the goalie find the puck, and was it a save?", MINE],
+    ["Share", "Share it with a researcher", "Your question and your notes help them see what is worth studying, and your team may be able to take part.", MINE]
+  ]];
+  const el = (t, a, txt) => svg.appendChild(svgEl(t, a, txt)), arch = (x) => { const u = (x - L) / W; return D - 4 * 98 * u * (1 - u); };
+  const banks = [0, L + W].map((x, i) => el("rect", { class: "b-bank" + (i ? " b-ice" : ""), x, y: D, width: L, height: 62 }));
+  el("text", { class: "b-t", x: 35, y: D - 14 }, "Lab"); el("text", { class: "b-t", x: 605, y: D - 14 }, "Crease");
+  el("path", { class: "b-arch", pathLength: 1, d: `M${L} ${D}Q${L + W / 2} ${D - 196} ${L + W} ${D}` });
+  for (let i = 1; i < 16; i++) { const x = L + W * i / 16; el("line", { class: "b-rod", pathLength: 1, style: `--i:${i}`, x1: x, x2: x, y1: arch(x), y2: D }); }
+  el("line", { class: "b-deck", pathLength: 1, x1: L, x2: L + W, y1: D, y2: D });
+  const lit = el("line", { class: "b-lit", x1: L, x2: L + W, y1: D, y2: D });
+  let way = 0, timer;
+  // the four stops stay put; going back to the lab, step 1 is the stop nearest the crease
+  const nodes = X.map((x, p) => {
+    const g = el("g", { class: "c-node", tabindex: 0, role: "button", transform: `translate(${x} ${D})` }), s = g.appendChild(svgEl("g", { class: "c-in", style: `--i:${p + 4}` }));
+    s.append(svgEl("circle", { class: "rip", r: 17 }), svgEl("circle", { r: 17 }), svgEl("text", { class: "n" }), svgEl("text", { class: "lbl", y: 36, style: "text-anchor:middle" }));
+    const go = () => step(way ? 3 - p : p);
+    g.addEventListener("click", go); g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    return g;
+  });
+  const puck = el("ellipse", { class: "b-puck", cx: 0, cy: D - 25, rx: 9, ry: 4 });
+  const slide = (x) => { puck.style.transform = `translate(${x}px, ${x < L || x > L + W ? 21 : 0}px)`; const k = Math.max(0, Math.min(1, (x - L) / W)); lit.style.transform = `scaleX(${way ? 1 - k : k})`; };
+  function step(i) {
+    const T = WAYS[way][i]; clearTimeout(timer); banks.forEach((b) => b.classList.remove("lit"));
+    nodes.forEach((g, p) => { const k = way ? 3 - p : p; g.classList.toggle("on", k === i); g.classList.toggle("done", k < i); });
+    slide(X[way ? 3 - i : i]); if (i === 3) timer = setTimeout(() => { slide(way ? 35 : 605); banks[1 - way].classList.add("lit"); }, calm ? 0 : 1100);
+    read.innerHTML = `<small>${T[1]}</small><b></b><span></span>`; read.children[1].textContent = T[2]; read.children[2].textContent = T[3]; slideIn(read);
+  }
+  function turn(d) {
+    way = d; box.classList.toggle("back", !!d);
+    box.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.d === d));
+    nodes.forEach((g, p) => { const k = d ? 3 - p : p, T = WAYS[d][k]; g.setAttribute("aria-label", `Step ${k + 1}: ${T[1]}`); g.querySelector(".n").textContent = k + 1; g.querySelector(".lbl").textContent = T[0]; });
+    step(0);
+  }
+  box.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => turn(+b.dataset.d)));
+  turn(0);
 })();
 
 // Lesson 3: acronym flashcards

@@ -19,7 +19,7 @@
   const clamp = (v) => Math.max(0, Math.min(1, v)), out = (v) => 1 - Math.pow(1 - clamp(v), 3);
   const back = (v) => { const x = clamp(v) - 1; return 1 + 2.7 * x * x * x + 1.7 * x * x; };
   /* drawings styled in the page: .wait holds the opening pose until the drawing is on screen */
-  if (!reduce) document.querySelectorAll(".pyr,.venn,#per,#nchart,#cycle,#found").forEach((n) => { n.classList.add("wait"); onScreen(n, (vis) => { if (vis) n.classList.remove("wait"); }); });
+  if (!reduce) document.querySelectorAll(".pyr,.venn,#per,#nchart,#cycle,#found,#bridge").forEach((n) => { n.classList.add("wait"); onScreen(n, (vis) => { if (vis) n.classList.remove("wait"); }); });
 
   /* 1. Fields of sports science */
   (function fields() {
