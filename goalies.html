@@ -264,7 +264,11 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-kind b{font:600 17px/1.2 var(--f-display);color:var(--c)}
 :root[data-theme="light"] .tm-adv .me .dot{stroke:#fff;filter:drop-shadow(0 0 3px rgba(0,0,0,.45))}
 :root[data-theme="light"] .tm-adv .me .pulse{stroke:var(--p)}
-.tm-grid{display:grid;grid-template-columns:repeat(54,minmax(0,1fr));gap:8px 7px;margin:16px 0 36px;padding:0 4px}
+.tm-skins{display:flex;justify-content:flex-end;align-items:center;gap:22px;margin:0 4px 14px;font:600 11px/1 var(--f-data);letter-spacing:.14em;text-transform:uppercase;color:var(--fog)}
+.tm-skins dd{display:flex;align-items:center;gap:9px;margin:0;padding:4px 0 6px;border-bottom:2px solid transparent}
+.tm-skins .on{color:var(--gold);border-color:currentColor}.tm-skins .soon{opacity:.5}
+.tm-skins svg{width:30px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}.tm-skins .f{fill:currentColor}
+.tm-grid{display:grid;grid-template-columns:repeat(54,minmax(0,1fr));gap:8px 7px;margin:4px 0 36px;padding:0 4px}
 .tm-grid .tm-t{grid-column:span 3}
 .tm-grid .tm-t span{font-size:clamp(12px,1.1vw,15px)}
 .tm-grid .tm-ufa-t{grid-column:span 4}
@@ -763,8 +767,11 @@ tbody tr:last-child td{border-bottom:0}
   </section>
 
   <!-- NHL Depth Charts (Team Dossiers 2026-12-22 to 2026-12-25; Goldy, 2026-11-26; layout "B Contract Timeline" 2026-12-22): clubs A to Z, each club's goalies on a contract timeline, its goaltending staff and EBUG, then its 5v5 Team Defense and scoring heat map; nhl-teams-panel.js -->
-  <section id="tmSec">
-    <div class="sec-h"><h2>NHL Depth Charts</h2></div>
+  <section id="tmSec" aria-label="NHL Depth Charts">
+    <!-- Frame skins (Goldy, 2026-12-29): one design dresses all 32 clubs. Only Lamps for now; the next one arrives in January -->
+    <dl class="tm-skins"><dt>Skins</dt>
+      <dd class="on"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M2 7H34V22H2Z"/><path class="f" d="M7 7a4.5 4.5 0 0 1 9 0Z"/></svg>Lamps</dd>
+      <dd class="soon"><svg viewBox="0 0 36 24" aria-hidden="true"><path stroke-dasharray="3 2.6" d="M2 7H34V22H2Z"/></svg>January</dd></dl>
     <div class="tm-grid" id="tmGrid" role="group" aria-label="Clubs"></div>
     <div class="dos tm-fr"><div class="tm-stage" id="tmStage" aria-live="polite"></div></div>
     <div class="dos tm-fr"><div class="tm-adv" id="tmAdv" hidden></div></div>
