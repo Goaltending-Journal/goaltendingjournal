@@ -33,6 +33,11 @@
 @keyframes lvF{0%{opacity:1}100%{opacity:0}}
 /* jerseys */
 #lvRack{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,168px),1fr));gap:26px 14px}
+/* Goalie Talk: goalie-feed.js */
+#lvFeed{margin:0 0 28px}#lvFeed h4{margin:0 0 8px;font:600 21px/1.2 var(--f-display);color:#fff}#lvFeed h4 small{margin-left:8px;color:#a9b8ba;font:14.5px/1 var(--f-body)}
+#lvFeed>div{display:flex;overflow-x:auto;scrollbar-width:none;border-block:1px solid #2b373b}#lvFeed>div:focus-visible{outline:2px solid var(--gold)}
+#lvFeed a{flex:none;width:min(310px,78vw);padding:14px 20px;border-right:1px solid #2b373b;color:#dbe4e4;text-decoration:none;font:15px/1.45 var(--f-body)}#lvFeed a:first-child{padding-left:0}
+#lvFeed b{color:#fff;font-weight:600}#lvFeed a small{margin-left:8px;color:#a9b8ba;font-size:14px}#lvFeed a span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-top:5px;overflow-wrap:anywhere}#lvFeed a:hover b{color:#f0cf8c}
 /* projected starters */
 #lvUp{margin-top:30px}#lvUp h4{margin:0 0 6px;font:600 21px/1.2 var(--f-display);color:#fff}#lvUp>p{margin:12px 0 0;color:#a9b8ba;font:14px/1.4 var(--f-body)}
 .lv-n{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid #2b373b}

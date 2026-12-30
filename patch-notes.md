@@ -19,6 +19,7 @@ The NHL Goalie Zone gets a stage.
 - **TV Mode:** the whole screen, moving from game to game by itself.
 - **Replay the Night:** when no games are on, watch the latest night again in about two minutes.
 - **Projected Starters:** who is expected in net for the games still to come tonight, with their season line and last five starts.
+- **Goalie Talk:** recent Bluesky posts about goalies from writers and analysts who cover them.
 - **Goals against:** pick a goalie to see who scored on them, with a link to watch each goal on NHL.com.
 
 ## v0.53.0 · 30 December 2026
