@@ -32,12 +32,16 @@
 .o3m .o3-find{flex:none;display:flex;align-items:center;gap:10px;margin-top:2px;border-bottom:1px solid color-mix(in srgb,var(--fg) 34%,transparent);transition:border-color .2s}
 .o3m .o3-find:focus-within{border-bottom-color:var(--crease)}
 .o3m .o3-find svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--crease);stroke-width:1.8;stroke-linecap:round}
-.o3m .o3-find #o3-q{flex:1;min-width:0;padding:11px 0;border:0;font-size:15px}
+.o3m .o3-find #o3-q{flex:1;min-width:0;padding:11px 0;border:0;background:none;color:var(--fg);font:15px var(--f-body);outline:none}
 .o3m #o3-q::placeholder{color:var(--fog);opacity:1}.o3m #o3-q::-webkit-search-cancel-button{display:none}
 .o3m #o3-qx{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:26px;height:26px;cursor:pointer;color:var(--fog);font:19px/1 var(--f-body)}
 .o3m #o3-qx[hidden]{display:none}.o3m #o3-qx:hover{color:var(--fg)}.o3m #o3-qx:focus-visible{outline:2px solid var(--crease)}
-.o3m #o3-res{flex:none;max-height:34%;overflow:auto}.o3m #o3-res:empty{display:none}
-.o3m #o3-res li button{display:block;font:13px/1.35 var(--f-body);color:var(--fog);padding:6px 8px;border-left:2px solid color-mix(in srgb,var(--c) 60%,transparent)}
+/* top right of the globe (Goldy, 2026-12-30); the matches drop down under it and fold away when the search loses focus */
+.o3m .o3-search{position:absolute;z-index:4;top:14px;right:24px;width:min(300px,calc(100% - 48px));outline:none}
+.o3m .o3-search .o3-find{padding:0 10px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(6px)}
+.o3m .o3-search:not(:focus-within) #o3-res{display:none}
+.o3m #o3-res{list-style:none;margin:0;padding:6px 0;max-height:min(420px,50vh);overflow:auto;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}.o3m #o3-res:empty{display:none}
+.o3m #o3-res li button{display:block;width:100%;box-sizing:border-box;border:0;background:none;text-align:left;cursor:pointer;font:13px/1.35 var(--f-body);color:var(--fog);padding:6px 8px;border-left:2px solid color-mix(in srgb,var(--c) 60%,transparent)}
 .o3m #o3-res li button em{display:block;font:500 10.5px var(--f-data);font-style:normal;color:var(--c);letter-spacing:.06em}
 .o3m #o3-res li button:hover{color:var(--fg)}
 .o3m #o3-res li button.all{border-left-color:transparent;color:var(--crease)}.o3m #o3-res .none{padding:6px 8px;font:13px/1.35 var(--f-body);color:var(--fog)}
@@ -98,7 +102,7 @@
 .o3m #o3-canvas{left:0;width:100%;top:var(--rh);height:calc(100% - var(--rh))}
 .o3m .o3-side{right:0;bottom:auto;height:var(--rh);width:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:6px}
 .o3m .o3-side h4,.o3m #o3-vt{display:none}
-.o3m .o3-find{order:-2}.o3m #o3-res:not(:empty){display:block;order:-1;max-height:210px}
+.o3m .o3-search{top:8px;right:12px;width:calc(100% - 24px)}.o3m #o3-res{max-height:210px}
 .o3m .o3-side ul.topics{display:flex;flex-wrap:wrap;gap:0 2px}.o3m .o3-side ul.topics li button{padding:3px 6px;font-size:12px;gap:6px}.o3m .o3-side ul.topics li button i{width:7px;height:7px}
 .o3m .scrub{display:block}
 .o3m #o3-stage .bug{left:12px;top:calc(var(--rh) + 10px)}.o3m #o3-stage .bug span{height:26px;font-size:11px}
@@ -137,9 +141,8 @@
 /* Master Oracle on a desktop: the rail (fields, years, search) sets the height, and the globe fills it up to one screen and stays in view */
 @media (min-width:881px){
   .o3m[data-tab="master"] .o3-rail{display:flex;flex-direction:column}
-  .o3m .o3-side{position:static;flex:1;height:auto;min-height:0;padding-top:12px;gap:8px}
+  .o3m .o3-side{position:static;flex:none;height:auto;min-height:0;padding-top:12px;gap:8px}
   .o3m .o3-side li button{padding-block:2.5px}.o3m #o3-vt{flex:none;overflow:visible}.o3m #o3-vt .vr{min-height:13px}.o3m #o3-vt .vd{padding:1.5px 0}
-  .o3m .o3-find{margin-top:auto}
   .o3m[data-tab="master"] .ex,.o3m[data-tab="master"] #mo-panel{height:100%}
   .o3m #o3-stage{position:sticky;top:var(--nav-h,64px);height:clamp(var(--sh),100%,calc(100svh - var(--nav-h,64px) - 12px))}
 }
@@ -153,8 +156,8 @@
   .o3m #o3-stage{--rh:0px}
   .o3m #o3-canvas{top:0;height:100%}
   .o3m .o3-side{padding:12px 14px}
-  .o3m #o3-stage .bug{left:12px;top:10px}
-  .o3m #o3-stage .zoom{top:48px}
+  .o3m #o3-stage .bug{left:12px;top:62px}
+  .o3m #o3-stage .zoom{top:100px}
 }
 /* Wider frame on this page so the Master Oracle can be bigger (Goldy, 2026-12-18): up to 1440px, breaking out of the 1120px column */
 .o3m{--fw:min(1440px,calc(100vw - 2 * clamp(16px,4vw,40px)));width:var(--fw);margin-inline:calc((100% - var(--fw)) / 2)}
