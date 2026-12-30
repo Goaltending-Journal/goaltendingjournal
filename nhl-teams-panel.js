@@ -3,14 +3,14 @@
    frame: its name, division and AHL and ECHL affiliates, then a row per goalie grouped NHL (with a numbered sweater, the EBUG last), AHL and ECHL (apart again since Goldy, 2026-12-29), and just the names of the prospects in Europe and College / Juniors
    (North America only; European juniors count as Europe); every name opens the goalie sidebar (goalie-drawer.js). Beside each name runs the
    workload tracker (workload-forensics.js): the shots that goalie has faced through the season, with a dot per game. Contracts are in the sidebar only (Goldy, 2026-12-29).
-   Under the club's name: a slim plate with its goaltending staff. Below the frame: its 5v5 Team Defense from Natural Stat Trick, with the
-   club's own scoring heat map (NHL play-by-play) underneath in the same frame.
+   Under the club's name: a slim plate with its goaltending staff. Two more framed panels follow: its 5v5 Team Defense from Natural Stat Trick,
+   and its own Scoring Heat Map from NHL play-by-play (split out by Goldy, 2026-12-29).
    Who is on which club, and in what order, is Goldy's depth sheet (NHL_TEAMS.nhl and .depth in nhl-teams-data.js, built by
    build_nhl_teams.py, owned by the NHL DataViz thread). Reuses the page's $, esc, DATA, byId and openGoalie. */
 (async () => {
   const T = window.NHL_TEAMS;
-  let wire = null, road = null, work = null, frames = [];   // the goal light frames round the dossier and Team Defense
-  const grid = $("#tmGrid"), stage = $("#tmStage"), adv = $("#tmAdv");
+  let wire = null, road = null, work = null, frames = [];   // the goal light frames round the depth chart, Team Defense and the Scoring Heat Map
+  const grid = $("#tmGrid"), stage = $("#tmStage"), adv = $("#tmAdv"), hbox = $("#tmHeat");
   if (!T || !grid || !stage) return;
   let TEAMS, NUMS = {}, MINOR = {}, MNUM = {};   // MINOR: AHL and ECHL team colors by "AHL:SD"; MNUM: the numbers goalies wear there
   const read = async (f) => (await fetch(f)).json();
@@ -86,11 +86,13 @@
     frames.forEach((f) => f.light(c));
     if (wire) wire.stop();
     if (work) work.stop();
-    if (c === "MOVES") { wire.open(); if (adv) adv.hidden = true; return; }
-    if (c === "OUT") { road.open(); if (adv) adv.hidden = true; return; }
-    if (c === "UFA") { ufaView(); if (adv) adv.hidden = true; return; }
-    clubView(c); if (work) work.start(); defence(c);
+    if (c === "MOVES") { wire.open(); below(); return; }
+    if (c === "OUT") { road.open(); below(); return; }
+    if (c === "UFA") { ufaView(); below(); return; }
+    clubView(c); if (work) work.start(); defence(c); if (GOALS && hbox) heatMap(c);
   }
+
+  const below = () => { for (const el of [adv, hbox]) if (el) el.hidden = true; };   // the league views have no Team Defense or heat map
 
   function clubView(c) {
     const left = (id, n) => { const m = MV && MV.goalies[id || mvName.get(`${c}|${n}`)]; return !!(m && m.now && m.now !== c); };   // the feed lists the goalie with another club today
@@ -224,7 +226,8 @@
     el.querySelector(".tm-ht")?.classList.toggle("one", !!hm.type);
   }
   function heatMap(c) {
-    const el = adv.querySelector("#tmHeat"); if (!el) return;
+    const el = hbox, k = TEAMS[c];
+    el.hidden = false; el.style.cssText = `--p:${k.primary};--s:${k.secondary};--a:${k.accent}`;
     hm.c = c; zPalette();
     const code = String.fromCharCode(65 + GOALS.clubs.indexOf(c)), league = GOALS.shots.filter((s) => hm.str === "all" || s[4] === +hm.str), shots = league.filter((s) => GOALS.faced[s.i] === code);
     hm.cells = gmCells({ g: true, view: hm.view, dots: true, shots, league, id: "tmHm" });
@@ -239,22 +242,22 @@
     if (!types.some((t) => t[0] === hm.type)) hm.type = null;
     const key = hm.view === "sv" || !types.length ? "" : `<div class="tm-ht"><div role="group" aria-label="Show one shot type">${types.map(([k, n, v]) => `<button type="button" data-ht="${k}" aria-pressed="false" style="--c:var(${k})"><i></i>${n}<b>${v}</b></button>`).join("")}</div></div>`;
     const at = (v) => (v / top * 100).toFixed(1), day = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-    el.innerHTML = `<div class="tm-hh"><h4>Scoring Heat Map</h4><div class="tm-hs">${seg(HV, hm.view, "view", "Show")}${seg(HS, hm.str, "str", "Strength")}</div></div>
-      <div class="tm-hg"><div>${key}<div class="rink">${gmMap(hm.cells)}</div></div>
+    el.innerHTML = `<div class="tm-dh"><h3>Scoring Heat Map</h3><div class="tm-hs">${seg(HV, hm.view, "view", "Show")}${seg(HS, hm.str, "str", "Strength")}</div></div>
+      <div class="tm-hm"><div class="tm-hg"><div>${key}<div class="rink">${gmMap(hm.cells)}</div></div>
         <div class="tm-hr"><dl class="tm-hk"><div><dt>Goals against</dt><dd>${goals.length}</dd></div><div><dt>Shots on goal</dt><dd>${shots.length.toLocaleString()}</dd></div>
           <div><dt>Save %</dt><dd>${fmtSv(svp)}</dd><small>League ${fmtSv(lsv)}</small></div><div><dt>Goals within 20 ft</dt><dd>${pct(near(goals))}</dd><small>League ${pct(near(lgG))}</small></div></dl>
           <h5>Where the goals come from <span><i></i>${c}<i class="lg"></i>League</span></h5>
           <ul class="tm-ha">${areas.map((z) => `<li><span>${esc(z.n)}</span><em><s style="left:${at(Math.min(z.a, z.b))}%;width:${at(Math.abs(z.a - z.b))}%"></s><u style="left:${at(z.b)}%"></u><i style="left:${at(z.a)}%"></i></em><b>${pct(z.a)}</b><small>${pct(z.b)}</small></li>`).join("")}</ul>
-          <p class="tm-hn">${hm.view === "sv" ? "On the map, blue saves more than the league from that spot and coral saves fewer. " : ""}NHL play-by-play, ${day(GOALS.from)} to ${day(GOALS.to)}.</p></div></div>`;
+          <p class="tm-hn">${hm.view === "sv" ? "On the map, blue saves more than the league from that spot and coral saves fewer. " : ""}NHL play-by-play, ${day(GOALS.from)} to ${day(GOALS.to)}.</p></div></div></div>`;
     onlyType(el);
   }
-  if (GOALS && adv) {
-    adv.addEventListener("click", (e) => { const b = e.target.closest("button[data-hm]"); if (!b) return; const k = b.dataset.hm, v = b.dataset.v;
-      hm[k] = v; heatMap(hm.c); adv.querySelector(`button[data-hm="${k}"][data-v="${v}"]`).focus(); });
-    adv.addEventListener("click", (e) => { const b = e.target.closest("button[data-ht]"); if (!b) return;
-      hm.type = hm.type === b.dataset.ht ? null : b.dataset.ht; onlyType(adv.querySelector("#tmHeat")); });
-    adv.addEventListener("mousemove", (e) => { if (e.target.closest("#tmHeat .rink")) gmHover(e, hm.cells); else if (e.target.closest("#tmHeat")) hideTip(); });
-    adv.addEventListener("mouseleave", hideTip);
+  if (GOALS && hbox) {
+    hbox.addEventListener("click", (e) => { const b = e.target.closest("button[data-hm]"); if (!b) return; const k = b.dataset.hm, v = b.dataset.v;
+      hm[k] = v; heatMap(hm.c); hbox.querySelector(`button[data-hm="${k}"][data-v="${v}"]`).focus(); });
+    hbox.addEventListener("click", (e) => { const b = e.target.closest("button[data-ht]"); if (!b) return;
+      hm.type = hm.type === b.dataset.ht ? null : b.dataset.ht; onlyType(hbox); });
+    hbox.addEventListener("mousemove", (e) => { if (e.target.closest(".rink")) gmHover(e, hm.cells); else hideTip(); });
+    hbox.addEventListener("mouseleave", hideTip);
     const redraw = () => hm.c && heatMap(hm.c);   // the map's colours follow light and dark mode
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
     new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -275,9 +278,7 @@
           <div class="tm-sc">${scatter(c)}</div>
           <p class="tm-kind" style="--c:${kc}"><b>${kn}</b><span>At 5v5, the ${esc(k.name)} allow ${kt}.</span></p>
         </section>
-        ${GOALS ? `<section class="tm-hm" id="tmHeat"></section>` : ""}
       </div>`;
-    heatMap(c);
     if (was.length && adv.animate && !matchMedia("(prefers-reduced-motion:reduce)").matches) adv.querySelectorAll("g.me").forEach((g, i) => { if (!was[i]) return;
       g.animate([{ transform: `translate(${was[i][0] - g.dataset.x}px,${was[i][1] - g.dataset.y}px)` }, { transform: "none" }], { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)" }); });
   }
@@ -288,7 +289,7 @@
     const p = e.target.closest("button[data-w]"); if (p) { const w = people[+p.dataset.w]; openGoalie(w.id, w); }
   });
   frames = [GRP_SKIN(stage.parentElement, { over: () => grid.querySelector(".tm-t.on") })];
-  if (adv) frames.push(GRP_SKIN(adv.parentElement));
+  for (const el of [adv, hbox]) if (el) frames.push(GRP_SKIN(el.parentElement));
   // Daily Moves (Goldy, 2026-12-28): every club's call-ups and assignments; goalie-wire.js
   const views = { teams: TEAMS, body: BODY, art, number, farm: (c, name) => { const t = farm(c, "AHL"); return t ? { ...MINOR[t], n: (MNUM[name] || {})[t] || "" } : null; },
     open: (id, name, club) => { const r = [...(T.depth[club] || []), ...((T.nhl || {})[club] || [])].find((x) => (id && x.id === id) || x.name === name) || { id, name }, w = person(r, club); openGoalie(w.id, w); } };

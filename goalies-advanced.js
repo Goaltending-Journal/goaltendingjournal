@@ -39,7 +39,7 @@ const gmDist = s => Math.hypot(89 - s[1], s[2]);
 const GM_ZONES = [
   ["behind","Behind the net"],["crease","Crease"],["lowslot","Low slot"],["highslot","High slot"],
   ["lowL","Low wing (left)"],["lowR","Low wing (right)"],["circL","Upper circle (left)"],["circR","Upper circle (right)"],
-  ["pointL","Left point"],["pointC","Centre point"],["pointR","Right point"],["long","Outside the zone"]
+  ["pointL","Left point"],["pointC","Center point"],["pointR","Right point"],["long","Outside the zone"]
 ].map(([id,name])=>({id,name}));
 // Areas: crease and slots down the middle, wings and circles either side, points up to the blue line.
 function gmZone(x, y){

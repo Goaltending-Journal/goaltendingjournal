@@ -220,12 +220,10 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-sc g.o:hover circle:not(.hit){stroke:var(--chalk);stroke-width:1.5;fill-opacity:1}
 .tm-sc g.o:hover text{fill:var(--chalk)}
 .tm-sc g.me text{font:700 14px var(--f-data);fill:var(--chalk)}
-/* the club's scoring heat map: a full-width row under Rank and Defensive support, in the same frame */
-.tm-adv-g .tm-hm{grid-column:1/-1;border-left:0!important;border-top:1px solid var(--line);display:block}
-.tm-hh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 28px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.tm-adv-g .tm-hh h4{margin:0;padding-bottom:13px}
+/* the club's scoring heat map: its own framed panel under Team Defense (Goldy, 2026-12-29) */
+.tm-hm{padding:0 24px 24px}
 .tm-hs{display:flex;gap:0 24px;flex-wrap:wrap}
-.tm-hs .seg button{padding:8px 0 13px;margin-bottom:-1px}
+.tm-hs .seg button{padding:4px 0 5px;color:color-mix(in srgb,#fff 68%,transparent)}.tm-hs .seg button:is(:hover,[aria-pressed="true"]){color:#fff}.tm-hs .seg+.seg::before{top:5px;background:#ffffff40}
 .tm-hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 44px;margin-top:26px}
 .tm-hg .rink svg{display:block;width:100%;height:auto;max-height:620px}
 /* legend naming the shot types on the team map (Goldy, 2026-12-25) */
@@ -347,7 +345,7 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-ufa li button{all:unset;cursor:pointer;font:600 11px var(--f-data);color:var(--fog)}.tm-ufa li button:hover{color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.tm-jy{transition:none}.tm-head::after,.tm-adv .me .pulse{display:none}}
 @media (max-width:1100px){.tm-grid{grid-template-columns:repeat(36,minmax(0,1fr))}.wf-b{--nm:194px;--cg:20px}.tm-adv-g{grid-template-columns:minmax(0,1fr)}.tm-adv-g section+section{border-left:0;border-top:1px solid var(--line)}}
-@media (max-width:620px){.tm-dh,.tm-adv-g section{padding-left:14px;padding-right:14px}.tm-sv strong{font-size:32px}.tm-grid{grid-template-columns:repeat(18,minmax(0,1fr));gap:6px}.tm-head,.tm-tl,.tm-ufa{padding-left:14px;padding-right:14px}.tm-crew{flex-direction:column}.tm-crew section{flex:none;padding:10px 14px}
+@media (max-width:620px){.tm-dh,.tm-hm,.tm-adv-g section{padding-left:14px;padding-right:14px}.tm-sv strong{font-size:32px}.tm-grid{grid-template-columns:repeat(18,minmax(0,1fr));gap:6px}.tm-head,.tm-tl,.tm-ufa{padding-left:14px;padding-right:14px}.tm-crew{flex-direction:column}.tm-crew section{flex:none;padding:10px 14px}
   .wf-ax,.tm-tl li{grid-template-columns:minmax(0,1fr);gap:8px 0}.tm-tl li .tm-nm{gap:8px}.tm-jy{width:44px;height:34px}.tm-pr{grid-template-columns:minmax(0,1fr)}.tm-nm b,.tm-nm button{font-size:13px}.tm-ufa{grid-template-columns:1fr}}
 
 
@@ -607,9 +605,9 @@ tbody tr:last-child td{border-bottom:0}
 .zone-grid.is3d .rink{max-width:none}
 .zone-grid.is3d .gm-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 /* Broadcast Steel goal colours (Goldy 2026-12-16), brighter on the dark ground, deeper on light ice */
-#gmSec,#tmAdv,#drawer{--gs-wrist:#34424a;--gs-snap:#0284c7;--gs-slap:#6d28d9;--gs-back:#c79a00;--gs-tip:#15803d;--gs-wrap:#d1249a;--gs-other:#8a949a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#gmSec,#tmAdv,#drawer){--gs-wrist:#fff;--gs-snap:#2fb4ff;--gs-slap:#9d6bff;--gs-back:#ffd91a;--gs-tip:#2fdc6e;--gs-wrap:#ff6fd0;--gs-other:#8d989e}}
-:root[data-theme="dark"] :is(#gmSec,#tmAdv,#drawer){--gs-wrist:#fff;--gs-snap:#2fb4ff;--gs-slap:#9d6bff;--gs-back:#ffd91a;--gs-tip:#2fdc6e;--gs-wrap:#ff6fd0;--gs-other:#8d989e}
+#gmSec,#tmHeat,#drawer{--gs-wrist:#34424a;--gs-snap:#0284c7;--gs-slap:#6d28d9;--gs-back:#c79a00;--gs-tip:#15803d;--gs-wrap:#d1249a;--gs-other:#8a949a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#gmSec,#tmHeat,#drawer){--gs-wrist:#fff;--gs-snap:#2fb4ff;--gs-slap:#9d6bff;--gs-back:#ffd91a;--gs-tip:#2fdc6e;--gs-wrap:#ff6fd0;--gs-other:#8d989e}}
+:root[data-theme="dark"] :is(#gmSec,#tmHeat,#drawer){--gs-wrist:#fff;--gs-snap:#2fb4ff;--gs-slap:#9d6bff;--gs-back:#ffd91a;--gs-tip:#2fdc6e;--gs-wrap:#ff6fd0;--gs-other:#8d989e}
 /* 3D heat map HUD: score bug, lock-on reticle, lower third (goal-map-3d.js) */
 .gm3d-host{position:relative}
 .gm3d-bug{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;font:700 12px var(--f-data);pointer-events:none;z-index:2}
@@ -787,6 +785,7 @@ tbody tr:last-child td{border-bottom:0}
     <div class="tm-grid" id="tmGrid" role="group" aria-label="Clubs"></div>
     <div class="dos tm-fr"><div class="tm-stage" id="tmStage" aria-live="polite"></div></div>
     <div class="dos tm-fr"><div class="tm-adv" id="tmAdv" hidden></div></div>
+    <div class="dos tm-fr"><div class="tm-adv" id="tmHeat" hidden></div></div>
   </section>
 
   <section id="gmSec">
