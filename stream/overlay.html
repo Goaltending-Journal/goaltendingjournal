@@ -1,0 +1,38 @@
+<!doctype html><html data-theme="dark"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>GRP stream overlay</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+@font-face{font-family:Geist;src:url(../fonts/geist-latin.woff2);font-weight:600}
+@font-face{font-family:Unb;src:url(../fonts/unbounded-700-latin.woff2);font-weight:700}
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+#s{position:relative;width:1920px;height:1080px;overflow:hidden;color:#e9f0ee;font-family:Manrope}
+#s>*{position:absolute}svg.f{inset:0}
+.logo{left:60px;top:40px;display:flex;align-items:center;gap:18px;font:700 38px Unb;letter-spacing:-.02em}.logo img{width:62px}
+.live{right:60px;top:52px;font:600 20px 'JetBrains Mono';letter-spacing:.14em;display:flex;gap:14px;align-items:center}
+.live i{width:14px;height:14px;border-radius:50%;background:#c9a45c;box-shadow:0 0 18px #c9a45c;animation:p 2s infinite}@keyframes p{50%{opacity:.35}}
+.t{left:0;right:0;top:46px;text-align:center;font:700 28px Unb,Geist;letter-spacing:-.01em}
+.foot{left:60px;right:60px;bottom:40px;display:flex;justify-content:space-between;font:500 18px 'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;color:#9fb0ad}
+.n{padding:15px 24px 16px;background:#0d1211ee}.n b{display:block;font:700 26px/1.2 Unb,Geist;letter-spacing:-.01em}.n span{display:block;margin-top:5px;font:500 16px 'JetBrains Mono';letter-spacing:.1em;text-transform:uppercase;color:#a4c7c1}
+.sm .n b{font-size:20px}.sm .n span{font-size:14px}
+</style></head><body><div id="s"></div><script>
+/* OBS Browser Source, 1920 x 1080. ?scene=two | three | trio | slides  &topic=  &a=Name|Role  &b=  &c=   Cameras go UNDER this layer; the windows are see-through. &demo=1 paints stand-ins. */
+const q=new URLSearchParams(location.search),k=q.get("scene")||"two",S={
+ two:[[60,150,872,790],[988,150,872,790]],
+ three:[[60,150,1134,790],[1250,150,610,367],[1250,573,610,367]],
+ trio:[[60,150,563,790],[679,150,562,790],[1297,150,563,790]],
+ slides:[[60,150,1343,790],[1459,150,401,367],[1459,573,401,367]]}[k];
+const who={a:"Justin Goldman|Moderator",b:"Guest name|Featured researcher",c:"Guest name|Goalie coach"};
+const names=k=="slides"?[null,"a","b"]:["a","b","c"];
+const G="#c9a45c",o=[];let hole="M0 0H1920V1080H0Z";
+S.forEach(([x,y,w,h])=>hole+=`M${x} ${y}V${y+h}H${x+w}V${y}Z`);
+let demo="";if(q.get("demo"))S.forEach(([x,y,w,h],i)=>{const cx=x+w/2,b=y+h,r=Math.min(w*.17,h*.17);
+ demo+=k=="slides"&&!i?`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#dfe8e6"/><text x="${cx}" y="${y+h/2+16}" text-anchor="middle" font-family="Geist" font-size="52" fill="#3b5d58">Slides or video</text>`
+ :`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#g${i%2})"/><g fill="#0f1a18" opacity=".72"><circle cx="${cx}" cy="${b-r*3.05}" r="${r}"/><path d="M${cx-r*2.3} ${b}c0-${r*1.9} ${r*1.1}-${r*2.1} ${r*2.3}-${r*2.1}s${r*2.3} ${r*.2} ${r*2.3} ${r*2.1}z"/></g>`});
+let st="";let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<90;i++)st+=`<circle cx="${rn()*1920}" cy="${rn()*1080}" r="${rn()*1.5+.4}" fill="#a4c7c1" opacity="${rn()*.5}"/>`;
+let fr="";S.forEach(([x,y,w,h])=>{const e=9;fr+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#a4c7c1" stroke-opacity=".55" stroke-width="2"/>`;
+ [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]].forEach(([a,b,u,v])=>fr+=`<g fill="${G}"><circle cx="${a}" cy="${b}" r="13" fill="#0d1211"/><circle cx="${a+u*24}" cy="${b}" r="8" fill="#0d1211"/><circle cx="${a}" cy="${b+v*24}" r="8" fill="#0d1211"/><circle cx="${a}" cy="${b}" r="8"/><circle cx="${a+u*24}" cy="${b}" r="4.5"/><circle cx="${a}" cy="${b+v*24}" r="4.5"/></g>`)});
+const esc=t=>t.replace(/[<>&]/g,"");
+s.innerHTML=`<svg class="f" width="1920" height="1080"><defs><linearGradient id="g0" x2="1" y2="1"><stop stop-color="#78a09a"/><stop offset="1" stop-color="#2c4945"/></linearGradient><linearGradient id="g1" x1="1" x2="0" y2="1"><stop stop-color="#5f8a84"/><stop offset="1" stop-color="#22393a"/></linearGradient><clipPath id="c"><path clip-rule="evenodd" d="${hole}"/></clipPath></defs>${demo}<path fill="#0d1211" fill-rule="evenodd" d="${hole}"/><g clip-path="url(#c)">${st}</g>${fr}</svg>
+<div class="logo"><img src="../brand/grp-icon.svg">GRP</div><div class="t">${esc(q.get("topic")||"Welcome to the GRP")}</div><div class="live"><i></i>LIVE</div>
+<div class="foot"><span>GRP Workshops</span><span>From the Lab to the Crease</span></div>`;
+S.forEach(([x,y,w,h],i)=>{const n=names[i];if(!n)return;const[a,b]=(q.get(n)||who[n]).split("|"),d=document.createElement("div");d.className=w<620?"sm":"";d.style.cssText=`left:${x+26}px;top:${y+h-26}px;transform:translateY(-100%)`;d.innerHTML=`<div class="n"><b>${esc(a)}</b><span>${esc(b)}</span></div>`;s.append(d)});
+</script></body></html>

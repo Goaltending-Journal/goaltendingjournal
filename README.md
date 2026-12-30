@@ -15,8 +15,9 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 | `glove-positioning.html` | Forwards old links to GRP Briefs. |
 | `join.html` | Free sign-up form. `join-submit.js` sends it to the private sign-up Google Sheet through an Apps Script web app. |
 | `unsubscribe.html` | Opened by the Unsubscribe link in GRP emails (`?u=` member code). Uses `join-submit.js`. |
-| `workshops.html` | GRP Workshops: the monthly virtual design sprint. `reviews.html` forwards here. |
-| `conference.html` | The Virtual Conference. |
+| `workshops.html` | GRP Workshops: the monthly virtual design sprint, laid out like a live stream. `reviews.html` forwards here. |
+| `stream/` | `sessions.js` holds the Workshop dates. `next.html` is the looping "Next Workshop Stream" screen and `overlay.html` the camera overlays; both load in OBS as Browser Sources (1920 x 1080). |
+| `conference.html` | Forwards to Workshops, where the Virtual Conference is marked as coming soon. |
 | `goalies.html` | NHL Goalie DataViz: leaders, heat map, visualizers, Impact GSAx, NHL Depth Charts and Brad's Goalie Panes (`panes/`). |
 | `about.html` | About: the GRP Primer, Mission & Purpose, ethics, the Patch Notes tab (`patch-notes.md`). |
 
