@@ -18,7 +18,7 @@
 - **NHL Depth Charts:** the page now opens on the Anaheim Ducks, and the extra title above the team tiles is gone. All the tiles now share one font.
 - **Skins:** the team frames now come in three designs, Bracket, Edge and Seam, each lit in all 32 club colors. Pick one at the top right and we'll remember it. A new skin arrives in January.
 - **Daily Moves:** the new name for Goalie Moves. The Depth Charts update every day, and the date of the latest update is now at the top. A dot on the Daily Moves tile means the latest update brought a new move.
-- **Photos:** the Toolkits and Workshops headers now match their homepage photos, and no photo repeats across unrelated pages.
+- **Photos:** the Toolkits and Workshops headers now match their homepage photos, and no photo repeats across unrelated pages. Toolkits now leads with the phone filming on its stand, and the November Journal has a new cover.
 - **Research 101:** a clearer opening photo, less text, and livelier diagrams that build as you reach them. Lesson 5 is now Bridging the Gap, on putting research into action on the ice, and how coaches can help researchers in return. Every source and the continued learning list sit together under Toolkit Resources on the left. Lesson 2 now starts with what a Graduate Thesis and a Journal Article are, and shows every goaltending study in the Evidence Oracle.
 
 ## v0.50.1 · 29 December 2026
