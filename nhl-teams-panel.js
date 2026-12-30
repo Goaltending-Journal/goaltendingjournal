@@ -12,6 +12,12 @@
   let wire = null, road = null, work = null, frames = [];   // the goal light frames round the depth chart, Team Defense and Shot Charts
   const grid = $("#tmGrid"), stage = $("#tmStage"), adv = $("#tmAdv"), hbox = $("#tmHeat");
   if (!T || !grid || !stage) return;
+  // A goalie on UFA Watch who signs with a club moves to that club's depth chart the day the wire has it (Goldy, 2026-12-30, Cal Petersen); the sheet catches up later
+  ((window.GOALIE_WIRE || {}).moves || []).filter((m) => m[2] === "sign").forEach(([, c, , name, id]) => {
+    const i = (T.ufa || []).findIndex((u) => u.name === name); if (i < 0 || !T.depth[c]) return;
+    const [u] = T.ufa.splice(i, 1);
+    if (!T.depth[c].some((r) => r.name === name)) T.depth[c].push({ id: id || null, name, level: u.league, now: `${u.team} (${u.league})`, src: u.src });
+  });
   let TEAMS, NUMS = {}, MINOR = {}, MNUM = {};   // MINOR: AHL and ECHL team colors by "AHL:SD"; MNUM: the numbers goalies wear there
   const read = async (f) => (await fetch(f)).json();
   try { [{ teams: TEAMS }, { numbers: NUMS }, { teams: MINOR }, MNUM] = await Promise.all([read("team-colours.json"), read("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} })), read("data/depth/minor-colours.json").catch(() => ({ teams: {} })), read("data/minors/numbers.json").catch(() => ({}))]); } catch { return; }

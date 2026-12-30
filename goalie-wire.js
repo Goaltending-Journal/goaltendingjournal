@@ -17,7 +17,7 @@ window.GRP_WIRE = (stage, { teams, body, art, number, farm, open: profile }) => 
   const G = [], BOARD = [];
   by.forEach((g) => {
     const first = g.ev.find((e) => e.kind === "up" || e.kind === "down"); if (!first) return;
-    let up = first.kind === "down", club = g.ev[0].kind === "trade" && METAL[g.ev[0].other] ? g.ev[0].other : g.ev[0].club;
+    let up = first.kind === "down" && g.ev[0].kind !== "sign", club = g.ev[0].kind === "trade" && METAL[g.ev[0].other] ? g.ev[0].other : g.ev[0].club;
     g.path = [{ d: -Infinity, up, club }];
     g.ev.forEach((e) => {
       const to = e.kind === "up" || e.kind === "claim" ? true : e.kind === "down" ? false : up, real = to !== up || e.club !== club;
@@ -30,8 +30,8 @@ window.GRP_WIRE = (stage, { teams, body, art, number, farm, open: profile }) => 
   });
   W.moves.forEach(([d, club, kind, name, id, other, game], i) => { if (at(d) >= 0) BOARD.push({ d: at(d), club, kind, name, id, other, game, key: i }); });
   const where = (g, d) => { let p = g.path[0]; for (const q of g.path) { if (q.d > d) break; p = q; } return p; };
-  const SAY = { up: (o) => (o ? `From ${o}` : "Called up"), down: (o) => (o ? `To ${o}` : "Sent down"), claim: (o) => (o ? `Off waivers from ${o}` : "Off waivers"), trade: (o) => (o ? `Trade with ${o}` : "Trade") };
-  const DID = { up: "called up", down: "sent down", claim: "claimed", trade: "traded" };
+  const SAY = { up: (o) => (o ? `From ${o}` : "Called up"), down: (o) => (o ? `To ${o}` : "Sent down"), claim: (o) => (o ? `Off waivers from ${o}` : "Off waivers"), trade: (o) => (o ? `Trade with ${o}` : "Trade"), sign: () => "Signed" };
+  const DID = { up: "called up", down: "sent down", claim: "claimed", trade: "traded", sign: "signed" };
 
   const used = [...new Set(G.flatMap((g) => g.path.map((p) => p.club)))].sort();
   let cur = END, raf = 0, per = 0, flaps = "";

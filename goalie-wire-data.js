@@ -1,4 +1,4 @@
-/* Goalie recalls, assignments, trades and waiver claims, NHL transaction wire via PuckAPI, by build_goalie_wire.py.
+/* Goalie signings, recalls, assignments, trades and waiver claims, NHL transaction wire via PuckAPI, by build_goalie_wire.py.
    [date, club, kind, goalie, NHL id or 0, the other team, 1 if only a game shows it], oldest first */
 window.GOALIE_WIRE = {"asOf":"2026-12-30","ahl":{"8484900":["8-7-1",".913"],"8477484":["3-6-1",".888"],"8485545":["10-2-0",".929"],"8483668":["8-5-2",".902"],"8477035":["2-8-3",".896"],"8482123":["2-4-1",".890"],"8481529":["2-5-2",".893"],"8484996":["6-6-2",".919"],"8484857":["6-3-2",".911"],"8477480":["7-9-1",".868"],"8483711":["9-7-1",".917"],"8486136":["7-10-1",".913"],"8477990":["5-9-3",".887"],"8482783":["3-11-0",".881"],"8485142":["10-7-1",".906"],"8483659":["1-1-0",".902"],"8481544":["7-7-1",".902"],"8478470":["1-2-0",".926"],"8481707":["7-3-1",".895"],"8482515":["6-5-5",".895"],"8483532":["1-2-0",".875"],"8476316":["5-7-2",".897"],"8479496":["10-6-1",".904"],"8484268":["10-6-4",".896"],"8475717":["1-2-1",".902"],"Jonas Johansson":["3-4-1",".890"],"8482949":["5-2-0",".902"],"8483575":["15-3-1",".927"],"8476914":["0-1-0",".919"],"James Reimer":["1-0-0","1.000"],"8479406":["1-0-0",".906"],"8483523":["10-2-0",".942"],"8482465":["7-3-0",".932"]},"moves":[["2026-09-25","DET","down","Trey Augustine",8484141,"Grand Rapids"],
 ["2026-09-25","DET","down","Michal Postava",8485545,"Grand Rapids"],
@@ -111,4 +111,6 @@ window.GOALIE_WIRE = {"asOf":"2026-12-30","ahl":{"8484900":["8-7-1",".913"],"847
 ["2026-12-27","PHI","down","Aleksei Kolosov",8482783,"Lehigh Valley"],
 ["2026-12-28","NYI","down","Josh Kotai",8486136,"Hamilton"],
 ["2026-12-28","BOS","down","Simon Zajicek",8485538,"Providence"],
-["2026-12-29","WPG","down","Domenic DiVincentiis",8483711,"Manitoba"]]};
+["2026-12-28","DAL","sign","Cal Petersen",8477361,""],
+["2026-12-29","WPG","down","Domenic DiVincentiis",8483711,"Manitoba"],
+["2026-12-29","DAL","down","Cal Petersen",8477361,"Texas"]]};

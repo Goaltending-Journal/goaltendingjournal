@@ -11,6 +11,11 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.52.1 · 30 December 2026
+Cal Petersen joins Dallas.
+- **NHL Depth Charts:** Cal Petersen moves from UFA Watch to the Dallas Stars.
+- **Daily Moves:** goalie signings now show up with the recalls, trades and waiver claims.
+
 ## v0.52.0 · 30 December 2026
 A livelier Workshops page.
 - **Workshops:** the featured researcher now has the big camera frame, with Goldy's smaller one under it.
