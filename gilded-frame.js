@@ -1,4 +1,4 @@
-/* The gilded frame (Goldy, 2026-12-25; first on the Oracles): gold leaf with a finer line inside, fading toward the
+/* The gilded frame (Goldy, 2026-12-25; first on the Oracles): gold leaf with a finer line outside it, fading toward the
    bottom. The outer line opens at each cut corner for the three dots of the GRP ring logo (Goldy, 2026-12-29). Drawn to the frame's own size, so nothing stretches. A raised piece of the
    top rail sits over whatever is open and slides with it. Styles: gilded-frame.css.
    GRP_GILD(el, { over: () => the open tab or tile, within: its scrolling row }) returns { rail } */
@@ -24,8 +24,8 @@ window.GRP_GILD = (() => {
       const stop = ([at, tone]) => `<stop offset="${at}" stop-color="var(--leaf-${tone})"/>`;
       let h = `<defs><linearGradient id="${id}-leaf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="${Math.min(H, 1000) * 0.35}">${LEAF.map(stop).join("")}</linearGradient>`
         + `<linearGradient id="${id}-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity=".42"/></linearGradient>`
-        + `<mask id="${id}-down" maskUnits="userSpaceOnUse" x="-4" y="-4" width="${W + 8}" height="${H + 8}"><rect x="-4" y="-4" width="${W + 8}" height="${H + 8}" fill="url(#${id}-fade)"/></mask></defs>`
-        + `<g fill="none" stroke="url(#${id}-leaf)" mask="url(#${id}-down)"><path d="M${CUT + 2} .5H${W - CUT - 2}M${W - 0.5} ${CUT + 2}V${H - CUT - 2}M${W - CUT - 2} ${H - 0.5}H${CUT + 2}M.5 ${H - CUT - 2}V${CUT + 2}" stroke-width="2" stroke-linecap="round"/><path d="${box(9, CUT + 3.7)}" stroke-width=".9" opacity=".7"/></g><g fill="var(--leaf-mid)">`;
+        + `<mask id="${id}-down" maskUnits="userSpaceOnUse" x="-12" y="-12" width="${W + 24}" height="${H + 24}"><rect x="-12" y="-12" width="${W + 24}" height="${H + 24}" fill="url(#${id}-fade)"/></mask></defs>`
+        + `<g fill="none" stroke="url(#${id}-leaf)" mask="url(#${id}-down)"><path d="M${CUT + 2} .5H${W - CUT - 2}M${W - 0.5} ${CUT + 2}V${H - CUT - 2}M${W - CUT - 2} ${H - 0.5}H${CUT + 2}M.5 ${H - CUT - 2}V${CUT + 2}" stroke-width="2" stroke-linecap="round"/><path d="${box(-9, CUT - 3.7)}" stroke-width=".9" opacity=".7"/></g><g fill="var(--leaf-mid)">`;
       for (const [x, y, u] of [[at, at, -1], [W - at, at, 1], [at, H - at, 1], [W - at, H - at, -1]]) h += dot(x, y, 24) + dot(x - d, y - d * u, 9) + dot(x + d, y + d * u, 9);
       h += "</g>";
       svg.innerHTML = h; rail();
