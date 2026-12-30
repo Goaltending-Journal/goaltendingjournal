@@ -12,12 +12,13 @@
 -->
 
 ## v0.51.0 · 29 December 2026
-- **GRP Briefs:** the Briefs page is now home to our breakdowns of research papers and studies, from foundational studies to emerging research. They also have their own spot on the homepage.
+- **GRP Briefs:** the Briefs page is now home to our breakdowns of research papers and studies, from foundational studies to emerging research. They also have their own spot on the homepage. The page has a new header photo.
 - **Monthly Journal:** the Monthly Briefs are now the Monthly Journal, a Toolkit. It is the first step toward a preprint journal for new goaltending research.
-- **Oracles:** the gold frame has cleaner lines, and the three dots from our GRP ring logo now sit on each corner. The How To Use tab is gone: each Oracle now explains itself at the bottom right, and Research Fields lead the left side. Each tab has its own icon again.
+- **Oracles:** the gold frame has cleaner lines, and the three dots from our GRP ring logo now sit on each corner. The How To Use tab is gone: each Oracle now explains itself at the bottom right, and Research Fields lead the left side. Each tab has its own icon again. The page also has a new header photo.
 - **NHL Depth Charts:** the page now opens on the Anaheim Ducks, and the extra title above the team tiles is gone. All the tiles now share one font.
 - **Skins:** the team frames now come in three designs, Bracket, Edge and Seam, each lit in all 32 club colors. Pick one at the top right and we'll remember it. A new skin arrives in January.
 - **Daily Moves:** the new name for Goalie Moves. The Depth Charts update every day, and the date of the latest update is now at the top. A dot on the Daily Moves tile means the latest update brought a new move.
+- **Photos:** the Toolkits and Workshops headers now match their homepage photos, and no photo repeats across unrelated pages.
 - **Research 101:** a clearer opening photo, less text, and livelier diagrams that build as you reach them. Lesson 5 is now Bridging the Gap, on putting research into action on the ice, and how coaches can help researchers in return. Every source and the continued learning list sit together under Toolkit Resources on the left. Lesson 2 now starts with what a Graduate Thesis and a Journal Article are, and shows every goaltending study in the Evidence Oracle.
 
 ## v0.50.1 · 29 December 2026
