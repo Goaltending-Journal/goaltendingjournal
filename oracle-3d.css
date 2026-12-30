@@ -134,7 +134,7 @@
 .o3m .o3-fb{left:0}
 .o3m #o3-stage .bug{left:22px}
 .o3m #o3-stage .card{left:24px}
-/* Master Oracle on a desktop: the rail (how to use, fields, years, search) sets the height, and the globe fills it up to one screen and stays in view */
+/* Master Oracle on a desktop: the rail (fields, years, search) sets the height, and the globe fills it up to one screen and stays in view */
 @media (min-width:881px){
   .o3m[data-tab="master"] .o3-rail{display:flex;flex-direction:column}
   .o3m .o3-side{position:static;flex:1;height:auto;min-height:0;padding-top:12px;gap:8px}

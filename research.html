@@ -184,23 +184,38 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
 .or-list button:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .or-list button[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 2px 0 0 var(--accent); }
 .or-list button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-/* How to use each Oracle, at the top of the rail; the open tab picks the text (Goldy's own words, 2026-12-29: no How To Use tab) */
-.o3-tip { padding: 18px 24px 14px; border-bottom: 1px solid var(--rule); }
-.o3-tip summary { display: none; }
-.o3-tip div { display: none; }
-.o3-tip p { margin: 0; font: 13px/1.45 var(--sans); color: var(--fg); text-wrap: pretty; }
+/* How to use each Oracle: a small glass card in the bottom right of its stage (Goldy's own words and placement, 2026-12-29). It rides the bottom of
+   the screen while the stage is taller than the window, folds to its label, and starts folded at 1240px and under and over the database table */
+.tip-at { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; padding: 0 24px 24px; pointer-events: none; }
+.nw .tip-at { padding: 0 0 12px; }
+.o3-tip { position: sticky; bottom: 24px; box-sizing: border-box; max-width: 284px; pointer-events: auto; border: 1px solid color-mix(in srgb, var(--fr, #d9b45b) 48%, transparent); background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(10px); }
+.o3-tip summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; cursor: pointer; list-style: none; font: 500 11px/1 var(--f-data); letter-spacing: .12em; text-transform: uppercase; color: var(--fr, #d9b45b); }
+.o3-tip summary::-webkit-details-marker { display: none; }
+.o3-tip summary::after { content: "+"; font-size: 16px; line-height: 11px; color: var(--muted); }
+.o3-tip[open] summary::after { content: "\00d7"; }
+.o3-tip summary:hover::after { color: var(--fg); }
+.o3-tip summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.o3-tip p { margin: 0; padding: 0 14px 13px; font: 13px/1.45 var(--sans); color: var(--fg); text-wrap: pretty; }
 .o3-tip span { color: var(--muted); }
-#master[data-tab="master"] .o3-tip [data-for="master"], #master[data-tab="studies"] .o3-tip [data-for="studies"], #master[data-tab="net"] .o3-tip [data-for="net"],
-#master[data-tab="coaching"] .o3-tip [data-for="coaching"], #master[data-tab="database"] .o3-tip [data-for="database"] { display: block; animation: tip-in .35s ease-out; }
-@keyframes tip-in { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .o3-tip div { animation: none !important; } }
-@media (max-width: 700px) {
-  .o3-tip { padding: 0 14px; }
-  .o3-tip summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; cursor: pointer; list-style: none; font: 500 11px var(--f-data); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .o3-tip summary::-webkit-details-marker { display: none; }
-  .o3-tip summary::after { content: "+"; font-size: 17px; color: var(--gold); }
-  .o3-tip[open] summary::after { content: "\2212"; }
-  .o3-tip[open] { padding-bottom: 14px; }
+.o3-tip i { font-style: normal; }
+@media (max-width: 880px) { .o3-tip i { display: none; } }
+.o3m .o3-main { position: relative; }
+#master:not([data-tab="database"]) .db-tip { display: none; }
+.o3m #o3-stage { overflow: clip; }   /* clip, not hidden, so the card can ride the screen */
+@media (min-width: 881px) { .o3m[data-tab="master"] .o3-rail { min-height: calc(var(--sh) + 55px); } }
+@media (min-width: 1241px) { .o3m #o3-stage .card { right: 336px; } }
+@media (max-width: 1240px) { #o3-hud:has(.card.on) + .tip-at { visibility: hidden; } }
+@media (max-width: 700px) { .tip-at { padding: 0 14px 14px; } .nw .tip-at { padding: 0 0 4px; } .o3-tip { bottom: 14px; } }
+/* Research Fields lead the rail (Goldy, 2026-12-29: "the main eye-catcher") */
+.o3m .o3-side h4:first-child, .o3m .o3-orail .rail-h { margin: 0 0 6px; font: 600 21px/1.2 var(--display); letter-spacing: -.01em; text-transform: none; color: var(--fg); }
+@media (min-width: 881px) {
+  .o3m .o3-side #o3-tlist li button { padding: 5px 0; gap: 12px; font: 500 15px var(--f-body); }
+  .o3m .o3-side #o3-tlist li button i { width: 12px; height: 12px; box-shadow: 0 0 12px var(--c); }
+  .o3m .o3-side #o3-tlist { margin-bottom: 8px; }
+  .o3m .o3-side { padding-top: 20px; }
+  .o3m .o3-orail { padding-top: 20px; }
+  .o3m .o3-orail .opt, .o3m .o3-orail .lo-key button { padding-block: 7px; column-gap: 6px; font: 500 14.5px var(--f-body); letter-spacing: -.005em; }
+  .o3m .o3-orail #topics .orb::before, .o3m .o3-orail .lo-key .orb::before { width: 11px; height: 11px; }
 }
 .rail-sec { padding: 0 10px; }
 .rail-sec #topics .opt { margin-inline: -8px; }
@@ -444,15 +459,6 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
           <button type="button" role="tab" id="db-tab" aria-selected="false" aria-controls="db-panel" data-v="database"><svg viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke-width="2" stroke-linecap="round"><ellipse cx="15" cy="8" rx="10" ry="3.6" style="stroke:var(--t-dev)"/><path d="M5 8v6.5c0 2 4.5 3.6 10 3.6s10-1.6 10-3.6V8" style="stroke:var(--t-vis)"/><path d="M5 14.5V21c0 2 4.5 3.6 10 3.6" style="stroke:var(--t-psy)"/><path d="M25 14.5v3" style="stroke:var(--t-psy)"/></g><circle cx="24" cy="24" r="4.6" fill="none" style="stroke:var(--fg)" stroke-width="2"/><path d="M27.4 27.4l3.6 3.6" style="stroke:var(--fg)" stroke-width="2.2" stroke-linecap="round"/></svg><b>Study Database</b></button>
     </div>
     <aside class="o3-rail" aria-label="Search and research fields">
-      <details class="o3-tip" id="o3-tip" open>
-        <summary>How to use</summary>
-        <div data-for="master"><p>Every study is a light and similar studies are clustered together. Newer studies sit higher above the surface. <span>Drag the globe to turn it, then click and scroll to zoom. Click a study to see related matches.</span></p></div>
-        <div data-for="studies"><p>Every verified study laid out like sunflower seeds, with the oldest at the center. <span>Point at one to read its matching study. The arrow keys step through it year by year.</span></p></div>
-        <div data-for="net"><p>The goalie researchers, each one in their main field's color and linked to the people they work with. <span>Drag to spin, click a name, or use the A–Z list to open their full profile.</span></p></div>
-        <div data-for="coaching"><p>A collection of general sports research on skill acquisition, motor learning, and practice design. <span>Drag to spin, point at a work to read it, and use the themes below.</span></p></div>
-        <div data-for="database"><p>Every Evidence study and Coaching work in one searchable, sortable table. <span>Search every study and work by title, author, researcher, journal, keyword or DOI. Tick a field below to narrow the results.</span></p></div>
-      </details>
-      <script>if (matchMedia("(max-width: 700px)").matches) document.getElementById("o3-tip").open = false;</script>
       <div class="o3-side pe">
           <h4>Research Fields</h4>
           <ul class="topics" id="o3-tlist"></ul>
@@ -494,6 +500,7 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
         <div class="card pe" id="o3-card" aria-live="polite"></div>
         <div class="zoom pe"><button id="o3-zin" aria-label="Zoom in">+</button><div class="bar"><i id="o3-zi"></i></div><button id="o3-zout" aria-label="Zoom out">−</button></div>
       </div>
+      <div class="tip-at"><details class="o3-tip" open><summary>How to</summary><p>Every study is a light and similar studies are clustered together. Newer studies sit higher above the surface. <span>Drag the globe to turn it, then click and scroll to zoom. Click a study to see related matches.</span></p></details></div>
       </div>
       <div class="lr-card" id="mo-card" hidden></div>
       </div>
@@ -501,6 +508,7 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
         <div class="nw ss" id="ss">
           <canvas id="ss-cv" tabindex="0" role="img" aria-label="Every study in the Oracle as a seed in a sunflower, oldest at the centre and newest at the edge, coloured by field. Use the left and right arrow keys to step through the studies by year."></canvas>
           <div class="nw-tip" id="ss-tip" hidden></div>
+          <div class="tip-at"><details class="o3-tip" open><summary>How to</summary><p>Every verified study laid out like sunflower seeds, with the oldest at the center. <span>Point at one to read its matching study. The arrow keys step through it year by year.</span></p></details></div>
         </div>
         <div class="lr-card" id="ss-card" aria-live="polite"></div>
       </div>
@@ -509,6 +517,7 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
           <span class="gs-badge" title="Research from sport in general, not goalie-specific">General Sports</span>
           <canvas id="lo-cv" tabindex="0" role="img" aria-label="Evidence-based works on ecological dynamics, skill acquisition and practice design as a turning globe: each theme has its own region, and works that span themes sit between them. Use the arrow keys to step through the works by year."></canvas>
           <div class="nw-tip" id="lo-tip" hidden></div>
+          <div class="tip-at"><details class="o3-tip" open><summary>How to</summary><p>A collection of general sports research on skill acquisition, motor learning, and practice design. <span>Drag to spin, point at a work to read it, and use the themes<i> on the left</i>.</span></p></details></div>
         </div>
         <div class="lr-card" id="lo-card" aria-live="polite"></div>
       </div>
@@ -516,6 +525,7 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
         <div class="nw" id="nw">
           <canvas id="nw-cv" role="img" aria-label="Sphere of goalie researchers, coloured by main field and linked when they published a goalie study together"></canvas>
           <div class="nw-tip" id="nw-tip" hidden></div>
+          <div class="tip-at"><details class="o3-tip" open><summary>How to</summary><p>The goalie researchers, each one in their main field's color and linked to the people they work with. <span>Drag to spin, click a name, or use the A–Z list to open their full profile.</span></p></details></div>
         </div>
         <div class="nw-side rz" id="nw-side" aria-live="polite"></div>
       </div>
@@ -576,6 +586,8 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
       <div class="tablewrap"><table class="papers"><thead><tr><th scope="col">Work</th><th scope="col">Themes</th></tr></thead><tbody id="lo-results"></tbody></table></div>
       <div class="load" id="lo-load"></div>
     </div>
+    <div class="tip-at db-tip"><details class="o3-tip"><summary>How to</summary><p>Every Evidence study and Coaching work in one searchable, sortable table. <span>Search every study and work by title, author, researcher, journal, keyword or DOI. Tick a field<i> on the left</i> to narrow the results.</span></p></details></div>
+    <script>if (matchMedia("(max-width: 1240px)").matches) document.querySelectorAll(".o3-tip").forEach((d) => (d.open = false));</script>
     </div>
   </section>
   </div>
