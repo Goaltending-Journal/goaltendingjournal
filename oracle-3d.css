@@ -111,7 +111,7 @@
 
 /* ---- one frame: tabs, rail, stage ---- */
 .o3m{--sh:clamp(560px,74svh,780px);display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-areas:"rail tabs" "rail main";grid-template-rows:auto 1fr;margin:0 0 72px;}
-.o3m .or-tabs{grid-area:tabs;display:flex;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.o3m .or-tabs{grid-area:tabs;display:flex;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;clip-path:polygon(0 0,calc(100% - var(--cut) - 4px) 0,calc(100% - var(--cut) - 4px) 9px,calc(100% - 9px) calc(var(--cut) + 4px),calc(100% - 9px) 100%,0 100%)}
 .o3m .or-tabs::-webkit-scrollbar{display:none}
 /* even cells with thin slanted dividers; the open tab is lit from the gold rail above it (Goldy, 2026-12-25: a cleaner bar to suit the frame) */
 .o3m .or-tabs button{all:unset;box-sizing:border-box;position:relative;flex:1 0 auto;display:flex;align-items:center;justify-content:center;height:54px;padding:0 16px;cursor:pointer;color:var(--muted);font:500 14px/1 var(--display,inherit);letter-spacing:.01em;transition:color .2s}
@@ -164,5 +164,5 @@
 .o3m::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--bg);clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
 .o3m .o3-main{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
 @media (max-width:880px){.o3m .o3-main{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}}
-@media (prefers-reduced-motion:reduce){@media (max-width:880px){.o3m .or-tabs{clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%,0 var(--cut));}.o3m .or-tabs button:first-child{padding-left:28px}.o3m .or-tabs button:last-child{padding-right:28px}}
+@media (max-width:880px){.o3m .or-tabs{clip-path:polygon(calc(var(--cut) + 4px) 9px,calc(100% - var(--cut) - 4px) 9px,calc(100% - 9px) calc(var(--cut) + 4px),calc(100% - 9px) 100%,9px 100%,9px calc(var(--cut) + 4px))}.o3m .or-tabs button:first-child{padding-left:28px}.o3m .or-tabs button:last-child{padding-right:28px}}
 @media (min-width:881px) and (max-width:1180px){.o3m .or-tabs button{padding:0 6px;font-size:12.5px}.o3m .or-tabs button:last-child{padding-right:14px}}
