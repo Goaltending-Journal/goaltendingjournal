@@ -2,7 +2,7 @@
    Reads the NHL's live feed through our own relay (live-relay/worker.js on Cloudflare), with live-read.js for the shots and expected goals.
    If the feed is down the relay's backup (PuckAPI) still gives saves and goals against. The frame is grp-frame.js; SKIN names the one it wears. */
 (async function () {
-  const RELAY = window.LIVE_RELAY || "", SKIN = "levels", sec = document.getElementById("lvSec"); if (!sec || !RELAY) return;
+  const RELAY = window.LIVE_RELAY || "https://live-goalie-zone.goalieresearch.workers.dev", SKIN = "levels", sec = document.getElementById("lvSec"); if (!sec || !RELAY) return;
   const q = (s) => sec.querySelector(s), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), M = GRP_SKIN.metal, SCALE = (window.IMPACT || {}).scale || 1;
   const read = async (p) => { const r = await fetch(RELAY + p, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
   const [model] = await Promise.all([fetch("data/impact/impact-model.json").then((r) => r.json()).then((m) => m.xg), window.GRP_ART || new Promise((r) => addEventListener("grp-art", r, { once: true }))]);
