@@ -20,7 +20,7 @@ const q=new URLSearchParams(location.search),k=q.get("scene")||"two",S={
  three:[[60,150,1134,790],[1250,150,610,367],[1250,573,610,367]],
  trio:[[60,150,563,790],[679,150,562,790],[1297,150,563,790]],
  slides:[[60,150,1343,790],[1459,150,401,367],[1459,573,401,367]]}[k];
-const who={a:"Justin Goldman|Moderator",b:"Guest name|Featured researcher",c:"Guest name|Goalie coach"};
+const who={a:"Goldy|Moderator",b:"Guest name|Featured researcher",c:"Guest name|Goalie coach"};
 const names=k=="slides"?[null,"a","b"]:["a","b","c"];
 const G="#c9a45c",o=[];let hole="M0 0H1920V1080H0Z";
 S.forEach(([x,y,w,h])=>hole+=`M${x} ${y}V${y+h}H${x+w}V${y}Z`);

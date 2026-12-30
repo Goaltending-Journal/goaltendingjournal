@@ -37,13 +37,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; l
 .stage { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 23vw, 300px); gap: 34px; margin-top: 34px; }
 .scr { aspect-ratio: 16 / 9; background: #0d1211; }
 .scr iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; color-scheme: normal; }
-.cams { display: grid; grid-template-rows: 1fr 1fr; gap: 34px; }
+.cams { display: grid; grid-template-rows: minmax(0, 2.3fr) minmax(0, 1fr); gap: 34px; } /* the guest is the star, the host is the small one */
 .cam { min-height: 0; background: linear-gradient(135deg, #3b5d58, #14201f); }
 .cam .ph { position: absolute; inset: 0; background: var(--ph) var(--at, 50% 30%) / cover; filter: grayscale(1); }
 .cam .p { position: absolute; bottom: 0; left: 0; width: 100%; height: 78%; fill: #0d1211a0; }
 .lt { position: absolute; z-index: 2; left: 16px; bottom: 16px; max-width: calc(100% - 32px); padding: 9px 14px 10px; background: #0d1211ee; color: #e9f0ee; }
 .lt b { display: block; font: 700 14px/1.25 "GRP Wordmark", var(--display); letter-spacing: -.01em; } .lt b a { color: inherit; }
 .lt span { display: block; margin-top: 3px; font: 500 10.5px/1.4 var(--f-data); letter-spacing: .1em; text-transform: uppercase; color: #a4c7c1; }
+#host .lt { left: 12px; bottom: 12px; padding: 6px 10px 7px; } #host .lt b { font-size: 12px; } #host .lt span { margin-top: 1px; font-size: 9.5px; }
 /* the frame: a hairline with the three dots of the GRP ring logo on each corner */
 .fr { position: relative; outline: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); }
 .fr > s { position: absolute; z-index: 3; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px var(--bg); pointer-events: none; }
@@ -65,12 +66,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; l
 
 @media (max-width: 880px) {
   .stage { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 26px; }
-  .cams { grid-template-rows: none; grid-template-columns: 1fr 1fr; gap: 26px; } .cam { aspect-ratio: 4 / 3; }
+  .cams { grid-template-rows: none; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 26px; } #guest { aspect-ratio: 16 / 10; }
   .under { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .scr { aspect-ratio: 4 / 5; }
-  .cams { grid-template-columns: minmax(0, 1fr); } .cam { aspect-ratio: 16 / 10; }
+  .cams { grid-template-columns: minmax(0, 1fr); } #host { width: 56%; aspect-ratio: 16 / 10; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -98,8 +99,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; l
     <div class="stage">
       <div class="fr scr"><iframe id="screen" src="stream/next.html" title="Next Workshop Stream" tabindex="-1"></iframe><s></s><s></s><s></s><s></s></div>
       <div class="cams">
-        <div class="fr cam"><div class="ph" style="--ph:url(photos/about/goldy-boards.jpg);--at:50% 11%"></div><s></s><s></s><s></s><s></s><div class="lt"><b>Justin Goldman</b><span>Moderator</span></div></div>
         <div class="fr cam" id="guest"><svg class="p" viewBox="0 0 100 78" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="50" cy="28" r="17"/><path d="M10 78c0-24 18-29 40-29s40 5 40 29z"/></svg><s></s><s></s><s></s><s></s><div class="lt"><b>To be announced</b><span>Featured researcher</span></div></div>
+        <div class="fr cam" id="host"><div class="ph" style="--ph:url(photos/about/goldy-boards.jpg);--at:50% 11%"></div><s></s><s></s><s></s><s></s><div class="lt"><b>Goldy</b><span>Moderator</span></div></div>
       </div>
     </div>
     <div class="under">
@@ -122,7 +123,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; l
 
 <script src="stream/sessions.js"></script>
 <script>
-/* The next session's researcher, link and photo fill the second camera. The schedule shows the next three months from stream/sessions.js; months without a session say To be announced. */
+/* The next session's researcher, link and photo fill the big camera. The schedule shows the next three months from stream/sessions.js; months without a session say To be announced. */
 (function () {
   const next = window.GRP_NEXT, guest = document.getElementById("guest");
   const today = new Date(), all = window.GRP_SESSIONS, up = all.filter((s) => new Date(s.date + "T23:59:59") >= today).sort((a, b) => a.date.localeCompare(b.date));
