@@ -16,6 +16,7 @@ A livelier Workshops page.
 - **Workshops:** the featured researcher now has the big camera frame, with Goldy's smaller one under it.
 - **Workshops:** the "Next Workshop Stream" screen now shows coaches and goalies on the ice at the Global Goaltending Retreat, through an old 90s TV.
 - **Oracles:** the How To card now sits at the bottom of the left menu on every Oracle, so nothing covers the globes. The Master Oracle's search moved to the top right.
+- **NHL Depth Charts:** see three frame skins that are on the way, Deck, Signal and Scope, in grayscale.
 
 ## v0.51.0 · 29 December 2026
 - **GRP Briefs:** the Briefs page is now home to our breakdowns of research papers and studies, from foundational studies to emerging research. They also have their own spot on the homepage. The page has a new header photo.
