@@ -7,7 +7,7 @@ Needs the key in PUCKAPI_KEY (a repository secret). Without it nothing changes. 
 Writes goalie-wire-data.js  window.GOALIE_WIRE for the Daily Moves view on NHL Depth Charts (goalie-wire.js):
     moves: [date, club, kind, goalie, NHL id or 0, the other team, 1 if the wire missed it and a game shows it], oldest first
     ahl:   NHL id (or name) -> [record, save %] in the AHL this season, PuckAPI, Mondays and Thursdays
-    kind:  up (recalled), down (assigned, loaned), claim (off waivers), trade; club is the NHL club he belongs to after the move
+    kind:  up (recalled), down (assigned, loaned), claim (off waivers), trade, sign (an NHL contract, not an extension or an AHL deal); club is the NHL club he belongs to after the move
 data/moves/wire-names.csv corrects a name the wire got wrong and the matching below can't catch; wire-fixes.csv adds moves it never posted.
 
     python build_goalie_wire.py            the daily job
@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "goalie-wire-data.js"
 START = "2026-09-25"   # the last days of training camp say who began the season where
-VERBS = {"Recalled": "up", "Assigned": "down", "Loaned": "down", "Reassigned": "down", "Re-assigned": "down", "Returned": "down", "Claimed": "claim", "Acquired": "trade", "Traded": "trade"}
+VERBS = {"Recalled": "up", "Assigned": "down", "Loaned": "down", "Reassigned": "down", "Re-assigned": "down", "Returned": "down", "Claimed": "claim", "Acquired": "trade", "Traded": "trade", "Signed": "sign", "Agreed": "sign"}
 NAME = r"[A-Z][\w.'’-]*(?: (?!(?:and|from|to|on|for|off)\b)[A-Z][\w.'’-]*){1,2}"
 POS = r"(?:[FDGC]|LW|RW)s?"
 norm = lambda s: re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s.replace("ø", "o").replace("Ø", "O")).encode("ascii", "ignore").decode().lower())
@@ -49,7 +49,10 @@ def read(row):
         kind = VERBS.get(s.split(" ", 1)[0])
         names = goalies_in(s)
         seen += names
-        if not kind:
+        if not kind or (kind == "sign" and re.search(r"extension|minor.league|\(AHL\)|\(ECHL\)|AHL contract|tryout", s)):
+            continue
+        if kind == "sign":
+            out += [("sign", club, n, "") for n in names]
             continue
         if kind == "trade":
             got, *gave = re.split(r" in exchange for:? | for:? ", s, maxsplit=1)
@@ -141,6 +144,7 @@ def main():
     keep = [m for m in old if m[0] < since and m not in fixes]
     if len(new) < len([m for m in old if m[0] >= since]) - 3:
         raise SystemExit("The wire lost several moves it had before; nothing written.")
+    fixes = [m for m in fixes if m[:4] not in [x[:4] for x in new]]   # the wire caught up
     write([*keep, *new, *fixes], str(today), ahl_lines(names, was.get("ahl")))
 
 
@@ -175,7 +179,7 @@ def played(moves):
         up, club = None, ""
         for day, _, kind, what in sorted([(m[0], 0, m[2], m) for m in ms] + games, key=lambda x: x[:2]):
             if isinstance(what, list):
-                club, up = what[1], {"up": True, "claim": True, "down": False}.get(kind, up)
+                club, up = what[1], {"up": True, "claim": True, "down": False, "sign": False}.get(kind, up)
             elif up is not None and up != (kind == "up"):   # a game on the day of a move counts after it
                 out.append([day, club, kind, ms[-1][3], i, what, 1])
                 up = kind == "up"
@@ -183,7 +187,7 @@ def played(moves):
 
 
 def write(moves, as_of, ahl):
-    OUT.write_text("/* Goalie recalls, assignments, trades and waiver claims, NHL transaction wire via PuckAPI, by build_goalie_wire.py.\n"
+    OUT.write_text("/* Goalie signings, recalls, assignments, trades and waiver claims, NHL transaction wire via PuckAPI, by build_goalie_wire.py.\n"
                    "   [date, club, kind, goalie, NHL id or 0, the other team, 1 if only a game shows it], oldest first */\n"
                    "window.GOALIE_WIRE = " + json.dumps({"asOf": as_of, "ahl": ahl, "moves": sorted(moves + played(moves), key=lambda m: m[0])}, ensure_ascii=False, separators=(",", ":")).replace("],[", "],\n[") + ";\n", encoding="utf-8")
     print(f"goalie-wire-data.js: {len(moves)} moves")
@@ -204,6 +208,9 @@ def test():
         ("Traded G Al Ames to Bay City for C Cy Cole.", [("trade", "BBB", "Al Ames", "AAA")], {"with_team": "BBB"}),
         ("Loaned F Cy Cole to Troy (AHL). Acquired F Di Dunn, 2027 third-round pick in a trade with Detroit in exchange for: C Ed East, G Al Ames, 2027 first-round pick.", [("trade", "DET", "Al Ames", "AAA")], {}),
         ("Claimed G Al Ames off waivers from Bay City. Waived D Cy Cole.", [("claim", "AAA", "Al Ames", "Bay City")], {}),
+        ("Signed G Al Ames to a one-year contract. Placed G Al Ames and D Cy Cole on waivers.", [("sign", "AAA", "Al Ames", "")], {}),
+        ("Agreed to terms with G Al Ames on a one-year contract. Signed G Bo Bell to a minor league contract with Troy (AHL).", [("sign", "AAA", "Al Ames", "")], {}),
+        ("Signed G Al Ames to a two-year contract extension.", [], {}),
         ("Placed G Al Ames on injured reserve. Recalled F Cy Cole from Troy (AHL).", [], {}),
     ]:
         got = read(row(text, **k))
