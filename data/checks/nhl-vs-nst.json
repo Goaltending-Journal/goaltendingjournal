@@ -1,22 +1,22 @@
 {
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "season": "2026-27",
- "nhlAsOf": "2026-12-29",
- "nstAsOf": "2026-12-29",
- "goalies": 86,
- "matched": 52,
+ "nhlAsOf": "2026-12-30",
+ "nstAsOf": "2026-12-30",
+ "goalies": 87,
+ "matched": 51,
  "minor": [
   {
    "name": "Andrei Vasilevskiy",
    "team": "TBL",
    "nhl": {
     "gp": 28,
-    "sa": 666,
+    "sa": 667,
     "ga": 69
    },
    "nst": {
     "gp": 28,
-    "sa": 667,
+    "sa": 668,
     "ga": 69
    }
   },
@@ -24,14 +24,14 @@
    "name": "Anthony Stolarz",
    "team": "TOR",
    "nhl": {
-    "gp": 20,
-    "sa": 586,
-    "ga": 55
+    "gp": 21,
+    "sa": 619,
+    "ga": 57
    },
    "nst": {
-    "gp": 20,
-    "sa": 585,
-    "ga": 55
+    "gp": 21,
+    "sa": 618,
+    "ga": 57
    }
   },
   {
@@ -94,28 +94,28 @@
    "name": "Daniil Tarasov",
    "team": "DET",
    "nhl": {
-    "gp": 16,
-    "sa": 367,
-    "ga": 39
+    "gp": 17,
+    "sa": 393,
+    "ga": 44
    },
    "nst": {
-    "gp": 16,
-    "sa": 365,
-    "ga": 39
+    "gp": 17,
+    "sa": 391,
+    "ga": 44
    }
   },
   {
    "name": "Dan Vladar",
    "team": "PHI",
    "nhl": {
-    "gp": 15,
-    "sa": 391,
-    "ga": 48
+    "gp": 16,
+    "sa": 425,
+    "ga": 50
    },
    "nst": {
-    "gp": 15,
-    "sa": 392,
-    "ga": 48
+    "gp": 16,
+    "sa": 426,
+    "ga": 50
    }
   },
   {
@@ -150,14 +150,14 @@
    "name": "Dylan Garand",
    "team": "NYR",
    "nhl": {
-    "gp": 23,
-    "sa": 565,
-    "ga": 57
+    "gp": 24,
+    "sa": 591,
+    "ga": 61
    },
    "nst": {
-    "gp": 23,
-    "sa": 566,
-    "ga": 57
+    "gp": 24,
+    "sa": 592,
+    "ga": 61
    }
   },
   {
@@ -203,17 +203,45 @@
    }
   },
   {
+   "name": "Jake Oettinger",
+   "team": "DAL",
+   "nhl": {
+    "gp": 30,
+    "sa": 697,
+    "ga": 67
+   },
+   "nst": {
+    "gp": 30,
+    "sa": 696,
+    "ga": 67
+   }
+  },
+  {
+   "name": "Jakub Dobes",
+   "team": "MTL",
+   "nhl": {
+    "gp": 17,
+    "sa": 435,
+    "ga": 54
+   },
+   "nst": {
+    "gp": 17,
+    "sa": 436,
+    "ga": 54
+   }
+  },
+  {
    "name": "Jet Greaves",
    "team": "CBJ",
    "nhl": {
-    "gp": 20,
-    "sa": 535,
-    "ga": 62
+    "gp": 21,
+    "sa": 573,
+    "ga": 65
    },
    "nst": {
-    "gp": 20,
-    "sa": 533,
-    "ga": 62
+    "gp": 21,
+    "sa": 571,
+    "ga": 65
    }
   },
   {
@@ -290,28 +318,28 @@
    "name": "Juuse Saros",
    "team": "NSH",
    "nhl": {
-    "gp": 29,
-    "sa": 815,
-    "ga": 73
+    "gp": 30,
+    "sa": 844,
+    "ga": 77
    },
    "nst": {
-    "gp": 29,
-    "sa": 816,
-    "ga": 73
+    "gp": 30,
+    "sa": 845,
+    "ga": 77
    }
   },
   {
    "name": "Linus Ullmark",
    "team": "OTT",
    "nhl": {
-    "gp": 24,
-    "sa": 584,
-    "ga": 42
+    "gp": 25,
+    "sa": 612,
+    "ga": 44
    },
    "nst": {
-    "gp": 24,
-    "sa": 583,
-    "ga": 42
+    "gp": 25,
+    "sa": 610,
+    "ga": 44
    }
   },
   {
@@ -346,14 +374,14 @@
    "name": "Philipp Grubauer",
    "team": "SEA",
    "nhl": {
-    "gp": 20,
-    "sa": 525,
-    "ga": 57
+    "gp": 21,
+    "sa": 550,
+    "ga": 58
    },
    "nst": {
-    "gp": 20,
-    "sa": 523,
-    "ga": 57
+    "gp": 21,
+    "sa": 548,
+    "ga": 58
    }
   },
   {
@@ -416,14 +444,14 @@
    "name": "Sergei Murashov",
    "team": "PIT",
    "nhl": {
-    "gp": 16,
-    "sa": 468,
-    "ga": 50
+    "gp": 17,
+    "sa": 498,
+    "ga": 56
    },
    "nst": {
-    "gp": 16,
-    "sa": 467,
-    "ga": 50
+    "gp": 17,
+    "sa": 497,
+    "ga": 56
    }
   },
   {
@@ -445,12 +473,12 @@
    "team": "EDM",
    "nhl": {
     "gp": 15,
-    "sa": 407,
+    "sa": 408,
     "ga": 38
    },
    "nst": {
     "gp": 15,
-    "sa": 408,
+    "sa": 409,
     "ga": 38
    }
   }

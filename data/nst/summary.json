@@ -1,21 +1,21 @@
 {
   "season": "2026-2027",
-  "fetched_at": "2026-12-29T11:53:09-05:00",
+  "fetched_at": "2026-12-30T11:41:25-05:00",
   "source": "https://data.naturalstattrick.com/playerteams.php",
   "credit": "Data courtesy of Natural Stat Trick (https://www.naturalstattrick.com)",
   "files": {
     "all": {
       "file": "goalies_20262027_all.csv",
-      "goalies": 86
+      "goalies": 87
     },
     "5v5": {
       "file": "goalies_20262027_5v5.csv",
-      "goalies": 86
+      "goalies": 87
     }
   },
   "teams": {
     "file": "teams_20262027_5v5.csv",
     "teams": 32,
-    "fetched_at": "2026-12-29T11:53:21-05:00"
+    "fetched_at": "2026-12-30T11:41:36-05:00"
   }
 }
