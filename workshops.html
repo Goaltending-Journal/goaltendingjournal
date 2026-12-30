@@ -20,7 +20,7 @@
 <script src="page-lid.js" defer></script>
 <style>
 /* GRP Workshops as a live stream (Goldy's pick "A1 with the cameras", 2026-12-29): the looping "Next Workshop Stream" screen (stream/next.html),
-   two camera frames beside it, one short text and a Coming Soon tag under it. The same frames are OBS overlays in stream/overlay.html. Dates live in stream/sessions.js. */
+   two camera frames beside it, one short text, a Coming Soon tag and the schedule under it. The same frames are OBS overlays in stream/overlay.html. Dates live in stream/sessions.js. */
 :root { --gold: #c9a45c; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -53,10 +53,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; l
 .fr > s:nth-of-type(2)::before, .fr > s:nth-of-type(4)::before { left: -15px; } .fr > s:nth-of-type(3)::after, .fr > s:nth-of-type(4)::after { top: -15px; }
 
 /* Under the screen: what it is, the way in, and what's next */
-.under { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 26px 60px; padding-top: 40px; }
+.under { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 23vw, 300px); gap: 34px; padding-top: 40px; }
 .under h2 { font-size: 28px; margin-bottom: 10px; } .under p { margin: 0 0 18px; max-width: 62ch; }
 .joinl { display: inline-block; padding-bottom: 4px; border-bottom: 2px solid var(--gold); color: var(--fg); font: 600 17px var(--display); text-decoration: none; } .joinl:hover { color: var(--accent); }
-.soon { justify-self: start; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 11px 16px 12px; border: 1px solid var(--rule); font: 600 17px var(--display); }
+.soon { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 26px; font: 600 17px var(--display); }
+.sched { display: grid; gap: 12px; align-content: start; list-style: none; margin: 0; padding: 0; }
+.sched li { padding: 11px 16px 12px; border: 1px solid var(--rule); } .sched li.next { border-color: var(--gold); }
+.sched span { display: block; font: 500 12px/1.4 var(--f-data); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); } .sched .next span { color: var(--soon); }
+.sched b { display: block; margin-top: 3px; font: 600 17px/1.3 var(--display); } .sched li:not(.set) b { color: var(--muted); }
 .soon b { font: 500 12px var(--f-data); letter-spacing: .12em; text-transform: uppercase; color: var(--soon); } :root { --soon: #7d6231; } :root[data-theme="dark"] { --soon: var(--gold); }
 
 @media (max-width: 880px) {
@@ -102,10 +106,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; l
       <div>
         <h2>Monthly Workshops</h2>
         <p>A monthly virtual design sprint. Coaches work together in small groups on one area of practice, and a featured researcher shares their work. The meeting link goes to every member.</p>
-        <span class="vh" id="when"></span>
-        <a class="joinl" href="join.html">Join the GRP, it's free <span aria-hidden="true">→</span></a>
+        <a class="joinl" href="join.html">Join for free!</a>
+        <div class="soon"><b>Coming Soon:</b> Virtual Conference</div>
       </div>
-      <div class="soon"><b>Coming Soon:</b> Virtual Conference</div>
+      <ul class="sched" id="sched" aria-label="Schedule"></ul>
     </div>
   </div>
 </main>
@@ -118,10 +122,18 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; l
 
 <script src="stream/sessions.js"></script>
 <script>
-/* The next session's researcher, link and photo fill the second camera; the date is on the screen (and here for screen readers) */
+/* The next session's researcher, link and photo fill the second camera. The schedule shows the next three months from stream/sessions.js; months without a session say To be announced. */
 (function () {
   const next = window.GRP_NEXT, guest = document.getElementById("guest");
-  document.getElementById("when").textContent = "Next workshop: " + window.GRP_WHEN(next) + ".";
+  const today = new Date(), all = window.GRP_SESSIONS, up = all.filter((s) => new Date(s.date + "T23:59:59") >= today).sort((a, b) => a.date.localeCompare(b.date));
+  const first = up.length ? new Date(up[0].date + "T12:00:00") : new Date(today.getFullYear(), today.getMonth() + 1, 1);
+  for (let k = 0; k < 3; k++) {
+    const m = new Date(first.getFullYear(), first.getMonth() + k, 1), key = m.getFullYear() + "-" + String(m.getMonth() + 1).padStart(2, "0"), s = up.find((x) => x.date.startsWith(key));
+    const li = document.createElement("li"), when = document.createElement("span"), what = document.createElement("b");
+    when.textContent = s ? window.GRP_WHEN(s) : m.toLocaleDateString("en-US", { month: "long" }); what.textContent = s && s.topic || "To be announced";
+    if (s) li.className = s === next || s.date === (next && next.date) ? "set next" : "set";
+    li.append(when, what); document.getElementById("sched").append(li);
+  }
   if (!next) return;
   if (next.photo) { const ph = document.createElement("div"); ph.className = "ph"; ph.style.setProperty("--ph", `url("${next.photo}")`); guest.querySelector(".p").replaceWith(ph); }
   if (next.researcher) { const name = guest.querySelector("b"), a = document.createElement(next.link ? "a" : "span"); if (next.link) a.href = next.link; a.textContent = next.researcher; next.link ? name.replaceChildren(a) : name.textContent = next.researcher; }
