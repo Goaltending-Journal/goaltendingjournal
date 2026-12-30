@@ -117,7 +117,7 @@
 .o3m .or-tabs button{all:unset;box-sizing:border-box;position:relative;flex:1 0 auto;display:flex;align-items:center;justify-content:center;height:54px;padding:0 16px;cursor:pointer;color:var(--muted);font:500 14px/1 var(--display,inherit);letter-spacing:.01em;transition:color .2s}
 .o3m .or-tabs button+button::before{content:"";position:absolute;left:0;top:19px;height:16px;width:1px;background:var(--fog);opacity:.4;transform:skewX(-24deg)}
 .o3m .or-tabs button[aria-selected="true"]::before,.o3m .or-tabs button[aria-selected="true"]+button::before{opacity:0}
-.o3m .or-tabs button svg{display:none}
+.o3m .or-tabs button svg{flex:none;width:22px;height:22px;margin-right:10px;opacity:.72;transition:opacity .2s}.o3m .or-tabs button:hover svg,.o3m .or-tabs button[aria-selected="true"] svg{opacity:1}   /* icons back with five tabs (Goldy, 2026-12-29) */
 .o3m .or-tabs button b{font-weight:500}
 .o3m .or-tabs button:hover{color:var(--fg)}
 .o3m .or-tabs button[aria-selected="true"]{color:var(--fg);background:linear-gradient(180deg,color-mix(in srgb,var(--fr) 17%,transparent),transparent 82%)}
@@ -134,6 +134,15 @@
 .o3m .o3-fb{left:0}
 .o3m #o3-stage .bug{left:22px}
 .o3m #o3-stage .card{left:24px}
+/* Master Oracle on a desktop: the rail (how to use, fields, years, search) sets the height, and the globe fills it up to one screen and stays in view */
+@media (min-width:881px){
+  .o3m[data-tab="master"] .o3-rail{display:flex;flex-direction:column}
+  .o3m .o3-side{position:static;flex:1;height:auto;min-height:0;padding-top:12px;gap:8px}
+  .o3m .o3-side li button{padding-block:2.5px}.o3m #o3-vt{flex:none;overflow:visible}.o3m #o3-vt .vr{min-height:13px}.o3m #o3-vt .vd{padding:1.5px 0}
+  .o3m .o3-find{margin-top:auto}
+  .o3m[data-tab="master"] .ex,.o3m[data-tab="master"] #mo-panel{height:100%}
+  .o3m #o3-stage{position:sticky;top:var(--nav-h,64px);height:clamp(var(--sh),100%,calc(100svh - var(--nav-h,64px) - 12px))}
+}
 @media (max-width:880px){
   .o3m{grid-template-columns:minmax(0,1fr);grid-template-areas:"tabs" "rail" "main"}
   .o3m .o3-rail{border-right:0;border-bottom:1px solid var(--line)}
@@ -165,4 +174,5 @@
 .o3m .o3-main{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
 @media (max-width:880px){.o3m .o3-main{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}}
 @media (max-width:880px){.o3m .or-tabs{clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%,0 var(--cut))}.o3m .or-tabs button:first-child{padding-left:28px}.o3m .or-tabs button:last-child{padding-right:28px}}
-@media (min-width:881px) and (max-width:1180px){.o3m .or-tabs button{padding:0 6px;font-size:12.5px}.o3m .or-tabs button:last-child{padding-right:14px}}
+@media (min-width:881px) and (max-width:1280px){.o3m .or-tabs button{padding:0 6px;font-size:12.5px}.o3m .or-tabs button svg{width:18px;height:18px;margin-right:7px}.o3m .or-tabs button:last-child{padding-right:14px}}
+@media (min-width:881px) and (max-width:1060px){.o3m .or-tabs button svg{display:none}}
