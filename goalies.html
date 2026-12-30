@@ -173,7 +173,7 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-t:hover,.tm-t:focus-visible{transform:skewX(-10deg) translateY(-2px);outline:none;box-shadow:0 14px 24px -10px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.2)}
 .tm-t.on{z-index:3;transform:skewX(-10deg) translateY(-3px) scale(1.07);box-shadow:0 0 0 2px #e6cb8e,0 0 20px 1px color-mix(in srgb,#c9a45c 45%,transparent),0 18px 30px -12px rgba(0,0,0,.9)}
 /* Team Defense under the stage: one frame in the club's colours, with Rank beads and the support map (Goldy, 2026-12-22) */
-/* both frames wear the open club's colors, with a goal lamp over the first (Goldy, 2026-12-25): dossier-frame.js */
+/* both frames wear the open club's colors and the chosen skin: dossier-frame.js */
 .tm-fr+.tm-fr{margin-top:44px}.tm-fr:has(>[hidden]){display:none}
 .tm-adv{overflow:hidden;background:var(--bg)}
 .tm-dh{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap;padding:18px 24px 16px;
@@ -264,10 +264,16 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-kind b{font:600 17px/1.2 var(--f-display);color:var(--c)}
 :root[data-theme="light"] .tm-adv .me .dot{stroke:#fff;filter:drop-shadow(0 0 3px rgba(0,0,0,.45))}
 :root[data-theme="light"] .tm-adv .me .pulse{stroke:var(--p)}
-.tm-skins{display:flex;justify-content:flex-end;align-items:center;gap:22px;margin:0 4px 14px;font:600 11px/1 var(--f-data);letter-spacing:.14em;text-transform:uppercase;color:var(--fog)}
-.tm-skins dd{display:flex;align-items:center;gap:9px;margin:0;padding:4px 0 6px;border-bottom:2px solid transparent}
-.tm-skins .on{color:var(--gold);border-color:currentColor}.tm-skins .soon{opacity:.5}
+.tm-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 28px;margin:0 4px 14px;font:600 11px/1 var(--f-data);letter-spacing:.14em;text-transform:uppercase;color:var(--fog)}
+.tm-day{margin:0;padding:4px 0 6px}.tm-day b{font-weight:600;color:var(--chalk)}.tm-day[hidden]{display:none}
+.tm-day::before{content:"";display:inline-block;width:7px;height:7px;margin:0 11px 1px 1px;border-radius:50%;background:var(--good);color:var(--good);animation:tm-day 2.6s ease-out infinite}
+@keyframes tm-day{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 60%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
+@media (prefers-reduced-motion:reduce){.tm-day::before{animation:none}}
+.tm-skins{display:flex;align-items:center;gap:22px;margin-left:auto}
+.tm-skins button,.tm-skins .soon{display:flex;align-items:center;gap:9px;margin:0;padding:4px 0 6px;border:0;border-bottom:2px solid transparent;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.tm-skins button{cursor:pointer}.tm-skins button:hover{color:var(--chalk)}.tm-skins button[aria-pressed="true"]{color:var(--gold);border-color:currentColor}.tm-skins .soon{opacity:.5}
 .tm-skins svg{width:30px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}.tm-skins .f{fill:currentColor}
+@media (max-width:620px){.tm-skins{margin:0;width:100%;justify-content:space-between;gap:8px;letter-spacing:.08em}.tm-skins svg,.tm-skins>span:first-child{display:none}}
 .tm-grid{display:grid;grid-template-columns:repeat(54,minmax(0,1fr));gap:8px 7px;margin:4px 0 36px;padding:0 4px}
 .tm-grid .tm-t{grid-column:span 3}
 .tm-grid .tm-t span{font:600 clamp(13px,1.15vw,16px)/1 var(--f-data);letter-spacing:.08em;text-indent:.08em}
@@ -769,10 +775,13 @@ tbody tr:last-child td{border-bottom:0}
 
   <!-- NHL Depth Charts (Team Dossiers 2026-12-22 to 2026-12-25; Goldy, 2026-11-26; layout "B Contract Timeline" 2026-12-22): clubs A to Z, each club's goalies on a contract timeline, its goaltending staff and EBUG, then its 5v5 Team Defense and scoring heat map; nhl-teams-panel.js -->
   <section id="tmSec" aria-label="NHL Depth Charts">
-    <!-- Frame skins (Goldy, 2026-12-29): one design dresses all 32 clubs. Only Lamps for now; the next one arrives in January -->
-    <dl class="tm-skins"><dt>Skins</dt>
-      <dd class="on"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M2 7H34V22H2Z"/><path class="f" d="M7 7a4.5 4.5 0 0 1 9 0Z"/></svg>Lamps</dd>
-      <dd class="soon"><svg viewBox="0 0 36 24" aria-hidden="true"><path stroke-dasharray="3 2.6" d="M2 7H34V22H2Z"/></svg>January</dd></dl>
+    <!-- Frame skins (Goldy, 2026-12-29): one design dresses all 32 clubs; three base frames, then a new one each month. dossier-frame.js -->
+    <div class="tm-bar"><p class="tm-day" id="tmDay" hidden></p>
+    <div class="tm-skins" id="tmSkins" role="group" aria-label="Frame skins"><span>Skins</span>
+      <button type="button" data-skin="bracket" aria-pressed="false"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 4H33V21H3Z" stroke-width=".9"/><path d="M2 10V3H13M34 10V3H23M2 16V22H9M34 16V22H27"/></svg>Bracket</button>
+      <button type="button" data-skin="edge" aria-pressed="true"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 5V21H33V5" stroke-width=".9"/><path class="f" d="M2 5 12 2.4H24L34 5Z"/></svg>Edge</button>
+      <button type="button" data-skin="seam" aria-pressed="false"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M2 3H34V22H2ZM5.5 6.5H30.5V18.5H5.5Z" stroke-width=".9"/></svg>Seam</button>
+      <span class="soon"><svg viewBox="0 0 36 24" aria-hidden="true"><path stroke-dasharray="3 2.6" d="M2 7H34V22H2Z"/><path class="f" d="M13.5 7a4.5 4.5 0 0 1 9 0Z"/></svg>January</span></div></div>
     <div class="tm-grid" id="tmGrid" role="group" aria-label="Clubs"></div>
     <div class="dos tm-fr"><div class="tm-stage" id="tmStage" aria-live="polite"></div></div>
     <div class="dos tm-fr"><div class="tm-adv" id="tmAdv" hidden></div></div>
@@ -1400,7 +1409,7 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
 <script src="nhl-teams-data.js"></script>
 <script src="goalie-moves-data.js"></script><!-- written by the daily job; the view works without it -->
 <script src="goalie-drawer.js"></script>
-<script src="goalie-wire-data.js"></script><!-- written by the daily job; Goalie Moves shows only when it is there -->
+<script src="goalie-wire-data.js"></script><!-- written by the daily job; Daily Moves shows only when it is there -->
 <script src="goalie-out-data.js"></script><!-- written by the daily job; Injury Tracker shows only when it is there -->
 <script src="dossier-frame.js"></script>
 <script src="goalie-wire.js"></script>

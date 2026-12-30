@@ -2,7 +2,7 @@
    Data: goalie-out-data.js (build_goalie_out.py). GRP_OUT(stage, opts) draws it, with the same opts as GRP_WIRE (goalie-wire.js);
    open(id, name, club) shows a goalie's profile. nhl-teams-panel.js opens it from the Injury Tracker tile. */
 window.GRP_OUT = (stage, { teams, art, number, open }) => {
-  const D = window.GOALIE_OUT, METAL = GRP_LAMP.metal, ms = (d) => Date.parse(d + "T00:00:00Z"), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const D = window.GOALIE_OUT, METAL = GRP_SKIN.metal, ms = (d) => Date.parse(d + "T00:00:00Z"), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   const day = (d) => new Date(ms(d)).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   const NEXT = D.to.slice(0, 4) + "-07-01", now = ms(D.asOf), A = Math.min(ms(D.from), now - 864e5);
   const Z = Math.max(ms(D.to), now + 14 * 864e5, ...D.goalies.map((g) => (g[5] && g[5] < NEXT ? ms(g[5]) : 0)));

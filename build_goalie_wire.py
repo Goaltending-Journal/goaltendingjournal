@@ -4,7 +4,7 @@ The wire is one line of text per club and day, read through PuckAPI (https://puc
 A run asks for the last ten days, so a missed day fills itself in; the first run asks for the whole season. Free plan: 500 credits a month.
 Needs the key in PUCKAPI_KEY (a repository secret). Without it nothing changes. Never print a reply: the log is public.
 
-Writes goalie-wire-data.js  window.GOALIE_WIRE for the Goalie Moves view on NHL Depth Charts (goalie-wire.js):
+Writes goalie-wire-data.js  window.GOALIE_WIRE for the Daily Moves view on NHL Depth Charts (goalie-wire.js):
     moves: [date, club, kind, goalie, NHL id or 0, the other team, 1 if the wire missed it and a game shows it], oldest first
     ahl:   NHL id (or name) -> [record, save %] in the AHL this season, PuckAPI, Mondays and Thursdays
     kind:  up (recalled), down (assigned, loaned), claim (off waivers), trade; club is the NHL club he belongs to after the move
