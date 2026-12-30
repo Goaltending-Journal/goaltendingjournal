@@ -15,6 +15,12 @@
   };
   const press = (node, fn) => { node.addEventListener("click", fn); node.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } }); };
 
+  const slideIn = (box) => { if (!reduce) [...box.children].forEach((n, i) => n.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: i * 70, fill: "backwards", easing: "cubic-bezier(.2,.7,.2,1)" })); };
+  const clamp = (v) => Math.max(0, Math.min(1, v)), out = (v) => 1 - Math.pow(1 - clamp(v), 3);
+  const back = (v) => { const x = clamp(v) - 1; return 1 + 2.7 * x * x * x + 1.7 * x * x; };
+  /* drawings styled in the page: .wait holds the opening pose until the drawing is on screen */
+  if (!reduce) document.querySelectorAll(".pyr,.venn,#per,#nchart,#cycle,#found").forEach((n) => { n.classList.add("wait"); onScreen(n, (vis) => { if (vis) n.classList.remove("wait"); }); });
+
   /* 1. Fields of sports science */
   (function fields() {
     const svg = document.getElementById("fields-svg"), read = document.getElementById("fields-read");
@@ -29,53 +35,74 @@
     ];
     const C = [180, 150], RX = 128, RY = 104;
     el("ellipse", { class: "f-orbit", cx: C[0], cy: C[1], rx: RX, ry: RY }, svg);
+    const orbit = svg.lastChild;
+    const motes = reduce ? [] : Array.from({ length: 34 }, (_, i) => ({ n: el("circle", { class: "f-mote", r: (0.5 + (i % 4) * 0.25).toFixed(2) }, svg), a: i * 2.4, k: 0.86 + ((i * 37) % 30) / 100, v: 0.00004 + ((i * 13) % 9) * 0.00001 }));
     const links = el("g", {}, svg);
+    const wave = el("circle", { class: "f-wave", cx: C[0], cy: C[1], r: 0, opacity: 0 }, svg);
     const core = el("g", { class: "f-core" }, svg);
-    el("circle", { cx: C[0], cy: C[1], r: 44 }, core);
+    const disc = el("circle", { cx: C[0], cy: C[1], r: 44 }, core);
     el("text", { x: C[0], y: C[1] - 3 }, core).textContent = "Sports";
     el("text", { x: C[0], y: C[1] + 13 }, core).textContent = "science";
     const nodes = F.map((f, i) => {
       const g = el("g", { class: "f-node", tabindex: "0", role: "button", "aria-label": f.n, style: `--c: var(${f.c})` }, svg);
+      const rip = el("circle", { class: "f-rip", r: 19, opacity: 0 }, g);
       el("circle", { class: "halo", r: 26 }, g);
       el("circle", { class: "o", r: 19 }, g);
       const t = el("text", { y: 36 }, g); t.textContent = f.n;
       const line = el("line", { class: "f-link", style: `--c: var(${f.c})` }, links);
-      const spark = el("circle", { class: "f-spark", r: 2.6, style: `--c: var(${f.c})` }, links);
+      const n = { g, line, rip, i, s: 1, over: false };
+      g.addEventListener("pointerenter", () => { n.over = true; }); g.addEventListener("pointerleave", () => { n.over = false; });
       press(g, () => pick(i, true));
-      return { g, line, spark, i };
+      return n;
     });
-    let cur = 0, rot = 0, run = false, hold = false, last = 0, user = false, nextAuto = 0;
+    /* a comet runs out along the picked spoke: a bright head and a fading tail */
+    const TAIL = 9, comet = Array.from({ length: reduce ? 0 : TAIL }, (_, k) => el("circle", { class: "f-spark", r: (3.2 - k * 0.28).toFixed(2), opacity: 0 }, links));
+    const LAP = 1500;
+    let cur = 0, rot = 0, run = false, hold = false, last = 0, user = false, nextAuto = 0, now = 0, born = 0, picked = 0, speed = 1;
     function pick(i, byUser) {
-      cur = i; if (byUser) user = true;
+      cur = i; picked = now; if (byUser) user = true;
       const f = F[i];
       nodes.forEach((n) => n.g.classList.toggle("on", n.i === i));
-      read.style.setProperty("--c", `var(${f.c})`);
+      read.style.setProperty("--c", `var(${f.c})`); svg.style.setProperty("--c", `var(${f.c})`);
       read.innerHTML = `<small>Field ${i + 1} of ${F.length}</small><b>${esc(f.n)}</b><p>${esc(f.d)}</p><p class="q"><i>A goalie question</i>${esc(f.q)}</p>`;
+      if (born) slideIn(read);
     }
-    function draw(t) {
+    /* t: the clock; age: time since the drawing first came on screen, which builds it (core, then spokes, then fields) */
+    function draw(t, age, dt) {
+      const since = t - picked, lap = (since / LAP) % 1, landed = since > LAP * 0.8;
+      core.style.opacity = clamp(age / 300); disc.setAttribute("r", (44 * back(age / 650) + (age > 900 ? Math.sin(t / 900) * 0.8 : 0)).toFixed(2));
+      orbit.style.opacity = clamp((age - 300) / 700); orbit.style.strokeDashoffset = (-t * 0.006 % 7).toFixed(2);
       nodes.forEach((n) => {
-        const a = rot + (n.i / F.length) * Math.PI * 2 - Math.PI / 2;
-        const x = C[0] + Math.cos(a) * RX, y = C[1] + Math.sin(a) * RY;
-        n.g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
-        const on = n.i === cur;
-        n.line.setAttribute("x1", C[0]); n.line.setAttribute("y1", C[1]); n.line.setAttribute("x2", x.toFixed(1)); n.line.setAttribute("y2", y.toFixed(1));
-        n.line.style.opacity = on ? 0.7 : 0.12;
-        const p = ((t / 1600) + n.i / F.length) % 1, k = on ? p : 0;
-        n.spark.setAttribute("cx", (C[0] + (x - C[0]) * k).toFixed(1)); n.spark.setAttribute("cy", (C[1] + (y - C[1]) * k).toFixed(1));
-        n.spark.style.opacity = on ? 1 - p * 0.6 : 0;
+        const a = rot + (n.i / F.length) * Math.PI * 2 - Math.PI / 2, on = n.i === cur, wait = 350 + n.i * 120;
+        const x = C[0] + Math.cos(a) * RX, y = C[1] + Math.sin(a) * RY, grow = out((age - wait) / 450);
+        n.s += ((on ? 1.16 : n.over ? 1.1 : 1) - n.s) * Math.min(1, dt / 110);
+        const s = Math.max(0, back((age - wait - 280) / 520)) * (n.s + Math.sin(t / 800 + n.i * 1.1) * 0.022);
+        n.g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(3)})`);
+        n.line.setAttribute("x1", C[0]); n.line.setAttribute("y1", C[1]);
+        n.line.setAttribute("x2", (C[0] + (x - C[0]) * grow).toFixed(1)); n.line.setAttribute("y2", (C[1] + (y - C[1]) * grow).toFixed(1));
+        n.line.style.opacity = on ? 0.75 : n.over ? 0.5 : 0.16;
+        const r = (lap + 0.2) % 1;
+        n.rip.setAttribute("r", (19 + r * 17).toFixed(1)); n.rip.setAttribute("opacity", on && landed && age > 1600 ? ((1 - r) * 0.7).toFixed(2) : 0);
+        if (on) comet.forEach((c, k) => {
+          const p = lap / 0.8 - k * 0.035, ok = p > 0 && p < 1 && age > 1500, e = 0.34 + 0.52 * p * p * (3 - 2 * p);
+          c.setAttribute("cx", (C[0] + (x - C[0]) * e).toFixed(1)); c.setAttribute("cy", (C[1] + (y - C[1]) * e).toFixed(1)); c.setAttribute("opacity", ok ? (1 - k / TAIL).toFixed(2) : 0);
+        });
       });
+      const w = clamp(since / 900); wave.setAttribute("r", (44 + out(w) * 52).toFixed(1)); wave.setAttribute("opacity", age > 700 && w < 1 ? ((1 - w) * 0.6).toFixed(2) : 0);
+      motes.forEach((m, i) => { m.a += dt * m.v; m.n.setAttribute("cx", (C[0] + Math.cos(m.a) * RX * m.k).toFixed(1)); m.n.setAttribute("cy", (C[1] + Math.sin(m.a) * RY * m.k).toFixed(1)); m.n.setAttribute("opacity", (clamp((age - 700) / 900) * (0.28 + 0.24 * Math.sin(t / 700 + i * 1.7))).toFixed(2)); });
     }
     function tick(t) {
       if (!run) return;
-      const dt = last ? Math.min(64, t - last) : 0; last = t;
-      if (!hold) rot += dt * 0.00009;
-      if (!user && t > nextAuto) { if (nextAuto) pick((cur + 1) % F.length); nextAuto = t + 3800; }
-      draw(t); requestAnimationFrame(tick);
+      const dt = last ? Math.min(64, t - last) : 0; last = now = t;
+      if (!born) { born = picked = t; nextAuto = t + 5200; }
+      speed += ((hold ? 0 : 1) - speed) * Math.min(1, dt / 260); rot += dt * 0.00009 * speed;
+      if (!user && t > nextAuto) { pick((cur + 1) % F.length); nextAuto = t + 4200; }
+      draw(t, t - born, dt); requestAnimationFrame(tick);
     }
     svg.addEventListener("pointerenter", () => { hold = true; });
     svg.addEventListener("pointerleave", () => { hold = false; });
     svg.addEventListener("focusin", () => { hold = true; user = true; });
-    pick(0); draw(0);
+    pick(0); draw(0, reduce ? 1e6 : 0, 0);
     if (reduce) return;
     onScreen(svg, (vis) => { if (vis && !run) { run = true; last = 0; requestAnimationFrame(tick); } else if (!vis) run = false; });
   })();
@@ -93,44 +120,55 @@
       ["Publish and repeat", "Publish", "Others read it, test it again and build on it."],
     ];
     const C = 160, R = 112, ang = (i) => (i / S.length) * Math.PI * 2 - Math.PI / 2;
-    el("circle", { class: "c-ring", cx: C, cy: C, r: R }, svg);
+    el("circle", { class: "c-ring", cx: C, cy: C, r: R, pathLength: 1, "stroke-dasharray": 1, transform: `rotate(-90 ${C} ${C})` }, svg);
     const trail = el("path", { class: "c-trail" }, svg);
     const mid = el("g", { class: "c-mid" }, svg);
     const tStep = el("text", { x: C, y: C - 30 }, mid); tStep.textContent = "Step";
     const tBig = el("text", { class: "big", x: C, y: C + 30 }, mid);
+    const tail = Array.from({ length: 10 }, (_, k) => el("circle", { class: "c-tail", r: (5.4 - k * 0.45).toFixed(2), opacity: 0 }, svg));
     const puck = el("circle", { class: "c-puck", r: 6 }, svg);
     const nodes = S.map((s, i) => {
       const a = ang(i), x = C + Math.cos(a) * R, y = C + Math.sin(a) * R;
-      const g = el("g", { class: "c-node", tabindex: "0", role: "button", "aria-label": `Step ${i + 1}: ${s[0]}`, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, svg);
-      el("circle", { r: 17 }, g);
+      const g = el("g", { class: "c-node", tabindex: "0", role: "button", "aria-label": `Step ${i + 1}: ${s[0]}`, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, svg).appendChild(el("g", { class: "c-in", style: `--i:${i}` }));
+      el("circle", { class: "rip", r: 17 }, g); el("circle", { r: 17 }, g);
       el("text", { class: "n" }, g).textContent = i + 1;
       const lx = Math.cos(a) * 30, ly = Math.sin(a) * 30;
       const lbl = el("text", { class: "lbl", x: lx.toFixed(1), y: (ly + (Math.abs(Math.sin(a)) > 0.9 ? (Math.sin(a) > 0 ? 6 : -6) : 0)).toFixed(1) }, g);
       lbl.textContent = s[1]; lbl.style.textAnchor = Math.cos(a) > 0.3 ? "start" : Math.cos(a) < -0.3 ? "end" : "middle";
-      press(g, () => { user = true; go(i); });
-      return g;
+      press(g.parentNode, () => { user = true; travel(i); });
+      return g.parentNode;
     });
-    let cur = 0, run = false, user = false, from = 0, t0 = 0;
+    let cur = 0, run = false, user = false, t0 = 0, trip = null, at = ang(0);
     const arc = (a0, a1) => { const x0 = C + Math.cos(a0) * R, y0 = C + Math.sin(a0) * R, x1 = C + Math.cos(a1) * R, y1 = C + Math.sin(a1) * R; return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+    const seat = (n, a) => { n.setAttribute("cx", (C + Math.cos(a) * R).toFixed(1)); n.setAttribute("cy", (C + Math.sin(a) * R).toFixed(1)); };
     function show(i) {
+      cur = i; at = ang(i); seat(puck, at);
       nodes.forEach((g, k) => { g.classList.toggle("on", k === i); g.classList.toggle("done", k < i); });
       tBig.textContent = i + 1;
-      trail.setAttribute("d", i ? arc(ang(0), ang(i)) : "");
+      trail.style.opacity = ""; trail.setAttribute("d", i ? arc(ang(0), at) : "");
       read.innerHTML = `<small>Step ${i + 1} of ${S.length}</small><b>${esc(S[i][0])}</b><p>${esc(S[i][2])}</p>${i === S.length - 1 ? '<p class="n-of">…and the answer raises the next question.</p>' : ""}`;
-      const a = ang(i); puck.setAttribute("cx", (C + Math.cos(a) * R).toFixed(1)); puck.setAttribute("cy", (C + Math.sin(a) * R).toFixed(1));
+      if (t0) { slideIn(read); tBig.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.7,.2,1)" }); }
     }
-    function go(i) { cur = i; from = i; t0 = 0; show(i); }
-    const HOLD = 2600, MOVE = 900;
+    /* the puck always skates forward around the ring; the step opens when it arrives */
+    function travel(i) {
+      if (reduce || !run) { show(i); return; }
+      if (i === cur && !trip) return;
+      let to = ang(i); while (to <= at) to += Math.PI * 2;
+      trip = { to, i, a0: at, ms: 650 + (to - at) * 190, s: 0 };
+    }
+    const HOLD = 2900;
     function tick(t) {
       if (!run) return;
       if (!t0) t0 = t;
-      const e = t - t0;
-      if (!user && e > HOLD) {
-        const k = Math.min(1, (e - HOLD) / MOVE), next = (from + 1) % S.length;
-        const a0 = ang(from), a1 = next ? ang(next) : ang(S.length), ez = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, a = a0 + (a1 - a0) * ez;
-        puck.setAttribute("cx", (C + Math.cos(a) * R).toFixed(1)); puck.setAttribute("cy", (C + Math.sin(a) * R).toFixed(1));
-        if (from === S.length - 1) trail.style.opacity = String(1 - k);
-        if (k >= 1) { trail.style.opacity = ""; go(next); }
+      if (!trip && !user && t - t0 > HOLD) travel((cur + 1) % S.length);
+      if (trip) {
+        if (!trip.s) trip.s = t;
+        const k = clamp((t - trip.s) / trip.ms), ez = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, prev = at;
+        at = trip.a0 + (trip.to - trip.a0) * ez; seat(puck, at);
+        const v = Math.min(0.055, (at - prev) * 0.9), turn = ang(0) + Math.PI * 2;
+        tail.forEach((n, j) => { seat(n, at - (j + 1) * v); n.setAttribute("opacity", v > 0.004 ? (0.7 * (1 - j / tail.length)).toFixed(2) : 0); });
+        if (at < turn - 0.02) trail.setAttribute("d", arc(ang(0), at)); else trail.style.opacity = "0";
+        if (k >= 1) { const i = trip.i; trip = null; t0 = t; tail.forEach((n) => n.setAttribute("opacity", 0)); show(i); }
       }
       requestAnimationFrame(tick);
     }
