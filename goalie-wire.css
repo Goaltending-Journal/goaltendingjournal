@@ -26,7 +26,7 @@
 .gw-r{display:grid;grid-template-columns:78px 60px 34px minmax(0,1.5fr) minmax(0,1.3fr) 96px 90px;align-items:center;height:44px;margin-top:3px;background:linear-gradient(#2e383d 50%,#222b2f 50%);font:600 16px/1.2 var(--f-display);transform-origin:50% 50%}
 .gw-r>*{padding:0 10px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gw-r b{align-self:stretch;display:grid;place-items:center;padding:0;background:color-mix(in srgb,var(--c) 78%,#000);font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}
-.gw-r i{font-style:normal;color:#b9c6ca}.gw-r i.up{color:#5fd6b4}.gw-r i.down{color:#f59a76}
+.gw-r i{overflow:visible;text-overflow:clip;font-style:normal;color:#b9c6ca}.gw-r i.up{color:#5fd6b4}.gw-r i.down{color:#f59a76}
 .gw-r button{border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;height:100%}
 .gw-r button:is(:hover,:focus-visible){color:#f0cf8c;outline:none}
 .gw-r .mv{font:500 14px/1.2 var(--f-body);color:#c5d1d5}
