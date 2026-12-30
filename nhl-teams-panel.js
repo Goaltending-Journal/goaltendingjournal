@@ -4,12 +4,12 @@
    (North America only; European juniors count as Europe); every name opens the goalie sidebar (goalie-drawer.js). Beside each name runs the
    workload tracker (workload-forensics.js): the shots that goalie has faced through the season, with a dot per game. Contracts are in the sidebar only (Goldy, 2026-12-29).
    Under the club's name: a slim plate with its goaltending staff. Two more framed panels follow: its 5v5 Team Defense from Natural Stat Trick,
-   and its own Scoring Heat Map from NHL play-by-play (split out by Goldy, 2026-12-29).
+   and its own Shot Charts from NHL play-by-play (split out by Goldy, 2026-12-29).
    Who is on which club, and in what order, is Goldy's depth sheet (NHL_TEAMS.nhl and .depth in nhl-teams-data.js, built by
    build_nhl_teams.py, owned by the NHL DataViz thread). Reuses the page's $, esc, DATA, byId and openGoalie. */
 (async () => {
   const T = window.NHL_TEAMS;
-  let wire = null, road = null, work = null, frames = [];   // the goal light frames round the depth chart, Team Defense and the Scoring Heat Map
+  let wire = null, road = null, work = null, frames = [];   // the goal light frames round the depth chart, Team Defense and Shot Charts
   const grid = $("#tmGrid"), stage = $("#tmStage"), adv = $("#tmAdv"), hbox = $("#tmHeat");
   if (!T || !grid || !stage) return;
   let TEAMS, NUMS = {}, MINOR = {}, MNUM = {};   // MINOR: AHL and ECHL team colors by "AHL:SD"; MNUM: the numbers goalies wear there
@@ -242,7 +242,7 @@
     if (!types.some((t) => t[0] === hm.type)) hm.type = null;
     const key = hm.view === "sv" || !types.length ? "" : `<div class="tm-ht"><div role="group" aria-label="Show one shot type">${types.map(([k, n, v]) => `<button type="button" data-ht="${k}" aria-pressed="false" style="--c:var(${k})"><i></i>${n}<b>${v}</b></button>`).join("")}</div></div>`;
     const at = (v) => (v / top * 100).toFixed(1), day = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-    el.innerHTML = `<div class="tm-dh"><h3>Scoring Heat Map</h3><div class="tm-hs">${seg(HV, hm.view, "view", "Show")}${seg(HS, hm.str, "str", "Strength")}</div></div>
+    el.innerHTML = `<div class="tm-dh"><h3>Shot Charts</h3><div class="tm-hs">${seg(HV, hm.view, "view", "Show")}${seg(HS, hm.str, "str", "Strength")}</div></div>
       <div class="tm-hm"><div class="tm-hg"><div>${key}<div class="rink">${gmMap(hm.cells)}</div></div>
         <div class="tm-hr"><dl class="tm-hk"><div><dt>Goals against</dt><dd>${goals.length}</dd></div><div><dt>Shots on goal</dt><dd>${shots.length.toLocaleString()}</dd></div>
           <div><dt>Save %</dt><dd>${fmtSv(svp)}</dd><small>League ${fmtSv(lsv)}</small></div><div><dt>Goals within 20 ft</dt><dd>${pct(near(goals))}</dd><small>League ${pct(near(lgG))}</small></div></dl>
