@@ -174,7 +174,7 @@ html, body { overflow-x: clip; }
   width: 100vw; max-width: none; margin: 0 0 clamp(22px, 3vw, 34px); min-height: 240px; align-items: flex-end;
   padding: 0 max(clamp(16px, 4vw, 40px), calc((100vw - var(--lid-inner)) / 2)) 30px; border: 0; border-radius: 0; color-scheme: dark;
   background: linear-gradient(0deg, var(--lid-fade) 0%, rgba(13,18,17,0) 58%), linear-gradient(90deg, rgba(13,18,17,.85), rgba(13,18,17,0) 62%),
-    var(--lid-img) var(--lid-pos, 60%) 50% / cover no-repeat, #0d1211; }
+    var(--lid-img) var(--lid-pos, 60%) var(--lid-y, 50%) / cover no-repeat, #0d1211; }
 main:has(> .lid-photo) { grid-template-columns: minmax(0, 1fr); }   /* grid pages: keep the 100vw band from widening the column */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lid.lid-photo { --lid-fade: var(--bg); } }
 :root[data-theme="dark"] .lid.lid-photo { --lid-fade: var(--bg); }
