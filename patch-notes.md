@@ -11,6 +11,15 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.54.0 · 30 December 2026
+The NHL Goalie Zone gets its own full-screen page.
+- **All Games:** every game at once on a wall of rinks. Shots fly in as they happen, and a goal lights up its game.
+- **One game:** pick a game on the left and its two goalies face off over the ice. Each shot stays as a column of light, taller the likelier it was to score.
+- **Goals Saved Above Expected:** every goalie tonight, ranked live. Pick one for their shot map, and for links to watch each goal against on NHL.com.
+- **Projected Starters:** who is expected in net for games still to come, with their season line and last five starts.
+- **Save of the Night and Heat Check:** the toughest stops so far, and who is on a roll or under siege.
+- **TV Mode, Pop Out and Replay the Night:** leave it running on a big screen, open it in its own window, or watch the latest night again in about two minutes.
+
 ## v0.53.0 · 30 December 2026
 NHL Goalie Zone, a live toolkit.
 - **NHL Goalie Zone:** every goalie in net tonight on one board, updated while the games are on: saves, goals against, save percentage, Goals Saved Above Expected and every shot by difficulty.

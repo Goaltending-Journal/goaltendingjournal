@@ -37,7 +37,7 @@ for p, (goalies, shots) in zip(games, out):
     want = read_game(p)
     assert len(want["shots"]) == len(shots), p["id"]
     for a, b in zip(want["shots"], shots):
-        assert abs(xg(a) - b.pop("xg")) < 1e-9 and a == b, (p["id"], a, b)
+        b.pop("by", None); b.pop("clip", None); assert abs(xg(a) - b.pop("xg")) < 1e-9 and a == b, (p["id"], a, b)
         n += 1
     assert all(goalies[str(k)]["name"] == v["name"] and goalies[str(k)]["team"] == v["team"] for k, v in want["goalies"].items())
 print(f"live-read.js agrees with build_impact.py on {n} shots")
