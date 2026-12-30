@@ -6,7 +6,7 @@
   const q = (s) => sec.querySelector(s), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), M = GRP_SKIN.metal, SCALE = (window.IMPACT || {}).scale || 1;
   const read = async (p) => { const r = await fetch(RELAY + p, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
   const [model] = await Promise.all([fetch("data/impact/impact-model.json").then((r) => r.json()).then((m) => m.xg), window.GRP_ART || new Promise((r) => addEventListener("grp-art", r, { once: true }))]);
-  const { TEAMS, art, jersey } = window.GRP_ART, col = (c) => M[c] || M.UFA, small = (g) => `<svg class="tm-jy" viewBox="0 0 60 46" aria-hidden="true">${art(TEAMS[g.team], g.no)}</svg>`;
+  const { TEAMS, art, jersey, number } = window.GRP_ART, col = (c) => M[c] || M.UFA, small = (g) => `<svg class="tm-jy" viewBox="0 0 60 46" aria-hidden="true">${art(TEAMS[g.team], g.no)}</svg>`;
 
   let re = null;   // Replay the Night: { t, end, list: [{ g, r }], date }
   let games = [], day = "", view = "board", one = null, when = 0, fails = 0, spare = false, timer = 0, busy = false;
@@ -71,6 +71,18 @@
   const head = (g) => `<div class="lv-m" data-k="m${g.id}"><b>${ON(g) || DONE(g) ? `${g.away} ${g.as ?? 0}, ${g.home} ${g.hs ?? 0}` : `${g.away} at ${g.home}`}</b><span${ON(g) ? ' class="on"' : ""}>${status(g)}</span></div>`;
   const hang = (g) => `<button type="button" class="lv-h" data-k="${g.id}">${jersey(TEAMS[g.team], g.no, g.name)}<span class="ln"><b>${g.sv}</b> <small>saves</small> <span class="${tone(g.up)}">${sg(g.up)}</span></span></button>`;
 
+  // A game still to come: each club's projected starter, season line and last five starts
+  const next1 = (g) => {
+    const S = window.STARTERS || {}, two = (S.games || {})[g.id] || [], year = Object.keys((byId.get(DATA.goalies[0].id) || {}).seasons || {}).concat("2026-27").sort().pop();
+    const side = (p, team) => {
+      if (!p) return `<span class="lv-p">${jersey(TEAMS[team], "", "")}<span class="t"><b>${h(TEAMS[team].name)}</b><small>Not named yet</small></span></span>`;
+      const [id, name, sure] = p, s = ((byId.get(id) || {}).seasons || {})[year], x = ((window.IMPACT || {}).goalies || []).find((y) => y[0] === id);
+      const five = Object.values((window.WORKLOAD || {}).clubs || {}).flat().filter((y) => y[3] === id).sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-5).map((y) => y[4].find((z) => z[0] === id)).filter((z) => z && z[1]).map((z) => 1 - z[2] / z[1]);
+      return `<button type="button" class="lv-p" data-season="${id}">${jersey(TEAMS[team], number(id), name)}<span class="t"><b>${h(name)}</b><small class="${sure ? "sure" : ""}">${sure ? "Confirmed" : "Expected"}</small>${s ? `<small>${s.w}-${s.l}-${s.otl}, ${s.svp.toFixed(3).replace(/^0/, "")}${x ? `, <i class="${tone(x[5])}">${sg(x[5])}</i>` : ""}</small>` : ""}<svg viewBox="0 0 58 24" aria-hidden="true"><path d="M0 23.5H58" stroke="#4a5a60"/>${five.map((v, i) => `<path d="M${i * 12} 23h8v${-Math.max(2, Math.min(21, (v - .8) * 105)).toFixed(1)}h-8z" fill="var(${v >= .9 ? "--lv-save" : "--lv-goal"})"/>`).join("")}</svg></span></button>`;
+    };
+    return `<div class="lv-n">${side(two[0], g.away)}<span class="at"><b>${clock(g.start)}</b>${g.away} at ${g.home}</span>${side(two[1], g.home)}</div>`;
+  };
+
   // Only what changed is redrawn; a goalie with one or two more shots than before flashes
   function fill(box, parts) {
     const old = new Map([...box.children].map((e) => [e.dataset.k, e])); let lamp = false;
@@ -94,12 +106,12 @@
     const me = one && G.find((g) => g.id === one); let lamp = false;
     q("#lvState").innerHTML = replay ? `Replaying ${h(new Date(re.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }))}` : !when ? (fails ? "The scores aren't loading. Trying again shortly." : "Getting tonight's games") : !games.length ? "No NHL games today" : `${live ? '<b class="on">Live</b> ' : ""}${h(new Date(day + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }))}${live ? `, updated ${clock(when)}` : ""}`;
     q(".lv-in h3").textContent = replay ? "The Night in Net" : "Tonight in Net"; q("#lvLead").innerHTML = spare && !replay ? "Goals Saved Above Expected is catching up" : best ? `Leading: <b>${h(best.name)} ${sg(best.up)}</b>` : "";
-    q("#lvAll").hidden = !me; q("#lvBoard").hidden = !!me || view !== "board"; q("#lvRack").hidden = !!me || view !== "rack"; q("#lvOne").hidden = !me; q("#lvNext").hidden = !!me || view !== "rack" || !ahead.length;
+    q("#lvAll").hidden = !me; q("#lvBoard").hidden = !!me || view !== "board" || !G.length; q("#lvRack").hidden = !!me || view !== "rack"; q("#lvOne").hidden = !me; q("#lvUp").hidden = !!me || !ahead.length; if (ahead.length) { const u = q("#lvUp div"), t = ahead.map(next1).join(""); if (u.lvHtml !== t) { u.innerHTML = t; u.lvHtml = t; } }
     sec.querySelectorAll("#lvView button").forEach((b) => b.setAttribute("aria-pressed", !me && b.dataset.v === view));
-    if (me) q("#lvStage").hidden = true; else stage.update(all, { quick: replay, tour: sec.classList.contains("tv") });
+    if (me) q("#lvStage").hidden = true; else stage.update(all, { quick: replay, tour: sec.classList.contains("tv"), soon: ahead.map((g) => { const t = ((window.STARTERS || {}).games || {})[g.id] || []; return [clock(g.start), ...[[t[0], g.away], [t[1], g.home]].map(([p, c]) => `${c} ${p ? p[1] : "not named yet"}`)]; }) });
     if (me) { const w = seen.get(me.id); lamp = !!w && me.ga > w.ga; solo(me, !!w && me.sa > w.sa); }
-    else if (view === "board") lamp = fill(q("#lvRows"), all.flatMap(([g, l]) => [[`m${g.id}`, head(g)], ...l.map((x) => [x.id, row(x, best && x.id === best.id), x])]));
-    else { lamp = fill(q("#lvRack"), G.map((x) => [x.id, hang(x), x])); q("#lvNext").textContent = "Still to come: " + ahead.map((g) => `${g.away} at ${g.home}, ${clock(g.start)}`).join("; "); }
+    else if (view === "board") lamp = fill(q("#lvRows"), all.filter(([g]) => ON(g) || DONE(g)).flatMap(([g, l]) => [[`m${g.id}`, head(g)], ...l.map((x) => [x.id, row(x, best && x.id === best.id), x])]));
+    else { lamp = fill(q("#lvRack"), G.map((x) => [x.id, hang(x), x])); }
     G.forEach((g) => seen.set(g.id, { sa: g.sa, ga: g.ga }));
     const p = q("#lvPanel"); if (lamp) { p.classList.remove("lamp"); void p.offsetWidth; p.classList.add("lamp"); }
     // The frame fills as the games go: three minutes of play to a bar, from every goalie's shots or from this goalie's. It wears the club of the goalie shown, or of the night's leader
@@ -159,6 +171,7 @@
   sec.addEventListener("click", (e) => {
     const k = e.target.closest("[data-k]"), v = e.target.closest("#lvView button");
     if (e.target.closest("#lvTV")) return tv(!sec.classList.contains("tv")); if (e.target.closest("#lvReplay")) return replay();
+    const u = e.target.closest("[data-season]"); if (u) return byId.has(+u.dataset.season) && openGoalie(+u.dataset.season);
     if (e.target.closest("#lvSeason")) return openGoalie(one);
     if (e.target.closest("#lvAll")) one = null; else if (v) { one = null; view = v.dataset.v; } else if (k && k.matches("button")) one = +k.dataset.k; else return;
     draw(); if (k || !one) q("#lvPanel").scrollIntoView({ block: "nearest" });

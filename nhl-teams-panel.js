@@ -85,7 +85,7 @@
       <path class="ol" d="${BODY}"/><path d="M22.5 4.5Q30 8.5 37.5 4.5" fill="none" stroke="${trim.toUpperCase() === "#000000" ? "#fff" : trim}" stroke-width="1.6" stroke-linecap="round"/>
       <text class="nb" x="30" y="15.6" text-anchor="middle" font-size="${Math.min(4.9, 31 / (last.length * .66 || 1)).toFixed(2)}" fill="${ink}" stroke="${edge}">${esc(last)}</text>${n ? `<text class="no" x="30" y="32.5" text-anchor="middle" fill="${ink}" stroke="${edge}">${n}</text>` : ""}</svg>`;
   }
-  window.GRP_ART = { TEAMS, art, jersey }; dispatchEvent(new Event("grp-art"));   // the NHL Goalie Zone draws the same jerseys
+  window.GRP_ART = { TEAMS, art, jersey, number }; dispatchEvent(new Event("grp-art"));   // the NHL Goalie Zone draws the same jerseys
   const svg = (k, n, team = "") => `<svg class="tm-jy" viewBox="0 0 60 46" role="img" aria-label="${team ? esc(team) + " s" : "S"}weater${n ? `, number ${n}` : ""}">${art(k, n)}</svg>`;
   const sweater = (c, id, no) => svg(TEAMS[c], no || number(id));
   // An AHL or ECHL goalie wears the team of their latest game there, or the club's affiliate before a first game. No number found: a blank sweater

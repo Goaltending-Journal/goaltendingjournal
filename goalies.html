@@ -769,7 +769,7 @@ tbody tr:last-child td{border-bottom:0}
       <div class="lv-in"><h3>Tonight in Net</h3><span id="lvLead"></span><button type="button" id="lvAll" hidden>All goalies</button></div>
       <div id="lvStage" hidden></div>
       <div id="lvBoard"><div class="lv-r lv-hd" aria-hidden="true"><span></span><span></span><span>Goalie</span><span>Saves</span><span>Goals Against</span><span>Save %</span><span>Saved Above Expected</span><span>Every shot, by difficulty</span></div><div id="lvRows"></div></div>
-      <div id="lvRack" hidden></div><p id="lvNext" hidden></p>
+      <div id="lvRack" hidden></div><div id="lvUp" hidden><h4>Projected Starters</h4><div></div><p>Season record, Save Percentage and Goals Saved Above Expected. Bars: Save Percentage in each of the last five starts.</p></div>
       <div id="lvOne" hidden></div>
     </div>
   </section>
@@ -1441,6 +1441,7 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
 <script src="goalie-stats-101.js"></script>
 <script src="super-grid-data.js"></script><!-- written by the daily job -->
 <script src="super-grid.js"></script>
+<script src="starters-data.js"></script><!-- written twice a day; the Goalie Zone leaves a starter open without it -->
 <script src="live-read.js"></script>
 <script src="grp-frame.js"></script>
 <script src="live-stage.js"></script>

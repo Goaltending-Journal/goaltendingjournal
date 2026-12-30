@@ -6,7 +6,7 @@ window.LIVE_STAGE = (box, { TEAMS, jersey, col, sg, tone, status, ON, DONE, h, p
   box.innerHTML = `<div class="ls-games" role="group" aria-label="Game on stage"></div><div class="ls-top"><button type="button" class="ls-w a"></button><div class="ls-sc"></div><button type="button" class="ls-w b"></button></div>
     <div class="ls-ice"><canvas role="img" aria-label="Every shot in this game on a full rink"></canvas><div class="ls-say" aria-live="off"></div></div>
     <div class="ls-tug"><span></span><div><i></i></div><span></span><p>Goals Saved Above Expected</p></div>
-    <div class="ls-low"><div><h4>Save of the Night</h4><div class="ls-sn"></div></div><div><h4>Heat Check</h4><div class="ls-hc"></div></div></div>`;
+    <div class="ls-low"><div><h4>Save of the Night</h4><div class="ls-sn"></div></div><div><h4>Heat Check</h4><div class="ls-hc"></div></div><div class="ls-up"><h4>Later Tonight</h4><div></div></div></div>`;
   const q = (s) => box.querySelector(s), cv = q("canvas"), c = cv.getContext("2d"), set = (e, html) => { if (e.lsHtml !== html) { e.innerHTML = html; e.lsHtml = html; } };
   let all = [], on = null, held = false, since = 0, seen = new Map(), fly = [], said = 0, W = 0, H = 0, raf = 0, prev = 0, quick = false, order = [];
   const rgb = (k) => { k = k.length < 5 ? "#" + [...k.slice(1)].map((x) => x + x).join("") : k; return [1, 3, 5].map((i) => parseInt(k.slice(i, i + 2), 16)).join(); };
@@ -98,7 +98,7 @@ window.LIVE_STAGE = (box, { TEAMS, jersey, col, sg, tone, status, ON, DONE, h, p
     if (!cur) { held = false; show([...order].sort((a, b) => heat(b) - heat(a))[0]); }
     else { show(cur); if (!held && now - since > hold) { if (big && big.g !== cur) show(big.g); else if (how.tour || (!ON(cur.g) && order.some((g) => ON(g.g)))) { const pool = order.some((g) => ON(g.g)) ? order.filter((g) => ON(g.g)) : order; if (pool.length > 1 || pool[0] !== cur) show(pool[(pool.indexOf(cur) + 1) % pool.length]); } } }
     const mine = fresh.get(on.g.id) || []; mine.forEach((x, i) => shoot(x, i)); const m = mine.filter((x) => x.x != null && (x.goal || x.xg >= HUGE)).pop(); if (m) setTimeout(() => on && on.g.id === m.who.game.id && say(m), calm.matches ? 0 : quick ? 420 : 800);
-    draw(); run();
+    set(q(".ls-up div"), (how.soon || []).slice(0, 5).map((x) => `<p><b>${x[0]}</b><span>${h(x[1])}<br>${h(x[2])}</span></p>`).join("")); q(".ls-up").classList.toggle("some", !!(how.soon || []).length); draw(); run();
   }
   box.addEventListener("click", (e) => {
     const g = e.target.closest("[data-g]"), s = e.target.closest("[data-s]"), id = e.target.closest("[data-id]");
