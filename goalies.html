@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="goalie-stats-101.css">
 <link rel="stylesheet" href="super-grid.css">
 <link rel="stylesheet" href="live-tracker.css">
+<link rel="stylesheet" href="live-stage.css">
 <link rel="stylesheet" href="goalie-wire.css">
 <link rel="stylesheet" href="goalie-out.css">
 <link rel="stylesheet" href="workload-forensics.css">
@@ -763,9 +764,10 @@ tbody tr:last-child td{border-bottom:0}
 
   <!-- NHL Goalie Zone (Goldy, 2026-12-30): live-tracker.js/.css, live-read.js, grp-frame.js; its data comes through live-relay/ on Cloudflare -->
   <section id="lvSec" aria-labelledby="h-lv">
-    <header class="lv-top"><div><h2 id="h-lv">NHL Goalie Zone</h2><p id="lvState" role="status">Getting tonight's games</p></div><div id="lvView" role="group" aria-label="View"><button type="button" data-v="board" aria-pressed="true">The Board</button><button type="button" data-v="rack" aria-pressed="false">Jersey Room</button></div></header>
+    <header class="lv-top"><div><h2 id="h-lv">NHL Goalie Zone</h2><p id="lvState" role="status">Getting tonight's games</p></div><div id="lvView" role="group" aria-label="View"><button type="button" data-v="board" aria-pressed="true">The Board</button><button type="button" data-v="rack" aria-pressed="false">Jersey Room</button></div><div id="lvDo"><button type="button" id="lvReplay" hidden>Replay the Night</button><button type="button" id="lvTV">TV Mode</button></div></header>
     <div id="lvPanel">
       <div class="lv-in"><h3>Tonight in Net</h3><span id="lvLead"></span><button type="button" id="lvAll" hidden>All goalies</button></div>
+      <div id="lvStage" hidden></div>
       <div id="lvBoard"><div class="lv-r lv-hd" aria-hidden="true"><span></span><span></span><span>Goalie</span><span>Saves</span><span>Goals Against</span><span>Save %</span><span>Saved Above Expected</span><span>Every shot, by difficulty</span></div><div id="lvRows"></div></div>
       <div id="lvRack" hidden></div><p id="lvNext" hidden></p>
       <div id="lvOne" hidden></div>
@@ -1441,6 +1443,7 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
 <script src="super-grid.js"></script>
 <script src="live-read.js"></script>
 <script src="grp-frame.js"></script>
+<script src="live-stage.js"></script>
 <script src="live-tracker.js"></script>
 
 <script>

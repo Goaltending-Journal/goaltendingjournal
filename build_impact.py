@@ -38,7 +38,7 @@ HEADER = ("/* Impact GSAx and goals saved above expected by game situation for e
           "   Rebuilt by build_impact.py from the NHL play-by-play feed (api-web.nhle.com) each morning.\n"
           "   goalies: [id, name, team, shots, goals against, GSAx, Impact GSAx, cells], cells in situation order,\n"
           "   each [shots, goals, expected goals]. Expected goals are scaled so the league total saved above expected is 0\n"
-          "   (scale: that factor, used by the NHL Goalie Zone too). */\n")
+          "   (scale: that factor, used by the NHL Goalie Zone too; last: the latest night's games, for its replay). */\n")
 
 
 def secs(t):
@@ -177,7 +177,9 @@ def write_js(games, season_label, today):
     goalies = [[gid, info.get(gid, {}).get("name", str(gid)), info.get(gid, {}).get("team", ""), o["shots"], o["ga"],
                 round(o["gsax"], 2), round(o["impact"], 2), [[a, b, round(x, 2)] for a, b, x in o["cells"]]]
                for gid, o in sorted(out.items(), key=lambda kv: -kv[1]["impact"])]
-    data = {"season": season_label, "asOf": today.isoformat(), "games": len(games), "scale": round(scale, 4), "situations": SITUATIONS, "goalies": goalies}
+    day = max((g["date"] for g in games.values()), default="")
+    last = {"date": day, "ids": sorted(g["id"] for g in games.values() if g["date"] == day)}
+    data = {"season": season_label, "asOf": today.isoformat(), "games": len(games), "scale": round(scale, 4), "last": last, "situations": SITUATIONS, "goalies": goalies}
     OUT.write_text(f"{HEADER}window.IMPACT = {json.dumps(data, ensure_ascii=False, separators=(',', ':'))};\n", encoding="utf-8")
     print(f"Wrote Impact GSAx for {len(goalies)} goalies from {len(rows)} shots across {len(games)} games to {OUT.name}.")
 

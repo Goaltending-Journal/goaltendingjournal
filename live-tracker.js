@@ -8,7 +8,9 @@
   const [model] = await Promise.all([fetch("data/impact/impact-model.json").then((r) => r.json()).then((m) => m.xg), window.GRP_ART || new Promise((r) => addEventListener("grp-art", r, { once: true }))]);
   const { TEAMS, art, jersey } = window.GRP_ART, col = (c) => M[c] || M.UFA, small = (g) => `<svg class="tm-jy" viewBox="0 0 60 46" aria-hidden="true">${art(TEAMS[g.team], g.no)}</svg>`;
 
+  let re = null;   // Replay the Night: { t, end, list: [{ g, r }], date }
   let games = [], day = "", view = "board", one = null, when = 0, fails = 0, spare = false, timer = 0, busy = false;
+  const scored = (r) => { r.shots.forEach((s) => { if (s.x != null) s.xg = LIVE_READ.xg(s, model) * SCALE; }); return r; };
   const seen = new Map(), read1 = new Map();   // seen: shots on the board per goalie; read1: each game's last read
   const sum = (a, f) => a.reduce((n, x) => n + f(x), 0);
   const line = (g, s) => { const ga = sum(s, (x) => x.goal), xs = s.filter((x) => x.x != null), x = sum(xs, (z) => z.xg), up = x - sum(xs, (z) => z.goal); let run = 0; for (let i = s.length; i-- && !s[i].goal;) run++;
@@ -30,7 +32,7 @@
       await Promise.all(games.filter((g) => ON(g) || DONE(g)).map(async (g) => {
         const sig = [g.state, g.shots, g.as, g.hs, g.period].join(), was = read1.get(g.id);
         if (was && was.sig === sig && (was.shots.length >= g.shots || ++was.tries > 4)) return;
-        const r = LIVE_READ.game(await read(`/game/${g.id}`)); r.shots.forEach((s) => { if (s.x != null) s.xg = LIVE_READ.xg(s, model) * SCALE; });
+        const r = scored(LIVE_READ.game(await read(`/game/${g.id}`)));
         read1.set(g.id, { ...r, sig, tries: was && was.sig === sig ? was.tries : 0 });
       }));
       fails = 0; spare = false; when = Date.now();
@@ -57,8 +59,8 @@
 
   /* ---------- the goalies ---------- */
   function goalies(g) {
-    const r = read1.get(g.id); if (!r) return [];
-    if (spare && r.spare) return r.spare.map((b) => ({ id: b.id, name: b.name, team: b.team, no: (r.goalies[b.id] || {}).no || "", s: [], sa: b.saves + b.ga, ga: b.ga, sv: b.saves, x: null, up: null, run: null, game: g }));
+    const r = re ? g.read : read1.get(g.id); if (!r) return [];
+    if (!re && spare && r.spare) return r.spare.map((b) => ({ id: b.id, name: b.name, team: b.team, no: (r.goalies[b.id] || {}).no || "", s: [], sa: b.saves + b.ga, ga: b.ga, sv: b.saves, x: null, up: null, run: null, game: g }));
     const by = new Map(); r.shots.forEach((s) => { if (!by.has(s.g)) by.set(s.g, []); by.get(s.g).push(s); });
     return [...by].map(([id, s]) => ({ ...line(r.goalies[id] || { id, name: "", no: "", team: s[0].home ? g.home : g.away }, s), game: g })).sort((a, b) => (a.team === g.home) - (b.team === g.home));
   }
@@ -84,12 +86,17 @@
     old.forEach((e) => e.remove()); return lamp;
   }
   function draw() {
+    const live0 = games.some(ON); q("#lvReplay").hidden = !re && (live0 || !when || !(games.some(DONE) || last1())); q("#lvReplay").textContent = re ? (re.t < re.end ? "Stop replay" : "Back to tonight") : "Replay the Night";
+    if (re) return paint(reGames(), true); paint(games);
+  }
+  function paint(games, replay) {
     const all = games.map((g) => [g, goalies(g)]), G = all.flatMap(([, l]) => l), best = G.filter((g) => g.up != null).sort((a, b) => b.up - a.up)[0], live = games.some(ON), ahead = games.filter((g) => !ON(g) && !DONE(g));
     const me = one && G.find((g) => g.id === one); let lamp = false;
-    q("#lvState").innerHTML = !when ? (fails ? "The scores aren't loading. Trying again shortly." : "Getting tonight's games") : !games.length ? "No NHL games today" : `${live ? '<b class="on">Live</b> ' : ""}${h(new Date(day + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }))}${live ? `, updated ${clock(when)}` : ""}`;
-    q("#lvLead").innerHTML = spare ? "Goals Saved Above Expected is catching up" : best ? `Leading: <b>${h(best.name)} ${sg(best.up)}</b>` : "";
+    q("#lvState").innerHTML = replay ? `Replaying ${h(new Date(re.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }))}` : !when ? (fails ? "The scores aren't loading. Trying again shortly." : "Getting tonight's games") : !games.length ? "No NHL games today" : `${live ? '<b class="on">Live</b> ' : ""}${h(new Date(day + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }))}${live ? `, updated ${clock(when)}` : ""}`;
+    q(".lv-in h3").textContent = replay ? "The Night in Net" : "Tonight in Net"; q("#lvLead").innerHTML = spare && !replay ? "Goals Saved Above Expected is catching up" : best ? `Leading: <b>${h(best.name)} ${sg(best.up)}</b>` : "";
     q("#lvAll").hidden = !me; q("#lvBoard").hidden = !!me || view !== "board"; q("#lvRack").hidden = !!me || view !== "rack"; q("#lvOne").hidden = !me; q("#lvNext").hidden = !!me || view !== "rack" || !ahead.length;
     sec.querySelectorAll("#lvView button").forEach((b) => b.setAttribute("aria-pressed", !me && b.dataset.v === view));
+    if (me) q("#lvStage").hidden = true; else stage.update(all, { quick: replay, tour: sec.classList.contains("tv") });
     if (me) { const w = seen.get(me.id); lamp = !!w && me.ga > w.ga; solo(me, !!w && me.sa > w.sa); }
     else if (view === "board") lamp = fill(q("#lvRows"), all.flatMap(([g, l]) => [[`m${g.id}`, head(g)], ...l.map((x) => [x.id, row(x, best && x.id === best.id), x])]));
     else { lamp = fill(q("#lvRack"), G.map((x) => [x.id, hang(x), x])); q("#lvNext").textContent = "Still to come: " + ahead.map((g) => `${g.away} at ${g.home}, ${clock(g.start)}`).join("; "); }
@@ -100,6 +107,38 @@
     const series = fed.length ? Array.from({ length: Math.ceil(end / 180) }, (_, i) => { const w = fed.filter((x) => Math.max(0, Math.ceil(x.s / 180) - 1) === i); return { s: 8 * sum(w, (x) => .35 + (x.xg || 0) * 4), sv: w.length ? 1 - sum(w, (x) => x.goal) / w.length : .9 }; }) : [];
     const [color, color2] = col((me || best || {}).team); p.style.setProperty("--k", color); frame.set({ color: hex(color), color2: hex(color2), series, slots: Math.max(series.length, 20) });
   }
+  /* ---------- Replay the Night: every game from the opening faceoff together, in about two minutes ---------- */
+  const last1 = () => (window.IMPACT || {}).last;
+  const reGames = () => re.list.map(({ g, r }) => {
+    const t = re.t, over = t >= g.end, p = Math.min(Math.floor(t / 1200) + 1, Math.ceil(g.end / 1200)), left = Math.max(0, p * 1200 - t - (p > 3 ? 900 : 0));
+    return { ...g, state: over ? "FINAL" : "LIVE", as: over ? g.as : r.goals.filter((x) => !x.home && x.s <= t).length, hs: over ? g.hs : r.goals.filter((x) => x.home && x.s <= t).length, period: p, type: p > 3 ? "OT" : "REG", break: false, clock: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`, read: { ...r, shots: r.shots.filter((x) => x.s <= t) } };
+  });
+  async function replay() {
+    if (re) { clearInterval(re.tick); re = null; one = null; seen.clear(); stage.reset(); draw(); return wake(); }
+    q("#lvReplay").disabled = true;
+    try {
+      let list = games.filter((g) => DONE(g) && read1.has(g.id)).map((g) => ({ g, r: read1.get(g.id) })), date = day;
+      if (!list.length) { const n = last1(); date = n.date; list = (await Promise.all(n.ids.map((id) => read(`/game/${id}`).then((j) => ({ g: { id, away: j.awayTeam.abbrev, home: j.homeTeam.abbrev, as: j.awayTeam.score, hs: j.homeTeam.score, start: j.startTimeUTC, last: (j.gameOutcome || {}).lastPeriodType }, r: scored(LIVE_READ.game(j)) })).catch(() => null)))).filter(Boolean); }
+      list = list.filter((x) => x.r.shots.length); if (!list.length) throw new Error("no games");
+      list.forEach((x) => { x.g = { ...x.g, end: x.g.last && x.g.last !== "REG" ? Math.max(3660, ...x.r.shots.map((s) => s.s), ...x.r.goals.map((s) => s.s)) : 3600 }; });
+      re = { t: 0, list, date, end: Math.max(...list.map((x) => x.g.end)) }; one = null; view = "board"; seen.clear(); stage.reset();
+      re.tick = setInterval(() => { if (document.hidden || !sec.classList.contains("on")) return; re.t = Math.min(re.end, re.t + 15); draw(); if (re.t >= re.end) clearInterval(re.tick); }, 500);
+      draw();
+    } catch (e) { q("#lvState").textContent = "The replay isn't loading. Try again in a minute."; }
+    q("#lvReplay").disabled = false;
+  }
+
+  /* ---------- TV Mode: the stage fills the screen and moves from game to game by itself ---------- */
+  let awake = null, tour = 0;
+  async function tv(on) {
+    sec.classList.toggle("tv", on); document.documentElement.classList.toggle("lv-tv", on); q("#lvTV").textContent = on ? "Exit TV Mode" : "TV Mode"; clearInterval(tour);
+    if (on) { one = null; stage.free(); tour = setInterval(draw, 5000); try { await sec.requestFullscreen(); } catch (e) { /* phones without it still get the page-wide view */ } try { awake = await navigator.wakeLock.request("screen"); } catch (e) { /* the screen may dim */ } }
+    else { if (document.fullscreenElement) document.exitFullscreen(); if (awake) awake.release(); awake = null; }
+    draw();
+  }
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && sec.classList.contains("tv")) tv(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && sec.classList.contains("tv")) tv(false); });
+
   const hex = (c) => (c.length < 5 ? "#" + [...c.slice(1)].map((x) => x + x).join("") : c);
 
   /* ---------- one goalie: the attacking end at real NHL size, in feet: 85 wide, corners 28, goal line 11 out, blue line 64 from the goal line ---------- */
@@ -110,14 +149,16 @@
     const o = g.team === g.game.home ? g.game.away : g.game.home, s = g.s.filter((x) => x.x != null);
     const dots = s.map((x, i) => { const X = x.y + 42.5, Y = Math.max(1.4, x.x - 25), l = i === s.length - 1, c = `var(${x.goal ? "--lv-goal" : "--lv-save"})`; return `${l ? `<path d="M${X} ${Y}L42.5 64" stroke="${c}" stroke-width=".3" stroke-dasharray="1 1"/>` : ""}<circle cx="${X}" cy="${Y}" r="${.75 + Math.min(1.7, x.xg * 5)}" fill="${c}" fill-opacity="${l ? 1 : x.goal ? .95 : .5}" stroke="${c}" stroke-width="${l ? .5 : 0}"${l && fresh ? ' class="hit"' : ""}/>`; }).join("");
     const st = [["hero", sg(g.up), "Goals Saved Above Expected", tone(g.up)], ["", g.sv, "Saves"], ["", g.ga, "Goals Against"], ["", pct(g), "Save Percentage"], ["", g.x == null ? "–" : g.x.toFixed(1), "Expected Goals Against"], ["", g.run ?? "–", "Saves in a row"], ["", s.length ? s.filter((x) => x.xg >= .15).length : "–", "High Quality shots"]];
-    q("#lvOne").innerHTML = `<div><svg class="lv-rink" viewBox="0 0 85 75" role="img" aria-label="Where ${h(g.name)}'s shots came from">${RINK}${dots}</svg><p class="lv-key"><i style="background:var(--lv-save)"></i>Save<i style="background:var(--lv-goal)"></i>Goal<span>Bigger dot, harder chance</span></p></div>
+    q("#lvOne").innerHTML = `<div><svg class="lv-rink" viewBox="0 0 85 75" role="img" aria-label="Where ${h(g.name)}'s shots came from">${RINK}${dots}</svg><p class="lv-key"><i style="background:var(--lv-save)"></i>Save<i style="background:var(--lv-goal)"></i>Goal<span>Bigger dot, harder chance</span></p>${g.ga ? `<ol class="lv-ga">${g.s.filter((x) => x.goal).map((x) => { const t = x.s - (x.p - 1) * 1200; return `<li><span>${["", "1st", "2nd", "3rd"][x.p] || "OT"} ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}</span><b>${h(x.by)}</b>${x.xg == null ? "" : `<span>${Math.round(x.xg * 100)}% chance</span>`}${x.clip ? `<a href="${h(x.clip)}" target="_blank" rel="noopener" aria-label="Watch ${h(x.by)}'s goal on NHL.com">Watch</a>` : ""}</li>`; }).join("")}</ol>` : ""}</div>
       <div><div class="lv-who">${jersey(TEAMS[g.team], g.no, g.name)}<div><h3>${h(g.name)}</h3><p>${h(TEAMS[g.team].name)} against ${h(TEAMS[o].name)}</p><p>${g.game.away} ${g.game.as}, ${g.game.home} ${g.game.hs}, ${status(g.game)}</p>${byId.has(g.id) ? `<button type="button" id="lvSeason">Season stats</button>` : ""}</div></div>
       <dl class="lv-st">${st.map(([c, v, l, t]) => `<div class="${c}"><dt>${l}</dt><dd class="${t || ""}">${v}</dd></div>`).join("")}</dl>${strip(g, 90, "lv-pulse")}</div>`;
   }
 
+  const stage = LIVE_STAGE(q("#lvStage"), { TEAMS, jersey, col, sg, tone, status, ON, DONE, h, pct, open(id) { if (sec.classList.contains("tv")) return; one = id; draw(); q("#lvPanel").scrollIntoView({ block: "nearest" }); q("#lvAll").focus({ preventScroll: true }); } });
   const frame = GRP_FRAME(q("#lvPanel"), { skin: SKIN, series: [] });
   sec.addEventListener("click", (e) => {
     const k = e.target.closest("[data-k]"), v = e.target.closest("#lvView button");
+    if (e.target.closest("#lvTV")) return tv(!sec.classList.contains("tv")); if (e.target.closest("#lvReplay")) return replay();
     if (e.target.closest("#lvSeason")) return openGoalie(one);
     if (e.target.closest("#lvAll")) one = null; else if (v) { one = null; view = v.dataset.v; } else if (k && k.matches("button")) one = +k.dataset.k; else return;
     draw(); if (k || !one) q("#lvPanel").scrollIntoView({ block: "nearest" });
