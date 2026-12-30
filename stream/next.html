@@ -3,7 +3,7 @@
 @font-face{font-family:Geist;src:url(../fonts/geist-latin.woff2);font-weight:600}
 @font-face{font-family:Unb;src:url(../fonts/unbounded-700-latin.woff2);font-weight:700}
 /* The looping screen on the Workshops page, and an OBS Browser Source (1920 x 1080). Date and topic come from sessions.js.
-   ?status=Starting%20soon changes the word at the top right; ?scene=conference is the Virtual Conference version.
+   ?status=Starting%20soon changes the word at the top right.
    A 12 second loop: every animation length divides 12s, so the last frame meets the first. Only transforms move, to stay light. */
 html,body{margin:0;height:100%;overflow:hidden;background:#0d1211;color:#e9f0ee}
 .gl{position:absolute;inset:0;background:radial-gradient(circle at 74% 50%,#4b706a66,transparent 46%)}
@@ -25,10 +25,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d1211;color:#e9f0ee}
 <div class="g">GRP</div><div class="of">OFFLINE</div>
 <div class="tx a" id="a"></div><div class="tx b" id="b"></div>
 <div class="pr"><i></i></div><script src="sessions.js"></script><script>
-const q = new URLSearchParams(location.search), conf = q.get("scene") === "conference", next = window.GRP_NEXT;
+const q = new URLSearchParams(location.search), next = window.GRP_NEXT;
 const lines = (id, list) => list.forEach((t, k) => { const s = document.createElement("span"), i = document.createElement("i"); i.textContent = t; i.style.setProperty("--l", k * .12 + "s"); s.append(i); document.getElementById(id).append(s); });
 const two = (t) => { const w = t.split(" "); if (w.length < 2) return [t]; let c = 1; for (let k = 1; k < w.length; k++) if (Math.abs(w.slice(0, k).join(" ").length - t.length / 2) < Math.abs(w.slice(0, c).join(" ").length - t.length / 2)) c = k; return [w.slice(0, c).join(" "), w.slice(c).join(" ")]; };
-lines("a", conf ? ["Virtual", "Conference"] : ["Next", "Workshop", "Stream"]);
-lines("b", conf ? ["Online, open", "to the public", "Date to be announced"] : [...two(next ? next.topic : "GRP Workshops"), window.GRP_WHEN(next)]);
+lines("a", ["Next", "Workshop", "Stream"]);
+lines("b", [...two(next ? next.topic : "GRP Workshops"), window.GRP_WHEN(next)]);
 if (q.get("status")) document.querySelector(".of").textContent = q.get("status").toUpperCase();
 </script></body></html>
