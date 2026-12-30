@@ -1,11 +1,11 @@
-/* Goalie Moves on NHL Depth Charts (Goldy, 2026-12-28: "1 on top and 2 underneath"). On top, Elevator Shafts: a shaft per club, the NHL
+/* Daily Moves on NHL Depth Charts (Goldy, 2026-12-28: "1 on top and 2 underneath"). On top, Elevator Shafts: a shaft per club, the NHL
    at the top and the AHL at the bottom, and each goalie's sweater riding between them on the chosen day. Underneath, the Broadcast Board:
    the latest moves up to that day on steel flaps. One date control runs both. Data: goalie-wire-data.js (build_goalie_wire.py, daily job).
    Only goalies who have moved since the season began are here. The wire says who moved, not where everyone started, so a goalie's
    first floor is read back from the first move: a recall means the goalie began in the AHL.
-   GRP_WIRE(stage, opts) returns { open, stop }; nhl-teams-panel.js opens it from the Goalie Moves tile. */
+   GRP_WIRE(stage, opts) returns { open, stop }; nhl-teams-panel.js opens it from the Daily Moves tile. */
 window.GRP_WIRE = (stage, { teams, body, art, number, farm, open: profile }) => {
-  const W = window.GOALIE_WIRE, METAL = GRP_LAMP.metal, DAY = 864e5, ms = (d) => Date.parse(d + "T00:00:00Z"), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const W = window.GOALIE_WIRE, METAL = GRP_SKIN.metal, DAY = 864e5, ms = (d) => Date.parse(d + "T00:00:00Z"), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const S0 = ms((window.GOAL_MAP && GOAL_MAP.from) || "2026-09-28"), END = Math.round((ms(W.asOf) - S0) / DAY), at = (d) => Math.round((ms(d) - S0) / DAY);
   const label = (n) => new Date(S0 + n * DAY).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -83,7 +83,7 @@ window.GRP_WIRE = (stage, { teams, body, art, number, farm, open: profile }) => 
 
   function open() {
     per = 0; flaps = ""; stage.style.cssText = "--p:#6b5326;--s:#C9A45C";
-    stage.innerHTML = `<div class="tm-head"><div><small>NHL and AHL</small><h3>Goalie Moves</h3></div></div>
+    stage.innerHTML = `<div class="tm-head"><div><small>NHL and AHL</small><h3>Daily Moves</h3></div></div>
       <div class="gw"><div class="gw-ctl"><button type="button" id="gwPlay">Play</button><input type="range" id="gwDay" min="0" max="${END}" step="1" aria-label="Date"><b id="gwDate"></b></div>
       <div id="gwLift"></div><p id="gwWho" aria-live="polite">${REST}</p></div><div class="gw-b" id="gwBoard"></div>`;
     set(END); shafts();
