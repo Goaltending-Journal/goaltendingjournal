@@ -1,0 +1,5 @@
+# Deploy from this folder: npx wrangler deploy. Then once: npx wrangler secret put PUCKAPI_KEY (paste the key when asked; it never goes in this repo)
+name = "live-goalie-zone"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
