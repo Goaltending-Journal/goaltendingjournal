@@ -15,7 +15,7 @@
 - **GRP Briefs:** the Briefs page is now home to our breakdowns of research papers and studies, from foundational studies to emerging research. They also have their own spot on the homepage. The page has a new header photo.
 - **Monthly Journal:** the Monthly Briefs are now the Monthly Journal, a Toolkit. It is the first step toward a preprint journal for new goaltending research.
 - **NHL Depth Charts:** the scoring heat map is now Shot Charts, in its own frame, so each club has three: depth chart, Team Defense and Shot Charts.
-- **NHLDATA:** the page is wider, matching the Oracles, and club frames have clear space on both sides so nothing crowds them.
+- **NHLDATA:** the page is wider, matching the Oracles, and club frames have more clear space around them so nothing crowds them.
 - **Workshops:** the page now looks like a live stream, with a looping "Next Workshop Stream" screen and camera frames for the moderator and the featured researcher. The next three months sit under the cameras, and the Virtual Conference is marked as coming soon.
 - **Oracles:** the gold frame has cleaner lines, and the three dots from our GRP ring logo now sit on each corner. The How To Use tab is gone: each Oracle now explains itself at the bottom right, and Research Fields lead the left side. Each tab has its own icon again. The page also has a new header photo.
 - **NHL Depth Charts:** the page now opens on the Anaheim Ducks, and the extra title above the team tiles is gone. All the tiles now share one font.

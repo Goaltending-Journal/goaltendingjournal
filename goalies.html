@@ -67,7 +67,6 @@ button,input,select{font:inherit;color:inherit}
 /* a clean rule between the stats and each visualizer */
 /* One frame: a side rail (season leader, season, views) beside one section at a time (Goldy picked layout B, 2026-11-02) */
 .gframe{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px 58px;align-items:start}
-@media (min-width:881px){#tmSec{padding-right:20px}}   /* a club frame is shown whole: its skin reaches about 45px outside the panel, so the menu and the window edge stay clear of it */
 .grail{position:sticky;top:76px;display:grid;gap:18px}   /* open rail, no box (Goldy, 2026-12-14, frame A) */
 .grail h5{margin:0 0 8px;font:500 11px/1 var(--f-data);letter-spacing:.12em;text-transform:uppercase;color:var(--fog)}
 .grail .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line)}
@@ -175,7 +174,7 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-t.on{z-index:3;transform:skewX(-10deg) translateY(-3px) scale(1.07);box-shadow:0 0 0 2px #e6cb8e,0 0 20px 1px color-mix(in srgb,#c9a45c 45%,transparent),0 18px 30px -12px rgba(0,0,0,.9)}
 /* Team Defense under the stage: one frame in the club's colours, with Rank beads and the support map (Goldy, 2026-12-22) */
 /* both frames wear the open club's colors and the chosen skin: dossier-frame.js */
-.tm-fr+.tm-fr{margin-top:44px}.tm-fr:has(>[hidden]){display:none}
+.tm-fr+.tm-fr{margin-top:68px}.tm-fr:has(>[hidden]){display:none}
 .tm-adv{overflow:hidden;background:var(--bg)}
 .tm-dh{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap;padding:18px 24px 16px;
   background:linear-gradient(100deg,color-mix(in srgb,var(--p) 60%,transparent),color-mix(in srgb,var(--p) 12%,transparent) 55%,transparent),linear-gradient(transparent calc(100% - 2px),var(--s) calc(100% - 2px)),#0d1211}
