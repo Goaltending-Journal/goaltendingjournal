@@ -164,5 +164,5 @@
 .o3m::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--bg);clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
 .o3m .o3-main{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
 @media (max-width:880px){.o3m .o3-main{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}}
-@media (prefers-reduced-motion:reduce){@media (max-width:880px){.o3m .or-tabs{clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%,0 var(--cut));}.o3m .or-tabs button:first-child{padding-left:28px}.o3m .or-tabs button:last-child{padding-right:28px}}
+@media (max-width:880px){.o3m .or-tabs{clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%,0 var(--cut))}.o3m .or-tabs button:first-child{padding-left:28px}.o3m .or-tabs button:last-child{padding-right:28px}}
 @media (min-width:881px) and (max-width:1180px){.o3m .or-tabs button{padding:0 6px;font-size:12.5px}.o3m .or-tabs button:last-child{padding-right:14px}}
