@@ -95,10 +95,9 @@
     else { lamp = fill(q("#lvRack"), G.map((x) => [x.id, hang(x), x])); q("#lvNext").textContent = "Still to come: " + ahead.map((g) => `${g.away} at ${g.home}, ${clock(g.start)}`).join("; "); }
     G.forEach((g) => seen.set(g.id, { sa: g.sa, ga: g.ga }));
     const p = q("#lvPanel"); if (lamp) { p.classList.remove("lamp"); void p.offsetWidth; p.classList.add("lamp"); }
-    // The frame is fed by the night: every goalie's saves, or this goalie's shots three minutes at a time. It wears the club of the goalie shown, or of the night's leader
-    let series = G.map((g) => ({ s: g.sv, sv: g.sa ? g.sv / g.sa : 0 }));
-    if (me) { const end = Math.max(180, ...me.s.map((x) => x.s)); series = Array.from({ length: Math.ceil(end / 180) + 1 }, (_, i) => { const w = me.s.filter((x) => x.s > i * 180 - 180 && x.s <= i * 180); return { s: 8 * sum(w, (x) => .35 + (x.xg || 0) * 4), sv: w.length ? 1 - sum(w, (x) => x.goal) / w.length : .9 }; }); }
-    if (new Set(series.map((x) => x.s)).size < 2) series = [];
+    // The frame fills as the games go: three minutes of play to a bar, from every goalie's shots or from this goalie's. It wears the club of the goalie shown, or of the night's leader
+    const fed = me ? me.s : G.flatMap((g) => g.s), end = Math.max(3600, ...fed.map((x) => x.s));
+    const series = fed.length ? Array.from({ length: Math.ceil(end / 180) }, (_, i) => { const w = fed.filter((x) => Math.max(0, Math.ceil(x.s / 180) - 1) === i); return { s: 8 * sum(w, (x) => .35 + (x.xg || 0) * 4), sv: w.length ? 1 - sum(w, (x) => x.goal) / w.length : .9 }; }) : [];
     const [color, color2] = col((me || best || {}).team); p.style.setProperty("--k", color); frame.set({ color: hex(color), color2: hex(color2), series, slots: Math.max(series.length, 20) });
   }
   const hex = (c) => (c.length < 5 ? "#" + [...c.slice(1)].map((x) => x + x).join("") : c);
