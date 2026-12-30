@@ -206,3 +206,5 @@ main:has(> .lid-photo) { grid-template-columns: minmax(0, 1fr); }   /* grid page
    Pages size their globe boxes with --oracle-h; the scripts turn at about 0.0000667 radians per millisecond (one turn in about 94 seconds). */
 :root { --oracle-h: clamp(440px, 64svh, 680px); }
 @media (max-width: 760px) { :root { --oracle-h: clamp(360px, 62svh, 480px); } }
+/* No paragraph ends on one stray word (Goldy, 2026-12-29); older browsers ignore it. :where keeps it easy to override */
+:where(p, li, dd, blockquote, figcaption){text-wrap:pretty}
