@@ -289,11 +289,11 @@
   });
   frames = [GRP_LAMP(stage.parentElement, { over: () => grid.querySelector(".tm-t.on") })];
   if (adv) frames.push(GRP_LAMP(adv.parentElement, { lamp: false }));
-  // Goalie Moves (Goldy, 2026-12-28) opens first: every club's call-ups and assignments; goalie-wire.js
+  // Goalie Moves (Goldy, 2026-12-28): every club's call-ups and assignments; goalie-wire.js
   const views = { teams: TEAMS, body: BODY, art, number, farm: (c, name) => { const t = farm(c, "AHL"); return t ? { ...MINOR[t], n: (MNUM[name] || {})[t] || "" } : null; },
     open: (id, name, club) => { const r = [...(T.depth[club] || []), ...((T.nhl || {})[club] || [])].find((x) => (id && x.id === id) || x.name === name) || { id, name }, w = person(r, club); openGoalie(w.id, w); } };
   wire = window.GOALIE_WIRE ? GRP_WIRE(stage, views) : null;
   road = window.GOALIE_OUT ? GRP_OUT(stage, views) : null;   // Injury Tracker (Goldy, 2026-12-28): who is out and when they are expected back
   work = window.WORKLOAD ? GRP_WORK(stage) : null;   // the workload tracker in the chart (Goldy, 2026-12-29); workload-forensics.js
-  select(wire ? "MOVES" : CLUBS[0]);
+  select("ANA");   // always opens on Anaheim (Goldy, 2026-12-29)
 })();
