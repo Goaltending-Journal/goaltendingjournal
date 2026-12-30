@@ -272,9 +272,12 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 @media (prefers-reduced-motion:reduce){.tm-day::before,.tm-ufa-t.new span::before{animation:none}}
 .tm-skins{display:flex;align-items:center;gap:22px;margin-left:auto}
 .tm-skins button,.tm-skins .soon{display:flex;align-items:center;gap:9px;margin:0;padding:4px 0 6px;border:0;border-bottom:2px solid transparent;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit}
-.tm-skins button{cursor:pointer}.tm-skins button:hover{color:var(--chalk)}.tm-skins button[aria-pressed="true"]{color:var(--gold);border-color:currentColor}.tm-skins .soon{opacity:.5}
+.tm-skins button{cursor:pointer}.tm-skins button:hover{color:var(--chalk)}.tm-skins button[aria-pressed="true"]{color:var(--gold);border-color:currentColor}.tm-skins .soons{display:flex;gap:22px;padding-left:22px;border-left:1px solid var(--rule)}.tm-skins .soon{position:relative;cursor:default;color:color-mix(in srgb,currentColor 55%,transparent)}
+/* a grayscaled look at a skin that is not out yet */
+.tm-skins .peek{position:absolute;z-index:30;top:100%;right:0;width:440px;padding:0 0 14px;background:#101010;border:1px solid rgba(255,255,255,.16);text-align:center;color:#a9b4b1;opacity:0;visibility:hidden;transition:opacity .2s}.tm-skins .peek img{display:block;width:100%;height:auto}.tm-skins .peek i{font-style:normal}
+.tm-skins .soon:hover .peek,.tm-skins .soon:focus .peek{opacity:1;visibility:visible}
 .tm-skins svg{width:30px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}.tm-skins .f{fill:currentColor}
-@media (max-width:620px){.tm-skins{margin:0;width:100%;justify-content:space-between;gap:8px;letter-spacing:.08em}.tm-skins svg,.tm-skins>span:first-child{display:none}}
+@media (max-width:620px){.tm-skins{position:relative;flex-wrap:wrap;margin:0;width:100%;justify-content:space-between;gap:8px;letter-spacing:.08em}.tm-skins .soons{width:100%;padding:0;border:0;justify-content:space-between}.tm-skins .soon{position:static}.tm-skins .peek{left:0;right:0;margin:auto;width:min(340px,100%)}.tm-skins svg,.tm-skins>span:first-child{display:none}}
 .tm-grid{display:grid;grid-template-columns:repeat(54,minmax(0,1fr));gap:8px 7px;margin:4px 0 36px;padding:0 4px}
 .tm-grid .tm-t{grid-column:span 3}
 .tm-grid .tm-t span{font:600 clamp(13px,1.15vw,16px)/1 var(--f-data);letter-spacing:.08em;text-indent:.08em}
@@ -795,7 +798,8 @@ tbody tr:last-child td{border-bottom:0}
       <button type="button" data-skin="bracket" aria-pressed="false"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 4H33V21H3Z" stroke-width=".9"/><path d="M2 10V3H13M34 10V3H23M2 16V22H9M34 16V22H27"/></svg>Bracket</button>
       <button type="button" data-skin="edge" aria-pressed="true"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 5V21H33V5" stroke-width=".9"/><path class="f" d="M2 5 12 2.4H24L34 5Z"/></svg>Edge</button>
       <button type="button" data-skin="seam" aria-pressed="false"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M2 3H34V22H2ZM5.5 6.5H30.5V18.5H5.5Z" stroke-width=".9"/></svg>Seam</button>
-      <span class="soon"><svg viewBox="0 0 36 24" aria-hidden="true"><path stroke-dasharray="3 2.6" d="M2 7H34V22H2Z"/><path class="f" d="M13.5 7a4.5 4.5 0 0 1 9 0Z"/></svg>January</span></div></div>
+      <!-- finished skins that are not out yet, in grayscale (Goldy, 2026-12-30); rollover, tap or Tab shows the whole frame -->
+      <span class="soons"><span class="soon" tabindex="0" role="img" aria-label="Deck skin, coming soon"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 6H33V21H3Z" stroke-width=".9"/><path d="M2 12V6L7 3H29L34 6V12M12 3h12"/></svg>Deck<span class="peek"><img src="skins/soon-deck.webp" width="680" height="640" alt="" loading="lazy"><i>Coming soon</i></span></span><span class="soon" tabindex="0" role="img" aria-label="Signal skin, coming soon"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 6H33V21H3Z" stroke-width=".9"/><path d="M2 14V6H12L15 3H21L24 6H34V14"/></svg>Signal<span class="peek"><img src="skins/soon-signal.webp" width="680" height="669" alt="" loading="lazy"><i>Coming soon</i></span></span><span class="soon" tabindex="0" role="img" aria-label="Scope skin, coming soon"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 4H33V21H3Z" stroke-width=".9"/><path d="M3 8h4M3 12.5h6M3 17h4M33 8h-4M33 12.5h-6M33 17h-4"/></svg>Scope<span class="peek"><img src="skins/soon-scope.webp" width="680" height="689" alt="" loading="lazy"><i>Coming soon</i></span></span></span></div></div>
     <div class="tm-grid" id="tmGrid" role="group" aria-label="Clubs"></div>
     <div class="dos tm-fr"><div class="tm-stage" id="tmStage" aria-live="polite"></div></div>
     <div class="dos tm-fr"><div class="tm-adv" id="tmAdv" hidden></div></div>
