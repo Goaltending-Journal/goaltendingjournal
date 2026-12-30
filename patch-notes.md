@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.52.0 · 30 December 2026
+A bigger spot for the Workshops guest.
+- **Workshops:** the featured researcher now has the big camera frame, with Goldy's smaller one under it.
+
 ## v0.51.0 · 29 December 2026
 - **GRP Briefs:** the Briefs page is now home to our breakdowns of research papers and studies, from foundational studies to emerging research. They also have their own spot on the homepage. The page has a new header photo.
 - **Monthly Journal:** the Monthly Briefs are now the Monthly Journal, a Toolkit. It is the first step toward a preprint journal for new goaltending research.
