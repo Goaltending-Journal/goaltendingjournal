@@ -15,7 +15,7 @@
 - **GRP Briefs:** the Briefs page is now home to our breakdowns of research papers and studies, from foundational studies to emerging research. They also have their own spot on the homepage.
 - **Monthly Journal:** the Monthly Briefs are now the Monthly Journal, a Toolkit. It is the first step toward a preprint journal for new goaltending research.
 - **Oracles:** the gold frame has cleaner lines, and the three dots from our GRP ring logo now sit on each corner.
-- **NHL Depth Charts:** the page now opens on the Anaheim Ducks, and the extra title above the team tiles is gone.
+- **NHL Depth Charts:** the page now opens on the Anaheim Ducks, and the extra title above the team tiles is gone. Skins for the team frames now have a home at the top right: Lamps is the first, with the next one coming in January.
 
 ## v0.50.1 · 29 December 2026
 - **Credits:** a new page in About for Trent Swanson and Mountain Town Hockey, who shot the photos on this site, and for the sources behind our stats.
