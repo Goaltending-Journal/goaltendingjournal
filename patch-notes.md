@@ -12,7 +12,7 @@
 -->
 
 ## v0.51.0 · 29 December 2026
-- **GRP Briefs:** the Briefs page is now home to our breakdowns of research papers and studies, from foundational studies to emerging research. They also have their own spot on the homepage.
+- **GRP Briefs:** the Briefs page is now home to our breakdowns of research papers and studies, from foundational studies to emerging research. They also have their own spot on the homepage. The page has a new header photo.
 - **Monthly Journal:** the Monthly Briefs are now the Monthly Journal, a Toolkit. It is the first step toward a preprint journal for new goaltending research.
 - **Oracles:** the gold frame has cleaner lines, and the three dots from our GRP ring logo now sit on each corner. The How To Use tab is gone: each Oracle now explains itself at the bottom right, and Research Fields lead the left side. Each tab has its own icon again. The page also has a new header photo.
 - **NHL Depth Charts:** the page now opens on the Anaheim Ducks, and the extra title above the team tiles is gone. All the tiles now share one font.
