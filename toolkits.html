@@ -314,7 +314,8 @@ main.wrap > .lid{margin-bottom:-24px}
       <li><a href="goalie-research-101.html#l2" data-l="2"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Thesis vs Article</b><small>Lesson 2</small></a></li>
       <li><a href="goalie-research-101.html#l3" data-l="3"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Acronyms Decoded</b><small>Lesson 3</small></a></li>
       <li><a href="goalie-research-101.html#l4" data-l="4"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Foundational Studies</b><small>Lesson 4</small></a></li>
-      <li><a href="goalie-research-101.html#l5" data-l="5"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Continued Learning</b><small>Lesson 5</small></a></li>
+      <li><a href="goalie-research-101.html#l5" data-l="5"><i class="tdot hollow" style="--c: var(--crease)"></i><b>Bridging the Gap</b><small>Lesson 5</small></a></li>
+      <li><a href="goalie-research-101.html#resources"><i class="tdot" style="--c: var(--gold)"></i><b>Toolkit Resources</b><small>Sources and reading</small></a></li>
     </ol>
   </div>
   </section>
@@ -481,7 +482,7 @@ main.wrap > .lid{margin-bottom:-24px}
 /* Research 101 and the Tracking Model Guide: parts done in this browser fill their dot, and the link goes to the next one */
 [["r101", "grj-r101-v1", "r101-go", "l", "Lesson"], ["video", "grj-vag-v1", "vag-go", "s", "Step"]].forEach(([view, key, link, id, word]) => {
   let d = []; try { d = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
-  const rows = [...document.querySelectorAll("#" + view + " .ls a")], go = document.getElementById(link);
+  const rows = [...document.querySelectorAll("#" + view + " .ls a[data-l]")], go = document.getElementById(link);
   rows.forEach((a) => { if (!d.includes(+a.dataset.l)) return;
     a.querySelector(".tdot").classList.remove("hollow"); a.querySelector("small").textContent += " · Done"; });
   const next = rows.map((a) => +a.dataset.l).find((n) => !d.includes(n));

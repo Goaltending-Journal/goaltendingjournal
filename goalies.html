@@ -267,8 +267,10 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 28px;margin:0 4px 14px;font:600 11px/1 var(--f-data);letter-spacing:.14em;text-transform:uppercase;color:var(--fog)}
 .tm-day{margin:0;padding:4px 0 6px}.tm-day b{font-weight:600;color:var(--chalk)}.tm-day[hidden]{display:none}
 .tm-day::before{content:"";display:inline-block;width:7px;height:7px;margin:0 11px 1px 1px;border-radius:50%;background:var(--good);color:var(--good);animation:tm-day 2.6s ease-out infinite}
+/* Daily Moves wears the same dot when the latest update brought a move */
+.tm-ufa-t.new span::before{content:"";position:absolute;top:5px;right:3px;width:6px;height:6px;border-radius:50%;background:#3ddc97;color:#3ddc97;animation:tm-day 2.6s ease-out infinite}
 @keyframes tm-day{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 60%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
-@media (prefers-reduced-motion:reduce){.tm-day::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.tm-day::before,.tm-ufa-t.new span::before{animation:none}}
 .tm-skins{display:flex;align-items:center;gap:22px;margin-left:auto}
 .tm-skins button,.tm-skins .soon{display:flex;align-items:center;gap:9px;margin:0;padding:4px 0 6px;border:0;border-bottom:2px solid transparent;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit}
 .tm-skins button{cursor:pointer}.tm-skins button:hover{color:var(--chalk)}.tm-skins button[aria-pressed="true"]{color:var(--gold);border-color:currentColor}.tm-skins .soon{opacity:.5}
