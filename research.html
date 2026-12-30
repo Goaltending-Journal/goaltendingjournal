@@ -184,12 +184,13 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
 .or-list button:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .or-list button[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 2px 0 0 var(--accent); }
 .or-list button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-/* How to use each Oracle, at the top of the rail; the open tab picks the text (Goldy, 2026-12-29: no How To Use tab) */
+/* How to use each Oracle, at the top of the rail; the open tab picks the text (Goldy's own words, 2026-12-29: no How To Use tab) */
 .o3-tip { padding: 18px 24px 14px; border-bottom: 1px solid var(--rule); }
 .o3-tip summary { display: none; }
 .o3-tip div { display: none; }
 .o3-tip p { margin: 0; font: 13px/1.45 var(--sans); color: var(--fg); }
 .o3-tip p + p { margin-top: 7px; color: var(--muted); }
+.o3-tip span { color: var(--muted); }
 #master[data-tab="master"] .o3-tip [data-for="master"], #master[data-tab="studies"] .o3-tip [data-for="studies"], #master[data-tab="net"] .o3-tip [data-for="net"],
 #master[data-tab="coaching"] .o3-tip [data-for="coaching"], #master[data-tab="database"] .o3-tip [data-for="database"] { display: block; animation: tip-in .35s ease-out; }
 @keyframes tip-in { from { opacity: 0; } }
@@ -446,11 +447,11 @@ figcaption, .cap { font: 13px var(--sans); color: var(--muted); margin-top: 10px
     <aside class="o3-rail" aria-label="Search and research fields">
       <details class="o3-tip" id="o3-tip" open>
         <summary>How to use</summary>
-        <div data-for="master"><p>Every study as a light on a turning globe, with similar studies placed near each other. A study sits higher above the glass the newer it is.</p><p>Drag the globe to turn it any way. Click the globe, then scroll to zoom. Click a study to fly to it and see its closest matches. Search, pick a field or drag down the years below to narrow it.</p></div>
-        <div data-for="studies"><p>Every verified goaltending study, including examined theses, laid out like sunflower seeds with the oldest at the center.</p><p>Each seed is a study. Point at one to read it, or use the arrow keys to step through by year.</p></div>
-        <div data-for="net"><p>The people who study goaltending, each in their main field's color and linked to the people they publish with.</p><p>Drag to spin. Click a researcher, or a name in the A–Z, to open their profile and light their co-authors.</p></div>
-        <div data-for="coaching"><p>Work from across sport on skill acquisition, motor learning and practice design. It is background for coaches, not goaltending evidence.</p><p>Drag to spin. Point at a work to read it, or at a theme below to light it.</p></div>
-        <div data-for="database"><p>Every Evidence study and Coaching work in one searchable, sortable table.</p><p>Search every study and work by title, author, researcher, journal, keyword or DOI. Tick a field below to narrow the results.</p></div>
+        <div data-for="master"><p>Every study is a light, with similar studies clustered together. Newer studies sit higher above the surface.</p><p>Drag the globe to turn it. Click the globe, then scroll to zoom. Click a study to zoom and see related matches.</p></div>
+        <div data-for="studies"><p>Every verified goaltending study laid out like sunflower seeds, with the oldest studies at the center. <span>Each seed is a study, so point at one to read it. The arrow keys step through it by year.</span></p></div>
+        <div data-for="net"><p>The goalie researchers, each one in their main field's color and linked to the people they published works with. <span>Drag to spin, click a researcher, or use the A–Z list to open their profile.</span></p></div>
+        <div data-for="coaching"><p>A collection of general sports research on skill acquisition, motor learning, and practice design. It is coaching research, not goaltending evidence. <span>Drag to spin, point at a work to read it, and use the themes below.</span></p></div>
+        <div data-for="database"><p>Every Evidence study and Coaching work in one searchable, sortable table. <span>Search every study and work by title, author, researcher, journal, keyword or DOI. Tick a field below to narrow the results.</span></p></div>
       </details>
       <script>if (matchMedia("(max-width: 700px)").matches) document.getElementById("o3-tip").open = false;</script>
       <div class="o3-side pe">
