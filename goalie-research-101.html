@@ -39,13 +39,17 @@ h1{margin:0;font:600 clamp(42px,6.4vw,68px)/1 var(--f-display);letter-spacing:-.
 .frame{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(28px,4.6vw,56px);margin-top:clamp(36px,5vw,56px)}
 .railc{border-right:1px solid var(--rule)}
 .lessons{position:sticky;top:84px;padding-right:16px}
-.lessons ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.lessons :is(ol,ul){list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .lessons a{display:flex;align-items:center;gap:11px;padding:9px 10px;color:var(--chalk);font:500 14px/1.3 var(--f-body)}
 .lessons a:hover{text-decoration:none;color:var(--crease)}
 .lessons a.here{color:var(--crease);font-weight:700;box-shadow:inset 2px 0 0 var(--crease)}
 .lessons i{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--crease)}
 .lessons a.ok i{background:var(--crease)}
-.lessons .res-link{margin-top:16px;padding-block:14px 9px;border-top:1px solid var(--rule)}
+.lessons .extra{margin-top:10px}
+.lessons .extra i{border-color:var(--gold);background:var(--gold)}
+.ls-about{margin-top:18px;padding:18px 0 0 10px;border-top:1px solid var(--rule)}
+.ls-about h2{margin:0 0 8px;font:600 15px/1.3 var(--f-display)}
+.ls-about p{margin:0;text-wrap:balance;font-size:13.5px;line-height:1.55;color:var(--fog)}
 .ls-count{display:block;margin:14px 0 0 10px;font-size:13px;color:var(--fog)}
 article{min-width:0}
 .lesson{scroll-margin-top:84px}
@@ -336,9 +340,9 @@ article:not(.js) .lesson+.lesson{margin-top:72px}
   .frame{grid-template-columns:minmax(0,1fr);gap:32px}
   .railc{border-right:0;border-bottom:1px solid var(--rule);padding-bottom:14px}
   .lessons{position:static;padding:0}
-  .lessons ol{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .lessons :is(ol,ul){grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   .lessons a{padding:8px 0}.lessons a.here{box-shadow:none}
-  .ls-count{margin-left:0;margin-top:8px}.lessons .res-link{margin-top:10px;padding-block:12px 6px}
+  .ls-count{margin-left:0;margin-top:8px}.ls-about{padding-left:0}
 }
 @media (max-width:700px){
   #lab-svg .tx{font-size:17px;letter-spacing:.04em}
@@ -385,7 +389,12 @@ article:not(.js) .lesson+.lesson{margin-top:72px}
       <li><a href="#l5" data-l="5"><i></i><span>Bridging the Gap</span></a></li>
     </ol>
     <span class="ls-count" id="ls-count">0 of 5 done</span>
-    <a class="res-link" href="#resources">Toolkit Resources</a>
+    <ul class="extra">
+      <li><a href="#sources"><i></i><span>Toolkit Sources</span></a></li>
+      <li><a href="#more"><i></i><span>More Resources</span></a></li>
+    </ul>
+    <div class="ls-about"><h2>About Research 101</h2>
+      <p>This toolkit is designed to help coaches and users get a basic understanding of sports research and how it operates within goaltending.</p></div>
   </nav></div>
 
   <article id="course">
@@ -736,14 +745,12 @@ article:not(.js) .lesson+.lesson{margin-top:72px}
       <p><a class="go" href="research.html#coaching"><span>Open the Coaching Oracle</span> <i>→</i></a></p>
       </div>
     </details>
-    <div class="lend"><button type="button" class="done" data-l="5"><i></i><span>Mark lesson 5 done</span></button><a class="go" href="#resources"><span>Toolkit Resources</span> <i>→</i></a></div>
+    <div class="lend"><button type="button" class="done" data-l="5"><i></i><span>Mark lesson 5 done</span></button><a class="go" href="#more"><span>More Resources</span> <i>→</i></a></div>
   </section>
 
-  <!-- Toolkit Resources, opened from the rail: every source behind the lessons, then the continued learning list -->
-  <section class="lesson" id="resources" aria-labeledby="h-res">
-    <header><h2 id="h-res">Toolkit Resources</h2></header>
-    <details class="qa" open>
-      <summary><h3>Sources</h3></summary>
+  <!-- The two gold dots in the rail: every source behind the lessons, then the continued learning list -->
+  <section class="lesson" id="sources" aria-labeledby="h-src">
+    <header><h2 id="h-src">Toolkit Sources</h2></header>
       <div class="a refs">
     <p class="src">Bishop D. An applied research model for the sport sciences. <i>Sports Medicine</i>. 2008;38(3):253–263. <a href="https://doi.org/10.2165/00007256-200838030-00005" rel="noopener">doi:10.2165/00007256-200838030-00005</a></p>
     <p class="src">The Physiological Society. What is sport and exercise science? <a href="https://www.physoc.org/careers/sports-science/what-is-sport-and-exercise-science/" rel="noopener">physoc.org</a></p>
@@ -762,9 +769,9 @@ article:not(.js) .lesson+.lesson{margin-top:72px}
     <p class="src">McGill University, Graduate and Postdoctoral Studies. General requirements for Master's and doctoral theses. <a href="https://www.mcgill.ca/gps/thesis/thesis-guidelines/general-requirements" rel="noopener">mcgill.ca</a></p>
     <p class="src">The nine Foundational Studies are listed in full on <a href="toolkits.html#topics">Fields of Study</a>. GRP Ethics &amp; Standards v0.2, Parts 2 and 4.</p>
       </div>
-    </details>
-    <details class="qa" open>
-      <summary><h3>Continued Learning</h3></summary>
+  </section>
+  <section class="lesson" id="more" aria-labeledby="h-more">
+    <header><h2 id="h-more">More Resources</h2></header>
       <div class="a">
       <p>These are learning resources, not evidence. All are free unless noted.</p>
       <div class="res">
@@ -799,7 +806,6 @@ article:not(.js) .lesson+.lesson{margin-top:72px}
       </div>
     </div>
       </div>
-    </details>
   </section>
   </article>
   </div>
@@ -840,7 +846,7 @@ const slideIn = (box) => { if (!calm) [...box.children].forEach((n, i) => n.anim
     links.forEach((a) => { const on = a.getAttribute("href") === "#" + id; a.classList.toggle("here", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
   }
   function follow() {
-    const id = location.hash.slice(1).replace(/^src$/, "resources");
+    const id = location.hash.slice(1).replace(/^(src|resources)$/, "sources");
     if (lessons.some((s) => s.id === id)) { open(id); $(id).scrollIntoView(); }
     else if (!id) open("l1");
   }

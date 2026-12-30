@@ -4,5 +4,5 @@
    x: where to look in the photo when its panel is narrow (0% left, 100% right). */
 window.GRJ_MONTHLY = [
   { issue: 2, month: "2026-12", covers: "November 2026", published: "2026-12-03", file: "monthly-brief/2026-12.md", cover: "photos/briefs/brief-2.jpg", x: "46%" },
-  { issue: 1, month: "2026-11", covers: "October 2026", published: "2026-12-18", file: "monthly-brief/2026-11.md", cover: "photos/briefs/brief-1.jpg", x: "33%" }
+  { issue: 1, month: "2026-11", covers: "October 2026", published: "2026-12-18", file: "monthly-brief/2026-11.md", cover: "photos/briefs/brief-1.jpg", x: "50%" }
 ];
