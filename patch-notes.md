@@ -11,6 +11,11 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.53.0 · 30 December 2026
+NHL Goalie Zone, a live toolkit.
+- **NHL Goalie Zone:** every goalie in net tonight on one board, updated while the games are on: saves, goals against, save percentage, Goals Saved Above Expected and every shot by difficulty.
+- **NHL Goalie Zone:** switch to the Jersey Room to see each goalie's jersey light up on a save, or pick a goalie for their shot map and full night.
+
 ## v0.52.1 · 30 December 2026
 Cal Petersen joins Dallas.
 - **NHL Depth Charts:** Cal Petersen moves from UFA Watch to the Dallas Stars.
