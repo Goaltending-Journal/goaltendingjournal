@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-always="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NHL Goalie Zone · The Goaltending Research Project</title>
+<meta name="description" content="Every goalie in net tonight, live: saves, Goals Saved Above Expected and every shot on the ice as it happens.">
+<meta name="theme-color" content="#070b0d">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://live-goalie-zone.goalieresearch.workers.dev" crossorigin>
+<link rel="stylesheet" href="zone.css">
+</head>
+<body>
+<!-- NHL Goalie Zone (Goldy, 2026-12-30: its own full-screen page). zone.js fills it, zone-rink.js draws the ice, zone.css is the look. The NHL DataViz menu opens this page. -->
+<div id="zone" data-view="wall">
+  <header class="zn-top">
+    <a class="bk" href="goalies.html" aria-label="Back to NHL Goalie DataViz"><span aria-hidden="true">←</span><span class="w"> Back to the site</span></a>
+    <h1>NHL Goalie Zone</h1><p id="znState" role="status">Getting tonight's games</p>
+    <button type="button" id="znReplay" hidden>Replay the Night</button><button type="button" id="znTV">TV Mode</button><button type="button" id="znPop">Pop Out</button>
+  </header>
+  <nav id="znGames" aria-label="Games"></nav>
+  <main id="znMain">
+    <div id="znWall"><div id="znInfo"></div></div>
+    <section id="znGame" aria-label="Game">
+      <div id="znDuel"></div>
+      <div id="znIce"><canvas role="img" aria-label="Every shot in this game on a full rink"></canvas><div class="zn-say"></div></div>
+      <div id="znTug"><span></span><div><i></i></div><span></span><p>Goals Saved Above Expected</p></div>
+      <div id="znSoon"></div>
+      <div id="znOne"></div>
+    </section>
+    <section id="znBest" aria-label="Save of the Night"><h2>Save of the Night</h2><div id="znSaves"></div></section>
+  </main>
+  <aside id="znSide" aria-label="Every goalie tonight"><h2>Goals Saved Above Expected</h2><p id="znLate" hidden>Catching up</p><div id="znRank"></div></aside>
+</div>
+<script src="goalies-data.js"></script>
+<script src="goalie-moves-data.js"></script>
+<script src="workload-data.js"></script>
+<script src="impact-data.js"></script>
+<script src="starters-data.js"></script>
+<script src="dossier-frame.js"></script><!-- the club colors -->
+<script src="goalie-jersey.js"></script>
+<script src="live-read.js"></script>
+<script src="zone-rink.js"></script>
+<script src="zone.js"></script>
+</body>
+</html>

@@ -12,14 +12,13 @@
 -->
 
 ## v0.54.0 · 30 December 2026
-The NHL Goalie Zone gets a stage.
-- **The Duel:** tonight's two goalies face off over a full rink. Every shot flies in as it happens and stays as a column of light, taller the likelier it was to score. Goals and huge saves take over the ice.
-- **Save of the Night:** the three toughest stops so far. Pick one to see it again.
-- **Heat Check:** who is on a roll, who is chasing a shutout, and who is under siege.
-- **TV Mode:** the whole screen, moving from game to game by itself.
-- **Replay the Night:** when no games are on, watch the latest night again in about two minutes.
-- **Projected Starters:** who is expected in net for the games still to come tonight, with their season line and last five starts.
-- **Goals against:** pick a goalie to see who scored on them, with a link to watch each goal on NHL.com.
+The NHL Goalie Zone gets its own full-screen page.
+- **All Games:** every game at once on a wall of rinks. Shots fly in as they happen, and a goal lights up its game.
+- **One game:** pick a game on the left and its two goalies face off over the ice. Each shot stays as a column of light, taller the likelier it was to score.
+- **Goals Saved Above Expected:** every goalie tonight, ranked live. Pick one for their shot map, and for links to watch each goal against on NHL.com.
+- **Projected Starters:** who is expected in net for games still to come, with their season line and last five starts.
+- **Save of the Night and Heat Check:** the toughest stops so far, and who is on a roll or under siege.
+- **TV Mode, Pop Out and Replay the Night:** leave it running on a big screen, open it in its own window, or watch the latest night again in about two minutes.
 
 ## v0.53.0 · 30 December 2026
 NHL Goalie Zone, a live toolkit.

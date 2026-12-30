@@ -1,0 +1,221 @@
+/* NHL Goalie Zone, the full-screen page (goalie-zone.html; Goldy, 2026-12-30): layouts "Control Room" and "The Wall" sharing one left panel of games.
+   Reads the NHL's live feed through our own relay (live-relay/worker.js on Cloudflare), with live-read.js for the shots and expected goals.
+   If the feed is down the relay's backup (PuckAPI) still gives saves and goals against. The rink is zone-rink.js, the look is zone.css, the jerseys goalie-jersey.js.
+   The address keeps the game on screen: goalie-zone.html#2026020640; #replay starts the latest night again. */
+(async () => {
+  const RELAY = "https://live-goalie-zone.goalieresearch.workers.dev", SCALE = (window.IMPACT || {}).scale || 1, HUGE = .2, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const q = (s, e = document) => e.querySelector(s), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), sum = (a, f) => a.reduce((n, x) => n + f(x), 0);
+  const json = (f) => fetch(f).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), read = async (p) => { const r = await fetch(RELAY + p, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
+  const root = q("#zone"), set = (e, html) => { if (e.was !== html) { e.innerHTML = html; e.was = html; return true; } };
+  let model, TEAMS, NUMS;
+  try { [model, { teams: TEAMS }, { numbers: NUMS }] = await Promise.all([json("data/impact/impact-model.json").then((m) => m.xg), json("team-colours.json"), json("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} }))]); }
+  catch (e) { q("#znState").textContent = "The page didn't load fully. Reload to try again."; return; }
+  const M = GRP_SKIN.metal, col = (t) => (M[t] || M.UFA)[0], BIOS = (window.GOALIE_MOVES || {}).bios || {}, byId = new Map(((window.GOALIE_DATA || {}).goalies || []).map((g) => [g.id, g]));
+  const number = (id) => (BIOS[id] || [])[2] || NUMS[id] || "", kit = (t) => TEAMS[t] || { primary: "#33444a", secondary: "#ffffff" }, short = (n) => { const p = String(n).split(" "); return p.length > 1 ? `${p[0][0]}. ${p.slice(1).join(" ")}` : n; };   // J. Oettinger (Goldy, 2026-12-30)
+  const drawn = new Map(), big = (g, slot) => { const k = [slot, g.team, g.no, g.name].join("|"); if (!drawn.has(k)) drawn.set(k, GRP_JERSEY.jersey(kit(g.team), g.no, g.name)); return drawn.get(k); };   // one drawing per goalie and place: a copy would lose its shape when the first is hidden
+
+  let games = [], day = "", when = 0, fails = 0, spare = false, timer = 0, busy = false, re = null;   // re: Replay the Night
+  let on = +location.hash.slice(1) || 0, one = 0, tv = false, tvAt = 0, star = 0, starAt = 0;   // on: the game open (0 = All Games); one: the goalie up close; star: the wall's large tile
+  const plays = new Map(), had = new Map(), had2 = new Map();   // plays: each game's last read; had, had2: shots and score already shown
+  const sg = (v) => (v == null ? "–" : (v >= .05 ? "+" : v <= -.05 ? "−" : "") + Math.abs(v).toFixed(1)), tone = (v) => (v == null ? "" : v >= .05 ? "pos" : v <= -.05 ? "neg" : ""), pct = (sv, sa) => (sa ? (sv / sa).toFixed(3).replace(/^0/, "") : "–"), chance = (x) => Math.round(x.xg * 100) + "%";
+  const ON = (g) => g.state === "LIVE" || g.state === "CRIT", DONE = (g) => g.state === "FINAL" || g.state === "OFF", clock = (iso) => new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const status = (g) => DONE(g) ? `Final${g.last === "OT" ? ", OT" : g.last === "SO" ? ", SO" : ""}` : !ON(g) ? clock(g.start) : g.type === "SO" ? "Shootout" : `${g.break ? "End of " : ""}${g.type === "OT" ? "OT" : ["", "1st", "2nd", "3rd"][g.period] || "OT"}${g.break || !g.clock ? "" : ` ${g.clock.replace(/^0/, "")}`}`;
+  const at = (x) => { const t = x.s - (x.p - 1) * 1200; return `${["", "1st", "2nd", "3rd"][x.p] || "OT"} ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
+
+  /* ---------- reading ---------- */
+  const ready = (r, id) => { r.shots.forEach((s, i) => { s.key = `${id}-${s.s}-${s.g}-${i}`; s.game = id; if (s.x != null) s.xg = LIVE_READ.xg(s, model) * SCALE; }); return r; };
+  async function poll() {
+    if (busy || re) return; busy = true; clearTimeout(timer);
+    try {
+      const j = await read("/score");
+      day = j.currentDate; games = (j.games || []).filter((g) => g.gameType !== 1 && TEAMS[g.awayTeam.abbrev] && TEAMS[g.homeTeam.abbrev]).map((g) => ({ id: g.id, state: g.gameState, start: g.startTimeUTC, away: g.awayTeam.abbrev, home: g.homeTeam.abbrev, as: g.awayTeam.score || 0, hs: g.homeTeam.score || 0, shots: (g.awayTeam.sog || 0) + (g.homeTeam.sog || 0),
+        period: g.period, type: (g.periodDescriptor || {}).periodType, clock: (g.clock || {}).timeRemaining, break: (g.clock || {}).inIntermission, last: (g.gameOutcome || {}).lastPeriodType }));
+      for (const id of [...plays.keys()]) if (!games.some((g) => g.id === id)) plays.delete(id);
+      // a game is read again only when its shots, score or state have moved, or its plays are behind its shot count
+      await Promise.all(games.filter((g) => ON(g) || DONE(g)).map(async (g) => {
+        const sig = [g.state, g.shots, g.as, g.hs, g.period].join(), was = plays.get(g.id);
+        if (was && was.sig === sig && (was.shots.length >= g.shots || ++was.tries > 4)) return;
+        plays.set(g.id, { ...ready(LIVE_READ.game(await read(`/game/${g.id}`)), g.id), sig, tries: was && was.sig === sig ? was.tries : 0 });
+      }));
+      fails = 0; spare = false; when = Date.now();
+    } catch (e) { fails++; if (fails > 1 && games.length) await second(); }
+    busy = false; draw(); next();
+  }
+  // the backup: saves and goals against only
+  async function second() {
+    try {
+      const ids = games.filter((g) => !DONE(g) && Date.parse(g.start) < Date.now()).map((g) => g.id);
+      for (let i = 0; i < ids.length; i += 7) for (const b of (await read(`/backup/${ids.slice(i, i + 7).join()}`)).games) {
+        const g = games.find((x) => x.id === b.id); if (!g) continue;
+        g.state = b.state; g.as = b.away[1]; g.hs = b.home[1]; if (b.period) g.period = b.period; g.clock = "";
+        const r = plays.get(g.id) || { goalies: {}, shots: [], goals: [] }; r.sig = ""; r.spare = b.goalies; plays.set(g.id, r);
+      }
+      spare = true; when = Date.now();
+    } catch (e) { /* keep what is on screen; the next read tries again */ }
+  }
+  function next() {
+    clearTimeout(timer); if (document.hidden || re) return;
+    const soon = games.some((g) => !DONE(g) && Date.parse(g.start) - Date.now() < 6e5);
+    timer = setTimeout(poll, Math.min(12e4, (games.some(ON) ? 15e3 : soon ? 3e4 : 3e5) * (fails ? 2 : 1)));
+  }
+
+  /* ---------- the numbers ---------- */
+  const start = (g, i) => { const p = (((window.STARTERS || {}).games || {})[g.id] || [])[i]; return p ? { id: p[0], name: p[1], sure: p[2] } : null; };
+  // a game with its two goalies in net now (a, b), everyone who has played (all) and every shot with a spot on the ice
+  function look(g) {
+    const r = re ? g.read : plays.get(g.id) || { goalies: {}, shots: [], goals: [] }, by = new Map(); r.shots.forEach((s) => { if (!by.has(s.g)) by.set(s.g, []); by.get(s.g).push(s); });
+    const goalie = (id, s, team) => { const xs = s.filter((x) => x.x != null), x = sum(xs, (z) => z.xg), ga = sum(s, (z) => z.goal), p = r.goalies[id] || {}; let run = 0; for (let i = s.length; i-- && !s[i].goal;) run++;
+      return { id, name: p.name || (byId.get(id) || {}).name || "", no: p.no || number(id), team, s, sa: s.length, ga, sv: s.length - ga, x, up: xs.length ? x - sum(xs, (z) => z.goal) : null, run, g }; };
+    let all = [...by].map(([id, s]) => goalie(id, s, s[0].home ? g.home : g.away));
+    if (!re && spare && r.spare) all = r.spare.map((b) => ({ ...goalie(b.id, [], b.team), name: b.name, sa: b.saves + b.ga, sv: b.saves, ga: b.ga, x: null, run: null }));
+    const side = (home) => { const s = r.shots.filter((x) => x.home === home).pop(), team = home ? g.home : g.away, me = s && all.find((x) => x.id === s.g) || all.filter((x) => x.team === team).pop(); if (me) return me; const p = start(g, home); return p ? goalie(p.id, [], team).name ? goalie(p.id, [], team) : { ...goalie(p.id, [], team), name: p.name } : { ...goalie(0, [], team), name: "" }; };
+    return { g, id: g.id, away: g.away, home: g.home, a: side(0), b: side(1), all, shots: r.shots.filter((x) => x.x != null), goalies: r.goalies };
+  }
+  // how much is going on: live, late and close games first
+  const heat = (n) => (ON(n.g) ? 100 : 0) + (DONE(n.g) ? 0 : (n.g.period || 0) * 6) - Math.abs(n.g.as - n.g.hs) * 5 + n.shots.length / 10;
+
+  /* ---------- drawing ---------- */
+  const rink = ZONE_RINK(q("#znIce canvas"), { col, calm }), tiles = new Map();
+  const score = (g) => (ON(g) || DONE(g) ? [g.as, g.hs] : ["", ""]);
+  const gm = (n) => { const [a, b] = score(n.g); return `<button type="button" class="zn-g${ON(n.g) ? " live" : ""}" data-g="${n.id}" aria-pressed="${n.id === on}" style="--a:${col(n.away)};--b:${col(n.home)}"><b>${n.away}</b><span>${h(short(n.a.name))}</span><strong>${a}</strong><b>${n.home}</b><span>${h(short(n.b.name))}</span><strong>${b}</strong><em>${status(n.g)}</em></button>`; };
+  const who = (x, side) => `<button type="button" class="zn-w ${side}" data-p="${x.id}"${x.s.length ? "" : " disabled"}><span class="j">${big(x, "duel")}</span><span class="t"><b>${h(x.name ? short(x.name) : "Not named yet")}</b><strong>${x.sv}</strong><small>saves</small><small>${x.ga} against, ${pct(x.sv, x.sa)}</small></span></button>`;
+  const season = (id) => { const s = (byId.get(id) || {}).seasons || {}, y = Object.keys(s).sort().pop(), x = y && s[y]; return x && y === SEASON ? x : null; }, SEASON = [...byId.values()].flatMap((g) => Object.keys(g.seasons || {})).sort().pop();
+  const WORK = Object.values((window.WORKLOAD || {}).clubs || {}).flat();
+  // a goalie projected to start: season line and the last five starts, one bar each
+  const due = (g, i) => {
+    const team = i ? g.home : g.away, p = start(g, i), s = p && season(p.id), x = p && ((window.IMPACT || {}).goalies || []).find((y) => y[0] === p.id);
+    const five = p ? WORK.filter((y) => y[3] === p.id).sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-5).map((y) => y[4].find((z) => z[0] === p.id)).filter((z) => z && z[1]).map((z) => 1 - z[2] / z[1]) : [];
+    return `<div class="zn-due"><span class="j">${big({ team, no: p ? number(p.id) : "", name: p ? p.name : "" }, "due")}</span><b>${h(p ? short(p.name) : kit(team).name)}</b><small class="${p && p.sure ? "sure" : ""}">${!p ? "Not named yet" : p.sure ? "Confirmed" : "Expected"}</small>${s ? `<small>${s.w}-${s.l}-${s.otl}, ${s.svp.toFixed(3).replace(/^0/, "")}${x ? `, <span class="${tone(x[5])}">${sg(x[5])}</span>` : ""}</small>` : ""}${five.length ? `<svg viewBox="0 0 58 24" role="img" aria-label="Save Percentage in the last ${five.length} starts: ${five.map((v) => v.toFixed(3).replace(/^0/, "")).join(", ")}"><path d="M0 23.5H58" stroke="#4a5a60"/>${five.map((v, k) => `<path d="M${k * 12} 23h8v${-Math.max(2, Math.min(21, (v - .8) * 105)).toFixed(1)}h-8z" fill="var(${v >= .9 ? "--sv" : "--ga"})"/>`).join("")}</svg>` : ""}</div>`;
+  };
+  const say = (e, x) => { const n = names(x); e.innerHTML = `<b>${x.goal ? "Goal" : x.xg >= HUGE ? "Huge Save" : "Save"}</b><span>${x.goal ? (x.by ? `${h(short(x.by))} beats ${h(short(n))}` : h(short(n))) : `${h(short(n))}${x.by ? ` stops ${h(short(x.by))}` : ""}`}</span><small>${chance(x)} chance to score</small>`; e.className = "zn-say"; void e.offsetWidth; e.className = `zn-say pop${x.goal ? " red" : ""}`; };
+  let N = []; const names = (x) => { const n = N.find((y) => y.id === x.game), g = n && n.all.find((y) => y.id === x.g); return g ? g.name : ""; };
+  const rank = (G) => G.map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}"${x.id === one ? ' aria-current="true"' : ""}><i>${i + 1}</i><span class="j">${big(x, "rank")}</span><span><b>${h(short(x.name))}</b><small>${x.sv} saves, ${pct(x.sv, x.sa)}</small></span><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("");
+  const top = (B) => B.map((x, i) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><span class="j">${big(x.who, `save${i}`)}</span><span><b>${h(short(x.who.name))}</b><small>${x.by ? `on ${h(short(x.by))}, ` : ""}${at(x)}</small></span><strong>${chance(x)}</strong></button>`).join("");
+  function hot(G, live) {
+    const zero = G.filter((x) => x.sa >= 10 && !x.ga && x.run != null).sort((x, y) => y.sv - x.sv).slice(0, 2), fit = G.filter((x) => ON(x.g) || !live), roll = fit.filter((x) => x.run >= 5).sort((x, y) => y.run - x.run)[0];
+    const siege = fit.filter((x) => ON(x.g) && x.s.length).map((x) => { const end = Math.max(...N.find((n) => n.g === x.g).shots.map((s) => s.s)); return [x, x.s.filter((s) => s.s > end - 600).length]; }).filter((x) => x[1] >= 5).sort((x, y) => y[1] - x[1])[0];
+    return [...zero.map((x) => [DONE(x.g) ? "Shutout" : "Shutout watch", x, `${x.sv} saves`]), roll && ["On a roll", roll, `${roll.run} straight saves`], siege && ["Under siege", siege[0], `${siege[1]} shots in 10 minutes`]].filter(Boolean).filter((x, i, l) => l.findIndex((y) => y[1].id === x[1].id) === i).slice(0, 3);
+  }
+  const heatHtml = (l) => l.map(([t, x, w]) => `<button type="button" class="zn-h" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><small>${t}</small><b>${h(short(x.name))}</b><span>${w}</span></button>`).join("");
+
+  function draw() {
+    N = (re ? replayed() : games).map(look); if (on && when && !N.some((n) => n.id === on)) { on = 0; one = 0; }
+    const played = N.filter((n) => ON(n.g) || DONE(n.g)), live = N.some((n) => ON(n.g)), G = N.flatMap((n) => n.all).sort((a, b) => (b.up ?? -99) - (a.up ?? -99)), best = N.flatMap((n) => n.shots.filter((x) => !x.goal).map((x) => ({ ...x, who: n.all.find((y) => y.id === x.g) }))).filter((x) => x.who).sort((a, b) => b.xg - a.xg).slice(0, 3);
+    // what is new since the last draw: shots per game, and goals
+    const fresh = new Map(); N.forEach((n) => { const k = had.get(n.id); if (k != null && n.shots.length > k && n.shots.length - k < 14) fresh.set(n.id, n.shots.slice(k)); had.set(n.id, n.shots.length); });
+    const goals = N.filter((n) => { const k = had2.get(n.id), t = n.g.as + n.g.hs, up = k != null && t > k; had2.set(n.id, t); return up; });
+    const now = Date.now(), pool = live ? N.filter((n) => ON(n.g)) : played.length ? played : N;
+    if (!N.some((n) => n.id === star) || (now - starAt > (re ? 7e3 : 2e4) && (goals.length || !ON(N.find((n) => n.id === star).g)))) { const s = (goals.length ? goals : [...pool].sort((a, b) => heat(b) - heat(a)))[0]; if (s && s.id !== star) { star = s.id; starAt = now; } }
+    if (tv && now > tvAt) { const s = goals[0]; if (s) { on = s.id; tvAt = now + 15e3; } else if (on) { on = 0; tvAt = now + 3e4; } else if (pool.length) { on = [...pool].sort((a, b) => heat(b) - heat(a))[0].id; tvAt = now + 2e4; } one = 0; }
+
+    const long = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+    set(q("#znState"), re ? `Replaying ${h(long(re.date))}` : !when ? (fails ? "The scores aren't loading. Trying again shortly." : "Getting tonight's games") : !games.length ? "No NHL games today" : `${live ? "<b>Live</b> " : ""}${h(long(day))}${live && now - when > 9e4 ? `, last update ${clock(when)}` : ""}`);
+    const last1 = (window.IMPACT || {}).last; q("#znReplay").hidden = !re && (live || (!when && !fails) || !(played.length || last1)); q("#znReplay").textContent = re ? (re.t < re.end ? "Stop Replay" : "Back to Tonight") : "Replay the Night";
+    root.dataset.view = on ? "game" : "wall"; const f = document.activeElement, keep = f && f.closest("#znGames,#znRank,#znSaves,#znWall") && ["g", "p", "s"].map((k) => f.dataset[k] && [f.parentElement.closest("[id]").id, k, f.dataset[k]]).find(Boolean);
+
+    set(q("#znGames"), `<button type="button" class="zn-all" data-g="0" aria-pressed="${!on}">All Games</button>` + N.map(gm).join(""));
+    const n = N.find((x) => x.id === on), v = q("#znGame"), soon = n && !ON(n.g) && !DONE(n.g), me = n && one && n.all.find((x) => x.id === one);
+    if (n) {
+      v.style.setProperty("--a", col(n.away)); v.style.setProperty("--b", col(n.home)); v.dataset.show = soon ? "soon" : me ? "one" : "duel";
+      if (soon) set(q("#znSoon"), `${due(n.g, 0)}<div class="at"><b>${clock(n.g.start)}</b><span>${h(kit(n.away).name)}<br>at ${h(kit(n.home).name)}</span></div>${due(n.g, 1)}`);
+      else if (me) solo(me, n);
+      else {
+        set(q("#znDuel"), `${who(n.a, "a")}<div class="zn-sc"><span>${n.away}</span><b>${n.g.as}</b><b>${n.g.hs}</b><span>${n.home}</span><em class="${ON(n.g) ? "on" : ""}">${status(n.g)}</em></div>${who(n.b, "b")}`);
+        const t = q("#znTug"), [u, w] = [n.a.up, n.b.up], s = t.querySelectorAll("span"); [u, w].forEach((x, i) => { s[i].textContent = sg(x); s[i].className = tone(x); }); t.style.setProperty("--at", 50 + Math.max(-46, Math.min(46, ((u || 0) - (w || 0)) * 13)) + "%");
+        rink.show(n); moment(fresh.get(n.id), q("#znIce .zn-say"));
+      }
+    }
+    set(q("#znRank"), rank(G) || "<p>The first shots will start the list.</p>"); q("#znLate").hidden = !spare || !!re;
+    set(q("#znSaves"), top(best)); wall(n ? [] : N, G, best, hot(G, live), fresh);
+    goals.forEach((x) => root.querySelectorAll(`.zn-g[data-g="${x.id}"],.zn-t[data-g="${x.id}"]`).forEach((e) => { e.classList.remove("hit"); void e.offsetWidth; e.classList.add("hit"); }));
+    if (keep && !document.contains(f)) { const e = q(`#${keep[0]} [data-${keep[1]}="${keep[2]}"]`); if (e) e.focus({ preventScroll: true }); }
+  }
+  const moment = (l, e) => { const m = (l || []).filter((x) => x.goal || x.xg >= HUGE).pop(); if (m) setTimeout(() => say(e, m), calm ? 0 : 800); };
+
+  /* ---------- The Wall: every game at once ---------- */
+  function wall(N, G, best, warm, fresh) {
+    const box = q("#znWall"); if (!N.length) { if (!on) { set(q("#znInfo"), ""); tiles.forEach((t) => t.e.remove()); tiles.clear(); } return; }
+    const wide = box.clientWidth, info = [best.length && ["Best tonight", G.filter((x) => x.up != null).slice(0, 5).map((x) => `<button type="button" class="zn-l" data-p="${x.id}" data-of="${x.g.id}"><b>${h(short(x.name))}</b><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("")], best.length && ["Save of the Night", best.map((x) => `<button type="button" class="zn-l" data-s="${x.key}" data-of="${x.game}"><b>${h(short(x.who.name))}</b><strong class="pos">${chance(x)}</strong></button>`).join("")], warm.length && ["Heat Check", heatHtml(warm)]].filter(Boolean);
+    // columns, then rows until the notes fit in what is left, so the wall always closes with no gaps
+    const cols = wide < 700 ? 2 : N.length < 5 ? 3 : N.length < 14 || wide < 1500 ? 4 : 5, cells = N.length + 3; let rows = Math.max(2, Math.ceil((cells + Math.min(2, info.length)) / cols)), left = cols * rows - cells, k = Math.min(info.length, left), span = [];
+    if (k && left > cols) { const extra = left - cols; k = Math.min(info.length, 3); span = k > 1 ? [extra, ...split(cols, k - 1)] : [cols]; } else if (k) span = split(left, k);
+    box.style.setProperty("--cols", cols); box.style.setProperty("--rows", rows - 1); box.style.setProperty("--foot", k && left >= cols ? ".62fr" : "1fr");
+    const order = [...N].sort((a, b) => (b.id === star) - (a.id === star));
+    order.forEach((n, i) => {
+      let t = tiles.get(n.id);
+      if (!t) { const e = document.createElement("button"); e.type = "button"; e.className = "zn-t"; e.dataset.g = n.id; e.style.setProperty("--a", col(n.away)); e.style.setProperty("--b", col(n.home)); e.innerHTML = '<span class="h"></span><span class="ice"><canvas aria-hidden="true"></canvas></span><span class="up"></span><span class="zn-say"></span>'; t = { e, r: ZONE_RINK(q("canvas", e), { col, calm, mini: true }) }; tiles.set(n.id, t); }
+      if (box.children[i] !== t.e) box.insertBefore(t.e, box.children[i] || null);
+      const large = n.id === star, soon = !ON(n.g) && !DONE(n.g); t.e.classList.toggle("large", large); t.e.classList.toggle("soon", soon);
+      const side = (x, i) => { const p = start(n.g, i); return `<span><b>${x.name ? h(short(x.name)).replace(/^(\S\.) /, "<i>$1 </i>") : h(kit(x.team).name)}</b><small>${soon ? (p ? (p.sure ? "Confirmed" : "Expected") : "Not named yet") : `${x.sv} saves <i class="${tone(x.up)}">${sg(x.up)}</i>`}</small></span>`; };
+      set(q(".h", t.e), `${side(n.a, 0)}<span class="m"><b>${soon ? clock(n.g.start) : `${n.g.as} – ${n.g.hs}`}</b><small>${soon ? `${n.away} at ${n.home}` : status(n.g)}</small></span>${side(n.b, 1)}`);
+      set(q(".up", t.e), soon ? `<span>${big(n.a, "tile")}</span><span>${big(n.b, "tile")}</span>` : ""); if (!soon) t.r.show(n); if (large) moment(fresh.get(n.id), q(".zn-say", t.e));
+    });
+    tiles.forEach((t, id) => { if (!N.some((n) => n.id === id)) { t.e.remove(); tiles.delete(id); } });
+    const e = q("#znInfo"); if (box.lastElementChild !== e) box.append(e); set(e, info.slice(0, k).map(([t, x], i) => `<div style="--span:${span[i]}"><h2>${t}</h2>${x}</div>`).join(""));
+  }
+  const split = (n, k) => Array.from({ length: k }, (_, i) => Math.floor(n / k) + (i < n % k));
+
+  /* ---------- one goalie: the attacking end at real NHL size, in feet: 85 wide, corners 28, goal line 11 out, blue line 64 from the goal line ---------- */
+  const HALF = `<defs><clipPath id="znHalf"><path d="M0 0H85V47A28 28 0 0 1 57 75H28A28 28 0 0 1 0 47Z"/></clipPath></defs><g clip-path="url(#znHalf)" fill="none"><path d="M0 0H85V75H0Z" fill="#152126"/><path d="M0 .5H85" stroke="#4d86d8"/><path d="M0 64H85" stroke="#d2564f" stroke-width=".3"/>
+    <g stroke="#d2564f" stroke-width=".25" opacity=".75">${[20.5, 64.5].map((x) => `<circle cx="${x}" cy="44" r="15"/><circle cx="${x}" cy="44" r="1" fill="#d2564f"/>${[[-1, 1], [1, 1], [-1, -1], [1, -1]].map(([a, b]) => `<path d="M${x + a * 2} ${44 + b * 4.75}V${44 + b * .75}H${x + a * 5}M${x + a * 14.8} ${44 + b * 2.8}H${x + a * 16.9}"/>`).join("")}`).join("")}<path d="M31.5 64 28.5 75M53.5 64 56.5 75"/></g>
+    <path d="M38.5 64V59.5A6 6 0 0 1 46.5 59.5V64Z" fill="#5aa9e644" stroke="#d2564f" stroke-width=".25"/><path d="M39.5 64V66A1.6 1.6 0 0 0 41 67.3H44A1.6 1.6 0 0 0 45.5 66V64Z" fill="#ffffff22" stroke="#ff6d63" stroke-width=".45"/></g><path d="M0 0V47A28 28 0 0 0 28 75H57A28 28 0 0 0 85 47V0" fill="none" stroke="#8ea0a6" stroke-width=".5"/>`;
+  function solo(g, n) {
+    const s = g.s.filter((x) => x.x != null), end = Math.max(3600, ...g.s.map((x) => x.s + 60));
+    const dots = s.map((x, i) => { const c = `var(${x.goal ? "--ga" : "--sv"})`, now = i === s.length - 1; return `<circle cx="${x.y + 42.5}" cy="${Math.max(1.4, x.x - 25)}" r="${.75 + Math.min(1.7, x.xg * 5)}" fill="${c}" fill-opacity="${now || x.goal ? 1 : .5}"${now ? ' stroke="#fff" stroke-width=".35"' : ""}/>`; }).join("");
+    const st = [[g.sv, "Saves"], [g.ga, "Goals Against"], [pct(g.sv, g.sa), "Save Percentage"], [g.x == null ? "–" : g.x.toFixed(1), "Expected Goals Against"], [g.run ?? "–", "Saves in a row"], [s.filter((x) => x.xg >= .15).length, "High Quality shots"]];
+    set(q("#znOne"), `<div class="l"><svg viewBox="0 0 85 75" role="img" aria-label="Where ${h(g.name)}'s shots came from">${HALF}${dots}</svg><p class="zn-k"><i class="sv"></i>Save<i class="ga"></i>Goal<span>Bigger dot, harder chance</span></p></div>
+      <div class="r"><div class="hd"><span class="j">${big(g, "one")}</span><div><h2>${h(short(g.name))}</h2><p>${n.away} ${n.g.as}, ${n.home} ${n.g.hs}, ${status(n.g)}</p><button type="button" class="zn-b" data-g="${n.id}">Back to the game</button></div></div>
+      <p class="up"><strong class="${tone(g.up)}">${sg(g.up)}</strong>Goals Saved Above Expected</p><dl>${st.map(([a, b]) => `<div><dd>${a}</dd><dt>${b}</dt></div>`).join("")}</dl>
+      <svg class="pulse" viewBox="0 0 600 70" preserveAspectRatio="none" role="img" aria-label="Every shot through the game, taller for a harder chance"><path d="M0 69H600${[1200, 2400, 3600].filter((p) => p < end).map((p) => `M${(p / end) * 600} 0V70`).join("")}" stroke="#3b494f" vector-effect="non-scaling-stroke"/>${g.s.map((x) => `<path d="M${(x.s / end) * 600} 69V${69 - Math.max(3, Math.min(1, (x.xg ?? .02) / .4) * 66)}" stroke="var(${x.goal ? "--ga" : "--sv"})" stroke-width="${x.goal ? 4 : 2.4}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>
+      ${g.ga ? `<ol>${g.s.filter((x) => x.goal).map((x) => `<li><span>${at(x)}</span><b>${h(short(x.by))}</b>${x.xg == null ? "" : `<span>${chance(x)} chance</span>`}${x.clip ? `<a href="${h(x.clip)}" target="_blank" rel="noopener" aria-label="Watch ${h(x.by)}'s goal on NHL.com">Watch</a>` : ""}</li>`).join("")}</ol>` : ""}</div>`);
+  }
+
+  /* ---------- Replay the Night: every game from the opening faceoff together, in about two minutes ---------- */
+  const replayed = () => re.list.map(({ g, r }) => {
+    const t = re.t, over = t >= g.end, p = Math.min(Math.floor(t / 1200) + 1, Math.ceil(g.end / 1200)), left = Math.max(0, p * 1200 - t - (p > 3 ? 900 : 0));
+    return { ...g, state: over ? "FINAL" : "LIVE", as: over ? g.as : r.goals.filter((x) => !x.home && x.s <= t).length, hs: over ? g.hs : r.goals.filter((x) => x.home && x.s <= t).length, period: p, type: p > 3 ? "OT" : "REG", break: false, clock: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`, read: { ...r, shots: r.shots.filter((x) => x.s <= t) } };
+  });
+  const clear = () => { had.clear(); had2.clear(); on = 0; one = 0; star = 0; keepAddress(); };
+  async function replay() {
+    if (re) { clearInterval(re.tick); re = null; clear(); draw(); return poll(); }
+    const b = q("#znReplay"); b.disabled = true;
+    try {
+      let list = games.filter((g) => DONE(g) && plays.has(g.id)).map((g) => ({ g, r: plays.get(g.id) })), date = day;
+      if (!list.length) { const n = window.IMPACT.last; date = n.date; list = (await Promise.all(n.ids.map((id) => read(`/game/${id}`).then((j) => ({ g: { id, away: j.awayTeam.abbrev, home: j.homeTeam.abbrev, as: j.awayTeam.score, hs: j.homeTeam.score, start: j.startTimeUTC, last: (j.gameOutcome || {}).lastPeriodType }, r: ready(LIVE_READ.game(j), id) })).catch(() => null)))).filter(Boolean); }
+      list = list.filter((x) => x.r.shots.length); if (!list.length) throw new Error("no games");
+      list.forEach((x) => { x.g = { ...x.g, end: x.g.last && x.g.last !== "REG" ? Math.max(3660, ...x.r.shots.map((s) => s.s), ...x.r.goals.map((s) => s.s)) : 3600 }; });
+      clearTimeout(timer); re = { t: 0, list, date, end: Math.max(...list.map((x) => x.g.end)) }; clear();
+      re.tick = setInterval(() => { if (document.hidden) return; re.t = Math.min(re.end, re.t + 15); draw(); if (re.t >= re.end) clearInterval(re.tick); }, 500); draw();
+    } catch (e) { q("#znState").textContent = "The replay isn't loading. Try again in a minute."; q("#znState").was = ""; }
+    b.disabled = false;
+  }
+
+  /* ---------- TV Mode: nothing but the games, moving between the wall and the biggest moment by itself ---------- */
+  let awake = null, beat = 0;
+  async function television(go) {
+    tv = go; root.classList.toggle("tv", go); q("#znTV").textContent = go ? "Exit TV Mode" : "TV Mode"; clearInterval(beat);
+    if (go) { on = 0; one = 0; tvAt = Date.now() + 3e4; beat = setInterval(() => re || draw(), 5000); try { await document.documentElement.requestFullscreen(); } catch (e) { /* phones without it still get the clean view */ } try { awake = await navigator.wakeLock.request("screen"); } catch (e) { /* the screen may dim */ } }
+    else { if (document.fullscreenElement) document.exitFullscreen(); if (awake) awake.release(); awake = null; }
+    draw();
+  }
+  let still = 0; const stir = () => { root.classList.add("stir"); clearTimeout(still); still = setTimeout(() => root.classList.remove("stir"), 3000); }; addEventListener("mousemove", stir); addEventListener("keydown", stir); addEventListener("touchstart", stir, { passive: true });   // the bar shows only while someone is moving
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && tv) television(false); });
+
+  /* ---------- the controls ---------- */
+  const keepAddress = () => history.replaceState(null, "", on ? `#${on}` : location.pathname);
+  const go = (id, p = 0) => { on = id; one = p; tvAt = Date.now() + 3e4; keepAddress(); draw(); if (innerWidth < 900) q("#znMain").scrollIntoView({ block: "start" }); };
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "znReplay") return replay(); if (b.id === "znTV") return television(!tv);
+    if (b.id === "znPop") return void window.open(location.href, "goaliezone", "popup,width=1440,height=900");
+    const { g, p, s, of } = b.dataset;
+    if (s) { const n = N.find((x) => x.id === +of), x = n && n.shots.find((y) => y.key === s); if (x) { go(+of); rink.again(x); setTimeout(() => say(q("#znIce .zn-say"), x), calm ? 0 : 850); } }
+    else if (p) go(of ? +of : on, +p); else if (g != null) go(+g);
+  });
+  addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (tv) television(false); else if (one) go(on); else if (on) go(0); });
+  addEventListener("hashchange", () => go(+location.hash.slice(1) || 0));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else if (Date.now() - when > 1e4) poll(); else next(); });
+  let sized = 0; addEventListener("resize", () => { clearTimeout(sized); sized = setTimeout(draw, 150); });
+  if (window.opener || window.name === "goaliezone" || !matchMedia("(hover:hover)").matches) q("#znPop").hidden = true;
+  const again = location.hash === "#replay"; draw(); await poll(); if (again) replay();
+})();

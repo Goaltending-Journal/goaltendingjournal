@@ -18,13 +18,12 @@
 <link rel="stylesheet" href="site-nav.css">
 <link rel="stylesheet" href="dossier-frame.css">
 <link rel="stylesheet" href="nhl-oracle.css">
+<script>if(location.hash==="#lvSec")location.replace("goalie-zone.html")</script><!-- the Goalie Zone has its own page (Goldy, 2026-12-30) -->
 <script src="theme.js"></script>
 <script src="page-lid.js" defer></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="stylesheet" href="goalie-stats-101.css">
 <link rel="stylesheet" href="super-grid.css">
-<link rel="stylesheet" href="live-tracker.css">
-<link rel="stylesheet" href="live-stage.css">
 <link rel="stylesheet" href="goalie-wire.css">
 <link rel="stylesheet" href="goalie-out.css">
 <link rel="stylesheet" href="workload-forensics.css">
@@ -74,9 +73,9 @@ button,input,select{font:inherit;color:inherit}
 .grail .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line)}
 .grail .seg button{padding-inline:4px;font-size:12.5px;margin-bottom:-1px}
 .views{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.views button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;background:none;color:var(--chalk);font:500 14px var(--f-body);text-align:left;cursor:pointer}
-.views button i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);flex:none}
-.views button:hover{background:color-mix(in srgb,var(--crease) 8%,transparent)}
+.views :is(button,a){display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;background:none;color:var(--chalk);font:500 14px var(--f-body);text-align:left;text-decoration:none;cursor:pointer}
+.views :is(button,a) i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);flex:none}
+.views :is(button,a):hover{background:color-mix(in srgb,var(--crease) 8%,transparent)}
 .views button[aria-current="true"]{background:color-mix(in srgb,var(--crease) 18%,transparent);font-weight:700}
 .grail{--outside:#C9A45C}
 :root[data-theme="light"] .grail{--outside:#8a6f37}
@@ -88,7 +87,7 @@ button,input,select{font:inherit;color:inherit}
   .gframe{grid-template-columns:minmax(0,1fr)}
   .grail{position:static;grid-template-columns:minmax(0,1fr)}
   .views{display:flex;flex-wrap:wrap;gap:6px}
-  .views button{width:auto;padding:7px 12px;border:1px solid var(--line);font-size:13px}
+  .views :is(button,a){width:auto;padding:7px 12px;border:1px solid var(--line);font-size:13px}
 }
 
 /* site top bar (site-nav.css) spans the full width despite the body padding */
@@ -721,7 +720,7 @@ tbody tr:last-child td{border-bottom:0}
     <nav aria-label="Toolkits"><h5>Toolkits</h5><ul class="views" id="views">
       <li><button type="button" data-v="stSec" style="--c:var(--jade-a)"><i></i>Start Here</button></li>
       <li><button type="button" data-v="tmSec" style="--c:var(--jade-a)"><i></i>NHL Depth Charts</button></li>
-      <li><button type="button" data-v="lvSec" style="--c:var(--jade-a)"><i></i>NHL Goalie Zone</button></li>
+      <li><a href="goalie-zone.html" style="--c:var(--jade-a)"><i></i>NHL Goalie Zone</a></li>
       <li><button type="button" data-v="orSec" style="--c:var(--jade-a)"><i></i>Season Oracle</button></li>
       <li><button type="button" data-v="sgSec" style="--c:var(--jade-a)"><i></i>Stats Super Grid</button></li>
       <li><button type="button" data-v="nstSec" style="--c:var(--jade-a)"><i></i>Advanced Stats 101</button></li>
@@ -748,7 +747,7 @@ tbody tr:last-child td{border-bottom:0}
     </div>
         <section class="tkg" aria-label="Explore"><h3>Explore</h3><ol>
           <li><a href="#tmSec"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9 11.5h6M9 14.5h6"/></svg><span class="tx"><b>NHL Depth Charts</b><span>Every club's goalies, contracts and goaltending staff, plus how its team defense holds up.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#lvSec"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.500-6 4 12 2.500-6h5"/></svg><span class="tx"><b>NHL Goalie Zone</b><span>Every goalie in net tonight, save by save.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="goalie-zone.html"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.500-6 4 12 2.500-6h5"/></svg><span class="tx"><b>NHL Goalie Zone</b><span>Every goalie in net tonight, save by save.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#orSec"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg><span class="tx"><b>Season Oracle</b><span>Every goalie on one globe. Pick a name to see their season at a glance.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#sgSec"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.500h17v15h-17zM3.500 9.500h17M3.500 14.500h17M9 4.500v15M15 4.500v15"/></svg><span class="tx"><b>Stats Super Grid</b><span>Every number we track for every goalie, in one table you can sort and compare.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#nstSec"><span class="n">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V5M17 20v-9"/></svg><span class="tx"><b>Advanced Stats 101</b><span>The numbers analysts use to judge goalies today, worked out with a goalie you pick.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
@@ -759,18 +758,6 @@ tbody tr:last-child td{border-bottom:0}
           <li><a href="#bdcSec"><span class="n">08</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 4h9v5a4.500 4.500 0 0 1-9 0z"/><path d="M7.500 5.500H4.500c0 3 1.200 4.500 3.200 4.800M16.500 5.500h3c0 3-1.200 4.500-3.200 4.800M12 13.500V17M8.500 20h7M9.500 20c0-2 1-3 2.500-3s2.500 1 2.500 3"/></svg><span class="tx"><b>2027 Big Data Cup</b><span>An open hockey analytics competition, with a goalie dataset for 2027.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#subSec"><span class="n">09</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M8 12h8"/></svg><span class="tx"><b>Submit A Toolkit</b><span>Share your own goalie dataviz and get credited on this page.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
         </ol></section>
-    </div>
-  </section>
-
-  <!-- NHL Goalie Zone (Goldy, 2026-12-30): live-tracker.js/.css, live-read.js, grp-frame.js; its data comes through live-relay/ on Cloudflare -->
-  <section id="lvSec" aria-labelledby="h-lv">
-    <header class="lv-top"><div><h2 id="h-lv">NHL Goalie Zone</h2><p id="lvState" role="status">Getting tonight's games</p></div><div id="lvView" role="group" aria-label="View"><button type="button" data-v="board" aria-pressed="true">The Board</button><button type="button" data-v="rack" aria-pressed="false">Jersey Room</button></div><div id="lvDo"><button type="button" id="lvReplay" hidden>Replay the Night</button><button type="button" id="lvTV">TV Mode</button></div></header>
-    <div id="lvPanel">
-      <div class="lv-in"><h3>Tonight in Net</h3><span id="lvLead"></span><button type="button" id="lvAll" hidden>All goalies</button></div>
-      <div id="lvStage" hidden></div>
-      <div id="lvBoard"><div class="lv-r lv-hd" aria-hidden="true"><span></span><span></span><span>Goalie</span><span>Saves</span><span>Goals Against</span><span>Save %</span><span>Saved Above Expected</span><span>Every shot, by difficulty</span></div><div id="lvRows"></div></div>
-      <div id="lvRack" hidden></div><div id="lvUp" hidden><h4>Projected Starters</h4><div></div><p>Season record, Save Percentage and Goals Saved Above Expected. Bars: Save Percentage in each of the last five starts.</p></div>
-      <div id="lvOne" hidden></div>
     </div>
   </section>
 
@@ -1433,6 +1420,7 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
 <script src="goalie-out.js"></script>
 <script src="workload-data.js"></script><!-- written by the daily job; the workload tracker shows only when it is there -->
 <script src="workload-forensics.js"></script>
+<script src="goalie-jersey.js"></script>
 <script src="nhl-teams-panel.js"></script>
 <script src="impact-data.js"></script>
 <script src="impact-panel.js"></script>
@@ -1441,11 +1429,6 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
 <script src="goalie-stats-101.js"></script>
 <script src="super-grid-data.js"></script><!-- written by the daily job -->
 <script src="super-grid.js"></script>
-<script src="starters-data.js"></script><!-- written twice a day; the Goalie Zone leaves a starter open without it -->
-<script src="live-read.js"></script>
-<script src="grp-frame.js"></script>
-<script src="live-stage.js"></script>
-<script src="live-tracker.js"></script>
 
 <script>
 /* Toolkits: the rail shows one section at a time; the choice is kept in the address (#gmSec) and in this browser */
