@@ -1,4 +1,4 @@
-/* Live Goalie Tracker (#lvSec on goalies.html; Goldy, 2026-12-30): every goalie in net tonight on one framed board, or as jerseys, and one goalie up close.
+/* NHL Goalie Zone (#lvSec on goalies.html; Goldy, 2026-12-30): every goalie in net tonight on one framed board, or as jerseys, and one goalie up close.
    Reads the NHL's live feed through our own relay (live-relay/worker.js on Cloudflare), with live-read.js for the shots and expected goals.
    If the feed is down the relay's backup (PuckAPI) still gives saves and goals against. The frame is grp-frame.js; SKIN names the one it wears. */
 (async function () {

@@ -38,7 +38,7 @@ HEADER = ("/* Impact GSAx and goals saved above expected by game situation for e
           "   Rebuilt by build_impact.py from the NHL play-by-play feed (api-web.nhle.com) each morning.\n"
           "   goalies: [id, name, team, shots, goals against, GSAx, Impact GSAx, cells], cells in situation order,\n"
           "   each [shots, goals, expected goals]. Expected goals are scaled so the league total saved above expected is 0\n"
-          "   (scale: that factor, used by the Live Goalie Tracker too). */\n")
+          "   (scale: that factor, used by the NHL Goalie Zone too). */\n")
 
 
 def secs(t):

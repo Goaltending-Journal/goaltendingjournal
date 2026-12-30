@@ -1,4 +1,4 @@
-/* Live Goalie Tracker: live-tracker.js. Dark in both themes, inside one digital frame (grp-frame.js needs 48px clear above, 40 at the sides, 20 below; 15 at the sides on a phone) */
+/* NHL Goalie Zone: live-tracker.js. Dark in both themes, inside one digital frame (grp-frame.js needs 48px clear above, 40 at the sides, 20 below; 15 at the sides on a phone) */
 @property --k{syntax:"<color>";inherits:true;initial-value:#d9b872}
 #lvSec{--lv-save:#6fe0c0;--lv-goal:#ff5a4f}
 #lvSec [hidden]{display:none!important}

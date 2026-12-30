@@ -1,4 +1,4 @@
-"""Train a stronger expected goals model for the Live Goalie Tracker on Goldy's 3090, and test it fairly against the one the site uses.
+"""Train a stronger expected goals model for the NHL Goalie Zone on Goldy's 3090, and test it fairly against the one the site uses.
 
   python analysis/live-xg/train.py --cache D:/nhl-pbp          (pulls eleven seasons once, then trains; needs: pip install xgboost numpy)
   python analysis/live-xg/train.py --selftest                  (made-up shots, no downloads)

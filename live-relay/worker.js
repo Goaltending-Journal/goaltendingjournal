@@ -1,4 +1,4 @@
-/* The Live Goalie Tracker's relay, a Cloudflare Worker. The NHL's live feed can't be read from another website's page, so the page
+/* The NHL Goalie Zone's relay, a Cloudflare Worker. The NHL's live feed can't be read from another website's page, so the page
    asks this instead. It hands over two NHL answers unchanged and keeps each for a few seconds, so many viewers cost the NHL one read.
    If the NHL feed is down, /backup gives saves and goals against from PuckAPI's free game call (secret PUCKAPI_KEY, set in Cloudflare).
      /score            tonight's games
