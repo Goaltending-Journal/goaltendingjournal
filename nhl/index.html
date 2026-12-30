@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NHL Goalie Zone · The Goaltending Research Project</title>
+<title>NHL GoalieZone · The Goaltending Research Project</title>
 <meta name="description" content="Every goalie in net tonight, live: saves, Goals Saved Above Expected and every shot on the ice as it happens.">
-<meta name="theme-color" content="#070b0d">
+<meta name="theme-color" content="#020405">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -13,27 +13,33 @@
 <link rel="stylesheet" href="../zone.css">
 </head>
 <body>
-<!-- NHL Goalie Zone (Goldy, 2026-12-30: its own full-screen page, at goalieresearch.com/nhl). zone.js fills it, zone-rink.js draws the ice, zone.css is the look. The NHL DataViz menu opens this page. -->
-<div id="zone" data-view="wall">
-  <header class="zn-top">
-    <a class="bk" href="../goalies.html" aria-label="Back to NHL Goalie DataViz"><span aria-hidden="true">←</span><span class="w"> Back to the site</span></a>
-    <h1>NHL Goalie Zone</h1><p id="znState" role="status">Getting tonight's games</p>
-    <button type="button" id="znReplay" hidden>Replay the Night</button><button type="button" id="znTV">TV Mode</button><button type="button" id="znPop">Pop Out</button>
-  </header>
-  <nav id="znGames" aria-label="Games"></nav>
-  <main id="znMain">
-    <div id="znWall"><div id="znInfo"></div></div>
-    <section id="znGame" aria-label="Game">
-      <div id="znDuel"></div>
-      <div id="znIce"><canvas role="img" aria-label="Every shot in this game on a full rink"></canvas><div class="zn-say"></div></div>
-      <div id="znTug"><span></span><div><i></i></div><span></span><p>Goals Saved Above Expected</p></div>
-      <div id="znSoon"></div>
-      <div id="znOne"></div>
-    </section>
-    <section id="znBest" aria-label="Save of the Night"><h2>Save of the Night</h2><div id="znSaves"></div></section>
-  </main>
-  <aside id="znSide" aria-label="Every goalie tonight"><h2>Goals Saved Above Expected</h2><p id="znLate" hidden>Catching up</p><div id="znRank"></div></aside>
-</div>
+<!-- NHL Goalie Zone (Goldy, 2026-12-30: its own full-screen page, at goalieresearch.com/nhl, in the look "The Feed" with a camera button to "Overhead").
+     zone.js fills it, zone-rink.js draws the arena, the shots and the frame, zone.css is the look, nhl/img holds the renders. The NHL DataViz menu opens this page. -->
+<div id="zone" data-view="wall" data-cam="feed"><div id="znStage">
+  <div id="znIn">
+    <nav id="znRail" aria-label="Games"><div class="top"><h1>GoalieZone</h1><button type="button" id="znAll" data-g="0" aria-label="All games" title="All games"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h7v7H1zM12 1h7v7h-7zM1 12h7v7H1zM12 12h7v7h-7z"/></svg></button></div><div id="znGames"></div></nav>
+    <main id="znMain">
+      <div id="znBar"><p id="znState" role="status">Getting tonight's games</p><div id="znTools">
+        <button type="button" id="znCam" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h13v10H2zM15 11l7-4v10l-7-4"/></svg><span>Overhead</span></button>
+        <button type="button" id="znReplay" aria-label="Replay the night" title="Replay the night" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M7 2v4h4"/></svg></button>
+        <button type="button" id="znTV" aria-label="TV mode" title="TV mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+        <button type="button" id="znPop" aria-label="Open in its own window" title="Open in its own window"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3h8v8M21 3l-9 9M17 14v7H3V7h7"/></svg></button>
+        <a href="../goalies.html" aria-label="Back to the site" title="Back to the site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a></div></div>
+      <section id="znGame" aria-label="Game">
+        <div id="znFeed"><div class="art"><canvas class="bg" aria-hidden="true"></canvas><img data-l="a" src="img/feed-goala.webp" alt="" decoding="async"><img data-l="b" src="img/feed-goalb.webp" alt="" decoding="async"><canvas class="ice" role="img" aria-label="Every shot in this game on the ice. Pick a shot for its details"></canvas></div></div>
+        <div id="znOver"><div class="cam a"><div class="in"><div class="art"><canvas class="bg" aria-hidden="true"></canvas><img data-l="b" src="img/over-goalb.webp" alt="" decoding="async"><canvas class="ice" role="img" aria-label="Every shot on the away goalie, from straight above. Pick a shot for its details"></canvas></div></div><canvas class="fr" aria-hidden="true"></canvas></div><div class="cam b"><div class="in"><div class="art"><canvas class="bg" aria-hidden="true"></canvas><img data-l="b" src="img/over-goalb.webp" alt="" decoding="async"><canvas class="ice" role="img" aria-label="Every shot on the home goalie, from straight above. Pick a shot for its details"></canvas></div></div><canvas class="fr" aria-hidden="true"></canvas></div></div>
+        <div id="znDuel"></div>
+        <div class="zn-say"></div>
+        <div id="znShot" role="group" aria-label="Shot" hidden></div>
+        <div id="znSoon"></div>
+        <div id="znOne"></div>
+      </section>
+      <div id="znWall"></div>
+      <aside id="znSide" aria-label="Every goalie tonight"><h2><abbr title="Goals Saved Above Expected">GSAx</abbr></h2><p id="znLate" hidden>Catching up</p><div id="znRank"></div><div id="znSaves"></div><div id="znHeat"></div></aside>
+    </main>
+  </div>
+  <canvas id="znFrame" aria-hidden="true"></canvas>
+</div></div>
 <script src="../goalies-data.js"></script>
 <script src="../goalie-moves-data.js"></script>
 <script src="../workload-data.js"></script>

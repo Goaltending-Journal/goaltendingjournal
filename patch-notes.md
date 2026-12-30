@@ -11,6 +11,14 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.55.0 · 30 December 2026
+NHL GoalieZone goes on the air.
+- **The Feed:** every game now plays out in a full 3D arena inside its own frame, with both goalies, the score and every shot on the ice.
+- **Home ice:** the building, center ice and boards take the home team's colors.
+- **Overhead:** one button cuts to a camera straight above each goalie.
+- **Every shot is clickable:** see the shooter, the distance and the chance to score. Goals link to the video on NHL.com.
+- **All games:** the grid button shows every rink at once, beside the live Goals Saved Above Expected ranking.
+
 ## v0.54.0 · 30 December 2026
 The NHL Goalie Zone gets its own full-screen page.
 - **All Games:** every game at once on a wall of rinks. Shots fly in as they happen, and a goal lights up its game.
