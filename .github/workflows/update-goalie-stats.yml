@@ -74,6 +74,10 @@ jobs:
         continue-on-error: true
         run: python3 build_goalie_moves.py
 
+      - name: List the goalies still waiting for a first NHL game or start
+        continue-on-error: true
+        run: python3 build_goalie_firsts.py
+
       - name: Read the goalie moves off the NHL transaction wire
         continue-on-error: true
         env:
@@ -110,7 +114,7 @@ jobs:
         run: |
           git config user.name "goalie-stats-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in goalies-data.js goalies-uncertainty-data.js data/nst goal-map-data.js data/goal-map impact-data.js data/impact data/checks panes/index.html data/panes oracle-hud-data.js data/oracle goalie-moves-data.js goalie-wire-data.js goalie-out-data.js starters-data.js goalie-careers-data.js data/moves nhl-teams-data.js super-grid-data.js data/minors workload-data.js; do
+          for f in goalies-data.js goalies-uncertainty-data.js data/nst goal-map-data.js data/goal-map impact-data.js data/impact data/checks panes/index.html data/panes oracle-hud-data.js data/oracle goalie-moves-data.js goalie-wire-data.js goalie-out-data.js starters-data.js goalie-careers-data.js goalie-firsts-data.js data/moves nhl-teams-data.js super-grid-data.js data/minors workload-data.js; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then
