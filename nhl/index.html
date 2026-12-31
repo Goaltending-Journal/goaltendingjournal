@@ -24,6 +24,7 @@
         <button type="button" id="znReplay" aria-label="Replay the night" title="Replay the night" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M7 2v4h4"/></svg></button>
         <button type="button" id="znTV" aria-label="TV mode" title="TV mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
         <button type="button" id="znPop" aria-label="Open in its own window" title="Open in its own window"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3h8v8M21 3l-9 9M17 14v7H3V7h7"/></svg></button>
+        <button type="button" id="znGear" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="znSet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9M12 4h6v6h-6zM6 14h6v6H6z"/></svg></button>
         <a href="../goalies.html" aria-label="Back to the site" title="Back to the site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a></div></div>
       <section id="znGame" aria-label="Game">
         <div id="znFeed"><div class="art"><canvas class="bg" aria-hidden="true"></canvas><img data-l="a" src="img/feed-goala.webp" alt="" decoding="async"><img data-l="b" src="img/feed-goalb.webp" alt="" decoding="async"><canvas class="ice" role="img" aria-label="Every shot in this game on the ice. Pick a shot for its details"></canvas></div></div>
@@ -40,6 +41,7 @@
     <!-- the other DataViz toolkits (Goldy, 2026-12-30), in a new tab so the game stays on -->
     <nav id="znMore" aria-label="More from NHL DataViz"><a href="../goalies.html#tmSec" target="_blank" rel="noopener" title="Depth Charts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.500c0 4.400-3 7.400-7 9-4-1.600-7-4.600-7-9V6zM9 11.500h6M9 14.500h6"/></svg><span>Depth Charts</span></a><a href="../goalies.html#orSec" target="_blank" rel="noopener" title="Season Oracle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12a8.500 8.500 0 1 0 17 0a8.500 8.500 0 1 0-17 0zM8.400 12a3.600 8.500 0 1 0 7.200 0a3.600 8.500 0 1 0-7.200 0zM3.500 12h17"/></svg><span>Season Oracle</span></a><a href="../goalies.html#sgSec" target="_blank" rel="noopener" title="Super Grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 4.500h17v15h-17zM3.500 9.500h17M3.500 14.500h17M9 4.500v15M15 4.500v15"/></svg><span>Super Grid</span></a></nav>
   </div>
+  <section id="znSet" aria-label="Settings" hidden><button type="button" id="znShut" aria-label="Close settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2>Frame</h2><div id="znSkins"></div><h2>Favorite Team</h2><div id="znClubs"></div></section>
   <canvas id="znFrame" aria-hidden="true"></canvas>
 </div></div>
 <script src="../goalies-data.js"></script>

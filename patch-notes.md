@@ -11,6 +11,12 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.56.0 · 30 December 2026
+Make NHL GoalieZone your own.
+- **Settings:** pick your frame (Signal, Deck or Scope) and your favorite team, and the frame wears that team's colors every time you visit.
+- **Overhead for every game:** the button now sits on the All Games page too, and shows each rink from straight above.
+- **More room for the games:** the list of goalies on the right is slimmer, with no more cut-off names.
+
 ## v0.55.1 · 30 December 2026
 Sharper Expected Goals.
 - **New Expected Goals model:** trained on 816,073 NHL shots since 2015-16. It also weighs what happened just before each shot, and it beat the old model in all three seasons we tested.

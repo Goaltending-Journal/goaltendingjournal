@@ -1,10 +1,11 @@
 /* The NHL Goalie Zone's pictures (zone.js feeds them; Goldy, 2026-12-30: "The Feed", with a camera button to "Overhead").
    The arena is rendered in Blender (nhl/img: base picture, the two clubs' lights in white, the goal lights in red) and dressed here:
    ZONE_ARENA.dress(canvas, camera, { a, b, home }) paints the lights in the clubs' colors and the ice in the home club's.
-   ZONE_ARENA.frame(canvas, skin, x, y, w, h, size, A, B) draws a frame skin around a box, club A's color on the left, club B's on the right.
+   ZONE_ARENA.frame(canvas, skin, x, y, w, h, size, A, B) draws a frame skin around a box, club A's color on the left, club B's on the right;
+   with a third color C, one club's own frame: A all round and C at the middle.
    ZONE_ARENA.ice(canvas, camera, { calm }) puts the shots on the ice. It returns show({ id, shots }, big) for the game now, again(shot) to fly one in
    once more, hold(shot) to keep one marked, near(x, y) for the shot under a point, spot(shot) for where it stands, and draw().
-   Cameras: feed (the TV camera), over (straight down on one end) and tile (small, on the wall).
+   Cameras: feed (the TV camera), over (straight down on one end), tile (small, on the wall) and plan (the whole sheet from straight above, on the wall).
    A shot is { key, home: 1 if the home goalie faced it, x, y in feet from center ice, xg: 0 to 1, goal }. The away goalie guards the left end. */
 window.ZONE_ARENA = (() => {
   const HERE = new URL("nhl/img/", document.currentScript.src), kept = {};
@@ -15,13 +16,20 @@ window.ZONE_ARENA = (() => {
     over: [[0, 2.01754379, 0, 0], [-1.61403513, 0, 0, 93.61403656], [0, 0, -1, 92]],
     tile: [[3.03259516, 0, 0, 0], [0, 3.43376231, 4.18751431, .00016526], [0, .77326775, -.63407964, 323.30328369]],
   };
-  const eye = (cam) => { const [X, Y, D] = CAM[cam], dot = (m, x, y, z) => m[0] * x + m[1] * y + m[2] * z + m[3]; return (x, y, z, w, h) => { const d = dot(D, x, y, z); return [(dot(X, x, y, z) / d + 1) / 2 * w, (1 - dot(Y, x, y, z) / d) / 2 * h, 1 / d]; }; };
+  const eye = (cam) => { if (cam === "plan") return (x, y, z, w, h) => [(x + 103) / 206 * w, (46 - y) / 92 * h, .003]; const [X, Y, D] = CAM[cam], dot = (m, x, y, z) => m[0] * x + m[1] * y + m[2] * z + m[3]; return (x, y, z, w, h) => { const d = dot(D, x, y, z); return [(dot(X, x, y, z) / d + 1) / 2 * w, (1 - dot(Y, x, y, z) / d) / 2 * h, 1 / d]; }; };
   const hex = (k) => (k.length < 5 ? "#" + [...k.slice(1)].map((x) => x + x).join("") : k);
   const round = (cx, cy, r, a = 0, b = Math.PI * 2, n = 48) => Array.from({ length: n + 1 }, (_, i) => [cx + r * Math.cos(a + (b - a) * i / n), cy + r * Math.sin(a + (b - a) * i / n)]);
   const Q = Math.PI / 2, wall = (o) => [...round(72, 14.5, 28 + o, 0, Q, 16), ...round(-72, 14.5, 28 + o, Q, 2 * Q, 16), ...round(-72, -14.5, 28 + o, 2 * Q, 3 * Q, 16), ...round(72, -14.5, 28 + o, 3 * Q, 4 * Q, 16)];
 
+  // the whole sheet from straight above: the overhead picture of one end, turned both ways, with each club's light on its goalie's end
+  async function plan(cv, id, { a, b, home }) {
+    const ends = ["a", "b"].map((k) => { const e = document.createElement("canvas"); return dress(e, "over", { a: "", b: k === "a" ? a : b, home }).then(() => e); }), [L, R] = await Promise.all(ends); if (cv.id_ !== id) return; if (!L.id_ || !R.id_) { cv.id_ = ""; return; }
+    const k = 5, w = cv.width = 206 * k, h = cv.height = 92 * k, c = cv.getContext("2d"), long = 115 * k, tall = 91.2 * k;
+    [[L, 1], [R, -1]].forEach(([e, s]) => { c.setTransform(1, 0, 0, 1, w / 2, h / 2); c.rotate(s * Math.PI / 2); c.drawImage(e, -tall / 2, 0, tall, long); }); c.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
   async function dress(cv, cam, { a, b, home: [H1, H2] }) {
-    const id = [cam, a, b, H1, H2].join(); if (cv.id_ === id) return; cv.id_ = id;
+    const id = [cam, a, b, H1, H2].join(); if (cv.id_ === id) return; cv.id_ = id; if (cam === "plan") return plan(cv, id, { a, b, home: [H1, H2] });
     const base = await img(cam + "-base"), lights = await Promise.all([["a", a], ["b", b]].filter(([k]) => cam !== "over" || k === "b").map(async ([k, f]) => [await img(`${cam}-${k}`), hex(f)]));
     if (!base || cv.id_ !== id) { if (!base) cv.id_ = ""; return; }
     const w = cv.width = base.width, h = cv.height = base.height, c = cv.getContext("2d"), P = eye(cam); c.drawImage(base, 0, 0);
@@ -39,24 +47,24 @@ window.ZONE_ARENA = (() => {
 
   // the corners and the middle piece of a frame keep their shape; only the plain runs between them stretch. Cuts are in the art's own pixels
   const CUT = { signal: [[0, 392, 398, 736, 742, 1134], [0, 560, 566, 880, 886, 1068]], other: [[0, 300, 306, 828, 834, 1134], [0, 540, 546, 800, 806, 1068]] };
-  async function frame(cv, skin, x, y, w, h, s, A, B) {
-    const id = cv.id_ = [skin, x, y, w, h, s, A, B, cv.clientWidth, cv.clientHeight].join(), metal = await img(skin + "-m"), light = await img(skin + "-l"); if (!metal || !light || cv.id_ !== id || !cv.clientWidth) return;
+  async function frame(cv, skin, x, y, w, h, s, A, B, C) {
+    const id = cv.id_ = [skin, x, y, w, h, s, A, B, C, cv.clientWidth, cv.clientHeight].join(), metal = await img(skin + "-m"), light = await img(skin + "-l"); if (!metal || !light || cv.id_ !== id || !cv.clientWidth) return;
     const [xs, ys] = CUT[skin] || CUT.other, R = Math.min(2, (window.devicePixelRatio || 1) * 1.25), k = 1.5, c = cv.getContext("2d"); cv.width = cv.clientWidth * R; cv.height = cv.clientHeight * R;
     const tw = w + 92 * s, th = h + 168 * s, fix = [xs[1] * s, (xs[3] - xs[2]) * s, (xs[5] - xs[4]) * s], gap = (tw - fix[0] - fix[1] - fix[2]) / 2, foot = (ys[5] - ys[4]) * s, room = th - ys[1] * s - foot;
     const X = [0, fix[0], fix[0] + gap, fix[0] + gap + fix[1], tw - fix[2], tw], Y = [0, ys[1] * s, ys[1] * s + room * .02, ys[1] * s + room * .98, th - foot, th]; if (room < 0) Y[1] = Y[2] = Y[3] = Y[4] = th - foot;
     const put = (im, t) => { for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { const end = room < 0 && !j ? (th - foot) / s : ys[j + 1]; if (X[i + 1] > X[i] && Y[j + 1] > Y[j]) t.drawImage(im, xs[i] * k, ys[j] * k, (xs[i + 1] - xs[i]) * k, (end - ys[j]) * k, (x - 46 * s + X[i]) * R, (y - 112 * s + Y[j]) * R, (X[i + 1] - X[i]) * R + .6, (Y[j + 1] - Y[j]) * R + .6); } };
     put(metal, c); const o = document.createElement("canvas"); o.width = cv.width; o.height = cv.height; const z = o.getContext("2d"), g = z.createLinearGradient(x * R, 0, (x + w) * R, 0); put(light, z); z.globalCompositeOperation = "source-in";
-    [[0, A], [.42, A], [.58, B], [1, B]].forEach(([p, f]) => g.addColorStop(p, f)); z.fillStyle = g; z.fillRect(0, 0, o.width, o.height);
+    (C ? [[0, A], [.4, A], [.47, C], [.53, C], [.6, A], [1, A]] : [[0, A], [.42, A], [.58, B], [1, B]]).forEach(([p, f]) => g.addColorStop(p, f)); z.fillStyle = g; z.fillRect(0, 0, o.width, o.height);
     c.globalCompositeOperation = "lighter"; for (const f of [9, 9, 2, 0]) { c.filter = f ? `blur(${f}px)` : "none"; c.drawImage(o, 0, 0); }
   }
 
   function ice(cv, cam, { calm }) {
-    const c = cv.getContext("2d"), eyed = eye(cam), over = cam === "over", mini = cam === "tile"; let w = 0, h = 0, now = null, fly = [], raf = 0, held = null, over_ = null;
+    const c = cv.getContext("2d"), eyed = eye(cam), over = cam === "over", mini = cam === "tile" || cam === "plan", flat = cam === "plan"; let w = 0, h = 0, now = null, fly = [], raf = 0, held = null, over_ = null;
     const P = (x, y, z = 0) => eyed(x, y, z, w, h), at = (s) => (over || s.home ? [s.x, s.y] : [-s.x, -s.y]), end = (s) => (over || s.home ? 89 : -89), rgb = (s) => (s.goal ? "255,59,52" : "95,240,200"), tall = (s) => (over ? .8 + s.xg * 9 : 2 + s.xg * 26);
     const ring = (x, y, r) => { c.beginPath(); round(x, y, r, 0, 6.2832, 32).forEach((p, i) => { const [u, v] = P(...p); i ? c.lineTo(u, v) : c.moveTo(u, v); }); };
     // a mark on the ice and a column of light, taller the likelier the shot was to score
     function shot(s, a, k = 1) {
-      const [X, Y] = at(s), r = (mini ? 2.6 : over ? 1.1 : 1.5) + s.xg * (over ? 3.4 : 2.6), [x0, y0] = P(X, Y), [x1, y1] = P(X, Y, tall(s) * k), C = rgb(s); ring(X, Y, r); c.fillStyle = `rgba(${C},${a * (mini ? .9 : .34)})`; c.fill(); if (mini) return;
+      const [X, Y] = at(s), r = (flat ? 1.7 : mini ? 2.6 : over ? 1.1 : 1.5) + s.xg * (over ? 3.4 : 2.6), [x0, y0] = P(X, Y), [x1, y1] = P(X, Y, tall(s) * k), C = rgb(s); ring(X, Y, r); c.fillStyle = `rgba(${C},${a * (mini ? .9 : .34)})`; c.fill(); if (mini) return;
       c.strokeStyle = `rgba(${C},${a})`; c.lineWidth = Math.max(1, w / (over ? 420 : 1100)); c.stroke(); ring(X, Y, r * .32); c.fillStyle = `rgba(${C},${a})`; c.fill();
       const g = c.createLinearGradient(0, y0, 0, y1 - .1); g.addColorStop(0, `rgba(${C},${a})`); g.addColorStop(1, `rgba(${C},0)`); c.strokeStyle = g; c.lineWidth = Math.max(1.6, w / (over ? 230 : s.goal ? 330 : 520)); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
     }
