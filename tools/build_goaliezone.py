@@ -10,7 +10,10 @@ import pathlib, re, shutil
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist-goaliezone"
 SITE = "https://goaliezone.tv/"
-MAIN = "https://www.goalieresearch.com/"   # where links to the GRP go
+# Flip to True once https://www.goalieresearch.com is live (Goldy, 2026-12-31): until then the
+# GRP icon top right is greyed out and not a link, and the other GRP links use the github.io address.
+GRP_LIVE = False
+MAIN = "https://www.goalieresearch.com/" if GRP_LIVE else "https://goaltending-journal.github.io/goaltendingjournal/"
 
 page = (ROOT / "nhl/index.html").read_text()
 # every local file the page loads ("../x" from nhl/), plus what the scripts fetch at run time
@@ -33,6 +36,10 @@ page = page.replace('src="img/', 'src="nhl/img/').replace('href="img/', 'href="n
 # links to GRP pages go to the main site; local assets lose their "../"
 page = re.sub(r'href="\.\./([^"]+\.html[^"]*)"', lambda m: f'href="{MAIN}{m.group(1)}"', page)
 page = page.replace('"../', '"')
+if not GRP_LIVE:
+    page = re.sub(r'<a id="znGRP" href="[^"]*" title="[^"]*" aria-label="[^"]*">(.*?)</a>',
+                  r'<span id="znGRP" class="off" title="Coming soon" aria-label="The Goaltending Research Project, coming soon">\1</span>', page)
+    page = page.replace("</head>", "<style>#znGRP.off{filter:grayscale(1);opacity:.4;cursor:default;pointer-events:none}</style>\n</head>", 1)
 page = re.sub(r'<link rel="canonical"[^>]*>\n?', '', page)
 page = re.sub(r'(<meta name="description"[^>]*>\n)', rf'\g<1><link rel="canonical" href="{SITE}">\n', page, count=1)
 page = re.sub(r'(<meta property="og:url" content=")[^"]*', rf'\g<1>{SITE}', page)
