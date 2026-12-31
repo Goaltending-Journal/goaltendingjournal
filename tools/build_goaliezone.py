@@ -37,9 +37,14 @@ page = page.replace('src="img/', 'src="nhl/img/').replace('href="img/', 'href="n
 page = re.sub(r'href="\.\./([^"]+\.html[^"]*)"', lambda m: f'href="{MAIN}{m.group(1)}"', page)
 page = page.replace('"../', '"')
 if not GRP_LIVE:
-    page = re.sub(r'<a id="znGRP" href="[^"]*" title="[^"]*" aria-label="[^"]*">(.*?)</a>',
-                  r'<span id="znGRP" class="off" title="Coming soon" aria-label="The Goaltending Research Project, coming soon">\1</span>', page)
-    page = page.replace("</head>", "<style>#znGRP.off{filter:grayscale(1);opacity:.4;cursor:default;pointer-events:none}</style>\n</head>", 1)
+    # every link to the GRP site (GRP icon, X button, Depth Charts, Season Oracle) loses its href and turns grey,
+    # unclickable mark; the alerts sign-up (znSign) keeps working
+    def grey(m):
+        attrs = re.sub(r'\s(href|target|rel)="[^"]*"', "", m.group(1))
+        attrs = re.sub(r'\stitle="([^"]*)"', r' title="\1 (coming soon)"', attrs)
+        return f'<a{attrs} class="off" aria-disabled="true">{m.group(2)}</a>'  # an <a> with no href is no longer a link
+    page = re.sub(r'<a((?![^>]*id="znSign")[^>]*href="' + re.escape(MAIN) + r'[^"]*"[^>]*)>(.*?)</a>', grey, page, flags=re.S)
+    page = page.replace("</head>", "<style>#zone .off{filter:grayscale(1);opacity:.4;cursor:default;pointer-events:none}</style>\n</head>", 1)
 page = re.sub(r'<link rel="canonical"[^>]*>\n?', '', page)
 page = re.sub(r'(<meta name="description"[^>]*>\n)', rf'\g<1><link rel="canonical" href="{SITE}">\n', page, count=1)
 page = re.sub(r'(<meta property="og:url" content=")[^"]*', rf'\g<1>{SITE}', page)
