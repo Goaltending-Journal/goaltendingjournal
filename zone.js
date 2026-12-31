@@ -167,7 +167,7 @@
     const last1 = (window.IMPACT || {}).last, rb = q("#znReplay"), word = re ? (re.t < re.end ? "Stop the replay" : "Back to tonight") : "Replay the night"; rb.hidden = !re && (live || (!when && !fails) || !(played.length || last1)); rb.ariaLabel = rb.title = word; rb.classList.toggle("on", !!re);
     const n = N.find((x) => x.id === on), v = q("#znGame"), soon = n && !ON(n.g) && !DONE(n.g), me = n && one && n.all.find((x) => x.id === one), show = soon ? "soon" : me ? "one" : "duel";
     root.dataset.view = on ? "game" : "wall"; root.dataset.cam = over && show === "duel" ? "over" : "feed"; const f = document.activeElement, keep = f && f.closest("#znGames,#znRank,#znSaves,#znHeat,#znWall,#znDuel") && ["g", "s", "p"].map((k) => f.dataset[k] && [f.parentElement.closest("[id]").id, k, f.dataset[k]]).find(Boolean);
-    root.dataset.wall = clean ? "clean" : over ? "over" : "feed"; q("#znViews").hidden = show !== "duel"; root.querySelectorAll("#znViews button").forEach((b) => { const c = b.dataset.cam; b.hidden = c === "clean" && !!n; b.setAttribute("aria-pressed", c === (!n && clean ? "clean" : over ? "over" : "feed")); }); q("#znAll").setAttribute("aria-pressed", !on);
+    root.dataset.wall = clean ? "clean" : over ? "over" : "feed"; q("#znViews").hidden = show !== "duel"; root.querySelectorAll("#znViews button").forEach((b) => { const c = b.dataset.cam; b.setAttribute("aria-pressed", c === (!n && clean ? "clean" : over ? "over" : "feed")); }); q("#znAll").setAttribute("aria-pressed", !on);
 
     root.classList.toggle("many", N.length > 12); set(q("#znGames"), N.map(gm).join(""));
     if (n) {
@@ -193,11 +193,12 @@
   let seenGame = "", laid = "", rest;
 
   /* ---------- the wall: every game at once ---------- */
-  // a panel's lights: cut corners, a notch over the score, each club's color on its goalie's side and one light for each period played
-  function hud(w, h, a, b, on, all) {
-    const c = 16, m = w / 2, n = w * .2, y = Math.min(h * .44, 110), p = (d, k, o = "") => `<path d="${d}" stroke="${k}"${o}/>`, lit = ' class="lit"', s = Math.min(30, w * .1), x0 = m - (all * (s + 6) - 6) / 2;
-    return `<svg class="hud" viewBox="0 0 ${w} ${h}" aria-hidden="true">` + p(`M${c} 1H${m - n - 12}L${m - n} 11H${m + n}L${m + n + 12} 1H${w - c}L${w - 1} ${c}V${h - c}L${w - c} ${h - 1}H${c}L1 ${h - c}V${c}Z`, "#7fa3ae66", ' class="glass"')
-      + p(`M${c + 6} 1H${m - n - 18}M1 ${c + 8}V${y}`, a, lit) + p(`M${w - c - 6} 1H${m + n + 18}M${w - 1} ${c + 8}V${y}`, b, lit) + Array.from({ length: all }, (_, i) => p(`M${x0 + i * (s + 6)} ${h - 1}h${s}`, i < on ? "#dff6fb" : "#33474f", i < on ? lit : "")).join("") + "</svg>";
+  // a panel: cut corners, a notch over the score, each club's color over its goalie and a small mark for each period played.
+  // While the clock runs, a light travels along the two color bars and the period's mark breathes
+  function hud(w, h, a, b, on, all, live) {
+    const c = 16, m = w / 2, n = w * .2, p = (d, k, o = "") => `<path d="${d}" stroke="${k}"${o}/>`, s = Math.min(18, w * .07), x0 = m - (all * (s + 6) - 6) / 2, L = `M${c + 4} 1H${m - n - 16}`, R = `M${w - c - 4} 1H${m + n + 16}`;
+    return `<svg class="hud" viewBox="0 0 ${w} ${h}" aria-hidden="true">` + p(`M${c} 1H${m - n - 12}L${m - n} 11H${m + n}L${m + n + 12} 1H${w - c}L${w - 1} ${c}V${h - c}L${w - c} ${h - 1}H${c}L1 ${h - c}V${c}Z`, "#7fa3ae40", ' class="glass"') + p(L, a) + p(R, b)
+      + (live ? p(L, "#fff", ' class="run" pathLength="100"') + p(R, "#fff", ' class="run" pathLength="100"') : "") + Array.from({ length: all }, (_, i) => p(`M${x0 + i * (s + 6)} ${h - 1}h${s}`, i < on ? "#b9ccd4" : "#2a3a41", live && i === on - 1 ? ' class="now"' : "")).join("") + "</svg>";
   }
   function wall(N, fresh) {
     const box = q("#znWall"), cam = clean ? "clean" : over ? "plan" : "tile"; if (box.dataset.cam !== cam) { box.dataset.cam = cam; tiles.forEach((t) => t.e.remove()); tiles.clear(); } if (!N.length) { if (!on) { tiles.forEach((t) => t.e.remove()); tiles.clear(); } return; }
@@ -208,7 +209,7 @@
       const soon = !ON(n.g) && !DONE(n.g), [p, c] = soon ? ["", ""] : time(n.g); t.e.classList.toggle("soon", soon);
       const one = (x, i) => { const s = start(n.g, i); return `<span><b>${x.name ? h(short(x.name)).replace(/^\S\. /, "<u>$&</u>") : x.team}</b>${soon ? `<small>${s ? (s.sure ? "Confirmed" : "Expected") : "TBD"}</small>` : `<strong>${x.sv}</strong>${clean ? `<small class="k">${pct(x.sv, x.sa)}${x.up == null ? "" : ` <i class="${tone(x.up)}">${sg(x.up)}</i>`}</small>` : ""}`}</span>`; };
       set(q(".h", t.e), `${one(n.a, 0)}<span class="m"><strong>${soon ? clock(n.g.start).replace(/ ?([AP]M)/, "<i>$1</i>") : `${n.g.as}–${n.g.hs}`}</strong><small>${soon ? "" : `${p} ${c}`}</small></span>${one(n.b, 1)}`);
-      set(q(".up", t.e), soon ? `<span>${big(n.a, "tile")}</span><span>${big(n.b, "tile")}</span>` : ""); t.lit = [soon ? 0 : DONE(n.g) ? Math.max(3, n.g.period || 3) : n.g.period || 1, Math.max(3, n.g.period || 3)].map((x) => Math.min(x, 4)); if (!soon && !clean) { A.dress(q(".bg", t.e), cam, { a: ICE, b: ICE, home: paint(n.home) }); t.r.show(n.shots, fresh.get(n.id)); }
+      set(q(".up", t.e), soon ? `<span>${big(n.a, "tile")}</span><span>${big(n.b, "tile")}</span>` : ""); t.lit = [soon ? 0 : DONE(n.g) ? Math.max(3, n.g.period || 3) : n.g.period || 1, Math.max(3, n.g.period || 3)].map((x) => Math.min(x, 4)).concat(!soon && !DONE(n.g) && !n.g.break); if (!soon && !clean) { A.dress(q(".bg", t.e), cam, { a: ICE, b: ICE, home: paint(n.home) }); t.r.show(n.shots, fresh.get(n.id)); }
     });
     tiles.forEach((t, id) => { if (!N.some((n) => n.id === id)) { t.e.remove(); tiles.delete(id); } });
     // columns that fill the space with room between the panels, then the biggest sheet that fits under the names
@@ -275,7 +276,7 @@
     const b = e.target.closest("button"); if (!b) { const x = e.target.classList.contains("ice") && under(e); if (x) open(x); else if (!e.target.closest("#znShot")) { picked = null; card(); } return; }
     if (b.id === "znShut") { settings(false); return q("#znGear").focus(); } if (b.id === "znGear") return settings(q("#znSet").hidden); if ("skin" in b.dataset) return choose({ skin: b.dataset.skin }); if ("club" in b.dataset) return choose({ team: b.dataset.club });
     if (b.id === "znReplay") return replay(); if (b.id === "znTV") return television(!tv);
-    if (b.dataset.cam) { const c = b.dataset.cam; if (!on) clean = c === "clean"; over = c === "over"; picked = null; return draw(); } if ("shut" in b.dataset) { picked = null; return card(); }
+    if (b.dataset.cam) { const c = b.dataset.cam; if (c === "clean") { clean = true; over = false; picked = null; if (on) return go(0); return draw(); } if (!on) clean = false; over = c === "over"; picked = null; return draw(); } if ("shut" in b.dataset) { picked = null; return card(); }
     if (b.id === "znPop") return void window.open(location.href, "goaliezone", "popup,width=1440,height=900");
     let { g, p, s, of } = b.dataset; const row = s && e.detail && b.closest(".tl"); if (row) s = [...row.querySelectorAll("button")].map((x) => { const r = x.getBoundingClientRect(); return [Math.abs(e.clientX - r.left - r.width / 2), x.dataset.s]; }).sort((x, y) => x[0] - y[0])[0][1];   // goals close together: the nearest one
     if (s) { const n = N.find((x) => x.id === +of), x = n && n.shots.find((y) => y.key === s); if (x) { if (on !== +of || one) go(+of); open(x, true); } }
