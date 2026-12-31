@@ -23,6 +23,8 @@
   const status = (g) => DONE(g) ? `Final${g.last === "OT" ? ", OT" : g.last === "SO" ? ", SO" : ""}` : !ON(g) ? clock(g.start) : g.type === "SO" ? "Shootout" : `${g.break ? "End of " : ""}${g.type === "OT" ? "OT" : ["", "1st", "2nd", "3rd"][g.period] || "OT"}${g.break || !g.clock ? "" : ` ${g.clock.replace(/^0/, "")}`}`;
   const at = (x) => { const t = x.s - (x.p - 1) * 1200; return `${["", "1st", "2nd", "3rd"][x.p] || "OT"} ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
 
+  const BELL = window.GOALIE_ALERTS, FIRSTS = window.GOALIE_FIRSTS || {};   // which moments are worth an alert: goalie-alerts.js
+
   /* ---------- reading ---------- */
   const ready = (r, id) => { r.shots.forEach((s, i) => { s.key = `${id}-${s.s}-${s.g}-${i}`; s.game = id; if (s.x != null) s.xg = LIVE_READ.xg(s, model) * SCALE; }); return r; };
   async function poll() {
@@ -30,13 +32,13 @@
     try {
       const j = await read("/score");
       day = j.currentDate; games = (j.games || []).filter((g) => g.gameType !== 1 && TEAMS[g.awayTeam.abbrev] && TEAMS[g.homeTeam.abbrev]).map((g) => ({ id: g.id, state: g.gameState, start: g.startTimeUTC, away: g.awayTeam.abbrev, home: g.homeTeam.abbrev, as: g.awayTeam.score || 0, hs: g.homeTeam.score || 0, shots: (g.awayTeam.sog || 0) + (g.homeTeam.sog || 0),
-        period: g.period, type: (g.periodDescriptor || {}).periodType, clock: (g.clock || {}).timeRemaining, break: (g.clock || {}).inIntermission, last: (g.gameOutcome || {}).lastPeriodType }));
+        period: g.period, type: (g.periodDescriptor || {}).periodType, clock: (g.clock || {}).timeRemaining, break: (g.clock || {}).inIntermission, last: (g.gameOutcome || {}).lastPeriodType, sit: g.situation }));
       for (const id of [...plays.keys()]) if (!games.some((g) => g.id === id)) plays.delete(id);
       // a game is read again only when its shots, score or state have moved, or its plays are behind its shot count
       await Promise.all(games.filter((g) => ON(g) || DONE(g)).map(async (g) => {
         const sig = [g.state, g.shots, g.as, g.hs, g.period].join(), was = plays.get(g.id);
         if (was && was.sig === sig && (was.shots.length >= g.shots || ++was.tries > 4) && !(was.shots.some((s) => s.goal && !s.clip) && ++was.wait < 160 && was.wait % 4 === 0)) return;   // the NHL adds a goal's video a few minutes later, so look again now and then
-        plays.set(g.id, { ...ready(LIVE_READ.game(await read(`/game/${g.id}`)), g.id), sig, tries: was && was.sig === sig ? was.tries : 0, wait: was ? was.wait : 0 });
+        const p = await read(`/game/${g.id}`); plays.set(g.id, { ...ready(LIVE_READ.game(p), g.id), bell: BELL && BELL.plays(p, FIRSTS), sig, tries: was && was.sig === sig ? was.tries : 0, wait: was ? was.wait : 0 });
       }));
       fails = 0; spare = false; when = Date.now();
     } catch (e) { fails++; if (fails > 1 && games.length) await second(); }
@@ -200,17 +202,31 @@
     return `<svg class="hud" viewBox="0 0 ${w} ${h}" aria-hidden="true">` + p(`M${c} 1H${m - n - 12}L${m - n} 11H${m + n}L${m + n + 12} 1H${w - c}L${w - 1} ${c}V${h - c}L${w - c} ${h - 1}H${c}L1 ${h - c}V${c}Z`, "#7fa3ae40", ' class="glass"') + p(L, a) + p(R, b)
       + (live ? p(L, "#fff", ' class="run" pathLength="100"') + p(R, "#fff", ' class="run" pathLength="100"') : "") + Array.from({ length: all }, (_, i) => p(`M${x0 + i * (s + 6)} ${h - 1}h${s}`, i < on ? "#b9ccd4" : "#2a3a41", live && i === on - 1 ? ' class="now"' : "")).join("") + "</svg>";
   }
-  // the right side: tonight's alerts (goalie-alerts.js decides them), newest on top, then one list at a time that turns by itself
-  const KIND = { sh: "#ff5a52", ebug: "#ff5a52", tied: "#ffc53d", goal: "#ffc53d", assist: "#ffc53d" }, bells = new Map();
+  // alerts: goalie-alerts.js decides them. Each one gets a small panel on the right, and the game's own panel lights up with its biggest one
+  const GLOW = { sh: "#ff5a52", three: "#ff5a52", ebug: "#ff5a52", ebugin: "#ff5a52", change: "#ff5a52", tied: "#ffc53d", goal: "#ffc53d", assist: "#ffc53d" }, BRIEF = { duel: "Goalie Duel", tied: "Final 2:00", debutwatch: "Debut Watch", firstwatch: "Rookie Lap", ebugin: "EBUG", ebug: "EBUG" }, bells = new Map();
+  const rung = () => (!BELL || re ? [] : N.flatMap((n) => {
+    const g = n.g, { sit, ...x } = g, r = plays.get(n.id), full = (a) => a.name || (byId.get(a.goalie) || {}).name || [n.a, n.b].filter((y) => y.id === a.goalie).map((y) => y.name)[0] || "", who = (a) => last(full(a)), mmss = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+    return BELL.now({ ...x, live: ON(g), over: DONE(g), ...(spare ? {} : { sit }) }, (r && r.bell) || null, [0, 1].map((i) => (start(g, i) || {}).id), FIRSTS).filter((a) => a.on || BIG[a.kind]).map((a) => ({ ...a, game: n.id, full: full(a), brief: BRIEF[a.kind] || a.title,
+      name: a.kind === "duel" ? [n.a, n.b].map((y) => last(y.name)).join(", ") : a.kind === "tied" ? `${n.away} ${g.as}, ${n.home} ${g.hs}` : who(a) || a.team, note: a.left != null ? mmss(a.left) : ["donut", "tied"].includes(a.kind) ? g.clock.replace(/^0/, "") : ON(g) ? a.team : clock(g.start) }));
+  }).sort((a, b) => RANKS.indexOf(a.kind) - RANKS.indexOf(b.kind) || (b.at || 0) - (a.at || 0))), RANKS = Object.keys((BELL || {}).TITLE || {}), quiet = (a) => a.kind === "sh";
+  // the rare ones take the whole screen for a moment: goalie points, shutouts, debuts, first starts and emergency goalies (Goldy, 2026-12-30)
+  const BIG = { goal: "", assist: "", shutout: "", debut: "First NHL game", first: "First NHL start", ebug: "Emergency goalie dressed", ebugin: "Emergency goalie in net" }, told = new Set(), queue = []; let showing = 0;
+  function moments(l, first) {
+    l.filter((x) => x.kind in BIG && !told.has(x.id)).forEach((x) => { told.add(x.id); if (!first) queue.push(x); }); if (!showing) nextMoment();
+  }
+  function nextMoment() {
+    const e = q("#znMoment"), x = queue.shift(); clearTimeout(showing); showing = 0; const n = x && N.find((y) => y.id === x.game); if (!x) { e.hidden = true; return; } if (!n || (on && on !== x.game) || one || picked || !q("#znSet").hidden) return nextMoment();
+    const g = n.all.find((y) => y.id === x.goalie) || { team: x.team, no: number(x.goalie), name: x.full }, sub = BIG[x.kind] || (x.kind === "shutout" && g.sv ? `${g.sv} saves` : `${n.away} ${n.g.as}, ${n.home} ${n.g.hs}`);
+    e.dataset.g = x.game; e.style.setProperty("--k", GLOW[x.kind] || "var(--sv)"); e.style.setProperty("--c", col(x.team)); e.innerHTML = `<span class="j">${big(g, "moment")}</span><u>${x.title}</u><b>${h(short(x.full || x.name))}</b><small>${h(sub)}</small><i></i>`; e.hidden = false; run(e, "in"); showing = setTimeout(nextMoment, 6000);
+  }
   function alerts() {
-    const box = q("#znAlerts"), src = window.GOALIE_ALERTS, l = ((src && src.list(N)) || []).filter((x) => x.live), first = !box.was2; box.was2 = 1;
+    const box = q("#znAlerts"), all = rung(), l = all.filter((x) => x.on), first = !box.seen; if (when) box.seen = 1; moments(all, first);
     bells.forEach((e, id) => { if (!l.some((x) => x.id === id)) { e.remove(); bells.delete(id); } });
-    [...l].reverse().forEach((x) => {
-      let e = bells.get(x.id);
-      if (!e) { e = document.createElement("button"); e.type = "button"; e.className = "zn-a"; e.dataset.g = x.game; e.style.setProperty("--k", KIND[x.kind] || "var(--sv)"); e.innerHTML = "<span></span><b></b><small></small>"; bells.set(x.id, e); box.prepend(e); if (!first) { run(e, "new"); const t = tiles.get(x.game); if (t) { t.e.style.setProperty("--k", KIND[x.kind] || "var(--sv)"); run(t.e, "ping"); } } }
-      [x.title, x.name || x.team, x.note].forEach((v, i) => { if (e.children[i].textContent !== (v || "")) e.children[i].textContent = v || ""; });
-    });
+    const fresh = l.filter((x) => !bells.has(x.id));
+    fresh.reverse().forEach((x) => { const e = document.createElement("button"); e.type = "button"; e.className = "zn-a"; e.dataset.g = x.game; e.style.setProperty("--k", GLOW[x.kind] || "var(--sv)"); e.innerHTML = "<span></span><b></b><small></small>"; bells.set(x.id, e); quiet(x) ? box.append(e) : box.prepend(e); if (!first && !quiet(x)) run(e, "new"); });
+    l.forEach((x) => [x.title, x.name, x.note].forEach((v, i) => { const c = bells.get(x.id).children[i]; if (c.textContent !== v) c.textContent = v; }));
     box.hidden = !l.length;
+    tiles.forEach((t, id) => { const x = l.find((y) => y.game === id), e = t.e, was = e.dataset.al || ""; if (was === (x ? x.id : "")) return; if (!x) { delete e.dataset.al; e.classList.remove("al", "ping"); return; } e.dataset.al = x.id; e.style.setProperty("--k", GLOW[x.kind] || "var(--sv)"); q(".tag", e).textContent = x.brief; e.classList.add("al"); if (!first && !quiet(x) && fresh.includes(x)) run(e, "ping"); });
   }
   let page = 0, turnAt = Date.now();
   function turn(step, to) {
@@ -228,7 +244,7 @@
     const box = q("#znWall"), cam = clean ? "clean" : over ? "plan" : "tile"; if (box.dataset.cam !== cam) { box.dataset.cam = cam; tiles.forEach((t) => t.e.remove()); tiles.clear(); } if (!N.length) { if (!on) { tiles.forEach((t) => t.e.remove()); tiles.clear(); } return; }
     N.forEach((n, i) => {
       let t = tiles.get(n.id);
-      if (!t) { const e = document.createElement("button"); e.type = "button"; e.className = "zn-t"; e.dataset.g = n.id; e.style.setProperty("--a", col(n.away)); e.style.setProperty("--b", col(n.home)); e.innerHTML = '<span class="glow"></span><span class="h"></span><span class="pic"><span class="art"><canvas class="bg" aria-hidden="true"></canvas><canvas class="ice" aria-hidden="true"></canvas></span></span><span class="up"></span>'; t = { e, r: clean ? null : A.ice(q(".ice", e), cam, { calm }) }; tiles.set(n.id, t); }
+      if (!t) { const e = document.createElement("button"); e.type = "button"; e.className = "zn-t"; e.dataset.g = n.id; e.style.setProperty("--a", col(n.away)); e.style.setProperty("--b", col(n.home)); e.innerHTML = '<span class="glow"></span><span class="tag"></span><span class="h"></span><span class="pic"><span class="art"><canvas class="bg" aria-hidden="true"></canvas><canvas class="ice" aria-hidden="true"></canvas></span></span><span class="up"></span>'; t = { e, r: clean ? null : A.ice(q(".ice", e), cam, { calm }) }; tiles.set(n.id, t); }
       if (box.children[i] !== t.e) box.insertBefore(t.e, box.children[i] || null);
       const soon = !ON(n.g) && !DONE(n.g), [p, c] = soon ? ["", ""] : time(n.g); t.e.classList.toggle("soon", soon);
       const one = (x, i) => { const s = start(n.g, i); return `<span><b>${x.name ? h(short(x.name)).replace(/^\S\. /, "<u>$&</u>") : x.team}</b>${soon ? `<small>${s ? (s.sure ? "Confirmed" : "Expected") : "TBD"}</small>` : `<strong>${x.sv}</strong>${clean ? `<small class="k">${pct(x.sv, x.sa)}${x.up == null ? "" : ` <i class="${tone(x.up)}">${sg(x.up)}</i>`}</small>` : ""}`}</span>`; };
