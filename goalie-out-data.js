@@ -1,8 +1,8 @@
 /* NHL goalies who are out and when they are expected back, NHL injury report via PuckAPI, by build_goalie_out.py.
    [NHL id, name, club, status, out since, expected back, 1 if out since before the reports began], soonest back first */
-window.GOALIE_OUT = {"asOf": "2026-12-30", "from": "2026-09-28", "to": "2027-04-10", "goalies": [
-[8475311, "Darcy Kuemper", "LAK", "Injured Reserve", "2026-12-18", "2026-12-30", 0],
+window.GOALIE_OUT = {"asOf": "2026-12-31", "from": "2026-09-28", "to": "2027-04-10", "goalies": [
 [8478470, "Samuel Montembeault", "DET", "Injured Reserve", "2026-12-16", "2026-12-31", 0],
+[8475311, "Darcy Kuemper", "LAK", "Injured Reserve", "2026-12-18", "2027-01-02", 0],
 [8477967, "Thatcher Demko", "VAN", "Injured Reserve", "2026-09-28", "2027-01-09", 0],
 [8482137, "Yaroslav Askarov", "SJS", "Injured Reserve", "2026-12-20", "2027-01-09", 0],
 [8478406, "Mackenzie Blackwood", "COL", "Injured Reserve", "2026-12-06", "2027-01-16", 0],
