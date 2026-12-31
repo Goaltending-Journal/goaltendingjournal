@@ -15,6 +15,7 @@
 A cleaner Clean view for NHL GoalieZone.
 - **Always one tap from home:** Clean now stays in the top bar everywhere, even inside a game.
 - **Less glow, more life:** plain panels with one thin color bar per team. While the clock runs, a small light travels along the bars.
+- **One list at a time:** on the right, GSAx, Best Saves and Heat Check now take turns. Point at a list to hold it, or pick one from the bars below.
 - **Matching icons:** every icon in the top bar is the same size, weight and height.
 
 ## v0.56.0 · 30 December 2026

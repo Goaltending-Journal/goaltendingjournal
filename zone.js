@@ -113,7 +113,7 @@
   /* ---------- the lists beside the wall ---------- */
   // last names only (Goldy, 2026-12-30), unless two goalies tonight share one
   const last = (n) => { const l = short(n).replace(/^\S+\. /, ""); return N.some((g) => g.all.some((x) => x.name !== n && short(x.name).replace(/^\S+\. /, "") === l)) ? short(n) : l; };
-  const rank = (G) => G.map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(last(x.name))}</b><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("");
+  const rank = (G) => '<h2><abbr title="Goals Saved Above Expected">GSAx</abbr></h2>' + G.map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(last(x.name))}</b><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("");
   const top = (B) => (B.length ? "<h2>Best Saves</h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(last(x.who.name))}</b><strong>${chance(x)}</strong></button>`).join("");
   function hot(G, live) {
     const zero = G.filter((x) => x.sa >= 10 && !x.ga && x.run != null).sort((x, y) => y.sv - x.sv).slice(0, 2), fit = G.filter((x) => ON(x.g) || !live), roll = fit.filter((x) => x.run >= 5).sort((x, y) => y.run - x.run)[0];
@@ -155,7 +155,7 @@
 
   function draw() {
     N = (re ? replayed() : games).map(look); if (on && when && !N.some((n) => n.id === on)) { on = 0; one = 0; }
-    const played = N.filter((n) => ON(n.g) || DONE(n.g)), live = N.some((n) => ON(n.g)), G = N.flatMap((n) => n.all).sort((a, b) => (b.up ?? -99) - (a.up ?? -99)), best = N.flatMap((n) => n.shots.filter((x) => !x.goal).map((x) => ({ ...x, who: n.all.find((y) => y.id === x.g) }))).filter((x) => x.who).sort((a, b) => b.xg - a.xg).slice(0, 3);
+    const played = N.filter((n) => ON(n.g) || DONE(n.g)), live = N.some((n) => ON(n.g)), G = N.flatMap((n) => n.all).sort((a, b) => (b.up ?? -99) - (a.up ?? -99)), best = N.flatMap((n) => n.shots.filter((x) => !x.goal).map((x) => ({ ...x, who: n.all.find((y) => y.id === x.g) }))).filter((x) => x.who).sort((a, b) => b.xg - a.xg).slice(0, 8);
     // what is new since the last draw: shots per game, and goals
     const fresh = new Map(); N.forEach((n) => { const k = had.get(n.id); if (k != null && n.shots.length > k && n.shots.length - k < 14) fresh.set(n.id, n.shots.slice(k)); had.set(n.id, n.shots.length); });
     const goals = N.filter((n) => { const k = had2.get(n.id), t = n.g.as + n.g.hs, up = k != null && t > k; had2.set(n.id, t); return up; });
@@ -184,7 +184,7 @@
     }
     const look_ = [on, over, show, W, H, phone, n && n.away].join(); if (look_ !== laid) { laid = look_; lay(); frames(n); }
     card(); wall(n ? [] : N, fresh);
-    set(q("#znRank"), rank(G)); set(q("#znSaves"), top(best)); set(q("#znHeat"), heatHtml(hot(G, live))); q("#znLate").hidden = !spare || !!re; q("#znSide").hidden = !G.length;
+    set(q("#znRank"), rank(G)); set(q("#znSaves"), top(best)); set(q("#znHeat"), heatHtml(hot(G, live))); q("#znLate").hidden = !spare || !!re; alerts(); turn(0); q("#znSide").hidden = !G.length;
     const every = [...fresh.values()].flat(), logo = q("#znAll"), beat = every.some((x) => x.goal) ? "goal" : (n ? fresh.get(n.id) : every.length && every) ? "save" : "";   // the logo: red for a goal in any game, green for a shot on screen
     if (beat && !(beat === "save" && logo.classList.contains("goal"))) { logo.classList.remove("save"); run(logo, beat); clearTimeout(rest); rest = setTimeout(() => logo.classList.remove("save", "goal"), 3000); }
     goals.forEach((x) => root.querySelectorAll(`.zn-g[data-g="${x.id}"],.zn-t[data-g="${x.id}"]`).forEach((e) => run(e, "hit")));
@@ -200,6 +200,30 @@
     return `<svg class="hud" viewBox="0 0 ${w} ${h}" aria-hidden="true">` + p(`M${c} 1H${m - n - 12}L${m - n} 11H${m + n}L${m + n + 12} 1H${w - c}L${w - 1} ${c}V${h - c}L${w - c} ${h - 1}H${c}L1 ${h - c}V${c}Z`, "#7fa3ae40", ' class="glass"') + p(L, a) + p(R, b)
       + (live ? p(L, "#fff", ' class="run" pathLength="100"') + p(R, "#fff", ' class="run" pathLength="100"') : "") + Array.from({ length: all }, (_, i) => p(`M${x0 + i * (s + 6)} ${h - 1}h${s}`, i < on ? "#b9ccd4" : "#2a3a41", live && i === on - 1 ? ' class="now"' : "")).join("") + "</svg>";
   }
+  // the right side: tonight's alerts (goalie-alerts.js decides them), newest on top, then one list at a time that turns by itself
+  const KIND = { sh: "#ff5a52", ebug: "#ff5a52", tied: "#ffc53d", goal: "#ffc53d", assist: "#ffc53d" }, bells = new Map();
+  function alerts() {
+    const box = q("#znAlerts"), src = window.GOALIE_ALERTS, l = ((src && src.list(N)) || []).filter((x) => x.live), first = !box.was2; box.was2 = 1;
+    bells.forEach((e, id) => { if (!l.some((x) => x.id === id)) { e.remove(); bells.delete(id); } });
+    [...l].reverse().forEach((x) => {
+      let e = bells.get(x.id);
+      if (!e) { e = document.createElement("button"); e.type = "button"; e.className = "zn-a"; e.dataset.g = x.game; e.style.setProperty("--k", KIND[x.kind] || "var(--sv)"); e.innerHTML = "<span></span><b></b><small></small>"; bells.set(x.id, e); box.prepend(e); if (!first) { run(e, "new"); const t = tiles.get(x.game); if (t) { t.e.style.setProperty("--k", KIND[x.kind] || "var(--sv)"); run(t.e, "ping"); } } }
+      [x.title, x.name || x.team, x.note].forEach((v, i) => { if (e.children[i].textContent !== (v || "")) e.children[i].textContent = v || ""; });
+    });
+    box.hidden = !l.length;
+  }
+  let page = 0, turnAt = Date.now();
+  function turn(step, to) {
+    const V = ["#znRank", "#znSaves", "#znHeat"].map((x) => q(x)).filter((e) => e.childElementCount > 1); if (!V.length) return;
+    if (step || to != null) turnAt = Date.now(); page = to != null ? to : (page + step) % V.length; if (page >= V.length) page = 0;
+    root.querySelectorAll("#znStats .v").forEach((e) => e.classList.toggle("on", e === V[page]));
+    if (set(q("#znTurn"), V.length > 1 ? V.map((e, i) => `<button type="button" data-turn="${i}" aria-label="${e.querySelector("h2").textContent}"><i></i></button>`).join("") : "") || step || to != null) q("#znTurn").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === page));
+  }
+  setInterval(() => {
+    if (document.hidden || calm) return; const s = q("#znSide"); if (s.hidden || on) return;
+    const box = q("#znAlerts"); if (box.scrollHeight > box.clientHeight + 4 && !box.matches(":hover,:focus-within")) { const f = box.firstElementChild; f.animate([{ marginTop: 0 }, { marginTop: `-${f.offsetHeight + 8}px`, opacity: 0 }], { duration: 500, easing: "ease-in-out" }).onfinish = () => box.append(f); }
+    if (q("#znStats").matches(":hover,:focus-within")) turnAt = Date.now(); else if (Date.now() - turnAt > 8000) turn(1);
+  }, 4000);
   function wall(N, fresh) {
     const box = q("#znWall"), cam = clean ? "clean" : over ? "plan" : "tile"; if (box.dataset.cam !== cam) { box.dataset.cam = cam; tiles.forEach((t) => t.e.remove()); tiles.clear(); } if (!N.length) { if (!on) { tiles.forEach((t) => t.e.remove()); tiles.clear(); } return; }
     N.forEach((n, i) => {
@@ -276,7 +300,7 @@
     const b = e.target.closest("button"); if (!b) { const x = e.target.classList.contains("ice") && under(e); if (x) open(x); else if (!e.target.closest("#znShot")) { picked = null; card(); } return; }
     if (b.id === "znShut") { settings(false); return q("#znGear").focus(); } if (b.id === "znGear") return settings(q("#znSet").hidden); if ("skin" in b.dataset) return choose({ skin: b.dataset.skin }); if ("club" in b.dataset) return choose({ team: b.dataset.club });
     if (b.id === "znReplay") return replay(); if (b.id === "znTV") return television(!tv);
-    if (b.dataset.cam) { const c = b.dataset.cam; if (c === "clean") { clean = true; over = false; picked = null; if (on) return go(0); return draw(); } if (!on) clean = false; over = c === "over"; picked = null; return draw(); } if ("shut" in b.dataset) { picked = null; return card(); }
+    if (b.dataset.turn) return turn(0, +b.dataset.turn); if (b.dataset.cam) { const c = b.dataset.cam; if (c === "clean") { clean = true; over = false; picked = null; if (on) return go(0); return draw(); } if (!on) clean = false; over = c === "over"; picked = null; return draw(); } if ("shut" in b.dataset) { picked = null; return card(); }
     if (b.id === "znPop") return void window.open(location.href, "goaliezone", "popup,width=1440,height=900");
     let { g, p, s, of } = b.dataset; const row = s && e.detail && b.closest(".tl"); if (row) s = [...row.querySelectorAll("button")].map((x) => { const r = x.getBoundingClientRect(); return [Math.abs(e.clientX - r.left - r.width / 2), x.dataset.s]; }).sort((x, y) => x[0] - y[0])[0][1];   // goals close together: the nearest one
     if (s) { const n = N.find((x) => x.id === +of), x = n && n.shots.find((y) => y.key === s); if (x) { if (on !== +of || one) go(+of); open(x, true); } }
