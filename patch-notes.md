@@ -14,7 +14,7 @@
 ## v0.63.1 · 31 December 2026
 
 - **Clean-up:** The last page of the retired GRP Primer book is gone. Welcome to the GRP on the About page took its place.
-- **Back-to-Back Panes:** now in the same fonts as the rest of the site.
+- **NHL DataViz:** Back-to-Back Panes is gone.
 
 ## v0.63.0 · 30 December 2026
 
@@ -430,7 +430,7 @@ More Oracles, new colors.
 ## v0.6.0 · 4 November 2026
 The Oracles take shape.
 - The research page transforms into the Oracle, with Researcher and Evidence tabs.
-- NHL DataViz got its side rail, one view at a time, Danger zones and Brad's Goalie Panes.
+- NHL DataViz got its side rail, one view at a time, Danger zones and Back-to-Back Panes.
 - Briefs became the learning center and Peer Reviews replaced the Coaches page.
 - About gained How the GRP works; the sunflower logo arrived.
 

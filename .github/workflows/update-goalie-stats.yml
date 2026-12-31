@@ -3,7 +3,7 @@
 # so the "How sure are we" panels match (its expected goals come from NST), and rebuilds goal-map-data.js
 # (every shot on goal, with its location) from the NHL play-by-play feed for the goals heat map,
 # and impact-data.js (Impact GSAx by game situation, from the same feed).
-# panes/index.html (Brad's Goalie Panes: starters and back-to-backs) comes from the NHL schedule and box scores.
+# data/starts/ (who started each game, for the Workload Tracker) comes from the NHL schedule and box scores.
 # It also cross-checks the NHL totals against Natural Stat Trick (check_sources.py -> data/checks/) for the monthly dreaming pass.
 # Needs a repository secret named NST_KEY (the Natural Stat Trick access key) for that last part;
 # without it the NHL numbers still update.
@@ -62,9 +62,9 @@ jobs:
         continue-on-error: true
         run: python3 build_impact.py
 
-      - name: Rebuild Brad's Goalie Panes
+      - name: Keep who started each game
         continue-on-error: true
-        run: python3 build_panes.py
+        run: python3 build_goalie_starts.py
 
       - name: Build the Goalie Oracle HUD data
         continue-on-error: true
@@ -114,7 +114,7 @@ jobs:
         run: |
           git config user.name "goalie-stats-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in goalies-data.js goalies-uncertainty-data.js data/nst goal-map-data.js data/goal-map impact-data.js data/impact data/checks panes/index.html data/panes oracle-hud-data.js data/oracle goalie-moves-data.js goalie-wire-data.js goalie-out-data.js starters-data.js goalie-careers-data.js goalie-firsts-data.js data/moves nhl-teams-data.js super-grid-data.js data/minors workload-data.js; do
+          for f in goalies-data.js goalies-uncertainty-data.js data/nst goal-map-data.js data/goal-map impact-data.js data/impact data/checks data/starts oracle-hud-data.js data/oracle goalie-moves-data.js goalie-wire-data.js goalie-out-data.js starters-data.js goalie-careers-data.js goalie-firsts-data.js data/moves nhl-teams-data.js super-grid-data.js data/minors workload-data.js; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then
