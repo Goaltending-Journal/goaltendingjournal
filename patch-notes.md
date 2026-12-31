@@ -13,8 +13,8 @@
 
 ## v0.65.0 · 31 December 2026
 
-- **My Vault** opens at the bottom left of GoalieZone. It starts with your Frames, your first Jersey and the Mini Games.
-- **Frame Vault:** Base is yours in your team's colors. More frames are coming soon.
+- **My Vault** opens at the bottom left of GoalieZone. It starts with your Frames, your first Jersey and Games. Badges are coming soon.
+- **Frames:** Base is yours in your team's colors. More frames are coming soon.
 - **Email alerts** sign-up on GoalieZone is off for now.
 
 ## v0.64.1 · 31 December 2026
