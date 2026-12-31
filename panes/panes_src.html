@@ -3,23 +3,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Goalie Panes</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
+@font-face{font-family:"GRJ Display";src:url(../fonts/geist-latin.woff2) format("woff2");font-weight:600;font-display:swap}
 /* Layout: title, one row of controls, then the stage fills the screen. Cards (game, goalie) slide in over the stage's right edge; the legend floats bottom-left. */
 :root{--bg:#f4f2ee;--panel:#ffffff;--fg:#1e2730;--muted:#64717f;--line:#dcd8d0;--hi:#3b86d6;
   --ice:#101722;--lab:#edf1f5;--g1:#f0c75e;--g2:#74b9ff;--g3:#c9a6ea;--fut:#4f5e70;--rest:#8fa3b8;--bar:#f1dcbc;
-  --display:"Barlow Condensed",Impact,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif}
+  --display:"GRJ Display","Geist",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1319;--panel:#161d26;--fg:#e8edf2;--muted:#98a5b3;--line:#283340;--hi:#7cc4ff;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0e1319;--panel:#161d26;--fg:#e8edf2;--muted:#98a5b3;--line:#283340;--hi:#7cc4ff;color-scheme:dark}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 var(--body);display:flex;flex-direction:column;gap:8px;box-sizing:border-box;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px 12px}
 header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
-h1{font:700 26px/1 var(--display);margin:0;text-transform:uppercase;letter-spacing:.02em}
+h1{font:600 24px/1 var(--display);margin:0;letter-spacing:-.01em}
 header p{margin:0;color:var(--muted);font-size:13px}
 .bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .bar .grp{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:4px 0}
-.bar .grp>b{font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bar .grp>b{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 select{font:500 13px var(--body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:180px}
 label.chk{display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:3px 8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);cursor:pointer;user-select:none}
 label.chk input{margin:0;accent-color:var(--hi)}
@@ -34,22 +35,22 @@ select:focus-visible,label.chk:focus-within,button:focus-visible{outline:2px sol
 #hint button{margin-left:8px}
 button.sm{font:600 12px var(--body);color:#eef2f6;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:3px 10px;cursor:pointer}
 #tip{position:absolute;pointer-events:none;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13px;line-height:1.35;max-width:250px;box-shadow:0 6px 18px rgba(0,0,0,.3);display:none}
-#tip b{font:700 17px/1.1 var(--display);display:block}#tip .m{color:var(--muted)}#tip .c{color:var(--hi);font-size:12px}
+#tip b{font:600 15px/1.15 var(--display);display:block}#tip .m{color:var(--muted)}#tip .c{color:var(--hi);font-size:12px}
 .card{position:absolute;top:12px;right:12px;bottom:12px;width:min(340px,calc(100% - 24px));background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 36px rgba(0,0,0,.35);padding:14px 16px;overflow:auto;transform:translateX(110%);transition:transform .28s ease;display:flex;flex-direction:column;gap:10px}
 .card.on{transform:none}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 .card header{display:flex;justify-content:space-between;align-items:start;gap:8px}
-.card h2{font:700 24px/1.05 var(--display);margin:0;letter-spacing:.01em}
-.card h3{font:600 12px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
+.card h2{font:600 21px/1.1 var(--display);margin:0;letter-spacing:-.01em}
+.card h3{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
 .card .sub{color:var(--muted);font-size:13px}
 .card .x{font:600 13px var(--body);background:none;border:1px solid var(--line);border-radius:14px;padding:3px 10px;color:var(--fg);cursor:pointer}
 .side{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
-.side .t{font:700 20px/1 var(--display)}.side .sc{font:700 24px/1 var(--display);font-variant-numeric:tabular-nums}
+.side .t{font:600 17px/1.1 var(--display)}.side .sc{font:600 21px/1 var(--display);font-variant-numeric:tabular-nums}
 .side .g{grid-column:1/-1;font-size:13px}.side .n{grid-column:1/-1;font-size:12px;color:var(--muted)}
 .lnk{background:none;border:0;padding:0;color:var(--hi);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 a.lnk{color:var(--hi)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.stats div{background:var(--bg);border-radius:6px;padding:6px 8px}.stats b{font:700 20px/1 var(--display);display:block;font-variant-numeric:tabular-nums}.stats span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stats div{background:var(--bg);border-radius:6px;padding:6px 8px}.stats b{font:600 18px/1 var(--display);display:block;font-variant-numeric:tabular-nums}.stats span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}td,th{padding:3px 4px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}td.r,th.r{text-align:right}
 .pill{display:inline-block;font-size:11px;padding:1px 6px;border-radius:9px;background:var(--bg);color:var(--muted)}
 .pill.in{background:rgba(240,199,94,.25);color:#8a6a1a}.pill.out{background:rgba(239,138,122,.25);color:#9a3d2e}
@@ -68,7 +69,7 @@ table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:ta
 </div>
 <div id="stage">
   <div id="hint"><span id="h-stack">Drag to turn the stack, scroll to zoom. Click a team's helm or code to pull it out; click a puck for the game.</span><span id="pulled" hidden>Pane out: drag moves it, scroll brings it closer, Shift+drag (or two fingers) turns it, click a puck for its game. Right-click to put it back. <button class="sm" id="dive">Fill the view</button> <button class="sm" id="putback">Put it back</button></span></div>
-  <ul class="leg"><li><i class="tm"></i>Puck in the team's colours</li><li><i class="ha" style="border-color:var(--g1)"></i>Halo: most-used goalie started</li><li><i class="ha" style="border-color:var(--g2)"></i>Backup started</li><li><i class="ha" style="border-color:var(--g3)"></i>Third goalie</li><li><i class="tm" style="opacity:.45"></i>Rested on both sides, or not played yet (faint)</li><li><s></s>The two nights of a back-to-back</li></ul>
+  <ul class="leg"><li><i class="tm"></i>Puck in the team's colors</li><li><i class="ha" style="border-color:var(--g1)"></i>Halo: most-used goalie started</li><li><i class="ha" style="border-color:var(--g2)"></i>Backup started</li><li><i class="ha" style="border-color:var(--g3)"></i>Third goalie</li><li><i class="tm" style="opacity:.45"></i>Rested on both sides, or not played yet (faint)</li><li><s></s>The two nights of a back-to-back</li></ul>
   <div id="tip" role="status"></div>
   <section class="card" id="gcard" aria-live="polite"></section>
   <section class="card" id="pcard" aria-live="polite"></section>
@@ -225,8 +226,12 @@ const root=new THREE.Group();scene.add(root);
 const GX=.92,ROWY=[1.35,0,-1.35],PW=W*GX+3.2,PH=5.2,CX=(W-1)*GX/2;
 const MAT=o=>new THREE.MeshStandardMaterial(Object.assign({transparent:true,roughness:.5,metalness:.08},o||{}));
 const puckGeo=new THREE.CylinderGeometry(.34,.34,.22,32).rotateX(Math.PI/2),rimGeo=new THREE.RingGeometry(.27,.34,32),haloGeo=new THREE.RingGeometry(.38,.47,32);
-function text(txt,size,align,col,w){const cv=document.createElement('canvas');cv.width=w||256;cv.height=64;const g=cv.getContext('2d');g.font='700 46px "Barlow Condensed", Impact, sans-serif';g.textAlign=align||'center';g.textBaseline='middle';g.fillStyle=col||'#edf1f5';g.fillText(txt,align==='right'?cv.width-6:align==='left'?6:cv.width/2,33);
-  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false}));sp.scale.set(size*cv.width/64,size,1);return sp}
+const FONT=document.fonts.load('600 42px "GRJ Display"').catch(()=>{});
+function text(txt,size,align,col,w){const cv=document.createElement('canvas');cv.width=w||256;cv.height=64;const g=cv.getContext('2d'),map=new THREE.CanvasTexture(cv);
+  // the label shrinks to fit its strip, and is drawn again once the font has loaded
+  const paint=()=>{let s=42;const f=()=>{g.font='600 '+s+'px "GRJ Display", Geist, sans-serif'};f();while(s>20&&g.measureText(txt).width>cv.width-12){s--;f()}g.clearRect(0,0,cv.width,64);g.textAlign=align||'center';g.textBaseline='middle';g.fillStyle=col||'#edf1f5';g.fillText(txt,align==='right'?cv.width-6:align==='left'?6:cv.width/2,33);map.needsUpdate=true};
+  paint();FONT.then(()=>{paint();kick()});
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:true,depthWrite:false}));sp.scale.set(size*cv.width/64,size,1);return sp}
 const panes=[],pucks=[],paneOf={};
 DATA.teams.forEach(t=>{const g=new THREE.Group();g.userData={t,cells:[],alpha:1,tz:0,z:0};
   const glass=new THREE.Mesh(new THREE.PlaneGeometry(PW,PH),new THREE.MeshPhysicalMaterial({color:0x8fb6dc,transparent:true,opacity:.13,roughness:.15,metalness:0,side:THREE.DoubleSide,depthWrite:false}));glass.position.x=0;glass.userData.pane=g;g.add(glass);g.userData.glass=glass;

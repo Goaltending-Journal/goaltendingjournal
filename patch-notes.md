@@ -14,6 +14,7 @@
 ## v0.63.1 · 31 December 2026
 
 - **Clean-up:** The last page of the retired GRP Primer book is gone. Welcome to the GRP on the About page took its place.
+- **Back-to-Back Panes:** now in the same fonts as the rest of the site.
 
 ## v0.63.0 · 30 December 2026
 
