@@ -1,6 +1,7 @@
-/* NHL Goalie Zone, the full-screen page (nhl/index.html; Goldy, 2026-12-30): layouts "Control Room" and "The Wall" sharing one left panel of games.
+/* NHL Goalie Zone, the full-screen page (nhl/index.html; Goldy, 2026-12-30): "The Feed", a broadcast from a rendered arena, with a camera button
+   to "Overhead" and a grid button for every game at once.
    Reads the NHL's live feed through our own relay (live-relay/worker.js on Cloudflare), with live-read.js for the shots and expected goals.
-   If the feed is down the relay's backup (PuckAPI) still gives saves and goals against. The rink is zone-rink.js, the look is zone.css, the jerseys goalie-jersey.js.
+   If the feed is down the relay's backup (PuckAPI) still gives saves and goals against. The arena and frame are zone-rink.js, the look is zone.css, the jerseys goalie-jersey.js.
    The address keeps the game on screen: /nhl/#2026020640; #replay starts the latest night again. */
 (async () => {
   const HERE = document.currentScript.src, RELAY = "https://live-goalie-zone.goalieresearch.workers.dev", SCALE = (window.IMPACT || {}).scale || 1, HUGE = .2, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -10,12 +11,12 @@
   let model, TEAMS, NUMS;
   try { [model, { teams: TEAMS }, { numbers: NUMS }] = await Promise.all([json("data/impact/impact-model.json").then((m) => m.xg), json("team-colours.json"), json("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} }))]); }
   catch (e) { q("#znState").textContent = "The page didn't load fully. Reload to try again."; return; }
-  const M = GRP_SKIN.metal, col = (t) => (M[t] || M.UFA)[0], BIOS = (window.GOALIE_MOVES || {}).bios || {}, byId = new Map(((window.GOALIE_DATA || {}).goalies || []).map((g) => [g.id, g]));
+  const M = GRP_SKIN.metal, col = (t) => (M[t] || M.UFA)[0], paint = (t) => M[t] || M.UFA, BIOS = (window.GOALIE_MOVES || {}).bios || {}, byId = new Map(((window.GOALIE_DATA || {}).goalies || []).map((g) => [g.id, g]));
   const number = (id) => (BIOS[id] || [])[2] || NUMS[id] || "", kit = (t) => TEAMS[t] || { primary: "#33444a", secondary: "#ffffff" }, short = (n) => { const p = String(n).split(" "); return p.length > 1 ? `${p[0][0]}. ${p.slice(1).join(" ")}` : n; };   // J. Oettinger (Goldy, 2026-12-30)
   const drawn = new Map(), big = (g, slot) => { const k = [slot, g.team, g.no, g.name].join("|"); if (!drawn.has(k)) drawn.set(k, GRP_JERSEY.jersey(kit(g.team), g.no, g.name)); return drawn.get(k); };   // one drawing per goalie and place: a copy would lose its shape when the first is hidden
 
   let games = [], day = "", when = 0, fails = 0, spare = false, timer = 0, busy = false, re = null;   // re: Replay the Night
-  let on = +location.hash.slice(1) || 0, one = 0, tv = false, tvAt = 0, star = 0, starAt = 0;   // on: the game open (0 = All Games); one: the goalie up close; star: the wall's large tile
+  let on = +location.hash.slice(1) || 0, one = 0, tv = false, tvAt = 0, over = false, picked = null;   // on: the game open (0 = All Games); one: the goalie up close; over: the Overhead camera; picked: the shot whose card is open
   const plays = new Map(), had = new Map(), had2 = new Map();   // plays: each game's last read; had, had2: shots and score already shown
   const sg = (v) => (v == null ? "–" : (v >= .05 ? "+" : v <= -.05 ? "−" : "") + Math.abs(v).toFixed(1)), tone = (v) => (v == null ? "" : v >= .05 ? "pos" : v <= -.05 ? "neg" : ""), pct = (sv, sa) => (sa ? (sv / sa).toFixed(3).replace(/^0/, "") : "–"), chance = (x) => Math.round(x.xg * 100) + "%";
   const ON = (g) => g.state === "LIVE" || g.state === "CRIT", DONE = (g) => g.state === "FINAL" || g.state === "OFF", clock = (iso) => new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
@@ -34,8 +35,8 @@
       // a game is read again only when its shots, score or state have moved, or its plays are behind its shot count
       await Promise.all(games.filter((g) => ON(g) || DONE(g)).map(async (g) => {
         const sig = [g.state, g.shots, g.as, g.hs, g.period].join(), was = plays.get(g.id);
-        if (was && was.sig === sig && (was.shots.length >= g.shots || ++was.tries > 4)) return;
-        plays.set(g.id, { ...ready(LIVE_READ.game(await read(`/game/${g.id}`)), g.id), sig, tries: was && was.sig === sig ? was.tries : 0 });
+        if (was && was.sig === sig && (was.shots.length >= g.shots || ++was.tries > 4) && !(was.shots.some((s) => s.goal && !s.clip) && ++was.wait < 160 && was.wait % 4 === 0)) return;   // the NHL adds a goal's video a few minutes later, so look again now and then
+        plays.set(g.id, { ...ready(LIVE_READ.game(await read(`/game/${g.id}`)), g.id), sig, tries: was && was.sig === sig ? was.tries : 0, wait: was ? was.wait : 0 });
       }));
       fails = 0; spare = false; when = Date.now();
     } catch (e) { fails++; if (fails > 1 && games.length) await second(); }
@@ -75,10 +76,14 @@
   const heat = (n) => (ON(n.g) ? 100 : 0) + (DONE(n.g) ? 0 : (n.g.period || 0) * 6) - Math.abs(n.g.as - n.g.hs) * 5 + n.shots.length / 10;
 
   /* ---------- drawing ---------- */
-  const rink = ZONE_RINK(q("#znIce canvas"), { col, calm }), tiles = new Map();
-  const score = (g) => (ON(g) || DONE(g) ? [g.as, g.hs] : ["", ""]);
-  const gm = (n) => { const [a, b] = score(n.g); return `<button type="button" class="zn-g${ON(n.g) ? " live" : ""}" data-g="${n.id}" aria-pressed="${n.id === on}" style="--a:${col(n.away)};--b:${col(n.home)}"><b>${n.away}</b><span>${h(short(n.a.name))}</span><strong>${a}</strong><b>${n.home}</b><span>${h(short(n.b.name))}</span><strong>${b}</strong><em>${status(n.g)}</em></button>`; };
-  const who = (x, side) => `<button type="button" class="zn-w ${side}" data-p="${x.id}"${x.s.length ? "" : " disabled"}><span class="j">${big(x, "duel")}</span><span class="t"><b>${h(x.name ? short(x.name) : "Not named yet")}</b><strong>${x.sv}</strong><small>saves</small><small>${x.ga} against, ${pct(x.sv, x.sa)}</small></span></button>`;
+  const A = ZONE_ARENA, feed = A.ice(q("#znFeed .ice"), "feed", { calm }), cams = ["a", "b"].map((k) => A.ice(q(`#znOver .${k} .ice`), "over", { calm })), tiles = new Map();
+  const NEUTRAL = "#8fdcea", side = (x) => (x.home ? 1 : 0), view = (x) => (over ? cams[side(x)] : feed);
+  const gm = (n) => { const g = n.g, off = !ON(g) && !DONE(g); return `<button type="button" class="zn-g${ON(g) ? " live" : ""}" data-g="${n.id}" aria-pressed="${n.id === on}" style="--a:${col(n.away)};--b:${col(n.home)}"><span>${n.away}</span><b>${off ? "" : g.as}</b><span>${n.home}</span><b>${off ? "" : g.hs}</b><em>${status(g).replace(/,? /, "<br>").replace(/^End<br>of /, "End<br>")}</em></button>`; };
+  // each goalie's night: one tick a shot, taller for a better chance. The goals are buttons
+  const line = (x) => { const now = Math.max(0, ...N.find((n) => n.id === x.g.id).shots.map((s) => s.s)), e = Math.max(3600, now + 1), goals = x.s.filter((s) => s.goal && s.x != null); return `<div class="tl"><svg viewBox="0 0 480 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 29.5H480" stroke="#ffffff40"/><path d="${[1200, 2400, 3600].filter((p) => p < e).map((p) => `M${p / e * 480} 24V30`).join("")}" stroke="#ffffff80"/><path d="M0 29.5H${now / e * 480}" stroke="#fff"/>${x.s.map((s) => `<path d="M${(s.s / e * 480).toFixed(1)} 28V${(24 - Math.min(.5, s.xg ?? .02) * 46).toFixed(1)}" stroke="var(${s.goal ? "--ga" : "--sv"})" stroke-width="${s.goal ? 4 : 2.4}"/>`).join("")}</svg>${goals.map((s) => `<button type="button" data-s="${s.key}" data-of="${x.g.id}" style="left:${(s.s / e * 100).toFixed(2)}%" aria-label="Goal, ${h(short(s.by))}, ${at(s)}"></button>`).join("")}</div>`; };
+  const who = (x, k) => `<div class="zn-w ${k}" style="--k:${col(x.team)}"><button type="button" class="me" data-p="${x.id}"${x.s.length ? "" : " disabled"}><span class="j">${big(x, k)}</span><span class="n"><i>${h(x.no)}</i>${h(x.name ? short(x.name) : kit(x.team).name)}</span><strong>${x.sv}</strong></button><div class="k"><p><b>${pct(x.sv, x.sa)}</b>SV%</p><p><b class="${tone(x.up)}">${sg(x.up)}</b><abbr title="Goals Saved Above Expected">GSAx</abbr></p></div>${line(x)}</div>`;
+  const time = (g) => { const [p, ...r] = status(g).split(/,? /); return DONE(g) ? [r[0] || "", "Final"] : g.break ? ["End of", status(g).slice(7)] : r.length ? [p, r.join(" ")] : ["", p]; };
+  const bug = (n) => { const [p, t] = time(n.g), c = (ab, v) => `<div class="c" style="--k:${col(ab)}"><span>${ab}</span><b>${v}</b></div>`; return `<div id="znBug">${c(n.away, n.g.as)}<div class="t"><small>${p}</small><b>${t}</b></div>${c(n.home, n.g.hs)}</div>`; };
   const season = (id) => { const s = (byId.get(id) || {}).seasons || {}, y = Object.keys(s).sort().pop(), x = y && s[y]; return x && y === SEASON ? x : null; }, SEASON = [...byId.values()].flatMap((g) => Object.keys(g.seasons || {})).sort().pop();
   const WORK = Object.values((window.WORKLOAD || {}).clubs || {}).flat();
   // a goalie projected to start: season line and the last five starts, one bar each
@@ -87,16 +92,50 @@
     const five = p ? WORK.filter((y) => y[3] === p.id).sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-5).map((y) => y[4].find((z) => z[0] === p.id)).filter((z) => z && z[1]).map((z) => 1 - z[2] / z[1]) : [];
     return `<div class="zn-due"><span class="j">${big({ team, no: p ? number(p.id) : "", name: p ? p.name : "" }, "due")}</span><b>${h(p ? short(p.name) : kit(team).name)}</b><small class="${p && p.sure ? "sure" : ""}">${!p ? "Not named yet" : p.sure ? "Confirmed" : "Expected"}</small>${s ? `<small>${s.w}-${s.l}-${s.otl}, ${s.svp.toFixed(3).replace(/^0/, "")}${x ? `, <span class="${tone(x[5])}">${sg(x[5])}</span>` : ""}</small>` : ""}${five.length ? `<svg viewBox="0 0 58 24" role="img" aria-label="Save Percentage in the last ${five.length} starts: ${five.map((v) => v.toFixed(3).replace(/^0/, "")).join(", ")}"><path d="M0 23.5H58" stroke="#4a5a60"/>${five.map((v, k) => `<path d="M${k * 12} 23h8v${-Math.max(2, Math.min(21, (v - .8) * 105)).toFixed(1)}h-8z" fill="var(${v >= .9 ? "--sv" : "--ga"})"/>`).join("")}</svg>` : ""}</div>`;
   };
-  const say = (e, x) => { const n = names(x); e.innerHTML = `<b>${x.goal ? "Goal" : x.xg >= HUGE ? "Huge Save" : "Save"}</b><span>${x.goal ? (x.by ? `${h(short(x.by))} beats ${h(short(n))}` : h(short(n))) : `${h(short(n))}${x.by ? ` stops ${h(short(x.by))}` : ""}`}</span><small>${chance(x)} chance to score</small>`; e.className = "zn-say"; void e.offsetWidth; e.className = `zn-say pop${x.goal ? " red" : ""}`; };
   let N = []; const names = (x) => { const n = N.find((y) => y.id === x.game), g = n && n.all.find((y) => y.id === x.g); return g ? g.name : ""; };
-  const rank = (G) => G.map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}"${x.id === one ? ' aria-current="true"' : ""}><i>${i + 1}</i><span class="j">${big(x, "rank")}</span><span><b>${h(short(x.name))}</b><small>${x.sv} saves, ${pct(x.sv, x.sa)}</small></span><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("");
-  const top = (B) => B.map((x, i) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><span class="j">${big(x.who, `save${i}`)}</span><span><b>${h(short(x.who.name))}</b><small>${x.by ? `on ${h(short(x.by))}, ` : ""}${at(x)}</small></span><strong>${chance(x)}</strong></button>`).join("");
+  const run = (e, c) => { e.classList.remove(c); void e.offsetWidth; e.classList.add(c); };
+  // the big word, the goal light on that end, and in Overhead a push in on the net
+  const say = (x) => { const e = q("#znGame .zn-say"), k = "ab"[side(x)], n = h(short(names(x))), by = x.by && h(short(x.by)); e.innerHTML = `<b>${x.goal ? "GOAL" : "SAVE"}</b><span>${x.goal ? (by ? `${by} beats ${n}` : n) : `${n}${by ? ` stops ${by}` : ""}`}</span>`; e.className = `zn-say ${k}${x.goal ? " red" : ""}`; run(e, "pop"); if (x.goal) run(q(over ? `#znOver .${k} img` : `#znFeed img[data-l=${k}]`), "hit"); if (over && !calm) run(q(`#znOver .${k} .in`), "punch"); };
+  const moment = (l) => { const m = (l || []).filter((x) => x.goal || x.xg >= HUGE).pop(); if (m) setTimeout(() => say(m), calm ? 0 : 650); };
+
+  /* ---------- a shot's own card: who, how, how far, how likely, and the NHL's video for a goal ---------- */
+  const KIND = { wrist: "Wrist shot", snap: "Snap shot", slap: "Slap shot", "tip-in": "Tip-in", deflected: "Deflection", "wrap-around": "Wraparound", "between-legs": "Between the legs" }, kind = (t) => KIND[t] || (t ? t[0].toUpperCase() + t.slice(1) : "Shot");
+  function card() {
+    const e = q("#znShot"), n = N.find((y) => y.id === on), x = picked && n && !one && n.shots.find((y) => y.key === picked); [feed, ...cams].forEach((r) => r.hold(x ? x.key : null)); e.hidden = !x; if (!x) { picked = null; return; }
+    e.classList.toggle("red", !!x.goal);
+    set(e, `<small>${x.goal ? "Goal" : "Save"}, ${at(x)}</small><b>${h(x.goal ? short(x.by || names(x)) : short(names(x)))}</b>${x.goal || !x.by ? "" : `<span>on ${h(short(x.by))}</span>`}<span>${kind(x.t)}, ${Math.round(Math.hypot(89 - x.x, x.y))} ft${x.reb ? ", Rebound" : x.cross ? ", Cross-ice" : x.rush ? ", Rush" : ""}</span><span><i>${chance(x)}</i> chance to score</span>${x.clip ? `<a href="${h(x.clip)}" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Watch on NHL.com</a>` : ""}<button type="button" data-shut aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`);
+    // beside the shot, on the side with room
+    const box = q("#znGame"), pic = over ? q(`#znOver .${"ab"[side(x)]} .ice`) : q("#znFeed .ice"), k = K || 1, b = box.getBoundingClientRect(), p = pic.getBoundingClientRect(), [u, v] = view(x).spot(x), X = (p.left - b.left) / k + u, Y = (p.top - b.top) / k + v, w = e.offsetWidth, t = e.offsetHeight, W = box.clientWidth, gap = phone ? 22 : 54;
+    e.style.left = Math.max(8, Math.min(W - w - 8, X + gap + w < W - 8 ? X + gap : X - gap - w)) + "px"; e.style.top = Math.max(over || phone ? 8 : 58, Math.min(box.clientHeight - t - (phone ? 8 : over ? 246 : 236), Y - t * .6)) + "px";
+  }
+  const open = (x, fly) => { picked = x.key; if (fly) { view(x).again(x); if (!calm) setTimeout(() => say(x), 650); } card(); };
+
+  /* ---------- the lists beside the wall ---------- */
+  const rank = (G) => G.map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(short(x.name))}</b><small>${x.sv}</small><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("");
+  const top = (B) => (B.length ? "<h2>Best Saves</h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(short(x.who.name))}</b><small>${x.by ? `on ${h(short(x.by))}` : ""}</small><strong>${chance(x)}</strong></button>`).join("");
   function hot(G, live) {
     const zero = G.filter((x) => x.sa >= 10 && !x.ga && x.run != null).sort((x, y) => y.sv - x.sv).slice(0, 2), fit = G.filter((x) => ON(x.g) || !live), roll = fit.filter((x) => x.run >= 5).sort((x, y) => y.run - x.run)[0];
     const siege = fit.filter((x) => ON(x.g) && x.s.length).map((x) => { const end = Math.max(...N.find((n) => n.g === x.g).shots.map((s) => s.s)); return [x, x.s.filter((s) => s.s > end - 600).length]; }).filter((x) => x[1] >= 5).sort((x, y) => y[1] - x[1])[0];
-    return [...zero.map((x) => [DONE(x.g) ? "Shutout" : "Shutout watch", x, `${x.sv} saves`]), roll && ["On a roll", roll, `${roll.run} straight saves`], siege && ["Under siege", siege[0], `${siege[1]} shots in 10 minutes`]].filter(Boolean).filter((x, i, l) => l.findIndex((y) => y[1].id === x[1].id) === i).slice(0, 3);
+    return [...zero.map((x) => [DONE(x.g) ? "Shutout" : "Shutout watch", x, x.sv]), roll && ["Straight saves", roll, roll.run], siege && ["Shots, last 10 min", siege[0], siege[1]]].filter(Boolean).filter((x, i, l) => l.findIndex((y) => y[1].id === x[1].id) === i).slice(0, 3);
   }
-  const heatHtml = (l) => l.map(([t, x, w]) => `<button type="button" class="zn-h" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><small>${t}</small><b>${h(short(x.name))}</b><span>${w}</span></button>`).join("");
+  const heatHtml = (l) => (l.length ? "<h2>Heat Check</h2>" : "") + l.map(([t, x, w]) => `<button type="button" class="zn-s" data-p="${x.id}" data-of="${x.g.id}"><b>${h(short(x.name))}</b><small>${t}</small><strong>${w}</strong></button>`).join("");
+
+  /* ---------- the stage: 1600 wide or more, scaled to fill the window, so every space keeps its proportion. Phones get a column that scrolls inside the frame ---------- */
+  let K = 1, W = 0, H = 0, phone = false;
+  function stage() {
+    phone = innerWidth < 900; const w = innerWidth, t = root.clientHeight, st = q("#znStage"); K = phone ? 1 : Math.max(.8, Math.min(w / 1600, t / 900)); W = w / K; H = t / K; st.style.cssText = `width:${W}px;height:${H}px;transform:scale(${K})`; root.classList.toggle("ph", phone); root.classList.toggle("slim", !phone && W < 1480);
+  }
+  const size = (e, w, l, t, ar) => { e.style.cssText = `width:${w}px;height:${w / ar}px;left:${l}px;top:${t}px`; };
+  function lay() {
+    // The Feed: the whole sheet stays in view between the top row and the goalies
+    const f = q("#znFeed"), w = f.clientWidth, t = f.clientHeight; if (w && !over) { const low = phone ? 0 : 196, k = phone ? w * 1.1 : Math.min(Math.max(w, (t - 90) * 16 / 9), w / .92), kh = k * 9 / 16; size(q(".art", f), k, (w - k) / 2, phone ? (t - kh) / 2 - kh * .085 : Math.min(90, t - low - 20 - .775 * kh), 16 / 9); }
+    if (over) for (const e of root.querySelectorAll("#znOver .in")) { const a = e.clientWidth, b = e.clientHeight, k = Math.max(a, b * .8); size(q(".art", e), k, (a - k) / 2, (b - k / .8) / 2, .8); }
+    [feed, ...cams].forEach((r) => r.draw());
+  }
+  function frames(n) {
+    const c = n ? [col(n.away), col(n.home)] : [NEUTRAL, NEUTRAL], s = phone ? .3 : .78; A.frame(q("#znFrame"), over && n && !phone ? "deck" : "signal", phone ? 14 : 26, phone ? 34 : 50, W - (phone ? 28 : 52), H - (phone ? 50 : 76), s, ...c);
+    if (over && n) ["a", "b"].forEach((k, i) => { const e = q(`#znOver .${k}`), m = phone ? 34 : 90; A.frame(q(".fr", e), "scopelock", m, m, e.clientWidth, e.clientHeight, phone ? .4 : .68, c[i], c[i]); });
+  }
 
   function draw() {
     N = (re ? replayed() : games).map(look); if (on && when && !N.some((n) => n.id === on)) { on = 0; one = 0; }
@@ -105,55 +144,53 @@
     const fresh = new Map(); N.forEach((n) => { const k = had.get(n.id); if (k != null && n.shots.length > k && n.shots.length - k < 14) fresh.set(n.id, n.shots.slice(k)); had.set(n.id, n.shots.length); });
     const goals = N.filter((n) => { const k = had2.get(n.id), t = n.g.as + n.g.hs, up = k != null && t > k; had2.set(n.id, t); return up; });
     const now = Date.now(), pool = live ? N.filter((n) => ON(n.g)) : played.length ? played : N;
-    if (!N.some((n) => n.id === star) || (now - starAt > (re ? 7e3 : 2e4) && (goals.length || !ON(N.find((n) => n.id === star).g)))) { const s = (goals.length ? goals : [...pool].sort((a, b) => heat(b) - heat(a)))[0]; if (s && s.id !== star) { star = s.id; starAt = now; } }
     if (tv && now > tvAt) { const s = goals[0]; if (s) { on = s.id; tvAt = now + 15e3; } else if (on) { on = 0; tvAt = now + 3e4; } else if (pool.length) { on = [...pool].sort((a, b) => heat(b) - heat(a))[0].id; tvAt = now + 2e4; } one = 0; }
 
-    const long = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-    set(q("#znState"), re ? `Replaying ${h(long(re.date))}` : !when ? (fails ? "The scores aren't loading. Trying again shortly." : "Getting tonight's games") : !games.length ? "No NHL games today" : `${live ? "<b>Live</b> " : ""}${h(long(day))}${live && now - when > 9e4 ? `, last update ${clock(when)}` : ""}`);
-    const last1 = (window.IMPACT || {}).last; q("#znReplay").hidden = !re && (live || (!when && !fails) || !(played.length || last1)); q("#znReplay").textContent = re ? (re.t < re.end ? "Stop Replay" : "Back to Tonight") : "Replay the Night";
-    root.dataset.view = on ? "game" : "wall"; const f = document.activeElement, keep = f && f.closest("#znGames,#znRank,#znSaves,#znWall") && ["g", "p", "s"].map((k) => f.dataset[k] && [f.parentElement.closest("[id]").id, k, f.dataset[k]]).find(Boolean);
+    const long = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    set(q("#znState"), re ? `<b>Replay</b> ${h(long(re.date))}` : !when ? (fails ? "The scores aren't loading. Trying again shortly." : "Getting tonight's games") : !games.length ? "No NHL games today" : `${live ? "<b>Live</b> " : ""}${h(long(day))}${live && now - when > 9e4 ? `, last update ${clock(when)}` : ""}`);
+    const last1 = (window.IMPACT || {}).last, rb = q("#znReplay"), word = re ? (re.t < re.end ? "Stop the replay" : "Back to tonight") : "Replay the night"; rb.hidden = !re && (live || (!when && !fails) || !(played.length || last1)); rb.ariaLabel = rb.title = word; rb.classList.toggle("on", !!re);
+    const n = N.find((x) => x.id === on), v = q("#znGame"), soon = n && !ON(n.g) && !DONE(n.g), me = n && one && n.all.find((x) => x.id === one), show = soon ? "soon" : me ? "one" : "duel";
+    root.dataset.view = on ? "game" : "wall"; root.dataset.cam = over && show === "duel" ? "over" : "feed"; const f = document.activeElement, keep = f && f.closest("#znGames,#znRank,#znSaves,#znHeat,#znWall,#znDuel") && ["g", "s", "p"].map((k) => f.dataset[k] && [f.parentElement.closest("[id]").id, k, f.dataset[k]]).find(Boolean);
+    const cb = q("#znCam"); cb.hidden = !n || show !== "duel"; cb.setAttribute("aria-pressed", over); q("span", cb).textContent = over ? "The Feed" : "Overhead"; q("#znAll").setAttribute("aria-pressed", !on);
 
-    set(q("#znGames"), `<button type="button" class="zn-all" data-g="0" aria-pressed="${!on}">All Games</button>` + N.map(gm).join(""));
-    const n = N.find((x) => x.id === on), v = q("#znGame"), soon = n && !ON(n.g) && !DONE(n.g), me = n && one && n.all.find((x) => x.id === one);
+    set(q("#znGames"), N.map(gm).join(""));
     if (n) {
-      v.style.setProperty("--a", col(n.away)); v.style.setProperty("--b", col(n.home)); v.dataset.show = soon ? "soon" : me ? "one" : "duel";
-      if (soon) set(q("#znSoon"), `${due(n.g, 0)}<div class="at"><b>${clock(n.g.start)}</b><span>${h(kit(n.away).name)}<br>at ${h(kit(n.home).name)}</span></div>${due(n.g, 1)}`);
+      v.style.setProperty("--a", col(n.away)); v.style.setProperty("--b", col(n.home)); v.dataset.show = show;
+      if (show !== "duel" || !over) A.dress(q("#znFeed .bg"), "feed", { a: col(n.away), b: col(n.home), home: paint(n.home) });
+      if (soon) set(q("#znSoon"), `${due(n.g, 0)}<div class="at"><b>${clock(n.g.start)}</b><span>${n.away} at ${n.home}</span></div>${due(n.g, 1)}`);
       else if (me) solo(me, n);
       else {
-        set(q("#znDuel"), `${who(n.a, "a")}<div class="zn-sc"><span>${n.away}</span><b>${n.g.as}</b><b>${n.g.hs}</b><span>${n.home}</span><em class="${ON(n.g) ? "on" : ""}">${status(n.g)}</em></div>${who(n.b, "b")}`);
-        const t = q("#znTug"), [u, w] = [n.a.up, n.b.up], s = t.querySelectorAll("span"); [u, w].forEach((x, i) => { s[i].textContent = sg(x); s[i].className = tone(x); }); t.style.setProperty("--at", 50 + Math.max(-46, Math.min(46, ((u || 0) - (w || 0)) * 13)) + "%");
-        rink.show(n); moment(fresh.get(n.id), q("#znIce .zn-say"));
+        set(q("#znDuel"), who(n.a, "a") + bug(n) + who(n.b, "b")); const cut = seenGame !== `${n.id}${over}`, new_ = cut ? null : fresh.get(n.id); seenGame = `${n.id}${over}`;
+        if (over) cams.forEach((r, i) => { A.dress(q(`#znOver .${"ab"[i]} .bg`), "over", { a: "", b: col(i ? n.home : n.away), home: paint(n.home) }); r.show(n.shots.filter((x) => side(x) === i), new_ && new_.filter((x) => side(x) === i), cut); }); else feed.show(n.shots, new_, cut);
+        moment(new_);
       }
+      if (show !== "duel") { feed.show([], null, true); seenGame = ""; }
     }
-    set(q("#znRank"), rank(G) || "<p>The first shots will start the list.</p>"); q("#znLate").hidden = !spare || !!re;
-    set(q("#znSaves"), top(best)); wall(n ? [] : N, G, best, hot(G, live), fresh);
-    goals.forEach((x) => root.querySelectorAll(`.zn-g[data-g="${x.id}"],.zn-t[data-g="${x.id}"]`).forEach((e) => { e.classList.remove("hit"); void e.offsetWidth; e.classList.add("hit"); }));
+    const look_ = [on, over, show, W, H, phone, n && n.away].join(); if (look_ !== laid) { laid = look_; lay(); frames(n); }
+    card(); wall(n ? [] : N, fresh);
+    set(q("#znRank"), rank(G)); set(q("#znSaves"), top(best)); set(q("#znHeat"), heatHtml(hot(G, live))); q("#znLate").hidden = !spare || !!re; q("#znSide").hidden = !G.length;
+    goals.forEach((x) => root.querySelectorAll(`.zn-g[data-g="${x.id}"],.zn-t[data-g="${x.id}"]`).forEach((e) => run(e, "hit")));
     if (keep && !document.contains(f)) { const e = q(`#${keep[0]} [data-${keep[1]}="${keep[2]}"]`); if (e) e.focus({ preventScroll: true }); }
   }
-  const moment = (l, e) => { const m = (l || []).filter((x) => x.goal || x.xg >= HUGE).pop(); if (m) setTimeout(() => say(e, m), calm ? 0 : 800); };
+  let seenGame = "", laid = "";
 
-  /* ---------- The Wall: every game at once ---------- */
-  function wall(N, G, best, warm, fresh) {
-    const box = q("#znWall"); if (!N.length) { if (!on) { set(q("#znInfo"), ""); tiles.forEach((t) => t.e.remove()); tiles.clear(); } return; }
-    const wide = box.clientWidth, info = [best.length && ["Best tonight", G.filter((x) => x.up != null).slice(0, 5).map((x) => `<button type="button" class="zn-l" data-p="${x.id}" data-of="${x.g.id}"><b>${h(short(x.name))}</b><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("")], best.length && ["Save of the Night", best.map((x) => `<button type="button" class="zn-l" data-s="${x.key}" data-of="${x.game}"><b>${h(short(x.who.name))}</b><strong class="pos">${chance(x)}</strong></button>`).join("")], warm.length && ["Heat Check", heatHtml(warm)]].filter(Boolean);
-    // columns, then rows until the notes fit in what is left, so the wall always closes with no gaps
-    const cols = wide < 700 ? 2 : N.length < 5 ? 3 : N.length < 14 || wide < 1500 ? 4 : 5, cells = N.length + 3; let rows = Math.max(2, Math.ceil((cells + Math.min(2, info.length)) / cols)), left = cols * rows - cells, k = Math.min(info.length, left), span = [];
-    if (k && left > cols) { const extra = left - cols; k = Math.min(info.length, 3); span = k > 1 ? [extra, ...split(cols, k - 1)] : [cols]; } else if (k) span = split(left, k);
-    box.style.setProperty("--cols", cols); box.style.setProperty("--rows", rows - 1); box.style.setProperty("--foot", k && left >= cols ? ".62fr" : "1fr");
-    const order = [...N].sort((a, b) => (b.id === star) - (a.id === star));
-    order.forEach((n, i) => {
+  /* ---------- the wall: every game at once ---------- */
+  function wall(N, fresh) {
+    const box = q("#znWall"); if (!N.length) { if (!on) { tiles.forEach((t) => t.e.remove()); tiles.clear(); } return; }
+    N.forEach((n, i) => {
       let t = tiles.get(n.id);
-      if (!t) { const e = document.createElement("button"); e.type = "button"; e.className = "zn-t"; e.dataset.g = n.id; e.style.setProperty("--a", col(n.away)); e.style.setProperty("--b", col(n.home)); e.innerHTML = '<span class="h"></span><span class="ice"><canvas aria-hidden="true"></canvas></span><span class="up"></span><span class="zn-say"></span>'; t = { e, r: ZONE_RINK(q("canvas", e), { col, calm, mini: true }) }; tiles.set(n.id, t); }
+      if (!t) { const e = document.createElement("button"); e.type = "button"; e.className = "zn-t"; e.dataset.g = n.id; e.style.setProperty("--a", col(n.away)); e.style.setProperty("--b", col(n.home)); e.innerHTML = '<span class="h"></span><span class="pic"><span class="art"><canvas class="bg" aria-hidden="true"></canvas><canvas class="ice" aria-hidden="true"></canvas></span></span><span class="up"></span>'; t = { e, r: A.ice(q(".ice", e), "tile", { calm }) }; tiles.set(n.id, t); }
       if (box.children[i] !== t.e) box.insertBefore(t.e, box.children[i] || null);
-      const large = n.id === star, soon = !ON(n.g) && !DONE(n.g); t.e.classList.toggle("large", large); t.e.classList.toggle("soon", soon);
-      const side = (x, i) => { const p = start(n.g, i); return `<span><b>${x.name ? h(short(x.name)).replace(/^(\S\.) /, "<i>$1 </i>") : h(kit(x.team).name)}</b><small>${soon ? (p ? (p.sure ? "Confirmed" : "Expected") : "Not named yet") : `${x.sv} saves <i class="${tone(x.up)}">${sg(x.up)}</i>`}</small></span>`; };
-      set(q(".h", t.e), `${side(n.a, 0)}<span class="m"><b>${soon ? clock(n.g.start) : `${n.g.as} – ${n.g.hs}`}</b><small>${soon ? `${n.away} at ${n.home}` : status(n.g)}</small></span>${side(n.b, 1)}`);
-      set(q(".up", t.e), soon ? `<span>${big(n.a, "tile")}</span><span>${big(n.b, "tile")}</span>` : ""); if (!soon) t.r.show(n); if (large) moment(fresh.get(n.id), q(".zn-say", t.e));
+      const soon = !ON(n.g) && !DONE(n.g), [p, c] = soon ? ["", ""] : time(n.g); t.e.classList.toggle("soon", soon);
+      const one = (x, i) => { const s = start(n.g, i); return `<span><b>${x.name ? h(short(x.name)).replace(/^\S\. /, "<u>$&</u>") : x.team}</b>${soon ? `<small>${s ? (s.sure ? "Confirmed" : "Expected") : "TBD"}</small>` : `<strong>${x.sv}</strong>`}</span>`; };
+      set(q(".h", t.e), `${one(n.a, 0)}<span class="m"><strong>${soon ? clock(n.g.start).replace(/ ?([AP]M)/, "<i>$1</i>") : `${n.g.as}–${n.g.hs}`}</strong><small>${soon ? "" : `${p} ${c}`}</small></span>${one(n.b, 1)}`);
+      set(q(".up", t.e), soon ? `<span>${big(n.a, "tile")}</span><span>${big(n.b, "tile")}</span>` : ""); if (!soon) { A.dress(q(".bg", t.e), "tile", { a: col(n.away), b: col(n.home), home: paint(n.home) }); t.r.show(n.shots, fresh.get(n.id)); }
     });
     tiles.forEach((t, id) => { if (!N.some((n) => n.id === id)) { t.e.remove(); tiles.delete(id); } });
-    const e = q("#znInfo"); if (box.lastElementChild !== e) box.append(e); set(e, info.slice(0, k).map(([t, x], i) => `<div style="--span:${span[i]}"><h2>${t}</h2>${x}</div>`).join(""));
+    // columns that fill the space, then the biggest sheet that fits under the names
+    const fit = (c) => { const r = Math.ceil(N.length / c), w = box.clientWidth / c, t = Math.max(phone ? 176 : 168, box.clientHeight / r); return { c, r, art: Math.min(w * .98, (t - (phone ? 66 : 96)) / .3) * (!phone && r * 168 > box.clientHeight + 1 ? .5 : 1) }; };
+    const best = phone ? fit(2) : [2, 3, 4, 5].map(fit).sort((a, b) => b.art - a.art)[0]; box.style.setProperty("--cols", best.c); box.style.setProperty("--rows", best.r); box.style.setProperty("--art", `${Math.round(best.art)}px`); tiles.forEach((x) => x.r.draw());
   }
-  const split = (n, k) => Array.from({ length: k }, (_, i) => Math.floor(n / k) + (i < n % k));
 
   /* ---------- one goalie: the attacking end at real NHL size, in feet: 85 wide, corners 28, goal line 11 out, blue line 64 from the goal line ---------- */
   const HALF = `<defs><clipPath id="znHalf"><path d="M0 0H85V47A28 28 0 0 1 57 75H28A28 28 0 0 1 0 47Z"/></clipPath></defs><g clip-path="url(#znHalf)" fill="none"><path d="M0 0H85V75H0Z" fill="#152126"/><path d="M0 .5H85" stroke="#4d86d8"/><path d="M0 64H85" stroke="#d2564f" stroke-width=".3"/>
@@ -167,7 +204,7 @@
       <div class="r"><div class="hd"><span class="j">${big(g, "one")}</span><div><h2>${h(short(g.name))}</h2><p>${n.away} ${n.g.as}, ${n.home} ${n.g.hs}, ${status(n.g)}</p><button type="button" class="zn-b" data-g="${n.id}">Back to the game</button></div></div>
       <p class="up"><strong class="${tone(g.up)}">${sg(g.up)}</strong>Goals Saved Above Expected</p><dl>${st.map(([a, b]) => `<div><dd>${a}</dd><dt>${b}</dt></div>`).join("")}</dl>
       <svg class="pulse" viewBox="0 0 600 70" preserveAspectRatio="none" role="img" aria-label="Every shot through the game, taller for a harder chance"><path d="M0 69H600${[1200, 2400, 3600].filter((p) => p < end).map((p) => `M${(p / end) * 600} 0V70`).join("")}" stroke="#3b494f" vector-effect="non-scaling-stroke"/>${g.s.map((x) => `<path d="M${(x.s / end) * 600} 69V${69 - Math.max(3, Math.min(1, (x.xg ?? .02) / .4) * 66)}" stroke="var(${x.goal ? "--ga" : "--sv"})" stroke-width="${x.goal ? 4 : 2.4}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>
-      ${g.ga ? `<ol>${g.s.filter((x) => x.goal).map((x) => `<li><span>${at(x)}</span><b>${h(short(x.by))}</b>${x.xg == null ? "" : `<span>${chance(x)} chance</span>`}${x.clip ? `<a href="${h(x.clip)}" target="_blank" rel="noopener" aria-label="Watch ${h(x.by)}'s goal on NHL.com">Watch</a>` : ""}</li>`).join("")}</ol>` : ""}</div>`);
+      ${g.ga ? `<ol>${g.s.filter((x) => x.goal).map((x) => `<li><span>${at(x)}</span><b>${h(short(x.by))}</b>${x.xg == null ? "" : `<span>${chance(x)}</span>`}${x.clip ? `<a href="${h(x.clip)}" target="_blank" rel="noopener" aria-label="Watch ${h(x.by)}'s goal on NHL.com">Watch</a>` : ""}</li>`).join("")}</ol>` : ""}</div>`);
   }
 
   /* ---------- Replay the Night: every game from the opening faceoff together, in about two minutes ---------- */
@@ -175,7 +212,7 @@
     const t = re.t, over = t >= g.end, p = Math.min(Math.floor(t / 1200) + 1, Math.ceil(g.end / 1200)), left = Math.max(0, p * 1200 - t - (p > 3 ? 900 : 0));
     return { ...g, state: over ? "FINAL" : "LIVE", as: over ? g.as : r.goals.filter((x) => !x.home && x.s <= t).length, hs: over ? g.hs : r.goals.filter((x) => x.home && x.s <= t).length, period: p, type: p > 3 ? "OT" : "REG", break: false, clock: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`, read: { ...r, shots: r.shots.filter((x) => x.s <= t) } };
   });
-  const clear = () => { had.clear(); had2.clear(); on = 0; one = 0; star = 0; keepAddress(); };
+  const clear = () => { had.clear(); had2.clear(); on = 0; one = 0; picked = null; keepAddress(); };
   async function replay() {
     if (re) { clearInterval(re.tick); re = null; clear(); draw(); return poll(); }
     const b = q("#znReplay"); b.disabled = true;
@@ -193,7 +230,7 @@
   /* ---------- TV Mode: nothing but the games, moving between the wall and the biggest moment by itself ---------- */
   let awake = null, beat = 0;
   async function television(go) {
-    tv = go; root.classList.toggle("tv", go); q("#znTV").textContent = go ? "Exit TV Mode" : "TV Mode"; clearInterval(beat);
+    tv = go; root.classList.toggle("tv", go); q("#znTV").ariaLabel = q("#znTV").title = go ? "Leave TV mode" : "TV mode"; q("#znTV").setAttribute("aria-pressed", go); clearInterval(beat);
     if (go) { on = 0; one = 0; tvAt = Date.now() + 3e4; beat = setInterval(() => re || draw(), 5000); try { await document.documentElement.requestFullscreen(); } catch (e) { /* phones without it still get the clean view */ } try { awake = await navigator.wakeLock.request("screen"); } catch (e) { /* the screen may dim */ } }
     else { if (document.fullscreenElement) document.exitFullscreen(); if (awake) awake.release(); awake = null; }
     draw();
@@ -203,19 +240,24 @@
 
   /* ---------- the controls ---------- */
   const keepAddress = () => history.replaceState(null, "", location.pathname + (on ? `#${on}` : ""));
-  const go = (id, p = 0) => { on = id; one = p; tvAt = Date.now() + 3e4; keepAddress(); draw(); if (innerWidth < 900) q("#znMain").scrollIntoView({ block: "start" }); };
+  const go = (id, p = 0) => { if (id !== on || p) picked = null; on = id; one = p; tvAt = Date.now() + 3e4; keepAddress(); draw(); if (phone) q("#znIn").scrollTo({ top: 0 }); };
   root.addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
+    // the NHL's video opens in a small window over the game; without one (phones) the link opens as usual
+    const a = e.target.closest("#znShot a,#znOne li a"); if (a && !phone) { const w = window.open(a.href, "goalieclip", "popup,width=1080,height=720"); if (w) { w.opener = null; e.preventDefault(); } return; }
+    const b = e.target.closest("button"); if (!b) { const x = e.target.classList.contains("ice") && under(e); if (x) open(x); else if (!e.target.closest("#znShot")) { picked = null; card(); } return; }
     if (b.id === "znReplay") return replay(); if (b.id === "znTV") return television(!tv);
+    if (b.id === "znCam") { over = !over; picked = null; return draw(); } if ("shut" in b.dataset) { picked = null; return card(); }
     if (b.id === "znPop") return void window.open(location.href, "goaliezone", "popup,width=1440,height=900");
-    const { g, p, s, of } = b.dataset;
-    if (s) { const n = N.find((x) => x.id === +of), x = n && n.shots.find((y) => y.key === s); if (x) { go(+of); rink.again(x); setTimeout(() => say(q("#znIce .zn-say"), x), calm ? 0 : 850); } }
+    let { g, p, s, of } = b.dataset; const row = s && e.detail && b.closest(".tl"); if (row) s = [...row.querySelectorAll("button")].map((x) => { const r = x.getBoundingClientRect(); return [Math.abs(e.clientX - r.left - r.width / 2), x.dataset.s]; }).sort((x, y) => x[0] - y[0])[0][1];   // goals close together: the nearest one
+    if (s) { const n = N.find((x) => x.id === +of), x = n && n.shots.find((y) => y.key === s); if (x) { if (on !== +of || one) go(+of); open(x, true); } }
     else if (p) go(of ? +of : on, +p); else if (g != null) go(+g);
   });
-  addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (tv) television(false); else if (one) go(on); else if (on) go(0); });
+  const views = () => (over ? cams.map((r, i) => [r, q(`#znOver .${"ab"[i]} .ice`)]) : [[feed, q("#znFeed .ice")]]), under = (e) => { const v = views().find(([, c]) => c === e.target); return v && v[0].near(e.clientX, e.clientY); };
+  q("#znGame").addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; const x = e.target.classList.contains("ice") ? under(e) : null; views().forEach(([r, c]) => { r.hover(x && c === e.target ? x : null); c.style.cursor = x && c === e.target ? "pointer" : ""; }); });
+  addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (picked) { picked = null; card(); } else if (tv) television(false); else if (one) go(on); else if (on) go(0); });
   addEventListener("hashchange", () => go(+location.hash.slice(1) || 0));
   document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else if (Date.now() - when > 1e4) poll(); else next(); });
-  let sized = 0; addEventListener("resize", () => { clearTimeout(sized); sized = setTimeout(draw, 150); });
+  let sized = 0; addEventListener("resize", () => { clearTimeout(sized); sized = setTimeout(() => { stage(); draw(); }, 120); });
   if (window.opener || window.name === "goaliezone" || !matchMedia("(hover:hover)").matches) q("#znPop").hidden = true;
-  const again = location.hash === "#replay"; draw(); await poll(); if (again) replay();
+  const again = location.hash === "#replay"; stage(); draw(); await poll(); if (again) replay();
 })();
