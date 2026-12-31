@@ -11,6 +11,15 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.57.0 · 30 December 2026
+Goalie Alerts, and a cleaner Clean view.
+- **Goalie Alerts:** Donut Watch, Official Goalie Duel, Tied in the Final 2:00, Shorthanded, NHL Debut, Rookie Lap, Goalie Goal, Goalie Assist, Goalie Change and EBUG. The game's panel lights up, and the alert slides in on the right.
+- **Big moments go full screen:** goalie points, shutouts, NHL debuts, first starts and EBUGs.
+- **Always one tap from home:** Clean now stays in the top bar everywhere, even inside a game.
+- **Less glow, more life:** plain panels with one thin color bar per team. While the clock runs, a small light travels along the bars.
+- **One list at a time:** on the right, GSAx, Best Saves and Heat Check now take turns. Point at a list to hold it, or pick one from the bars below.
+- **Matching icons:** every icon in the top bar is the same size, weight and height.
+
 ## v0.56.0 · 30 December 2026
 Make NHL GoalieZone your own.
 - **Settings:** pick your frame (Signal, Deck or Scope) and your favorite team, and the frame wears that team's colors every time you visit.

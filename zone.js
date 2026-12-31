@@ -23,6 +23,8 @@
   const status = (g) => DONE(g) ? `Final${g.last === "OT" ? ", OT" : g.last === "SO" ? ", SO" : ""}` : !ON(g) ? clock(g.start) : g.type === "SO" ? "Shootout" : `${g.break ? "End of " : ""}${g.type === "OT" ? "OT" : ["", "1st", "2nd", "3rd"][g.period] || "OT"}${g.break || !g.clock ? "" : ` ${g.clock.replace(/^0/, "")}`}`;
   const at = (x) => { const t = x.s - (x.p - 1) * 1200; return `${["", "1st", "2nd", "3rd"][x.p] || "OT"} ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
 
+  const BELL = window.GOALIE_ALERTS, FIRSTS = window.GOALIE_FIRSTS || {};   // which moments are worth an alert: goalie-alerts.js
+
   /* ---------- reading ---------- */
   const ready = (r, id) => { r.shots.forEach((s, i) => { s.key = `${id}-${s.s}-${s.g}-${i}`; s.game = id; if (s.x != null) s.xg = LIVE_READ.xg(s, model) * SCALE; }); return r; };
   async function poll() {
@@ -30,13 +32,13 @@
     try {
       const j = await read("/score");
       day = j.currentDate; games = (j.games || []).filter((g) => g.gameType !== 1 && TEAMS[g.awayTeam.abbrev] && TEAMS[g.homeTeam.abbrev]).map((g) => ({ id: g.id, state: g.gameState, start: g.startTimeUTC, away: g.awayTeam.abbrev, home: g.homeTeam.abbrev, as: g.awayTeam.score || 0, hs: g.homeTeam.score || 0, shots: (g.awayTeam.sog || 0) + (g.homeTeam.sog || 0),
-        period: g.period, type: (g.periodDescriptor || {}).periodType, clock: (g.clock || {}).timeRemaining, break: (g.clock || {}).inIntermission, last: (g.gameOutcome || {}).lastPeriodType }));
+        period: g.period, type: (g.periodDescriptor || {}).periodType, clock: (g.clock || {}).timeRemaining, break: (g.clock || {}).inIntermission, last: (g.gameOutcome || {}).lastPeriodType, sit: g.situation }));
       for (const id of [...plays.keys()]) if (!games.some((g) => g.id === id)) plays.delete(id);
       // a game is read again only when its shots, score or state have moved, or its plays are behind its shot count
       await Promise.all(games.filter((g) => ON(g) || DONE(g)).map(async (g) => {
         const sig = [g.state, g.shots, g.as, g.hs, g.period].join(), was = plays.get(g.id);
         if (was && was.sig === sig && (was.shots.length >= g.shots || ++was.tries > 4) && !(was.shots.some((s) => s.goal && !s.clip) && ++was.wait < 160 && was.wait % 4 === 0)) return;   // the NHL adds a goal's video a few minutes later, so look again now and then
-        plays.set(g.id, { ...ready(LIVE_READ.game(await read(`/game/${g.id}`)), g.id), sig, tries: was && was.sig === sig ? was.tries : 0, wait: was ? was.wait : 0 });
+        const p = await read(`/game/${g.id}`); plays.set(g.id, { ...ready(LIVE_READ.game(p), g.id), bell: BELL && BELL.plays(p, FIRSTS), sig, tries: was && was.sig === sig ? was.tries : 0, wait: was ? was.wait : 0 });
       }));
       fails = 0; spare = false; when = Date.now();
     } catch (e) { fails++; if (fails > 1 && games.length) await second(); }
@@ -113,7 +115,7 @@
   /* ---------- the lists beside the wall ---------- */
   // last names only (Goldy, 2026-12-30), unless two goalies tonight share one
   const last = (n) => { const l = short(n).replace(/^\S+\. /, ""); return N.some((g) => g.all.some((x) => x.name !== n && short(x.name).replace(/^\S+\. /, "") === l)) ? short(n) : l; };
-  const rank = (G) => G.map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(last(x.name))}</b><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("");
+  const rank = (G) => '<h2><abbr title="Goals Saved Above Expected">GSAx</abbr></h2>' + G.map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(last(x.name))}</b><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("");
   const top = (B) => (B.length ? "<h2>Best Saves</h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(last(x.who.name))}</b><strong>${chance(x)}</strong></button>`).join("");
   function hot(G, live) {
     const zero = G.filter((x) => x.sa >= 10 && !x.ga && x.run != null).sort((x, y) => y.sv - x.sv).slice(0, 2), fit = G.filter((x) => ON(x.g) || !live), roll = fit.filter((x) => x.run >= 5).sort((x, y) => y.run - x.run)[0];
@@ -155,7 +157,7 @@
 
   function draw() {
     N = (re ? replayed() : games).map(look); if (on && when && !N.some((n) => n.id === on)) { on = 0; one = 0; }
-    const played = N.filter((n) => ON(n.g) || DONE(n.g)), live = N.some((n) => ON(n.g)), G = N.flatMap((n) => n.all).sort((a, b) => (b.up ?? -99) - (a.up ?? -99)), best = N.flatMap((n) => n.shots.filter((x) => !x.goal).map((x) => ({ ...x, who: n.all.find((y) => y.id === x.g) }))).filter((x) => x.who).sort((a, b) => b.xg - a.xg).slice(0, 3);
+    const played = N.filter((n) => ON(n.g) || DONE(n.g)), live = N.some((n) => ON(n.g)), G = N.flatMap((n) => n.all).sort((a, b) => (b.up ?? -99) - (a.up ?? -99)), best = N.flatMap((n) => n.shots.filter((x) => !x.goal).map((x) => ({ ...x, who: n.all.find((y) => y.id === x.g) }))).filter((x) => x.who).sort((a, b) => b.xg - a.xg).slice(0, 8);
     // what is new since the last draw: shots per game, and goals
     const fresh = new Map(); N.forEach((n) => { const k = had.get(n.id); if (k != null && n.shots.length > k && n.shots.length - k < 14) fresh.set(n.id, n.shots.slice(k)); had.set(n.id, n.shots.length); });
     const goals = N.filter((n) => { const k = had2.get(n.id), t = n.g.as + n.g.hs, up = k != null && t > k; had2.set(n.id, t); return up; });
@@ -167,7 +169,7 @@
     const last1 = (window.IMPACT || {}).last, rb = q("#znReplay"), word = re ? (re.t < re.end ? "Stop the replay" : "Back to tonight") : "Replay the night"; rb.hidden = !re && (live || (!when && !fails) || !(played.length || last1)); rb.ariaLabel = rb.title = word; rb.classList.toggle("on", !!re);
     const n = N.find((x) => x.id === on), v = q("#znGame"), soon = n && !ON(n.g) && !DONE(n.g), me = n && one && n.all.find((x) => x.id === one), show = soon ? "soon" : me ? "one" : "duel";
     root.dataset.view = on ? "game" : "wall"; root.dataset.cam = over && show === "duel" ? "over" : "feed"; const f = document.activeElement, keep = f && f.closest("#znGames,#znRank,#znSaves,#znHeat,#znWall,#znDuel") && ["g", "s", "p"].map((k) => f.dataset[k] && [f.parentElement.closest("[id]").id, k, f.dataset[k]]).find(Boolean);
-    root.dataset.wall = clean ? "clean" : over ? "over" : "feed"; q("#znViews").hidden = show !== "duel"; root.querySelectorAll("#znViews button").forEach((b) => { const c = b.dataset.cam; b.hidden = c === "clean" && !!n; b.setAttribute("aria-pressed", c === (!n && clean ? "clean" : over ? "over" : "feed")); }); q("#znAll").setAttribute("aria-pressed", !on);
+    root.dataset.wall = clean ? "clean" : over ? "over" : "feed"; q("#znViews").hidden = show !== "duel"; root.querySelectorAll("#znViews button").forEach((b) => { const c = b.dataset.cam; b.setAttribute("aria-pressed", c === (!n && clean ? "clean" : over ? "over" : "feed")); }); q("#znAll").setAttribute("aria-pressed", !on);
 
     root.classList.toggle("many", N.length > 12); set(q("#znGames"), N.map(gm).join(""));
     if (n) {
@@ -184,7 +186,7 @@
     }
     const look_ = [on, over, show, W, H, phone, n && n.away].join(); if (look_ !== laid) { laid = look_; lay(); frames(n); }
     card(); wall(n ? [] : N, fresh);
-    set(q("#znRank"), rank(G)); set(q("#znSaves"), top(best)); set(q("#znHeat"), heatHtml(hot(G, live))); q("#znLate").hidden = !spare || !!re; q("#znSide").hidden = !G.length;
+    set(q("#znRank"), rank(G)); set(q("#znSaves"), top(best)); set(q("#znHeat"), heatHtml(hot(G, live))); q("#znLate").hidden = !spare || !!re; alerts(); turn(0); q("#znSide").hidden = !G.length;
     const every = [...fresh.values()].flat(), logo = q("#znAll"), beat = every.some((x) => x.goal) ? "goal" : (n ? fresh.get(n.id) : every.length && every) ? "save" : "";   // the logo: red for a goal in any game, green for a shot on screen
     if (beat && !(beat === "save" && logo.classList.contains("goal"))) { logo.classList.remove("save"); run(logo, beat); clearTimeout(rest); rest = setTimeout(() => logo.classList.remove("save", "goal"), 3000); }
     goals.forEach((x) => root.querySelectorAll(`.zn-g[data-g="${x.id}"],.zn-t[data-g="${x.id}"]`).forEach((e) => run(e, "hit")));
@@ -193,22 +195,61 @@
   let seenGame = "", laid = "", rest;
 
   /* ---------- the wall: every game at once ---------- */
-  // a panel's lights: cut corners, a notch over the score, each club's color on its goalie's side and one light for each period played
-  function hud(w, h, a, b, on, all) {
-    const c = 16, m = w / 2, n = w * .2, y = Math.min(h * .44, 110), p = (d, k, o = "") => `<path d="${d}" stroke="${k}"${o}/>`, lit = ' class="lit"', s = Math.min(30, w * .1), x0 = m - (all * (s + 6) - 6) / 2;
-    return `<svg class="hud" viewBox="0 0 ${w} ${h}" aria-hidden="true">` + p(`M${c} 1H${m - n - 12}L${m - n} 11H${m + n}L${m + n + 12} 1H${w - c}L${w - 1} ${c}V${h - c}L${w - c} ${h - 1}H${c}L1 ${h - c}V${c}Z`, "#7fa3ae66", ' class="glass"')
-      + p(`M${c + 6} 1H${m - n - 18}M1 ${c + 8}V${y}`, a, lit) + p(`M${w - c - 6} 1H${m + n + 18}M${w - 1} ${c + 8}V${y}`, b, lit) + Array.from({ length: all }, (_, i) => p(`M${x0 + i * (s + 6)} ${h - 1}h${s}`, i < on ? "#dff6fb" : "#33474f", i < on ? lit : "")).join("") + "</svg>";
+  // a panel: cut corners, a notch over the score, each club's color over its goalie and a small mark for each period played.
+  // While the clock runs, a light travels along the two color bars and the period's mark breathes
+  function hud(w, h, a, b, on, all, live) {
+    const c = 16, m = w / 2, n = w * .2, p = (d, k, o = "") => `<path d="${d}" stroke="${k}"${o}/>`, s = Math.min(18, w * .07), x0 = m - (all * (s + 6) - 6) / 2, L = `M${c + 4} 1H${m - n - 16}`, R = `M${w - c - 4} 1H${m + n + 16}`;
+    return `<svg class="hud" viewBox="0 0 ${w} ${h}" aria-hidden="true">` + p(`M${c} 1H${m - n - 12}L${m - n} 11H${m + n}L${m + n + 12} 1H${w - c}L${w - 1} ${c}V${h - c}L${w - c} ${h - 1}H${c}L1 ${h - c}V${c}Z`, "#7fa3ae40", ' class="glass"') + p(L, a) + p(R, b)
+      + (live ? p(L, "#fff", ' class="run" pathLength="100"') + p(R, "#fff", ' class="run" pathLength="100"') : "") + Array.from({ length: all }, (_, i) => p(`M${x0 + i * (s + 6)} ${h - 1}h${s}`, i < on ? "#b9ccd4" : "#2a3a41", live && i === on - 1 ? ' class="now"' : "")).join("") + "</svg>";
   }
+  // alerts: goalie-alerts.js decides them. Each one gets a small panel on the right, and the game's own panel lights up with its biggest one
+  const GLOW = { sh: "#ff5a52", three: "#ff5a52", ebug: "#ff5a52", ebugin: "#ff5a52", change: "#ff5a52", tied: "#ffc53d", goal: "#ffc53d", assist: "#ffc53d" }, BRIEF = { duel: "Goalie Duel", tied: "Final 2:00", debutwatch: "Debut Watch", firstwatch: "Rookie Lap", ebugin: "EBUG", ebug: "EBUG" }, bells = new Map();
+  const rung = () => (!BELL || re ? [] : N.flatMap((n) => {
+    const g = n.g, { sit, ...x } = g, r = plays.get(n.id), full = (a) => a.name || (byId.get(a.goalie) || {}).name || [n.a, n.b].filter((y) => y.id === a.goalie).map((y) => y.name)[0] || "", who = (a) => last(full(a)), mmss = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+    return BELL.now({ ...x, live: ON(g), over: DONE(g), ...(spare ? {} : { sit }) }, (r && r.bell) || null, [0, 1].map((i) => (start(g, i) || {}).id), FIRSTS).filter((a) => a.on || BIG[a.kind]).map((a) => ({ ...a, game: n.id, full: full(a), brief: BRIEF[a.kind] || a.title,
+      name: a.kind === "duel" ? [n.a, n.b].map((y) => last(y.name)).join(", ") : a.kind === "tied" ? `${n.away} ${g.as}, ${n.home} ${g.hs}` : who(a) || a.team, note: a.left != null ? mmss(a.left) : ["donut", "tied"].includes(a.kind) ? g.clock.replace(/^0/, "") : ON(g) ? a.team : clock(g.start) }));
+  }).sort((a, b) => RANKS.indexOf(a.kind) - RANKS.indexOf(b.kind) || (b.at || 0) - (a.at || 0))), RANKS = Object.keys((BELL || {}).TITLE || {}), quiet = (a) => a.kind === "sh";
+  // the rare ones take the whole screen for a moment: goalie points, shutouts, debuts, first starts and emergency goalies (Goldy, 2026-12-30)
+  const BIG = { goal: "", assist: "", shutout: "", debut: "First NHL game", first: "First NHL start", ebug: "Emergency goalie dressed", ebugin: "Emergency goalie in net" }, told = new Set(), queue = []; let showing = 0;
+  function moments(l, first) {
+    l.filter((x) => x.kind in BIG && !told.has(x.id)).forEach((x) => { told.add(x.id); if (!first) queue.push(x); }); if (!showing) nextMoment();
+  }
+  function nextMoment() {
+    const e = q("#znMoment"), x = queue.shift(); clearTimeout(showing); showing = 0; const n = x && N.find((y) => y.id === x.game); if (!x) { e.hidden = true; return; } if (!n || (on && on !== x.game) || one || picked || !q("#znSet").hidden) return nextMoment();
+    const g = n.all.find((y) => y.id === x.goalie) || { team: x.team, no: number(x.goalie), name: x.full }, sub = BIG[x.kind] || (x.kind === "shutout" && g.sv ? `${g.sv} saves` : `${n.away} ${n.g.as}, ${n.home} ${n.g.hs}`);
+    e.dataset.g = x.game; e.style.setProperty("--k", GLOW[x.kind] || "var(--sv)"); e.style.setProperty("--c", col(x.team)); e.innerHTML = `<span class="j">${big(g, "moment")}</span><u>${x.title}</u><b>${h(short(x.full || x.name))}</b><small>${h(sub)}</small><i></i>`; e.hidden = false; run(e, "in"); showing = setTimeout(nextMoment, 6000);
+  }
+  function alerts() {
+    const box = q("#znAlerts"), all = rung(), l = all.filter((x) => x.on), first = !box.seen; if (when) box.seen = 1; moments(all, first);
+    bells.forEach((e, id) => { if (!l.some((x) => x.id === id)) { e.remove(); bells.delete(id); } });
+    const fresh = l.filter((x) => !bells.has(x.id));
+    fresh.reverse().forEach((x) => { const e = document.createElement("button"); e.type = "button"; e.className = "zn-a"; e.dataset.g = x.game; e.style.setProperty("--k", GLOW[x.kind] || "var(--sv)"); e.innerHTML = "<span></span><b></b><small></small>"; bells.set(x.id, e); quiet(x) ? box.append(e) : box.prepend(e); if (!first && !quiet(x)) run(e, "new"); });
+    l.forEach((x) => [x.title, x.name, x.note].forEach((v, i) => { const c = bells.get(x.id).children[i]; if (c.textContent !== v) c.textContent = v; }));
+    box.hidden = !l.length;
+    tiles.forEach((t, id) => { const x = l.find((y) => y.game === id), e = t.e, was = e.dataset.al || ""; if (was === (x ? x.id : "")) return; if (!x) { delete e.dataset.al; e.classList.remove("al", "ping"); return; } e.dataset.al = x.id; e.style.setProperty("--k", GLOW[x.kind] || "var(--sv)"); q(".tag", e).textContent = x.brief; e.classList.add("al"); if (!first && !quiet(x) && fresh.includes(x)) run(e, "ping"); });
+  }
+  let page = 0, turnAt = Date.now();
+  function turn(step, to) {
+    const V = ["#znRank", "#znSaves", "#znHeat"].map((x) => q(x)).filter((e) => e.childElementCount > 1); if (!V.length) return;
+    if (step || to != null) turnAt = Date.now(); page = to != null ? to : (page + step) % V.length; if (page >= V.length) page = 0;
+    root.querySelectorAll("#znStats .v").forEach((e) => e.classList.toggle("on", e === V[page]));
+    if (set(q("#znTurn"), V.length > 1 ? V.map((e, i) => `<button type="button" data-turn="${i}" aria-label="${e.querySelector("h2").textContent}"><i></i></button>`).join("") : "") || step || to != null) q("#znTurn").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === page));
+  }
+  setInterval(() => {
+    if (document.hidden || calm) return; const s = q("#znSide"); if (s.hidden || on) return;
+    const box = q("#znAlerts"); if (box.scrollHeight > box.clientHeight + 4 && !box.matches(":hover,:focus-within")) { const f = box.firstElementChild; f.animate([{ marginTop: 0 }, { marginTop: `-${f.offsetHeight + 8}px`, opacity: 0 }], { duration: 500, easing: "ease-in-out" }).onfinish = () => box.append(f); }
+    if (q("#znStats").matches(":hover,:focus-within")) turnAt = Date.now(); else if (Date.now() - turnAt > 8000) turn(1);
+  }, 4000);
   function wall(N, fresh) {
     const box = q("#znWall"), cam = clean ? "clean" : over ? "plan" : "tile"; if (box.dataset.cam !== cam) { box.dataset.cam = cam; tiles.forEach((t) => t.e.remove()); tiles.clear(); } if (!N.length) { if (!on) { tiles.forEach((t) => t.e.remove()); tiles.clear(); } return; }
     N.forEach((n, i) => {
       let t = tiles.get(n.id);
-      if (!t) { const e = document.createElement("button"); e.type = "button"; e.className = "zn-t"; e.dataset.g = n.id; e.style.setProperty("--a", col(n.away)); e.style.setProperty("--b", col(n.home)); e.innerHTML = '<span class="glow"></span><span class="h"></span><span class="pic"><span class="art"><canvas class="bg" aria-hidden="true"></canvas><canvas class="ice" aria-hidden="true"></canvas></span></span><span class="up"></span>'; t = { e, r: clean ? null : A.ice(q(".ice", e), cam, { calm }) }; tiles.set(n.id, t); }
+      if (!t) { const e = document.createElement("button"); e.type = "button"; e.className = "zn-t"; e.dataset.g = n.id; e.style.setProperty("--a", col(n.away)); e.style.setProperty("--b", col(n.home)); e.innerHTML = '<span class="glow"></span><span class="tag"></span><span class="h"></span><span class="pic"><span class="art"><canvas class="bg" aria-hidden="true"></canvas><canvas class="ice" aria-hidden="true"></canvas></span></span><span class="up"></span>'; t = { e, r: clean ? null : A.ice(q(".ice", e), cam, { calm }) }; tiles.set(n.id, t); }
       if (box.children[i] !== t.e) box.insertBefore(t.e, box.children[i] || null);
       const soon = !ON(n.g) && !DONE(n.g), [p, c] = soon ? ["", ""] : time(n.g); t.e.classList.toggle("soon", soon);
       const one = (x, i) => { const s = start(n.g, i); return `<span><b>${x.name ? h(short(x.name)).replace(/^\S\. /, "<u>$&</u>") : x.team}</b>${soon ? `<small>${s ? (s.sure ? "Confirmed" : "Expected") : "TBD"}</small>` : `<strong>${x.sv}</strong>${clean ? `<small class="k">${pct(x.sv, x.sa)}${x.up == null ? "" : ` <i class="${tone(x.up)}">${sg(x.up)}</i>`}</small>` : ""}`}</span>`; };
       set(q(".h", t.e), `${one(n.a, 0)}<span class="m"><strong>${soon ? clock(n.g.start).replace(/ ?([AP]M)/, "<i>$1</i>") : `${n.g.as}–${n.g.hs}`}</strong><small>${soon ? "" : `${p} ${c}`}</small></span>${one(n.b, 1)}`);
-      set(q(".up", t.e), soon ? `<span>${big(n.a, "tile")}</span><span>${big(n.b, "tile")}</span>` : ""); t.lit = [soon ? 0 : DONE(n.g) ? Math.max(3, n.g.period || 3) : n.g.period || 1, Math.max(3, n.g.period || 3)].map((x) => Math.min(x, 4)); if (!soon && !clean) { A.dress(q(".bg", t.e), cam, { a: ICE, b: ICE, home: paint(n.home) }); t.r.show(n.shots, fresh.get(n.id)); }
+      set(q(".up", t.e), soon ? `<span>${big(n.a, "tile")}</span><span>${big(n.b, "tile")}</span>` : ""); t.lit = [soon ? 0 : DONE(n.g) ? Math.max(3, n.g.period || 3) : n.g.period || 1, Math.max(3, n.g.period || 3)].map((x) => Math.min(x, 4)).concat(!soon && !DONE(n.g) && !n.g.break); if (!soon && !clean) { A.dress(q(".bg", t.e), cam, { a: ICE, b: ICE, home: paint(n.home) }); t.r.show(n.shots, fresh.get(n.id)); }
     });
     tiles.forEach((t, id) => { if (!N.some((n) => n.id === id)) { t.e.remove(); tiles.delete(id); } });
     // columns that fill the space with room between the panels, then the biggest sheet that fits under the names
@@ -275,7 +316,7 @@
     const b = e.target.closest("button"); if (!b) { const x = e.target.classList.contains("ice") && under(e); if (x) open(x); else if (!e.target.closest("#znShot")) { picked = null; card(); } return; }
     if (b.id === "znShut") { settings(false); return q("#znGear").focus(); } if (b.id === "znGear") return settings(q("#znSet").hidden); if ("skin" in b.dataset) return choose({ skin: b.dataset.skin }); if ("club" in b.dataset) return choose({ team: b.dataset.club });
     if (b.id === "znReplay") return replay(); if (b.id === "znTV") return television(!tv);
-    if (b.dataset.cam) { const c = b.dataset.cam; if (!on) clean = c === "clean"; over = c === "over"; picked = null; return draw(); } if ("shut" in b.dataset) { picked = null; return card(); }
+    if (b.dataset.turn) return turn(0, +b.dataset.turn); if (b.dataset.cam) { const c = b.dataset.cam; if (c === "clean") { clean = true; over = false; picked = null; if (on) return go(0); return draw(); } if (!on) clean = false; over = c === "over"; picked = null; return draw(); } if ("shut" in b.dataset) { picked = null; return card(); }
     if (b.id === "znPop") return void window.open(location.href, "goaliezone", "popup,width=1440,height=900");
     let { g, p, s, of } = b.dataset; const row = s && e.detail && b.closest(".tl"); if (row) s = [...row.querySelectorAll("button")].map((x) => { const r = x.getBoundingClientRect(); return [Math.abs(e.clientX - r.left - r.width / 2), x.dataset.s]; }).sort((x, y) => x[0] - y[0])[0][1];   // goals close together: the nearest one
     if (s) { const n = N.find((x) => x.id === +of), x = n && n.shots.find((y) => y.key === s); if (x) { if (on !== +of || one) go(+of); open(x, true); } }
