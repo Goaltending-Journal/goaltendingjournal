@@ -13,7 +13,7 @@
 
 ## v0.64.0 · 31 December 2026
 
-- **NHLZONE:** NHLDATA has a new name in the menu, and its page is now NHL Goalie Zone.
+- **NHLZONE:** NHLDATA has a new name in the menu, and its page is now NHL GoalieZone, on the homepage too.
 - **GoalieZone.tv** leads that page, with its own button on the left and a big feature on Start Here.
 - **Depth Charts** is the new, shorter name for NHL Depth Charts.
 

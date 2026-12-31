@@ -62,7 +62,7 @@ window.GRJ_SOURCES = {
         ]
       },
       {
-        "group": "NHL Goalie Zone",
+        "group": "NHL GoalieZone",
         "items": [
           {
             "title": "Goalie stats",
