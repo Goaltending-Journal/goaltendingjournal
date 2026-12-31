@@ -13,8 +13,9 @@
 
 ## v0.60.0 · 30 December 2026
 
-- **GoalieZone:** The Scout view now looks like a TV broadcast. The camera sits far back on a long lens, so the far boards stand at their true 42 inches, with a yellow kick plate, the home team's color along the top, real glass heights, player benches and dasher panels.
+- **GoalieZone:** The Scout view now looks like a TV broadcast. The camera sits far back on a long lens, so the far boards stand at their true 42 inches, with a pale yellow kick plate, a thin line in the home team's color, real glass heights, player benches and dasher panels.
 - **GoalieZone:** Every rink now follows the NHL Official Rules 2024-2025: blue lines, creases, faceoff marks and side glass.
+- **GoalieZone:** The logo is now simply GOALIEZONE, and the top icons stay on the right when a goalie's page is open.
 
 ## v0.59.0 · 30 December 2026
 Jerseys in every game.
