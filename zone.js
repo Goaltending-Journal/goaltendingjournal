@@ -116,14 +116,15 @@
   function hot(G, live) {
     const zero = G.filter((x) => x.sa >= 10 && !x.ga && x.run != null).sort((x, y) => y.sv - x.sv).slice(0, 2), fit = G.filter((x) => ON(x.g) || !live), roll = fit.filter((x) => x.run >= 5).sort((x, y) => y.run - x.run)[0];
     const siege = fit.filter((x) => ON(x.g) && x.s.length).map((x) => { const end = Math.max(...N.find((n) => n.g === x.g).shots.map((s) => s.s)); return [x, x.s.filter((s) => s.s > end - 600).length]; }).filter((x) => x[1] >= 5).sort((x, y) => y[1] - x[1])[0];
-    return [...zero.map((x) => [DONE(x.g) ? "Shutout" : "Shutout watch", x, x.sv]), roll && ["Straight saves", roll, roll.run], siege && ["Shots, last 10 min", siege[0], siege[1]]].filter(Boolean).filter((x, i, l) => l.findIndex((y) => y[1].id === x[1].id) === i).slice(0, 3);
+    return [...zero.map((x) => [DONE(x.g) ? "Shutout" : "Shutout watch", x, x.sv]), roll && ["Straight saves", roll, roll.run], siege && ["Last 10 min", siege[0], siege[1]]].filter(Boolean).filter((x, i, l) => l.findIndex((y) => y[1].id === x[1].id) === i).slice(0, 3);
   }
   const heatHtml = (l) => (l.length ? "<h2>Heat Check</h2>" : "") + l.map(([t, x, w]) => `<button type="button" class="zn-s" data-p="${x.id}" data-of="${x.g.id}"><b>${h(short(x.name))}</b><small>${t}</small><strong>${w}</strong></button>`).join("");
 
   /* ---------- the stage: 1600 wide or more, scaled to fill the window, so every space keeps its proportion. Phones get a column that scrolls inside the frame ---------- */
-  let K = 1, W = 0, H = 0, phone = false;
+  // the frame is a collectible, so it is always shown whole with open space on all four sides (Goldy, 2026-12-30). edge: the page inside it, from the left, top and bottom
+  let K = 1, W = 0, H = 0, phone = false, edge = [74, 79, 44];
   function stage() {
-    phone = innerWidth < 900; const w = innerWidth, t = root.clientHeight, st = q("#znStage"); K = phone ? 1 : Math.max(.8, Math.min(w / 1600, t / 900)); W = w / K; H = t / K; st.style.cssText = `width:${W}px;height:${H}px;transform:scale(${K})`; root.classList.toggle("ph", phone); root.classList.toggle("slim", !phone && W < 1480);
+    phone = innerWidth < 900; const w = innerWidth, t = root.clientHeight, st = q("#znStage"); K = phone ? 1 : Math.max(.8, Math.min(w / 1600, t / 900)); W = w / K; H = t / K; edge = phone ? [21, 42, 22] : [74, 79, 44]; st.style.cssText = `width:${W}px;height:${H}px;transform:scale(${K});--x:${edge[0] + 1}px;--t:${edge[1] + 1}px;--f:${edge[2] + 1}px`; root.classList.toggle("ph", phone); root.classList.toggle("slim", !phone && W < 1480);
   }
   const size = (e, w, l, t, ar) => { e.style.cssText = `width:${w}px;height:${w / ar}px;left:${l}px;top:${t}px`; };
   function lay() {
@@ -133,7 +134,7 @@
     [feed, ...cams].forEach((r) => r.draw());
   }
   function frames(n) {
-    const c = n ? [col(n.away), col(n.home)] : [NEUTRAL, NEUTRAL], s = phone ? .3 : .78; A.frame(q("#znFrame"), over && n && !phone ? "deck" : "signal", phone ? 14 : 26, phone ? 34 : 50, W - (phone ? 28 : 52), H - (phone ? 50 : 76), s, ...c);
+    const c = n ? [col(n.away), col(n.home)] : [NEUTRAL, NEUTRAL], s = phone ? .3 : .78; A.frame(q("#znFrame"), over && n && !phone ? "deck" : "signal", edge[0], edge[1], W - 2 * edge[0], H - edge[1] - edge[2], s, ...c);
     if (over && n) ["a", "b"].forEach((k, i) => { const e = q(`#znOver .${k}`), m = phone ? 34 : 90; A.frame(q(".fr", e), "scopelock", m, m, e.clientWidth, e.clientHeight, phone ? .4 : .68, c[i], c[i]); });
   }
 
@@ -153,7 +154,7 @@
     root.dataset.view = on ? "game" : "wall"; root.dataset.cam = over && show === "duel" ? "over" : "feed"; const f = document.activeElement, keep = f && f.closest("#znGames,#znRank,#znSaves,#znHeat,#znWall,#znDuel") && ["g", "s", "p"].map((k) => f.dataset[k] && [f.parentElement.closest("[id]").id, k, f.dataset[k]]).find(Boolean);
     const cb = q("#znCam"); cb.hidden = !n || show !== "duel"; cb.setAttribute("aria-pressed", over); q("span", cb).textContent = over ? "The Feed" : "Overhead"; q("#znAll").setAttribute("aria-pressed", !on);
 
-    set(q("#znGames"), N.map(gm).join(""));
+    root.classList.toggle("many", N.length > 12); set(q("#znGames"), N.map(gm).join(""));
     if (n) {
       v.style.setProperty("--a", col(n.away)); v.style.setProperty("--b", col(n.home)); v.dataset.show = show;
       if (show !== "duel" || !over) A.dress(q("#znFeed .bg"), "feed", { a: col(n.away), b: col(n.home), home: paint(n.home) });

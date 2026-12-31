@@ -18,6 +18,8 @@ NHL GoalieZone goes on the air.
 - **Overhead:** one button cuts to a camera straight above each goalie.
 - **Every shot is clickable:** see the shooter, the distance and the chance to score. Goals link to the video on NHL.com.
 - **All games:** the grid button shows every rink at once, beside the live Goals Saved Above Expected ranking.
+- **The frame** now has open space on all four sides, so all of it shows on any screen.
+- **More DataViz:** links to the Depth Charts, Season Oracle and Stats Super Grid sit under the games.
 
 ## v0.54.0 · 30 December 2026
 The NHL Goalie Zone gets its own full-screen page.

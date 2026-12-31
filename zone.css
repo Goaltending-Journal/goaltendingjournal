@@ -18,7 +18,7 @@ h1,h2,p,dl,dd{margin:0}i{font-style:normal}abbr{text-decoration:none}b,strong{fo
 
 /* the stage */
 #zone{position:fixed;inset:0;overflow:hidden}#znStage{position:absolute;left:0;top:0;transform-origin:0 0}
-#znIn{position:absolute;left:27px;top:51px;right:27px;bottom:27px;overflow:hidden;background:#04080a}
+#znIn{position:absolute;left:var(--x);top:var(--t);right:var(--x);bottom:var(--f);overflow:hidden;background:#04080a}
 #znFrame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #znMain{position:absolute;left:180px;top:0;right:0;bottom:0}
 #znBar{position:absolute;z-index:5;left:28px;right:28px;top:20px;height:28px;display:flex;align-items:center;justify-content:space-between;gap:28px;pointer-events:none}#znBar>*{pointer-events:auto}
@@ -27,12 +27,16 @@ h1,h2,p,dl,dd{margin:0}i{font-style:normal}abbr{text-decoration:none}b,strong{fo
 #zone svg[viewBox="0 0 24 24"],#znRail .top svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;display:block}
 
 /* the games */
-#znRail{position:absolute;left:0;top:0;bottom:0;width:180px;display:flex;flex-direction:column;border-right:1px solid #ffffff1f;background:#03070a}
+#znRail{position:absolute;left:0;top:0;bottom:0;width:180px;display:flex;flex-direction:column;border-right:1px solid #ffffff1f;background:#03070a;padding-bottom:142px}
 #znRail .top{flex:none;height:62px;padding:0 16px;display:flex;align-items:center;justify-content:space-between}#znRail h1{font:600 21px/1 var(--hud);letter-spacing:.01em}#znAll{padding:8px;margin-right:-8px}#znAll svg{width:20px;height:20px}#znAll:hover,#znAll[aria-pressed=true]{color:var(--sv)}
 #znGames{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;scrollbar-width:none}
 .zn-g{flex:1 0 46px;max-height:76px;position:relative;display:grid;grid-template-columns:42px 26px 1fr;align-content:center;align-items:center;gap:1px 0;padding:0 14px 0 18px;font:500 22px/1 var(--big);color:#c3d0d4;border-top:1px solid #ffffff14}.zn-g b{color:#fff;text-align:right}
 .zn-g em{grid-area:1/3/3/4;font:500 14px/1.25 var(--hud);text-align:right;color:var(--fog)}.zn-g.live em{color:#fff}
 .zn-g::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;background:linear-gradient(var(--a) 46%,transparent 46% 54%,var(--b) 54%)}.zn-g[aria-pressed=true]{background:linear-gradient(90deg,#ffffff2b,#ffffff0a);color:#fff}.zn-g[aria-pressed=true]::before{width:6px}.zn-g:hover{background:#ffffff14}.zn-g.hit{animation:rail 2.4s}@keyframes rail{0%,30%{background:#e0201a}15%{background:#5a0c0a}}
+
+#znMore{position:absolute;left:0;bottom:0;width:179px;height:142px;padding:12px 0;border-top:1px solid #ffffff1f}#znMore a{display:flex;align-items:center;gap:12px;height:39px;padding:0 16px;font-size:16px;color:#c3d0d4;text-decoration:none;white-space:nowrap}#znMore a:hover{color:var(--sv)}#zone #znMore svg{width:20px;height:20px;stroke-width:1.5}
+/* a full night: the links fold to their icons so every game still fits */
+#zone.many:not(.ph) #znRail{padding-bottom:50px}#zone.many:not(.ph) #znMore{height:50px;padding:0 8px;display:flex;justify-content:space-around}#zone.many:not(.ph) #znMore a{height:49px;padding:0 14px}#zone.many:not(.ph) #znMore span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#zone.many:not(.ph) .zn-g{flex-basis:41px;font-size:20px}#zone.many:not(.ph) .zn-g em{font-size:13px}
 
 /* pictures: the arena, its goal lights and the shots, stacked */
 .art{position:absolute}.art>*{position:absolute;inset:0;width:100%;height:100%;display:block}.art img{mix-blend-mode:screen;opacity:0;pointer-events:none}.art img.hit{animation:lamp 2.6s}@keyframes lamp{0%{opacity:0}5%,16%,28%,40%{opacity:1}10%,22%,34%{opacity:.35}100%{opacity:0}}
@@ -101,8 +105,9 @@ h1,h2,p,dl,dd{margin:0}i{font-style:normal}abbr{text-decoration:none}b,strong{fo
 #zone.slim .zn-w{column-gap:16px}#zone.slim[data-cam=feed] .zn-w .me{grid-template-columns:auto}#zone.slim[data-cam=feed] .zn-w .j{display:none}#zone.slim #znBug{width:300px}#zone.slim[data-cam=feed] .zn-w{width:calc(50% - 184px)}#zone.slim #znSide{width:230px;padding-inline:16px}#zone.slim #znWall{right:230px}#zone.slim #znSaves small{visibility:hidden}#zone.slim #znHeat .zn-s{height:auto;padding:4px 0;grid-template-columns:minmax(0,1fr) auto}#zone.slim #znHeat small{grid-area:2/1/3/3;padding:0}#zone.slim[data-cam=over] .zn-w .n{font-size:36px}#zone.slim #znOne{gap:28px}
 
 /* phones: one column inside the frame */
-#zone.ph #znIn{left:15px;top:35px;right:15px;bottom:17px;overflow:hidden auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ph #znMain,.ph #znGame,.ph #znWall,.ph #znSide,.ph #znRail,.ph #znBar{position:relative;inset:auto;width:auto}
+#zone.ph #znIn{overflow:hidden auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ph #znMain,.ph #znGame,.ph #znWall,.ph #znSide,.ph #znRail,.ph #znBar{position:relative;inset:auto;width:auto}
 .ph #znRail{display:block;border:0;position:sticky;top:0;z-index:6;background:#03070af5;border-bottom:1px solid #ffffff1f}.ph #znRail .top{height:48px;padding:0 14px}.ph #znAll{padding:14px;margin-right:-14px}.ph #znGames{flex-direction:row}.ph .zn-g{flex:0 0 128px;height:56px;grid-template-columns:36px 22px 1fr;padding:0 10px 0 13px;border-top:0;border-left:1px solid #ffffff14}.ph .zn-g em{font-size:13px}
+.ph #znRail{padding:0}.ph #znMore{position:static;width:auto;height:auto;padding:10px 0 16px}.ph #znMore a{height:48px}
 .ph #znBar{height:48px;padding:0 14px;gap:10px}.ph #znState{font-size:15px;overflow:hidden;text-overflow:ellipsis}.ph #znTools{gap:4px}.ph #znTools :is(button,a){min-width:40px;height:44px;justify-content:center;font-size:15px}.ph #znTools svg{width:22px!important}.ph #znTV{display:none!important}
 .ph #znGame{overflow:hidden}.ph #znFeed{position:relative;height:min(56vw,420px)}.ph #znFeed::after{background:linear-gradient(transparent 80%,#04080a)}
 .ph #znDuel{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;padding:14px 14px 20px}.ph #znBug,.ph[data-cam=over] #znBug{position:static;transform:none;grid-column:1/-1;order:-1;width:auto;height:auto;grid-template-columns:1fr 110px 1fr;filter:none}.ph #znBug .c b{font-size:76px}.ph #znBug .c span{margin-bottom:12px;font-size:23px}
