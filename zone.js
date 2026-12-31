@@ -170,10 +170,12 @@
     const look_ = [on, over, show, W, H, phone, n && n.away].join(); if (look_ !== laid) { laid = look_; lay(); frames(n); }
     card(); wall(n ? [] : N, fresh);
     set(q("#znRank"), rank(G)); set(q("#znSaves"), top(best)); set(q("#znHeat"), heatHtml(hot(G, live))); q("#znLate").hidden = !spare || !!re; q("#znSide").hidden = !G.length;
+    const every = [...fresh.values()].flat(), logo = q("#znAll"), beat = every.some((x) => x.goal) ? "goal" : (n ? fresh.get(n.id) : every.length && every) ? "save" : "";   // the logo: red for a goal in any game, green for a shot on screen
+    if (beat && !(beat === "save" && logo.classList.contains("goal"))) { logo.classList.remove("save"); run(logo, beat); clearTimeout(rest); rest = setTimeout(() => logo.classList.remove("save", "goal"), 3000); }
     goals.forEach((x) => root.querySelectorAll(`.zn-g[data-g="${x.id}"],.zn-t[data-g="${x.id}"]`).forEach((e) => run(e, "hit")));
     if (keep && !document.contains(f)) { const e = q(`#${keep[0]} [data-${keep[1]}="${keep[2]}"]`); if (e) e.focus({ preventScroll: true }); }
   }
-  let seenGame = "", laid = "";
+  let seenGame = "", laid = "", rest;
 
   /* ---------- the wall: every game at once ---------- */
   function wall(N, fresh) {
