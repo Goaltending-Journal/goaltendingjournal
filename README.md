@@ -17,7 +17,7 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 | `workshops.html` | GRP Workshops: the monthly virtual design sprint, laid out like a live stream. `reviews.html` forwards here. |
 | `stream/` | `sessions.js` holds the Workshop dates. `next.html` is the looping "Next Workshop Stream" screen and `overlay.html` the camera overlays; both load in OBS as Browser Sources (1920 x 1080). |
 | `conference.html` | Forwards to Workshops, where the Virtual Conference is marked as coming soon. |
-| `goalies.html` | NHL GoalieZone (NHLZONE in the menu): leaders, heat map, visualizers, Impact GSAx and NHL Depth Charts. |
+| `goalies.html` | NHL Goalie Zone (NHLZONE in the menu): leaders, heat map, visualizers, Impact GSAx and NHL Depth Charts. |
 | `about.html` | About: Welcome to the GRP, Mission & Purpose, ethics, the Patch Notes tab (`patch-notes.md`). |
 
 Shared by every page: `site-nav.css` (top bar and every colour), `theme.js` (light/dark switch), `page-lid.js` (page title plates and night sky), `topics.js` (the nine topics and their colours), and the favicon files.
@@ -42,7 +42,7 @@ Shared by every page: `site-nav.css` (top bar and every colour), `theme.js` (lig
 3. `build_uncertainty_data.py`: save % ranges into `goalies-uncertainty-data.js` (checks: `python analysis/validate_uncertainty.py`).
 4. `check_sources.py`: NHL feed vs Natural Stat Trick, into `data/checks/`.
 5. `build_goal_map.py`: every shot on goal into `goal-map-data.js` (cache in `data/goal-map/`).
-6. `build_impact.py`: Impact GSAx into `impact-data.js` (`data/impact/`). Its expected goals model, `data/impact/xg-trees.json`, also runs on the NHL GoalieZone (`live-read.js`; check: `python test_live_read.py`; training: `analysis/live-xg/train.py`).
+6. `build_impact.py`: Impact GSAx into `impact-data.js` (`data/impact/`). Its expected goals model, `data/impact/xg-trees.json`, also runs on the NHL Goalie Zone (`live-read.js`; check: `python test_live_read.py`; training: `analysis/live-xg/train.py`).
 7. `build_goalie_starts.py`: who started each game into `data/starts/`, for the Workload Tracker (`build_workload.py`).
 
 `build_goalie_firsts.py` lists goalies with no NHL game or start yet, for the GoalieZone alerts (`goalie-alerts.js`; check: `node test_goalie_alerts.js`).

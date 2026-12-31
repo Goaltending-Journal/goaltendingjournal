@@ -424,13 +424,14 @@ td.fee.no { color: var(--muted); }
         <linearGradient id="arcRO" gradientUnits="userSpaceOnUse" x1="60" y1="212" x2="136" y2="75"><stop offset="0" style="stop-color:var(--t-vis)"/><stop offset="1" style="stop-color:var(--t-dev)"/></linearGradient>
         <marker id="loopArrowpsy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-psy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowvis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-vis)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowdev" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-dev)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
       </defs></svg>
-      <!-- The five strips are the tabs (Goldy, 2026-12-24); they replaced the animated Spotlight menu. sources-view.js opens them -->
+      <!-- The six strips are the tabs (Goldy, 2026-12-24); they replaced the animated Spotlight menu. sources-view.js opens them -->
       <div class="st kb-st" role="tablist" aria-label="Knowledge Base">
         <button type="button" role="tab" id="srt-kb" aria-controls="srp-kb" aria-selected="true"><span class="p" style="--img: url(photos/about/knowledge.jpg); --x: 22%"></span><b>Knowledge Base</b></button>
         <button type="button" role="tab" id="srt-gh" aria-controls="srp-gh" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/files.jpg); --x: 20%"></span><b>GitHub Files</b></button>
         <button type="button" role="tab" id="srt-jr" aria-controls="srp-jr" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/gear.jpg)"></span><b>Journals</b></button>
         <button type="button" role="tab" id="srt-rp" aria-controls="srp-rp" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/reports.jpg)"></span><b>GRP Reports</b></button>
         <button type="button" role="tab" id="srt-lp" aria-controls="srp-lp" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/lesson.jpg)"></span><b>Learning Methods</b></button>
+        <button type="button" role="tab" id="srt-du" aria-controls="srp-du" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/settings.jpg); filter: grayscale(1) brightness(.5)"></span><b>Data Usage</b></button>
       </div>
       <div class="src-panel" role="tabpanel" id="srp-kb" aria-labelledby="srt-kb" tabindex="0">
       <div class="ab-out"><h2 id="h-resources">Knowledge Base</h2><div class="ab-tx">
@@ -479,6 +480,16 @@ td.fee.no { color: var(--muted); }
             </ul>
       </div>
       <div class="src-panel" role="tabpanel" id="srp-rp" aria-labelledby="srt-rp" tabindex="0" hidden></div>
+      <!-- Data Usage (Goldy, 2026-12-31; was on the NHL page). 65 goalies and 500 shots: priorGoalies and priorShots in goalies-uncertainty-data.js -->
+      <div class="src-panel" role="tabpanel" id="srp-du" aria-labelledby="srt-du" tabindex="0" hidden>
+        <div class="kb-r" id="data-usage" style="scroll-margin-top:80px"><h3>Data Usage</h3><p class="src-lead">Where our NHL numbers come from and how we work them out.</p></div>
+        <div class="ab-rows">
+        <div><h3>Sources</h3><div class="ab-tx"><p>Season totals, bios, shots and goal locations come from the NHL's public data feeds. Advanced stats, Expected Goals (xG) and danger levels come from <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a>.</p><p>Goalie moves, injuries, AHL records and AHL and ECHL games come from the NHL transaction wire, the NHL injury report, the AHL and the ECHL through <a href="https://puckapi.com" target="_blank" rel="noopener noreferrer">PuckAPI</a>. Those update daily.</p><p>GoalieZone reads the NHL's live game feed, with projected starters from PuckAPI, and uses our own Expected Goals model.</p></div></div>
+        <div><h3>League Ranks</h3><div class="ab-tx"><p>Ranks in the Season Oracle, the Stats Super Grid and goalie profiles only count goalies who have faced 150+ shots this season. Anyone below that keeps their own stats, without a rank. In the Stats Super Grid, a Save % on fewer than 25 shots gets no rank or color either.</p></div></div>
+        <div><h3>WAR and Impact GSAx</h3><div class="ab-tx"><p>Both are our own calculations. WAR compares each goalie with everyone outside the league's 64 busiest goalies. Impact GSAx runs on our own shot model, so its GSAx won't match Natural Stat Trick's exactly.</p></div></div>
+        <div><h3>Data Certainty</h3><div class="ab-tx"><p>Bars in the GSAx chart show a rough 90% range, and about 1 goalie in 10 lands outside it by luck alone. Save % ranges are empirical Bayes estimates. Each goalie starts at the league rate and moves toward their own record as shots accrue. The spread comes from 65 goalies with 500+ shots in 2025-26. Read the full methodology in <a href="#ethics">Ethics and Standards</a>.</p></div></div>
+        </div>
+      </div>
       <div class="src-panel lp-panel" role="tabpanel" id="srp-lp" aria-labelledby="srt-lp" tabindex="0" hidden>
         <div id="model"><div class="kb-r"><h3>Learning Methods</h3><div><h4 class="j-h">The Loop</h4>
         <p class="src-lead">Everything the GRP builds is open source, so the research keeps moving: from the Oracle, into Toolkits, through Workshops, and back again.</p></div></div>

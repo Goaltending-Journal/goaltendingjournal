@@ -11,6 +11,12 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.64.1 · 31 December 2026
+
+- **NHL Goalie Zone** is three words again, on its page and on the homepage.
+- **What is NHL DataViz?** has its own spot in the left menu.
+- **Data Usage** is now a tab in the Knowledge Base.
+
 ## v0.64.0 · 31 December 2026
 
 - **NHLZONE:** NHLDATA has a new name in the menu, and its page is now NHL GoalieZone, on the homepage too.
