@@ -65,7 +65,7 @@ window.ZONE_ARENA = (() => {
       const [X, Y] = at(s), r = over ? 4.4 : 5.5; c.strokeStyle = `rgba(${C},${a})`; c.lineWidth = Math.max(1.4, w / (over ? 230 : 560));
       for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { c.beginPath(); [[X + i * r, Y + j * r * .45], [X + i * r, Y + j * r], [X + i * r * .45, Y + j * r]].forEach((p, k) => { const [u, v] = P(...p); k ? c.lineTo(u, v) : c.moveTo(u, v); }); c.stroke(); }
       let [u, v] = over ? P(X - 5.2, Y) : P(X, Y, 3 + s.xg * 26); if (over && v < h * .17) v = P(X + 5.2, Y)[1] + Math.max(15, w / 26) + 14;   // under the sight when the goalie's name is above it
-      c.font = `600 ${Math.max(15, w / (over ? 26 : 56))}px Chakra, sans-serif`; c.textAlign = "center"; c.fillStyle = `rgba(255,255,255,${a})`; c.shadowColor = "#000"; c.shadowBlur = 8; c.fillText(Math.round(s.xg * 100) + "%", Math.max(26, Math.min(w - 26, u)), v - 8); c.shadowBlur = 0;
+      c.font = `600 ${Math.max(15, w / (over ? 26 : 56))}px Rajdhani, sans-serif`; c.textAlign = "center"; c.fillStyle = `rgba(255,255,255,${a})`; c.shadowColor = "#000"; c.shadowBlur = 8; c.fillText(Math.round(s.xg * 100) + "%", Math.max(26, Math.min(w - 26, u)), v - 8); c.shadowBlur = 0;
     }
     function paint(t) {
       raf = 0; w = cv.clientWidth; h = cv.clientHeight; if (!w || !now) return;
