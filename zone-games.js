@@ -1,5 +1,6 @@
-/* NHL GoalieZone Mini Games (Goldy, 2026-12-30): something for goalies to do before the puck drops.
-   Concentration Grid: 00 to 99 in a shuffled square, as many as you can tap in order in 60 seconds. The best score stays on this device. */
+/* My Vault (Goldy, 2026-12-31: "where we'll host each user's Frames, Achievements, and collectibles"), opened at the bottom left of the NHL GoalieZone. No accounts yet, so everything stays on this device.
+   Three rooms: the Frame Vault (Base is yours; Signal and Scope are coming soon), Jerseys (your favorite team's is the first), and Mini Games ("INSIDE the Vault").
+   Concentration Grid (Goldy, 2026-12-30: something for goalies to do before the puck drops): 00 to 99 in a shuffled square, as many as you can tap in order in 60 seconds. The best score stays on this device. */
 (() => {
   const root = document.getElementById("zone"), box = document.getElementById("znPlay"), mini = document.getElementById("znMini"), SECONDS = 60, two = (n) => String(n).padStart(2, "0");
   let next = 0, end = 0, tick = 0, best = 0; try { best = +localStorage.getItem("goaliezone-grid") || 0; } catch (e) { /* private windows start fresh */ }
@@ -17,14 +18,35 @@
     if (!end) { end = Date.now() + SECONDS * 1e3; tick = setInterval(() => { const s = Math.max(0, Math.ceil((end - Date.now()) / 1e3)); show(".tm b", s); if (!s) over(); }, 200); }
     b.classList.add("ok"); next++; if (next > 99) return over(); show(".nx b", two(next));
   }
+  /* ---------- the three rooms ---------- */
+  const me = () => window.ZONE_MINE, ROOMS = { frames: "Frame Vault", jerseys: "Jerseys", games: "Mini Games" }; let room = "frames", skin = 0;
+  // a frame wears the favorite team's colors, or the ice blue; one that isn't out yet stays gray
+  const paint = (cv, i, s) => { const m = me(), own = !i && m.metal(), pad = 60 * s + 2; ZONE_ARENA.frame(cv, m.skins[i][0], pad, 112 * s, cv.clientWidth - 2 * pad, cv.clientHeight - 170 * s, s, ...(own ? [own[0], own[0], own[1]] : [m.neutral, m.neutral])); };
+  const DRAW = {
+    frames(e) {
+      const m = me(), tag = (i) => (i ? "Coming soon" : "Yours");
+      e.innerHTML = `<div class="fv"><div class="big${skin ? " soon" : ""}" data-k="${m.skins[skin][0]}"><canvas aria-hidden="true"></canvas><p><b>${m.skins[skin][1]}</b><small>${tag(skin)}</small></p></div><div class="row">${m.skins.map(([k, t], i) => `<button type="button" data-f="${i}" data-k="${k}" class="${i ? "soon" : ""}" aria-pressed="${i === skin}" aria-label="${t}, ${tag(i)}"><canvas aria-hidden="true"></canvas><b>${t}</b></button>`).join("")}</div></div>`;
+      const phone = root.classList.contains("ph"); paint(e.querySelector(".big canvas"), skin, phone ? .3 : .62); e.querySelectorAll(".row canvas").forEach((c, i) => paint(c, i, phone ? .12 : .17));
+    },
+    // your first jersey is your favorite team's: picking one here is the same choice as in Settings (zone.js answers data-club)
+    jerseys(e) {
+      const m = me(), t = m.team(); e.innerHTML = `<div class="jv">${m.clubs.map(([k, n]) => `<button type="button" data-club="${k === t ? "" : k}" aria-pressed="${k === t}" title="${n}" aria-label="${n}"><svg viewBox="0 0 60 47" aria-hidden="true">${GRP_JERSEY.art(m.kit(k))}</svg><b>${k}</b></button>`).join("")}</div><p class="sub">${t ? "Your first jersey. More are coming soon." : "Pick your team to claim your first jersey. More are coming soon."}</p>`;
+    },
+    games(e) { e.innerHTML = `<div class="cg"><div class="b"></div><div class="s"><h3>Concentration Grid</h3><div class="nx"><small></small><b></b></div><div class="tm"><small>Seconds</small><b></b></div><div class="bs"><small>Your best</small><b></b></div><button type="button" class="go"></button></div></div>`; deal(); },
+  };
+  const enter = (r) => { clearInterval(tick); tick = 0; room = r; box.innerHTML = `<div class="pl-t"><h2>My Vault</h2><div role="group" aria-label="My Vault">${Object.entries(ROOMS).map(([k, t]) => `<button type="button" data-room="${k}" aria-pressed="${k === r}">${t}</button>`).join("")}</div></div><div class="rm" data-r="${r}"></div>`; DRAW[r](q(".rm")); };
+  const redraw = () => { if (!box.hidden && room !== "games") DRAW[room](q(".rm")); };
   function open(go) {
-    if (go) { document.getElementById("znAll").click(); if (!box.childElementCount) { box.innerHTML = `<div class="pl-t"><h2>Concentration Grid</h2></div><div class="cg"><div class="b"></div><div class="s"><div class="nx"><small></small><b></b></div><div class="tm"><small>Seconds</small><b></b></div><div class="bs"><small>Your best</small><b></b></div><button type="button" class="go"></button></div></div>`; } deal(); }
-    else { clearInterval(tick); tick = 0; }
-    box.hidden = !go; root.toggleAttribute("data-play", go); mini.setAttribute("aria-pressed", go); if (go) box.scrollIntoView({ block: "nearest" });
+    clearInterval(tick); tick = 0; if (go) document.getElementById("znAll").click();
+    box.hidden = !go; root.toggleAttribute("data-play", go); mini.setAttribute("aria-pressed", go); if (go) { enter(room); box.scrollIntoView({ block: "nearest" }); }
   }
+  root.addEventListener("mine", redraw); let wait = 0; addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(redraw, 150); });
   // tapping counts on the way down, so a fast hand never loses one; the keyboard still works through click
   box.addEventListener("pointerdown", (e) => { const b = e.target.closest("[data-n]"); if (b && e.button === 0) tap(b); });
-  box.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.n && !e.detail) tap(b); else if (b.classList.contains("go")) deal(); });
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return; if (b.dataset.n) { if (!e.detail) tap(b); } else if (b.classList.contains("go")) deal();
+    else if (b.dataset.room) { enter(b.dataset.room); q(`[data-room=${room}]`).focus(); } else if (b.dataset.f) { skin = +b.dataset.f; redraw(); q(`[data-f="${skin}"]`).focus(); }
+  });
   root.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || box.contains(b) || !e.isTrusted) return; if (b === mini) open(box.hidden); else if (!box.hidden && (b.dataset.cam || b.dataset.g || b.dataset.p || b.dataset.s || b.id === "znTV" || b.id === "znReplay")) open(false); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) open(false); });
 })();

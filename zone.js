@@ -141,7 +141,7 @@
     const c = n ? [col(n.away), col(n.home)] : [NEUTRAL, NEUTRAL], s = phone ? .3 : .78, own = M[mine.team]; A.frame(q("#znFrame"), SKINS[0][0], edge[0], edge[1], W - 2 * edge[0], H - edge[1] - edge[2], s, ...(own ? [own[0], own[0], own[1]] : c));
   }
 
-  /* ---------- Settings: the frame, and a favorite team whose colors it wears (Goldy, 2026-12-30). Everyone gets Base for now; Signal and Scope are teased. The team is kept on this device ---------- */
+  /* ---------- Settings: the frame, and a favorite team whose colors it wears (Goldy, 2026-12-30). Everyone gets Base for now; Signal and Scope are teased. Only frames Goldy has picked to show go in SKINS: every other frame stays private, out of this public repo. The team is kept on this device ---------- */
   const SKINS = [["deck", "Base"], ["signal", "Signal"], ["scopelock", "Scope"]], CLUBS = "ANA Anaheim Ducks|BOS Boston Bruins|BUF Buffalo Sabres|CAR Carolina Hurricanes|CBJ Columbus Blue Jackets|CGY Calgary Flames|CHI Chicago Blackhawks|COL Colorado Avalanche|DAL Dallas Stars|DET Detroit Red Wings|EDM Edmonton Oilers|FLA Florida Panthers|LAK Los Angeles Kings|MIN Minnesota Wild|MTL Montreal Canadiens|NJD New Jersey Devils|NSH Nashville Predators|NYI New York Islanders|NYR New York Rangers|OTT Ottawa Senators|PHI Philadelphia Flyers|PIT Pittsburgh Penguins|SEA Seattle Kraken|SJS San Jose Sharks|STL St. Louis Blues|TBL Tampa Bay Lightning|TOR Toronto Maple Leafs|UTA Utah Mammoth|VAN Vancouver Canucks|VGK Vegas Golden Knights|WPG Winnipeg Jets|WSH Washington Capitals".split("|").map((x) => [x.slice(0, 3), x.slice(4)]);
   let mine = {}; try { mine = JSON.parse(localStorage.getItem("goaliezone")) || {}; } catch (e) { /* private windows start fresh */ }
   delete mine.skin; if (!CLUBS.some(([k]) => k === mine.team)) delete mine.team;
@@ -152,7 +152,8 @@
     e.querySelectorAll("[data-skin]").forEach((b) => { const cv = q("canvas", b); A.frame(cv, b.dataset.skin, 15, 22, cv.clientWidth - 30, cv.clientHeight - 34, .2, ...(own && !b.matches(".soon") ? [own[0], own[0], own[1]] : [NEUTRAL, NEUTRAL])); });
     e.querySelectorAll("[data-club]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.club === (mine.team || "")));
   }
-  const choose = (x) => { mine = { ...mine, ...x }; if (!mine.team) delete mine.team; try { localStorage.setItem("goaliezone", JSON.stringify(mine)); } catch (e) { /* it still holds for this visit */ } laid = ""; draw(); settings(); };
+  const choose = (x) => { mine = { ...mine, ...x }; if (!mine.team) delete mine.team; try { localStorage.setItem("goaliezone", JSON.stringify(mine)); } catch (e) { /* it still holds for this visit */ } laid = ""; draw(); settings(); root.dispatchEvent(new Event("mine")); };
+  window.ZONE_MINE = { skins: SKINS, clubs: CLUBS, team: () => mine.team, metal: () => M[mine.team], neutral: NEUTRAL, kit };   // My Vault (zone-games.js)
 
   function draw() {
     N = (re ? replayed() : games).map(look); if (on && when && !N.some((n) => n.id === on)) { on = 0; one = 0; }
