@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.60.0 · 30 December 2026
+
+- **GoalieZone:** The Scout view now looks like a TV broadcast. The camera sits far back on a long lens, so the far boards stand at their true 42 inches, with a yellow kick plate, the home team's color along the top, real glass heights, player benches and dasher panels.
+
 ## v0.59.0 · 30 December 2026
 Jerseys in every game.
 - **Clean view:** upcoming, live and final games all show both goalies' jerseys, with a small line of numbers under each: saves, save percentage and GSAx.
