@@ -14,8 +14,8 @@
 ## v0.56.0 · 30 December 2026
 Make NHL GoalieZone your own.
 - **Settings:** pick your frame (Signal, Deck or Scope) and your favorite team, and the frame wears that team's colors every time you visit.
-- **The Cockpit:** the page now opens clean, with just the goalies, saves and scores, each game in its own HUD panel lit in the two teams' colors.
-- **Press Box and Overhead:** two buttons bring in every rink, from up in the press box or straight above.
+- **Clean:** the page now opens with no rinks, just the goalies, saves and scores, each game in its own HUD panel lit in the two teams' colors.
+- **Scout and Overhead:** two buttons bring in every rink, from up in the press box or straight above.
 - **Clean ice:** team colors now light the frame, the arena and center ice, not the whole sheet.
 - **New GOALIEZONE.TV lettering.**
 - **More room for the games:** the list of goalies on the right is slimmer, with last names only.

@@ -16,7 +16,7 @@
   const drawn = new Map(), big = (g, slot) => { const k = [slot, g.team, g.no, g.name].join("|"); if (!drawn.has(k)) drawn.set(k, GRP_JERSEY.jersey(kit(g.team), g.no, g.name)); return drawn.get(k); };   // one drawing per goalie and place: a copy would lose its shape when the first is hidden
 
   let games = [], day = "", when = 0, fails = 0, spare = false, timer = 0, busy = false, re = null;   // re: Replay the Night
-  let on = +location.hash.slice(1) || 0, one = 0, tv = false, tvAt = 0, over = false, clean = true, picked = null;   // clean: the Cockpit, All Games without rinks, which opens first (Goldy, 2026-12-30); on: the game open (0 = All Games); one: the goalie up close; over: the Overhead camera; picked: the shot whose card is open
+  let on = +location.hash.slice(1) || 0, one = 0, tv = false, tvAt = 0, over = false, clean = true, picked = null;   // clean: the Clean view, All Games without rinks, which opens first (Goldy, 2026-12-30); on: the game open (0 = All Games); one: the goalie up close; over: the Overhead camera; picked: the shot whose card is open
   const plays = new Map(), had = new Map(), had2 = new Map();   // plays: each game's last read; had, had2: shots and score already shown
   const sg = (v) => (v == null ? "–" : (v >= .05 ? "+" : v <= -.05 ? "−" : "") + Math.abs(v).toFixed(1)), tone = (v) => (v == null ? "" : v >= .05 ? "pos" : v <= -.05 ? "neg" : ""), pct = (sv, sa) => (sa ? (sv / sa).toFixed(3).replace(/^0/, "") : "–"), chance = (x) => Math.round(x.xg * 100) + "%";
   const ON = (g) => g.state === "LIVE" || g.state === "CRIT", DONE = (g) => g.state === "FINAL" || g.state === "OFF", clock = (iso) => new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
