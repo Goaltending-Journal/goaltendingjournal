@@ -16,7 +16,7 @@ Mini Games.
 - **Concentration Grid:** find 00 to 99 in order. How many can you get in 60 seconds? It's under Mini Games at the bottom left of NHL GoalieZone.
 - **Built by GoldyDev:** with a tip jar, at the bottom left.
 - **Best Saves:** one per goalie, with the chance each shot had of going in.
-- **One frame:** everyone gets the Base frame. Signal and Scope are coming soon.
+- **One frame:** everyone gets the Base frame. A quiet gleam runs along it every few seconds. Signal and Scope are coming soon.
 - **A cleaner top bar:** icons only. The date moved under the logo.
 
 ## v0.57.0 · 30 December 2026
