@@ -15,7 +15,7 @@
 Make NHL GoalieZone your own.
 - **Settings:** pick your frame (Signal, Deck or Scope) and your favorite team, and the frame wears that team's colors every time you visit.
 - **Overhead for every game:** the button now sits on the All Games page too, and shows each rink from straight above.
-- **More room for the games:** the list of goalies on the right is slimmer, with no more cut-off names.
+- **More room for the games:** the list of goalies on the right is slimmer, with last names only.
 
 ## v0.55.1 · 30 December 2026
 Sharper Expected Goals.

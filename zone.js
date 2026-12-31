@@ -111,14 +111,16 @@
   const open = (x, fly) => { picked = x.key; if (fly) { view(x).again(x); if (!calm) setTimeout(() => say(x), 650); } card(); };
 
   /* ---------- the lists beside the wall ---------- */
-  const rank = (G) => G.map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(short(x.name))}</b><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("");
-  const top = (B) => (B.length ? "<h2>Best Saves</h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(short(x.who.name))}</b><strong>${chance(x)}</strong></button>`).join("");
+  // last names only (Goldy, 2026-12-30), unless two goalies tonight share one
+  const last = (n) => { const l = short(n).replace(/^\S+\. /, ""); return N.some((g) => g.all.some((x) => x.name !== n && short(x.name).replace(/^\S+\. /, "") === l)) ? short(n) : l; };
+  const rank = (G) => G.map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(last(x.name))}</b><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("");
+  const top = (B) => (B.length ? "<h2>Best Saves</h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(last(x.who.name))}</b><strong>${chance(x)}</strong></button>`).join("");
   function hot(G, live) {
     const zero = G.filter((x) => x.sa >= 10 && !x.ga && x.run != null).sort((x, y) => y.sv - x.sv).slice(0, 2), fit = G.filter((x) => ON(x.g) || !live), roll = fit.filter((x) => x.run >= 5).sort((x, y) => y.run - x.run)[0];
     const siege = fit.filter((x) => ON(x.g) && x.s.length).map((x) => { const end = Math.max(...N.find((n) => n.g === x.g).shots.map((s) => s.s)); return [x, x.s.filter((s) => s.s > end - 600).length]; }).filter((x) => x[1] >= 5).sort((x, y) => y[1] - x[1])[0];
     return [...zero.map((x) => [DONE(x.g) ? "Shutout" : "Shutout watch", x, x.sv]), roll && ["Straight saves", roll, roll.run], siege && ["Last 10 min", siege[0], siege[1]]].filter(Boolean).filter((x, i, l) => l.findIndex((y) => y[1].id === x[1].id) === i).slice(0, 3);
   }
-  const heatHtml = (l) => (l.length ? "<h2>Heat Check</h2>" : "") + l.map(([t, x, w]) => `<button type="button" class="zn-s" data-p="${x.id}" data-of="${x.g.id}"><b>${h(short(x.name))}</b><small>${t}</small><strong>${w}</strong></button>`).join("");
+  const heatHtml = (l) => (l.length ? "<h2>Heat Check</h2>" : "") + l.map(([t, x, w]) => `<button type="button" class="zn-s" data-p="${x.id}" data-of="${x.g.id}"><b>${h(last(x.name))}</b><small>${t}</small><strong>${w}</strong></button>`).join("");
 
   /* ---------- the stage: 1600 wide or more, scaled to fill the window, so every space keeps its proportion. Phones get a column that scrolls inside the frame ---------- */
   // the frame is a collectible, so it is always shown whole with open space on all four sides (Goldy, 2026-12-30). edge: the page inside it, from the left, top and bottom
