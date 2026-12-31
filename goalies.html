@@ -82,7 +82,6 @@ button,input,select{font:inherit;color:inherit}
 .gviews{min-width:0}
 .gviews>section{scroll-margin-top:80px}   /* clear of the sticky menu */
 .gviews>section:not(.on){display:none}
-.panes{display:block;width:100%;height:min(860px,calc(100vh - 120px));min-height:560px;border:0;border-radius:12px;margin-top:12px;background:var(--panel,transparent)}
 @media (max-width:880px){
   .gframe{grid-template-columns:minmax(0,1fr)}
   .grail{position:static;grid-template-columns:minmax(0,1fr)}
@@ -728,7 +727,6 @@ tbody tr:last-child td{border-bottom:0}
       <li><button type="button" data-v="sgSec" style="--c:var(--jade-a)"><i></i>Stats Super Grid</button></li>
       <li><button type="button" data-v="nstSec" style="--c:var(--jade-a)"><i></i>Advanced Stats 101</button></li>
       <li><button type="button" data-v="gmSec" style="--c:var(--jade-a)"><i></i>Scoring Heat Map</button></li>
-      <li><button type="button" data-v="panesSec" style="--c:var(--outside)"><i></i>Back-to-Back Panes</button></li>
       <li><button type="button" data-v="bdcSec" style="--c:var(--outside)"><i></i>2027 Big Data Cup</button></li>
       <li><button type="button" data-v="subSec" style="--c:var(--outside)"><i></i>Submit A Toolkit</button></li>
     </ul></nav>
@@ -757,9 +755,8 @@ tbody tr:last-child td{border-bottom:0}
           <li><a href="#gmSec"><span class="n">06</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20V6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V20"/><circle cx="9" cy="11" r="1.600"/><circle cx="15" cy="15.5" r="1.600"/></svg><span class="tx"><b>Scoring Heat Map</b><span>Where goals are scored from, for the whole league or one goalie, in 2D or 3D.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
         </ol></section>
         <section class="tkg tkg-out" aria-label="Community"><h3>Community</h3><ol>
-          <li><a href="#panesSec"><span class="n">07</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l8.500 4.500-8.500 4.500L3.500 8z"/><path d="M3.500 12l8.500 4.500 8.500-4.500M3.500 16l8.500 4.500 8.500-4.500"/></svg><span class="tx"><b>Back-to-Back Panes <small>submission by BradThe3rd</small></b><span>Every goalie start this season as a 3D stack of team panes, showing back-to-backs.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#bdcSec"><span class="n">08</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 4h9v5a4.500 4.500 0 0 1-9 0z"/><path d="M7.500 5.500H4.500c0 3 1.200 4.500 3.200 4.800M16.500 5.500h3c0 3-1.200 4.500-3.200 4.800M12 13.500V17M8.500 20h7M9.500 20c0-2 1-3 2.500-3s2.500 1 2.500 3"/></svg><span class="tx"><b>2027 Big Data Cup</b><span>An open hockey analytics competition, with a goalie dataset for 2027.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#subSec"><span class="n">09</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M8 12h8"/></svg><span class="tx"><b>Submit A Toolkit</b><span>Share your own goalie dataviz and get credited on this page.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#bdcSec"><span class="n">07</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 4h9v5a4.500 4.500 0 0 1-9 0z"/><path d="M7.500 5.500H4.500c0 3 1.200 4.500 3.200 4.800M16.500 5.500h3c0 3-1.200 4.500-3.200 4.800M12 13.500V17M8.500 20h7M9.500 20c0-2 1-3 2.500-3s2.500 1 2.500 3"/></svg><span class="tx"><b>2027 Big Data Cup</b><span>An open hockey analytics competition, with a goalie dataset for 2027.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#subSec"><span class="n">08</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M8 12h8"/></svg><span class="tx"><b>Submit A Toolkit</b><span>Share your own goalie dataviz and get credited on this page.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
         </ol></section>
     </div>
   </section>
@@ -961,11 +958,6 @@ tbody tr:last-child td{border-bottom:0}
 
 
 
-
-  <section id="panesSec">
-    <div class="sec-h"><h2>Back-to-Back Panes</h2></div>
-    <iframe class="panes" id="panesFrame" title="Brad's Goalie Panes: every goalie start this season as a 3D stack of team panes, showing back-to-backs" data-src="panes/index.html?embed"></iframe>
-  </section>
 
   <section id="bdcSec" aria-labelledby="h-bdc">
     <div class="sec-h"><h2 id="h-bdc">2027 Big Data Cup</h2><span class="note">Synopsis by the GRP from <a href="https://stathletes.com/big-data-cup" target="_blank" rel="noopener noreferrer">Stathletes</a></span></div>
@@ -1436,15 +1428,6 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
 
 <script>
 /* Toolkits: the rail shows one section at a time; the choice is kept in the address (#gmSec) and in this browser */
-// Brad's Goalie Panes runs in its own frame: load it the first time its view opens, and keep its light or dark theme in step with this page
-(function panes(){
-  const sec=document.getElementById("panesSec"), f=document.getElementById("panesFrame");
-  const theme=()=>{ try{ const r=f.contentDocument&&f.contentDocument.documentElement, t=document.documentElement.dataset.theme;
-    if(r){ if(t) r.dataset.theme=t; else delete r.dataset.theme; } }catch(e){} };
-  f.addEventListener("load",theme);
-  new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-  new MutationObserver(()=>{ if(sec.classList.contains("on")&&!f.getAttribute("src")) f.src=f.dataset.src; }).observe(sec,{attributes:true,attributeFilter:["class"]});
-})();
 (function views(){
   const box=document.getElementById("gviews"), list=document.getElementById("views");
   const btns=[...list.querySelectorAll("button[data-v]")];
