@@ -43,7 +43,7 @@ Shared by every page: `site-nav.css` (top bar and every colour), `theme.js` (lig
 3. `build_uncertainty_data.py`: save % ranges into `goalies-uncertainty-data.js` (checks: `python analysis/validate_uncertainty.py`).
 4. `check_sources.py`: NHL feed vs Natural Stat Trick, into `data/checks/`.
 5. `build_goal_map.py`: every shot on goal into `goal-map-data.js` (cache in `data/goal-map/`).
-6. `build_impact.py`: Impact GSAx into `impact-data.js` (`data/impact/`).
+6. `build_impact.py`: Impact GSAx into `impact-data.js` (`data/impact/`). Its expected goals model, `data/impact/xg-trees.json`, also runs on the NHL Goalie Zone (`live-read.js`; check: `python test_live_read.py`; training: `analysis/live-xg/train.py`).
 7. `build_panes.py`: Brad's Goalie Panes into `panes/index.html` (`data/panes/`).
 
 The DataViz page reads these with `goalies-advanced.js`, `goal-map-3d.js`, `impact-panel.js`, `nhl-oracle.js` and `nhl-teams-panel.js`. Team colours are in `team-colours.json`.

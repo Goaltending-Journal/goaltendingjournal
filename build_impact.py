@@ -6,9 +6,10 @@ tied third period count for more than saves in a 6-1 game. It is a value stat, n
 the 11-season study (research/reports/Context weighted goalie metric results.md) found it about as
 repeatable as plain GSAx.
 
-The expected-goals and win-probability models are fixed fits from that study (data/impact/impact-model.json,
-2015-16 to 2025-26, written by analysis/context-metric/model.py). Each season the expected goals are scaled
-so the league's total goals saved above expected is zero.
+Expected goals come from data/impact/xg-trees.json: boosted trees trained on 2015-16 to 2025-26 by
+analysis/live-xg/train.py (tests in analysis/live-xg/results.json). The NHL Goalie Zone uses the same file through
+live-read.js, so change both together. Win probability is the study's fixed fit (data/impact/impact-model.json).
+Each season the expected goals are scaled so the league's total goals saved above expected is zero.
 
 Reads the NHL play-by-play feed for every finished regular-season game this season, caching each game's shots
 in data/impact/<season>.jsonl. Run by .github/workflows/update-goalie-stats.yml every morning, or by hand:
@@ -18,9 +19,10 @@ in data/impact/<season>.jsonl. Run by .github/workflows/update-goalie-stats.yml 
 
 import json
 import math
+import struct
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from build_goal_map import API, EASTERN, finished_games, get, season_start
@@ -29,8 +31,12 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "impact-data.js"
 DATA_DIR = HERE / "data" / "impact"
 MODEL = json.loads((DATA_DIR / "impact-model.json").read_text(encoding="utf-8"))
-CACHE_VERSION = 1
+TREES = DATA_DIR / "xg-trees.json"
+CACHE_VERSION = 2   # 2: each shot also keeps the event before it
 TYPES = ["wrist", "snap", "slap", "backhand", "tip-in", "deflected", "wrap-around"]
+KINDS = ["faceoff", "hit", "giveaway", "takeaway", "shot-on-goal", "missed-shot", "blocked-shot", "stoppage"]
+NAMES = ["x", "y", "dist", "ang", "sh", "df", "sd", "period", "sec", "reb", "rush", "cross"] + [f"t_{t}" for t in TYPES] \
+    + ["gap", "move", "speed", "px", "py", "same"] + [f"k_{k}" for k in KINDS]
 # Game situations from the defending goalie's side, checked in this order; every shot lands in exactly one.
 SITUATIONS = [["pk", "Penalty kill"], ["late", "Close game, 3rd period or OT"], ["early", "Close game, 1st or 2nd"],
               ["two", "Two-goal game"], ["blowout", "Three goals or more"]]
@@ -77,8 +83,16 @@ def read_game(pbp):
         a_sk, h_sk = (int(code[1]), int(code[2])) if len(code) == 4 and code.isdigit() else (5, 5)
         shooters, defenders = (h_sk, a_sk) if shoot_home else (a_sk, h_sk)
         reb = rush = cross = 0
+        pre = [None, None, None, None, ""]   # the event before: seconds earlier, its x and y, same team, what it was
         if before and before.get("periodDescriptor", {}).get("number") == pnum:
             t0, bd = secs(before.get("timeInPeriod")), before.get("details", {}) or {}
+            pre[4] = before.get("typeDescKey") or ""
+            if t0 is not None and t >= t0:
+                pre[0] = t - t0
+            if bd.get("xCoord") is not None and bd.get("yCoord") is not None:
+                pre[1:3] = bd["xCoord"] * flip, bd["yCoord"] * flip
+            if bd.get("eventOwnerTeamId") is not None:
+                pre[3] = int(bd["eventOwnerTeamId"] == owner)
             if t0 is not None and 0 <= t - t0 <= 4:
                 if before.get("typeDescKey") in ("shot-on-goal", "missed-shot", "blocked-shot") and t - t0 <= 3 \
                         and bd.get("eventOwnerTeamId") == owner:
@@ -92,7 +106,7 @@ def read_game(pbp):
                         cross = 1
         shots.append({"g": goalie, "x": x, "y": y, "t": det.get("shotType") or "", "sh": shooters, "df": defenders,
                       "sd": (hs - as_) if shoot_home else (as_ - hs), "p": pnum, "s": (pnum - 1) * 1200 + t,
-                      "home": int(not shoot_home), "reb": reb, "rush": rush, "cross": cross, "goal": int(kind == "goal")})
+                      "home": int(not shoot_home), "reb": reb, "rush": rush, "cross": cross, "pre": pre, "goal": int(kind == "goal")})
         hs, as_ = new
     goalies = {}
     for s in shots:
@@ -102,26 +116,37 @@ def read_game(pbp):
 
 
 def features(s):
-    """The study's base shot features, in the order of impact-model.json."""
-    dist = min(max(math.hypot(89 - s["x"], s["y"]), 1), 100)
-    ang = math.degrees(math.atan2(abs(s["y"]), max(abs(89 - s["x"]), 0.1))) / 90
-    adv, sd = s["sh"] - s["df"], max(-3, min(3, s["sd"]))
-    f = {f"d{lo}": float(lo <= dist < hi) for lo, hi in [(0, 10), (10, 20), (20, 30), (30, 40), (40, 55)]}
-    f.update(logd=math.log(dist), ang=ang, ang2=ang * ang, behind=float(s["x"] > 89),
-             reb=s["reb"], rush=s["rush"], cross=s["cross"], pp=float(adv > 0), sh=float(adv < 0),
-             ev_other=float(adv == 0 and s["sh"] < 5), lead=float(sd > 0), trail=float(sd < 0),
-             p3=float(s["p"] == 3), ot=float(s["p"] > 3))
-    f.update({f"t_{t}": float(s["t"] == t) for t in TYPES})
-    return [f[k] for k in MODEL["xg"]["features"]]
+    """What the expected goals model looks at, in the order of NAMES; nan where the feed doesn't say."""
+    nan, dx, (gap, px, py, same, kind) = math.nan, 89 - s["x"], s["pre"]
+    move = nan if px is None else math.hypot(px - s["x"], py - s["y"])
+    return [s["x"], abs(s["y"]), math.hypot(dx, s["y"]), math.degrees(math.atan2(abs(s["y"]), dx)), s["sh"], s["df"],
+            max(-3, min(3, s["sd"])), min(s["p"], 4), s["s"] % 1200, s["reb"], s["rush"], s["cross"],
+            *(float(s["t"] == t) for t in TYPES),
+            nan if gap is None else min(gap, 60), move, nan if gap is None else move / max(gap, 1), nan if px is None else px,
+            # the earlier spot is measured from the shooter's side of the ice, so left and right are one
+            nan if py is None else py if s["y"] >= 0 else -py, nan if same is None else same, *(float(kind == k) for k in KINDS)]
 
 
 def logistic(z):
     return 1 / (1 + math.exp(-z))
 
 
-def xg(s):
-    m = MODEL["xg"]
-    return logistic(m["intercept"] + sum(c * v for c, v in zip(m["coef"], features(s))))
+def load_trees(path=TREES):
+    m = json.loads(path.read_text(encoding="utf-8"))
+    if m["names"] != NAMES:
+        raise ValueError(f"{path.name} was trained on other facts than features() gives")
+    return m
+
+
+def xg(s, m):
+    """The chance of a goal: each tree adds its leaf. A branch is [fact, cut, below the cut, the rest, 1 if unknown goes below]."""
+    row, z = struct.unpack(f"{len(NAMES)}f", struct.pack(f"{len(NAMES)}f", *features(s))), m["base"]   # the cuts are 32-bit
+    for t in m["trees"]:
+        while type(t) is list:
+            v = row[t[0]]
+            t = t[2] if (t[4] if v != v else v < t[1]) else t[3]
+        z += t
+    return logistic(z)
 
 
 def win_prob(diff, left, home):
@@ -162,7 +187,8 @@ def write_js(games, season_label, today):
     rows = [(g, s) for g in sorted(games.values(), key=lambda g: (g["date"], g["id"])) for s in g["shots"]]
     if not rows:
         sys.exit("No shots found; impact-data.js left unchanged.")
-    exp = [xg(s) for _, s in rows]
+    trees = load_trees()
+    exp = [xg(s, trees) for _, s in rows]
     scale = sum(s["goal"] for _, s in rows) / sum(exp)   # league total saved above expected = 0
     info, out = {}, {}
     for g in games.values():
@@ -189,8 +215,9 @@ def main():
     start = season_start(today)
     cache_path = DATA_DIR / f"{start}{start + 1}.jsonl"
     games = load_cache(cache_path)
-    todo = sorted(gid for gid in finished_games(start, today) if gid not in games)
-    print(f"{len(games)} games cached, {len(todo)} new to read.")
+    recent = (today - timedelta(days=7)).isoformat()   # the league corrects shots for days after a game, so read the last week again
+    todo = sorted(gid for gid in finished_games(start, today) if gid not in games or games[gid]["date"] >= recent)
+    print(f"{len(games)} games cached, {len(todo)} to read.")
     for i, gid in enumerate(todo):
         if i:
             time.sleep(0.3)  # be gentle with the feed

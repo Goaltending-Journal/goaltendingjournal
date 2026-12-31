@@ -2,10 +2,11 @@
 import json
 import random
 import subprocess
-from build_impact import MODEL, read_game, xg
+from build_impact import load_trees, read_game, xg
 
 random.seed(7)
-KINDS = ["shot-on-goal"] * 5 + ["goal", "missed-shot", "blocked-shot", "faceoff", "hit"]
+TREES = load_trees()
+KINDS = ["shot-on-goal"] * 5 + ["goal", "missed-shot", "blocked-shot", "faceoff", "hit", "giveaway", "stoppage"]
 
 
 def made_up(i):
@@ -31,13 +32,13 @@ def made_up(i):
 games = [made_up(i) for i in range(200)]
 js = """require('./live-read.js');const{m,g}=JSON.parse(require('fs').readFileSync(0));
 console.log(JSON.stringify(g.map(p=>{const r=LIVE_READ.game(p);return[r.goalies,r.shots.filter(s=>s.x!=null).map(s=>({...s,xg:LIVE_READ.xg(s,m)}))]})))"""
-out = json.loads(subprocess.run(["node", "-e", js], input=json.dumps({"m": MODEL["xg"], "g": games}), capture_output=True, text=True, check=True).stdout)
+out = json.loads(subprocess.run(["node", "-e", js], input=json.dumps({"m": TREES, "g": games}), capture_output=True, text=True, check=True).stdout)
 n = 0
 for p, (goalies, shots) in zip(games, out):
     want = read_game(p)
     assert len(want["shots"]) == len(shots), p["id"]
     for a, b in zip(want["shots"], shots):
-        b.pop("by", None); b.pop("clip", None); assert abs(xg(a) - b.pop("xg")) < 1e-9 and a == b, (p["id"], a, b)
+        b.pop("by", None); b.pop("clip", None); assert abs(xg(a, TREES) - b.pop("xg")) < 1e-9 and a == b, (p["id"], a, b)
         n += 1
     assert all(goalies[str(k)]["name"] == v["name"] and goalies[str(k)]["team"] == v["team"] for k, v in want["goalies"].items())
 print(f"live-read.js agrees with build_impact.py on {n} shots")
