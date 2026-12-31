@@ -164,6 +164,7 @@
     if (tv && now > tvAt) { const s = goals[0]; if (s) { on = s.id; tvAt = now + 15e3; } else if (on) { on = 0; tvAt = now + 3e4; } else if (pool.length) { on = [...pool].sort((a, b) => heat(b) - heat(a))[0].id; tvAt = now + 2e4; } one = 0; }
 
     const long = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    q("#znState").toggleAttribute("data-day", !!(re || when && games.length));
     set(q("#znState"), re ? `<b>Replay</b> ${h(long(re.date))}` : !when ? (fails ? "The scores aren't loading. Trying again shortly." : "Getting tonight's games") : !games.length ? "No NHL games today" : `${live ? "<b>Live</b> " : ""}${h(long(day))}${live && now - when > 9e4 ? `, last update ${clock(when)}` : ""}`);
     const last1 = (window.IMPACT || {}).last, rb = q("#znReplay"), word = re ? (re.t < re.end ? "Stop the replay" : "Back to tonight") : "Replay the night"; rb.hidden = !re && (live || (!when && !fails) || !(played.length || last1)); rb.ariaLabel = rb.title = word; rb.classList.toggle("on", !!re);
     const n = N.find((x) => x.id === on), v = q("#znGame"), soon = n && !ON(n.g) && !DONE(n.g), me = n && one && n.all.find((x) => x.id === one), show = soon ? "soon" : me ? "one" : "duel";
@@ -292,7 +293,7 @@
       list.forEach((x) => { x.g = { ...x.g, end: x.g.last && x.g.last !== "REG" ? Math.max(3660, ...x.r.shots.map((s) => s.s), ...x.r.goals.map((s) => s.s)) : 3600 }; });
       clearTimeout(timer); re = { t: 0, list, date, end: Math.max(...list.map((x) => x.g.end)) }; clear();
       re.tick = setInterval(() => { if (document.hidden) return; re.t = Math.min(re.end, re.t + 15); draw(); if (re.t >= re.end) clearInterval(re.tick); }, 500); draw();
-    } catch (e) { q("#znState").textContent = "The replay isn't loading. Try again in a minute."; q("#znState").was = ""; }
+    } catch (e) { q("#znState").removeAttribute("data-day"); q("#znState").textContent = "The replay isn't loading. Try again in a minute."; q("#znState").was = ""; }
     b.disabled = false;
   }
 

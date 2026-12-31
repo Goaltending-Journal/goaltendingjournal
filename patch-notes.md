@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.63.0 · 30 December 2026
+
+- **GoalieZone:** Cleaner frames. The small corner marks are gone and the side lights sit at the middle of each side. The date is smaller and moved under the games, so the logo has room.
+
 ## v0.62.0 · 30 December 2026
 
 - **GoalieZone:** Pointing at a shot now brightens its own circle and ring. The corner brackets are gone.
