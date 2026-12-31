@@ -11,6 +11,11 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.59.0 · 30 December 2026
+Jerseys in every game.
+- **Clean view:** upcoming, live and final games all show both goalies' jerseys, with a small line of numbers under each: saves, save percentage and GSAx.
+- **Simpler menu:** Super Grid left the bottom-left links. It's still on the NHLDATA page.
+
 ## v0.58.0 · 30 December 2026
 Mini Games.
 - **Concentration Grid:** find 00 to 99 in order. How many can you get in 60 seconds? It's under Mini Games at the bottom left of NHL GoalieZone.
