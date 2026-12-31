@@ -92,11 +92,11 @@ window.ZONE_ARENA = (() => {
       if (!s.goal) { c.strokeStyle = `rgba(${C},${a})`; c.lineWidth = Math.max(1, w / (over ? 300 : 760)); c.stroke(); } ring(X, Y, r * .32); c.fillStyle = s.goal ? "#fff" : `rgba(${C},${a})`; c.fill();
       const g = c.createLinearGradient(0, y0, 0, y1 - .1); g.addColorStop(0, `rgba(${C},${a})`); g.addColorStop(1, `rgba(${C},0)`); c.strokeStyle = g; c.lineWidth = Math.max(1.6, w / (over ? 230 : s.goal ? 300 : 420)); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
     }
-    // the sight that settles on a shot: four corners and its chance to score
-    function lock(s, a, C = rgb(s)) {
-      const [X, Y] = at(s), r = over ? 4.4 : 5.5; c.strokeStyle = `rgba(${C},${a})`; c.lineWidth = Math.max(1.4, w / (over ? 230 : 560));
-      for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { c.beginPath(); [[X + i * r, Y + j * r * .45], [X + i * r, Y + j * r], [X + i * r * .45, Y + j * r]].forEach((p, k) => { const [u, v] = P(...p); k ? c.lineTo(u, v) : c.moveTo(u, v); }); c.stroke(); }
-      let [u, v] = over ? P(X - 5.2, Y) : P(X, Y, 3 + s.xg * 26); if (over && v < h * .17) v = P(X + 5.2, Y)[1] + Math.max(15, w / 26) + 14;   // under the sight when the goalie's name is above it
+    // the picked shot: its own circle and ring, lit up, and its chance to score
+    function lock(s, a) {
+      const [X, Y] = at(s), r = ((over ? 1.1 : 1.5) + s.xg * (over ? 3.4 : 2.6)) * 1.15, C = rgb(s).split(",").map((v) => Math.round(+v + (255 - v) * .5)).join();
+      ring(X, Y, r); c.fillStyle = `rgba(${C},${a * .75})`; c.fill(); c.strokeStyle = `rgba(${s.goal ? "255,255,255" : C},${a})`; c.lineWidth = Math.max(1.6, w / (over ? 230 : 620)); c.stroke(); ring(X, Y, r * .32); c.fillStyle = `rgba(255,255,255,${a})`; c.fill();
+      let [u, v] = over ? P(X - r - .9, Y) : P(X, Y, 3 + s.xg * 26); if (over && v < h * .17) v = P(X + r + .9, Y)[1] + Math.max(15, w / 26) + 14;   // under the sight when the goalie's name is above it
       c.font = `600 ${Math.max(15, w / (over ? 26 : 56))}px Rajdhani, sans-serif`; c.textAlign = "center"; c.fillStyle = `rgba(255,255,255,${a})`; c.shadowColor = "#000"; c.shadowBlur = 8; c.fillText(Math.round(s.xg * 100) + "%", Math.max(26, Math.min(w - 26, u)), v - 8); c.shadowBlur = 0;
     }
     function paint(t) {
@@ -104,7 +104,7 @@ window.ZONE_ARENA = (() => {
       const d = Math.min(2.4, (window.devicePixelRatio || 1) * Math.max(1, cv.getBoundingClientRect().width / w)), W = Math.round(w * d), H = Math.round(h * d); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
       c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); const S = now, n = S.length, busy = new Set(fly.map((f) => f.s.key)), mark = held && S.find((s) => s.key === held);
       S.forEach((s, i) => busy.has(s.key) || shot(s, s === mark || s === over_ ? 1 : s.goal ? .95 : mini ? .75 : Math.max(.62, .95 - (n - 1 - i) * .045)));
-      if (n && !mini && !fly.length) { lock(mark || S[n - 1], mark ? 1 : .9); if (over_ && over_ !== mark && S.includes(over_)) lock(over_, .75, "255,255,255"); }
+      if (n && !mini && !fly.length) { lock(mark || S[n - 1], mark ? 1 : .9); if (over_ && over_ !== mark && S.includes(over_)) lock(over_, 1); }
       c.globalCompositeOperation = "lighter";
       for (const f of fly) {
         f.p = (t - f.t) / 650; if (f.p < 0) continue; const [X, Y] = at(f.s), e = end(f.s), C = rgb(f.s); shot(f.s, .95, Math.min(1, f.p * 2)); lock(f.s, Math.min(1, f.p * 3));
