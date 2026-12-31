@@ -18,7 +18,7 @@ Mini Games.
 - **Best Saves:** one per goalie, with the chance each shot had of going in.
 - **One frame:** everyone gets the Base frame. A quiet gleam runs along it every few seconds. Signal and Scope are coming soon.
 - **Goalie Alerts by email:** coming soon. Sign up in GoalieZone's Settings.
-- **A cleaner top bar:** icons only. The date moved under the logo.
+- **A cleaner top bar:** icons only. The gold GRP mark at the top right opens the main site. The date moved under the logo.
 
 ## v0.57.0 · 30 December 2026
 Goalie Alerts, and a cleaner Clean view.
