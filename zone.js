@@ -248,8 +248,8 @@
       if (box.children[i] !== t.e) box.insertBefore(t.e, box.children[i] || null);
       const soon = !ON(n.g) && !DONE(n.g), [p, c] = soon ? ["", ""] : time(n.g); t.e.classList.toggle("soon", soon);
       const one = (x, i) => { const s = start(n.g, i); return `<span><b>${x.name ? h(short(x.name)).replace(/^\S\. /, "<u>$&</u>") : x.team}</b>${clean ? "" : soon ? `<small>${due(s)}</small>` : `<strong>${x.sv}</strong>`}</span>`; }, due = (s) => (s ? (s.sure ? "Confirmed" : "Expected") : "TBD");
-      // Clean: the two jerseys in every panel, before, during and after a game, each with one small line under it (Goldy, 2026-12-30)
-      const worn = (x, i) => `<span>${big(x, "tile")}${clean ? `<small class="k">${soon ? due(start(n.g, i)) : `<span>${x.sv} ${x.sv === 1 ? "save" : "saves"}</span><span class="p">${pct(x.sv, x.sa)}</span>${x.up == null ? "" : `<span class="${tone(x.up)}">${sg(x.up)}</span>`}`}</small>` : ""}</span>`;
+      // Clean: the two jerseys in every panel, before, during and after a game, with nothing under them once the game starts; before it, who is starting (Goldy, 2026-12-30)
+      const worn = (x, i) => `<span>${big(x, "tile")}${clean && soon && (start(n.g, 0) || start(n.g, 1)) ? `<small class="k">${start(n.g, i) ? due(start(n.g, i)) : "&nbsp;"}</small>` : ""}</span>`;
       set(q(".h", t.e), `${one(n.a, 0)}<span class="m"><strong>${soon ? clock(n.g.start).replace(/ ?([AP]M)/, "<i>$1</i>") : `${n.g.as}–${n.g.hs}`}</strong><small>${soon ? "" : `${p} ${c}`}</small></span>${one(n.b, 1)}`);
       set(q(".up", t.e), soon || clean ? worn(n.a, 0) + worn(n.b, 1) : ""); t.lit = [soon ? 0 : DONE(n.g) ? Math.max(3, n.g.period || 3) : n.g.period || 1, Math.max(3, n.g.period || 3)].map((x) => Math.min(x, 4)).concat(!soon && !DONE(n.g) && !n.g.break); if (!soon && !clean) { A.dress(q(".bg", t.e), cam, { a: ICE, b: ICE, home: paint(n.home) }); t.r.show(n.shots, fresh.get(n.id), false, tones(n)); }
     });
