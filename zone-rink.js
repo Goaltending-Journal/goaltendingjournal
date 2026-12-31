@@ -55,7 +55,7 @@ window.ZONE_ARENA = (() => {
     const put = (im, t) => { for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { const end = room < 0 && !j ? (th - foot) / s : ys[j + 1]; if (X[i + 1] > X[i] && Y[j + 1] > Y[j]) t.drawImage(im, xs[i] * k, ys[j] * k, (xs[i + 1] - xs[i]) * k, (end - ys[j]) * k, (x - 46 * s + X[i]) * R, (y - 112 * s + Y[j]) * R, (X[i + 1] - X[i]) * R + .6, (Y[j + 1] - Y[j]) * R + .6); } };
     put(metal, c); const o = document.createElement("canvas"); o.width = cv.width; o.height = cv.height; const z = o.getContext("2d"), g = z.createLinearGradient(x * R, 0, (x + w) * R, 0); put(light, z); z.globalCompositeOperation = "source-in";
     (C ? [[0, A], [.4, A], [.47, C], [.53, C], [.6, A], [1, A]] : [[0, A], [.42, A], [.58, B], [1, B]]).forEach(([p, f]) => g.addColorStop(p, f)); z.fillStyle = g; z.fillRect(0, 0, o.width, o.height);
-    c.globalCompositeOperation = "lighter"; for (const f of [9, 9, 2, 0]) { c.filter = f ? `blur(${f}px)` : "none"; c.drawImage(o, 0, 0); }
+    c.globalCompositeOperation = "lighter"; if (cv.id === "znFrame") c.globalAlpha = .5; for (const f of [9, 9, 2, 0]) { c.filter = f ? `blur(${f}px)` : "none"; c.drawImage(o, 0, 0); }
   }
 
   function ice(cv, cam, { calm }) {

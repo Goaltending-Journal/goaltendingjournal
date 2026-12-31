@@ -11,6 +11,15 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.58.0 · 30 December 2026
+Mini Games.
+- **Concentration Grid:** find 00 to 99 in order. How many can you get in 60 seconds? It's under Mini Games at the bottom left of NHL GoalieZone.
+- **Built by GoldyDev:** with a tip jar, at the bottom left.
+- **Best Saves:** one per goalie, with the chance each shot had of going in.
+- **One frame:** everyone gets the Base frame. A quiet gleam runs along it every few seconds. Signal and Scope are coming soon.
+- **Goalie Alerts by email:** coming soon. Sign up in GoalieZone's Settings.
+- **A cleaner top bar:** icons only. The gold GRP mark at the top right opens the main site. The date moved under the logo.
+
 ## v0.57.0 · 30 December 2026
 Goalie Alerts, and a cleaner Clean view.
 - **Goalie Alerts:** Donut Watch, Official Goalie Duel, Tied in the Final 2:00, Shorthanded, NHL Debut, Rookie Lap, Goalie Goal, Goalie Assist, Goalie Change and EBUG. The game's panel lights up, and the alert slides in on the right.

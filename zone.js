@@ -116,7 +116,7 @@
   // last names only (Goldy, 2026-12-30), unless two goalies tonight share one
   const last = (n) => { const l = short(n).replace(/^\S+\. /, ""); return N.some((g) => g.all.some((x) => x.name !== n && short(x.name).replace(/^\S+\. /, "") === l)) ? short(n) : l; };
   const rank = (G) => '<h2><abbr title="Goals Saved Above Expected">GSAx</abbr></h2>' + G.map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(last(x.name))}</b><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("");
-  const top = (B) => (B.length ? "<h2>Best Saves</h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(last(x.who.name))}</b><strong>${chance(x)}</strong></button>`).join("");
+  const top = (B) => (B.length ? "<h2>Best Saves<small>Chance of a goal</small></h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(last(x.who.name))}</b><strong>${chance(x)}</strong></button>`).join("");
   function hot(G, live) {
     const zero = G.filter((x) => x.sa >= 10 && !x.ga && x.run != null).sort((x, y) => y.sv - x.sv).slice(0, 2), fit = G.filter((x) => ON(x.g) || !live), roll = fit.filter((x) => x.run >= 5).sort((x, y) => y.run - x.run)[0];
     const siege = fit.filter((x) => ON(x.g) && x.s.length).map((x) => { const end = Math.max(...N.find((n) => n.g === x.g).shots.map((s) => s.s)); return [x, x.s.filter((s) => s.s > end - 600).length]; }).filter((x) => x[1] >= 5).sort((x, y) => y[1] - x[1])[0];
@@ -138,26 +138,25 @@
     [feed, ...cams].forEach((r) => r.draw());
   }
   function frames(n) {
-    const c = n ? [col(n.away), col(n.home)] : [NEUTRAL, NEUTRAL], s = phone ? .3 : .78, own = M[mine.team]; A.frame(q("#znFrame"), mine.skin || (over && n && !phone ? "deck" : "signal"), edge[0], edge[1], W - 2 * edge[0], H - edge[1] - edge[2], s, ...(own ? [own[0], own[0], own[1]] : c));
-    if (over && n) ["a", "b"].forEach((k, i) => { const e = q(`#znOver .${k}`), m = phone ? 34 : 90; A.frame(q(".fr", e), "scopelock", m, m, e.clientWidth, e.clientHeight, phone ? .4 : .68, c[i], c[i]); });
+    const c = n ? [col(n.away), col(n.home)] : [NEUTRAL, NEUTRAL], s = phone ? .3 : .78, own = M[mine.team]; A.frame(q("#znFrame"), SKINS[0][0], edge[0], edge[1], W - 2 * edge[0], H - edge[1] - edge[2], s, ...(own ? [own[0], own[0], own[1]] : c));
   }
 
-  /* ---------- Settings: the frame, and a favorite team whose colors it wears (Goldy, 2026-12-30). Kept on this device ---------- */
-  const SKINS = [["signal", "Signal"], ["deck", "Deck"], ["scopelock", "Scope"]], CLUBS = "ANA Anaheim Ducks|BOS Boston Bruins|BUF Buffalo Sabres|CAR Carolina Hurricanes|CBJ Columbus Blue Jackets|CGY Calgary Flames|CHI Chicago Blackhawks|COL Colorado Avalanche|DAL Dallas Stars|DET Detroit Red Wings|EDM Edmonton Oilers|FLA Florida Panthers|LAK Los Angeles Kings|MIN Minnesota Wild|MTL Montreal Canadiens|NJD New Jersey Devils|NSH Nashville Predators|NYI New York Islanders|NYR New York Rangers|OTT Ottawa Senators|PHI Philadelphia Flyers|PIT Pittsburgh Penguins|SEA Seattle Kraken|SJS San Jose Sharks|STL St. Louis Blues|TBL Tampa Bay Lightning|TOR Toronto Maple Leafs|UTA Utah Mammoth|VAN Vancouver Canucks|VGK Vegas Golden Knights|WPG Winnipeg Jets|WSH Washington Capitals".split("|").map((x) => [x.slice(0, 3), x.slice(4)]);
+  /* ---------- Settings: the frame, and a favorite team whose colors it wears (Goldy, 2026-12-30). Everyone gets Base for now; Signal and Scope are teased. The team is kept on this device ---------- */
+  const SKINS = [["deck", "Base"], ["signal", "Signal"], ["scopelock", "Scope"]], CLUBS = "ANA Anaheim Ducks|BOS Boston Bruins|BUF Buffalo Sabres|CAR Carolina Hurricanes|CBJ Columbus Blue Jackets|CGY Calgary Flames|CHI Chicago Blackhawks|COL Colorado Avalanche|DAL Dallas Stars|DET Detroit Red Wings|EDM Edmonton Oilers|FLA Florida Panthers|LAK Los Angeles Kings|MIN Minnesota Wild|MTL Montreal Canadiens|NJD New Jersey Devils|NSH Nashville Predators|NYI New York Islanders|NYR New York Rangers|OTT Ottawa Senators|PHI Philadelphia Flyers|PIT Pittsburgh Penguins|SEA Seattle Kraken|SJS San Jose Sharks|STL St. Louis Blues|TBL Tampa Bay Lightning|TOR Toronto Maple Leafs|UTA Utah Mammoth|VAN Vancouver Canucks|VGK Vegas Golden Knights|WPG Winnipeg Jets|WSH Washington Capitals".split("|").map((x) => [x.slice(0, 3), x.slice(4)]);
   let mine = {}; try { mine = JSON.parse(localStorage.getItem("goaliezone")) || {}; } catch (e) { /* private windows start fresh */ }
-  if (!SKINS.some(([k]) => k === mine.skin)) delete mine.skin; if (!CLUBS.some(([k]) => k === mine.team)) delete mine.team;
+  delete mine.skin; if (!CLUBS.some(([k]) => k === mine.team)) delete mine.team;
   function settings(show) {
     const e = q("#znSet"); if (show != null) { e.hidden = !show; q("#znGear").setAttribute("aria-expanded", show); } if (e.hidden) return;
-    const own = M[mine.team], at = mine.skin || "signal";
-    set(q("#znSkins"), SKINS.map(([k, t]) => `<button type="button" data-skin="${k}"><canvas aria-hidden="true"></canvas><span>${t}</span></button>`).join("")); set(q("#znClubs"), CLUBS.map(([k, t]) => `<button type="button" data-club="${k}" title="${t}" aria-label="${t}" style="--c:${col(k)};--d:${M[k][1]}">${k}</button>`).join("") + `<button type="button" data-club="">No favorite</button>`);
-    e.querySelectorAll("[data-skin]").forEach((b) => { const cv = q("canvas", b); b.setAttribute("aria-pressed", b.dataset.skin === at); A.frame(cv, b.dataset.skin, 15, 22, cv.clientWidth - 30, cv.clientHeight - 34, .2, ...(own ? [own[0], own[0], own[1]] : [NEUTRAL, NEUTRAL])); });
+    const own = M[mine.team];
+    set(q("#znSkins"), SKINS.map(([k, t], i) => `<div data-skin="${k}"${i ? ' class="soon"' : ""}><canvas aria-hidden="true"></canvas><b>${t}</b>${i ? "<small>Coming soon</small>" : ""}</div>`).join("")); set(q("#znClubs"), CLUBS.map(([k, t]) => `<button type="button" data-club="${k}" title="${t}" aria-label="${t}" style="--c:${col(k)};--d:${M[k][1]}">${k}</button>`).join("") + `<button type="button" data-club="">No favorite</button>`);
+    e.querySelectorAll("[data-skin]").forEach((b) => { const cv = q("canvas", b); A.frame(cv, b.dataset.skin, 15, 22, cv.clientWidth - 30, cv.clientHeight - 34, .2, ...(own && !b.matches(".soon") ? [own[0], own[0], own[1]] : [NEUTRAL, NEUTRAL])); });
     e.querySelectorAll("[data-club]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.club === (mine.team || "")));
   }
   const choose = (x) => { mine = { ...mine, ...x }; if (!mine.team) delete mine.team; try { localStorage.setItem("goaliezone", JSON.stringify(mine)); } catch (e) { /* it still holds for this visit */ } laid = ""; draw(); settings(); };
 
   function draw() {
     N = (re ? replayed() : games).map(look); if (on && when && !N.some((n) => n.id === on)) { on = 0; one = 0; }
-    const played = N.filter((n) => ON(n.g) || DONE(n.g)), live = N.some((n) => ON(n.g)), G = N.flatMap((n) => n.all).sort((a, b) => (b.up ?? -99) - (a.up ?? -99)), best = N.flatMap((n) => n.shots.filter((x) => !x.goal).map((x) => ({ ...x, who: n.all.find((y) => y.id === x.g) }))).filter((x) => x.who).sort((a, b) => b.xg - a.xg).slice(0, 8);
+    const played = N.filter((n) => ON(n.g) || DONE(n.g)), live = N.some((n) => ON(n.g)), G = N.flatMap((n) => n.all).sort((a, b) => (b.up ?? -99) - (a.up ?? -99)), best = N.flatMap((n) => n.shots.filter((x) => !x.goal).map((x) => ({ ...x, who: n.all.find((y) => y.id === x.g) }))).filter((x) => x.who).sort((a, b) => b.xg - a.xg).filter((x, i, l) => l.findIndex((y) => y.g === x.g) === i).slice(0, 8);
     // what is new since the last draw: shots per game, and goals
     const fresh = new Map(); N.forEach((n) => { const k = had.get(n.id); if (k != null && n.shots.length > k && n.shots.length - k < 14) fresh.set(n.id, n.shots.slice(k)); had.set(n.id, n.shots.length); });
     const goals = N.filter((n) => { const k = had2.get(n.id), t = n.g.as + n.g.hs, up = k != null && t > k; had2.set(n.id, t); return up; });
@@ -233,7 +232,7 @@
     const V = ["#znRank", "#znSaves", "#znHeat"].map((x) => q(x)).filter((e) => e.childElementCount > 1); if (!V.length) return;
     if (step || to != null) turnAt = Date.now(); page = to != null ? to : (page + step) % V.length; if (page >= V.length) page = 0;
     root.querySelectorAll("#znStats .v").forEach((e) => e.classList.toggle("on", e === V[page]));
-    if (set(q("#znTurn"), V.length > 1 ? V.map((e, i) => `<button type="button" data-turn="${i}" aria-label="${e.querySelector("h2").textContent}"><i></i></button>`).join("") : "") || step || to != null) q("#znTurn").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === page));
+    if (set(q("#znTurn"), V.length > 1 ? V.map((e, i) => `<button type="button" data-turn="${i}" aria-label="${e.querySelector("h2").firstChild.textContent}"><i></i></button>`).join("") : "") || step || to != null) q("#znTurn").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === page));
   }
   setInterval(() => {
     if (document.hidden || calm) return; const s = q("#znSide"); if (s.hidden || on) return;
@@ -314,7 +313,7 @@
     const a = e.target.closest("#znShot a,#znOne li a"); if (a && !phone) { const w = window.open(a.href, "goalieclip", "popup,width=1080,height=720"); if (w) { w.opener = null; e.preventDefault(); } return; }
     if (!q("#znSet").hidden && !e.target.closest("#znSet,#znGear")) settings(false);
     const b = e.target.closest("button"); if (!b) { const x = e.target.classList.contains("ice") && under(e); if (x) open(x); else if (!e.target.closest("#znShot")) { picked = null; card(); } return; }
-    if (b.id === "znShut") { settings(false); return q("#znGear").focus(); } if (b.id === "znGear") return settings(q("#znSet").hidden); if ("skin" in b.dataset) return choose({ skin: b.dataset.skin }); if ("club" in b.dataset) return choose({ team: b.dataset.club });
+    if (b.id === "znShut") { settings(false); return q("#znGear").focus(); } if (b.id === "znGear") return settings(q("#znSet").hidden); if ("club" in b.dataset) return choose({ team: b.dataset.club });
     if (b.id === "znReplay") return replay(); if (b.id === "znTV") return television(!tv);
     if (b.dataset.turn) return turn(0, +b.dataset.turn); if (b.dataset.cam) { const c = b.dataset.cam; if (c === "clean") { clean = true; over = false; picked = null; if (on) return go(0); return draw(); } if (!on) clean = false; over = c === "over"; picked = null; return draw(); } if ("shut" in b.dataset) { picked = null; return card(); }
     if (b.id === "znPop") return void window.open(location.href, "goaliezone", "popup,width=1440,height=900");
