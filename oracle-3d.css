@@ -1,5 +1,5 @@
 /* The Oracles page (Goldy, 2026-12-18): one frame for every Oracle. Tabs across the top, one rail on the left, and the stage on the
-   right; the Master Oracle is the 3D globe with the Broadcast HUD , scoped under .o3m. */
+   right; the Master Oracle is the 3D globe with the Broadcast HUD, scoped under .o3m. */
 .o3m .o3-fb{position:absolute;left:var(--rw,280px);right:0;top:0;bottom:0;overflow:auto;padding:24px;margin:0;list-style:none;font:14px/1.45 var(--serif)}
 .o3m .o3-fb[hidden]{display:none}
 .o3m .o3-fb li{padding:8px 0;border-top:1px solid var(--rule)}
