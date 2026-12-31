@@ -116,7 +116,7 @@
   // last names only (Goldy, 2026-12-30), unless two goalies tonight share one
   const last = (n) => { const l = short(n).replace(/^\S+\. /, ""); return N.some((g) => g.all.some((x) => x.name !== n && short(x.name).replace(/^\S+\. /, "") === l)) ? short(n) : l; };
   const rank = (G) => '<h2><abbr title="Goals Saved Above Expected">GSAx</abbr></h2>' + G.map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(last(x.name))}</b><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("");
-  const top = (B) => (B.length ? "<h2>Best Saves</h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(last(x.who.name))}</b><strong>${chance(x)}</strong></button>`).join("");
+  const top = (B) => (B.length ? "<h2>Best Saves<small>Chance of a goal</small></h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(last(x.who.name))}</b><strong>${chance(x)}</strong></button>`).join("");
   function hot(G, live) {
     const zero = G.filter((x) => x.sa >= 10 && !x.ga && x.run != null).sort((x, y) => y.sv - x.sv).slice(0, 2), fit = G.filter((x) => ON(x.g) || !live), roll = fit.filter((x) => x.run >= 5).sort((x, y) => y.run - x.run)[0];
     const siege = fit.filter((x) => ON(x.g) && x.s.length).map((x) => { const end = Math.max(...N.find((n) => n.g === x.g).shots.map((s) => s.s)); return [x, x.s.filter((s) => s.s > end - 600).length]; }).filter((x) => x[1] >= 5).sort((x, y) => y[1] - x[1])[0];
@@ -157,7 +157,7 @@
 
   function draw() {
     N = (re ? replayed() : games).map(look); if (on && when && !N.some((n) => n.id === on)) { on = 0; one = 0; }
-    const played = N.filter((n) => ON(n.g) || DONE(n.g)), live = N.some((n) => ON(n.g)), G = N.flatMap((n) => n.all).sort((a, b) => (b.up ?? -99) - (a.up ?? -99)), best = N.flatMap((n) => n.shots.filter((x) => !x.goal).map((x) => ({ ...x, who: n.all.find((y) => y.id === x.g) }))).filter((x) => x.who).sort((a, b) => b.xg - a.xg).slice(0, 8);
+    const played = N.filter((n) => ON(n.g) || DONE(n.g)), live = N.some((n) => ON(n.g)), G = N.flatMap((n) => n.all).sort((a, b) => (b.up ?? -99) - (a.up ?? -99)), best = N.flatMap((n) => n.shots.filter((x) => !x.goal).map((x) => ({ ...x, who: n.all.find((y) => y.id === x.g) }))).filter((x) => x.who).sort((a, b) => b.xg - a.xg).filter((x, i, l) => l.findIndex((y) => y.g === x.g) === i).slice(0, 8);
     // what is new since the last draw: shots per game, and goals
     const fresh = new Map(); N.forEach((n) => { const k = had.get(n.id); if (k != null && n.shots.length > k && n.shots.length - k < 14) fresh.set(n.id, n.shots.slice(k)); had.set(n.id, n.shots.length); });
     const goals = N.filter((n) => { const k = had2.get(n.id), t = n.g.as + n.g.hs, up = k != null && t > k; had2.set(n.id, t); return up; });
@@ -233,7 +233,7 @@
     const V = ["#znRank", "#znSaves", "#znHeat"].map((x) => q(x)).filter((e) => e.childElementCount > 1); if (!V.length) return;
     if (step || to != null) turnAt = Date.now(); page = to != null ? to : (page + step) % V.length; if (page >= V.length) page = 0;
     root.querySelectorAll("#znStats .v").forEach((e) => e.classList.toggle("on", e === V[page]));
-    if (set(q("#znTurn"), V.length > 1 ? V.map((e, i) => `<button type="button" data-turn="${i}" aria-label="${e.querySelector("h2").textContent}"><i></i></button>`).join("") : "") || step || to != null) q("#znTurn").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === page));
+    if (set(q("#znTurn"), V.length > 1 ? V.map((e, i) => `<button type="button" data-turn="${i}" aria-label="${e.querySelector("h2").firstChild.textContent}"><i></i></button>`).join("") : "") || step || to != null) q("#znTurn").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === page));
   }
   setInterval(() => {
     if (document.hidden || calm) return; const s = q("#znSide"); if (s.hidden || on) return;
