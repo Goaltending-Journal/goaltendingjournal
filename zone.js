@@ -105,7 +105,7 @@
   function card() {
     const e = q("#znShot"), n = N.find((y) => y.id === on), x = picked && n && !one && n.shots.find((y) => y.key === picked); [feed, ...cams].forEach((r) => r.hold(x ? x.key : null)); e.hidden = !x; if (!x) { picked = null; return; }
     e.classList.toggle("red", !!x.goal);
-    set(e, `<small>${x.goal ? "Goal" : "Save"}, ${at(x)}</small><b>${h(x.goal ? short(x.by || names(x)) : short(names(x)))}</b>${x.goal || !x.by ? "" : `<span>on ${h(short(x.by))}</span>`}<span>${kind(x.t)}, ${Math.round(Math.hypot(89 - x.x, x.y))} ft${x.reb ? ", Rebound" : x.cross ? ", Cross-ice" : x.rush ? ", Rush" : ""}</span><span><i>${chance(x)}</i> chance to score</span>${x.clip ? `<a href="${h(x.clip)}" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Watch on NHL.com</a>` : ""}<button type="button" data-shut aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`);
+    set(e, `<small>${x.goal ? "Goal" : "Save"}, ${at(x)}</small><b>${h(x.goal ? short(x.by || names(x)) : short(names(x)))}</b>${x.goal || !x.by ? "" : `<span>on ${h(short(x.by))}</span>`}<span>${kind(x.t)}, ${Math.round(Math.hypot(89 - x.x, x.y))} ft${x.reb ? ", Rebound" : x.cross ? ", Cross-ice" : x.rush ? ", Rush" : ""}</span><span><i>${chance(x)}</i> chance to score</span>${x.clip ? `<a href="${h(x.clip)}" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Watch on NHL.com</a>` : ""}<button type="button" class="sh" data-share aria-label="Share this shot">Share</button><button type="button" data-shut aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`);
     // beside the shot, on the side with room
     const box = q("#znGame"), pic = over ? q(`#znOver .${"ab"[side(x)]} .ice`) : q("#znFeed .ice"), k = K || 1, b = box.getBoundingClientRect(), p = pic.getBoundingClientRect(), [u, v] = view(x).spot(x), X = (p.left - b.left) / k + u, Y = (p.top - b.top) / k + v, w = e.offsetWidth, t = e.offsetHeight, W = box.clientWidth, gap = phone ? 22 : 54;
     e.style.left = Math.max(8, Math.min(W - w - 8, X + gap + w < W - 8 ? X + gap : X - gap - w)) + "px"; e.style.top = Math.max(over || phone ? 8 : 58, Math.min(box.clientHeight - t - (phone ? 8 : over ? 246 : 236), Y - t * .6)) + "px";
@@ -154,6 +154,13 @@
   }
   const choose = (x) => { mine = { ...mine, ...x }; if (!mine.team) delete mine.team; try { localStorage.setItem("goaliezone", JSON.stringify(mine)); } catch (e) { /* it still holds for this visit */ } laid = ""; draw(); settings(); root.dispatchEvent(new Event("mine")); };
   window.ZONE_MINE = { skins: SKINS, clubs: CLUBS, team: () => mine.team, metal: () => M[mine.team], neutral: NEUTRAL, kit };   // My Vault (zone-games.js)
+  // what is on screen, for the Share pictures (zone-share.js). big: the goalie of the moment filling the screen
+  let star = null;
+  window.ZONE_NOW = (big) => {
+    const n = big && star ? N.find((y) => y.id === star.n) : N.find((y) => y.id === on), goalie = big ? star && star.g : n && one && n.all.find((x) => x.id === one), x = n && !goalie && picked && n.shots.find((y) => y.key === picked), night = [...N].sort((a, b) => heat(b) - heat(a)), at_ = re ? re.date : day;
+    return { kind: !N.length ? "" : !n ? "night" : goalie ? "goalie" : !ON(n.g) && !DONE(n.g) ? "soon" : x ? "shot" : "game", cam: !n && clean ? "clean" : over ? "over" : "feed", n, goalie, x, title: big && star ? star.title : "", games: N, night, live: N.some((y) => ON(y.g)), date: at_ ? new Date(at_ + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "", stamp: at_ };
+  };
+  window.ZONE_WORDS = { short, last: (x) => last(x), sg, tone, pct, chance, at, status, clock, on: ON, done: DONE, col, paint, kit, number, start, season, kind: (t) => kind(t), names: (x) => names(x), high: (g) => g.s.filter((x) => x.xg >= .15).length }; root.dispatchEvent(new Event("words"));
 
   function draw() {
     N = (re ? replayed() : games).map(look); if (on && when && !N.some((n) => n.id === on)) { on = 0; one = 0; }
@@ -216,9 +223,9 @@
     l.filter((x) => x.kind in BIG && !told.has(x.id)).forEach((x) => { told.add(x.id); if (!first) queue.push(x); }); if (!showing) nextMoment();
   }
   function nextMoment() {
-    const e = q("#znMoment"), x = queue.shift(); clearTimeout(showing); showing = 0; const n = x && N.find((y) => y.id === x.game); if (!x) { e.hidden = true; return; } if (!n || (on && on !== x.game) || one || picked || !q("#znSet").hidden) return nextMoment();
-    const g = n.all.find((y) => y.id === x.goalie) || { team: x.team, no: number(x.goalie), name: x.full }, sub = BIG[x.kind] || (x.kind === "shutout" && g.sv ? `${g.sv} saves` : `${n.away} ${n.g.as}, ${n.home} ${n.g.hs}`);
-    e.dataset.g = x.game; e.style.setProperty("--k", GLOW[x.kind] || "var(--sv)"); e.style.setProperty("--c", col(x.team)); e.innerHTML = `<span class="j">${big(g, "moment")}</span><u>${x.title}</u><b>${h(short(x.full || x.name))}</b><small>${h(sub)}</small><i></i>`; e.hidden = false; run(e, "in"); showing = setTimeout(nextMoment, 6000);
+    const e = q("#znMoment"), x = queue.shift(); clearTimeout(showing); showing = 0; const n = x && N.find((y) => y.id === x.game); if (!x) { e.hidden = true; return; } if (!n || (on && on !== x.game) || one || picked || !q("#znSet").hidden || !q("#znShare").hidden) return nextMoment();
+    const g = n.all.find((y) => y.id === x.goalie) || { team: x.team, no: number(x.goalie), name: x.full, s: [] }, sub = BIG[x.kind] || (x.kind === "shutout" && g.sv ? `${g.sv} saves` : `${n.away} ${n.g.as}, ${n.home} ${n.g.hs}`);
+    star = { n: x.game, g, title: x.title }; e.dataset.g = x.game; e.style.setProperty("--k", GLOW[x.kind] || "var(--sv)"); e.style.setProperty("--c", col(x.team)); e.innerHTML = `<span class="j">${big(g, "moment")}</span><u>${x.title}</u><b>${h(short(x.full || x.name))}</b><small>${h(sub)}</small><i></i>`; e.hidden = false; run(e, "in"); showing = setTimeout(nextMoment, 6000);
   }
   function alerts() {
     const box = q("#znAlerts"), all = rung(), l = all.filter((x) => x.on), first = !box.seen; if (when) box.seen = 1; moments(all, first);
@@ -272,7 +279,7 @@
     const dots = s.map((x, i) => { const c = `var(${x.goal ? "--ga" : "--sv"})`, now = i === s.length - 1; return `<circle cx="${x.y + 42.5}" cy="${Math.max(1.4, x.x - 25)}" r="${.75 + Math.min(1.7, x.xg * 5)}" fill="${c}" fill-opacity="${now || x.goal ? 1 : .5}"${now ? ' stroke="#fff" stroke-width=".35"' : ""}/>`; }).join("");
     const st = [[g.sv, "Saves"], [g.ga, "Goals Against"], [pct(g.sv, g.sa), "Save Percentage"], [g.x == null ? "–" : g.x.toFixed(1), "Expected Goals Against"], [g.run ?? "–", "Saves in a row"], [s.filter((x) => x.xg >= .15).length, "High Quality shots"]];
     set(q("#znOne"), `<div class="l"><svg viewBox="0 0 85 75" role="img" aria-label="Where ${h(g.name)}'s shots came from">${HALF}${dots}</svg><p class="zn-k"><i class="sv"></i>Save<i class="ga"></i>Goal<span>Bigger dot, harder chance</span></p></div>
-      <div class="r"><div class="hd"><span class="j">${big(g, "one")}</span><div><h2>${h(short(g.name))}</h2><p>${n.away} ${n.g.as}, ${n.home} ${n.g.hs}, ${status(n.g)}</p><button type="button" class="zn-b" data-g="${n.id}">Back to the game</button></div></div>
+      <div class="r"><div class="hd"><span class="j">${big(g, "one")}</span><div><h2>${h(short(g.name))}</h2><p>${n.away} ${n.g.as}, ${n.home} ${n.g.hs}, ${status(n.g)}</p><button type="button" class="zn-b" data-g="${n.id}">Back to the game</button><button type="button" class="zn-b sh" data-share>Share</button></div></div>
       <p class="up"><strong class="${tone(g.up)}">${sg(g.up)}</strong>Goals Saved Above Expected</p><dl>${st.map(([a, b]) => `<div><dd>${a}</dd><dt>${b}</dt></div>`).join("")}</dl>
       <svg class="pulse" viewBox="0 0 600 70" preserveAspectRatio="none" role="img" aria-label="Every shot through the game, taller for a harder chance"><path d="M0 69H600${[1200, 2400, 3600].filter((p) => p < end).map((p) => `M${(p / end) * 600} 0V70`).join("")}" stroke="#3b494f" vector-effect="non-scaling-stroke"/>${g.s.map((x) => `<path d="M${(x.s / end) * 600} 69V${69 - Math.max(3, Math.min(1, (x.xg ?? .02) / .4) * 66)}" stroke="var(${x.goal ? "--ga" : "--sv"})" stroke-width="${x.goal ? 4 : 2.4}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>
       ${g.ga ? `<ol>${g.s.filter((x) => x.goal).map((x) => `<li><span>${at(x)}</span><b>${h(short(x.by))}</b>${x.xg == null ? "" : `<span>${chance(x)}</span>`}${x.clip ? `<a href="${h(x.clip)}" target="_blank" rel="noopener" aria-label="Watch ${h(x.by)}'s goal on NHL.com">Watch</a>` : ""}</li>`).join("")}</ol>` : ""}</div>`);

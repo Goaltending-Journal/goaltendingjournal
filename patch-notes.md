@@ -15,6 +15,7 @@
 
 - **My Vault** opens at the bottom left of GoalieZone. It starts with your Frames, your first Jersey and Games. Badges are coming soon.
 - **Frames:** Base is yours in your team's colors. More frames are coming soon.
+- **Share** any GoalieZone view as a finished picture inside your own frame: a rink with its shot chart, a single shot, a goalie's night, a final score or every game. Pick Post, Story or Wide.
 - **Email alerts** sign-up on GoalieZone is off for now.
 
 ## v0.64.1 · 31 December 2026
