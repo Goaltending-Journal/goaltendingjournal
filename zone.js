@@ -164,6 +164,7 @@
     if (tv && now > tvAt) { const s = goals[0]; if (s) { on = s.id; tvAt = now + 15e3; } else if (on) { on = 0; tvAt = now + 3e4; } else if (pool.length) { on = [...pool].sort((a, b) => heat(b) - heat(a))[0].id; tvAt = now + 2e4; } one = 0; }
 
     const long = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    q("#znState").toggleAttribute("data-day", !!(re || when && games.length));
     set(q("#znState"), re ? `<b>Replay</b> ${h(long(re.date))}` : !when ? (fails ? "The scores aren't loading. Trying again shortly." : "Getting tonight's games") : !games.length ? "No NHL games today" : `${live ? "<b>Live</b> " : ""}${h(long(day))}${live && now - when > 9e4 ? `, last update ${clock(when)}` : ""}`);
     const last1 = (window.IMPACT || {}).last, rb = q("#znReplay"), word = re ? (re.t < re.end ? "Stop the replay" : "Back to tonight") : "Replay the night"; rb.hidden = !re && (live || (!when && !fails) || !(played.length || last1)); rb.ariaLabel = rb.title = word; rb.classList.toggle("on", !!re);
     const n = N.find((x) => x.id === on), v = q("#znGame"), soon = n && !ON(n.g) && !DONE(n.g), me = n && one && n.all.find((x) => x.id === one), show = soon ? "soon" : me ? "one" : "duel";
@@ -247,8 +248,8 @@
       if (box.children[i] !== t.e) box.insertBefore(t.e, box.children[i] || null);
       const soon = !ON(n.g) && !DONE(n.g), [p, c] = soon ? ["", ""] : time(n.g); t.e.classList.toggle("soon", soon);
       const one = (x, i) => { const s = start(n.g, i); return `<span><b>${x.name ? h(short(x.name)).replace(/^\S\. /, "<u>$&</u>") : x.team}</b>${clean ? "" : soon ? `<small>${due(s)}</small>` : `<strong>${x.sv}</strong>`}</span>`; }, due = (s) => (s ? (s.sure ? "Confirmed" : "Expected") : "TBD");
-      // Clean: the two jerseys in every panel, before, during and after a game, each with one small line under it (Goldy, 2026-12-30)
-      const worn = (x, i) => `<span>${big(x, "tile")}${clean ? `<small class="k">${soon ? due(start(n.g, i)) : `<span>${x.sv} ${x.sv === 1 ? "save" : "saves"}</span><span class="p">${pct(x.sv, x.sa)}</span>${x.up == null ? "" : `<span class="${tone(x.up)}">${sg(x.up)}</span>`}`}</small>` : ""}</span>`;
+      // Clean: the two jerseys in every panel, before, during and after a game, with nothing under them once the game starts; before it, who is starting (Goldy, 2026-12-30)
+      const worn = (x, i) => `<span>${big(x, "tile")}${clean && soon && (start(n.g, 0) || start(n.g, 1)) ? `<small class="k">${start(n.g, i) ? due(start(n.g, i)) : "&nbsp;"}</small>` : ""}</span>`;
       set(q(".h", t.e), `${one(n.a, 0)}<span class="m"><strong>${soon ? clock(n.g.start).replace(/ ?([AP]M)/, "<i>$1</i>") : `${n.g.as}–${n.g.hs}`}</strong><small>${soon ? "" : `${p} ${c}`}</small></span>${one(n.b, 1)}`);
       set(q(".up", t.e), soon || clean ? worn(n.a, 0) + worn(n.b, 1) : ""); t.lit = [soon ? 0 : DONE(n.g) ? Math.max(3, n.g.period || 3) : n.g.period || 1, Math.max(3, n.g.period || 3)].map((x) => Math.min(x, 4)).concat(!soon && !DONE(n.g) && !n.g.break); if (!soon && !clean) { A.dress(q(".bg", t.e), cam, { a: ICE, b: ICE, home: paint(n.home) }); t.r.show(n.shots, fresh.get(n.id), false, tones(n)); }
     });
@@ -292,7 +293,7 @@
       list.forEach((x) => { x.g = { ...x.g, end: x.g.last && x.g.last !== "REG" ? Math.max(3660, ...x.r.shots.map((s) => s.s), ...x.r.goals.map((s) => s.s)) : 3600 }; });
       clearTimeout(timer); re = { t: 0, list, date, end: Math.max(...list.map((x) => x.g.end)) }; clear();
       re.tick = setInterval(() => { if (document.hidden) return; re.t = Math.min(re.end, re.t + 15); draw(); if (re.t >= re.end) clearInterval(re.tick); }, 500); draw();
-    } catch (e) { q("#znState").textContent = "The replay isn't loading. Try again in a minute."; q("#znState").was = ""; }
+    } catch (e) { q("#znState").removeAttribute("data-day"); q("#znState").textContent = "The replay isn't loading. Try again in a minute."; q("#znState").was = ""; }
     b.disabled = false;
   }
 

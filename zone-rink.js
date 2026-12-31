@@ -71,12 +71,14 @@ window.ZONE_ARENA = (() => {
   // the corners and the middle piece of a frame keep their shape; only the plain runs between them stretch. Cuts are in the art's own pixels
   const CUT = { signal: [[0, 392, 398, 736, 742, 1134], [0, 560, 566, 880, 886, 1068]], other: [[0, 300, 306, 828, 834, 1134], [0, 540, 546, 800, 806, 1068]] };
   async function frame(cv, skin, x, y, w, h, s, A, B, C) {
-    const id = cv.id_ = [skin, x, y, w, h, s, A, B, C, cv.clientWidth, cv.clientHeight].join(), metal = await img(skin + "-m"), light = await img(skin + "-l"); if (!metal || !light || cv.id_ !== id || !cv.clientWidth) return;
+    const id = cv.id_ = [skin, x, y, w, h, s, A, B, C, cv.clientWidth, cv.clientHeight].join(), metal = await img(skin + "-m"), light = await img(skin + "-l"), side = skin === "deck" ? await Promise.all(["m", "l"].map((q) => img("deck-side-" + q))) : []; if (!metal || !light || cv.id_ !== id || !cv.clientWidth) return;
     const [xs, ys] = CUT[skin] || CUT.other, R = Math.min(2, (window.devicePixelRatio || 1) * 1.25), k = 1.5, c = cv.getContext("2d"); cv.width = cv.clientWidth * R; cv.height = cv.clientHeight * R;
     const tw = w + 92 * s, th = h + 168 * s, fix = [xs[1] * s, (xs[3] - xs[2]) * s, (xs[5] - xs[4]) * s], gap = (tw - fix[0] - fix[1] - fix[2]) / 2, foot = (ys[5] - ys[4]) * s, room = th - ys[1] * s - foot;
     const X = [0, fix[0], fix[0] + gap, fix[0] + gap + fix[1], tw - fix[2], tw], Y = [0, ys[1] * s, ys[1] * s + room * .02, ys[1] * s + room * .98, th - foot, th]; if (room < 0) Y[1] = Y[2] = Y[3] = Y[4] = th - foot;
     const put = (im, t) => { for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { const end = room < 0 && !j ? (th - foot) / s : ys[j + 1]; if (X[i + 1] > X[i] && Y[j + 1] > Y[j]) t.drawImage(im, xs[i] * k, ys[j] * k, (xs[i + 1] - xs[i]) * k, (end - ys[j]) * k, (x - 46 * s + X[i]) * R, (y - 112 * s + Y[j]) * R, (X[i + 1] - X[i]) * R + .6, (Y[j + 1] - Y[j]) * R + .6); } };
-    put(metal, c); const o = document.createElement("canvas"); o.width = cv.width; o.height = cv.height; const z = o.getContext("2d"), g = z.createLinearGradient(x * R, 0, (x + w) * R, 0); put(light, z); z.globalCompositeOperation = "source-in";
+    // the lights on the two sides sit at the middle of the frame, whatever its height
+    const flank = (im, t) => { if (!im) return; const a = im.width / k * s * R, b = im.height / k * s * R, u = (x - 26 * s) * R, v = (y + h / 2) * R - b / 2; t.drawImage(im, u, v, a, b); t.save(); t.translate((2 * x + w) * R, 0); t.scale(-1, 1); t.drawImage(im, u, v, a, b); t.restore(); };
+    put(metal, c); flank(side[0], c); const o = document.createElement("canvas"); o.width = cv.width; o.height = cv.height; const z = o.getContext("2d"), g = z.createLinearGradient(x * R, 0, (x + w) * R, 0); put(light, z); flank(side[1], z); z.globalCompositeOperation = "source-in";
     (C ? [[0, A], [.4, A], [.47, C], [.53, C], [.6, A], [1, A]] : [[0, A], [.42, A], [.58, B], [1, B]]).forEach(([p, f]) => g.addColorStop(p, f)); z.fillStyle = g; z.fillRect(0, 0, o.width, o.height);
     c.globalCompositeOperation = "lighter"; if (cv.id === "znFrame") c.globalAlpha = .5; for (const f of [9, 9, 2, 0]) { c.filter = f ? `blur(${f}px)` : "none"; c.drawImage(o, 0, 0); }
   }
