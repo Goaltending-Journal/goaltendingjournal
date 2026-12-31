@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.62.0 · 30 December 2026
+
+- **GoalieZone:** Pointing at a shot now brightens its own circle and ring. The corner brackets are gone.
+
 ## v0.61.0 · 30 December 2026
 
 - **GoalieZone:** Shots on the ice now wear the color of the team that took them. A goal is solid with a white ring. When two teams have similar colors, the visitors switch to their second color or white.
