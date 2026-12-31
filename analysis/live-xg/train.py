@@ -21,9 +21,7 @@ sys.path.insert(0, str(ROOT))
 import build_impact as site  # noqa: E402  the site's own reading of a game and its model's features
 
 SEASONS, TEST = list(range(2015, 2026)), [2023, 2024, 2025]
-KINDS = ["faceoff", "hit", "giveaway", "takeaway", "shot-on-goal", "missed-shot", "blocked-shot", "stoppage"]
-NAMES = ["x", "y", "dist", "ang", "sh", "df", "sd", "period", "sec", "reb", "rush", "cross"] + [f"t_{t}" for t in site.TYPES] \
-    + ["gap", "move", "speed", "px", "py", "same"] + [f"k_{k}" for k in KINDS]
+KINDS, NAMES = site.KINDS, site.NAMES
 
 
 def fetch(gid, cache):
@@ -39,47 +37,16 @@ def fetch(gid, cache):
     return d
 
 
-def before(pbp, shots):
-    """The event before each of read_game's shots: [seconds earlier, feet away, feet a second, its x, its y, same team, kind]."""
-    hid, out, prev, want = pbp["homeTeam"]["id"], [], None, iter(shots)
-    s = next(want, None)
-    for play in pbp.get("plays", []):
-        b, prev = prev, play
-        if s is None:
-            break
-        d, n, t = play.get("details") or {}, (play.get("periodDescriptor") or {}).get("number"), site.secs(play.get("timeInPeriod"))
-        if play.get("typeDescKey") not in ("shot-on-goal", "goal") or (play.get("periodDescriptor") or {}).get("periodType") == "SO" \
-                or n != s["p"] or t is None or (n - 1) * 1200 + t != s["s"] or d.get("goalieInNetId") != s["g"] or d.get("xCoord") is None \
-                or d.get("yCoord") is None or abs(d["xCoord"]) != abs(s["x"]) or abs(d["yCoord"]) != abs(s["y"]):
-            continue
-        row = [math.nan] * 6 + [""]
-        if b and (b.get("periodDescriptor") or {}).get("number") == n:
-            bd, t0 = b.get("details") or {}, site.secs(b.get("timeInPeriod"))
-            gap = t - t0 if t0 is not None else math.nan
-            row[0], row[6] = min(gap, 60) if gap >= 0 else math.nan, b.get("typeDescKey", "")
-            if bd.get("eventOwnerTeamId") is not None:
-                row[5] = float(bd["eventOwnerTeamId"] == d.get("eventOwnerTeamId"))
-            if bd.get("xCoord") is not None and bd.get("yCoord") is not None:
-                f = 1 if (d["xCoord"] == s["x"] and d["yCoord"] == s["y"]) else -1
-                px, py = bd["xCoord"] * f, bd["yCoord"] * f
-                row[3], row[4], row[1] = px, py, math.hypot(px - s["x"], py - s["y"])
-                if gap >= 0:
-                    row[2] = row[1] / max(gap, 1)
-        out.append(row); s = next(want, None)
-    if s is not None:
-        raise ValueError(f"game {pbp['id']}: shots and plays don't line up")
-    return out
-
-
-def rows(shots, prior):
-    out = []
-    for s, b in zip(shots, prior):
-        dx = 89 - s["x"]
-        out.append([s["x"], abs(s["y"]), math.hypot(dx, s["y"]), math.degrees(math.atan2(abs(s["y"]), dx)), s["sh"], s["df"], max(-3, min(3, s["sd"])), min(s["p"], 4), s["s"] % 1200,
-                    s["reb"], s["rush"], s["cross"]] + [float(s["t"] == t) for t in site.TYPES]
-                   # the earlier spot is measured from the shooter's side of the ice, so left and right are one
-                   + b[:4] + [b[4] * (1 if s["y"] >= 0 else -1), b[5]] + [float(b[6] == k) for k in KINDS])
-    return out
+def formula(s):
+    """The facts of the first formula (data/impact/impact-model.json), the yardstick every new model has to beat."""
+    dist = min(max(math.hypot(89 - s["x"], s["y"]), 1), 100)
+    ang = math.degrees(math.atan2(abs(s["y"]), max(abs(89 - s["x"]), 0.1))) / 90
+    adv, sd = s["sh"] - s["df"], max(-3, min(3, s["sd"]))
+    f = {f"d{lo}": float(lo <= dist < hi) for lo, hi in [(0, 10), (10, 20), (20, 30), (30, 40), (40, 55)]}
+    f.update(logd=math.log(dist), ang=ang, ang2=ang * ang, behind=float(s["x"] > 89), reb=s["reb"], rush=s["rush"], cross=s["cross"], pp=float(adv > 0), sh=float(adv < 0),
+             ev_other=float(adv == 0 and s["sh"] < 5), lead=float(sd > 0), trail=float(sd < 0), p3=float(s["p"] == 3), ot=float(s["p"] > 3))
+    f.update({f"t_{t}": float(s["t"] == t) for t in site.TYPES})
+    return [f[k] for k in site.MODEL["xg"]["features"]]
 
 
 def load(cache, workers):
@@ -92,7 +59,7 @@ def load(cache, workers):
                 if not pbp or pbp.get("gameState") not in ("OFF", "FINAL"):
                     continue
                 shots = site.read_game(pbp)["shots"]
-                X += rows(shots, before(pbp, shots)); B += [site.features(s) for s in shots]; y += [s["goal"] for s in shots]; S += [season] * len(shots)
+                X += [site.features(s) for s in shots]; B += [formula(s) for s in shots]; y += [s["goal"] for s in shots]; S += [season] * len(shots)
         print(season, len(y), "shots so far", flush=True)
     return np.array(X, "f4"), np.array(B, "f8"), np.array(y, "f8"), np.array(S)
 
@@ -166,7 +133,7 @@ def made_up(n=700):
         games.append((2015 + g % 11, {"id": g, "homeTeam": {"id": 1, "abbrev": "AAA"}, "awayTeam": {"id": 2, "abbrev": "BBB"}, "plays": plays}))
     X, B, y, S = [], [], [], []
     for season, pbp in games:
-        shots = site.read_game(pbp)["shots"]; X += rows(shots, before(pbp, shots)); B += [site.features(s) for s in shots]; y += [s["goal"] for s in shots]; S += [season] * len(shots)
+        shots = site.read_game(pbp)["shots"]; X += [site.features(s) for s in shots]; B += [formula(s) for s in shots]; y += [s["goal"] for s in shots]; S += [season] * len(shots)
     return np.array(X, "f4"), np.array(B, "f8"), np.array(y, "f8"), np.array(S)
 
 

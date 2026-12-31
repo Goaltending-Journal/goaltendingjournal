@@ -11,6 +11,12 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.55.1 · 30 December 2026
+Sharper Expected Goals.
+- **New Expected Goals model:** trained on 816,073 NHL shots since 2015-16. It also weighs what happened just before each shot, and it beat the old model in all three seasons we tested.
+- **Same numbers everywhere:** NHL GoalieZone, Impact GSAx and Super Grid all use it.
+- **Corrected shots:** the morning update now picks up the NHL's fixes to the past week's games.
+
 ## v0.55.0 · 30 December 2026
 NHL GoalieZone goes on the air.
 - **The Feed:** every game now plays out in a full 3D arena inside its own frame, with both goalies, the score and every shot on the ice.

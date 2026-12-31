@@ -9,7 +9,7 @@
   const json = (f) => fetch(new URL(f, HERE)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), read = async (p) => { const r = await fetch(RELAY + p, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
   const root = q("#zone"), set = (e, html) => { if (e.was !== html) { e.innerHTML = html; e.was = html; return true; } };
   let model, TEAMS, NUMS;
-  try { [model, { teams: TEAMS }, { numbers: NUMS }] = await Promise.all([json("data/impact/impact-model.json").then((m) => m.xg), json("team-colours.json"), json("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} }))]); }
+  try { [model, { teams: TEAMS }, { numbers: NUMS }] = await Promise.all([json("data/impact/xg-trees.json"), json("team-colours.json"), json("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} }))]); }
   catch (e) { q("#znState").textContent = "The page didn't load fully. Reload to try again."; return; }
   const M = GRP_SKIN.metal, col = (t) => (M[t] || M.UFA)[0], paint = (t) => M[t] || M.UFA, BIOS = (window.GOALIE_MOVES || {}).bios || {}, byId = new Map(((window.GOALIE_DATA || {}).goalies || []).map((g) => [g.id, g]));
   const number = (id) => (BIOS[id] || [])[2] || NUMS[id] || "", kit = (t) => TEAMS[t] || { primary: "#33444a", secondary: "#ffffff" }, short = (n) => { const p = String(n).split(" "); return p.length > 1 ? `${p[0][0]}. ${p.slice(1).join(" ")}` : n; };   // J. Oettinger (Goldy, 2026-12-30)
