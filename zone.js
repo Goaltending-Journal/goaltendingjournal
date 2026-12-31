@@ -172,12 +172,12 @@
     root.classList.toggle("many", N.length > 12); set(q("#znGames"), N.map(gm).join(""));
     if (n) {
       v.style.setProperty("--a", col(n.away)); v.style.setProperty("--b", col(n.home)); v.dataset.show = show;
-      if (show !== "duel" || !over) A.dress(q("#znFeed .bg"), "feed", { a: col(n.away), b: col(n.home), home: paint(n.home) });
+      if (show !== "duel" || !over) A.dress(q("#znFeed .bg"), "feed", { a: ICE, b: ICE, home: paint(n.home) });
       if (soon) set(q("#znSoon"), `${due(n.g, 0)}<div class="at"><b>${clock(n.g.start)}</b><span>${n.away} at ${n.home}</span></div>${due(n.g, 1)}`);
       else if (me) solo(me, n);
       else {
         set(q("#znDuel"), who(n.a, "a") + bug(n) + who(n.b, "b")); const cut = seenGame !== `${n.id}${over}`, new_ = cut ? null : fresh.get(n.id); seenGame = `${n.id}${over}`;
-        if (over) cams.forEach((r, i) => { A.dress(q(`#znOver .${"ab"[i]} .bg`), "over", { a: "", b: col(i ? n.home : n.away), home: paint(n.home) }); r.show(n.shots.filter((x) => side(x) === i), new_ && new_.filter((x) => side(x) === i), cut); }); else feed.show(n.shots, new_, cut);
+        if (over) cams.forEach((r, i) => { A.dress(q(`#znOver .${"ab"[i]} .bg`), "over", { a: "", b: ICE, home: paint(n.home) }); r.show(n.shots.filter((x) => side(x) === i), new_ && new_.filter((x) => side(x) === i), cut); }); else feed.show(n.shots, new_, cut);
         moment(new_);
       }
       if (show !== "duel") { feed.show([], null, true); seenGame = ""; }
