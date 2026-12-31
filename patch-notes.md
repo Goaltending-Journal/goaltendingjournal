@@ -11,6 +11,12 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.64.0 · 31 December 2026
+
+- **NHLZONE:** NHLDATA has a new name in the menu, and its page is now NHL GoalieZone, on the homepage too.
+- **GoalieZone.tv** leads that page, with its own button on the left and a big feature on Start Here.
+- **Depth Charts** is the new, shorter name for NHL Depth Charts.
+
 ## v0.63.1 · 31 December 2026
 
 - **Clean-up:** The last page of the retired GRP Primer book is gone. Welcome to the GRP on the About page took its place.

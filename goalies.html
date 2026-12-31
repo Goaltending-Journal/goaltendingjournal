@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NHL Goalie DataViz · The Goaltending Research Project</title>
+<title>NHL GoalieZone · The Goaltending Research Project</title>
 <meta name="description" content="Every NHL goaltender's statistics: a 3D map of where goals go in, a leaderboard, charts and a sortable table across three seasons.">
 <meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
@@ -127,6 +127,23 @@ button,input,select{font:inherit;color:inherit}
 
 /* section heads */
 /* Start Here */
+/* GoalieZone: the featured button in the rail, and the big feature that opens Start Here (Goldy, 2026-12-31) */
+.gz-btn{--z:#5ff0c8;display:flex;align-items:center;gap:12px;padding:13px 14px;color:#fff;font:600 16px/1 var(--display);text-decoration:none;background:linear-gradient(100deg,#0d3b36,#07100f 75%);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));transition:background-color .25s}
+.gz-btn:hover{text-decoration:none;color:var(--z)}
+.tube{fill:none;stroke:#5ff0c8;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}.gz-btn .tube{width:27px;height:27px}
+.tube .dot{fill:#5ff0c8;stroke:none;animation:tubeon 2.4s ease-in-out infinite}@keyframes tubeon{50%{opacity:.25}}
+.gz-hero{display:block;color:var(--chalk);text-decoration:none!important;border-bottom:1px solid color-mix(in srgb,var(--fog) 35%,transparent)}
+.gz-hero .pic{display:block;position:relative;overflow:hidden;background:#03070a}.gz-hero img{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.gz-hero .pic::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 34% 40% at 50% 21%,#03070acc,#03070a00)}
+.tkx .gz-hero .pic svg{position:absolute;z-index:1;left:50%;top:22%;width:27%;height:auto;transform:translate(-50%,-50%);fill:#fff;stroke:none;overflow:visible}.tkx .gz-hero .pic svg .s{fill:none;stroke:#5ff0c8;stroke-linecap:butt;stroke-linejoin:miter}.tkx .gz-hero .pic svg .g{fill:#5ff0c8}
+.gz-hero:is(:hover,:focus-visible) img{transform:scale(1.025)}
+.gz-hero .cap{display:grid;grid-template-columns:76px 30px minmax(0,1fr) 20px;gap:16px;align-items:center;padding:20px 10px 20px 140px}
+.tkx .gz-hero .cap svg{width:32px;height:32px;stroke:var(--crease)}.gz-hero .cap .dot{fill:var(--crease)}
+.tkx[data-s="toc"] .gz-hero .n{color:var(--crease)}
+.tkx[data-s="toc"] .gz-hero .tx{height:auto;display:grid;gap:6px}.tkx[data-s="toc"] .gz-hero .tx :is(b,span){position:static;transform:none;opacity:1}.tkx[data-s="toc"] .gz-hero .tx span{font-size:16px}
+.tkx[data-s="toc"] .gz-hero .ar{opacity:1;transform:none}.tkx[data-s="toc"] .gz-hero:is(:hover,:focus-visible) :is(.tx b){color:var(--crease)}.gz-hero:hover .ar{transform:translateX(5px)!important}
+@media (max-width:720px){.gz-hero .cap{grid-template-columns:48px 24px minmax(0,1fr);gap:12px;padding:16px 4px}.tkx .gz-hero .cap svg{width:26px;height:26px}.tkx[data-s="toc"] .gz-hero .tx span{font-size:14px;opacity:1!important;text-wrap:balance}.tkx .gz-hero .pic svg{width:29%;top:22%}}
+@media (prefers-reduced-motion:reduce){.tube .dot{animation:none}.gz-hero img{transition:none}}
 #gviews .tkx[data-s="toc"]{max-width:none}
 .tkx[data-s="toc"] .tkg-out{--g:#C9A45C}
 :root[data-theme="light"] .tkx[data-s="toc"] .tkg-out{--g:#8a6f37}
@@ -707,22 +724,22 @@ tbody tr:last-child td{border-bottom:0}
       <a href="research.html">Oracles</a>
       <a href="briefs.html">Briefs</a>
       <a href="workshops.html">Workshops</a>
-      <a href="goalies.html" aria-current="page" aria-label="NHL Data"><span class="nhl">NHL</span>Data</a>
+      <a href="goalies.html" aria-current="page" aria-label="NHL Zone"><span class="nhl">NHL</span>Zone</a>
       <a href="about.html">About</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap" id="main">
-  <header class="lid lid-photo" style="--lid-img:url(photos/dataviz-header.jpg);--lid-pos:88%;--lid-inner:1440px" aria-labelledby="h-goalies"><div class="tt"><div class="bar"></div><div class="eb">Powered by TRUE</div><h1 id="h-goalies">NHL Goalie DataViz</h1></div></header>
+  <header class="lid lid-photo" style="--lid-img:url(photos/dataviz-header.jpg);--lid-pos:88%;--lid-inner:1440px" aria-labelledby="h-goalies"><div class="tt"><div class="bar"></div><div class="eb">DataViz Project</div><h1 id="h-goalies">NHL GoalieZone</h1></div></header>
   <div class="gframe">
   <aside class="grail rail-open" aria-label="Toolkits">
     <div id="seasonSeg" hidden></div><!-- Season switch removed (Goldy, 2026-11-24): the page shows 2026-27 only -->
     <!-- "Toolkits", their names and their order: Goldy, 2026-12-22. Gold dots are outside submissions -->
+    <a class="gz-btn" href="nhl/"><svg class="tube" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.500l4 4 4-4"/><path d="M4.500 6.500h15a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18V8a1.500 1.500 0 0 1 1.500-1.500zM7 19.500V21.500M17 19.500V21.500"/><path d="M6 9.500q4.500-.8 9 0 .6 3.500 0 7-4.500.8-9 0-.6-3.500 0-7z"/><path d="M18 10.500v.01M18 13.500v.01"/><circle class="dot" cx="10.500" cy="13" r="1.200"/></svg><span>GoalieZone.tv</span></a><!-- the featured button (Goldy, 2026-12-31) -->
     <nav aria-label="Toolkits"><h5>Toolkits</h5><ul class="views" id="views">
       <li><button type="button" data-v="stSec" style="--c:var(--jade-a)"><i></i>Start Here</button></li>
-      <li><button type="button" data-v="tmSec" style="--c:var(--jade-a)"><i></i>NHL Depth Charts</button></li>
-      <li><a href="nhl/" style="--c:var(--jade-a)"><i></i>NHL Goalie Zone</a></li>
+      <li><button type="button" data-v="tmSec" style="--c:var(--jade-a)"><i></i>Depth Charts</button></li>
       <li><button type="button" data-v="orSec" style="--c:var(--jade-a)"><i></i>Season Oracle</button></li>
       <li><button type="button" data-v="sgSec" style="--c:var(--jade-a)"><i></i>Stats Super Grid</button></li>
       <li><button type="button" data-v="nstSec" style="--c:var(--jade-a)"><i></i>Advanced Stats 101</button></li>
@@ -737,6 +754,11 @@ tbody tr:last-child td{border-bottom:0}
   <section id="stSec" aria-labelledby="h-st">
     <div class="tkx" data-s="toc">
         <h2 class="tk-sh" id="h-st">Start Here</h2>
+    <!-- GoalieZone leads (Goldy, 2026-12-31). The picture is the Scout rink from nhl/img, painted in GRP jade and gold by zone-rink.js -->
+    <a class="gz-hero" href="nhl/">
+      <span class="pic"><img src="photos/dataviz/goaliezone.webp" srcset="photos/dataviz/goaliezone-s.webp 1000w, photos/dataviz/goaliezone.webp 2000w" sizes="(max-width:880px) 100vw, 1080px" width="2000" height="889" alt="A full arena seen from the broadcast seats, with the rink lit in jade and gold"><svg viewBox="0 0 5797 2614" aria-hidden="true"><path d="M200 1000Q144 1000 99 973Q54 946 27 901Q0 856 0 800V200Q0 144 27 99Q54 54 99 27Q144 0 200 0H799Q854 0 899 27Q944 54 972 99Q1000 144 1000 200V286H797V210Q797 206 795 203Q793 201 789 201H208Q204 201 202 203Q200 206 200 210V790Q200 794 202 797Q204 799 208 799H789Q793 799 795 797Q797 794 797 790V626H576V425H1000V800Q1000 856 972 901Q944 946 899 973Q854 1000 799 1000ZM1335 1000Q1280 1000 1235 973Q1189 946 1162 901Q1135 856 1135 800V200Q1135 144 1162 99Q1189 54 1235 27Q1280 0 1335 0H1935Q1989 0 2035 27Q2080 54 2107 99Q2135 144 2135 200V800Q2135 856 2107 901Q2080 946 2035 973Q1989 1000 1935 1000ZM1344 799H1924Q1928 799 1930 797Q1932 794 1932 790V210Q1932 206 1930 203Q1928 201 1924 201H1344Q1339 201 1337 203Q1335 206 1335 210V790Q1335 794 1337 797Q1339 799 1344 799ZM2271 1000V200Q2271 144 2298 99Q2325 54 2370 27Q2415 0 2471 0H3069Q3125 0 3170 27Q3215 54 3243 99Q3271 144 3271 200V1000H3068V671H2471V1000H2271ZM2471 471H3068V210Q3068 206 3066 203Q3064 201 3059 201H2479Q2475 201 2473 203Q2471 206 2471 210V471ZM3406 1000V-1H3606V799H4406V1000ZM4541 1000V0H4740V1000ZM4875 1000V0H5797V201H5078V399H5657V601H5078V799H5797V1000Z"/><g transform="translate(0 -437.4) scale(1.3444)"><path d="M0 2270V2059L700 1471H0V1270H1000V1481L300 2069H1000V2270ZM2260 2270V1270H2472L3057 1967V1270H3260V2270H3048L2460 1570V2270ZM3390 2270V1270H4312V1471H3593V1669H4172V1871H3593V2069H4312V2270Z"/><path class="s" style="stroke-width:163" d="M1212 1580V1352H1440M1820 1352H2048V1580M2048 1960V2188H1820M1440 2188H1212V1960"/><circle class="g" cx="1630" cy="1770" r="185"/></g></svg></span>
+      <span class="cap"><span class="n">01</span><svg class="tube" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.500l4 4 4-4"/><path d="M4.500 6.500h15a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18V8a1.500 1.500 0 0 1 1.500-1.500zM7 19.500V21.500M17 19.500V21.500"/><path d="M6 9.500q4.500-.8 9 0 .6 3.500 0 7-4.500.8-9 0-.6-3.500 0-7z"/><path d="M18 10.500v.01M18 13.500v.01"/><circle class="dot" cx="10.500" cy="13" r="1.200"/></svg><span class="tx"><b>GoalieZone.tv</b><span>Every goalie in net tonight, save by save.</span></span><i class="ar" aria-hidden="true">→</i></span>
+    </a>
     <!-- Expandable rows, above the list (Goldy, 2026-12-24). -->
     <div class="st-more">
       <details><summary>What is DataViz and Goalie DataViz?<i class="pm" aria-hidden="true"></i></summary><div class="in two dv">
@@ -744,11 +766,10 @@ tbody tr:last-child td{border-bottom:0}
         <div><svg viewBox="0 0 100 52" aria-hidden="true"><path class="ice" d="M2 48h96"/><path class="post" d="M15 48V4h70v44"/><circle cx="20" cy="12" r="2.3"/><circle cx="25" cy="16" r="2.3"/><circle cx="76" cy="11" r="2.3"/><circle cx="79" cy="17" r="2.3"/><circle cx="22" cy="38" r="2.3"/><circle cx="30" cy="40" r="2.3"/><circle cx="74" cy="39" r="2.3"/><circle cx="80" cy="34" r="2.3"/><circle cx="49" cy="41" r="2.3"/></svg><h4>Goalie DataViz</h4><p>The same idea, used only for goaltending: where goals go in, how workloads add up and how seasons compare.</p></div>
         <p class="dv-f"><b>This project is focused solely on Goalie DataViz.</b> It supports the NHL analytics community by offering a dedicated space to feature their goaltending related work in front of researchers and coaches. Feel free to <a href="#subSec">submit a Toolkit</a> and share your latest goalie dataviz creations with our community today!</p>
       </div></details>
-      <details><summary>Data Usage<i class="pm" aria-hidden="true"></i></summary><div class="in two"><div><p>Season totals, bios, shots and goal locations come from the NHL's public data feeds. Advanced stats, Expected Goals (xG) and danger levels come from <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a>. Goalie moves, injuries, AHL records and AHL and ECHL games come from the NHL transaction wire, the NHL injury report, the AHL and the ECHL through <a href="https://puckapi.com" target="_blank" rel="noopener noreferrer">PuckAPI</a>. Those update daily. The NHL Goalie Zone reads the NHL's live game feed, with projected starters from PuckAPI, and uses our own Expected Goals model.</p><h4 style="margin-top:20px">League Ranks</h4><p>Ranks in the Season Oracle, the Stats Super Grid and goalie profiles only count goalies who have faced 150+ shots this season. Anyone below that keeps their own stats, without a rank. In the Stats Super Grid, a Save % on fewer than 25 shots gets no rank or color either.</p><h4 style="margin-top:20px">WAR and Impact GSAx</h4><p>Both are our own calculations. WAR compares each goalie with everyone outside the league's 64 busiest goalies. Impact GSAx runs on our own shot model, so its GSAx won't match Natural Stat Trick's exactly.</p></div><div><h4>Data Certainty</h4><p>Bars in the GSAx chart show a rough 90% range, and about 1 goalie in 10 lands outside it by luck alone. Save % ranges are empirical Bayes estimates. Each goalie starts at the league rate and moves toward their own record as shots accrue. The spread comes from <span id="st-pg"></span> goalies with <span id="st-ps"></span>+ shots last season. Read the full methodology in <a href="about.html#ethics">Ethics and Standards</a>.</p></div></div></details>
+      <details><summary>Data Usage<i class="pm" aria-hidden="true"></i></summary><div class="in two"><div><p>Season totals, bios, shots and goal locations come from the NHL's public data feeds. Advanced stats, Expected Goals (xG) and danger levels come from <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a>. Goalie moves, injuries, AHL records and AHL and ECHL games come from the NHL transaction wire, the NHL injury report, the AHL and the ECHL through <a href="https://puckapi.com" target="_blank" rel="noopener noreferrer">PuckAPI</a>. Those update daily. GoalieZone reads the NHL's live game feed, with projected starters from PuckAPI, and uses our own Expected Goals model.</p><h4 style="margin-top:20px">League Ranks</h4><p>Ranks in the Season Oracle, the Stats Super Grid and goalie profiles only count goalies who have faced 150+ shots this season. Anyone below that keeps their own stats, without a rank. In the Stats Super Grid, a Save % on fewer than 25 shots gets no rank or color either.</p><h4 style="margin-top:20px">WAR and Impact GSAx</h4><p>Both are our own calculations. WAR compares each goalie with everyone outside the league's 64 busiest goalies. Impact GSAx runs on our own shot model, so its GSAx won't match Natural Stat Trick's exactly.</p></div><div><h4>Data Certainty</h4><p>Bars in the GSAx chart show a rough 90% range, and about 1 goalie in 10 lands outside it by luck alone. Save % ranges are empirical Bayes estimates. Each goalie starts at the league rate and moves toward their own record as shots accrue. The spread comes from <span id="st-pg"></span> goalies with <span id="st-ps"></span>+ shots last season. Read the full methodology in <a href="about.html#ethics">Ethics and Standards</a>.</p></div></div></details>
     </div>
         <section class="tkg" aria-label="Explore"><h3>Explore</h3><ol>
-          <li><a href="#tmSec"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9 11.5h6M9 14.5h6"/></svg><span class="tx"><b>NHL Depth Charts</b><span>Every club's goalies, contracts and goaltending staff, plus how its team defense holds up.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="nhl/"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.500-6 4 12 2.500-6h5"/></svg><span class="tx"><b>NHL Goalie Zone</b><span>Every goalie in net tonight, save by save.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#tmSec"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9 11.5h6M9 14.5h6"/></svg><span class="tx"><b>Depth Charts</b><span>Every club's goalies, contracts and goaltending staff, plus how its team defense holds up.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#orSec"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg><span class="tx"><b>Season Oracle</b><span>Every goalie on one globe. Pick a name to see their season at a glance.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#sgSec"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.500h17v15h-17zM3.500 9.500h17M3.500 14.500h17M9 4.500v15M15 4.500v15"/></svg><span class="tx"><b>Stats Super Grid</b><span>Every number we track for every goalie, in one table you can sort and compare.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
           <li><a href="#nstSec"><span class="n">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V5M17 20v-9"/></svg><span class="tx"><b>Advanced Stats 101</b><span>The numbers analysts use to judge goalies today, worked out with a goalie you pick.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
@@ -777,7 +798,7 @@ tbody tr:last-child td{border-bottom:0}
   </section>
 
   <!-- NHL Depth Charts (Team Dossiers 2026-12-22 to 2026-12-25; Goldy, 2026-11-26; layout "B Contract Timeline" 2026-12-22): clubs A to Z, each club's goalies on a contract timeline, its goaltending staff and EBUG, then its 5v5 Team Defense and scoring heat map; nhl-teams-panel.js -->
-  <section id="tmSec" aria-label="NHL Depth Charts">
+  <section id="tmSec" aria-label="Depth Charts">
     <!-- Frame skins (Goldy, 2026-12-29): one design dresses all 32 clubs; three base frames, then a new one each month. dossier-frame.js -->
     <div class="tm-bar"><p class="tm-day" id="tmDay" hidden></p>
     <div class="tm-skins" id="tmSkins" role="group" aria-label="Frame skins"><span>Skins</span>
