@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.61.0 · 30 December 2026
+
+- **GoalieZone:** Shots on the ice now wear the color of the team that took them. A goal is solid with a white ring. When two teams have similar colors, the visitors switch to their second color or white.
+
 ## v0.60.0 · 30 December 2026
 
 - **GoalieZone:** The Scout view now looks like a TV broadcast. The camera sits far back on a long lens, so the far boards stand at their true 42 inches, with a pale yellow kick plate, a thin line in the home team's color, real glass heights, player benches and dasher panels.

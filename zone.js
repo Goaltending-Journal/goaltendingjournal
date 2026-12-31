@@ -79,7 +79,7 @@
 
   /* ---------- drawing ---------- */
   const A = ZONE_ARENA, feed = A.ice(q("#znFeed .ice"), "feed", { calm }), cams = ["a", "b"].map((k) => A.ice(q(`#znOver .${k} .ice`), "over", { calm })), tiles = new Map();
-  const NEUTRAL = "#8fdcea", ICE = "#b9ccd4", side = (x) => (x.home ? 1 : 0), view = (x) => (over ? cams[side(x)] : feed);
+  const NEUTRAL = "#8fdcea", ICE = "#b9ccd4", tones = (n) => ZONE_ARENA.tones(paint(n.away), paint(n.home)), side = (x) => (x.home ? 1 : 0), view = (x) => (over ? cams[side(x)] : feed);
   const gm = (n) => { const g = n.g, off = !ON(g) && !DONE(g); return `<button type="button" class="zn-g${ON(g) ? " live" : ""}" data-g="${n.id}" aria-pressed="${n.id === on}" style="--a:${col(n.away)};--b:${col(n.home)}"><span>${n.away}</span><b>${off ? "" : g.as}</b><span>${n.home}</span><b>${off ? "" : g.hs}</b><em>${status(g).replace(/,? /, "<br>").replace(/^End<br>of /, "End<br>")}</em></button>`; };
   // each goalie's night: one tick a shot, taller for a better chance. The goals are buttons
   const line = (x) => { const now = Math.max(0, ...N.find((n) => n.id === x.g.id).shots.map((s) => s.s)), e = Math.max(3600, now + 1), goals = x.s.filter((s) => s.goal && s.x != null); return `<div class="tl"><svg viewBox="0 0 480 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 29.5H480" stroke="#ffffff40"/><path d="${[1200, 2400, 3600].filter((p) => p < e).map((p) => `M${p / e * 480} 24V30`).join("")}" stroke="#ffffff80"/><path d="M0 29.5H${now / e * 480}" stroke="#fff"/>${x.s.map((s) => `<path d="M${(s.s / e * 480).toFixed(1)} 28V${(24 - Math.min(.5, s.xg ?? .02) * 46).toFixed(1)}" stroke="var(${s.goal ? "--ga" : "--sv"})" stroke-width="${s.goal ? 4 : 2.4}"/>`).join("")}</svg>${goals.map((s) => `<button type="button" data-s="${s.key}" data-of="${x.g.id}" style="left:${(s.s / e * 100).toFixed(2)}%" aria-label="Goal, ${h(short(s.by))}, ${at(s)}"></button>`).join("")}</div>`; };
@@ -178,7 +178,7 @@
       else if (me) solo(me, n);
       else {
         set(q("#znDuel"), who(n.a, "a") + bug(n) + who(n.b, "b")); const cut = seenGame !== `${n.id}${over}`, new_ = cut ? null : fresh.get(n.id); seenGame = `${n.id}${over}`;
-        if (over) cams.forEach((r, i) => { A.dress(q(`#znOver .${"ab"[i]} .bg`), "over", { a: "", b: ICE, home: paint(n.home) }); r.show(n.shots.filter((x) => side(x) === i), new_ && new_.filter((x) => side(x) === i), cut); }); else feed.show(n.shots, new_, cut);
+        if (over) cams.forEach((r, i) => { A.dress(q(`#znOver .${"ab"[i]} .bg`), "over", { a: "", b: ICE, home: paint(n.home) }); r.show(n.shots.filter((x) => side(x) === i), new_ && new_.filter((x) => side(x) === i), cut, tones(n)); }); else feed.show(n.shots, new_, cut, tones(n));
         moment(new_);
       }
       if (show !== "duel") { feed.show([], null, true); seenGame = ""; }
@@ -250,7 +250,7 @@
       // Clean: the two jerseys in every panel, before, during and after a game, each with one small line under it (Goldy, 2026-12-30)
       const worn = (x, i) => `<span>${big(x, "tile")}${clean ? `<small class="k">${soon ? due(start(n.g, i)) : `<span>${x.sv} ${x.sv === 1 ? "save" : "saves"}</span><span class="p">${pct(x.sv, x.sa)}</span>${x.up == null ? "" : `<span class="${tone(x.up)}">${sg(x.up)}</span>`}`}</small>` : ""}</span>`;
       set(q(".h", t.e), `${one(n.a, 0)}<span class="m"><strong>${soon ? clock(n.g.start).replace(/ ?([AP]M)/, "<i>$1</i>") : `${n.g.as}–${n.g.hs}`}</strong><small>${soon ? "" : `${p} ${c}`}</small></span>${one(n.b, 1)}`);
-      set(q(".up", t.e), soon || clean ? worn(n.a, 0) + worn(n.b, 1) : ""); t.lit = [soon ? 0 : DONE(n.g) ? Math.max(3, n.g.period || 3) : n.g.period || 1, Math.max(3, n.g.period || 3)].map((x) => Math.min(x, 4)).concat(!soon && !DONE(n.g) && !n.g.break); if (!soon && !clean) { A.dress(q(".bg", t.e), cam, { a: ICE, b: ICE, home: paint(n.home) }); t.r.show(n.shots, fresh.get(n.id)); }
+      set(q(".up", t.e), soon || clean ? worn(n.a, 0) + worn(n.b, 1) : ""); t.lit = [soon ? 0 : DONE(n.g) ? Math.max(3, n.g.period || 3) : n.g.period || 1, Math.max(3, n.g.period || 3)].map((x) => Math.min(x, 4)).concat(!soon && !DONE(n.g) && !n.g.break); if (!soon && !clean) { A.dress(q(".bg", t.e), cam, { a: ICE, b: ICE, home: paint(n.home) }); t.r.show(n.shots, fresh.get(n.id), false, tones(n)); }
     });
     tiles.forEach((t, id) => { if (!N.some((n) => n.id === id)) { t.e.remove(); tiles.delete(id); } });
     // columns that fill the space with room between the panels, then the biggest sheet that fits under the names
