@@ -3,7 +3,7 @@
    ZONE_ARENA.dress(canvas, camera, { a, b, home }) paints the lights in the clubs' colors and the ice in the home club's.
    ZONE_ARENA.frame(canvas, skin, x, y, w, h, size, A, B) draws a frame skin around a box, club A's color on the left, club B's on the right;
    with a third color C, one club's own frame: A all round and C at the middle.
-   ZONE_ARENA.ice(canvas, camera, { calm }) puts the shots on the ice. It returns show({ id, shots }, big) for the game now, again(shot) to fly one in
+   ZONE_ARENA.ice(canvas, camera, { calm }) puts the shots on the ice. It returns show(shots, fresh, cut, tones(away, home)) for the game now, each shot in the color of the club that took it, again(shot) to fly one in
    once more, hold(shot) to keep one marked, near(x, y) for the shot under a point, spot(shot) for where it stands, and draw().
    Cameras: feed (the TV camera), over (straight down on one end), tile (small, on the wall) and plan (the whole sheet from straight above, on the wall).
    A shot is { key, home: 1 if the home goalie faced it, x, y in feet from center ice, xg: 0 to 1, goal }. The away goalie guards the left end. */
@@ -19,6 +19,11 @@ window.ZONE_ARENA = (() => {
   const eye = (cam) => { if (cam === "plan") return (x, y, z, w, h) => [(x + 103) / 206 * w, (46 - y) / 92 * h, .003]; const [X, Y, D] = CAM[cam], dot = (m, x, y, z) => m[0] * x + m[1] * y + m[2] * z + m[3]; return (x, y, z, w, h) => { const d = dot(D, x, y, z); return [(dot(X, x, y, z) / d + 1) / 2 * w, (1 - dot(Y, x, y, z) / d) / 2 * h, 1 / d]; }; };
   const hex = (k) => (k.length < 5 ? "#" + [...k.slice(1)].map((x) => x + x).join("") : k);
   const round = (cx, cy, r, a = 0, b = Math.PI * 2, n = 48) => Array.from({ length: n + 1 }, (_, i) => [cx + r * Math.cos(a + (b - a) * i / n), cy + r * Math.sin(a + (b - a) * i / n)]);
+  // the two clubs' colors for their shots, as light on dark ice: dark colors are lifted, and when the two look alike the away club takes its second color, or white
+  const tones = ([a1, a2], [b1, b2]) => {
+    const rgb = (k) => [1, 3, 5].map((i) => parseInt(hex(k).slice(i, i + 2), 16)), lum = (v) => v[0] * .3 + v[1] * .59 + v[2] * .11, lift = (k) => { let v = rgb(k); for (let i = 0; i < 12 && lum(v) < 140; i++) v = v.map((x) => x + (255 - x) * .1); return v.map(Math.round); };
+    const apart = (p, q) => { const m = (p[0] + q[0]) / 2; return Math.sqrt((2 + m / 256) * (p[0] - q[0]) ** 2 + 4 * (p[1] - q[1]) ** 2 + (2 + (255 - m) / 256) * (p[2] - q[2]) ** 2); }, B = lift(b1), A = [a1, a2, "#ffffff", "#ffd23f"].map(lift).find((k) => apart(k, B) > 150); return [A, B].map((v) => v.join());
+  };
   const Q = Math.PI / 2, wall = (o) => [...round(72, 14.5, 28 + o, 0, Q, 16), ...round(-72, 14.5, 28 + o, Q, 2 * Q, 16), ...round(-72, -14.5, 28 + o, 2 * Q, 3 * Q, 16), ...round(72, -14.5, 28 + o, 3 * Q, 4 * Q, 16)];
 
   // the whole sheet from straight above: the overhead picture of one end, turned both ways, with each club's light on its goalie's end
@@ -77,14 +82,15 @@ window.ZONE_ARENA = (() => {
   }
 
   function ice(cv, cam, { calm }) {
-    const c = cv.getContext("2d"), eyed = eye(cam), over = cam === "over", mini = cam === "tile" || cam === "plan", flat = cam === "plan"; let w = 0, h = 0, now = null, fly = [], raf = 0, held = null, over_ = null;
-    const P = (x, y, z = 0) => eyed(x, y, z, w, h), at = (s) => (over || s.home ? [s.x, s.y] : [-s.x, -s.y]), end = (s) => (over || s.home ? 89 : -89), rgb = (s) => (s.goal ? "255,59,52" : "95,240,200"), tall = (s) => (over ? .8 + s.xg * 9 : 2 + s.xg * 26);
+    const c = cv.getContext("2d"), eyed = eye(cam), over = cam === "over", mini = cam === "tile" || cam === "plan", flat = cam === "plan"; let w = 0, h = 0, now = null, fly = [], raf = 0, held = null, over_ = null, tint = ["95,240,200", "95,240,200"];
+    const P = (x, y, z = 0) => eyed(x, y, z, w, h), at = (s) => (over || s.home ? [s.x, s.y] : [-s.x, -s.y]), end = (s) => (over || s.home ? 89 : -89), rgb = (s) => tint[s.home ? 0 : 1], tall = (s) => (over ? .8 + s.xg * 9 : 2 + s.xg * 26);
     const ring = (x, y, r) => { c.beginPath(); round(x, y, r, 0, 6.2832, 32).forEach((p, i) => { const [u, v] = P(...p); i ? c.lineTo(u, v) : c.moveTo(u, v); }); };
     // a mark on the ice and a column of light, taller the likelier the shot was to score
     function shot(s, a, k = 1) {
-      const [X, Y] = at(s), r = (flat ? 1.7 : mini ? 2.6 : over ? 1.1 : 1.5) + s.xg * (over ? 3.4 : 2.6), [x0, y0] = P(X, Y), [x1, y1] = P(X, Y, tall(s) * k), C = rgb(s); ring(X, Y, r); c.fillStyle = `rgba(${C},${a * (mini ? .9 : .34)})`; c.fill(); if (mini) return;
-      c.strokeStyle = `rgba(${C},${a})`; c.lineWidth = Math.max(1, w / (over ? 420 : 1100)); c.stroke(); ring(X, Y, r * .32); c.fillStyle = `rgba(${C},${a})`; c.fill();
-      const g = c.createLinearGradient(0, y0, 0, y1 - .1); g.addColorStop(0, `rgba(${C},${a})`); g.addColorStop(1, `rgba(${C},0)`); c.strokeStyle = g; c.lineWidth = Math.max(1.6, w / (over ? 230 : s.goal ? 330 : 520)); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+      const [X, Y] = at(s), r = (flat ? 1.7 : mini ? 2.6 : over ? 1.1 : 1.5) + s.xg * (over ? 3.4 : 2.6), [x0, y0] = P(X, Y), [x1, y1] = P(X, Y, tall(s) * k), C = rgb(s); ring(X, Y, s.goal ? r * 1.15 : r); c.fillStyle = `rgba(${C},${s.goal ? 1 : a * (mini ? .9 : .5)})`; c.fill();
+      if (s.goal) { c.strokeStyle = "#fff"; c.lineWidth = Math.max(1.4, w / (over ? 230 : mini ? 260 : 560)); c.stroke(); } if (mini) return;   // a goal is solid with a white ring
+      if (!s.goal) { c.strokeStyle = `rgba(${C},${a})`; c.lineWidth = Math.max(1, w / (over ? 300 : 760)); c.stroke(); } ring(X, Y, r * .32); c.fillStyle = s.goal ? "#fff" : `rgba(${C},${a})`; c.fill();
+      const g = c.createLinearGradient(0, y0, 0, y1 - .1); g.addColorStop(0, `rgba(${C},${a})`); g.addColorStop(1, `rgba(${C},0)`); c.strokeStyle = g; c.lineWidth = Math.max(1.6, w / (over ? 230 : s.goal ? 300 : 420)); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
     }
     // the sight that settles on a shot: four corners and its chance to score
     function lock(s, a, C = rgb(s)) {
@@ -97,7 +103,7 @@ window.ZONE_ARENA = (() => {
       raf = 0; w = cv.clientWidth; h = cv.clientHeight; if (!w || !now) return;
       const d = Math.min(2.4, (window.devicePixelRatio || 1) * Math.max(1, cv.getBoundingClientRect().width / w)), W = Math.round(w * d), H = Math.round(h * d); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
       c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); const S = now, n = S.length, busy = new Set(fly.map((f) => f.s.key)), mark = held && S.find((s) => s.key === held);
-      S.forEach((s, i) => busy.has(s.key) || shot(s, s === mark || s === over_ ? 1 : s.goal ? .95 : mini ? .55 : Math.max(.3, .85 - (n - 1 - i) * .045)));
+      S.forEach((s, i) => busy.has(s.key) || shot(s, s === mark || s === over_ ? 1 : s.goal ? .95 : mini ? .75 : Math.max(.62, .95 - (n - 1 - i) * .045)));
       if (n && !mini && !fly.length) { lock(mark || S[n - 1], mark ? 1 : .9); if (over_ && over_ !== mark && S.includes(over_)) lock(over_, .75, "255,255,255"); }
       c.globalCompositeOperation = "lighter";
       for (const f of fly) {
@@ -110,7 +116,7 @@ window.ZONE_ARENA = (() => {
     const draw = () => { if (!raf) raf = requestAnimationFrame(paint); };
     if (document.fonts) document.fonts.ready.then(draw);
     return {
-      draw, show(shots, fresh, cut) { now = shots; if (cut) fly = []; if (fresh && !calm && !mini) fresh.slice(-3).forEach((s, i) => fly.push({ s, t: performance.now() + i * 300 })); draw(); },
+      draw, show(shots, fresh, cut, colors) { now = shots; if (colors) tint = colors; if (cut) fly = []; if (fresh && !calm && !mini) fresh.slice(-3).forEach((s, i) => fly.push({ s, t: performance.now() + i * 300 })); draw(); },
       again(s) { if (!calm) fly = [{ s, t: performance.now() }]; draw(); }, hold(key) { if (held !== key) { held = key; draw(); } }, hover(s) { if (over_ !== s) { over_ = s; draw(); } },
       spot(s) { w = cv.clientWidth; h = cv.clientHeight; const [x, y] = P(...at(s)); return [x, y]; },
       // the nearest shot to a point on screen, counting its whole column
@@ -121,5 +127,5 @@ window.ZONE_ARENA = (() => {
       },
     };
   }
-  return { dress, frame, ice, img, boards: BOARDS };
+  return { dress, frame, ice, tones, img, boards: BOARDS };
 })();
