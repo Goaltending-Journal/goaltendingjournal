@@ -1,0 +1,7 @@
+// Cloudflare config for goaliezone.tv (a static site built by tools/build_goaliezone.py).
+// Used only by Cloudflare; GitHub Pages ignores it.
+{
+  "name": "goaliezone",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist-goaliezone", "not_found_handling": "single-page-application" }
+}
