@@ -6,6 +6,9 @@
   if (!form) return;
   const done = document.getElementById("done"), err = document.getElementById("join-err");
   const btn = form.querySelector('button[type="submit"]'), word = btn.querySelector("span"), idle = word.textContent;
+  // From GoalieZone's Settings: the same sign-up, marked in the Sheet's Source column so alerts can go to these people first
+  const alerts = join && new URLSearchParams(location.search).get("for") === "goaliezone-alerts";
+  if (alerts) document.getElementById("join-alerts").hidden = false;
   const busy = (on) => { btn.disabled = on; word.textContent = on ? (join ? "Joining" : contact ? "Sending" : "Unsubscribing") : idle; };
   const say = {
     email: "That email doesn't look right. Check it and try again.",
@@ -32,7 +35,7 @@
     const fd = new FormData(form);
     fd.set("brief", form.elements.brief.checked ? "yes" : "no");
     fd.set("website", person ? "" : fd.get("grp_blank")); fd.delete("grp_blank");
-    fd.set("source", location.pathname.split("/").pop() || "join.html");
+    fd.set("source", alerts ? "goaliezone-alerts" : location.pathname.split("/").pop() || "join.html");
     return fd;
   }
   form.addEventListener("submit", async (e) => {
