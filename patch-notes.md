@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.69.2 · 1 January 2027
+
+- GoalieZone: the rinks are back in Scout, Overhead and Share pictures. The clean-up in 0.69.1 had removed their pictures by mistake.
+
 ## v0.69.1 · 1 January 2027
 
 - Clean-up: removed 13 files nothing on either site used any more (old GoalieZone layout pictures, the old homepage globe script and five unused photos). Nothing you can see changes.

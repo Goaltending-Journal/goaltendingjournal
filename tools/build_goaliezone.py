@@ -31,6 +31,9 @@ for rel in sorted(needed):
         (OUT / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, OUT / rel)
 shutil.copytree(ROOT / "nhl/img", OUT / "nhl/img")
+# the rinks: zone-rink.js puts these names together itself, so they look unused in a search. Without them every rink is blank (2027-01-01)
+for f in "feed-base feed-a feed-b feed-goala feed-goalb over-base over-b over-goalb tile-base tile-a tile-b".split():
+    assert (OUT / f"nhl/img/{f}.webp").exists(), f"nhl/img/{f}.webp is missing: the rinks need it"
 for d in ("flags", "vendor/three"):
     shutil.copytree(ROOT / d, OUT / d)
 for f in (ROOT / "fonts").glob("*"):
