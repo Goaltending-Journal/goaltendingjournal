@@ -1,0 +1,26 @@
+/* Checks zone-leagues.js, the GoalieZone's SHL reader. Run: node test_zone_leagues.js
+   The small game below is made up. A saved game from shl.se can be checked against its own box score, without keeping the league's data in this repo:
+   node test_zone_leagues.js plays.json boxscore.json */
+const fs = require("fs"), assert = require("assert"), vm = require("vm");
+const ctx = { window: {}, document: { getElementById: () => null }, location: { search: "" }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, URLSearchParams, console };
+vm.runInNewContext(fs.readFileSync(__dirname + "/zone-leagues.js", "utf8"), ctx); const { shl } = ctx.window.ZONE_LEAGUES, G = { id: 1, home: "HV71", away: "BIF", state: "LIVE", last: "REG", start: "2027-01-01T18:00:00Z" };
+assert.equal(ctx.window.ZONE_LEAGUE, null, "the switch must stay hidden while LIVE is false");
+const P = (id, n = "A B") => ({ playerId: String(id), firstName: n.split(" ")[0], familyName: n.split(" ")[1], jerseyToday: "1" }), T = (place) => ({ place }); let k = 0;
+const ev = (type, period, time, place, o) => ({ eventId: ++k, type, period, time, eventTeam: T(place), ...o }), shot = (p, t, side, sec, x = 60, y = 70) => ev("shot", p, t, side, { player: P(50, "Skater One"), goalSection: sec, locationX: x, locationY: y });
+const plays = [ev("goalkeeper", 1, "00:00", "home", { player: P(1, "Home Goalie"), isEntering: true }), ev("goalkeeper", 1, "00:00", "away", { player: P(2, "Away Goalie"), isEntering: true }),
+  shot(1, "02:00", "home", 3), shot(1, "03:00", "home", 0), shot(1, "04:00", "home", -3), shot(1, "05:00", "away", 9),
+  ev("goal", 2, "01:00", "away", { player: P(51, "Scorer Two"), nep: [P(1)], goalSection: 1, locationX: 30, locationY: -10 }),
+  ev("goalkeeper", 2, "01:00", "home", { player: P(1), isEntering: false }), ev("goalkeeper", 2, "01:00", "home", { player: P(3, "Backup Goalie"), isEntering: true }), shot(2, "02:00", "away", 4),
+  ev("goal", 3, "19:00", "home", { player: P(50), isEmptyNetGoal: true, goalSection: 1, locationX: 300, locationY: 0 }), ev("shot", 5, "00:00", "home", { player: P(50), isPenaltyShot: true, goalSection: 2 })];
+const { r, g } = shl.turn({ state: "Ongoing", homeGoals: 1, awayGoals: 1, time: { period: 3, periodTime: "19:10" } }, [...plays].reverse(), G), of = (id) => r.shots.filter((s) => s.g === id);
+assert.deepEqual([of(1).length, of(1).filter((s) => s.goal).length, of(2).length, of(3).length], [2, 1, 1, 1]); assert.equal(r.goals.filter((x) => x.open).length, 1);
+assert.deepEqual([g.state, g.period, g.clock, g.break, g.hs, g.as], ["LIVE", 3, "0:50", false, 1, 1]);
+const dot = of(2)[0]; assert(Math.abs(dot.x - 69) < .01 && Math.abs(dot.y - 22) < .01, "an SHL dot lands on our dot"); assert(Math.abs(dot.ft - Math.hypot(60, 70) / 3.048) < .01);
+assert.equal(shl.turn({ state: "GameEnded", time: { period: 4, periodTime: "02:10" } }, plays, { ...G, state: "LIVE" }).g.last, "OT"); assert.equal(shl.turn(null, null, { ...G, start: new Date().toISOString() }).g.state, "FUT");
+console.log("The made-up game reads right");
+const [a, b] = process.argv.slice(2);
+if (a && b) {
+  const pl = JSON.parse(fs.readFileSync(a)), box = JSON.parse(fs.readFileSync(b)), x = shl.turn(null, pl, { ...G, state: "OFF" }).r; let n = 0;
+  for (const s of ["home", "away"]) for (const y of box.gkStats[s + "TeamValue"].filter((z) => z.SOGA)) { const m = x.shots.filter((q) => q.g === y.info.playerId), ga = m.filter((q) => q.goal).length; console.log(x.goalies[y.info.playerId].name, `${m.length} shots, ${m.length - ga} saves, ${ga} goals; official ${y.SOGA}, ${y.SVS}, ${y.GA}`); assert.deepEqual([m.length, m.length - ga, ga], [y.SOGA, y.SVS, y.GA]); n++; }
+  console.log(n, "goalies match the box score");
+}
