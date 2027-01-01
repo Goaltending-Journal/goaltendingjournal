@@ -16,7 +16,7 @@ const SO = [ev("shootout-penalty-shot", "shootout", "00:00", "home", { player: P
 const { r, g } = shl.turn({ state: "Ongoing", homeGoals: 1, awayGoals: 1, time: { period: 3, periodTime: "19:10" } }, [...plays].reverse(), G), of = (id) => r.shots.filter((s) => s.g === id);
 assert.deepEqual([of(1).length, of(1).filter((s) => s.goal).length, of(2).length, of(3).length], [2, 1, 1, 1]); assert.equal(r.goals.filter((x) => x.open).length, 1);
 assert.deepEqual([g.state, g.period, g.clock, g.break, g.hs, g.as], ["LIVE", 3, "0:50", false, 1, 1]);
-const dot = of(2)[0]; assert(Math.abs(dot.x - 69) < .01 && Math.abs(dot.y - 22) < .01, "an SHL dot lands on our dot"); assert(Math.abs(dot.ft - Math.hypot(60, 70) / 3.048) < .01);
+const dot = of(2)[0]; assert(Math.abs(dot.x - 20 / .3048) < .01 && Math.abs(dot.y - 7 / .3048) < .01, "a shot from the dot lands on the drawn dot, 20 m out and 7 m across"); assert(Math.abs(dot.ft - Math.hypot(60, 70) / 3.048) < .01);
 assert.equal(shl.turn({ state: "GameEnded", time: { period: 4, periodTime: "02:10" } }, plays, { ...G, state: "LIVE" }).g.last, "OT"); assert.equal(shl.turn(null, null, { ...G, start: new Date().toISOString() }).g.state, "FUT");
 const end = shl.turn({ state: "GameEnded", time: { period: 4, periodTime: "00:00" } }, [...plays, ...SO], G); assert.equal(end.g.last, "SO"); assert.equal(end.r.shots.length, r.shots.length, "shootout shots are left out"); assert.equal(end.r.goals.length, r.goals.length);
 assert.equal(shl.turn({ state: "Ongoing", time: { period: 4, periodTime: "05:00" } }, [...plays, ...SO], G).g.type, "SO");

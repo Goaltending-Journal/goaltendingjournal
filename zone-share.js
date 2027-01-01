@@ -25,7 +25,7 @@
   }
   // a rink from one of the cameras, filling a box; at: where the picture sits in the box. Edges melt into the dark
   async function rink(cam, n, shots, x, y, w, h, [px, py, pw], key, fade = true) {
-    const ar = { feed: 16 / 9, over: .8, tile: 900 / 504, plan: 206 / 92 }[cam], ph = pw / ar, bg = canvas(1, 1), ICE = "#b9ccd4", home = W.paint(n.home); await A.dress(bg, cam, { a: cam === "over" ? "" : ICE, b: ICE, home });
+    const ar = { feed: 16 / 9, over: .8, tile: 900 / 504, plan: A.sheet.plan }[cam], ph = pw / ar, bg = canvas(1, 1), ICE = "#b9ccd4", home = W.paint(n.home); await A.dress(bg, cam, { a: cam === "over" ? "" : ICE, b: ICE, home });
     const o = canvas(Math.round(w), Math.round(h)), z = o.getContext("2d"), ice = canvas(1, 1); ice.size = [Math.round(pw), Math.round(ph)]; if (bg.width > 1) z.drawImage(bg, px, py, pw, ph); if (shots.length) z.drawImage(A.ice(ice, cam, { calm: true }).still(shots, A.tones(W.paint(n.away), home), key), px, py, pw, ph);
     if (fade) { z.globalCompositeOperation = "destination-in"; const g = z.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#0000"); g.addColorStop(.1, "#000"); g.addColorStop(.86, "#000"); g.addColorStop(1, "#0000"); z.fillStyle = g; z.fillRect(0, 0, w, h); if (cam !== "tile") { const m = cam === "feed" ? .06 : .025, e = z.createLinearGradient(0, 0, w, 0); e.addColorStop(0, "#0000"); e.addColorStop(m, "#000"); e.addColorStop(1 - m, "#000"); e.addColorStop(1, "#0000"); z.fillStyle = e; z.fillRect(0, 0, w, h); } }
     c.drawImage(o, x, y);
@@ -91,7 +91,7 @@
         bar(a, t, u * .36, W.col(n.away), 2.5); bar(a + u * .64, t, u * .36, W.col(n.home), 2.5);
         const mid = (y, s) => { say(soon ? st : `${n.g.as}–${n.g.hs}`, cx, y, soon ? s * .62 : s, { a: "center", max: u * .32 }); if (!soon) label(st, cx, y + s * .46, s * .32, { a: "center", k: W.on(n.g) ? SV : FOG, max: u * .3 }); };
         if (d.cam === "clean" || soon) { const j = u * .325; for (const [g, v, team] of [[n.a, 0, n.away], [n.b, 1, n.home]]) { const p = v ? a + u - j : a; const jh = await jersey(g, p, t + h * .16, j); say(team, p + j / 2, t + h * .16 + jh + u * .085, u * .068, { a: "center", k: "#dfe8ea" }); } mid(t + h * .5, u * .15); }
-        else { const cam = d.cam === "over" ? "plan" : "tile", ph = u / (cam === "plan" ? 206 / 92 : 900 / 504), top = u * .15; say(n.away, a, t + top * .78, u * .085); say(n.home, a + u, t + top * .78, u * .085, { a: "right" }); say(`${n.g.as}–${n.g.hs}`, cx, t + top * .72, u * .1, { a: "center" }); label(st, cx, t + top * 1.15, u * .045, { a: "center", k: W.on(n.g) ? SV : FOG }); const bh = Math.min(ph, h - top * 1.36); await rink(cam, n, n.shots, a, t + top * 1.36, u, bh, [0, (bh - ph) / 2, u], null, cam === "tile"); }
+        else { const cam = d.cam === "over" ? "plan" : "tile", ph = u / (cam === "plan" ? A.sheet.plan : 900 / 504), top = u * .15; say(n.away, a, t + top * .78, u * .085); say(n.home, a + u, t + top * .78, u * .085, { a: "right" }); say(`${n.g.as}–${n.g.hs}`, cx, t + top * .72, u * .1, { a: "center" }); label(st, cx, t + top * 1.15, u * .045, { a: "center", k: W.on(n.g) ? SV : FOG }); const bh = Math.min(ph, h - top * 1.36); await rink(cam, n, n.shots, a, t + top * 1.36, u, bh, [0, (bh - ph) / 2, u], null, cam === "tile"); }
       }
     },
   };

@@ -12,10 +12,9 @@
   /* ---------- SHL: shl.se's own feed, through our relay (/shl/night, /shl/game/<id>) ----------
      Checked on Frölunda v Linköping, 2025-09-13: shots, saves and goals for both goalies match the official box score.
      A shot's goalSection is where it went: 1 to 9 on goal, 0 wide, -3 blocked. Its spot is in tenths of a meter from the middle of the goal line.
-     An SHL rink is 60 x 30 m, so a shot is placed on our drawing by the lines (goal line, dots, blue line, boards), and its distance is the real one */
+     The goal line is 26 m from center ice on an SHL rink (60 x 30 m, drawn at its real size by zone-rink.js), so a shot goes where it was really taken */
   const num = (id) => (/^[a-z0-9]{10}$/.test(id) ? parseInt(id, 36) : null), uuid = (n) => n.toString(36).padStart(10, "0");   // the page's game ids are numbers; this goes both ways without losing anything
-  const between = (v, marks) => { let i = 1; while (i < marks.length - 1 && v > marks[i][0]) i++; const [a, b] = marks[i - 1], [c, d] = marks[i]; return b + (v - a) / (c - a) * (d - b); };
-  const OUT = [[-40, 100], [0, 89], [60, 69], [188.6, 25], [331.4, -25], [520, -89], [560, -100]], ACROSS = [[0, 0], [70, 22], [150, 42.5]], FT = 3.048;
+  const FT = 3.048, GOAL = 260 / FT;
   const secs = (t) => { const m = /^(\d+):(\d+)$/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; }, name = (p) => `${p.firstName || ""} ${p.familyName || ""}`.trim();
   const SHL = {
     name: "SHL", full: "Swedish Hockey League",
@@ -44,7 +43,7 @@
         // on a goal the players on the ice are listed, and the goalie is the one of them we know
         const own = net[1 - e.home], saw = goal && (e.nep || []).find((p) => goalies[p.playerId]), id = e.isEmptyNetGoal ? null : saw ? +saw.playerId : own; if (!id) return;
         const s = { g: id, p: e.period, s: e.s, goal: +goal, home: 1 - e.home, x: null, by, t: "", xg: null }, X = e.locationX, Y = e.locationY;
-        if (X != null && Y != null) Object.assign(s, { x: between(X, OUT), y: Math.sign(Y) * Math.min(42, between(Math.abs(Y), ACROSS)), ft: Math.hypot(X, Y) / FT });
+        if (X != null && Y != null) Object.assign(s, { x: GOAL - X / FT, y: Y / FT, ft: Math.hypot(X, Y) / FT });
         shots.push(s);
       });
       const t = (over || {}).time || {}, p = so ? 5 : Number.isInteger(t.period) ? t.period : (list.length ? list[list.length - 1].period : 1), gone = secs(t.periodTime), done = g.state === "OFF" || /ended|final/i.test((over || {}).state || ""), len = p < 4 || gone > 300 ? 1200 : 300, left = gone == null ? null : Math.max(0, len - gone);
