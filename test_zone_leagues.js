@@ -21,14 +21,21 @@ assert.equal(shl.turn({ state: "GameEnded", time: { period: 4, periodTime: "02:1
 const end = shl.turn({ state: "GameEnded", time: { period: 4, periodTime: "00:00" } }, [...plays, ...SO], G); assert.equal(end.g.last, "SO"); assert.equal(end.r.shots.length, r.shots.length, "shootout shots are left out"); assert.equal(end.r.goals.length, r.goals.length);
 assert.equal(shl.turn({ state: "Ongoing", time: { period: 4, periodTime: "05:00" } }, [...plays, ...SO], G).g.type, "SO");
 console.log("The made-up game reads right");
-// the expected goals: three shots with the answers the training gave, then the facts the reader works out for the made-up game
-require("./live-read.js"); const model = JSON.parse(fs.readFileSync(__dirname + "/" + shl.model)), odds = (f) => LIVE_READ.trees(Float32Array.from(f), model), _ = NaN;
-[[[19.685, 0, 19.685, 0, 0, 5, 5, 0, 2, 600, 0, 20, _, 0, 0, 0, 0, 1, _, _], .1841], [[59.055, -22.966, 63.364, 21.251, 0, 5, 5, 0, 2, 600, 0, 20, _, 0, 0, 0, 0, 1, _, _], .0131], [[8.202, -3.281, 8.834, 21.801, 0, 5, 4, 0, 2, 600, 1, 2, 42.175, 1, 1, 0, 0, 0, 49.213, 6.562], .425]].forEach(([f, p]) => assert(Math.abs(odds(f) - p) < 1e-4, `${odds(f)} is not ${p}`));
-const pk = [ev("penalty", 1, "06:00", "away", { variant: { minorTime: "2" } }), shot(1, "06:30", "home", 2, 50, 10), shot(1, "06:32", "home", 2, 20, -10), ev("goal", 1, "06:40", "home", { player: P(50), goalSection: 1, locationX: 30, locationY: 5 }), shot(1, "06:50", "home", 2), ev("shot", 1, "07:00", "home", { player: P(50), goalSection: 3, locationX: 40, locationY: 0, isPenaltyShot: true })];
-const facts = shl.turn(null, [...plays.slice(0, 2), ...pk], G).r.shots.map((s) => s.f && Object.fromEntries(model.names.map((n, i) => [n, s.f[i]])));
-assert.deepEqual(facts.slice(0, 4).map((f) => [f.sh, f.df, f.sd, f.reb, f.k_shot, f.k_goal]), [[5, 4, 0, 0, 0, 0], [5, 4, 0, 1, 1, 0], [5, 4, 0, 0, 1, 0], [5, 5, 1, 0, 0, 1]], "a power play, a rebound, and the goal that ends it");
-assert(Math.abs(facts[1].move - Math.hypot(30, 20) / 3.048) < 1e-4); assert.equal(facts[4], null, "a penalty shot gets no chance");
-console.log("The expected goals read right");
+// season GSAx: four shots with the answers the training gave, then the facts the reader works out for the made-up game
+const { totals, model } = require("./build_shl_gsax.js"), odds = (f) => LIVE_READ.trees(Float32Array.from(f), model), _ = NaN;
+[[[24.278215, -17.716536, 30.055073, 36.119339, 0, 3, 3, 0, 4, 115, 0, _, _, 0, 0, 0, 0, 1, _, _], .129701], [[43.63517, -15.091864, 46.171337, 19.078695, 0, 5, 4, 0, 1, 400, 0, 9, 41.490627, 1, 1, 0, 0, 0, 27.887138, 23.293962], .098493], [[18.044619, 5.905512, 18.986399, 18.121861, 0, 5, 5, 0, 1, 50, 1, 2, 39.40424, 1, 1, 0, 0, 0, 40.354331, 38.385826], .216857], [[34.120735, -16.4042, 37.859245, 25.676815, 0, 4, 3, 0, 4, 259, 0, 55, 27.49845, 1, 0, 0, 0, 1, 8.2021, -7.217848], .125227]].forEach(([f, p]) => assert(Math.abs(odds(f) - p) < 2e-6, `${odds(f)} is not ${p}`));
+const facts = (l) => shl.turn(null, [...plays.slice(0, 2), ...l], G).r.shots.map((s) => s.f && Object.fromEntries(model.names.map((n, i) => [n, s.f[i]]))), pen = (p, t, side, v) => ev("penalty", p, t, side, { variant: v }), goal = (p, t, side, x) => ev("goal", p, t, side, { player: P(50), goalSection: 1, locationX: x, locationY: 5 }), men = (l) => facts(l).map((f) => `${f.sh}v${f.df}`).join(" ");
+const pp = facts([pen(1, "06:00", "away", { minorTime: "2" }), shot(1, "06:30", "home", 2, 50, 10), shot(1, "06:32", "home", 2, 20, -10), goal(1, "06:40", "home", 30), shot(1, "06:50", "home", 2), ev("shot", 1, "07:00", "home", { player: P(50), goalSection: 3, locationX: 40, locationY: 0, isPenaltyShot: true }), shot(1, "07:30", "home", 2, 260, 0), shot(1, "07:32", "home", 2), shot(2, "00:05", "home", 2)]);
+assert.deepEqual(pp.slice(0, 4).map((f) => [f.sh, f.df, f.sd, f.reb, f.k_shot, f.k_goal]), [[5, 4, 0, 0, 0, 0], [5, 4, 0, 1, 1, 0], [5, 4, 0, 0, 1, 0], [5, 5, 1, 0, 0, 1]], "a power play, a rebound, and the goal that ends it");
+assert(Math.abs(pp[1].move - Math.hypot(30, 20) / 3.048) < 1e-4); assert.equal(pp[4], null, "a penalty shot gets no chance"); assert.equal(pp[5], null, "nor does a shot with the stand-in spot at center ice");
+assert(pp[6].gap === 2 && pp[6].reb === 1 && Number.isNaN(pp[6].move) && Number.isNaN(pp[6].px), "that shot still counts as the one before, without a spot"); assert(pp[7].same === 0 && Number.isNaN(pp[7].gap) && Number.isNaN(pp[7].px), "a new period starts afresh");
+assert.equal(men([pen(1, "06:00", "away", { doubleMinorTime: "4" }), goal(1, "06:30", "home", 31), shot(1, "08:29", "home", 2), shot(1, "08:30", "home", 2)]), "5v4 5v4 5v5", "a goal ends half a double minor, and the other half starts there");
+assert.equal(men([pen(1, "06:00", "away", { majorTime: "5" }), goal(1, "06:30", "home", 31), shot(1, "10:59", "home", 2), shot(1, "11:00", "home", 2)]), "5v4 5v4 5v5", "a goal doesn't end a major");
+assert.equal(men([pen(1, "06:00", "away", { minorTime: "2" }), pen(1, "06:00", "home", { minorTime: "2" }), shot(1, "06:30", "home", 2)]), "5v5", "the same penalty to both teams cancels out");
+assert.equal(men([shot(4, "01:00", "home", 2), pen(4, "01:10", "away", { minorTime: "2" }), shot(4, "01:30", "home", 2), shot(4, "01:40", "away", 2)]), "3v3 4v3 3v4", "overtime is 3 on 3, and a penalty gives the other team a fourth skater");
+const sums = totals(plays, G, 0); assert.deepEqual(Object.values(sums).map((t) => [t[2], t[3]]), [[2, 1], [1, 0], [1, 0]]);
+const year = JSON.parse(fs.readFileSync(__dirname + "/" + shl.gsax)); assert(year.goalies.every((t) => t.length === 7) && Math.abs(year.goalies.reduce((a, t) => a + t[6], 0)) < 60, "a season's GSAx adds up to about zero");
+console.log("The season GSAx reads right");
 const [a, b] = process.argv.slice(2);
 if (a && b) {
   const pl = JSON.parse(fs.readFileSync(a)), box = JSON.parse(fs.readFileSync(b)), x = shl.turn(null, pl, { ...G, state: "OFF" }).r; let n = 0;

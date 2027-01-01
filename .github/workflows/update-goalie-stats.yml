@@ -62,6 +62,10 @@ jobs:
         continue-on-error: true
         run: python3 build_impact.py
 
+      - name: Work out the SHL goalies' season GSAx
+        continue-on-error: true
+        run: node build_shl_gsax.js
+
       - name: Read the season schedule for the GoalieZone calendar
         continue-on-error: true
         run: python3 build_schedule.py
