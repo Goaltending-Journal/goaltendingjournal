@@ -9,8 +9,8 @@
   const json = (f) => fetch(new URL(f, HERE)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), read = async (p) => { const r = await fetch(RELAY + p, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
   const root = q("#zone"), set = (e, html) => { if (e.was !== html) { e.innerHTML = html; e.was = html; return true; } };
   const LG = window.ZONE_LEAGUE;   // another league than the NHL, with its own reader (zone-leagues.js); null on the NHL
-  let model, TEAMS, NUMS;
-  try { [model, { teams: TEAMS }, { numbers: NUMS }] = await Promise.all([json("data/impact/xg-trees.json"), json("team-colours.json"), json("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} }))]); }
+  let model, TEAMS, NUMS, YEAR = {};
+  try { [model, { teams: TEAMS }, { numbers: NUMS }] = await Promise.all([json("data/impact/xg-trees.json"), json("team-colours.json"), json("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} }))]); if (LG && LG.schedule) YEAR = await json(LG.schedule).catch(() => ({})); }
   catch (e) { q("#znState").textContent = "The page didn't load fully. Reload to try again."; return; }
   if (LG) TEAMS = Object.fromEntries(Object.entries(LG.clubs).map(([k, [name, primary, secondary]]) => [k, { name, primary, secondary }]));
   const M = LG ? { ...GRP_SKIN.metal, ...Object.fromEntries(Object.entries(LG.clubs).map(([k, c]) => [k, [c[3], c[3] === c[2] ? c[1] : c[2]]])) } : GRP_SKIN.metal, col = (t) => (M[t] || M.UFA)[0], paint = (t) => M[t] || M.UFA, BIOS = (window.GOALIE_MOVES || {}).bios || {}, byId = new Map(((window.GOALIE_DATA || {}).goalies || []).map((g) => [g.id, g]));
@@ -22,13 +22,22 @@
   const plays = new Map(), had = new Map(), had2 = new Map();   // plays: each game's last read; had, had2: shots and score already shown
   const sg = (v) => (v == null ? "–" : (v >= .05 ? "+" : v <= -.05 ? "−" : "") + Math.abs(v).toFixed(1)), tone = (v) => (v == null ? "" : v >= .05 ? "pos" : v <= -.05 ? "neg" : ""), pct = (sv, sa) => (sa ? (sv / sa).toFixed(3).replace(/^0/, "") : "–"), chance = (x) => Math.round(x.xg * 100) + "%", feet = (x) => Math.round(x.ft ?? Math.hypot(89 - x.x, x.y));
   const ON = (g) => g.state === "LIVE" || g.state === "CRIT", DONE = (g) => g.state === "FINAL" || g.state === "OFF", clock = (iso) => new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  const status = (g) => DONE(g) ? `Final${g.last === "OT" ? ", OT" : g.last === "SO" ? ", SO" : ""}` : !ON(g) ? clock(g.start) : g.type === "SO" ? "Shootout" : `${g.break ? "End of " : ""}${g.type === "OT" ? "OT" : ["", "1st", "2nd", "3rd"][g.period] || "OT"}${g.break || !g.clock ? "" : ` ${g.clock.replace(/^0/, "")}`}`;
+  // a start, in the viewer's own time. Another league's game can fall on another date here than there (Sydney is up to 11 hours ahead of Sweden): then the weekday goes with it
+  const other = (iso) => { const d = new Date(iso); return LG && d.toLocaleDateString("en-CA") !== d.toLocaleDateString("en-CA", { timeZone: LG.zone }) ? d.toLocaleDateString("en-US", { weekday: "short" }) : ""; }, kick = (iso) => `${other(iso)} ${clock(iso)}`.trim();
+  const status = (g) => DONE(g) ? `Final${g.last === "OT" ? ", OT" : g.last === "SO" ? ", SO" : ""}` : !ON(g) ? kick(g.start) : g.type === "SO" ? "Shootout" : `${g.break ? "End of " : ""}${g.type === "OT" ? "OT" : ["", "1st", "2nd", "3rd"][g.period] || "OT"}${g.break || !g.clock ? "" : ` ${g.clock.replace(/^0/, "")}`}`;
   const at = (x) => { const t = x.s - (x.p - 1) * 1200; return `${["", "1st", "2nd", "3rd"][x.p] || "OT"} ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
 
   const BELL = LG ? null : window.GOALIE_ALERTS, FIRSTS = window.GOALIE_FIRSTS || {};   // which moments are worth an alert: goalie-alerts.js
 
   /* ---------- reading ---------- */
   const ready = (r, id) => { r.shots.forEach((s, i) => { s.key = `${id}-${s.s}-${s.g}-${i}`; s.game = id; if (s.x != null && !LG) s.xg = LIVE_READ.xg(s, model) * SCALE; }); return r; };
+  // a new day has come
+  const turnTo = (now) => {
+    if (!day || day === now) return;
+    if (off && off.date === now) { off = null; keepAddress(); }
+    else if (!off && on && !tv) { off = { date: day, games: games.map((g) => ({ ...g, read: plays.get(g.id) })) }; keepAddress(); }   // someone is reading one of last night's games: leave it open, on its own day
+    else if (!off) clear();
+  };
   async function poll() {
     if (busy || re) return; busy = true; clearTimeout(timer);
     try {
@@ -42,11 +51,7 @@
         if (list.every(DONE)) DAYS[now] = list.map((g) => [g.id, g.away, g.home, g.start, g.as, g.hs, g.last]);   // last night's finals, before the daily job has them
         list = await Promise.all((DAYS[turned] || []).filter((g) => TEAMS[g[1]] && TEAMS[g[2]]).map(async ([id, away, home, start]) => { const g = { id, state: "FUT", start, away, home, as: 0, hs: 0, shots: 0 }; return Date.parse(start) > Date.now() ? g : read(`/game/${id}`).then(game).catch(() => games.find((x) => x.id === id) || g); })); now = turned;
       }
-      if (day && day !== now) {
-        if (off && off.date === now) { off = null; keepAddress(); }
-        else if (!off && on && !tv) { off = { date: day, games: games.map((g) => ({ ...g, read: plays.get(g.id) })) }; keepAddress(); }   // someone is reading one of last night's games: leave it open, on its own day
-        else if (!off) clear();
-      }
+      turnTo(now);
       day = now; games = list;
       for (const id of [...plays.keys()]) if (!games.some((g) => g.id === id)) plays.delete(id);
       // a game is read again only when its shots, score or state have moved, or its plays are behind its shot count
@@ -62,8 +67,9 @@
   }
   // another league: its day, then every game that is on or done. A finished game is read once
   async function league() {
-    const t = await LG.night(read); if (day && day !== t.day && !on) clear(); const old = new Map(games.map((g) => [g.id, g]));
+    const t = await LG.night(read); turnTo(t.day); const old = new Map(games.map((g) => [g.id, g]));
     const list = await Promise.all(t.games.map(async (g) => { const was = old.get(g.id); if (was && DONE(was) && plays.has(g.id)) return was; if (!ON(g) && !DONE(g)) return g; try { const x = await LG.game(read, g); plays.set(g.id, ready(x.r, g.id)); return { ...g, ...x.g }; } catch (e) { return was || g; } }));
+    Object.entries(t.days || {}).forEach(([d, l]) => { DAYS[d] = l.map((g) => [g.id, g.away, g.home, g.start, ...(DONE(g) ? [g.as, g.hs, g.last] : [])]); });   // fresher than the daily file
     day = t.day; games = list; for (const id of [...plays.keys()]) if (!games.some((g) => g.id === id)) plays.delete(id);
   }
   // the backup: saves and goals against only
@@ -189,7 +195,7 @@
     const n = big && star ? N.find((y) => y.id === star.n) : N.find((y) => y.id === on), goalie = big ? star && star.g : n && one && n.all.find((x) => x.id === one), x = n && !goalie && picked && n.shots.find((y) => y.key === picked), night = [...N].sort((a, b) => heat(b) - heat(a)), at_ = re ? re.date : off ? off.date : day;
     return { kind: !N.length ? "" : !n ? "night" : goalie ? "goalie" : !ON(n.g) && !DONE(n.g) ? "soon" : x ? "shot" : "game", cam: !n && clean ? "clean" : over ? "over" : "feed", n, goalie, x, title: big && star ? star.title : "", games: N, night, live: N.some((y) => ON(y.g)), date: at_ ? new Date(at_ + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "", stamp: at_ };
   };
-  window.ZONE_WORDS = { feet, plain: !!LG, short, last: (x) => last(x), sg, tone, pct, chance, at, status, clock, on: ON, done: DONE, col, paint, kit, number, start, season, kind: (t) => kind(t), names: (x) => names(x), high: (g) => g.s.filter((x) => x.xg >= .15).length }; root.dispatchEvent(new Event("words"));
+  window.ZONE_WORDS = { feet, plain: !!LG, short, last: (x) => last(x), sg, tone, pct, chance, at, status, clock: kick, on: ON, done: DONE, col, paint, kit, number, start, season, kind: (t) => kind(t), names: (x) => names(x), high: (g) => g.s.filter((x) => x.xg >= .15).length }; root.dispatchEvent(new Event("words"));
 
   function draw() {
     const list = off ? off.games : games; N = (re ? replayed() : list).map(look); if (on && (when || off) && !N.some((n) => n.id === on)) { on = 0; one = 0; }
@@ -203,7 +209,7 @@
     const long = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
     const DOT = `<i class="dot${live && !off && !re ? " on" : ""}"></i>`;   // the GRP's glowing dot (Goldy, 2026-12-31): gold, or red and pulsing while games are on
     q("#znState").toggleAttribute("data-day", !!(re || off || when && games.length));
-    set(q("#znState"), re ? `${DOT}<b>Replay</b> ${h(long(re.date))}` : off ? `${DOT}${h(long(off.date))}${list.length ? "" : ", no games"}` : !when ? (fails ? "The scores aren't loading. Trying again shortly." : "Getting tonight's games") : !games.length ? `No ${LG ? LG.name : "NHL"} games today` : `${live ? `${DOT}<b>Live</b> ` : DOT}${h(long(day))}${live && now - when > 9e4 ? `, last update ${clock(when)}` : ""}`);
+    set(q("#znState"), re ? `${DOT}<b>Replay</b> ${h(long(re.date))}` : off ? `${DOT}${h(long(off.date))}${list.length ? "" : ", no games"}` : !when ? (fails ? "The scores aren't loading. Trying again shortly." : "Getting tonight's games") : !games.length ? `No ${LG ? LG.name : "NHL"} games today` : `${live ? `${DOT}<b>Live</b> ` : DOT}${LG && day > LG.today() ? "Next games: " : ""}${h(long(day))}${live && now - when > 9e4 ? `, last update ${clock(when)}` : ""}`);
     const last1 = !LG && (window.IMPACT || {}).last, rb = q("#znReplay"), word = re ? (re.t < re.end ? "Stop the replay" : off ? "Back to the final scores" : "Back to tonight") : "Replay the night"; rb.hidden = !re && (off ? !played.length : live || (!when && !fails) || !(played.length || last1)); rb.ariaLabel = rb.title = word; rb.classList.toggle("on", !!re);
     const n = N.find((x) => x.id === on), v = q("#znGame"), soon = n && !ON(n.g) && !DONE(n.g), me = n && one && n.all.find((x) => x.id === one), show = soon ? "soon" : me ? "one" : "duel";
     root.dataset.view = on ? "game" : "wall"; root.dataset.cam = over && show === "duel" ? "over" : "feed"; const f = document.activeElement, keep = f && f.closest("#znGames,#znLog,#znRank,#znSaves,#znHeat,#znWall,#znDuel") && ["g", "s", "p"].map((k) => f.dataset[k] && [f.parentElement.closest("[id]").id, k, f.dataset[k]]).find(Boolean);
@@ -214,7 +220,7 @@
     if (n) {
       v.style.setProperty("--a", col(n.away)); v.style.setProperty("--b", col(n.home)); v.dataset.show = show;
       if (show !== "duel" || !over) A.dress(q("#znFeed .bg"), "feed", { a: ICE, b: ICE, home: paint(n.home) });
-      if (soon) set(q("#znSoon"), `${due(n.g, 0)}<div class="at"><b>${clock(n.g.start)}</b><span>${n.away} at ${n.home}</span></div>${due(n.g, 1)}`);
+      if (soon) set(q("#znSoon"), `${due(n.g, 0)}<div class="at"><b>${kick(n.g.start)}</b><span>${n.away} at ${n.home}</span></div>${due(n.g, 1)}`);
       else if (me) solo(me, n);
       else {
         set(q("#znDuel"), who(n.a, "a") + bug(n) + who(n.b, "b")); const cut = seenGame !== `${n.id}${over}`, new_ = cut ? null : fresh.get(n.id); seenGame = `${n.id}${over}`;
@@ -246,7 +252,7 @@
   const rung = () => (!BELL || re || off ? [] : N.flatMap((n) => {
     const g = n.g, { sit, ...x } = g, r = plays.get(n.id), full = (a) => a.name || (byId.get(a.goalie) || {}).name || [n.a, n.b].filter((y) => y.id === a.goalie).map((y) => y.name)[0] || "", who = (a) => last(full(a)), mmss = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
     return BELL.now({ ...x, live: ON(g), over: DONE(g), ...(spare ? {} : { sit }) }, (r && r.bell) || null, [0, 1].map((i) => (start(g, i) || {}).id), FIRSTS).filter((a) => a.on || BIG[a.kind]).map((a) => ({ ...a, game: n.id, full: full(a), brief: BRIEF[a.kind] || a.title,
-      name: a.kind === "duel" ? [n.a, n.b].map((y) => last(y.name)).join(", ") : a.kind === "tied" ? `${n.away} ${g.as}, ${n.home} ${g.hs}` : who(a) || a.team, note: a.left != null ? mmss(a.left) : ["donut", "tied"].includes(a.kind) ? g.clock.replace(/^0/, "") : ON(g) ? a.team : clock(g.start) }));
+      name: a.kind === "duel" ? [n.a, n.b].map((y) => last(y.name)).join(", ") : a.kind === "tied" ? `${n.away} ${g.as}, ${n.home} ${g.hs}` : who(a) || a.team, note: a.left != null ? mmss(a.left) : ["donut", "tied"].includes(a.kind) ? g.clock.replace(/^0/, "") : ON(g) ? a.team : kick(g.start) }));
   }).sort((a, b) => RANKS.indexOf(a.kind) - RANKS.indexOf(b.kind) || (b.at || 0) - (a.at || 0))), RANKS = Object.keys((BELL || {}).TITLE || {}), quiet = (a) => a.kind === "sh";
   // the rare ones take the whole screen for a moment: goalie points, shutouts, debuts, first starts and emergency goalies (Goldy, 2026-12-30)
   const BIG = { goal: "", assist: "", shutout: "", debut: "First NHL game", first: "First NHL start", ebug: "Emergency goalie dressed", ebugin: "Emergency goalie in net" }, told = new Set(), queue = []; let showing = 0;
@@ -287,7 +293,7 @@
     const box = q("#znLog"), key = re ? "re" : off ? off.date : day, first = key !== logDay || !when; if (key !== logDay) { logDay = key; stamps.clear(); more = ""; } const now = Date.now();
     const l = N.flatMap(happened).filter((x) => !up.has(x.id.slice(`${x.n.id}-`.length))); l.forEach((x) => { x.fresh = !stamps.has(x.id) && !first; if (!stamps.has(x.id)) stamps.set(x.id, first ? Math.min(now, Date.parse(x.n.g.start) + 6e5 + x.s * 1900 + Math.min(3, Math.floor(x.s / 1200)) * 111e4) : now); });
     l.sort((a, b) => (re ? b.s - a.s : stamps.get(b.id) - stamps.get(a.id) || b.s - a.s)); const all = more === "log", keep = all ? l : l.slice(0, Math.max(3, SHORT - q("#znAlerts").childElementCount)), soon = N.filter((n) => !ON(n.g) && !DONE(n.g)).map((n) => n.g.start).sort()[0];
-    set(box, keep.map((x) => `<button type="button" class="zn-s${x.fresh ? " new" : ""}" ${x.to} style="--k:${x.c}"><b>${h(x.name)}</b><strong>${x.note}</strong><small>${x.kind}</small></button>`).join("") || (q("#znAlerts").hidden ? `<p>${soon ? `Starts ${clock(soon)}` : N.length ? "None yet" : "No games"}</p>` : "")); more_(q("#znLogMore"), "log", l.length, keep.length);
+    set(box, keep.map((x) => `<button type="button" class="zn-s${x.fresh ? " new" : ""}" ${x.to} style="--k:${x.c}"><b>${h(x.name)}</b><strong>${x.note}</strong><small>${x.kind}</small></button>`).join("") || (q("#znAlerts").hidden ? `<p>${soon ? `Starts ${kick(soon)}` : N.length ? "None yet" : "No games"}</p>` : "")); more_(q("#znLogMore"), "log", l.length, keep.length);
   }
   const more_ = (b, k, n, shown) => { const open = more === k; b.hidden = !open && n <= shown; b.setAttribute("aria-expanded", open); set(b, open ? "Show Less" : `Show All ${n}`); };
   let page = 0, turnAt = Date.now();
@@ -313,7 +319,7 @@
       const one = (x, i) => { const s = start(n.g, i); return `<span><b>${x.name ? h(short(x.name)).replace(/^\S\. /, "<u>$&</u>") : x.team}</b>${clean ? "" : soon ? `<small>${due(s)}</small>` : `<strong>${x.sv}</strong>`}</span>`; }, due = (s) => (s ? (s.sure ? "Confirmed" : "Expected") : LG ? "" : "TBD");
       // Clean: the two jerseys in every panel, before, during and after a game, with nothing under them once the game starts; before it, who is starting (Goldy, 2026-12-30)
       const worn = (x, i) => `<span>${big(x, "tile")}${clean && soon && (start(n.g, 0) || start(n.g, 1)) ? `<small class="k">${start(n.g, i) ? due(start(n.g, i)) : "&nbsp;"}</small>` : ""}</span>`;
-      set(q(".h", t.e), `${one(n.a, 0)}<span class="m"><strong>${soon ? clock(n.g.start).replace(/ ?([AP]M)/, "<i>$1</i>") : `${n.g.as}–${n.g.hs}`}</strong><small>${soon ? "" : `${p} ${c}`}</small></span>${one(n.b, 1)}`);
+      set(q(".h", t.e), `${one(n.a, 0)}<span class="m"><strong>${soon ? clock(n.g.start).replace(/ ?([AP]M)/, "<i>$1</i>") : `${n.g.as}–${n.g.hs}`}</strong><small>${soon ? other(n.g.start) : `${p} ${c}`}</small></span>${one(n.b, 1)}`);
       set(q(".up", t.e), soon || clean ? worn(n.a, 0) + worn(n.b, 1) : ""); t.lit = [soon ? 0 : DONE(n.g) ? Math.max(3, n.g.period || 3) : n.g.period || 1, Math.max(3, n.g.period || 3)].map((x) => Math.min(x, 4)).concat(!soon && !DONE(n.g) && !n.g.break); if (!soon && !clean) { A.dress(q(".bg", t.e), cam, { a: ICE, b: ICE, home: paint(n.home) }); t.r.show(n.shots, fresh.get(n.id), false, tones(n)); }
     });
     tiles.forEach((t, id) => { if (!N.some((n) => n.id === id)) { t.e.remove(); tiles.delete(id); } });
@@ -365,12 +371,12 @@
   }
 
   /* ---------- the calendar (Goldy, 2026-12-31): five days at a time, two back and two ahead to start, from schedule-data.js. A past night reads each game's plays when it is opened; tonight keeps its live feed ---------- */
-  const DAYS = (!LG && (window.SCHEDULE || {}).days) || {}, ENDS = Object.keys(DAYS).sort(), seen = new Map(); let cal = "";   // cal: the day in the middle of the strip, "" when it is closed
+  const DAYS = (LG ? YEAR : window.SCHEDULE || {}).days || {}, ENDS = Object.keys(DAYS).sort(), seen = new Map(); let cal = "";   // cal: the day in the middle of the strip, "" when it is closed
   const shift = (d, n) => { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }, hockeyDay = () => new Date(Date.now() - 288e5).toLocaleDateString("en-CA", { timeZone: "America/New_York" }), today = () => day || hockeyDay()   /* a new day starts at 8:00 AM Eastern (Goldy, 2027-01-01) */, within = (d) => (d < ENDS[0] ? ENDS[0] : d > ENDS[ENDS.length - 1] ? ENDS[ENDS.length - 1] : d);
   const dated = (d, o) => new Date(d + "T12:00:00").toLocaleDateString("en-US", o);
   function days() {
     const e = q("#znDays"), b = q("#znCal"); b.hidden = !ENDS.length; b.setAttribute("aria-expanded", !!cal); e.hidden = !cal; root.toggleAttribute("data-days", !!cal); if (!cal) return;
-    const now = today(), cur = off ? off.date : now, arrow = (n, d, t) => `<button type="button" data-step="${n}" aria-label="${t}"${n < 0 ? (shift(cal, -2) <= ENDS[0] ? " disabled" : "") : shift(cal, 2) >= ENDS[ENDS.length - 1] ? " disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`;
+    const cur = off ? off.date : today(), now = LG ? LG.today() : today(), arrow = (n, d, t) => `<button type="button" data-step="${n}" aria-label="${t}"${n < 0 ? (shift(cal, -2) <= ENDS[0] ? " disabled" : "") : shift(cal, 2) >= ENDS[ENDS.length - 1] ? " disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`;
     set(e, arrow(-5, "M14.500 6l-6 6 6 6", "Earlier days") + [-2, -1, 0, 1, 2].map((i) => { const d = shift(cal, i), n = d === day ? games.length : (DAYS[d] || []).length; return `<button type="button" data-day="${d}" aria-pressed="${d === cur}"><b>${d === now ? "Today" : dated(d, { weekday: "short" })}</b><span>${dated(d, { month: "short", day: "numeric" })}</span><small>${n ? `${n} game${n > 1 ? "s" : ""}` : "No games"}</small></button>`; }).join("") + arrow(5, "M9.500 6l6 6-6 6", "Later days") + `<label title="Pick any day"><span>Pick a Day</span><input type="date" aria-label="Pick any day" min="${ENDS[0]}" max="${ENDS[ENDS.length - 1]}" value="${cur}"></label>`);
   }
   async function pick(d) {
@@ -378,7 +384,8 @@
     const mineDay = off = !d || d === today() ? null : { date: d, games: (DAYS[d] || []).filter((g) => TEAMS[g[1]] && TEAMS[g[2]]).map(([id, away, home, start, as, hs, last]) => seen.get(id) || { id, away, home, start, state: as == null ? "FUT" : "OFF", as: as || 0, hs: hs || 0, last, period: 3 }) };
     clear(); q("#znAlerts").seen = 0; draw(); if (!off) return poll();
     await Promise.all(mineDay.games.filter((g) => !g.read && (DONE(g) || Date.parse(g.start) < Date.now())).map(async (g) => {
-      try { const p = await read(`/game/${g.id}`), r = { ...ready(LIVE_READ.game(p), g.id), bell: BELL && BELL.plays(p, FIRSTS) }, o = p.periodDescriptor || {}; if (!["OFF", "FINAL"].includes(p.gameState)) return;
+      try { if (LG) { const x = await LG.game(read, g); if (DONE({ ...g, ...x.g })) seen.set(g.id, Object.assign(g, x.g, { read: ready(x.r, g.id) })); return; }
+        const p = await read(`/game/${g.id}`), r = { ...ready(LIVE_READ.game(p), g.id), bell: BELL && BELL.plays(p, FIRSTS) }, o = p.periodDescriptor || {}; if (!["OFF", "FINAL"].includes(p.gameState)) return;
         Object.assign(g, { read: r, state: "OFF", as: p.awayTeam.score ?? g.as, hs: p.homeTeam.score ?? g.hs, period: o.number || 3, last: (p.gameOutcome || {}).lastPeriodType || o.periodType || g.last }); seen.set(g.id, g); } catch (e) { /* the final score still shows; picking the day again tries again */ }
     }));
     if (off === mineDay && !re) { had.clear(); had2.clear(); draw(); }
@@ -398,7 +405,7 @@
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && tv) television(false); });
 
   /* ---------- the controls ---------- */
-  const keepAddress = () => history.replaceState(null, "", location.pathname + (off ? `?date=${off.date}` : LG ? `?league=${LG.key}` : "") + (on ? `#${on}` : ""));
+  const keepAddress = () => history.replaceState(null, "", location.pathname + (LG ? `?league=${LG.key}` : "") + (off ? `${LG ? "&" : "?"}date=${off.date}` : "") + (on ? `#${on}` : ""));
   const go = (id, p = 0) => { if (id !== on || p) picked = null; on = id; one = p; tvAt = Date.now() + 3e4; keepAddress(); draw(); if (phone) q("#znIn").scrollTo({ top: 0 }); };
   root.addEventListener("click", (e) => {
     // the NHL's video opens in a small window over the game; without one (phones) the link opens as usual
