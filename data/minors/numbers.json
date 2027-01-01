@@ -154,6 +154,9 @@
 "Kirill Zarubin": {
 "AHL:CGY": 40
 },
+"Kyle Keyser": {
+"ECHL:WIC": 34
+},
 "Laurent Brossoit": {
 "AHL:SD": 39
 },
@@ -221,7 +224,8 @@
 "AHL:TOR": 31
 },
 "Samuel Jonsson": {
-"AHL:BAK": 33
+"AHL:BAK": 33,
+"ECHL:FW": 35
 },
 "Samuel Montembeault": {
 "AHL:GR": 34
@@ -248,7 +252,8 @@
 "ECHL:CIN": 50
 },
 "Tomas Suchanek": {
-"ECHL:TUL": 1
+"ECHL:TUL": 1,
+"AHL:SD": 30
 },
 "Topias Leinonen": {
 "ECHL:ALN": 33

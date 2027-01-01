@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "season": "2026-27",
- "nhlAsOf": "2026-12-31",
- "nstAsOf": "2026-12-31",
+ "nhlAsOf": "2027-01-01",
+ "nstAsOf": "2027-01-01",
  "goalies": 87,
  "matched": 52,
  "minor": [
@@ -10,14 +10,14 @@
    "name": "Andrei Vasilevskiy",
    "team": "TBL",
    "nhl": {
-    "gp": 28,
-    "sa": 667,
-    "ga": 69
+    "gp": 29,
+    "sa": 682,
+    "ga": 73
    },
    "nst": {
-    "gp": 28,
-    "sa": 668,
-    "ga": 69
+    "gp": 29,
+    "sa": 683,
+    "ga": 73
    }
   },
   {
@@ -52,28 +52,28 @@
    "name": "Arturs Silovs",
    "team": "PIT",
    "nhl": {
-    "gp": 22,
-    "sa": 581,
-    "ga": 74
+    "gp": 23,
+    "sa": 603,
+    "ga": 79
    },
    "nst": {
-    "gp": 22,
-    "sa": 582,
-    "ga": 74
+    "gp": 23,
+    "sa": 604,
+    "ga": 79
    }
   },
   {
    "name": "Cam Talbot",
    "team": "CBJ",
    "nhl": {
-    "gp": 21,
-    "sa": 538,
-    "ga": 57
+    "gp": 22,
+    "sa": 551,
+    "ga": 62
    },
    "nst": {
-    "gp": 21,
-    "sa": 536,
-    "ga": 57
+    "gp": 22,
+    "sa": 549,
+    "ga": 62
    }
   },
   {
@@ -156,7 +156,7 @@
    },
    "nst": {
     "gp": 26,
-    "sa": 661,
+    "sa": 662,
     "ga": 61
    }
   },
@@ -192,14 +192,14 @@
    "name": "Jacob Fowler",
    "team": "MTL",
    "nhl": {
-    "gp": 24,
-    "sa": 672,
-    "ga": 63
+    "gp": 25,
+    "sa": 697,
+    "ga": 64
    },
    "nst": {
-    "gp": 24,
-    "sa": 670,
-    "ga": 63
+    "gp": 25,
+    "sa": 695,
+    "ga": 64
    }
   },
   {
@@ -220,14 +220,14 @@
    "name": "Jet Greaves",
    "team": "CBJ",
    "nhl": {
-    "gp": 21,
-    "sa": 573,
-    "ga": 65
+    "gp": 22,
+    "sa": 594,
+    "ga": 68
    },
    "nst": {
-    "gp": 21,
-    "sa": 571,
-    "ga": 65
+    "gp": 22,
+    "sa": 592,
+    "ga": 68
    }
   },
   {
@@ -276,28 +276,28 @@
    "name": "Joonas Korpisalo",
    "team": "NYR",
    "nhl": {
-    "gp": 13,
-    "sa": 375,
-    "ga": 40
+    "gp": 14,
+    "sa": 407,
+    "ga": 44
    },
    "nst": {
-    "gp": 13,
-    "sa": 376,
-    "ga": 40
+    "gp": 14,
+    "sa": 408,
+    "ga": 44
    }
   },
   {
    "name": "Jordan Binnington",
    "team": "STL",
    "nhl": {
-    "gp": 12,
-    "sa": 354,
-    "ga": 54
+    "gp": 13,
+    "sa": 376,
+    "ga": 56
    },
    "nst": {
-    "gp": 12,
-    "sa": 355,
-    "ga": 54
+    "gp": 13,
+    "sa": 377,
+    "ga": 56
    }
   },
   {
@@ -318,14 +318,14 @@
    "name": "Linus Ullmark",
    "team": "OTT",
    "nhl": {
-    "gp": 25,
-    "sa": 612,
-    "ga": 44
+    "gp": 26,
+    "sa": 637,
+    "ga": 47
    },
    "nst": {
-    "gp": 25,
-    "sa": 611,
-    "ga": 44
+    "gp": 26,
+    "sa": 636,
+    "ga": 47
    }
   },
   {
@@ -340,6 +340,20 @@
     "gp": 30,
     "sa": 728,
     "ga": 78
+   }
+  },
+  {
+   "name": "Michael DiPietro",
+   "team": "BOS",
+   "nhl": {
+    "gp": 15,
+    "sa": 414,
+    "ga": 32
+   },
+   "nst": {
+    "gp": 15,
+    "sa": 412,
+    "ga": 32
    }
   },
   {
@@ -360,14 +374,14 @@
    "name": "Pyotr Kochetkov",
    "team": "CAR",
    "nhl": {
-    "gp": 23,
-    "sa": 471,
-    "ga": 42
+    "gp": 24,
+    "sa": 500,
+    "ga": 45
    },
    "nst": {
-    "gp": 24,
-    "sa": 471,
-    "ga": 42
+    "gp": 25,
+    "sa": 500,
+    "ga": 45
    }
   },
   {
@@ -430,14 +444,14 @@
    "name": "Stuart Skinner",
    "team": "WPG",
    "nhl": {
-    "gp": 28,
-    "sa": 753,
-    "ga": 82
+    "gp": 29,
+    "sa": 780,
+    "ga": 86
    },
    "nst": {
-    "gp": 28,
-    "sa": 752,
-    "ga": 82
+    "gp": 29,
+    "sa": 779,
+    "ga": 86
    }
   },
   {
@@ -482,20 +496,6 @@
     "gp": 33,
     "sa": 819,
     "ga": 79
-   }
-  },
-  {
-   "name": "Michael DiPietro",
-   "team": "BOS",
-   "nhl": {
-    "gp": 15,
-    "sa": 414,
-    "ga": 32
-   },
-   "nst": {
-    "gp": 15,
-    "sa": 411,
-    "ga": 32
    }
   }
  ]
