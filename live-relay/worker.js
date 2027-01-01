@@ -6,6 +6,7 @@
      /shl/night        the SHL's last and next game days, from shl.se
      /shl/game/<id>    one SHL game: its clock and score, and its plays
      /shl/feed/<path>  the few other shl.se answers the page may need, unchanged
+     /mug/<season>/<club>/<id>.png  one goalie's NHL headshot, passed on so a Share picture can be saved with it in
      /backup/<ids>     up to 7 games, comma separated: score, clock state and each goalie's saves only */
 const NHL = "https://api-web.nhle.com/v1", SITES = ["https://goaltending-journal.github.io", "https://www.goalieresearch.com", "https://goalieresearch.com",
   "https://goaliezone.tv", "https://www.goaliezone.tv", "https://goaliezone.pages.dev"];
@@ -55,6 +56,10 @@ export default {
       let m;
       if (path === "/score") return say(200, await keep(path, 8, () => nhl("/score/now", 8)));
       if ((m = /^\/game\/(20\d{8})$/.exec(path))) return say(200, await keep(path, 8, () => nhl(`/gamecenter/${m[1]}/play-by-play`, 8)));
+      if ((m = /^\/mug\/(20\d{6}\/[A-Z]{3}\/8\d{6})\.png$/.exec(path))) {
+        const r = await fetch(`https://assets.nhle.com/mugs/nhl/${m[1]}.png`, { headers: { "User-Agent": "live-goalie-tracker" }, cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 86400, "300-599": 0 } }, signal: AbortSignal.timeout(8000) });
+        return r.ok && /^image\//.test(r.headers.get("Content-Type") || "") ? new Response(r.body, { headers: { ...head, "Content-Type": r.headers.get("Content-Type"), "Cache-Control": "public, max-age=86400" } }) : say(404, '{"error":"No picture"}');
+      }
       if (path === "/shl/night") return say(200, await keep(path, 20, () => night()));
       if ((m = /^\/shl\/feed(\/(?:sports-v2\/(?:last-game-day|next-game-day|game-schedule|game-info\/[a-z0-9]{10})|gameday\/(?:boxscore|game-info|team-stats)\/[a-z0-9]{10}))$/.exec(path))) { const ask = new URL(req.url).search; return ask.length > 300 ? say(404, '{"error":"Not here"}') : say(200, await keep(path + ask, 20, () => shl(m[1] + ask, 20))); }
       if ((m = /^\/shl\/game\/([a-z0-9]{10})$/.exec(path))) return say(200, await keep(path, 8, () => pair("over", shl(`/gameday/game-overview/${m[1]}`, 8), "plays", shl(`/gameday/play-by-play/${m[1]}`, 8))));

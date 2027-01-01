@@ -200,7 +200,7 @@
     const n = big && star ? N.find((y) => y.id === star.n) : N.find((y) => y.id === on), goalie = big ? star && star.g : n && one && n.all.find((x) => x.id === one), x = n && !goalie && picked && n.shots.find((y) => y.key === picked), night = [...N].sort((a, b) => heat(b) - heat(a)), at_ = re ? re.date : off ? off.date : day;
     return { kind: !N.length ? "" : !n ? "night" : goalie ? "goalie" : !ON(n.g) && !DONE(n.g) ? "soon" : x ? "shot" : "game", cam: !n && clean ? "clean" : over ? "over" : "feed", n, goalie, x, title: big && star ? star.title : "", games: N, night, live: N.some((y) => ON(y.g)), date: at_ ? new Date(at_ + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "", stamp: at_ };
   };
-  window.ZONE_WORDS = { feet, plain: !!LG, short, last: (x) => last(x), sg, tone, pct, chance, at, status, clock: kick, on: ON, done: DONE, col, paint, kit, number, start, season, kind: (t) => kind(t), names: (x) => names(x), high: (g) => g.s.filter((x) => x.xg >= .15).length }; root.dispatchEvent(new Event("words"));
+  window.ZONE_WORDS = { feet, plain: !!LG, short, last: (x) => last(x), sg, tone, pct, chance, at, status, clock: kick, on: ON, done: DONE, col, paint, kit, number, start, season, kind: (t) => kind(t), names: (x) => names(x), high: (g) => g.s.filter((x) => x.xg >= .15).length, mug: (g) => { const s = mug(g); return s && !blank.has(s) ? s.replace("https://assets.nhle.com/mugs/nhl", `${RELAY}/mug`) : ""; } }; root.dispatchEvent(new Event("words"));
 
   function draw() {
     const list = off ? off.games : games; N = (re ? replayed() : list).map(look); if (on && (when || off) && !N.some((n) => n.id === on)) { on = 0; one = 0; }

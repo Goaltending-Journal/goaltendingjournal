@@ -1,5 +1,5 @@
 /* Share (Goldy, 2026-12-31: "on ALL of the rink views and overlays ... especially showing their frames is important here so the customization is apparent").
-   Every Share button draws what is on screen as one finished picture inside the visitor's own frame: a game from either camera, a picked shot, a goalie's night with the jersey,
+   Every Share button draws what is on screen as one finished picture inside the visitor's own frame: a game from either camera, a picked shot, a goalie's night with the headshot (the jersey when there is none),
    a starting matchup, a big moment or the whole night. It is drawn in the browser, so nothing is uploaded. zone.js says what is on screen (ZONE_NOW) and how it is worded (ZONE_WORDS),
    zone-rink.js draws the ice and the frame. Depth Charts, Goalie Radar, Scoring Maps and the Season Oracle say what they show through GZ_SHARE in their own page (zone-tools.js). Sizes: Post 4:5, Story 9:16 (the frame stays clear of the app's own buttons), Wide 16:9. */
 (() => { const begin = () => {
@@ -22,6 +22,13 @@
     c.save(); c.translate(x + 2 * k, y - k); c.scale(k, k); c.textAlign = "center"; c.textBaseline = "alphabetic"; c.lineJoin = "round";
     for (const t of words) { const nb = t.classList.contains("nb"), stroke = t.getAttribute("stroke"); c.font = `700 ${nb ? t.getAttribute("font-size") : 18.5}px ${BIG}`; if ("letterSpacing" in c) c.letterSpacing = nb ? ".25px" : "0px"; if (stroke && stroke !== "none") { c.strokeStyle = stroke; c.lineWidth = nb ? .7 : 1.8; c.strokeText(t.textContent, 30, +t.getAttribute("y")); } c.fillStyle = t.getAttribute("fill"); c.fillText(t.textContent, 30, +t.getAttribute("y")); }
     c.restore(); return h;
+  }
+  // the goalie's headshot where the jersey would stand, soft at the shoulders. A page can't save the NHL's own copy into a picture, so it comes through the relay (/mug); no answer: the jersey
+  const mugs = new Map(), mug = (g) => { const src = W.mug && W.mug(g); if (!src) return null; if (!mugs.has(src)) mugs.set(src, fetch(src, { signal: AbortSignal.timeout(6000) }).then((r) => (r.ok ? r.blob() : null)).then((b) => b && createImageBitmap(b)).catch(() => null)); return mugs.get(src); };
+  async function head_(g, x, y, w) {
+    const pic = await mug(g), h = w * 47 / 64, s = w * 1.06; if (!pic) return jersey(g, x, y, w);
+    const o = canvas(Math.round(s), Math.round(s)), z = o.getContext("2d"), m = z.createLinearGradient(0, 0, 0, s); z.imageSmoothingQuality = "high"; z.drawImage(pic, 0, 0, s, s); m.addColorStop(.6, "#000"); m.addColorStop(.98, "#0000"); z.globalCompositeOperation = "destination-in"; z.fillStyle = m; z.fillRect(0, 0, s, s);
+    c.drawImage(o, x + (w - s) / 2, y + h - s * .97); return h;
   }
   // a rink from one of the cameras, filling a box; at: where the picture sits in the box. Edges melt into the dark
   async function rink(cam, n, shots, x, y, w, h, [px, py, pw], key, fade = true) {
@@ -48,7 +55,7 @@
   };
   const stat = (v, t, x, y, s, o = {}) => { say(String(v), x, y, s, { a: "center", ...o }); label(t, x, y + s * .5, s * (o.t || .36), { a: "center", max: o.max }); };
   async function goalie(g, n, x, y, w, s) {   // one goalie of a game: jersey, name and three numbers; s: the jersey's width
-    const cx = x + w / 2, h = await jersey(g, cx - s / 2, y, s); let v = y + h + s * .25; say(up(g.name ? W.short(g.name) : W.kit(g.team).name), cx, v, s * .21, { a: "center", max: w }); v += s * .31;
+    const cx = x + w / 2, h = await head_(g, cx - s / 2, y, s); let v = y + h + s * .25; say(up(g.name ? W.short(g.name) : W.kit(g.team).name), cx, v, s * .21, { a: "center", max: w }); v += s * .31;
     [[g.sv, "Saves"], [W.pct(g.sv, g.sa), "SV%"], W.plain ? [g.ga, "GA"] : [W.sg(g.up), "GSAx", { k: color(g.up) }]].forEach(([a, b, o], i) => stat(a, b, x + w * (i + .5) / 3, v, s * .24, o)); line(g, n, x + w * .03, v + s * .2, w * .94, s * .17);
   }
 
@@ -63,23 +70,23 @@
       const { n, x } = d, g = n.all.find((y) => y.id === x.g), i = x.home ? 1 : 0, who = x.goal ? x.by || W.names(x) : W.names(x), k = x.goal ? BAD : SV, more = `${W.kind(x.t)}, ${W.feet(x)} ft${x.reb ? ", Rebound" : x.cross ? ", Cross-ice" : x.rush ? ", Rush" : ""}`;
       const shown = d.cam === "over" ? sides(n, n.shots, i) : n.shots, pic = (a, b, w, h) => (d.cam === "over" ? rink("over", n, shown, a, b, w, h, cover(w, h, .8), x.key) : feed(n, shown, a, b, w, h, x.key));
       const words = (a, b, w, s) => { say(x.goal ? "GOAL" : "SAVE", a, b, s, { k }); say(up(W.short(who)), a, b + s * .82, s * .74, { max: w }); label(`${x.goal ? `beats ${W.short(W.names(x))}` : x.by ? `on ${W.short(x.by)}` : ""}`, a, b + s * 1.22, s * .32, { max: w, k: "#dfe8ea" }); label(more, a, b + s * 1.58, s * .28, { max: w }); label(`${W.at(x)}, ${n.away} ${n.g.as}, ${n.home} ${n.g.hs}`, a, b + s * 1.9, s * .28, { max: w }); };
-      if (I.wide) { const o = d.cam === "over"; await pic(I.x + (o ? 700 : 420), I.y - 30, I.w - (o ? 700 : 420), I.h + (o ? 30 : -100)); if (g) await jersey(g, I.x + 10, I.y + 10, 260); words(I.x + 14, I.y + 320, 520, 104); const a = I.r - (o ? 640 : 40); if (x.xg != null) { say(W.chance(x), o ? I.x + 420 : a, o ? I.y + 130 : I.b - 60, 120, { a: o ? "left" : "right" }); label("Chance of a goal", o ? I.x + 424 : a, o ? I.y + 170 : I.b - 20, 30, { a: o ? "left" : "right" }); } return; }
-      const m = I.tall ? 1.55 : 1.32, low = 400 * m, s = 104 * m, jw = 290 * Math.min(m, 1.4), J = I.r - 8 - jw / 2, y = I.b - low; await pic(I.x, I.y, I.w, I.h - low); words(I.x + 14, y + s * 1.1, I.w - jw - 50, s); if (g) await jersey(g, J - jw / 2, y + 24, jw); if (x.xg == null) return; say(W.chance(x), J, y + jw * .73 + 150 * m, 104 * m, { a: "center" }); label("Chance of a goal", J, y + jw * .73 + 190 * m, 28 * m, { a: "center" });
+      if (I.wide) { const o = d.cam === "over"; await pic(I.x + (o ? 700 : 420), I.y - 30, I.w - (o ? 700 : 420), I.h + (o ? 30 : -100)); if (g) await head_(g, I.x + 10, I.y + 10, 260); words(I.x + 14, I.y + 320, 520, 104); const a = I.r - (o ? 640 : 40); if (x.xg != null) { say(W.chance(x), o ? I.x + 420 : a, o ? I.y + 130 : I.b - 60, 120, { a: o ? "left" : "right" }); label("Chance of a goal", o ? I.x + 424 : a, o ? I.y + 170 : I.b - 20, 30, { a: o ? "left" : "right" }); } return; }
+      const m = I.tall ? 1.55 : 1.32, low = 400 * m, s = 104 * m, jw = 290 * Math.min(m, 1.4), J = I.r - 8 - jw / 2, y = I.b - low; await pic(I.x, I.y, I.w, I.h - low); words(I.x + 14, y + s * 1.1, I.w - jw - 50, s); if (g) await head_(g, J - jw / 2, y + 24, jw); if (x.xg == null) return; say(W.chance(x), J, y + jw * .73 + 150 * m, 104 * m, { a: "center" }); label("Chance of a goal", J, y + jw * .73 + 190 * m, 28 * m, { a: "center" });
     },
     async goalie(d, I) {
       const { n, goalie: g } = d, s = (g.s || []).filter((x) => x.x != null), end = g.sa ? `${n.away} ${n.g.as}, ${n.home} ${n.g.hs}, ${W.status(n.g)}` : `${n.away} at ${n.home}`, name = up(g.name ? W.short(g.name) : W.kit(g.team).name), T = d.title && up(d.title);
-      if (!s.length) { const w = I.wide ? 440 : 620, y = I.y + (I.h - w * 1.32) / 2; await jersey(g, I.cx - w / 2, y, w); if (T) say(T, I.cx, y + w * .92, w * .1, { a: "center", k: SV }); say(name, I.cx, y + w * 1.12, w * .2, { a: "center", max: I.w - 60 }); label(end, I.cx, y + w * 1.22, w * .06, { a: "center" }); return; }
+      if (!s.length) { const w = I.wide ? 440 : 620, y = I.y + (I.h - w * 1.32) / 2; await head_(g, I.cx - w / 2, y, w); if (T) say(T, I.cx, y + w * .92, w * .1, { a: "center", k: SV }); say(name, I.cx, y + w * 1.12, w * .2, { a: "center", max: I.w - 60 }); label(end, I.cx, y + w * 1.22, w * .06, { a: "center" }); return; }
       const nums = [[g.sv, "Saves"], [g.ga, "Goals Against"], ...(W.plain ? [[g.sa, "Shots Against"]] : [[W.pct(g.sv, g.sa), "Save Percentage"], [g.x.toFixed(1), "Expected Goals"], [W.high(g), "High Quality"]])], head = (cx, y, w, size) => { if (T) say(T, cx, y - size, size * .42, { a: "center", k: SV }); say(name, cx, y, size, { a: "center", max: w }); label(end, cx, y + size * .45, size * .33, { a: "center", max: w }); };
       const gsax = (cx, y, size) => { say(W.plain ? W.pct(g.sv, g.sa) : W.sg(g.up), cx, y, size, { a: "center", k: W.plain ? "#fff" : color(g.up) }); label(W.plain ? "Save Percentage" : "Goals Saved Above Expected", cx, y + size * .34, size * .235, { a: "center" }); };
       if (I.wide) {
-        const rw = 590, L = I.w - rw - 40, cx = I.x + L / 2; await rink("over", n, s, I.r - rw, I.y - 20, rw, I.h + 20, cover(rw, I.h + 20, .8)); await jersey(g, I.x + 20, I.y + 6, 290); head(I.x + 330 + (L - 330) / 2, I.y + (T ? 130 : 110), L - 340, 74); gsax(cx, I.y + 358, 116); nums.forEach(([a, b], i) => stat(a, b, I.x + L * (i + .5) / nums.length, I.y + 490, 56)); line(g, n, I.x + 10, I.b - 90, L - 20, 74); return;
+        const rw = 590, L = I.w - rw - 40, cx = I.x + L / 2; await rink("over", n, s, I.r - rw, I.y - 20, rw, I.h + 20, cover(rw, I.h + 20, .8)); await head_(g, I.x + 20, I.y + 6, 290); head(I.x + 330 + (L - 330) / 2, I.y + (T ? 130 : 110), L - 340, 74); gsax(cx, I.y + 358, 116); nums.forEach(([a, b], i) => stat(a, b, I.x + L * (i + .5) / nums.length, I.y + 490, 56)); line(g, n, I.x + 10, I.b - 90, L - 20, 74); return;
       }
-      const rh = I.h - (I.tall ? 660 : 590); await rink("over", n, s, I.x, I.y, I.w, rh, [I.w * .1, rh - I.w * .97, I.w * .8]); const y = I.b - (I.tall ? 640 : 575); await jersey(g, I.x + 24, y, 350); const cx = I.x + 400 + (I.w - 400) / 2; head(cx, y + (T ? 116 : 80), I.w - 410, 78); gsax(cx, y + (T ? 262 : 236), 104);
+      const rh = I.h - (I.tall ? 660 : 590); await rink("over", n, s, I.x, I.y, I.w, rh, [I.w * .1, rh - I.w * .97, I.w * .8]); const y = I.b - (I.tall ? 640 : 575); await head_(g, I.x + 24, y, 350); const cx = I.x + 400 + (I.w - 400) / 2; head(cx, y + (T ? 116 : 80), I.w - 410, 78); gsax(cx, y + (T ? 262 : 236), 104);
       nums.forEach(([a, b], i) => stat(a, b, I.x + I.w * (i + .5) / nums.length, y + (I.tall ? 420 : 392), 66, { t: .33 })); line(g, n, I.x + 10, I.b - (I.tall ? 130 : 105), I.w - 20, I.tall ? 118 : 92);
     },
     async soon(d, I) {
-      const { n } = d, ps = [0, 1].map((i) => { const p = W.start(n.g, i), team = i ? n.home : n.away; return { p, team, g: { team, no: p ? W.number(p.id) : "", name: p ? p.name : "" }, s: p && W.season(p.id) }; });
-      const one = async ({ p, team, g, s }, cx, y, w) => { const h = await jersey(g, cx - w / 2, y, w); say(up(p ? W.short(p.name) : W.kit(team).name), cx, y + h + w * .2, w * .17, { a: "center", max: w * 1.25 }); label(p ? (p.sure ? "Confirmed" : "Expected") : "Not named yet", cx, y + h + w * .31, w * .085, { a: "center", k: p && p.sure ? SV : FOG }); if (s) label(`${s.w}-${s.l}-${s.otl}, ${s.svp.toFixed(3).replace(/^0/, "")}`, cx, y + h + w * .42, w * .085, { a: "center" }); };
+      const { n } = d, ps = [0, 1].map((i) => { const p = W.start(n.g, i), team = i ? n.home : n.away; return { p, team, g: { team, id: p && p.id, no: p ? W.number(p.id) : "", name: p ? p.name : "" }, s: p && W.season(p.id) }; });
+      const one = async ({ p, team, g, s }, cx, y, w) => { const h = await head_(g, cx - w / 2, y, w); say(up(p ? W.short(p.name) : W.kit(team).name), cx, y + h + w * .2, w * .17, { a: "center", max: w * 1.25 }); label(p ? (p.sure ? "Confirmed" : "Expected") : "Not named yet", cx, y + h + w * .31, w * .085, { a: "center", k: p && p.sure ? SV : FOG }); if (s) label(`${s.w}-${s.l}-${s.otl}, ${s.svp.toFixed(3).replace(/^0/, "")}`, cx, y + h + w * .42, w * .085, { a: "center" }); };
       if (I.wide) { await feed(n, [], I.x, I.y - 40, I.w, I.h); c.fillStyle = "#04080a99"; c.fillRect(I.x, I.y - 40, I.w, I.h); await one(ps[0], I.x + 260, I.y + 90, 380); await one(ps[1], I.r - 260, I.y + 90, 380); say(W.clock(n.g.start), I.cx, I.y + 270, 108, { a: "center" }); label(`${n.away} at ${n.home}`, I.cx, I.y + 320, 40, { a: "center" }); return; }
       const rh = I.h - 540; await feed(n, [], I.x, I.y, I.w, rh); say(W.clock(n.g.start), I.cx, I.y + rh + 20, 116, { a: "center" }); label(`${n.away} at ${n.home}`, I.cx, I.y + rh + 68, 40, { a: "center" }); await one(ps[0], I.x + I.w / 4, I.b - 440, 350); await one(ps[1], I.r - I.w / 4, I.b - 440, 350);
     },
@@ -90,7 +97,7 @@
         const row = Math.floor(i / m.k), short = row === m.r - 1 && L.length % m.k ? (m.k - L.length % m.k) * (m.w + 28) / 2 : 0, x = I.x + (i % m.k) * (m.w + 28) + short, y = I.y + top_ + row * (m.h + 24), cx = x + m.w / 2, u = Math.min(m.u, 640), h = u / ar, t = y + (m.h - h) / 2, soon = !W.on(n.g) && !W.done(n.g), st = soon ? W.clock(n.g.start) : W.status(n.g), a = cx - u / 2;
         bar(a, t, u * .36, W.col(n.away), 2.5); bar(a + u * .64, t, u * .36, W.col(n.home), 2.5);
         const mid = (y, s) => { say(soon ? st : `${n.g.as}–${n.g.hs}`, cx, y, soon ? s * .62 : s, { a: "center", max: u * .32 }); if (!soon) label(st, cx, y + s * .46, s * .32, { a: "center", k: W.on(n.g) ? SV : FOG, max: u * .3 }); };
-        if (d.cam === "clean" || soon) { const j = u * .325; for (const [g, v, team] of [[n.a, 0, n.away], [n.b, 1, n.home]]) { const p = v ? a + u - j : a; const jh = await jersey(g, p, t + h * .16, j); say(team, p + j / 2, t + h * .16 + jh + u * .085, u * .068, { a: "center", k: "#dfe8ea" }); } mid(t + h * .5, u * .15); }
+        if (d.cam === "clean" || soon) { const j = u * .325; for (const [g, v, team] of [[n.a, 0, n.away], [n.b, 1, n.home]]) { const p = v ? a + u - j : a; const jh = await head_(g, p, t + h * .16, j); say(team, p + j / 2, t + h * .16 + jh + u * .085, u * .068, { a: "center", k: "#dfe8ea" }); } mid(t + h * .5, u * .15); }
         else { const cam = d.cam === "over" ? "plan" : "tile", ph = u / (cam === "plan" ? A.sheet.plan : 900 / 504), top = u * .15; say(n.away, a, t + top * .78, u * .085); say(n.home, a + u, t + top * .78, u * .085, { a: "right" }); say(`${n.g.as}–${n.g.hs}`, cx, t + top * .72, u * .1, { a: "center" }); label(st, cx, t + top * 1.15, u * .045, { a: "center", k: W.on(n.g) ? SV : FOG }); const bh = Math.min(ph, h - top * 1.36); await rink(cam, n, n.shots, a, t + top * 1.36, u, bh, [0, (bh - ph) / 2, u], null, cam === "tile"); }
       }
     },
@@ -115,7 +122,7 @@
       const lh = I.tall ? 620 : 500, s = Math.min(I.w, I.h - lh - 90); head(I.x + 4, I.y + 50, I.w - 8, 62); c.drawImage(d.draw(Math.round(s)), I.cx - s / 2, I.y + 92); rows(I.x + 4, I.b - lh, I.w - 8, lh - 10);
     },
     async season(d, I) {   // one goalie in the Season Oracle: every shot faced round the jersey, and where they stand
-      const g = { team: d.team, no: W.number(d.id), name: d.name }, ball = async (x, y, s) => { c.drawImage(d.draw(Math.round(s)), x, y); const w = s * .27; await jersey(g, x + s / 2 - w / 2, y + s / 2 - w * .37, w); };
+      const g = { id: d.id, team: d.team, no: W.number(d.id), name: d.name }, ball = async (x, y, s) => { c.drawImage(d.draw(Math.round(s)), x, y); const w = s * .27; await head_(g, x + s / 2 - w / 2, y + s / 2 - w * .37, w); };
       const head = (x, y, w, s) => { say(last(d.name), x, y, s, { max: w }); label(`${W.kit(d.team).name || d.team}, ${d.note}`, x, y + s * .5, s * .36, { max: w }); };
       const key = (cx, y) => { const t = ["Save", "Goal against"]; c.font = `600 26px ${HUD}`; const w = t.map((z) => c.measureText(z).width + 22), all = w[0] + w[1] + 34; dot(cx - all / 2 + 6, y - 8, 6, d.main[1]); label(t[0], cx - all / 2 + 20, y, 26); dot(cx - all / 2 + w[0] + 40, y - 8, 6, "#fff"); label(t[1], cx - all / 2 + w[0] + 54, y, 26); };
       const main = (x, y, w, s) => { const a = say(d.main[0], x, y, s, { k: d.main[1] }); label("Goals Saved Above Average", x + a + 22, y - s * .36, s * .32, { max: w - a - 22, k: "#dfe8ea" }); label(d.main[2], x + a + 22, y, s * .32, { k: d.main[1] }); };
