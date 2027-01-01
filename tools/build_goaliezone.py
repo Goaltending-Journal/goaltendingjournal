@@ -52,7 +52,7 @@ page = re.sub(r'(<meta property="og:url" content=")[^"]*', rf'\g<1>{SITE}', page
 # search and link-preview tags for goaliezone.tv (the GRP site's SEO lives in apply_seo_tags.py)
 # goaliezone.tv's own title and description (Goldy, 2027-01-01: "B is perfect, don't want it to lead with NHL")
 title = "GoalieZone.tv · Live NHL Goalie Tracker"
-desc = "Every NHL goalie in net tonight: saves, Goals Saved Above Expected and every shot as it happens."
+desc = "A live NHL goalie tracker with interactive shot maps, advanced stats, team depth charts, daily movement, and much more."
 page = re.sub(r"<title>[^<]*</title>", f"<title>{title}</title>", page, count=1)
 page = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', page, count=1)
 IMG = SITE + "nhl/img/share-card.jpg"
