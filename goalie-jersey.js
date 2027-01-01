@@ -20,5 +20,7 @@ window.GRP_JERSEY = (() => {
   // Names on every GoalieZone view: the last name in capitals (Goldy, 2026-12-31: "only last names, all capitalized"). short() adds an initial, or the first name, only when two goalies in the same list share a last name
   const last = (n) => (String(n ?? "").split(" ").slice(1).join(" ") || String(n ?? "")).toUpperCase();
   const short = (n, list) => { const same = list.filter((x) => x && x !== n && x.includes(" ") && last(x) === last(n)); return !same.length ? last(n) : `${same.some((x) => x[0] === n[0]) ? n.split(" ")[0].toUpperCase() : `${n[0]}.`} ${last(n)}`; };
-  return { BODY, art, jersey, last, short };
+  // the one address for a goalie's NHL headshot, shared by the Season Oracle and the rest of GoalieZone, so a picture loads once (Goldy, 2027-01-01). It stays on the NHL's server
+  const mug = (season, team, id) => (id && /^\d{8}$/.test(season) && /^[A-Z]{3}$/.test(team) ? `https://assets.nhle.com/mugs/nhl/${season}/${team}/${+id}.png` : "");
+  return { BODY, art, jersey, last, short, mug };
 })();
