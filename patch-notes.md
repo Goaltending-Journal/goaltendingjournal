@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.68.0 · 31 December 2026
+
+- **Goalie Radar** is a new view in GoalieZone. Daily Moves, the Injury Tracker and UFA Watch now have their own home in the menu instead of sitting inside Depth Charts.
+
 ## v0.67.2 · 31 December 2026
 
 - **GoalieZone** has a bigger GRP mark at the top right. Click it for a first look at what is coming from The Goaltending Research Project.

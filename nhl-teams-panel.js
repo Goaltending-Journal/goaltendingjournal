@@ -1,15 +1,16 @@
 /* NHL Depth Charts (Team Dossiers 2026-12-22 to 2026-12-25) on goalies.html. The 32 clubs sit in one strip in alphabetical
-   order as slanted tiles in their team colours (abbreviations, never logos), plus gold Daily Moves (goalie-wire.js), Injury Tracker (goalie-out.js) and UFA Watch tiles. Clicking a club opens one
+   order as slanted tiles in their team colours (abbreviations, never logos). Clicking a club opens one
    frame: its name, division and AHL and ECHL affiliates, then a row per goalie grouped NHL (with a numbered sweater, the EBUG last), AHL and ECHL (apart again since Goldy, 2026-12-29), and just the names of the prospects in Europe and College / Juniors
    (North America only; European juniors count as Europe); every name opens the goalie sidebar (goalie-drawer.js). Beside each name runs the
    workload tracker (workload-forensics.js): the shots that goalie has faced through the season, with a dot per game. Contracts are in the sidebar only (Goldy, 2026-12-29).
    Under the club's name: a slim plate with its goaltending staff. Two more framed panels follow: its 5v5 Team Defense from Natural Stat Trick,
    and its own Shot Charts from NHL play-by-play (split out by Goldy, 2026-12-29).
    Who is on which club, and in what order, is Goldy's depth sheet (NHL_TEAMS.nhl and .depth in nhl-teams-data.js, built by
-   build_nhl_teams.py, owned by the NHL DataViz thread). Reuses the page's $, esc, DATA, byId and openGoalie. */
+   build_nhl_teams.py, owned by the NHL DataViz thread). Reuses the page's $, esc, DATA, byId and openGoalie.
+   Goalie Radar (#dtSec) is at the end: Daily Moves (goalie-wire.js), the Injury Tracker (goalie-out.js) and UFA Watch. */
 (async () => {
   const T = window.NHL_TEAMS;
-  let wire = null, road = null, work = null, frames = [];   // the goal light frames round the depth chart, Team Defense and Shot Charts
+  let work = null, frames = [];   // the goal light frames round the depth chart, Team Defense and Shot Charts
   const grid = $("#tmGrid"), stage = $("#tmStage"), adv = $("#tmAdv"), hbox = $("#tmHeat");
   if (!T || !grid || !stage) return;
   // A goalie on UFA Watch who signs with a club moves to that club's depth chart the day the wire has it (Goldy, 2026-12-30, Cal Petersen); the sheet catches up later
@@ -25,12 +26,9 @@
   const CLUBS = Object.keys(divOf).sort();
 
 
-  // The strip: 32 clubs A to Z, then Daily Moves, Injury Tracker and UFA Watch
+  // The strip: 32 clubs A to Z
   const sheet = T.sheet || {};
-  grid.innerHTML = CLUBS.map((c) => { const k = TEAMS[c] || {}; return `<button type="button" class="tm-t" data-c="${c}" style="--p:${k.primary};--s:${k.secondary};--a:${k.accent}" aria-label="${esc(k.name || c)}" aria-pressed="false"><span>${c}</span></button>`; }).join("")
-    + (window.GOALIE_WIRE ? `<button type="button" class="tm-t tm-ufa-t${GOALIE_WIRE.moves.some((m) => m[0] === GOALIE_WIRE.asOf) ? " new" : ""}" data-c="MOVES" aria-pressed="false"><span>Daily<br>Moves</span></button>` : "")
-    + (window.GOALIE_OUT ? `<button type="button" class="tm-t tm-ufa-t" data-c="OUT" aria-pressed="false"><span>Injury<br>Tracker</span></button>` : "")
-    + ((T.ufa || []).length ? `<button type="button" class="tm-t tm-ufa-t" data-c="UFA" aria-pressed="false"><span>UFA<br>Watch</span></button>` : "");
+  grid.innerHTML = CLUBS.map((c) => { const k = TEAMS[c] || {}; return `<button type="button" class="tm-t" data-c="${c}" style="--p:${k.primary};--s:${k.secondary};--a:${k.accent}" aria-label="${esc(k.name || c)}" aria-pressed="false"><span>${c}</span></button>`; }).join("");
   const tiles = [...grid.querySelectorAll(".tm-t")];
 
   // A coach who works for the affiliate, not the NHL club, sits under the affiliate's name (T.affiliateCoaches; Goldy, 2026-12-23)
@@ -65,7 +63,7 @@
   // The sweaters are drawn in goalie-jersey.js
   // The number is the NHL feed's (the daily job's bios), or data/depth/goalie-numbers.json until the job has read it.
   const number = (id) => (((MV && MV.bios) || {})[id] || [])[2] || NUMS[id] || "";
-  const { BODY, art } = GRP_JERSEY;
+  const { art } = GRP_JERSEY;
   const svg = (k, n, team = "") => `<svg class="tm-jy" viewBox="0 0 60 46" role="img" aria-label="${team ? esc(team) + " s" : "S"}weater${n ? `, number ${n}` : ""}">${art(k, n)}</svg>`;
   const sweater = (c, id, no) => svg(TEAMS[c], no || number(id));
   // An AHL or ECHL goalie wears the team of their latest game there, or the club's affiliate before a first game. No number found: a blank sweater
@@ -80,15 +78,9 @@
     cur = c;
     tiles.forEach((b) => { const on = b.dataset.c === c; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     frames.forEach((f) => f.light(c));
-    if (wire) wire.stop();
     if (work) work.stop();
-    if (c === "MOVES") { wire.open(); below(); return; }
-    if (c === "OUT") { road.open(); below(); return; }
-    if (c === "UFA") { ufaView(); below(); return; }
     clubView(c); if (work) work.start(); defence(c); if (GOALS && hbox) heatMap(c);
   }
-
-  const below = () => { for (const el of [adv, hbox]) if (el) el.hidden = true; };   // the league views have no Team Defense or heat map
 
   function clubView(c) {
     const left = (id, n) => { const m = MV && MV.goalies[id || mvName.get(`${c}|${n}`)]; return !!(m && m.now && m.now !== c); };   // the feed lists the goalie with another club today
@@ -117,15 +109,6 @@
       <div class="tm-tl"><div class="${work ? "wf-b" : ""}">${work ? work.axis() : ""}
         ${LV.slice(0, 3).map(([L, col]) => G[L].length || (L === "ECHL" && aff.ECHL) ? `<h4><i style="--c:${col}"></i>${L}</h4>${G[L].length ? `<ul>${G[L].map(row).join("")}${L === "NHL" ? ebugs : ""}</ul>` : `<p class="tm-none">No goalies there now</p>`}` : "").join("")}</div>
         ${pros.length ? `<div class="tm-pr">${pros.map(([L, col]) => `<section><h4><i style="--c:${col}"></i>${L}</h4><p class="tm-nm">${G[L].map((g) => `<button type="button" data-w="${g.w}">${esc(g.n)}</button>`).join("")}</p></section>`).join("")}</div>` : ""}</div>`;
-  }
-
-  // UFA Watch: affiliate goalies with no NHL contract or prospect rights (Goldy's list); the club tag opens that club
-  function ufaView() {
-    const u = T.ufa || [];
-    stage.style.cssText = "--p:#6b5326;--s:#C9A45C";
-    stage.innerHTML = `<div class="tm-head"><div><small>No NHL contract or prospect rights</small><h3>UFA Watch</h3></div></div>
-      <div class="tm-ufa">${["AHL", "ECHL"].map((L, j) => { const l = u.filter((x) => x.league === L);
-        return l.length ? `<h4><i style="--c:${j ? "var(--t-bio)" : "var(--t-vis)"}"></i>${L}</h4><ul>${l.map((x) => `<li><b>${esc(x.name)}</b><span>${esc(x.team)} · <button type="button" data-c="${esc(x.club)}">${esc(x.club)}</button></span></li>`).join("")}</ul>` : ""; }).join("")}</div>`;
   }
 
   // Goaltending staff (Goldy's sheet), on a slim plate under the club's name
@@ -281,29 +264,43 @@
   adv && adv.addEventListener("click", (e) => { const g = e.target.closest(".o[data-c]"); if (g) select(g.dataset.c); });
   grid.addEventListener("click", (e) => { const b = e.target.closest(".tm-t"); if (b) select(b.dataset.c); });
   stage.addEventListener("click", (e) => {
-    const u = e.target.closest("button[data-c]"); if (u) { select(u.dataset.c); stage.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
     const p = e.target.closest("button[data-w]"); if (p) { const w = people[+p.dataset.w]; openGoalie(w.id, w); }
   });
   frames = [GRP_SKIN(stage.parentElement)];
   for (const el of [adv, hbox]) if (el) frames.push(GRP_SKIN(el.parentElement));
-  // Daily Moves (Goldy, 2026-12-28): every club's call-ups and assignments; goalie-wire.js
-  const views = { teams: TEAMS, body: BODY, art, number, farm: (c, name) => { const t = farm(c, "AHL"); return t ? { ...MINOR[t], n: (MNUM[name] || {})[t] || "" } : null; },
-    open: (id, name, club) => { const r = [...(T.depth[club] || []), ...((T.nhl || {})[club] || [])].find((x) => (id && x.id === id) || x.name === name) || { id, name }, w = person(r, club); openGoalie(w.id, w); } };
-  wire = window.GOALIE_WIRE ? GRP_WIRE(stage, views) : null;
-  road = window.GOALIE_OUT ? GRP_OUT(stage, views) : null;   // Injury Tracker (Goldy, 2026-12-28): who is out and when they are expected back
   work = window.WORKLOAD ? GRP_WORK(stage) : null;   // the workload tracker in the chart (Goldy, 2026-12-29); workload-forensics.js
-  // the daily job's own date, the older of the two feeds behind these charts, so a missed day shows (Goldy, 2026-12-29: show that we update daily)
-  const day = [window.GOALIE_WIRE, window.GOALIE_OUT].filter(Boolean).map((x) => x.asOf).sort()[0], says = document.getElementById("tmDay");
-  if (day && says) { says.innerHTML = `Updated daily &middot; <b>${new Date(day + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })}</b>`; says.hidden = false; }
+
+  // ---------- Goalie Radar ----------
+  const box = $("#dtStage"), tabs = $("#dtTabs"), WIRE = window.GOALIE_WIRE, OUT = window.GOALIE_OUT, UFA = T.ufa || [];
+  const views = { teams: TEAMS, art, number, farm: (c, name) => { const t = farm(c, "AHL"); return t ? { ...MINOR[t], n: (MNUM[name] || {})[t] || "" } : null; },
+    club: (c) => { select(c); scrollTo(0, 0); parent.location.hash = "depth-charts"; },   // zone-tools.js turns to Depth Charts
+    open: (id, name, club) => { const r = [...(T.depth[club] || []), ...((T.nhl || {})[club] || [])].find((x) => (id && x.id === id) || x.name === name) || { id, name }, w = person(r, club); openGoalie(w.id, w); } };
+  const wire = WIRE && GRP_WIRE(box, views), road = OUT && GRP_OUT(box, views);
+  // UFA Watch: affiliate goalies with no NHL contract or prospect rights (Goldy's list); the club tag opens that club
+  const ufa = () => { box.innerHTML = `<div class="tm-ufa">${["AHL", "ECHL"].map((L, j) => { const l = UFA.filter((x) => x.league === L);
+    return l.length ? `<h4><i style="--c:${j ? "var(--t-bio)" : "var(--t-vis)"}"></i>${L}</h4><ul>${l.map((x) => `<li><b>${esc(x.name)}</b><span>${esc(x.team)} · <button type="button" data-c="${esc(x.club)}">${esc(x.club)}</button></span></li>`).join("")}</ul>` : ""; }).join("")}</div>`; };
+  const TABS = [wire && ["Daily Moves", wire.open], road && ["Injury Tracker", road.open], UFA.length && ["UFA Watch", ufa]].filter(Boolean);
+  let tab = 0;
+  const turn = (i) => { tab = i; if (wire) wire.stop(); [...tabs.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i)); TABS[i][1](); };
+  tabs.innerHTML = TABS.map(([n]) => `<button type="button">${n}</button>`).join("");
+  tabs.addEventListener("click", (e) => { const i = [...tabs.children].indexOf(e.target.closest("button")); if (i >= 0) turn(i); });
+  box.addEventListener("click", (e) => { const b = e.target.closest("button[data-c]"); if (b) views.club(b.dataset.c); });
+  if (TABS.length) turn(0);
+  // the daily job's own date, the older of the two feeds, so a missed day shows (Goldy, 2026-12-29: show that we update daily)
+  const day = [WIRE, OUT].filter(Boolean).map((x) => x.asOf).sort()[0];
+  if (day) for (const says of [$("#tmDay"), $("#dtDay")]) { says.innerHTML = `Updated daily &middot; <b>${new Date(day + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })}</b>`; says.hidden = false; }
   // what the open page says, for its Share picture (zone-share.js)
   (window.GZ_SHARE ||= {})["depth-charts"] = () => {
-    const date = day || T.defenceAsOf, out = window.GOALIE_OUT, wired = window.GOALIE_WIRE, short = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
-    if (cur === "MOVES") return { kind: "list", title: "Daily Moves", date: wired.asOf, rows: wired.moves.slice(-60).reverse().map(([d, c, k, n, id, o]) => ({ team: c, no: number(id), name: n, say: wire.say(k, o), end: short(d) })) };
-    if (cur === "OUT") return { kind: "list", title: "Injury Tracker", date: out.asOf, rows: out.goalies.map(([id, n, c, s, , back]) => ({ team: c, no: number(id), name: n, say: s, end: road.back(back) })) };
-    if (cur === "UFA") return { kind: "list", title: "UFA Watch", date, rows: (T.ufa || []).map((u) => ({ team: u.club, no: "", name: u.name, say: u.team, end: u.league })) };
+    const date = day || T.defenceAsOf;
     const aff = affiliates(cur), line = (g) => (work ? work.track(g.who.id, g.n) : null);
     const low = (L) => sheetOf[L].map((g) => { const at = work && work.team(g.n), t = at && at.startsWith(L + ":") && MINOR[at] ? at : farm(cur, L), k = MINOR[t]; return { name: g.n, no: (MNUM[g.n] || {})[t] || "", kit: k || TEAMS[cur], league: L, say: (k && k.name) || aff[L] || "", line: line(g) }; });
     return { kind: "depth", team: cur, title: (TEAMS[cur] || {}).name || cur, note: `${divOf[cur].name} Division`, date, months: work ? work.months() : [], rows: [...sheetOf.NHL.map((g) => ({ name: g.n, id: g.who.id, no: number(g.who.id), team: cur, league: "NHL", line: line(g) })), ...low("AHL"), ...low("ECHL")], pros: [...sheetOf.Europe, ...sheetOf["College / Juniors"]].map((g) => g.n) };
+  };
+  GZ_SHARE["goalie-radar"] = () => {
+    const title = (TABS[tab] || [])[0], short = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    if (title === "Daily Moves") return { kind: "list", title, date: WIRE.asOf, rows: WIRE.moves.slice(-60).reverse().map(([d, c, k, n, id, o]) => ({ team: c, no: number(id), name: n, say: wire.say(k, o), end: short(d) })) };
+    if (title === "Injury Tracker") return { kind: "list", title, date: OUT.asOf, rows: OUT.goalies.map(([id, n, c, s, , back]) => ({ team: c, no: number(id), name: n, say: s, end: road.back(back) })) };
+    return { kind: "list", title, date: day || T.defenceAsOf, rows: UFA.map((u) => ({ team: u.club, no: "", name: u.name, say: u.team, end: u.league })) };
   };
   // always opens on Anaheim (Goldy, 2026-12-29); inside GoalieZone it opens on the visitor's favorite team, if they picked one (zone-tools.js)
   const fan = new URLSearchParams(location.search).get("club"); select(TEAMS[fan] ? fan : "ANA"); window.GRP_CLUB = (c) => { if (TEAMS[c]) select(c); };

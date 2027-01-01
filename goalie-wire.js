@@ -1,10 +1,10 @@
-/* Daily Moves on NHL Depth Charts (Goldy, 2026-12-28: "1 on top and 2 underneath"). On top, Elevator Shafts: a shaft per club, the NHL
+/* Daily Moves in Goalie Radar (Goldy, 2026-12-28: "1 on top and 2 underneath"). On top, Elevator Shafts: a shaft per club, the NHL
    at the top and the AHL at the bottom, and each goalie's sweater riding between them on the chosen day. Underneath, the Broadcast Board:
    the latest moves up to that day on steel flaps. One date control runs both. Data: goalie-wire-data.js (build_goalie_wire.py, daily job).
    Only goalies who have moved since the season began are here. The wire says who moved, not where everyone started, so a goalie's
    first floor is read back from the first move: a recall means the goalie began in the AHL.
-   GRP_WIRE(stage, opts) returns { open, stop }; nhl-teams-panel.js opens it from the Daily Moves tile. */
-window.GRP_WIRE = (stage, { teams, body, art, number, farm, open: profile }) => {
+   GRP_WIRE(stage, opts) returns { open, stop }; nhl-teams-panel.js opens it in #dtStage. */
+window.GRP_WIRE = (stage, { teams, art, number, farm, club: goClub, open: profile }) => {
   const W = window.GOALIE_WIRE, METAL = GRP_SKIN.metal, DAY = 864e5, ms = (d) => Date.parse(d + "T00:00:00Z"), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const S0 = ms((window.GOAL_MAP && GOAL_MAP.from) || "2026-09-28"), END = Math.round((ms(W.asOf) - S0) / DAY), at = (d) => Math.round((ms(d) - S0) / DAY);
@@ -82,16 +82,15 @@ window.GRP_WIRE = (stage, { teams, body, art, number, farm, open: profile }) => 
     $("#gwWho").innerHTML = `<b>${h(g.name)}</b> ${[e && `${e.game ? (e.kind === "up" ? "back in the NHL" : "back in the AHL") : DID[e.kind]} ${label(e.d)}`, rec && `${rec} in the AHL`, sv && `${sv} Save %`].filter(Boolean).join(", ")}`; }
 
   function open() {
-    per = 0; flaps = ""; stage.style.cssText = "--p:#6b5326;--s:#C9A45C";
-    stage.innerHTML = `<div class="tm-head"><div><small>NHL and AHL</small><h3>Daily Moves</h3></div></div>
-      <div class="gw"><div class="gw-ctl"><button type="button" id="gwPlay">Play</button><input type="range" id="gwDay" min="0" max="${END}" step="1" aria-label="Date"><b id="gwDate"></b></div>
+    per = 0; flaps = ""; 
+    stage.innerHTML = `<div class="gw"><div class="gw-ctl"><button type="button" id="gwPlay">Play</button><input type="range" id="gwDay" min="0" max="${END}" step="1" aria-label="Date"><b id="gwDate"></b></div>
       <div id="gwLift"></div><p id="gwWho" aria-live="polite">${REST}</p></div><div class="gw-b" id="gwBoard"></div>`;
     set(END); shafts();
   }
   const mine = () => !!$("#gwLift");
   stage.addEventListener("click", (e) => { if (!mine()) return;
     if (e.target.closest("#gwPlay")) { raf ? stop() : play(); return; }
-    const c = e.target.closest("[data-club]"); if (c) { document.querySelector(`#tmGrid [data-c="${c.dataset.club}"]`).click(); return; }
+    const c = e.target.closest("[data-club]"); if (c) { stop(); goClub(c.dataset.club); return; }
     const j = e.target.closest(".gw-j"); if (j) { const g = G[+j.dataset.g]; stop(); profile(g.id, g.name, j.dataset.c); return; }
     const n = e.target.closest("[data-n]"); if (n) { const m = W.moves[+n.dataset.n]; stop(); profile(m[4], m[3], m[1]); } });
   stage.addEventListener("keydown", (e) => { const t = mine() && (e.key === "Enter" || e.key === " ") && e.target.closest(".gw-j,[data-club]"); if (t) { e.preventDefault(); t.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });

@@ -1,6 +1,6 @@
 /* Injury Tracker (Goldy, 2026-12-28; the look was called "Road Back"): every NHL goalie who is out, a steel bar for the time missed and a lit road from today to the expected return.
    Data: goalie-out-data.js (build_goalie_out.py). GRP_OUT(stage, opts) draws it, with the same opts as GRP_WIRE (goalie-wire.js);
-   open(id, name, club) shows a goalie's profile. nhl-teams-panel.js opens it from the Injury Tracker tile. */
+   open(id, name, club) shows a goalie's profile. nhl-teams-panel.js opens it in Goalie Radar. */
 window.GRP_OUT = (stage, { teams, art, number, open }) => {
   const D = window.GOALIE_OUT, METAL = GRP_SKIN.metal, ms = (d) => Date.parse(d + "T00:00:00Z"), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   const day = (d) => new Date(ms(d)).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -24,8 +24,7 @@ window.GRP_OUT = (stage, { teams, art, number, open }) => {
       <span class="tk"><i class="gone${early ? " f" : ""}" style="left:${a}%;width:${TODAY - a}%" title="Out since ${early ? "before " : ""}${day(since)}"></i><i class="now"></i>${none ? "" : `<i class="road" style="width:${e - TODAY}%;animation-delay:${i * 60}ms"></i>`}${none || far ? "" : `<i class="end" style="left:${e}%"></i>`}<em${e > 78 ? ` class="far"` : ""} style="left:${e}%">${when}</em></span></${tag}></li>`;
   };
   const show = () => {
-    stage.style.cssText = "--p:#6b5326;--s:#C9A45C";
-    stage.innerHTML = `<div class="tm-head"><div><small>NHL</small><h3>Injury Tracker</h3></div></div>` + (D.goalies.length ? `<div class="rb"><div class="rb-r rb-ax" aria-hidden="true"><span></span><span></span><span class="tk">${ticks}<span class="n" style="left:${TODAY}%">Today</span></span></div><ul>${D.goalies.map(row).join("")}</ul></div>` : `<p class="rb-none">No goalies are out today.</p>`);
+    stage.innerHTML = (D.goalies.length ? `<div class="rb"><div class="rb-r rb-ax" aria-hidden="true"><span></span><span></span><span class="tk">${ticks}<span class="n" style="left:${TODAY}%">Today</span></span></div><ul>${D.goalies.map(row).join("")}</ul></div>` : `<p class="rb-none">No goalies are out today.</p>`);
   };
   stage.addEventListener("click", (e) => { const b = e.target.closest(".rb-r[data-i]"); if (b && open) { const g = D.goalies[+b.dataset.i]; open(g[0], g[1], g[2]); } });
   return { open: show, back: due };

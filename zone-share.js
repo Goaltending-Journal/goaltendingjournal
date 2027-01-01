@@ -1,7 +1,7 @@
 /* Share (Goldy, 2026-12-31: "on ALL of the rink views and overlays ... especially showing their frames is important here so the customization is apparent").
    Every Share button draws what is on screen as one finished picture inside the visitor's own frame: a game from either camera, a picked shot, a goalie's night with the jersey,
    a starting matchup, a big moment or the whole night. It is drawn in the browser, so nothing is uploaded. zone.js says what is on screen (ZONE_NOW) and how it is worded (ZONE_WORDS),
-   zone-rink.js draws the ice and the frame. Depth Charts, Scoring Maps and the Season Oracle say what they show through GZ_SHARE in their own page (zone-tools.js). Sizes: Post 4:5, Story 9:16 (the frame stays clear of the app's own buttons), Wide 16:9. */
+   zone-rink.js draws the ice and the frame. Depth Charts, Goalie Radar, Scoring Maps and the Season Oracle say what they show through GZ_SHARE in their own page (zone-tools.js). Sizes: Post 4:5, Story 9:16 (the frame stays clear of the app's own buttons), Wide 16:9. */
 (() => { const begin = () => {
   const root = document.getElementById("zone"), box = document.getElementById("znShare"), send = document.getElementById("znSend"), A = ZONE_ARENA, W = ZONE_WORDS, SV = "#5ff0c8", GA = "#ff3b34", BAD = "#ff7168", FOG = "#a3b4ba", BIG = 'Zone, "Arial Narrow", sans-serif', HUD = "Rajdhani, system-ui, sans-serif";
   // [width, height, the page inside the frame: x, y, width, height, and the frame's size]
@@ -139,7 +139,7 @@
       }
       if (d.pros.length) { const a = label("Prospects", I.x + 4, I.b - 8, 28, { k: "#fff" }); label(d.pros.map((p) => p.split(" ").slice(1).join(" ")).join(", "), I.x + a + 18, I.b - 8, 28, { max: I.w - a - 24 }); }
     },
-    async list(d, I) {   // Daily Moves, the Injury Tracker and UFA Watch: as many lines as fit
+    async list(d, I) {   // Goalie Radar's lists: as many lines as fit
       const s = I.wide ? 74 : 92; say(up(d.title), I.x + 4, I.y + s * .8, s, { max: I.w }); const top = I.y + s * 1.15, cols = I.wide ? 2 : 1, rh = I.wide ? 84 : 92, per = Math.floor((I.b - top) / rh), L = d.rows.slice(0, per * cols), w = (I.w - 50 * (cols - 1)) / cols, h = Math.min(rh * 1.15, (I.b - top) / Math.min(per, Math.ceil(L.length / cols) || 1));
       for (const [i, r] of L.entries()) { const x = I.x + Math.floor(i / per) * (w + 50), y = top + (i % per) * h; bar(x, y + h - 2, w, "#ffffff1c", 1); await jersey({ ...r, name: " " }, x, y + (h - 68) / 2 - 1, 92); say(last(r.name), x + 108, y + h / 2 + 2, 36, { max: w - 290 }); label(r.say, x + 108, y + h / 2 + 32, 27, { max: w - 290 }); label(r.end, x + w, y + h / 2 + 10, 30, { a: "right", k: "#dfe8ea" }); }
     },

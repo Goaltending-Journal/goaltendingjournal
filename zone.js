@@ -178,7 +178,7 @@
     root.dataset.view = on ? "game" : "wall"; root.dataset.cam = over && show === "duel" ? "over" : "feed"; const f = document.activeElement, keep = f && f.closest("#znGames,#znRank,#znSaves,#znHeat,#znWall,#znDuel") && ["g", "s", "p"].map((k) => f.dataset[k] && [f.parentElement.closest("[id]").id, k, f.dataset[k]]).find(Boolean);
     root.dataset.wall = clean ? "clean" : over ? "over" : "feed"; days(); root.querySelectorAll("#znViews [data-cam]").forEach((b) => { const c = b.dataset.cam; b.hidden = show !== "duel"; b.setAttribute("aria-pressed", c === (!n && clean ? "clean" : over ? "over" : "feed")); }); q("#znAll").setAttribute("aria-pressed", !on);
 
-    root.classList.toggle("many", N.length > 12); set(q("#znGames"), N.map(gm).join(""));
+    root.classList.toggle("many", N.length > 11); set(q("#znGames"), N.map(gm).join(""));
     if (n) {
       v.style.setProperty("--a", col(n.away)); v.style.setProperty("--b", col(n.home)); v.dataset.show = show;
       if (show !== "duel" || !over) A.dress(q("#znFeed .bg"), "feed", { a: ICE, b: ICE, home: paint(n.home) });
