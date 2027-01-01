@@ -249,3 +249,8 @@ h1,h2,p,dl,dd{margin:0}i{font-style:normal}abbr{text-decoration:none}b,strong{fo
 [data-faces][data-wall=clean] .zn-t .h .m small{white-space:nowrap}
 /* the NHL's pictures leave a quarter of the height empty over the hair */
 #zone[data-faces] .fc img{transform:scale(1.24);transform-origin:50% 100%}[data-faces][data-wall=clean] .zn-t.tks .h .m{translate:0 calc(-3.2*var(--u))}
+/* the headshots in the game views, a goalie's night, the matchups and the big moments: cut soft at the shoulders, and the empty quarter over the hair given back */
+.hs{display:block;width:100%;aspect-ratio:1;object-fit:contain;object-position:50% 100%;margin-top:-20%;-webkit-mask:linear-gradient(#000 72%,#0000 99%);mask:linear-gradient(#000 72%,#0000 99%);filter:drop-shadow(0 0 18px #0009)}
+.zn-w .j:has(.hs){width:158px;margin-right:-14px}.zn-w.b .j:has(.hs){margin:0 0 0 -14px}.zn-w .me:has(.hs){grid-template-columns:144px auto}.zn-w.b .me:has(.hs){grid-template-columns:auto 144px}
+#znMoment .hs{width:330px;margin:-70px 0 -22px}.ph #znMoment .hs{width:230px;margin:-46px 0 -14px}#znOne .hd .j:has(.hs){width:184px}.ph #znOne .hd .j:has(.hs){width:124px}.ph[data-cam=feed] .zn-w .j:has(.hs),.ph[data-cam=feed] .zn-w.b .j:has(.hs){width:96px;margin:0}.ph[data-cam=feed] .zn-w .me:has(.hs),.ph[data-cam=feed] .zn-w.b .me:has(.hs){grid-template-columns:1fr auto}
+#zone:not([data-wall=clean]) .zn-t .up:has(.hs){align-items:stretch;padding:0;overflow:hidden}#zone:not([data-wall=clean]) .zn-t .up>:has(.hs){position:relative}#zone:not([data-wall=clean]) .zn-t .up .hs{position:absolute;inset:0;height:100%;margin:0;aspect-ratio:auto;transform:scale(1.2);transform-origin:50% 100%}

@@ -19,7 +19,7 @@ const goalie = () => GM.goalies.findIndex((g) => String(g[0]) === at.id);
 const faced = new Set(GM.shots.map((s) => s[0])), list = GM.goalies.map((g, i) => [i, g]).filter(([i]) => faced.has(i)).sort((a, b) => lastName(a[1][1]).localeCompare(lastName(b[1][1])));
 if (!list.some(([, g]) => String(g[0]) === at.id)) at.id = "";
 sec.innerHTML = `<h2>Scoring Maps</h2><canvas id="smIce" role="img"></canvas><i class="sm-v"></i>
-  <div id="smWho"><label><b></b><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2l8 8 8-8"/></svg><select id="gmGoalie" aria-label="Goalie"><option value="">All Goalies</option>${list.map(([, g]) => `<option value="${g[0]}">${esc(who(g))} · ${esc(g[2])}</option>`).join("")}</select></label><button type="button" id="smPro" hidden>Profile</button></div>
+  <div id="smWho"><img alt="" referrerpolicy="no-referrer" hidden><label><b></b><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2l8 8 8-8"/></svg><select id="gmGoalie" aria-label="Goalie"><option value="">All Goalies</option>${list.map(([, g]) => `<option value="${g[0]}">${esc(who(g))} · ${esc(g[2])}</option>`).join("")}</select></label><button type="button" id="smPro" hidden>Profile</button></div>
   <div id="smSet"><div role="group" aria-label="Camera" data-k="cam">${CAMS.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join("")}</div><div role="group" aria-label="Situation" data-k="str">${STR.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join("")}</div></div>
   <div id="smTypes" role="group" aria-label="Show one shot type"></div><dl id="smNums"></dl><div id="smPop" role="status" hidden></div>`;
 const cv = $("#smIce"), pop = $("#smPop");
@@ -100,6 +100,7 @@ function show(grow = true) {
   const gi = goalie(), g = GM.goalies[gi], base = GM.shots.filter((s) => (gi < 0 || s[0] === gi) && (at.str === "all" || s[4] === +at.str)), all = base.filter((s) => s[3]), count = {}; all.forEach((s) => { const k = typeOf(s); count[k] = (count[k] || 0) + 1; });
   if (at.type && !count[at.type]) at.type = ""; const shots = at.type ? base.filter((s) => typeOf(s) === at.type) : base; goals = at.type ? all.filter((s) => typeOf(s) === at.type) : all;
   const n = shots.length, m = goals.length, far = goals.map(feet), top = Math.max(1, ...Object.values(count));
+  const pic = $("#smWho img"), src = g ? GRP_JERSEY.mug(GM.season.replace(/^(..)(..)-/, "$1$2$1"), g[2].split(",").pop().trim(), g[0]) : ""; if (pic.getAttribute("src") !== src) { pic.hidden = true; if (src) pic.src = src; else pic.removeAttribute("src"); }
   $("#smWho b").textContent = g ? who(g) : "All Goalies"; $("#gmGoalie").value = at.id; $("#smPro").hidden = !(g && byId.has(g[0]));
   sec.querySelectorAll("#smSet button").forEach((b) => b.setAttribute("aria-pressed", at[b.parentElement.dataset.k] === b.dataset.v));
   const was = document.activeElement?.dataset.ty; $("#smTypes").innerHTML = TYPES.filter(([k]) => count[k]).sort((a, b) => (b[0] !== "--gs-other") - (a[0] !== "--gs-other") || count[b[0]] - count[a[0]]).map(([k, t]) => `<button type="button" data-ty="${k}" aria-pressed="${at.type === k}" style="--c:var(${k});--w:${(100 * count[k] / top).toFixed(1)}%"><span>${t}</span><em>${count[k].toLocaleString()}</em><u></u></button>`).join(""); $("#smTypes").classList.toggle("one", !!at.type); if (was) sec.querySelector(`[data-ty="${was}"]`)?.focus();
@@ -132,6 +133,7 @@ cv.addEventListener("wheel", (e) => { e.preventDefault(); zoom = Math.max(.45, M
 sec.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; pick = null; const k = b.parentElement.dataset.k;
   if (b.id === "smPro") openGoalie(+at.id); else if (b.dataset.ty) { at.type = at.type === b.dataset.ty ? "" : b.dataset.ty; show(); }
   else if (k) { at[k] = b.dataset.v; store.set("gm:" + k, at[k]); if (k === "cam") go(at.cam); show(k !== "cam"); } });
+$("#smWho img").onload = (e) => { e.target.hidden = false; };
 $("#gmGoalie").addEventListener("change", (e) => { at.id = e.target.value; store.set("gm:goalie", at.id); at.type = ""; pick = null; show(); });
 
 /* ---- running: nothing is drawn while another view is open ---- */

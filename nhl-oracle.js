@@ -180,7 +180,7 @@
       else {
         const g = G[i], f = Q.setFromUnitVectors(seats[i].clone().normalize(), V(0, 0, 1)).clone(), up = V(0, 1, 0).applyQuaternion(f); goal = new T.Quaternion().setFromAxisAngle(V(0, 0, 1), Math.atan2(up.x, up.y)).multiply(f);
         face.style.setProperty("--c", tone(i, "gsaa"));
-        face.innerHTML = `<b>${esc(g.n.split(" ").map((w) => w[0]).join("").slice(0, 2))}</b>` + (g.id ? `<img src="https://assets.nhle.com/mugs/nhl/${esc(D.season)}/${esc(g.t)}/${g.id}.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : "");
+        face.innerHTML = `<b>${esc(g.n.split(" ").map((w) => w[0]).join("").slice(0, 2))}</b>` + (GRP_JERSEY.mug(D.season, g.t, g.id) ? `<img src="${GRP_JERSEY.mug(D.season, g.t, g.id)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : "");
         dash.innerHTML = `<button type="button" class="go-x" aria-label="Back to the whole league">×</button><h3>${esc(g.who)}</h3><p class="go-who">${esc(g.t)} · ${g.gp} GP${g.rec ? " · " + g.rec : ""}${g.c ? " · catches " + esc(g.c) : ""}</p>
           <div class="go-big" style="--c:${tone(i, "gsaa")}"><b>${sg(g.gsaa)}</b><span>Goals Saved Above Average<em>${g.rk ? ord(rank.gsaa[i]) + " of " + KN : `Not ranked yet: ${g.sa} shot${g.sa === 1 ? "" : "s"}`}</em></span></div>
           <div class="go-two"><div><b>${sg(g.gsax)}</b><span>Above Expected${g.rk ? " · " + ord(rank.gsax[i]) : ""}</span></div><div><b>${sg(g.gsar)}</b><span>Above Replacement${g.rk ? " · " + ord(rank.gsar[i]) : ""}</span></div><div><b>${sg(g.war)}</b><span>WAR${g.rk ? " · " + ord(rank.war[i]) : ""}</span></div></div>
