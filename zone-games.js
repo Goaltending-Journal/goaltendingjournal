@@ -1,4 +1,4 @@
-/* My Vault (Goldy, 2026-12-31: "where we'll host each user's Frames, Achievements, and collectibles"), opened at the bottom left of the NHL GoalieZone. No accounts yet, so everything stays on this device.
+/* My Vault (Goldy, 2026-12-31: "where we'll host each user's Frames, Achievements, and collectibles"), opened at the top right of the NHL GoalieZone. No accounts yet, so everything stays on this device.
    Three rooms: Frames (Base is yours; Signal and Scope are coming soon), Jerseys (your favorite team's is the first), and Games ("INSIDE the Vault"). Badges is greyed out until Goldy shares the idea.
    Concentration Grid (Goldy, 2026-12-30: something for goalies to do before the puck drops): 00 to 99 in a shuffled square, as many as you can tap in order in 60 seconds. The best score stays on this device. */
 (() => {

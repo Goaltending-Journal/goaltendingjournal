@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NHL Goalie Zone · The Goaltending Research Project</title>
-<meta name="description" content="Every NHL goaltender's statistics: a 3D map of where goals go in, a leaderboard, charts and a sortable table across three seasons.">
+<meta name="description" content="NHL goaltending analytics: GoalieZone, a guide to everything on it, Advanced Stats 101, the 2027 Big Data Cup and how to submit a toolkit.">
 <meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -18,7 +18,9 @@
 <link rel="stylesheet" href="site-nav.css">
 <link rel="stylesheet" href="dossier-frame.css">
 <link rel="stylesheet" href="nhl-oracle.css">
-<script>if(location.hash==="#lvSec")location.replace("nhl/")</script><!-- the Goalie Zone has its own page (Goldy, 2026-12-30) -->
+<script>/* Depth Charts, the Season Oracle, the Super Grid and the heat map live on GoalieZone (Goldy, 2026-12-31), so old links to them go there. They stay in this file because GoalieZone shows them from it */
+window.GZ_MOVED=new URLSearchParams(location.search).has("zone")?{}:{lvSec:"",tmSec:"#depth-charts",orSec:"#season-oracle",sgSec:"#super-grid",gmSec:"#heat-map",dzSec:"#heat-map"};
+if(location.hash.slice(1) in GZ_MOVED)location.replace("https://goaliezone.tv/"+GZ_MOVED[location.hash.slice(1)])</script>
 <script>/* goalies.html?zone is the same page shown inside GoalieZone (zone-tools.js): only the open toolkit, no menu, header or footer (zone-tools.css) */
 if(new URLSearchParams(location.search).has("zone")){const d=document.documentElement;d.classList.add("inzone");d.dataset.always="dark";
   // GoalieZone scales its whole stage to the screen; the globe draws at that size too, so it stays sharp
@@ -140,7 +142,7 @@ button,input,select{font:inherit;color:inherit}
 .gz-hero{display:block;color:var(--chalk);text-decoration:none!important;border-bottom:1px solid color-mix(in srgb,var(--fog) 35%,transparent)}
 .gz-hero .pic{display:block;position:relative;overflow:hidden;background:#03070a}.gz-hero img{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .gz-hero .pic::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 34% 40% at 50% 21%,#03070acc,#03070a00)}
-.tkx .gz-hero .pic svg{position:absolute;z-index:1;left:50%;top:22%;width:27%;height:auto;transform:translate(-50%,-50%);fill:#fff;stroke:none;overflow:visible}.tkx .gz-hero .pic svg .s{fill:none;stroke:#5ff0c8;stroke-linecap:butt;stroke-linejoin:miter}.tkx .gz-hero .pic svg .g{fill:#5ff0c8}
+.tkx .gz-hero .pic svg{position:absolute;z-index:1;left:50%;top:22%;width:27%;height:auto;transform:translate(-50%,-50%);fill:#fff;stroke:none;overflow:visible}.tkx .gz-hero .pic svg .s{fill:none;stroke:#fff;stroke-linecap:butt;stroke-linejoin:miter}.tkx .gz-hero .pic svg .g{fill:#5ff0c8}
 .gz-hero:is(:hover,:focus-visible) img{transform:scale(1.025)}
 .gz-hero .cap{display:grid;grid-template-columns:76px 30px minmax(0,1fr) 20px;gap:16px;align-items:center;padding:20px 10px 20px 140px}
 .tkx .gz-hero .cap svg{width:32px;height:32px;stroke:var(--crease)}.gz-hero .cap .dot{fill:var(--crease)}
@@ -153,6 +155,10 @@ button,input,select{font:inherit;color:inherit}
 .tkx[data-s="toc"] .tkg-out{--g:#C9A45C}
 :root[data-theme="light"] .tkx[data-s="toc"] .tkg-out{--g:#8a6f37}
 .st-more a{color:var(--crease);font-weight:600}
+.gzi{display:grid;grid-template-columns:110px minmax(0,1fr);column-gap:20px;padding:30px 0 34px}.gzi+.gzi{border-top:1px solid color-mix(in srgb,var(--fog) 35%,transparent)}.gzi h3{margin:0;padding-top:7px;font:600 12px/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--crease)}
+.gzi ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px}.gzi a{display:grid;grid-template-columns:26px minmax(0,1fr);gap:5px 16px;color:var(--chalk);text-decoration:none!important}.gzi svg{width:26px;height:26px;fill:none;stroke:var(--crease);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.gzi b{font:600 21px/26px var(--display);letter-spacing:-.01em;transition:color .25s}.gzi a:is(:hover,:focus-visible) b{color:var(--crease)}.gzi span{grid-column:2;font:15px/1.55 var(--f-body);color:var(--fog);text-wrap:pretty}
+@media (max-width:720px){.gzi{grid-template-columns:minmax(0,1fr);row-gap:20px;padding:24px 0 28px}.gzi ul{grid-template-columns:minmax(0,1fr);gap:22px}}
 .dv-h{margin:0;padding-bottom:14px;border-bottom:2px solid var(--chalk);font:600 34px/1.1 var(--display);letter-spacing:-.02em;color:var(--chalk)}.st-more{padding-top:26px}
 .st-more .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}
 .st-more h4{margin:0 0 6px;font:600 16px/1.3 var(--display);color:var(--chalk)}
@@ -730,14 +736,11 @@ tbody tr:last-child td{border-bottom:0}
   <aside class="grail rail-open" aria-label="Toolkits">
     <div id="seasonSeg" hidden></div><!-- Season switch removed (Goldy, 2026-11-24): the page shows 2026-27 only -->
     <!-- "Toolkits", their names and their order: Goldy, 2026-12-22. Gold dots are outside submissions -->
-    <a class="gz-btn" href="nhl/"><svg class="tube" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.500l4 4 4-4"/><path d="M4.500 6.500h15a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18V8a1.500 1.500 0 0 1 1.500-1.500zM7 19.500V21.500M17 19.500V21.500"/><path d="M6 9.500q4.500-.8 9 0 .6 3.500 0 7-4.500.8-9 0-.6-3.500 0-7z"/><path d="M18 10.500v.01M18 13.500v.01"/><circle class="dot" cx="10.500" cy="13" r="1.200"/></svg><span>GoalieZone.tv</span></a><!-- the featured button (Goldy, 2026-12-31) -->
+    <a class="gz-btn" href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg class="tube" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.500l4 4 4-4"/><path d="M4.500 6.500h15a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18V8a1.500 1.500 0 0 1 1.500-1.500zM7 19.500V21.500M17 19.500V21.500"/><path d="M6 9.500q4.500-.8 9 0 .6 3.500 0 7-4.500.8-9 0-.6-3.500 0-7z"/><path d="M18 10.500v.01M18 13.500v.01"/><circle class="dot" cx="10.500" cy="13" r="1.200"/></svg><span>GoalieZone.tv</span></a><!-- the featured button (Goldy, 2026-12-31) -->
     <nav aria-label="Toolkits"><h5>Toolkits</h5><ul class="views" id="views">
       <li><button type="button" data-v="stSec" style="--c:var(--jade-a)"><i></i>Start Here</button></li>
-      <li><button type="button" data-v="tmSec" style="--c:var(--jade-a)"><i></i>Depth Charts</button></li>
-      <li><button type="button" data-v="orSec" style="--c:var(--jade-a)"><i></i>Season Oracle</button></li>
-      <li><button type="button" data-v="sgSec" style="--c:var(--jade-a)"><i></i>Stats Super Grid</button></li>
+      <li><button type="button" data-v="gzSec" style="--c:var(--jade-a)"><i></i>Inside GoalieZone</button></li>
       <li><button type="button" data-v="nstSec" style="--c:var(--jade-a)"><i></i>Advanced Stats 101</button></li>
-      <li><button type="button" data-v="gmSec" style="--c:var(--jade-a)"><i></i>Scoring Heat Map</button></li>
       <li><button type="button" data-v="bdcSec" style="--c:var(--outside)"><i></i>2027 Big Data Cup</button></li>
       <li><button type="button" data-v="subSec" style="--c:var(--outside)"><i></i>Submit A Toolkit</button></li>
       <li class="q"><button type="button" data-v="dvSec">What is NHL DataViz?</button></li>
@@ -750,22 +753,41 @@ tbody tr:last-child td{border-bottom:0}
     <div class="tkx" data-s="toc">
         <h2 class="tk-sh" id="h-st">Start Here</h2>
     <!-- GoalieZone leads (Goldy, 2026-12-31). The picture is the Scout rink from nhl/img, painted in GRP jade and gold by zone-rink.js -->
-    <a class="gz-hero" href="nhl/">
-      <span class="pic"><img src="photos/dataviz/goaliezone.webp" srcset="photos/dataviz/goaliezone-s.webp 1000w, photos/dataviz/goaliezone.webp 2000w" sizes="(max-width:880px) 100vw, 1080px" width="2000" height="889" alt="A full arena seen from the broadcast seats, with the rink lit in jade and gold"><svg viewBox="0 0 5797 2614" aria-hidden="true"><path d="M200 1000Q144 1000 99 973Q54 946 27 901Q0 856 0 800V200Q0 144 27 99Q54 54 99 27Q144 0 200 0H799Q854 0 899 27Q944 54 972 99Q1000 144 1000 200V286H797V210Q797 206 795 203Q793 201 789 201H208Q204 201 202 203Q200 206 200 210V790Q200 794 202 797Q204 799 208 799H789Q793 799 795 797Q797 794 797 790V626H576V425H1000V800Q1000 856 972 901Q944 946 899 973Q854 1000 799 1000ZM1335 1000Q1280 1000 1235 973Q1189 946 1162 901Q1135 856 1135 800V200Q1135 144 1162 99Q1189 54 1235 27Q1280 0 1335 0H1935Q1989 0 2035 27Q2080 54 2107 99Q2135 144 2135 200V800Q2135 856 2107 901Q2080 946 2035 973Q1989 1000 1935 1000ZM1344 799H1924Q1928 799 1930 797Q1932 794 1932 790V210Q1932 206 1930 203Q1928 201 1924 201H1344Q1339 201 1337 203Q1335 206 1335 210V790Q1335 794 1337 797Q1339 799 1344 799ZM2271 1000V200Q2271 144 2298 99Q2325 54 2370 27Q2415 0 2471 0H3069Q3125 0 3170 27Q3215 54 3243 99Q3271 144 3271 200V1000H3068V671H2471V1000H2271ZM2471 471H3068V210Q3068 206 3066 203Q3064 201 3059 201H2479Q2475 201 2473 203Q2471 206 2471 210V471ZM3406 1000V-1H3606V799H4406V1000ZM4541 1000V0H4740V1000ZM4875 1000V0H5797V201H5078V399H5657V601H5078V799H5797V1000Z"/><g transform="translate(0 -437.4) scale(1.3444)"><path d="M0 2270V2059L700 1471H0V1270H1000V1481L300 2069H1000V2270ZM2260 2270V1270H2472L3057 1967V1270H3260V2270H3048L2460 1570V2270ZM3390 2270V1270H4312V1471H3593V1669H4172V1871H3593V2069H4312V2270Z"/><path class="s" style="stroke-width:163" d="M1212 1580V1352H1440M1820 1352H2048V1580M2048 1960V2188H1820M1440 2188H1212V1960"/><circle class="g" cx="1630" cy="1770" r="185"/></g></svg></span>
+    <a class="gz-hero" href="https://goaliezone.tv/" target="_blank" rel="noopener">
+      <span class="pic"><img src="photos/dataviz/goaliezone.webp" srcset="photos/dataviz/goaliezone-s.webp 1000w, photos/dataviz/goaliezone.webp 2000w" sizes="(max-width:880px) 100vw, 1080px" width="2000" height="889" alt="A full arena seen from the broadcast seats, with the rink lit in jade and gold"><svg aria-hidden="true" viewBox="0 0 5633 2633"><g transform="matrix(1 0 -0.17 1 448 0)"><path d="M885.7 978.6Q551.4 1014.3 271.4 1014.3Q131.4 1014.3 65.7 948.6Q0 882.9 0 742.9V285.7Q0 135.7 67.9 67.9Q135.7 0 285.7 0H800V200H342.9Q257.1 200 257.1 285.7V742.9Q257.1 775.7 276.4 795Q295.7 814.3 328.6 814.3Q492.9 814.3 628.6 807.1V600H442.9V428.6H885.7ZM1671.4 271.4Q1671.4 185.7 1585.7 185.7H1342.9Q1257.1 185.7 1257.1 271.4V728.6Q1257.1 814.3 1342.9 814.3H1585.7Q1671.4 814.3 1671.4 728.6ZM1928.6 728.6Q1928.6 878.6 1860.7 946.4Q1792.9 1014.3 1642.9 1014.3H1285.7Q1135.7 1014.3 1067.9 946.4Q1000 878.6 1000 728.6V271.4Q1000 121.4 1067.9 53.6Q1135.7 -14.3 1285.7 -14.3H1642.9Q1792.9 -14.3 1860.7 53.6Q1928.6 121.4 1928.6 271.4ZM2250 1000H1971.4L2350 0H2635.7L3014.3 1000H2735.7L2671.4 821.4H2314.3ZM2378.6 635.7H2607.1L2492.9 300ZM3342.9 800H3864.3V1000H3085.7V0H3342.9ZM3964.3 0h257.1V1000h-257.1ZM5185.7 1000H4392.9V0H5185.7V200H4650V392.9H5071.4V592.9H4650V800H5185.7Z"/><path transform="translate(0 1296) scale(1.3370)" d="M814.3 200 314.3 800H814.3V1000H0V800L500 200H0V0H814.3ZM2914.3 1000H2642.9L2300 400V1000H2042.9V0H2314.3L2657.1 600V0H2914.3ZM3878.6 1000H3085.7V0H3878.6V200H3342.9V392.9H3764.3V592.9H3342.9V800H3878.6Z"/></g><circle class="s" cx="1985" cy="1964" r="527" stroke-width="283"/><circle class="g" cx="1985" cy="1964" r="193"/></svg></span>
       <span class="cap"><span class="n">01</span><svg class="tube" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.500l4 4 4-4"/><path d="M4.500 6.500h15a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18V8a1.500 1.500 0 0 1 1.500-1.500zM7 19.500V21.500M17 19.500V21.500"/><path d="M6 9.500q4.500-.8 9 0 .6 3.500 0 7-4.500.8-9 0-.6-3.500 0-7z"/><path d="M18 10.500v.01M18 13.500v.01"/><circle class="dot" cx="10.500" cy="13" r="1.200"/></svg><span class="tx"><b>GoalieZone.tv</b><span>“It’s like NFL RedZone for NHL Goalies”</span></span><i class="ar" aria-hidden="true">→</i></span>
     </a>
         <section class="tkg" aria-label="Explore"><h3>Explore</h3><ol>
-          <li><a href="#tmSec"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9 11.5h6M9 14.5h6"/></svg><span class="tx"><b>Depth Charts</b><span>Every club's goalies, contracts and goaltending staff, plus how its team defense holds up.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#orSec"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg><span class="tx"><b>Season Oracle</b><span>Every goalie on one globe. Pick a name to see their season at a glance.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#sgSec"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.500h17v15h-17zM3.500 9.500h17M3.500 14.500h17M9 4.500v15M15 4.500v15"/></svg><span class="tx"><b>Stats Super Grid</b><span>Every number we track for every goalie, in one table you can sort and compare.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#nstSec"><span class="n">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V5M17 20v-9"/></svg><span class="tx"><b>Advanced Stats 101</b><span>The numbers analysts use to judge goalies today, worked out with a goalie you pick.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#gmSec"><span class="n">06</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20V6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V20"/><circle cx="9" cy="11" r="1.600"/><circle cx="15" cy="15.5" r="1.600"/></svg><span class="tx"><b>Scoring Heat Map</b><span>Where goals are scored from, for the whole league or one goalie, in 2D or 3D.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#gzSec"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500h7v6H4zM13 4.500h7v6h-7zM4 13.500h7v6H4zM13 13.500h7v6h-7z"/></svg><span class="tx"><b>Inside GoalieZone</b><span>Everything you can do on GoalieZone.tv, from live games to the Depth Charts.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#nstSec"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V5M17 20v-9"/></svg><span class="tx"><b>Advanced Stats 101</b><span>The numbers analysts use to judge goalies today, worked out with a goalie you pick.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
         </ol></section>
         <section class="tkg tkg-out" aria-label="Community"><h3>Community</h3><ol>
-          <li><a href="#bdcSec"><span class="n">07</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 4h9v5a4.500 4.500 0 0 1-9 0z"/><path d="M7.500 5.500H4.500c0 3 1.200 4.500 3.200 4.800M16.500 5.500h3c0 3-1.200 4.500-3.200 4.800M12 13.500V17M8.500 20h7M9.500 20c0-2 1-3 2.500-3s2.500 1 2.500 3"/></svg><span class="tx"><b>2027 Big Data Cup</b><span>An open hockey analytics competition, with a goalie dataset for 2027.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
-          <li><a href="#subSec"><span class="n">08</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M8 12h8"/></svg><span class="tx"><b>Submit A Toolkit</b><span>Share your own goalie dataviz and get credited on this page.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#bdcSec"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 4h9v5a4.500 4.500 0 0 1-9 0z"/><path d="M7.500 5.500H4.500c0 3 1.200 4.500 3.200 4.800M16.500 5.500h3c0 3-1.200 4.500-3.200 4.800M12 13.500V17M8.500 20h7M9.500 20c0-2 1-3 2.500-3s2.500 1 2.500 3"/></svg><span class="tx"><b>2027 Big Data Cup</b><span>An open hockey analytics competition, with a goalie dataset for 2027.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
+          <li><a href="#subSec"><span class="n">05</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 8v8M8 12h8"/></svg><span class="tx"><b>Submit A Toolkit</b><span>Share your own goalie dataviz and get credited on this page.</span></span><i class="ar" aria-hidden="true">→</i></a></li>
         </ol></section>
     </div>
+  </section>
+
+  <!-- Inside GoalieZone (Goldy, 2026-12-31): a breakdown of everything on GoalieZone.tv. Each entry opens it there -->
+  <section id="gzSec" aria-labelledby="h-gz">
+    <h2 class="dv-h" id="h-gz">Inside GoalieZone</h2>
+    <div class="gzi"><h3>Tonight</h3><ul>
+        <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 6h2L9 7.5h6L16.5 6h2L21 8.5v7L18.5 18h-13L3 15.5v-7z"/></svg><b>Live Games</b><span>Every NHL game on one screen, with both goalies, the score and a running Goals Saved Above Expected list.</span></a></li>
+        <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 11l6-3v8l-6-3"/></svg><b>Scout</b><span>One game from the broadcast seats, with every shot marked on the ice.</span></a></li>
+        <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8a5 5 0 0 1 5 5v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2a5 5 0 0 1 5-5zM12 6v12"/></svg><b>Overhead</b><span>Both creases from straight above, with every shot each goalie has faced.</span></a></li>
+        <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a5.500 5.500 0 0 1 5.500 5.500c0 5 2 6.500 2 6.500h-15s2-1.500 2-6.500A5.500 5.500 0 0 1 12 4zM10 19.500h4"/></svg><b>Goalie Alerts</b><span>The screen lights up for goalie points, shutouts, first NHL starts and more.</span></a></li>
+    </ul></div>
+    <div class="gzi"><h3>Season</h3><ul>
+        <li><a href="https://goaliezone.tv/#depth-charts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9 11.5h6M9 14.5h6"/></svg><b>Depth Charts</b><span>Every club's goalies, contracts and goaltending staff, plus how its team defense holds up.</span></a></li>
+        <li><a href="https://goaliezone.tv/#season-oracle" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg><b>Season Oracle</b><span>Every goalie on one globe. Pick a name to see their season at a glance.</span></a></li>
+        <li><a href="https://goaliezone.tv/#super-grid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.500h17v15h-17zM3.500 9.500h17M3.500 14.500h17M9 4.500v15M15 4.500v15"/></svg><b>Stats Super Grid</b><span>Every number we track for every goalie, in one table you can sort and compare.</span></a></li>
+        <li><a href="https://goaliezone.tv/#heat-map" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20V6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V20"/><circle cx="9" cy="11" r="1.600"/><circle cx="15" cy="15.5" r="1.600"/></svg><b>Scoring Heat Map</b><span>Where goals are scored from, for the whole league or one goalie, in 2D or 3D.</span></a></li>
+    </ul></div>
+    <div class="gzi"><h3>Yours</h3><ul>
+        <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500h16v14H4zM7 18.500v2M17 18.500v2M8.500 11.500a3.500 3.500 0 1 0 7 0a3.500 3.500 0 1 0-7 0zM12 8v-1.500M12 16.500V15M8.500 11.500H7M17 11.500h-1.500"/></svg><b>My Vault</b><span>Your frames, jerseys and games in one place.</span></a></li>
+        <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5h17v14h-17zM6.500 8h11v8h-11z"/></svg><b>Frames</b><span>Pick a favorite team and GoalieZone wears its colors.</span></a></li>
+        <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 8L12 3.500 16.500 8M5 12v8h14v-8"/></svg><b>Share</b><span>Turn any view into a finished picture inside your own frame.</span></a></li>
+    </ul></div>
   </section>
 
   <!-- What is NHL DataViz? (Goldy, 2026-12-31: its own spot in the rail; Data Usage moved to About > Knowledge Base) -->
@@ -879,7 +901,7 @@ tbody tr:last-child td{border-bottom:0}
         <div class="s1-sum" data-sum="3" aria-live="polite"></div>
         <div class="s1-dz" id="s1-dz"></div>
         <div class="viz" id="s1-hdBox"><h4>High Danger vs. Everything Else</h4><div class="chart" id="c-s1hd"></div></div>
-        <dl class="s1-use"><div><dt>What it tells you</dt><dd>Which kinds of shots a goalie handles well.</dd></div><div><dt>What it misses</dt><dd>Screens, passes and who is shooting.</dd></div><div><dt>For coaches</dt><dd>Find the level that stands out, then <a href="#dzSec">see where it happens</a> and go to the video.</dd></div></dl>
+        <dl class="s1-use"><div><dt>What it tells you</dt><dd>Which kinds of shots a goalie handles well.</dd></div><div><dt>What it misses</dt><dd>Screens, passes and who is shooting.</dd></div><div><dt>For coaches</dt><dd>Find the level that stands out, then <a href="https://goaliezone.tv/#heat-map" target="_blank" rel="noopener">see where it happens</a> and go to the video.</dd></div></dl>
       </div>
     </article>
     <article class="s1-l" id="gsaxSec" aria-labelledby="h-gsaxSec">
@@ -955,8 +977,8 @@ tbody tr:last-child td{border-bottom:0}
         <div><dt><a href="https://www.moneypuck.com/glossary.htm" target="_blank" rel="noopener noreferrer">MoneyPuck</a></dt><dd>GSAx, Expected Save %, rebounds and freezes.</dd></div>
         <div><dt><a href="https://evolving-hockey.com" target="_blank" rel="noopener noreferrer">Evolving-Hockey</a></dt><dd>GSAx and dFSv%, the same idea shown as a Save %.</dd></div>
       </dl>
-      <p class="s1-go"><a href="#orSec">See every stat for one goalie in the Season Oracle →</a></p>
-      <p class="s1-go"><a href="#sgSec">Compare every goalie in the Stats Super Grid →</a></p>
+      <p class="s1-go"><a href="https://goaliezone.tv/#season-oracle" target="_blank" rel="noopener">See every stat for one goalie in the Season Oracle →</a></p>
+      <p class="s1-go"><a href="https://goaliezone.tv/#super-grid" target="_blank" rel="noopener">Compare every goalie in the Stats Super Grid →</a></p>
       <p class="s1-cap" id="nstNote"></p>
     </div>
   </section>
@@ -1455,9 +1477,10 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
   let cur=null;
   window.grjShowView=(id)=>show(id,true);
   function show(id,push){
-    const ok=usable(); if(!ok.length) return;
+    const ok=usable(), moved=window.GZ_MOVED||{}; if(!ok.length) return;
     const inner=id&&document.getElementById(id), host=inner&&inner.closest("#gviews>section"); if(host) id=host.id;
-    if(!ok.some(b=>b.dataset.v===id)) id=ok[0].dataset.v;
+    if(id in moved){ location.replace("https://goaliezone.tv/"+moved[id]); return; }
+    if(!ok.some(b=>b.dataset.v===id)&&!(document.documentElement.classList.contains("inzone")&&sec(id)&&!sec(id).hidden)) id=ok[0].dataset.v;
     cur=id;
     box.querySelectorAll(":scope>section").forEach(s=>s.classList.toggle("on",s.id===id));
     btns.forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===id)));

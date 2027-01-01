@@ -1,9 +1,9 @@
-/* Depth Charts and the Season Oracle inside GoalieZone (Goldy, 2026-12-31: "built into GoalieZone", "keep the frames intact as much as possible").
+/* Depth Charts, the Season Oracle, the Stats Super Grid and the Scoring Heat Map inside GoalieZone (Goldy, 2026-12-31: "built into GoalieZone", "keep the frames intact as much as possible").
    They are the same views as on goalies.html, shown in the middle of the stage by loading that page as goalies.html?zone (zone-tools.css takes away
    its menu, header and footer), so the daily numbers, the club frames and the globe stay in one place. Nothing loads until one is opened.
-   Addresses: #depth-charts and #season-oracle. */
+   Addresses: #depth-charts, #season-oracle, #super-grid and #heat-map. */
 (() => {
-  const root = document.getElementById("zone"), box = document.getElementById("znTool"), view = box.querySelector("iframe"), TOOLS = { "depth-charts": ["tmSec", "Depth Charts"], "season-oracle": ["orSec", "Season Oracle"] };
+  const root = document.getElementById("zone"), box = document.getElementById("znTool"), view = box.querySelector("iframe"), TOOLS = { "depth-charts": ["tmSec", "Depth Charts"], "season-oracle": ["orSec", "Season Oracle"], "super-grid": ["sgSec", "Stats Super Grid"], "heat-map": ["gmSec", "Scoring Heat Map"] };
   const btns = [...root.querySelectorAll("#znMore [data-tool]")]; let on = "";
   const team = () => (window.ZONE_MINE && ZONE_MINE.team()) || "";
   const address = (h) => history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);

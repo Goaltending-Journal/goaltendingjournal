@@ -18,9 +18,10 @@ MAIN = "https://www.goalieresearch.com/" if GRP_LIVE else "https://goaltending-j
 page = (ROOT / "nhl/index.html").read_text()
 # every local file the page loads ("../x" from nhl/), plus what the scripts fetch at run time
 needed = set(re.findall(r'(?:src|href)="\.\./([^"#?]+\.(?:js|css|png|ico|svg|json))"', page))
-needed |= {"team-colours.json", "data/depth/goalie-numbers.json", "data/impact/xg-trees.json", "data/depth/minor-colours.json", "data/minors/numbers.json", "goalie-careers-data.js"}
+needed |= {"team-colours.json", "data/depth/goalie-numbers.json", "data/impact/xg-trees.json", "data/depth/minor-colours.json", "data/minors/numbers.json", "goalie-careers-data.js", "goal-map-3d.js"}
+needed |= {str(f.relative_to(ROOT)) for f in (ROOT / "data/nst").glob("*") if f.is_file()}
 
-# Depth Charts and the Season Oracle: goalies.html, shown inside the page by zone-tools.js, with its own files and what its scripts fetch
+# Depth Charts, the Season Oracle, the Stats Super Grid and the Scoring Heat Map: goalies.html, shown inside the page by zone-tools.js, with its own files and what its scripts fetch
 tools = (ROOT / "goalies.html").read_text()
 needed |= {f for f in re.findall(r'(?:src|href)="([^"#?:]+\.(?:js|css))"', tools)}
 
@@ -43,7 +44,7 @@ page = page.replace('src="img/', 'src="nhl/img/').replace('href="img/', 'href="n
 page = re.sub(r'href="\.\./([^"]+\.html[^"]*)"', lambda m: f'href="{MAIN}{m.group(1)}"', page)
 page = page.replace('"../', '"')
 if not GRP_LIVE:
-    # every link to the GRP site (GRP icon, X button) loses its href and turns grey,
+    # every link to the GRP site (the GRP icon) loses its href and turns grey,
     # unclickable mark; the alerts sign-up (znSign) keeps working
     def grey(m):
         attrs = re.sub(r'\s(href|target|rel)="[^"]*"', "", m.group(1))
@@ -58,7 +59,7 @@ page = re.sub(r'(<meta property="og:url" content=")[^"]*', rf'\g<1>{SITE}', page
 
 # the GRP menu, header, footer and every other toolkit's links stay on the GRP site; opened on its own, this page goes to the GoalieZone
 tools = re.sub(r'<header class="topbar">.*?</header>|<header class="lid.*?</header>|<footer class="site-foot">.*?</footer>', "", tools, flags=re.S)
-for sid in ("stSec", "dvSec", "bdcSec", "subSec"):   # a section and everything nested in it
+for sid in ("stSec", "gzSec", "dvSec", "bdcSec", "subSec"):   # a section and everything nested in it
     start = tools.index(f'<section id="{sid}"'); depth = 0
     for m in re.finditer(r"<(/?)section\b", tools[start:]):
         depth += -1 if m.group(1) else 1
