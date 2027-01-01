@@ -31,8 +31,20 @@
     if (busy || re) return; busy = true; clearTimeout(timer);
     try {
       const j = await read("/score");
-      day = j.currentDate; games = (j.games || []).filter((g) => g.gameType !== 1 && TEAMS[g.awayTeam.abbrev] && TEAMS[g.homeTeam.abbrev]).map((g) => ({ id: g.id, state: g.gameState, start: g.startTimeUTC, away: g.awayTeam.abbrev, home: g.homeTeam.abbrev, as: g.awayTeam.score || 0, hs: g.homeTeam.score || 0, shots: (g.awayTeam.sog || 0) + (g.homeTeam.sog || 0),
-        period: g.period, type: (g.periodDescriptor || {}).periodType, clock: (g.clock || {}).timeRemaining, break: (g.clock || {}).inIntermission, last: (g.gameOutcome || {}).lastPeriodType, sit: g.situation }));
+      const game = (g) => ({ id: g.id, state: g.gameState, start: g.startTimeUTC, away: g.awayTeam.abbrev, home: g.homeTeam.abbrev, as: g.awayTeam.score || 0, hs: g.homeTeam.score || 0, shots: (g.awayTeam.sog || 0) + (g.homeTeam.sog || 0),
+        period: g.period || (g.periodDescriptor || {}).number, type: (g.periodDescriptor || {}).periodType, clock: (g.clock || {}).timeRemaining, break: (g.clock || {}).inIntermission, last: (g.gameOutcome || {}).lastPeriodType, sit: g.situation });
+      let now = j.currentDate, list = (j.games || []).filter((g) => g.gameType !== 1 && TEAMS[g.awayTeam.abbrev] && TEAMS[g.homeTeam.abbrev]).map(game);
+      // the NHL's feed stays on last night until about midday, so from 8:00 AM Eastern the new day's games come from the schedule, and any that have started are read one by one
+      const turned = hockeyDay(); if (now < turned && !list.some(ON) && turned <= ENDS[ENDS.length - 1]) {
+        if (list.every(DONE)) DAYS[now] = list.map((g) => [g.id, g.away, g.home, g.start, g.as, g.hs, g.last]);   // last night's finals, before the daily job has them
+        list = await Promise.all((DAYS[turned] || []).filter((g) => TEAMS[g[1]] && TEAMS[g[2]]).map(async ([id, away, home, start]) => { const g = { id, state: "FUT", start, away, home, as: 0, hs: 0, shots: 0 }; return Date.parse(start) > Date.now() ? g : read(`/game/${id}`).then(game).catch(() => games.find((x) => x.id === id) || g); })); now = turned;
+      }
+      if (day && day !== now) {
+        if (off && off.date === now) { off = null; keepAddress(); }
+        else if (!off && on && !tv) { off = { date: day, games: games.map((g) => ({ ...g, read: plays.get(g.id) })) }; keepAddress(); }   // someone is reading one of last night's games: leave it open, on its own day
+        else if (!off) clear();
+      }
+      day = now; games = list;
       for (const id of [...plays.keys()]) if (!games.some((g) => g.id === id)) plays.delete(id);
       // a game is read again only when its shots, score or state have moved, or its plays are behind its shot count
       await Promise.all(games.filter((g) => ON(g) || DONE(g)).map(async (g) => {
@@ -59,7 +71,7 @@
   function next() {
     clearTimeout(timer); if (document.hidden || re) return;
     const soon = games.some((g) => !DONE(g) && Date.parse(g.start) - Date.now() < 6e5);
-    timer = setTimeout(poll, Math.min(12e4, (games.some(ON) ? 15e3 : soon ? 3e4 : 3e5) * (fails ? 2 : 1)));
+    timer = setTimeout(poll, Math.min(12e4, (games.some(ON) ? 15e3 : soon ? 3e4 : 3e5) * (fails ? 2 : 1), 361e4 - Date.now() % 36e5));   // and just after every hour, so a new day shows on time
   }
 
   /* ---------- the numbers ---------- */
@@ -302,7 +314,7 @@
     const b = q("#znReplay"); b.disabled = true;
     try {
       let list = (off ? off.games.filter((g) => DONE(g) && g.read).map((g) => ({ g, r: g.read })) : games.filter((g) => DONE(g) && plays.has(g.id)).map((g) => ({ g, r: plays.get(g.id) }))), date = off ? off.date : day;
-      if (!list.length && !off) { const n = window.IMPACT.last; date = n.date; list = (await Promise.all(n.ids.map((id) => read(`/game/${id}`).then((j) => ({ g: { id, away: j.awayTeam.abbrev, home: j.homeTeam.abbrev, as: j.awayTeam.score, hs: j.homeTeam.score, start: j.startTimeUTC, last: (j.gameOutcome || {}).lastPeriodType }, r: ready(LIVE_READ.game(j), id) })).catch(() => null)))).filter(Boolean); }
+      if (!list.length && !off) { const d = Object.keys(DAYS).sort().filter((x) => x < today() && DAYS[x].some((g) => g[4] != null)).pop(), n = d && d > window.IMPACT.last.date ? { date: d, ids: DAYS[d].filter((g) => g[4] != null).map((g) => g[0]) } : window.IMPACT.last; date = n.date; list = (await Promise.all(n.ids.map((id) => read(`/game/${id}`).then((j) => ({ g: { id, away: j.awayTeam.abbrev, home: j.homeTeam.abbrev, as: j.awayTeam.score, hs: j.homeTeam.score, start: j.startTimeUTC, last: (j.gameOutcome || {}).lastPeriodType }, r: ready(LIVE_READ.game(j), id) })).catch(() => null)))).filter(Boolean); }
       list = list.filter((x) => x.r.shots.length); if (!list.length) throw new Error("no games");
       list.forEach((x) => { x.g = { ...x.g, end: x.g.last && x.g.last !== "REG" ? Math.max(3660, ...x.r.shots.map((s) => s.s), ...x.r.goals.map((s) => s.s)) : 3600 }; });
       clearTimeout(timer); re = { t: 0, list, date, end: Math.max(...list.map((x) => x.g.end)) }; clear();
@@ -313,7 +325,7 @@
 
   /* ---------- the calendar (Goldy, 2026-12-31): five days at a time, two back and two ahead to start, from schedule-data.js. A past night reads each game's plays when it is opened; tonight keeps its live feed ---------- */
   const DAYS = (window.SCHEDULE || {}).days || {}, ENDS = Object.keys(DAYS).sort(), seen = new Map(); let cal = "";   // cal: the day in the middle of the strip, "" when it is closed
-  const shift = (d, n) => { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }, today = () => day || new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }), within = (d) => (d < ENDS[0] ? ENDS[0] : d > ENDS[ENDS.length - 1] ? ENDS[ENDS.length - 1] : d);
+  const shift = (d, n) => { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }, hockeyDay = () => new Date(Date.now() - 288e5).toLocaleDateString("en-CA", { timeZone: "America/New_York" }), today = () => day || hockeyDay()   /* a new day starts at 8:00 AM Eastern (Goldy, 2027-01-01) */, within = (d) => (d < ENDS[0] ? ENDS[0] : d > ENDS[ENDS.length - 1] ? ENDS[ENDS.length - 1] : d);
   const dated = (d, o) => new Date(d + "T12:00:00").toLocaleDateString("en-US", o);
   function days() {
     const e = q("#znDays"), b = q("#znCal"); b.hidden = !ENDS.length; b.setAttribute("aria-expanded", !!cal); e.hidden = !cal; root.toggleAttribute("data-days", !!cal); if (!cal) return;

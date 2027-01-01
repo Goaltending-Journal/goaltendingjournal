@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.69.3 · 1 January 2027
+
+- GoalieZone: a new day now starts at 8:00 AM Eastern, with that day's games and start times. Last night's games stay in the calendar.
+
 ## v0.69.2 · 1 January 2027
 
 - GoalieZone: the rinks are back in Scout, Overhead and Share pictures. The clean-up in 0.69.1 had removed their pictures by mistake.
