@@ -11,6 +11,12 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.68.0 · 31 December 2026
+
+- **Goalie Radar** is a new view in GoalieZone. Daily Moves, the Injury Tracker and UFA Watch now have their own home in the menu instead of sitting inside Depth Charts. Super Grids joins them as the **Stats Grid**.
+- **GoalieZone** now writes every goalie the same way, last name in capitals, and every view draws the same jersey.
+- **A little glow:** a dot sits by the date, gold on quiet nights and red while games are on. The team colors on live games catch a passing light, and every other game stays still.
+
 ## v0.67.2 · 31 December 2026
 
 - **GoalieZone** has a bigger GRP mark at the top right. Click it for a first look at what is coming from The Goaltending Research Project.

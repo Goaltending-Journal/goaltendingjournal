@@ -1,7 +1,7 @@
 /* Share (Goldy, 2026-12-31: "on ALL of the rink views and overlays ... especially showing their frames is important here so the customization is apparent").
    Every Share button draws what is on screen as one finished picture inside the visitor's own frame: a game from either camera, a picked shot, a goalie's night with the jersey,
    a starting matchup, a big moment or the whole night. It is drawn in the browser, so nothing is uploaded. zone.js says what is on screen (ZONE_NOW) and how it is worded (ZONE_WORDS),
-   zone-rink.js draws the ice and the frame. Depth Charts, Scoring Maps and the Season Oracle say what they show through GZ_SHARE in their own page (zone-tools.js). Sizes: Post 4:5, Story 9:16 (the frame stays clear of the app's own buttons), Wide 16:9. */
+   zone-rink.js draws the ice and the frame. Depth Charts, Goalie Radar, Scoring Maps and the Season Oracle say what they show through GZ_SHARE in their own page (zone-tools.js). Sizes: Post 4:5, Story 9:16 (the frame stays clear of the app's own buttons), Wide 16:9. */
 (() => { const begin = () => {
   const root = document.getElementById("zone"), box = document.getElementById("znShare"), send = document.getElementById("znSend"), A = ZONE_ARENA, W = ZONE_WORDS, SV = "#5ff0c8", GA = "#ff3b34", BAD = "#ff7168", FOG = "#a3b4ba", BIG = 'Zone, "Arial Narrow", sans-serif', HUD = "Rajdhani, system-ui, sans-serif";
   // [width, height, the page inside the frame: x, y, width, height, and the frame's size]
@@ -96,7 +96,7 @@
     },
   };
   /* ---------- the toolkits ---------- */
-  const last = (n) => up(n.split(" ").slice(1).join(" ") || n), melt = (pic, side = .05) => { const z = pic.getContext("2d"), { width: w, height: h } = pic; z.globalCompositeOperation = "destination-in"; for (const [a, b, m, n] of [[0, h, .08, .1], [w, 0, side, side]]) { const g = z.createLinearGradient(0, 0, a, b); g.addColorStop(0, "#0000"); g.addColorStop(m, "#000"); g.addColorStop(1 - n, "#000"); g.addColorStop(1, "#0000"); z.fillStyle = g; z.fillRect(0, 0, w, h); } return pic; };
+  const last = GRP_JERSEY.last, melt = (pic, side = .05) => { const z = pic.getContext("2d"), { width: w, height: h } = pic; z.globalCompositeOperation = "destination-in"; for (const [a, b, m, n] of [[0, h, .08, .1], [w, 0, side, side]]) { const g = z.createLinearGradient(0, 0, a, b); g.addColorStop(0, "#0000"); g.addColorStop(m, "#000"); g.addColorStop(1 - n, "#000"); g.addColorStop(1, "#0000"); z.fillStyle = g; z.fillRect(0, 0, w, h); } return pic; };
   const dot = (x, y, r, k) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = k; c.fill(); };
   Object.assign(DRAW, {
     async maps(d, I) {   // Scoring Maps: the 3D rink from where the visitor left it
@@ -110,7 +110,7 @@
     },
     async oracle(d, I) {   // the Season Oracle: the globe, and the ten best at the stat on screen
       const head = (x, y, w, s) => { say(up(d.title), x, y, s, { max: w }); label(`${d.note}, ${d.season} season`, x, y + s * .62, s * .46, { max: w }); };
-      const rows = (x, y, w, h) => d.rows.forEach((r, i) => { const ry = y + h * (i + .68) / 10, s = Math.min(44, h / 10 * .62); label(r.rank, x + 34, ry, s * .8, { a: "right" }); const n = say(last(r.name), x + 56, ry, s, { max: w - 260 }); label(r.team, x + 70 + n, ry, s * .68); say(r.value, x + w, ry, s, { a: "right", k: r.color }); if (i < 9) bar(x, y + h * (i + 1) / 10, w, "#ffffff1c", 1); });
+      const rows = (x, y, w, h) => d.rows.forEach((r, i) => { const ry = y + h * (i + .68) / 10, s = Math.min(44, h / 10 * .62); label(r.rank, x + 34, ry, s * .8, { a: "right" }); const n = say(GRP_JERSEY.short(r.name, d.rows.map((z) => z.name)), x + 56, ry, s, { max: w - 260 }); label(r.team, x + 70 + n, ry, s * .68); say(r.value, x + w, ry, s, { a: "right", k: r.color }); if (i < 9) bar(x, y + h * (i + 1) / 10, w, "#ffffff1c", 1); });
       if (I.wide) { const s = I.h; c.drawImage(d.draw(s), I.x - 20, I.y + 8); const x = I.x + s + 20; head(x, I.y + 40, I.r - x, 50); rows(x, I.y + 92, I.r - x - 6, I.h - 110); return; }
       const lh = I.tall ? 620 : 500, s = Math.min(I.w, I.h - lh - 90); head(I.x + 4, I.y + 50, I.w - 8, 62); c.drawImage(d.draw(Math.round(s)), I.cx - s / 2, I.y + 92); rows(I.x + 4, I.b - lh, I.w - 8, lh - 10);
     },
@@ -132,16 +132,16 @@
       label("Shots faced, last 14 days", x2, top - (wide ? 62 : 46), 26, { a: "right" }); d.months.forEach(([v, m]) => label(m, X(v), top - 8, 24)); const g = c.createLinearGradient(I.x, 0, I.r, 0); g.addColorStop(0, k); g.addColorStop(1, k + "30"); bar(I.x + 4, top, I.w - 8, g, 3);
       for (const [i, r] of d.rows.entries()) {
         const y = top + i * h, jw = Math.min(150, (h - 14) / .735), nx = I.x + 24 + jw, room = x1 - nx - 22, q = r.id && W.season(r.id), size = 44 * Math.max(.72, t); if (i) bar(I.x + 4, y, I.w - 8, "#ffffff1c", 1);
-        await jersey(r, I.x + 4, y + (h - jw * .735) / 2, jw); say(last(r.name), nx, y + h / 2 + 2, size, { max: room }); const a = label(r.league, nx, y + h / 2 + size * .74, size * .62, { k: "#dfe8ea" }); label(r.say ?? (q ? `${q.w}-${q.l}-${q.otl}, ${q.svp.toFixed(3).replace(/^0/, "")}` : ""), nx + a + 10, y + h / 2 + size * .74, size * .62, { max: room - a - 10 });
+        await jersey(r, I.x + 4, y + (h - jw * .735) / 2, jw); say(GRP_JERSEY.short(r.name, d.rows.map((z) => z.name)), nx, y + h / 2 + 2, size, { max: room }); const a = label(r.league, nx, y + h / 2 + size * .74, size * .62, { k: "#dfe8ea" }); label(r.say ?? (q ? `${q.w}-${q.l}-${q.otl}, ${q.svp.toFixed(3).replace(/^0/, "")}` : ""), nx + a + 10, y + h / 2 + size * .74, size * .62, { max: room - a - 10 });
         const base = y + h - 12, Y = (v) => base - v * (h - 26); bar(x1, base, x2 - x1, "#ffffff2b", 1); if (!r.line) { label("No games yet", x1, y + h / 2 + 8, 26); continue; }
         const { v, g: G } = r.line, ink = c.createLinearGradient(x1, 0, x2, 0); G.forEach((p) => ink.addColorStop(p.x, p.color)); c.beginPath(); v.forEach((z, j) => c[j ? "lineTo" : "moveTo"](X(j / (v.length - 1)), Y(z))); c.strokeStyle = ink; c.lineWidth = 3; c.lineJoin = "round"; c.stroke(); c.lineTo(x2, base); c.lineTo(x1, base); c.globalAlpha = .2; c.fillStyle = ink; c.fill(); c.globalAlpha = 1;
         G.forEach((p) => { const e = wide ? 5 : 4.5; dot(X(p.x), Y(p.y), e, p.color); if (!p.start) dot(X(p.x), Y(p.y), e - 2.5, "#04080a"); });
       }
-      if (d.pros.length) { const a = label("Prospects", I.x + 4, I.b - 8, 28, { k: "#fff" }); label(d.pros.map((p) => p.split(" ").slice(1).join(" ")).join(", "), I.x + a + 18, I.b - 8, 28, { max: I.w - a - 24 }); }
+      if (d.pros.length) { const a = label("Prospects", I.x + 4, I.b - 8, 28, { k: "#fff" }); label(d.pros.map((p) => GRP_JERSEY.short(p, d.pros)).join(", "), I.x + a + 18, I.b - 8, 28, { max: I.w - a - 24 }); }
     },
-    async list(d, I) {   // Daily Moves, the Injury Tracker and UFA Watch: as many lines as fit
+    async list(d, I) {   // Goalie Radar's lists: as many lines as fit
       const s = I.wide ? 74 : 92; say(up(d.title), I.x + 4, I.y + s * .8, s, { max: I.w }); const top = I.y + s * 1.15, cols = I.wide ? 2 : 1, rh = I.wide ? 84 : 92, per = Math.floor((I.b - top) / rh), L = d.rows.slice(0, per * cols), w = (I.w - 50 * (cols - 1)) / cols, h = Math.min(rh * 1.15, (I.b - top) / Math.min(per, Math.ceil(L.length / cols) || 1));
-      for (const [i, r] of L.entries()) { const x = I.x + Math.floor(i / per) * (w + 50), y = top + (i % per) * h; bar(x, y + h - 2, w, "#ffffff1c", 1); await jersey({ ...r, name: " " }, x, y + (h - 68) / 2 - 1, 92); say(last(r.name), x + 108, y + h / 2 + 2, 36, { max: w - 290 }); label(r.say, x + 108, y + h / 2 + 32, 27, { max: w - 290 }); label(r.end, x + w, y + h / 2 + 10, 30, { a: "right", k: "#dfe8ea" }); }
+      for (const [i, r] of L.entries()) { const x = I.x + Math.floor(i / per) * (w + 50), y = top + (i % per) * h; bar(x, y + h - 2, w, "#ffffff1c", 1); await jersey({ ...r, name: " " }, x, y + (h - 68) / 2 - 1, 92); say(GRP_JERSEY.short(r.name, d.rows.map((z) => z.name)), x + 108, y + h / 2 + 2, 36, { max: w - 290 }); label(r.say, x + 108, y + h / 2 + 32, 27, { max: w - 290 }); label(r.end, x + w, y + h / 2 + 10, 30, { a: "right", k: "#dfe8ea" }); }
     },
   });
   // what to share: the toolkit that is open, or the game on the stage
@@ -185,7 +185,7 @@
   box.addEventListener("click", (e) => { e.stopPropagation(); const b = e.target.closest("button"); if (!b) { if (e.target === box || e.target.tagName === "FIGURE") shut(); return; } if (b.dataset.size) { size = b.dataset.size; make(); } else if (b.dataset.do) act(b); else if ("team" in b.dataset) { shut(); document.getElementById("znGear").click(); } else shut(); });
   root.addEventListener("click", (e) => { const b = e.target.closest("[data-share]"); if (b) open(b); });
   addEventListener("keydown", (e) => { if (box.hidden) return; if (e.key === "Escape") { e.stopImmediatePropagation(); shut(); } else if (e.key === "Tab") { const l = [...box.querySelectorAll("button:not([hidden]):not(:disabled)")], i = l.indexOf(document.activeElement), to = e.shiftKey ? i - 1 : i + 1; e.preventDefault(); l[(to + l.length) % l.length].focus(); } }, true);
-  const seen = () => { const t = root.dataset.tool; send.hidden = t ? t === "super-grids" : !ZONE_NOW().kind; }; new MutationObserver(seen).observe(document.getElementById("znGames"), { childList: true }); new MutationObserver(seen).observe(root, { attributes: true, attributeFilter: ["data-tool"] }); seen();
+  const seen = () => { const t = root.dataset.tool; send.hidden = !t && !ZONE_NOW().kind; }; new MutationObserver(seen).observe(document.getElementById("znGames"), { childList: true }); new MutationObserver(seen).observe(root, { attributes: true, attributeFilter: ["data-tool"] }); seen();
 };
   if (window.ZONE_WORDS) begin(); else document.getElementById("zone").addEventListener("words", begin, { once: true });   // zone.js reads its data first
 })();

@@ -15,10 +15,11 @@
   const sg = fx((v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1)), sv = fx((v) => v.toFixed(3).replace(/^0/, "")), one = fx((v) => v.toFixed(1));
   const ord = (n) => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
   const imp = Object.fromEntries(((window.IMPACT || {}).goalies || []).map((g) => [g[0], g[7].map((c) => c[2] - c[1])]));
+  const ALL = [...D.goalies, ...(D.more || [])].map((g) => g.n);   // last names in capitals, as on every GoalieZone view
   const G = D.goalies.map((g) => ({ ...g, rk: 1 })).concat((D.more || []).map((g) => ({ ...g, rk: 0 }))).map((g) => ({
     ...g, reb: g.reb60, xps: g.xgs == null ? null : 100 * g.xgs, imp: imp[g.id], rec: g.w == null ? "" : `${g.w}-${g.l}-${g.otl}`,
     bd: [["hdn", "hd"], ["mdn", "md"], ["ldn", "ld"]].map(([n, s]) => [g[n] || 0, g[s] == null ? 0 : Math.round(g[n] * (1 - g[s]))]),
-    hist: (g.h || []).map((v, i) => [D.days[i], v]).filter((d) => d[1] != null) }));
+    who: GRP_JERSEY.short(g.n, ALL), hist: (g.h || []).map((v, i) => [D.days[i], v]).filter((d) => d[1] != null) }));
   const N = G.length, KN = D.goalies.length, K1 = Math.max(1, KN - 1);
 
   // skill: more is better. The last three are context: what a goalie faced, not how well they played
@@ -40,7 +41,7 @@
 
   function flat() {
     root.classList.add("flat"); root.classList.remove("open");
-    $("stage").innerHTML = `<ol class="go-list">${order("gsaa").map((i, n) => `<li><button type="button" data-g="${i}" style="--c:${tone(i, "gsaa")}"><i>${G[i].rk ? n + 1 : ""}</i><span>${esc(G[i].n)}</span><b>${sg(G[i].gsaa)}</b></button></li>`).join("")}</ol>`;
+    $("stage").innerHTML = `<ol class="go-list">${order("gsaa").map((i, n) => `<li><button type="button" data-g="${i}" style="--c:${tone(i, "gsaa")}"><i>${G[i].rk ? n + 1 : ""}</i><span>${esc(G[i].who)}</span><b>${sg(G[i].gsaa)}</b></button></li>`).join("")}</ol>`;
     $("stage").insertAdjacentHTML("afterbegin", `<p class="go-who" style="margin:0 0 12px">Goals saved above average, best to worst</p>`);
     $("stage").addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (b && window.openGoalie && G[+b.dataset.g].id) window.openGoalie(G[+b.dataset.g].id); });
   }
@@ -118,7 +119,7 @@
       let best = null;   // well around to the front, three a side, not on top of another name, better goalies first
       for (let i = 0; i < N; i++) { if (!G[i].rk || have.has(i)) continue; const [x, y, d] = at(i, 1); if (d < .4) continue; const side = x < cx ? -1 : 1; if (n[side] >= 3 || shown.some((p) => p.want && p.side === side && Math.abs(p.y - y) < 46)) continue; const s = rank[lens][i] - (side < 0 ? 14 : 0); if (!best || s < best.s) best = { i, side, s, y }; }
       if (!best) return; const g = G[best.i], b = document.createElement("button"); b.type = "button"; b.dataset.i = best.i; b.style.opacity = 0;
-      b.innerHTML = `<b>${esc(g.n.split(" ").slice(1).join(" ") || g.n)}</b><small><i>${rank[lens][best.i]}</i> <span style="color:${tone(best.i, lens)}">${L[lens][1](g[lens])}</span></small>`; tags.append(b); shown.push({ ...best, b, o: 0, want: 1, yy: null });
+      b.innerHTML = `<b>${esc(g.who)}</b><small><i>${rank[lens][best.i]}</i> <span style="color:${tone(best.i, lens)}">${L[lens][1](g[lens])}</span></small>`; tags.append(b); shown.push({ ...best, b, o: 0, want: 1, yy: null });
     }
     const ring = (x, y, r, c, w = 1) => { hx.beginPath(); hx.arc(x, y, r, 0, 7); hx.strokeStyle = c; hx.lineWidth = w; hx.stroke(); };
     function overlay(t) {
@@ -165,10 +166,10 @@
     const SIT = ["Penalty kill", "Close, late", "Close, early", "Two-goal game", "Blowout"], IMX = Math.max(1, ...G.flatMap((g) => (g.imp || []).map(Math.abs)));   // same order as impact-data.js
     const press = (g) => g.imp ? "<p>Goals Saved Above Expected, by game situation</p>" + g.imp.map((v, i) => `<div class="go-pr"><span>${SIT[i]}</span><i><u style="${v < 0 ? "right" : "left"}:50%;width:${(50 * Math.abs(v) / IMX).toFixed(1)}%;background:${v < 0 ? TONE[0] : TONE[3]}"></u></i><b>${sg(v)}</b></div>`).join("") : "<p>Not enough shots yet</p>";
     function peers(i) { if (!G[i].rk) return ""; const o = order("gsaa").slice(0, KN), a = Math.max(0, Math.min(KN - 5, o.indexOf(i) - 2));   // the two right above and the two right below
-      return `<h4>Value ladder, GSAA</h4><div class="go-lad">${o.slice(a, a + 5).map((k) => `<button type="button" data-i="${k}" style="--c:${tone(k, "gsaa")}"${k === i ? ' aria-current="true"' : ""}><i>${rank.gsaa[k]}</i><span>${esc(G[k].n)}</span><b>${sg(G[k].gsaa)}</b></button>`).join("")}</div>`; }
+      return `<h4>Value ladder, GSAA</h4><div class="go-lad">${o.slice(a, a + 5).map((k) => `<button type="button" data-i="${k}" style="--c:${tone(k, "gsaa")}"${k === i ? ' aria-current="true"' : ""}><i>${rank.gsaa[k]}</i><span>${esc(G[k].who)}</span><b>${sg(G[k].gsaa)}</b></button>`).join("")}</div>`; }
     const fold = (t, h) => `<div class="go-fold"><button type="button" class="go-fd" aria-expanded="false">${t}</button><div class="go-pop"><div>${h}</div></div></div>`;
     const movers = () => !D.movers ? "" : [["hot", "Hot this week"], ["cold", "Cold this week"], ["up", "Climbers"], ["down", "Fallers"]].map(([k, t]) => { const mv = k === "up" || k === "down";
-      return fold(t, `<p>${mv ? "Places moved in GSAx" : "GSAx"}, last 7 days</p>` + (D.movers[k].map((r) => `<button type="button" data-i="${G.findIndex((g) => g.n === r.n)}">${esc(r.n)}<b class="go-${k}">${mv ? (r.rk > 0 ? "▲" : "▼") + Math.abs(r.rk) : sg(r.d)}</b></button>`).join("") || "<p>Nobody this week</p>")); }).join("");
+      return fold(t, `<p>${mv ? "Places moved in GSAx" : "GSAx"}, last 7 days</p>` + (D.movers[k].map((r) => `<button type="button" data-i="${G.findIndex((g) => g.n === r.n)}">${esc(GRP_JERSEY.short(r.n, ALL))}<b class="go-${k}">${mv ? (r.rk > 0 ? "▲" : "▼") + Math.abs(r.rk) : sg(r.d)}</b></button>`).join("") || "<p>Nobody this week</p>")); }).join("");
     function bar() {
       $("lens").innerHTML = Object.keys(L).map((k) => `<button type="button" data-l="${k}" aria-pressed="${k === lens}">${L[k][0]}</button>`).join("");
       $("key").innerHTML = sel >= 0 ? "<b>Every shot faced</b><i></i><span>Goal against</span>" : `<b>${L[lens][2]}</b><span>${L[lens][3] ? "most to least" : "best to worst"}</span>`;
@@ -180,7 +181,7 @@
         const g = G[i], f = Q.setFromUnitVectors(seats[i].clone().normalize(), V(0, 0, 1)).clone(), up = V(0, 1, 0).applyQuaternion(f); goal = new T.Quaternion().setFromAxisAngle(V(0, 0, 1), Math.atan2(up.x, up.y)).multiply(f);
         face.style.setProperty("--c", tone(i, "gsaa"));
         face.innerHTML = `<b>${esc(g.n.split(" ").map((w) => w[0]).join("").slice(0, 2))}</b>` + (g.id ? `<img src="https://assets.nhle.com/mugs/nhl/${esc(D.season)}/${esc(g.t)}/${g.id}.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : "");
-        dash.innerHTML = `<button type="button" class="go-x" aria-label="Back to the whole league">×</button><h3>${esc(g.n)}</h3><p class="go-who">${esc(g.t)} · ${g.gp} GP${g.rec ? " · " + g.rec : ""}${g.c ? " · catches " + esc(g.c) : ""}</p>
+        dash.innerHTML = `<button type="button" class="go-x" aria-label="Back to the whole league">×</button><h3>${esc(g.who)}</h3><p class="go-who">${esc(g.t)} · ${g.gp} GP${g.rec ? " · " + g.rec : ""}${g.c ? " · catches " + esc(g.c) : ""}</p>
           <div class="go-big" style="--c:${tone(i, "gsaa")}"><b>${sg(g.gsaa)}</b><span>Goals Saved Above Average<em>${g.rk ? ord(rank.gsaa[i]) + " of " + KN : `Not ranked yet: ${g.sa} shot${g.sa === 1 ? "" : "s"}`}</em></span></div>
           <div class="go-two"><div><b>${sg(g.gsax)}</b><span>Above Expected${g.rk ? " · " + ord(rank.gsax[i]) : ""}</span></div><div><b>${sg(g.gsar)}</b><span>Above Replacement${g.rk ? " · " + ord(rank.gsar[i]) : ""}</span></div><div><b>${sg(g.war)}</b><span>WAR${g.rk ? " · " + ord(rank.war[i]) : ""}</span></div></div>
           <h4>Against the league</h4>${["hd", "md", "ld"].map((k) => strip(i, k)).join("")}<h4>What they face</h4>${["sa60", "xps", "reb"].map((k) => strip(i, k)).join("")}${peers(i)}`;
@@ -195,7 +196,7 @@
     cv.addEventListener("pointermove", (e) => {
       if (drag) { const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; moved += Math.abs(dx) + Math.abs(dy); if (moved > 5 && sel < 0) { goal = null; vx = dx * .005; vy = dy * .005; spin(vx, vy); } drag = [e.clientX, e.clientY]; return; }
       const h = hit(e); if (h === hov) return; hov = h; cv.style.cursor = h < 0 ? "grab" : "pointer"; tip.hidden = h < 0 || sel >= 0;
-      if (h >= 0) tip.innerHTML = `<b>${esc(G[h].n)}</b> ${esc(G[h].t)}<span>${L[lens][0]} ${L[lens][1](G[h][lens])} · ${G[h].rk ? ord(rank[lens][h]) : G[h].gp + " GP"}</span>`;
+      if (h >= 0) tip.innerHTML = `<b>${esc(G[h].who)}</b> ${esc(G[h].t)}<span>${L[lens][0]} ${L[lens][1](G[h][lens])} · ${G[h].rk ? ord(rank[lens][h]) : G[h].gp + " GP"}</span>`;
     });
     cv.addEventListener("pointerup", (e) => { drag = null; if (moved < 6) { const h = hit(e); h >= 0 ? pick(h) : sel >= 0 && pick(-1); } });
     cv.addEventListener("pointercancel", () => { drag = null; });
@@ -217,7 +218,7 @@
     });
     const bare = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     q0.addEventListener("input", () => { const v = bare(q0.value.trim()); const m = v ? G.map((g, i) => [g, i]).filter(([g]) => bare(g.n + " " + g.t).includes(v)).slice(0, 7) : [];
-      res.innerHTML = !v ? "" : m.map(([g, i]) => `<button type="button" data-i="${i}">${esc(g.n)}<small>${esc(g.t)}</small></button>`).join("") || "<p>No NHL games this season</p>"; });
+      res.innerHTML = !v ? "" : m.map(([g, i]) => `<button type="button" data-i="${i}">${esc(g.who)}<small>${esc(g.t)}</small></button>`).join("") || "<p>No NHL games this season</p>"; });
 
     // for its Share picture (zone-share.js): the words, and the globe or the goalie's season of shots drawn at any size
     const pen = (w, fn) => { const c = document.createElement("canvas"); c.width = c.height = w; const was = hx, big = wide; hx = c.getContext("2d"); wide = false; try { fn(c); } finally { hx = was; wide = big; } return c; };

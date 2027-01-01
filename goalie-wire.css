@@ -1,4 +1,4 @@
-/* Daily Moves on NHL Depth Charts: goalie-wire.js. Elevator Shafts on top, the steel Broadcast Board underneath (Goldy, 2026-12-28) */
+/* Daily Moves in Goalie Radar: goalie-wire.js. Elevator Shafts on top, the steel Broadcast Board underneath (Goldy, 2026-12-28) */
 .gw{padding:18px 28px 14px}
 .gw-ctl{display:grid;grid-template-columns:56px minmax(0,1fr) 76px;gap:14px;align-items:center;margin-bottom:14px}
 .gw-ctl button{padding:0;min-height:40px;border:0;background:none;color:var(--gold);font:600 14px/1 var(--f-body);text-align:left;cursor:pointer}
@@ -15,10 +15,8 @@
 .gw-j.off{opacity:0;pointer-events:none}
 .gw-j :is(.hi,.lo){transition:opacity .3s}
 .gw-j:not(.down) .lo,.gw-j.down .hi{opacity:0}
-.gw-j .ol{fill:none;stroke:rgba(255,255,255,.4);stroke-width:1.2}
 .gw-j.hot .ol{stroke:#f0cf8c;stroke-width:3}
 .gw-j:is(:hover,:focus-visible) .ol{stroke:#fff;stroke-width:3}
-.gw-j text{font:700 19px/1 var(--f-display);letter-spacing:-.03em;paint-order:stroke;stroke-width:2px;stroke-linejoin:round}
 #gwWho{margin:12px 0 0;min-height:22px;font-size:14px;line-height:1.5;color:var(--fog)}
 #gwWho b{color:var(--chalk);margin-right:6px}
 /* steel, dark in both themes */
