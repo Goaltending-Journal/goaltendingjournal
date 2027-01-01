@@ -90,7 +90,7 @@ function aim(now) {
   sc.fog.near = r + 20; sc.fog.far = r + 108; eye.position.set(r * Math.sin(ph) * Math.sin(a), Math.max(2, y + r * Math.cos(ph)), z + r * Math.sin(ph) * Math.cos(a)); eye.lookAt(0, y, z); eye.updateMatrixWorld();
 }
 function size() {
-  W = cv.clientWidth; H = cv.clientHeight; if (!W || !R) return; wide = W > 760; R.setPixelRatio(Math.min(2, devicePixelRatio || 1)); R.setSize(W, H, false); eye.fov = Math.max(40, Math.min(66, 2 * 180 / PI * Math.atan(.5 * H / W))); eye.aspect = W / H; eye.setViewOffset(W, H, wide ? 84 : 0, wide ? H * .03 : H * .02, W, H); eye.updateProjectionMatrix();
+  W = Math.min(cv.clientWidth, innerWidth); H = Math.min(cv.clientHeight, innerHeight); if (!W || !R) return; wide = W > 760; R.setPixelRatio(Math.min(2, devicePixelRatio || 1)); R.setSize(W, H, false); eye.fov = Math.max(40, Math.min(66, 2 * 180 / PI * Math.atan(.5 * H / W))); eye.aspect = W / H; eye.setViewOffset(W, H, wide ? 84 : 0, wide ? H * .03 : H * .02, W, H); eye.updateProjectionMatrix();
   [rays, hot, glow].forEach((m) => m.material.uniforms.res.value.set(W, H)); widths();
 }
 /* ---- what is shown ---- */
@@ -137,7 +137,8 @@ $("#gmGoalie").addEventListener("change", (e) => { at.id = e.target.value; store
 /* ---- running: nothing is drawn while another view is open ---- */
 let was = 0;
 function frame(now) {
-  requestAnimationFrame(frame); if (!cv.clientWidth) { W = 0; return; } if (cv.clientWidth !== W || cv.clientHeight !== H) size(); if (now - was < 15) return; was = now;
+  requestAnimationFrame(frame); if (!cv.clientWidth) { W = 0; return; } if (Math.min(cv.clientWidth, innerWidth) !== W || Math.min(cv.clientHeight, innerHeight) !== H) size();   // never larger than the window, so it can't chase its own size
+  if (now - was < 15) return; was = now;
   aim(now); const u = rays.material.uniforms, g = calm ? 1 : Math.min(1, (now - born) / 1400); u.time.value = now / 1000; u.grow.value = g; u.res.value.set(W, H); dots.material.opacity = (goals.length < 400 ? 1 : .8) * Math.min(1, g * 3) * (over ? .55 : 1); rays.material.uniforms.W.value = (goals.length < 400 ? 1.7 : 1.1) * (wide ? 1 : .8) * (over ? .75 : 1);
   R.render(sc, eye);
   if (over) { const q = flat(along(over, 0)); if (q) { const w = pop.offsetWidth, h = pop.offsetHeight; pop.style.transform = `translate(${Math.round(q[0] + 22 + w > W - (wide ? 225 : 10) ? q[0] - w - 22 : q[0] + 22)}px,${Math.round(Math.max(70, Math.min(H - h - 110, q[1] - h - 12)))}px)`; } }

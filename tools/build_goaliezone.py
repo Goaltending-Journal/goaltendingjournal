@@ -5,7 +5,7 @@ Cloudflare Pages runs this on every push to main (build command:
 daily stats commits refresh goaliezone.tv on their own. Only the files the
 GoalieZone page needs are copied; nothing else from the GRP site is published there.
 """
-import pathlib, re, shutil
+import hashlib, pathlib, re, shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist-goaliezone"
@@ -92,6 +92,19 @@ tools = re.sub(r'<link [^>]*fonts\.g(?:oogleapis|static)\.com[^>]*>\n?', "", too
 tools = re.sub(r'<img [^>]*src="photos/[^>]*>', "", tools)
 tools = tools.replace("<head>", '<head>\n<meta name="robots" content="noindex">\n<script>if(parent===window)location.replace("./#depth-charts")</script>', 1)
 (OUT / "goalies.html").write_text(tools)
+
+# Browsers keep .js, .css and .json files for hours (Cloudflare sends max-age=14400) but always ask for the page again, so after an update
+# a returning visitor got the new page with old files and saw it broken (2026-12-31). Every link to a file now carries this build's stamp:
+# anything new has a new address, and a page and its files always come from the same build
+files = [p for p in sorted(OUT.rglob("*")) if p.suffix in (".js", ".css", ".json", ".html")]
+stamp = hashlib.sha256(b"".join(p.read_bytes() for p in files)).hexdigest()[:10]
+known = {p.relative_to(OUT).as_posix() for p in files if p.suffix != ".html"}
+def fresh(m):
+    return f"{m.group(1)}{m.group(2)}?v={stamp}{m.group(3)}" if m.group(2).removeprefix("./") in known else m.group(0)
+for p in files:
+    if p.suffix in (".js", ".html") and "vendor" not in p.parts:   # src, href, import() and fetch all name a file in quotes
+        p.write_text(re.sub(r"""(["'])((?:\./)?[\w./-]+\.(?:js|css|json))(["'])""", fresh, p.read_text()))
+
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
 (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}</loc></url>\n</urlset>\n')
 print("built", sum(1 for _ in OUT.rglob("*") if _.is_file()), "files into", OUT.name)
