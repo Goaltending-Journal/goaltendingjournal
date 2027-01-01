@@ -1,9 +1,9 @@
 /* GoalieZone accounts (Goldy, 2027-01-01): Sign Up, Sign In, Account and Privacy, drawn from the Design Agent's final screens. The service behind them is accounts/worker.js.
    GoalieZone works in full without an account. Nothing here asks the service anything until someone signs up or in, so a visitor without an account sends it nothing.
-   LIVE: false keeps the Account button hidden on goaliezone.tv until Goldy says go. Until then goaliezone.tv/?accounts turns it on for that one browser.
+   LIVE: true shows the Account button on goaliezone.tv. False hides it again, except in a browser that has opened goaliezone.tv/?accounts.
    Addresses: #sign-up, #sign-in, #account, #privacy, and #enter=<token> from the email. */
 (() => {
-  const LIVE = false, TEST = location.hostname === "localhost", HOME = /^(www\.)?goaliezone\.tv$/.test(location.hostname);
+  const LIVE = true, TEST = location.hostname === "localhost", HOME = /^(www\.)?goaliezone\.tv$/.test(location.hostname);
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* private windows forget */ } } };
   if (new URLSearchParams(location.search).has("accounts")) store.set("goaliezone-accounts", "1");
   if (!TEST && !(HOME && (LIVE || store.get("goaliezone-accounts")))) return;
