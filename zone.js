@@ -297,26 +297,21 @@
     l.sort((a, b) => (re ? b.s - a.s : stamps.get(b.id) - stamps.get(a.id) || b.s - a.s)); const all = more === "log"; tickers(l); const keep = all ? l : l.slice(0, Math.max(3, SHORT - q("#znAlerts").childElementCount)), soon = N.filter((n) => !ON(n.g) && !DONE(n.g)).map((n) => n.g.start).sort()[0];
     set(box, keep.map((x) => `<button type="button" class="zn-s${x.fresh ? " new" : ""}" ${x.to} style="--k:${x.c}"><b>${h(x.name)}</b><strong>${x.note}</strong><small>${x.kind}</small></button>`).join("") || (q("#znAlerts").hidden ? `<p>${soon ? `Starts ${kick(soon)}` : N.length ? "None yet" : "No games"}</p>` : "")); more_(q("#znLogMore"), "log", l.length, keep.length);
   }
-  /* Clean's HUD scroller, one inside every game's frame (Goldy, 2027-01-01: "the hud scroller should be for each individual game", "not a door but a window"): that game's own activity, newest first, then each goalie's saves so far.
+  /* Clean's HUD scroller, one inside every game's frame (Goldy, 2027-01-01: "the hud scroller should be for each individual game", "not a door but a window"): Game Pulse, Goldy's pick of three: that game's own moments one at a time, newest first, then each goalie's saves so far, over every shot of the game on a line (away goalie's above it, home goalie's below, taller for a harder chance, goals in red).
      It waits under the mouse, and a new moment starts it over with a flash. The Latest list on the right has the same moments as buttons, so a screen reader skips these */
-  const TICK = +(new URLSearchParams(location.search).get("tick") || 1); // three versions for Goldy to pick from: 1 Ribbon, 2 One at a Time, 3 Game Pulse
   function pulse(n) {
     const end = Math.max(3600, n.g.period > 3 ? 3900 : 0, ...n.shots.map((x) => x.s + 20));
     return `<svg viewBox="0 0 ${end} 20" preserveAspectRatio="none"><path d="M0 10H${end}${[1200, 2400, 3600].filter((x) => x < end).map((x) => `M${x} 3V17`).join("")}" stroke="#7fa3ae80" vector-effect="non-scaling-stroke"/>${n.shots.map((x) => `<path d="M${x.s} 10v${(x.home ? 1 : -1) * (x.goal ? 10 : 2 + Math.min(1, (x.xg ?? .02) / .3) * 7)}" stroke="var(--${x.goal ? "ga" : "sv"})" stroke-width="${x.goal ? 3 : 1.6}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>`;
   }
-  function tickers(l) { root.dataset.tick = TICK;
+  function tickers(l) {
     tiles.forEach((t, id) => {
       const box = q(".tk", t.e), n = N.find((x) => x.id === id); if (!box || !n) return; const mine = l.filter((x) => x.n.id === id), sv = ON(n.g) || DONE(n.g) ? n.all.filter((g) => g.name && g.sa).map((g) => ({ id: "", c: "var(--fog)", kind: "Saves", name: short(g.name), note: `${g.sv} of ${g.sa}`, to: `data-p="${g.id}" data-of="${id}"` })) : [];
       const list = mine.slice(0, 12).concat(sv); t.e.classList.toggle("tks", !!list.length); if (!list.length) { box.innerHTML = t.row = ""; return; }
       const rail = box.firstChild || box.appendChild(document.createElement("span")), row = list.map((x) => `<span ${x.to} style="--k:${x.c}"><small>${x.kind}</small><b>${h(x.name)}</b><i>${x.note}</i></span>`).join(""), wide = box.clientWidth; if (!wide || (t.row === row && t.wide === wide)) return;
-      const fresh = list[0].id !== t.led, was = t.slide && !fresh ? t.slide.currentTime : 0; if (fresh && mine[0] && mine[0].fresh) run(box, "new"); t.row = row; t.wide = wide; t.led = list[0].id; if (t.slide) t.slide.cancel(); t.slide = null; rail.innerHTML = row; if (calm) return;
-      if (TICK === 3) { let g = q("svg", box); if (g) g.remove(); box.insertAdjacentHTML("beforeend", pulse(n)); }
-      if (TICK > 1) {
-        // one moment at a time: each holds, then the next slides up; the games take turns so the wall never jumps all at once
-        const m = list.length, hold = 3600, k = []; rail.innerHTML = row + row.slice(0, row.indexOf("</span>") + 7); if (m < 2) return; for (let i = 0; i < m; i++) k.push({ transform: `translateY(${(-i * 100) / (m + 1)}%)`, offset: i / m }, { transform: `translateY(${(-i * 100) / (m + 1)}%)`, offset: (i + .88) / m, easing: "cubic-bezier(.6,0,.2,1)" }); k.push({ transform: `translateY(${(-m * 100) / (m + 1)}%)`, offset: 1 });
-        t.slide = rail.animate(k, { duration: m * hold, iterations: Infinity }); t.slide.currentTime = was || (N.indexOf(n) * 790) % 2800; if (t.e.matches(":hover,:focus-visible")) t.slide.pause(); return;
-      }
-      const w = rail.scrollWidth; rail.innerHTML = row.repeat(1 + Math.ceil(wide / w)); t.slide = rail.animate([{ transform: "none" }, { transform: `translateX(${-w}px)` }], { duration: w / .03, iterations: Infinity }); t.slide.currentTime = was; if (t.e.matches(":hover,:focus-visible")) t.slide.pause();
+      const fresh = list[0].id !== t.led, was = t.slide && !fresh ? t.slide.currentTime : 0; if (fresh && mine[0] && mine[0].fresh) run(box, "new"); t.row = row; t.wide = wide; t.led = list[0].id; if (t.slide) t.slide.cancel(); t.slide = null; rail.innerHTML = row; const old = q("svg", box); if (old) old.remove(); box.insertAdjacentHTML("beforeend", pulse(n)); if (calm) return;
+      // one moment at a time: each holds, then the next slides up; the games take turns so the wall never jumps all at once
+      const m = list.length, hold = 3600, k = []; rail.innerHTML = row + row.slice(0, row.indexOf("</span>") + 7); if (m < 2) return; for (let i = 0; i < m; i++) k.push({ transform: `translateY(${(-i * 100) / (m + 1)}%)`, offset: i / m }, { transform: `translateY(${(-i * 100) / (m + 1)}%)`, offset: (i + .88) / m, easing: "cubic-bezier(.6,0,.2,1)" }); k.push({ transform: `translateY(${(-m * 100) / (m + 1)}%)`, offset: 1 });
+      t.slide = rail.animate(k, { duration: m * hold, iterations: Infinity }); t.slide.currentTime = was || (N.indexOf(n) * 790) % 2800; if (t.e.matches(":hover,:focus-visible")) t.slide.pause();
     });
   }
   if (FACES) for (const [e, f] of [["mouseover", "pause"], ["focusin", "pause"], ["mouseout", "play"], ["focusout", "play"]]) q("#znWall").addEventListener(e, (v) => { const b = v.target.closest(".zn-t"), t = b && !b.contains(v.relatedTarget) && [...tiles.values()].find((x) => x.e === b); if (t && t.slide) t.slide[f](); });
