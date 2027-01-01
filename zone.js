@@ -179,7 +179,7 @@
     e.querySelectorAll("[data-club]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.club === (mine.team || "")));
   }
   const choose = (x) => { mine = { ...mine, ...x }; if (!mine.team) delete mine.team; try { localStorage.setItem("goaliezone", JSON.stringify(mine)); } catch (e) { /* it still holds for this visit */ } laid = ""; draw(); settings(); root.dispatchEvent(new Event("mine")); };
-  window.ZONE_MINE = { skins: SKINS.slice(0, 1), next: NEXT, art: new URL("nhl/img/", HERE).href, clubs: CLUBS, team: () => mine.team, metal: (k) => M[k || mine.team], neutral: NEUTRAL, kit };   // My Vault (zone-games.js)
+  window.ZONE_MINE = { skins: SKINS.slice(0, 1), next: NEXT, art: new URL("nhl/img/", HERE).href, clubs: CLUBS, team: () => mine.team, metal: (k) => M[k || mine.team], neutral: NEUTRAL, kit, choose };   // My Vault (zone-games.js) and accounts (zone-account.js)
   // what is on screen, for the Share pictures (zone-share.js). big: the goalie of the moment filling the screen
   let star = null;
   window.ZONE_NOW = (big) => {
