@@ -29,7 +29,7 @@
 
   const BELL = LG ? null : window.GOALIE_ALERTS, FIRSTS = window.GOALIE_FIRSTS || {};   // which moments are worth an alert: goalie-alerts.js
 
-  const FACES = !LG, blank = new Set(); root.toggleAttribute("data-faces", FACES);   // the one switch for the headshots and the scroller: false brings the jerseys and the Latest list back
+  const FACES = !LG, blank = new Set(); root.toggleAttribute("data-faces", FACES); const BOX = FACES && (new URLSearchParams(location.search).get("box") || "A"); if (BOX) root.dataset.box = BOX === "A" && matchMedia("(max-width:700px)").matches ? "B" : BOX;   // the one switch for the headshots and the scroller: false brings the jerseys and the Latest list back
   // the goalies' own NHL headshots, everywhere but the Depth Charts and the Radar (Goldy, 2027-01-01); the NHL only. They stay on the NHL's own server. No picture (a call-up, an emergency goalie, a goalie new to the club, nobody named yet): the jersey, as before
   const mug = (g, iso = (N[0] || { g: {} }).g.start) => { const d = new Date(iso || Date.now()), y = d.getUTCFullYear() - (d.getUTCMonth() < 7); return FACES ? GRP_JERSEY.mug(`${y}${y + 1}`, g.team, g.id) : ""; }, worn_ = new Map();
   const head = (g, slot) => { const src = mug(g); if (!src || blank.has(src)) return big(g, slot); worn_.set(src + slot, () => big(g, slot)); return `<img class="hs" data-slot="${slot}" src="${src}" alt="${h(g.name)}" referrerpolicy="no-referrer">`; };
@@ -282,7 +282,7 @@
      The feed gives no time of day, so a moment that was there when the page opened gets an estimate from its game's start, and a new one the time it came in */
   const WON = "#ffc53d", stamps = new Map(), SHORT = 5; let more = "", logDay = "";
   function happened(n) {
-    const g = n.g, r = plays.get(n.id), read = off || re ? g.read : r, bell = (read || {}).bell, out = [], add = (id, s, kind, name, note, c, to) => out.push({ id: `${n.id}-${id}`, s, kind, name, note, c, to, n }), when_ = (s) => `P${Math.min(4, Math.floor(Math.max(0, s - 1) / 1200) + 1)}`.replace("P4", "OT");
+    const g = n.g, r = plays.get(n.id), read = off || re ? g.read : r, bell = (read || {}).bell, out = [], add = (id, s, kind, name, note, c, to) => out.push({ id: `${n.id}-${id}`, s, kind, name, note, c, to, n, who: +(/data-p="(\d+)/.exec(to) || [])[1] || (n.shots.find((y) => y.key === id) || {}).g }), when_ = (s) => `P${Math.min(4, Math.floor(Math.max(0, s - 1) / 1200) + 1)}`.replace("P4", "OT");
     n.shots.forEach((x) => { const gl = n.all.find((y) => y.id === x.g); if (x.goal) add(x.key, x.s, `Goal on ${gl ? h(short(gl.name)) : ""}`, short(x.by) || (x.home ? n.away : n.home), when_(x.s), "var(--bad,#ff7168)", `data-s="${x.key}" data-of="${n.id}"`); else if (gl && x.xg >= HUGE) add(x.key, x.s, `Big Save, ${chance(x)} odds`, short(gl.name), when_(x.s), "var(--sv)", `data-s="${x.key}" data-of="${n.id}"`); });
     ((read || {}).goals || []).filter((x) => x.open && !re).forEach((x) => add(`en${x.s}`, x.s, "Empty Net Goal", short(x.by) || (x.home ? n.home : n.away), when_(x.s), "var(--bad,#ff7168)", `data-g="${n.id}"`));
     if (!re && bell) bell.list.forEach((a) => add(a.id, a.at ?? 0, a.title, short(a.name) || a.team, when_(a.at ?? 0), GLOW[a.kind] || "var(--sv)", `data-p="${a.goalie}" data-of="${n.id}"`));
@@ -306,7 +306,32 @@
     const end = Math.max(3600, n.g.period > 3 ? 3900 : 0, ...n.shots.map((x) => x.s + 20));
     return `<svg viewBox="0 0 ${end} 20" preserveAspectRatio="none"><path d="M0 10H${end}${[1200, 2400, 3600].filter((x) => x < end).map((x) => `M${x} 3V17`).join("")}" stroke="#7fa3ae80" vector-effect="non-scaling-stroke"/>${n.shots.map((x) => `<path d="M${x.s} 10v${(x.home ? 1 : -1) * (x.goal ? 10 : 2 + Math.min(1, (x.xg ?? .02) / .3) * 7)}" stroke="var(--${x.goal ? "ga" : "sv"})" stroke-width="${x.goal ? 3 : 1.6}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>`;
   }
+  // one box per goalie (Goldy, 2027-01-01: "individual goalie boxes"): each goalie's own moments over the shots that goalie faced, on the game's clock, so the two lines of one game still match up
+  const DUO = `<span class="bx"></span><span class="m"></span><span class="bx"></span>`, BXI = `<canvas class="fr" aria-hidden="true"></canvas><span class="in"><span class="pc"></span><span class="nm"></span><span class="tk" aria-hidden="true"></span></span>`;
+  const own = (n, g) => { const end = Math.max(3600, n.g.period > 3 ? 3900 : 0, ...n.shots.map((x) => x.s + 20)), now = ON(n.g) ? Math.max(0, ...n.shots.map((x) => x.s)) : end;
+    return `<svg viewBox="0 0 ${end} 20" preserveAspectRatio="none" shape-rendering="crispEdges"><path d="M0 20H${end}${[1200, 2400, 3600].filter((x) => x < end).map((x) => `M${x} 0V20`).join("")}" stroke="#7fa3ae60" vector-effect="non-scaling-stroke"/>${n.shots.filter((x) => !!x.home === (g.team === n.home)).map((x) => `<path d="M${x.s} 20V${x.goal ? 0 : 20 - 5 - Math.min(1, (x.xg ?? .02) / .3) * 13}" stroke="var(--${x.goal ? "ga" : "sv"})"${x.g === g.id ? "" : ' opacity=".35"'} stroke-width="${x.goal ? 4 : 2}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>`; };
+  function duo(t, n, soon, p, c) {
+    const e = t.e; if (!t.duo) { t.duo = [{}, {}]; e.innerHTML = '<span class="tag"></span>' + DUO; e.querySelectorAll(".bx").forEach((b, i) => { b.innerHTML = BXI; b.style.setProperty("--k", col(i ? n.home : n.away)); t.duo[i].e = b; }); }
+    [n.a, n.b].forEach((g, i) => { const b = t.duo[i].e, s = start(n.g, i); set(q(".pc", b), face(g, n.g.start)); set(q(".nm", b), `<b>${g.name ? h(short(g.name)) : kit(g.team).name}</b>${soon ? `<small>${s ? (s.sure ? "Confirmed" : "Expected") : "TBD"}</small>` : ""}`); });
+    const sc = (i) => `<strong class="s">${soon ? "" : i ? n.g.hs : n.g.as}</strong>`;
+    set(q(".m", e), `<span class="sc"><u>${n.away}</u>${sc(0)}<i>${soon ? clock(n.g.start) : "–"}</i>${sc(1)}<u>${n.home}</u></span><small>${soon ? other(n.g.start) || "" : `${p} ${c}`}</small>${soon ? "" : '<span class="hl"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg><em>Highlights</em></span>'}`);
+  }
+  // the game's highlights, over its two boxes: every goal opens its video on NHL.com, every big save its place on the ice
+  function reel(e) {
+    const n = N.find((x) => x.id === +e.dataset.g), old = q(".rl", e); if (old) { old.remove(); e.classList.remove("rld"); return; }
+    const l = n.shots.filter((x) => x.goal || x.xg >= HUGE).sort((a, b) => b.goal - a.goal || b.xg - a.xg), o = document.createElement("span"); o.className = "rl"; e.classList.add("rld");
+    o.innerHTML = `<span class="rh"><b>Highlights</b><span class="x">Close</span></span><span class="rg">${l.slice(0, 8).map((x) => { const g = n.all.find((y) => y.id === x.g) || {}; return `<span class="ri" style="--k:var(${x.goal ? "--ga" : "--sv"})"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg><b>${h(short(x.goal ? x.by || "" : g.name || ""))}</b><small>${x.goal ? "Goal" : "Big Save"}</small><i>${when__(x.s)}</i></span>`; }).join("")}</span>`; e.append(o);
+  }
+  const when__ = (s) => `P${Math.min(4, Math.floor(Math.max(0, s - 1) / 1200) + 1)}`.replace("P4", "OT");
+  root.addEventListener("click", (v) => { const a = v.target.closest(".hl,.rl .x"); if (!a) return; v.stopPropagation(); v.preventDefault(); reel(a.closest(".zn-t")); }, true);
   function tickers(l) {
+    if (BOX) { tiles.forEach((t, id) => { const n = N.find((x) => x.id === id); if (!n || !t.duo) return; [n.a, n.b].forEach((g, i) => {
+      const d = t.duo[i], box = q(".tk", d.e), wide = box.clientWidth, on_ = ON(n.g) || DONE(n.g); d.e.classList.toggle("tks", on_); if (!on_ || !wide) return;
+      const list = l.filter((x) => x.n.id === id && x.who === g.id && x.kind !== "Win").slice(0, 8).map((x) => ({ ...x, kind: x.kind.replace(/^Goal on .*/, "Goal").replace(/(, \d+% odds)$/, "<em>$1</em>"), name: /^Goal/.test(x.kind) ? x.name : "" })); if (g.sa) list.push({ c: "var(--fog)", kind: "Saves", name: `${g.sv} of ${g.sa}`, note: "" });
+      const row = (list.length ? list : [{ c: "var(--fog)", kind: "No shots yet", name: "", note: "" }]).map((x) => `<span style="--k:${x.c}"><small>${x.kind}</small>${x.name ? `<b>${h(x.name)}</b>` : ""}<i>${x.note}</i></span>`).join(""); if (d.row === row && d.wide === wide && d.n === n.shots.length) return;
+      const m = list.length, was = d.slide && d.row === row ? d.slide.currentTime : 0; if (d.row && d.row !== row) run(box, "new"); d.row = row; d.wide = wide; d.n = n.shots.length; if (d.slide) d.slide.cancel(); d.slide = null; box.innerHTML = `<span class="ro"><span>${row}${m > 1 ? row.slice(0, row.indexOf("</span>") + 7) : ""}</span></span>${own(n, g)}`; if (calm || m < 2) return;
+      const k = [], hold = 3600; for (let j = 0; j < m; j++) k.push({ transform: `translateY(${(-j * 100) / (m + 1)}%)`, offset: j / m }, { transform: `translateY(${(-j * 100) / (m + 1)}%)`, offset: (j + .88) / m, easing: "cubic-bezier(.6,0,.2,1)" }); k.push({ transform: `translateY(${(-m * 100) / (m + 1)}%)`, offset: 1 });
+      d.slide = box.firstChild.firstChild.animate(k, { duration: m * hold, iterations: Infinity }); d.slide.currentTime = was || (N.indexOf(n) * 790 + i * 1700) % 3000; }); }); return; }
     tiles.forEach((t, id) => {
       const box = q(".tk", t.e), n = N.find((x) => x.id === id); if (!box || !n) return; const mine = l.filter((x) => x.n.id === id), sv = ON(n.g) || DONE(n.g) ? n.all.filter((g) => g.name && g.sa).map((g) => ({ id: "", c: "var(--fog)", kind: "Saves", name: short(g.name), note: `${g.sv} of ${g.sa}`, to: `data-p="${g.id}" data-of="${id}"` })) : [];
       const list = mine.slice(0, 12).concat(sv); t.e.classList.toggle("tks", !!list.length); if (!list.length) { box.innerHTML = t.row = ""; return; }
@@ -317,7 +342,7 @@
       t.slide = rail.animate(k, { duration: m * hold, iterations: Infinity }); t.slide.currentTime = was || (N.indexOf(n) * 790) % 2800; if (t.e.matches(":hover,:focus-visible")) t.slide.pause();
     });
   }
-  if (FACES) for (const [e, f] of [["mouseover", "pause"], ["focusin", "pause"], ["mouseout", "play"], ["focusout", "play"]]) q("#znWall").addEventListener(e, (v) => { const b = v.target.closest(".zn-t"), t = b && !b.contains(v.relatedTarget) && [...tiles.values()].find((x) => x.e === b); if (t && t.slide) t.slide[f](); });
+  if (FACES) for (const [e, f] of [["mouseover", "pause"], ["focusin", "pause"], ["mouseout", "play"], ["focusout", "play"]]) q("#znWall").addEventListener(e, (v) => { const b = v.target.closest(".zn-t"), t = b && !b.contains(v.relatedTarget) && [...tiles.values()].find((x) => x.e === b); if (t && t.slide) t.slide[f](); if (t && t.duo) t.duo.forEach((d) => d.slide && d.slide[f]()); });
   const more_ = (b, k, n, shown) => { const open = more === k; b.hidden = !open && n <= shown; b.setAttribute("aria-expanded", open); set(b, open ? "Show Less" : `Show All ${n}`); };
   let page = 0, turnAt = Date.now();
   function turn(step, to) {
@@ -336,7 +361,7 @@
   const face = (g, iso) => { const src = mug(g, iso), none = !src || blank.has(src); return `<span class="fc${none ? " js" : ""}" style="--k:${col(g.team)}">${none ? big(g, "tile") : `<img src="${src}" alt="${h(g.name)}" referrerpolicy="no-referrer">`}</span>`; };
   root.addEventListener("error", (e) => { const i = e.target; if (i.matches && i.matches(".fc img")) { blank.add(i.getAttribute("src")); wall(N, new Map()); } else if (i.matches && i.matches("img.hs")) { const src = i.getAttribute("src"); blank.add(src); i.outerHTML = worn_.get(src + i.dataset.slot)(); } }, true);
   // the game wears the Base frame, one club's color on each side, and all of it turns to an alert's color while one is on
-  const framed = (e) => { const c = FACES && q(".fr", e); if (!c || !c.clientWidth) return; const s = Math.min(.27, c.clientWidth / 1500), x = 50 * s, v = (k) => e.style.getPropertyValue(k), k = e.matches(".al") && v("--k"); e.style.setProperty("--top", `${112 * s - 5}px`); e.style.setProperty("--in", `${112 * s - 5}px ${x - 3}px ${58 * s - 3}px`); A.frame(c, "deck", x, 112 * s, c.clientWidth - 2 * x, c.clientHeight - 170 * s, s, k || v("--a"), k || v("--b")); };
+  const framed = (e) => { if (BOX && clean) return e.querySelectorAll(".bx").forEach((b) => { const c = q(".fr", b); if (!c.clientWidth) return; const z = BOX === "C" ? .17 : Math.min(.25, c.clientWidth / 1000), x = 50 * z, k = e.matches(".al") ? e.style.getPropertyValue("--k") : b.style.getPropertyValue("--k"); b.style.setProperty("--in", `${112 * z - 5}px ${x - 3}px ${58 * z - 3}px`); A.frame(c, "deck", x, 112 * z, c.clientWidth - 2 * x, c.clientHeight - 170 * z, z, k, k); }); const c = FACES && q(".fr", e); if (!c || !c.clientWidth) return; const s = Math.min(.27, c.clientWidth / 1500), x = 50 * s, v = (k) => e.style.getPropertyValue(k), k = e.matches(".al") && v("--k"); e.style.setProperty("--top", `${112 * s - 5}px`); e.style.setProperty("--in", `${112 * s - 5}px ${x - 3}px ${58 * s - 3}px`); A.frame(c, "deck", x, 112 * s, c.clientWidth - 2 * x, c.clientHeight - 170 * s, s, k || v("--a"), k || v("--b")); };
   function wall(N, fresh) {
     const box = q("#znWall"), cam = clean ? "clean" : over ? "plan" : "tile"; if (box.dataset.cam !== cam) { box.dataset.cam = cam; tiles.forEach((t) => t.e.remove()); tiles.clear(); } if (!N.length) { if (!on) { tiles.forEach((t) => t.e.remove()); tiles.clear(); } return; }
     N.forEach((n, i) => {
@@ -344,6 +369,7 @@
       if (!t) { const e = document.createElement("button"); e.type = "button"; e.className = "zn-t"; e.dataset.g = n.id; e.style.setProperty("--a", col(n.away)); e.style.setProperty("--b", col(n.home)); e.innerHTML = (FACES && clean ? '<canvas class="fr" aria-hidden="true"></canvas>' : "") + '<span class="glow"></span><span class="tag"></span><span class="h"></span><span class="pic"><span class="art"><canvas class="bg" aria-hidden="true"></canvas><canvas class="ice" aria-hidden="true"></canvas></span></span><span class="up"></span>' + (FACES && clean ? '<span class="tk" aria-hidden="true"></span>' : ""); t = { e, r: clean ? null : A.ice(q(".ice", e), cam, { calm }) }; tiles.set(n.id, t); }
       if (box.children[i] !== t.e) box.insertBefore(t.e, box.children[i] || null);
       const soon = !ON(n.g) && !DONE(n.g), [p, c] = soon ? ["", ""] : time(n.g); t.e.classList.toggle("soon", soon);
+      if (BOX && clean) { duo(t, n, soon, p, c); return; }
       const one = (x, i) => { const s = start(n.g, i); return `<span><b>${x.name ? h(short(x.name)).replace(/^\S\. /, "<u>$&</u>") : x.team}</b>${clean ? (FACES && soon && s ? `<small>${due(s)}</small>` : "") : soon ? `<small>${due(s)}</small>` : `<strong>${x.sv}</strong>`}</span>`; }, due = (s) => (s ? (s.sure ? "Confirmed" : "Expected") : LG ? "" : "TBD");
       // Clean: the two jerseys in every panel, before, during and after a game, with nothing under them once the game starts; before it, who is starting (Goldy, 2026-12-30)
       const worn = (x, i) => FACES && clean ? face(x, n.g.start) : `<span>${head(x, "tile")}${clean && soon && (start(n.g, 0) || start(n.g, 1)) ? `<small class="k">${start(n.g, i) ? due(start(n.g, i)) : "&nbsp;"}</small>` : ""}</span>`;
@@ -356,7 +382,7 @@
     const fit = (c) => { const r = Math.ceil(N.length / c), w = (bw - gap * (c - 1)) / c, t = Math.max(low, phone ? 0 : Math.min((bh - gap * (r - 1)) / r, w * (clean ? .66 : .78))); return { c, r, w, t, art: (clean ? Math.min(w, t * 1.7) : Math.min(w * (over ? .92 : .95), (t - (phone ? 74 : 100) - (over ? 10 : 0)) / (over ? 1 / ZONE_ARENA.sheet.plan : .3))) * (!phone && r * (low + gap) > bh + gap + 1 ? .5 : 1) }; };
     const best = phone ? fit((clean || N.some((n) => !ON(n.g) && !DONE(n.g))) && box.clientWidth < 480 ? 1 : 2) : [1, 2, 3, 4, 5].filter((c) => c <= Math.max(2, N.length)).map(fit).sort((a, b) => b.art - a.art || a.r - b.r)[0], u = Math.min(best.w, best.t * 1.7) / 100;
     box.style.cssText = `--cols:${best.c};--gap:${gap}px;--row:${Math.floor(best.t)}px;--art:${Math.round(best.art)}px;--u:${u.toFixed(3)}px`;
-    tiles.forEach((x) => { if (x.r) x.r.draw(); framed(x.e); const w = x.e.offsetWidth, t = x.e.offsetHeight; if (w) set(q(".glow", x.e), hud(w, t, x.e.style.getPropertyValue("--a"), x.e.style.getPropertyValue("--b"), ...x.lit)); });
+    tiles.forEach((x) => { if (x.r) x.r.draw(); framed(x.e); if (x.duo) return; const w = x.e.offsetWidth, t = x.e.offsetHeight; if (w) set(q(".glow", x.e), hud(w, t, x.e.style.getPropertyValue("--a"), x.e.style.getPropertyValue("--b"), ...x.lit)); });
   }
 
   /* ---------- one goalie: the attacking end at its real size, in feet. NHL: 85 wide, corners 28, goal line 11 out, blue line 64 from the goal line ---------- */
