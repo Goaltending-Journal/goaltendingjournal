@@ -27,6 +27,7 @@
     if (b.dataset.learn) { location.hash = `stats-101-${b.dataset.learn}`; go(); } else if (b.dataset.tool) open(b.dataset.tool === on ? "" : b.dataset.tool); else if (on && (b.dataset.cam || b.dataset.g || b.dataset.p || b.dataset.s || ["znTV", "znReplay", "znMini", "znCal"].includes(b.id))) open("");
   });
   root.addEventListener("mine", () => { const w = view.src && view.contentWindow; if (team() && w && w.GRP_CLUB) w.GRP_CLUB(team()); });   // a new favorite team in Settings
+  root.addEventListener("account", () => { if (on) open(""); });   // Sign Up, Account or Privacy opened (zone-account.js)
   addEventListener("keydown", (e) => { if (e.key === "Escape" && on) open(""); });
   const go = () => { const h = location.hash.slice(1); if (/^(stats|super)-grids?$/.test(h)) open("goalie-radar", "Stats Grid"); else if (/^stats-101/.test(h)) { open("goalie-radar", "Stats 101", LESSONS[h.slice(10)] || "s1-primer"); address(h); } else if (TOOLS[h]) open(h); else if (on) open(""); };
   addEventListener("hashchange", go); if (window.ZONE_WORDS) go(); else root.addEventListener("words", go, { once: true });

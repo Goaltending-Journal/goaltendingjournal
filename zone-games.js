@@ -1,4 +1,4 @@
-/* My Vault (Goldy, 2026-12-31: "where we'll host each user's Frames, Achievements, and collectibles"), opened at the top right of the NHL GoalieZone. No accounts yet, so everything stays on this device.
+/* My Vault (Goldy, 2026-12-31: "where we'll host each user's Frames, Achievements, and collectibles"), opened at the top right of the NHL GoalieZone. Signed out, everything stays on this device; signed in, it is saved to the account (zone-account.js).
    Three rooms: Frames (Base is owned; Coming Soon is a wall of the six Goldy picked on 2026-12-31, each in an example club's colors), Jerseys (your favorite team's is the first), and Games ("INSIDE the Vault"). Games and Badges are greyed out:
    Goldy (2026-12-31) wants Games greyed out and the Concentration Grid hidden for now, and will share the idea for Badges. To bring Games back, take it out of SOON.
    Concentration Grid (Goldy, 2026-12-30: something for goalies to do before the puck drops): 00 to 99 in a shuffled square, as many as you can tap in order in 60 seconds. The best score stays on this device. */
@@ -20,7 +20,7 @@
     b.classList.add("ok"); next++; if (next > 99) return over(); show(".nx b", two(next));
   }
   /* ---------- the three rooms ---------- */
-  const me = () => window.ZONE_MINE, ROOMS = { frames: "Frames", jerseys: "Jerseys", games: "Games", badges: "Badges" }, SOON = ["games", "badges"]; let room = "frames", skin = 0, peek = -1;   // peek: the coming frame taken off the wall for a closer look
+  const member = () => window.ZONE_ACCOUNT && ZONE_ACCOUNT.member(), me = () => window.ZONE_MINE, ROOMS = { frames: "Frames", jerseys: "Jerseys", games: "Games", badges: "Badges" }, SOON = ["games", "badges"]; let room = "frames", skin = 0, peek = -1;   // peek: the coming frame taken off the wall for a closer look
   // a frame wears a club's colors, or the ice blue
   const paint = (cv, art, own, s) => { const m = me(), pad = 60 * s + 2; ZONE_ARENA.frame(cv, art, pad, 112 * s, cv.clientWidth - 2 * pad, cv.clientHeight - 170 * s, s, ...(own ? [own[0], own[0], own[1]] : [m.neutral, m.neutral])); };
   const DRAW = {
@@ -36,6 +36,7 @@
     },
     // your first jersey is your favorite team's: picking one here is the same choice as in Settings (zone.js answers data-club)
     jerseys(e) {
+      if (member()) return window.ZONE_ACCOUNT.jerseys(e);   // signed in: any jersey, with your name and number (zone-account.js)
       const m = me(), t = m.team(); e.innerHTML = `<div class="jv">${m.clubs.map(([k, n]) => `<button type="button" data-club="${k === t ? "" : k}" aria-pressed="${k === t}" title="${n}" aria-label="${n}"><svg viewBox="0 0 60 47" aria-hidden="true">${GRP_JERSEY.art(m.kit(k))}</svg><b>${k}</b></button>`).join("")}</div><p class="sub">${t ? "Your first jersey. More are coming soon." : "Pick your team to claim your first jersey. More are coming soon."}</p>`;
     },
     games(e) { e.innerHTML = `<div class="cg"><div class="b"></div><div class="s"><h3>Concentration Grid</h3><div class="nx"><small></small><b></b></div><div class="tm"><small>Seconds</small><b></b></div><div class="bs"><small>Your best</small><b></b></div><button type="button" class="go"></button></div></div>`; deal(); },
@@ -45,18 +46,20 @@
     const b = q(".fv .big"); if (!b) return; const r = q(".fv").getBoundingClientRect(), f = (v) => Math.max(-.5, Math.min(.5, v));
     b.style.setProperty("--ry", f((e.clientX - r.left) / r.width - .5) * 9 + "deg"); b.style.setProperty("--rx", f((e.clientY - r.top) / r.height - .5) * -7 + "deg");
   });
-  const enter = (r) => { clearInterval(tick); tick = 0; room = r; box.innerHTML = `<div class="pl-t"><h2>My Vault</h2><div role="group" aria-label="My Vault">${Object.entries(ROOMS).map(([k, t]) => SOON.includes(k) ? `<button type="button" disabled title="Coming soon" aria-label="${t}, coming soon">${t}</button>` : `<button type="button" data-room="${k}" aria-pressed="${k === r}">${t}</button>`).join("")}</div></div><div class="rm" data-r="${r}"></div>`; DRAW[r](q(".rm")); };
+  const enter = (r) => { clearInterval(tick); tick = 0; room = r; box.innerHTML = `<div class="pl-t"><h2>My Vault</h2>${member() ? '<p class="saved">Your picks are saved to your account.</p>' : ""}<div role="group" aria-label="My Vault">${Object.entries(ROOMS).map(([k, t]) => SOON.includes(k) ? `<button type="button" disabled title="Coming soon" aria-label="${t}, coming soon">${t}</button>` : `<button type="button" data-room="${k}" aria-pressed="${k === r}">${t}</button>`).join("")}</div></div><div class="rm" data-r="${r}"></div>`; DRAW[r](q(".rm")); };
   const redraw = () => { if (!box.hidden && room !== "games") DRAW[room](q(".rm")); };
   function open(go) {
     clearInterval(tick); tick = 0; if (go) document.getElementById("znAll").click();
     box.hidden = !go; root.toggleAttribute("data-play", go); mini.setAttribute("aria-pressed", go); if (go) { enter(room); box.scrollIntoView({ block: "nearest" }); }
   }
+  window.ZONE_VAULT = (r) => { if (r) room = r; open(true); };
+  root.addEventListener("account", () => { if (!box.hidden) open(false); });   // Sign Up, Account or Privacy opened (zone-account.js)
   root.addEventListener("tool", () => { if (!box.hidden) open(false); });   // Depth Charts or the Season Oracle opened (zone-tools.js)
   root.addEventListener("mine", redraw); let wait = 0; addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(redraw, 150); });
   // tapping counts on the way down, so a fast hand never loses one; the keyboard still works through click
   box.addEventListener("pointerdown", (e) => { const b = e.target.closest("[data-n]"); if (b && e.button === 0) tap(b); });
   box.addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return; if (b.dataset.n) { if (!e.detail) tap(b); } else if (b.classList.contains("go")) deal();
+    const b = e.target.closest("button"); if (!b) return; if (b.dataset.n) { if (!e.detail) tap(b); } else if (room === "games" && b.classList.contains("go")) deal();
     else if (b.dataset.room) { enter(b.dataset.room); q(`[data-room=${room}]`).focus(); } else if (b.dataset.f) { skin = +b.dataset.f; peek = -1; redraw(); q(`[data-f="${skin}"]`).focus(); } else if (b.dataset.n2) { peek = +b.dataset.n2; redraw(); q(`[data-f="${skin}"]`).focus(); }
   });
   root.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || box.contains(b) || !e.isTrusted) return; if (b === mini) open(box.hidden); else if (!box.hidden && (b.dataset.cam || b.dataset.g || b.dataset.p || b.dataset.s || b.id === "znTV" || b.id === "znReplay" || b.id === "znCal")) open(false); });
