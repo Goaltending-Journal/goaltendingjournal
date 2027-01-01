@@ -1,4 +1,4 @@
-/* My Vault (Goldy, 2026-12-31: "where we'll host each user's Frames, Achievements, and collectibles"), opened at the bottom left of the NHL GoalieZone. No accounts yet, so everything stays on this device.
+/* My Vault (Goldy, 2026-12-31: "where we'll host each user's Frames, Achievements, and collectibles"), opened at the top right of the NHL GoalieZone. No accounts yet, so everything stays on this device.
    Three rooms: Frames (Base is yours; Signal and Scope are coming soon), Jerseys (your favorite team's is the first), and Games ("INSIDE the Vault"). Badges is greyed out until Goldy shares the idea.
    Concentration Grid (Goldy, 2026-12-30: something for goalies to do before the puck drops): 00 to 99 in a shuffled square, as many as you can tap in order in 60 seconds. The best score stays on this device. */
 (() => {
@@ -40,6 +40,7 @@
     clearInterval(tick); tick = 0; if (go) document.getElementById("znAll").click();
     box.hidden = !go; root.toggleAttribute("data-play", go); mini.setAttribute("aria-pressed", go); if (go) { enter(room); box.scrollIntoView({ block: "nearest" }); }
   }
+  root.addEventListener("tool", () => { if (!box.hidden) open(false); });   // Depth Charts or the Season Oracle opened (zone-tools.js)
   root.addEventListener("mine", redraw); let wait = 0; addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(redraw, 150); });
   // tapping counts on the way down, so a fast hand never loses one; the keyboard still works through click
   box.addEventListener("pointerdown", (e) => { const b = e.target.closest("[data-n]"); if (b && e.button === 0) tap(b); });
@@ -47,6 +48,6 @@
     const b = e.target.closest("button"); if (!b) return; if (b.dataset.n) { if (!e.detail) tap(b); } else if (b.classList.contains("go")) deal();
     else if (b.dataset.room) { enter(b.dataset.room); q(`[data-room=${room}]`).focus(); } else if (b.dataset.f) { skin = +b.dataset.f; redraw(); q(`[data-f="${skin}"]`).focus(); }
   });
-  root.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || box.contains(b) || !e.isTrusted) return; if (b === mini) open(box.hidden); else if (!box.hidden && (b.dataset.cam || b.dataset.g || b.dataset.p || b.dataset.s || b.id === "znTV" || b.id === "znReplay")) open(false); });
+  root.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || box.contains(b) || !e.isTrusted) return; if (b === mini) open(box.hidden); else if (!box.hidden && (b.dataset.cam || b.dataset.g || b.dataset.p || b.dataset.s || b.id === "znTV" || b.id === "znReplay" || b.id === "znCal")) open(false); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) open(false); });
 })();

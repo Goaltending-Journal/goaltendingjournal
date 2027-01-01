@@ -11,6 +11,16 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.66.0 · 31 December 2026
+
+- **Depth Charts**, the **Season Oracle**, **Super Grids** and **Scoring Maps** (new names for the Stats Super Grid and the Scoring Heat Map) now open inside GoalieZone, here and on goaliezone.tv.
+- **NHL Goalie Zone** is now a short page: GoalieZone.tv, a new guide called Inside GoalieZone, Advanced Stats 101, the 2027 Big Data Cup and Submit A Toolkit. Old links to the toolkits that moved open them on GoalieZone.tv.
+- **Depth Charts** in GoalieZone open on your favorite team if you picked one in Settings.
+- **Top bar** in two sets: the three views with full screen and pop-out, then Share, Settings, My Vault and the GRP. The date is back under the logo.
+- **Calendar:** a new icon beside the views opens the days. Look back at any night this season, with its final scores and every shot, or ahead at the games to come.
+- **Icons** catch a glimmer of light when you point at one or turn it on.
+- **Goalie list** on the right is slimmer, so the games get more room.
+
 ## v0.65.1 · 31 December 2026
 
 - **GoalieZone** shows last names only, in capitals, everywhere.

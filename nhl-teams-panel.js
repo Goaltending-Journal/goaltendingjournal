@@ -208,7 +208,7 @@
       <text class="ax" x="${(L + X) / 2}" y="${H - 8}" text-anchor="middle">Shots against per 60 → more</text>
       <text class="ax" transform="translate(13 ${(Tp + Y) / 2}) rotate(-90)" text-anchor="middle">Expected Goals per shot → more dangerous</text></svg>`;
   }
-  // Scoring heat map for the club in net (Goldy, 2026-12-22): the Scoring Heat Map's own contour lines and goal dots (goalies-advanced.js),
+  // Scoring heat map for the club in net (Goldy, 2026-12-22): Scoring Maps' own contour lines and goal dots (goalies-advanced.js),
   // for every shot on goal this club's goalies faced. GOAL_MAP.faced says which club was in net, so traded goalies count for the right one.
   const GOALS = window.GOAL_MAP && window.GOAL_MAP.faced && typeof gmCells === "function" ? window.GOAL_MAP : null;
   const HV = [["goals", "Goals"], ["shots", "Shots"], ["sv", "Save %"]], HS = [["all", "All"], ["0", "5v5"], ["1", "Penalty kill"]];
@@ -295,5 +295,6 @@
   // the daily job's own date, the older of the two feeds behind these charts, so a missed day shows (Goldy, 2026-12-29: show that we update daily)
   const day = [window.GOALIE_WIRE, window.GOALIE_OUT].filter(Boolean).map((x) => x.asOf).sort()[0], says = document.getElementById("tmDay");
   if (day && says) { says.innerHTML = `Updated daily &middot; <b>${new Date(day + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })}</b>`; says.hidden = false; }
-  select("ANA");   // always opens on Anaheim (Goldy, 2026-12-29)
+  // always opens on Anaheim (Goldy, 2026-12-29); inside GoalieZone it opens on the visitor's favorite team, if they picked one (zone-tools.js)
+  const fan = new URLSearchParams(location.search).get("club"); select(TEAMS[fan] ? fan : "ANA"); window.GRP_CLUB = (c) => { if (TEAMS[c]) select(c); };
 })();

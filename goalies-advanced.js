@@ -30,6 +30,8 @@ const gm = {
   dim: store.get("gm:dim","3d"), cam: "point"
 };
 if(gm.dim!=="3d") gm.dim="2d";
+// the 3D rink (and, inside GoalieZone, the Natural Stat Trick files) waits until the heat map is opened
+const gmOpen = new Promise(r=>{ const s=document.getElementById("gmSec"), t=()=>{ if(s.classList.contains("on")) r(); }; new MutationObserver(t).observe(s,{attributes:true,attributeFilter:["class"]}); t(); });
 if(!GM_VIEWS.some(v=>v[0]===gm.view)) gm.view="goals";
 if(!GM_STR.some(v=>v[0]===gm.str)) gm.str="all";
 
@@ -76,7 +78,7 @@ function gmAt(a, x, y){
   const X=Math.max(0,Math.min(GF_W-1.001,x*GF)), Y=Math.max(0,Math.min(GF_H-1.001,y*GF)), i=X|0, j=Y|0, u=X-i, v=Y-j, k=j*GF_W+i;
   return (a[k]*(1-u)+a[k+1]*u)*(1-v)+(a[k+GF_W]*(1-u)+a[k+GF_W+1]*u)*v;
 }
-// o is a map other than the Scoring Heat Map's own (NHL Depth Charts): {g, view, dots, shots, league, id}
+// o is a map other than Scoring Maps' own (NHL Depth Charts): {g, view, dots, shots, league, id}
 function gmCells(o){
   const g=o?o.g:gmGoalie(), view=o?o.view:gm.view, shots=o?o.shots:gmShots(!!g);
   return {g, view, shots, league: view==="sv"&&g ? (o?o.league:gmShots(false)) : null, dots:o?o.dots:gm.dots, id:o?o.id:"gm"};
@@ -221,7 +223,7 @@ function gm3dShow(c){
   if(gm3d){ if(!host.querySelector(".gm3d-canvas")) { host.innerHTML=""; gm3d.destroy(); gm3d=null; } }
   if(gm3d){ gm3d.update(c,{view:gm.view,dots:gm.dots&&gm.view!=="sv"}); return; }
   host.innerHTML=`<p class="gm3d-msg">Loading the 3D rink…</p>`;
-  gm3dLoading = gm3dLoading || import("./goal-map-3d.js");
+  gm3dLoading = gm3dLoading || gmOpen.then(()=>import("./goal-map-3d.js"));
   gm3dLoading.then(mod=>{
     if(gm.dim!=="3d" || gm3d) return;
     host.innerHTML="";
@@ -373,6 +375,7 @@ $("#dzGoalie").addEventListener("change",e=>{ nst.id=e.target.value; store.set("
 ["#nstSec","#dzSec"].forEach(sel=>$(sel).addEventListener("mouseleave",hideTip));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",renderNst);
 (async function loadNst(){
+  if(document.documentElement.classList.contains("inzone")) await gmOpen;
   try{
     const S = await fetch(NST_DIR+"summary.json",{cache:"no-cache"}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
     nst.summary=S;

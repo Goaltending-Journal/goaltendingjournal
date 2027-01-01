@@ -2,7 +2,7 @@
    to "Overhead" and a grid button for every game at once.
    Reads the NHL's live feed through our own relay (live-relay/worker.js on Cloudflare), with live-read.js for the shots and expected goals.
    If the feed is down the relay's backup (PuckAPI) still gives saves and goals against. The arena and frame are zone-rink.js, the look is zone.css, the jerseys goalie-jersey.js.
-   The address keeps the game on screen: /nhl/#2026020640; #replay starts the latest night again. */
+   The address keeps the game and the day on screen: /nhl/?date=2026-12-29#2026020640; #replay starts the latest night again. */
 (async () => {
   const HERE = document.currentScript.src, RELAY = "https://live-goalie-zone.goalieresearch.workers.dev", SCALE = (window.IMPACT || {}).scale || 1, HUGE = .2, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const q = (s, e = document) => e.querySelector(s), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), sum = (a, f) => a.reduce((n, x) => n + f(x), 0);
@@ -15,7 +15,7 @@
   const number = (id) => (BIOS[id] || [])[2] || NUMS[id] || "", kit = (t) => TEAMS[t] || { primary: "#33444a", secondary: "#ffffff" }, sur = (n) => (String(n).split(" ").slice(1).join(" ") || String(n)).toUpperCase(), short = (n) => (N.some((g) => g.all.some((x) => x.name !== n && x.name.includes(" ") && sur(x.name) === sur(n))) ? `${n[0]}. ` : "") + sur(n);   // OETTINGER: last names in capitals everywhere (Goldy, 2026-12-31), with an initial only when a goalie tonight shares it
   const drawn = new Map(), big = (g, slot) => { const k = [slot, g.team, g.no, g.name].join("|"); if (!drawn.has(k)) drawn.set(k, GRP_JERSEY.jersey(kit(g.team), g.no, g.name)); return drawn.get(k); };   // one drawing per goalie and place: a copy would lose its shape when the first is hidden
 
-  let games = [], day = "", when = 0, fails = 0, spare = false, timer = 0, busy = false, re = null;   // re: Replay the Night
+  let games = [], day = "", when = 0, fails = 0, spare = false, timer = 0, busy = false, re = null, off = null;   // re: Replay the Night; off: another day, picked on the calendar
   let on = +location.hash.slice(1) || 0, one = 0, tv = false, tvAt = 0, over = false, clean = true, picked = null;   // clean: the Clean view, All Games without rinks, which opens first (Goldy, 2026-12-30); on: the game open (0 = All Games); one: the goalie up close; over: the Overhead camera; picked: the shot whose card is open
   const plays = new Map(), had = new Map(), had2 = new Map();   // plays: each game's last read; had, had2: shots and score already shown
   const sg = (v) => (v == null ? "–" : (v >= .05 ? "+" : v <= -.05 ? "−" : "") + Math.abs(v).toFixed(1)), tone = (v) => (v == null ? "" : v >= .05 ? "pos" : v <= -.05 ? "neg" : ""), pct = (sv, sa) => (sa ? (sv / sa).toFixed(3).replace(/^0/, "") : "–"), chance = (x) => Math.round(x.xg * 100) + "%";
@@ -66,11 +66,11 @@
   const start = (g, i) => { const p = (((window.STARTERS || {}).games || {})[g.id] || [])[i]; return p ? { id: p[0], name: p[1], sure: p[2] } : null; };
   // a game with its two goalies in net now (a, b), everyone who has played (all) and every shot with a spot on the ice
   function look(g) {
-    const r = re ? g.read : plays.get(g.id) || { goalies: {}, shots: [], goals: [] }, by = new Map(); r.shots.forEach((s) => { if (!by.has(s.g)) by.set(s.g, []); by.get(s.g).push(s); });
+    const r = re || off ? g.read || { goalies: {}, shots: [], goals: [] } : plays.get(g.id) || { goalies: {}, shots: [], goals: [] }, by = new Map(); r.shots.forEach((s) => { if (!by.has(s.g)) by.set(s.g, []); by.get(s.g).push(s); });
     const goalie = (id, s, team) => { const xs = s.filter((x) => x.x != null), x = sum(xs, (z) => z.xg), ga = sum(s, (z) => z.goal), p = r.goalies[id] || {}; let run = 0; for (let i = s.length; i-- && !s[i].goal;) run++;
       return { id, name: p.name || (byId.get(id) || {}).name || "", no: p.no || number(id), team, s, sa: s.length, ga, sv: s.length - ga, x, up: xs.length ? x - sum(xs, (z) => z.goal) : null, run, g }; };
     let all = [...by].map(([id, s]) => goalie(id, s, s[0].home ? g.home : g.away));
-    if (!re && spare && r.spare) all = r.spare.map((b) => ({ ...goalie(b.id, [], b.team), name: b.name, sa: b.saves + b.ga, sv: b.saves, ga: b.ga, x: null, run: null }));
+    if (!re && !off && spare && r.spare) all = r.spare.map((b) => ({ ...goalie(b.id, [], b.team), name: b.name, sa: b.saves + b.ga, sv: b.saves, ga: b.ga, x: null, run: null }));
     const side = (home) => { const s = r.shots.filter((x) => x.home === home).pop(), team = home ? g.home : g.away, me = s && all.find((x) => x.id === s.g) || all.filter((x) => x.team === team).pop(); if (me) return me; const p = start(g, home); return p ? goalie(p.id, [], team).name ? goalie(p.id, [], team) : { ...goalie(p.id, [], team), name: p.name } : { ...goalie(0, [], team), name: "" }; };
     return { g, id: g.id, away: g.away, home: g.home, a: side(0), b: side(1), all, shots: r.shots.filter((x) => x.x != null), goalies: r.goalies };
   }
@@ -115,7 +115,7 @@
   /* ---------- the lists beside the wall ---------- */
   const last = short;
   const rank = (G) => '<h2><abbr title="Goals Saved Above Expected">GSAx</abbr></h2>' + G.map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(last(x.name))}</b><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("");
-  const top = (B) => (B.length ? "<h2>Best Saves<small>Chance of a goal</small></h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(last(x.who.name))}</b><strong>${chance(x)}</strong></button>`).join("");
+  const top = (B) => (B.length ? "<h2>Best Saves<small>Goal odds</small></h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(last(x.who.name))}</b><strong>${chance(x)}</strong></button>`).join("");
   function hot(G, live) {
     const zero = G.filter((x) => x.sa >= 10 && !x.ga && x.run != null).sort((x, y) => y.sv - x.sv).slice(0, 2), fit = G.filter((x) => ON(x.g) || !live), roll = fit.filter((x) => x.run >= 5).sort((x, y) => y.run - x.run)[0];
     const siege = fit.filter((x) => ON(x.g) && x.s.length).map((x) => { const end = Math.max(...N.find((n) => n.g === x.g).shots.map((s) => s.s)); return [x, x.s.filter((s) => s.s > end - 600).length]; }).filter((x) => x[1] >= 5).sort((x, y) => y[1] - x[1])[0];
@@ -156,13 +156,13 @@
   // what is on screen, for the Share pictures (zone-share.js). big: the goalie of the moment filling the screen
   let star = null;
   window.ZONE_NOW = (big) => {
-    const n = big && star ? N.find((y) => y.id === star.n) : N.find((y) => y.id === on), goalie = big ? star && star.g : n && one && n.all.find((x) => x.id === one), x = n && !goalie && picked && n.shots.find((y) => y.key === picked), night = [...N].sort((a, b) => heat(b) - heat(a)), at_ = re ? re.date : day;
+    const n = big && star ? N.find((y) => y.id === star.n) : N.find((y) => y.id === on), goalie = big ? star && star.g : n && one && n.all.find((x) => x.id === one), x = n && !goalie && picked && n.shots.find((y) => y.key === picked), night = [...N].sort((a, b) => heat(b) - heat(a)), at_ = re ? re.date : off ? off.date : day;
     return { kind: !N.length ? "" : !n ? "night" : goalie ? "goalie" : !ON(n.g) && !DONE(n.g) ? "soon" : x ? "shot" : "game", cam: !n && clean ? "clean" : over ? "over" : "feed", n, goalie, x, title: big && star ? star.title : "", games: N, night, live: N.some((y) => ON(y.g)), date: at_ ? new Date(at_ + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "", stamp: at_ };
   };
   window.ZONE_WORDS = { short, last: (x) => last(x), sg, tone, pct, chance, at, status, clock, on: ON, done: DONE, col, paint, kit, number, start, season, kind: (t) => kind(t), names: (x) => names(x), high: (g) => g.s.filter((x) => x.xg >= .15).length }; root.dispatchEvent(new Event("words"));
 
   function draw() {
-    N = (re ? replayed() : games).map(look); if (on && when && !N.some((n) => n.id === on)) { on = 0; one = 0; }
+    const list = off ? off.games : games; N = (re ? replayed() : list).map(look); if (on && (when || off) && !N.some((n) => n.id === on)) { on = 0; one = 0; }
     const played = N.filter((n) => ON(n.g) || DONE(n.g)), live = N.some((n) => ON(n.g)), G = N.flatMap((n) => n.all).sort((a, b) => (b.up ?? -99) - (a.up ?? -99)), best = N.flatMap((n) => n.shots.filter((x) => !x.goal).map((x) => ({ ...x, who: n.all.find((y) => y.id === x.g) }))).filter((x) => x.who).sort((a, b) => b.xg - a.xg).filter((x, i, l) => l.findIndex((y) => y.g === x.g) === i).slice(0, 8);
     // what is new since the last draw: shots per game, and goals
     const fresh = new Map(); N.forEach((n) => { const k = had.get(n.id); if (k != null && n.shots.length > k && n.shots.length - k < 14) fresh.set(n.id, n.shots.slice(k)); had.set(n.id, n.shots.length); });
@@ -171,12 +171,12 @@
     if (tv && now > tvAt) { const s = goals[0]; if (s) { on = s.id; tvAt = now + 15e3; } else if (on) { on = 0; tvAt = now + 3e4; } else if (pool.length) { on = [...pool].sort((a, b) => heat(b) - heat(a))[0].id; tvAt = now + 2e4; } one = 0; }
 
     const long = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-    q("#znState").toggleAttribute("data-day", !!(re || when && games.length));
-    set(q("#znState"), re ? `<b>Replay</b> ${h(long(re.date))}` : !when ? (fails ? "The scores aren't loading. Trying again shortly." : "Getting tonight's games") : !games.length ? "No NHL games today" : `${live ? "<b>Live</b> " : ""}${h(long(day))}${live && now - when > 9e4 ? `, last update ${clock(when)}` : ""}`);
-    const last1 = (window.IMPACT || {}).last, rb = q("#znReplay"), word = re ? (re.t < re.end ? "Stop the replay" : "Back to tonight") : "Replay the night"; rb.hidden = !re && (live || (!when && !fails) || !(played.length || last1)); rb.ariaLabel = rb.title = word; rb.classList.toggle("on", !!re);
+    q("#znState").toggleAttribute("data-day", !!(re || off || when && games.length));
+    set(q("#znState"), re ? `<b>Replay</b> ${h(long(re.date))}` : off ? `${h(long(off.date))}${list.length ? "" : ", no games"}` : !when ? (fails ? "The scores aren't loading. Trying again shortly." : "Getting tonight's games") : !games.length ? "No NHL games today" : `${live ? "<b>Live</b> " : ""}${h(long(day))}${live && now - when > 9e4 ? `, last update ${clock(when)}` : ""}`);
+    const last1 = (window.IMPACT || {}).last, rb = q("#znReplay"), word = re ? (re.t < re.end ? "Stop the replay" : off ? "Back to the final scores" : "Back to tonight") : "Replay the night"; rb.hidden = !re && (off ? !played.length : live || (!when && !fails) || !(played.length || last1)); rb.ariaLabel = rb.title = word; rb.classList.toggle("on", !!re);
     const n = N.find((x) => x.id === on), v = q("#znGame"), soon = n && !ON(n.g) && !DONE(n.g), me = n && one && n.all.find((x) => x.id === one), show = soon ? "soon" : me ? "one" : "duel";
     root.dataset.view = on ? "game" : "wall"; root.dataset.cam = over && show === "duel" ? "over" : "feed"; const f = document.activeElement, keep = f && f.closest("#znGames,#znRank,#znSaves,#znHeat,#znWall,#znDuel") && ["g", "s", "p"].map((k) => f.dataset[k] && [f.parentElement.closest("[id]").id, k, f.dataset[k]]).find(Boolean);
-    root.dataset.wall = clean ? "clean" : over ? "over" : "feed"; q("#znViews").hidden = show !== "duel"; root.querySelectorAll("#znViews button").forEach((b) => { const c = b.dataset.cam; b.setAttribute("aria-pressed", c === (!n && clean ? "clean" : over ? "over" : "feed")); }); q("#znAll").setAttribute("aria-pressed", !on);
+    root.dataset.wall = clean ? "clean" : over ? "over" : "feed"; days(); root.querySelectorAll("#znViews [data-cam]").forEach((b) => { const c = b.dataset.cam; b.hidden = show !== "duel"; b.setAttribute("aria-pressed", c === (!n && clean ? "clean" : over ? "over" : "feed")); }); q("#znAll").setAttribute("aria-pressed", !on);
 
     root.classList.toggle("many", N.length > 12); set(q("#znGames"), N.map(gm).join(""));
     if (n) {
@@ -192,8 +192,8 @@
       if (show !== "duel") { feed.show([], null, true); seenGame = ""; }
     }
     const look_ = [on, over, show, W, H, phone, n && n.away].join(); if (look_ !== laid) { laid = look_; lay(); frames(n); }
-    card(); wall(n ? [] : N, fresh);
-    set(q("#znRank"), rank(G)); set(q("#znSaves"), top(best)); set(q("#znHeat"), heatHtml(hot(G, live))); q("#znLate").hidden = !spare || !!re; alerts(); turn(0); q("#znSide").hidden = !G.length;
+    q("#znSide").hidden = !G.length; card(); wall(n ? [] : N, fresh);
+    set(q("#znRank"), rank(G)); set(q("#znSaves"), top(best)); set(q("#znHeat"), heatHtml(hot(G, live))); q("#znLate").hidden = !spare || !!re || !!off; alerts(); turn(0);
     const every = [...fresh.values()].flat(), logo = q("#znAll"), beat = every.some((x) => x.goal) ? "goal" : (n ? fresh.get(n.id) : every.length && every) ? "save" : "";   // the logo: red for a goal in any game, green for a shot on screen
     if (beat && !(beat === "save" && logo.classList.contains("goal"))) { logo.classList.remove("save"); run(logo, beat); clearTimeout(rest); rest = setTimeout(() => logo.classList.remove("save", "goal"), 3000); }
     goals.forEach((x) => root.querySelectorAll(`.zn-g[data-g="${x.id}"],.zn-t[data-g="${x.id}"]`).forEach((e) => run(e, "hit")));
@@ -211,7 +211,7 @@
   }
   // alerts: goalie-alerts.js decides them. Each one gets a small panel on the right, and the game's own panel lights up with its biggest one
   const GLOW = { sh: "#ff5a52", three: "#ff5a52", ebug: "#ff5a52", ebugin: "#ff5a52", change: "#ff5a52", tied: "#ffc53d", goal: "#ffc53d", assist: "#ffc53d" }, BRIEF = { duel: "Goalie Duel", tied: "Final 2:00", debutwatch: "Debut Watch", firstwatch: "Rookie Lap", ebugin: "EBUG", ebug: "EBUG" }, bells = new Map();
-  const rung = () => (!BELL || re ? [] : N.flatMap((n) => {
+  const rung = () => (!BELL || re || off ? [] : N.flatMap((n) => {
     const g = n.g, { sit, ...x } = g, r = plays.get(n.id), full = (a) => a.name || (byId.get(a.goalie) || {}).name || [n.a, n.b].filter((y) => y.id === a.goalie).map((y) => y.name)[0] || "", who = (a) => last(full(a)), mmss = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
     return BELL.now({ ...x, live: ON(g), over: DONE(g), ...(spare ? {} : { sit }) }, (r && r.bell) || null, [0, 1].map((i) => (start(g, i) || {}).id), FIRSTS).filter((a) => a.on || BIG[a.kind]).map((a) => ({ ...a, game: n.id, full: full(a), brief: BRIEF[a.kind] || a.title,
       name: a.kind === "duel" ? [n.a, n.b].map((y) => last(y.name)).join(", ") : a.kind === "tied" ? `${n.away} ${g.as}, ${n.home} ${g.hs}` : who(a) || a.team, note: a.left != null ? mmss(a.left) : ["donut", "tied"].includes(a.kind) ? g.clock.replace(/^0/, "") : ON(g) ? a.team : clock(g.start) }));
@@ -294,8 +294,8 @@
     if (re) { clearInterval(re.tick); re = null; clear(); draw(); return poll(); }
     const b = q("#znReplay"); b.disabled = true;
     try {
-      let list = games.filter((g) => DONE(g) && plays.has(g.id)).map((g) => ({ g, r: plays.get(g.id) })), date = day;
-      if (!list.length) { const n = window.IMPACT.last; date = n.date; list = (await Promise.all(n.ids.map((id) => read(`/game/${id}`).then((j) => ({ g: { id, away: j.awayTeam.abbrev, home: j.homeTeam.abbrev, as: j.awayTeam.score, hs: j.homeTeam.score, start: j.startTimeUTC, last: (j.gameOutcome || {}).lastPeriodType }, r: ready(LIVE_READ.game(j), id) })).catch(() => null)))).filter(Boolean); }
+      let list = (off ? off.games.filter((g) => DONE(g) && g.read).map((g) => ({ g, r: g.read })) : games.filter((g) => DONE(g) && plays.has(g.id)).map((g) => ({ g, r: plays.get(g.id) }))), date = off ? off.date : day;
+      if (!list.length && !off) { const n = window.IMPACT.last; date = n.date; list = (await Promise.all(n.ids.map((id) => read(`/game/${id}`).then((j) => ({ g: { id, away: j.awayTeam.abbrev, home: j.homeTeam.abbrev, as: j.awayTeam.score, hs: j.homeTeam.score, start: j.startTimeUTC, last: (j.gameOutcome || {}).lastPeriodType }, r: ready(LIVE_READ.game(j), id) })).catch(() => null)))).filter(Boolean); }
       list = list.filter((x) => x.r.shots.length); if (!list.length) throw new Error("no games");
       list.forEach((x) => { x.g = { ...x.g, end: x.g.last && x.g.last !== "REG" ? Math.max(3660, ...x.r.shots.map((s) => s.s), ...x.r.goals.map((s) => s.s)) : 3600 }; });
       clearTimeout(timer); re = { t: 0, list, date, end: Math.max(...list.map((x) => x.g.end)) }; clear();
@@ -304,11 +304,33 @@
     b.disabled = false;
   }
 
+  /* ---------- the calendar (Goldy, 2026-12-31): five days at a time, two back and two ahead to start, from schedule-data.js. A past night reads each game's plays when it is opened; tonight keeps its live feed ---------- */
+  const DAYS = (window.SCHEDULE || {}).days || {}, ENDS = Object.keys(DAYS).sort(), seen = new Map(); let cal = "";   // cal: the day in the middle of the strip, "" when it is closed
+  const shift = (d, n) => { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }, today = () => day || new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }), within = (d) => (d < ENDS[0] ? ENDS[0] : d > ENDS[ENDS.length - 1] ? ENDS[ENDS.length - 1] : d);
+  const dated = (d, o) => new Date(d + "T12:00:00").toLocaleDateString("en-US", o);
+  function days() {
+    const e = q("#znDays"), b = q("#znCal"); b.hidden = !ENDS.length; b.setAttribute("aria-expanded", !!cal); e.hidden = !cal; root.toggleAttribute("data-days", !!cal); if (!cal) return;
+    const now = today(), cur = off ? off.date : now, arrow = (n, d, t) => `<button type="button" data-step="${n}" aria-label="${t}"${n < 0 ? (shift(cal, -2) <= ENDS[0] ? " disabled" : "") : shift(cal, 2) >= ENDS[ENDS.length - 1] ? " disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`;
+    set(e, arrow(-5, "M14.500 6l-6 6 6 6", "Earlier days") + [-2, -1, 0, 1, 2].map((i) => { const d = shift(cal, i), n = d === day ? games.length : (DAYS[d] || []).length; return `<button type="button" data-day="${d}" aria-pressed="${d === cur}"><b>${d === now ? "Today" : dated(d, { weekday: "short" })}</b><span>${dated(d, { month: "short", day: "numeric" })}</span><small>${n ? `${n} game${n > 1 ? "s" : ""}` : "No games"}</small></button>`; }).join("") + arrow(5, "M9.500 6l6 6-6 6", "Later days") + `<label title="Pick any day"><span>Pick a Day</span><input type="date" aria-label="Pick any day" min="${ENDS[0]}" max="${ENDS[ENDS.length - 1]}" value="${cur}"></label>`);
+  }
+  async function pick(d) {
+    if (re) { clearInterval(re.tick); re = null; }
+    const mineDay = off = !d || d === today() ? null : { date: d, games: (DAYS[d] || []).filter((g) => TEAMS[g[1]] && TEAMS[g[2]]).map(([id, away, home, start, as, hs, last]) => seen.get(id) || { id, away, home, start, state: as == null ? "FUT" : "OFF", as: as || 0, hs: hs || 0, last, period: 3 }) };
+    clear(); q("#znAlerts").seen = 0; draw(); if (!off) return poll();
+    await Promise.all(mineDay.games.filter((g) => !g.read && (DONE(g) || Date.parse(g.start) < Date.now())).map(async (g) => {
+      try { const p = await read(`/game/${g.id}`), r = ready(LIVE_READ.game(p), g.id), o = p.periodDescriptor || {}; if (!["OFF", "FINAL"].includes(p.gameState)) return;
+        Object.assign(g, { read: r, state: "OFF", as: p.awayTeam.score ?? g.as, hs: p.homeTeam.score ?? g.hs, period: o.number || 3, last: (p.gameOutcome || {}).lastPeriodType || o.periodType || g.last }); seen.set(g.id, g); } catch (e) { /* the final score still shows; picking the day again tries again */ }
+    }));
+    if (off === mineDay && !re) { had.clear(); had2.clear(); draw(); }
+  }
+  q("#znDays").addEventListener("change", (e) => { const d = e.target.value; if (d && e.target.validity.valid) { cal = d; pick(d); } });
+  q("#znDays").addEventListener("click", (e) => { const i = e.target.closest("label") && q("#znDays input"); if (i && i.showPicker) { e.preventDefault(); try { i.showPicker(); } catch (x) { i.focus(); } } });
+
   /* ---------- TV Mode: nothing but the games, moving between the wall and the biggest moment by itself ---------- */
   let awake = null, beat = 0;
   async function television(go) {
     tv = go; root.classList.toggle("tv", go); q("#znTV").ariaLabel = q("#znTV").title = go ? "Leave TV mode" : "TV mode"; q("#znTV").setAttribute("aria-pressed", go); clearInterval(beat);
-    if (go) { on = 0; one = 0; tvAt = Date.now() + 3e4; beat = setInterval(() => re || draw(), 5000); try { await document.documentElement.requestFullscreen(); } catch (e) { /* phones without it still get the clean view */ } try { awake = await navigator.wakeLock.request("screen"); } catch (e) { /* the screen may dim */ } }
+    if (go) { off = null; cal = ""; on = 0; one = 0; tvAt = Date.now() + 3e4; beat = setInterval(() => re || draw(), 5000); try { await document.documentElement.requestFullscreen(); } catch (e) { /* phones without it still get the clean view */ } try { awake = await navigator.wakeLock.request("screen"); } catch (e) { /* the screen may dim */ } }
     else { if (document.fullscreenElement) document.exitFullscreen(); if (awake) awake.release(); awake = null; }
     draw();
   }
@@ -316,7 +338,7 @@
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && tv) television(false); });
 
   /* ---------- the controls ---------- */
-  const keepAddress = () => history.replaceState(null, "", location.pathname + (on ? `#${on}` : ""));
+  const keepAddress = () => history.replaceState(null, "", location.pathname + (off ? `?date=${off.date}` : "") + (on ? `#${on}` : ""));
   const go = (id, p = 0) => { if (id !== on || p) picked = null; on = id; one = p; tvAt = Date.now() + 3e4; keepAddress(); draw(); if (phone) q("#znIn").scrollTo({ top: 0 }); };
   root.addEventListener("click", (e) => {
     // the NHL's video opens in a small window over the game; without one (phones) the link opens as usual
@@ -324,6 +346,8 @@
     if (!q("#znSet").hidden && !e.target.closest("#znSet,#znGear")) settings(false);
     const b = e.target.closest("button"); if (!b) { const x = e.target.classList.contains("ice") && under(e); if (x) open(x); else if (!e.target.closest("#znShot")) { picked = null; card(); } return; }
     if (b.id === "znShut") { settings(false); return q("#znGear").focus(); } if (b.id === "znGear") return settings(q("#znSet").hidden); if ("club" in b.dataset) return choose({ team: b.dataset.club });
+    if (b.id === "znCal") { if (cal && !on && !root.dataset.tool && !root.dataset.play) { cal = ""; return off ? pick("") : draw(); } if (!cal) cal = within(off ? off.date : today()); return go(0); }
+    if (b.dataset.day) return pick(b.dataset.day); if (b.dataset.step) { cal = within(shift(cal, +b.dataset.step)); return draw(); }
     if (b.id === "znReplay") return replay(); if (b.id === "znTV") return television(!tv);
     if (b.dataset.turn) return turn(0, +b.dataset.turn); if (b.dataset.cam) { const c = b.dataset.cam; if (c === "clean") { clean = true; over = false; picked = null; if (on) return go(0); return draw(); } if (!on) clean = false; over = c === "over"; picked = null; return draw(); } if ("shut" in b.dataset) { picked = null; return card(); }
     if (b.id === "znPop") return void window.open(location.href, "goaliezone", "popup,width=1440,height=900");
@@ -331,6 +355,10 @@
     if (s) { const n = N.find((x) => x.id === +of), x = n && n.shots.find((y) => y.key === s); if (x) { if (on !== +of || one) go(+of); open(x, true); } }
     else if (p) go(of ? +of : on, +p); else if (g != null) go(+g);
   });
+  // the glimmer (Goldy, 2026-12-31): a streak of light runs across an icon when you point at it and when you turn it on. A white copy of the icon shows through a moving slit (zone.css)
+  const ICONS = "#znBar button,#znMore :is(button,a),#znDays [data-step]", glimmer = (b) => { const i = b && !calm && b.querySelector(":scope>svg"); if (!i) return; b.querySelectorAll(".gl").forEach((x) => x.remove()); const g = document.createElement("i"), r = i.getBoundingClientRect(), o = b.getBoundingClientRect(); g.className = "gl"; g.append(i.cloneNode(true)); g.style.cssText = `left:${(r.left - o.left) / K}px;top:${(r.top - o.top) / K}px`; g.addEventListener("animationend", () => g.remove()); b.append(g); };
+  root.addEventListener("pointerover", (e) => { const b = e.pointerType !== "touch" && e.target.closest(ICONS); if (b && !b.contains(e.relatedTarget)) glimmer(b); });
+  root.addEventListener("click", (e) => { const b = e.target.closest(ICONS); if (b) requestAnimationFrame(() => glimmer(b.isConnected ? b : null)); });
   const views = () => (over ? cams.map((r, i) => [r, q(`#znOver .${"ab"[i]} .ice`)]) : [[feed, q("#znFeed .ice")]]), under = (e) => { const v = views().find(([, c]) => c === e.target); return v && v[0].near(e.clientX, e.clientY); };
   q("#znGame").addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; const x = e.target.classList.contains("ice") ? under(e) : null; views().forEach(([r, c]) => { r.hover(x && c === e.target ? x : null); c.style.cursor = x && c === e.target ? "pointer" : ""; }); });
   addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!q("#znSet").hidden) { settings(false); q("#znGear").focus(); } else if (picked) { picked = null; card(); } else if (tv) television(false); else if (one) go(on); else if (on) go(0); });
@@ -338,5 +366,6 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else if (Date.now() - when > 1e4) poll(); else next(); });
   let sized = 0; addEventListener("resize", () => { clearTimeout(sized); sized = setTimeout(() => { stage(); draw(); settings(); }, 120); });
   if (window.opener || window.name === "goaliezone" || !matchMedia("(hover:hover)").matches) q("#znPop").hidden = true;
-  const again = location.hash === "#replay"; stage(); draw(); await poll(); if (again) replay();
+  const again = location.hash === "#replay", asked = new URLSearchParams(location.search).get("date"), game = on; stage(); draw(); await poll(); if (again) return replay();
+  if (/^\d{4}-\d\d-\d\d$/.test(asked || "") && DAYS[asked] && asked !== today()) { cal = asked; pick(asked); if (game) go(game); }
 })();
