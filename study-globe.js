@@ -7,7 +7,7 @@ const root = document.documentElement, still = matchMedia("(prefers-reduced-moti
 const tone = (k) => getComputedStyle(root).getPropertyValue("--t-" + k).trim() || "#3fd8cf";
 const G = REC.filter((r) => LAY.dirs[r.i] && (r.tp || []).length).map((r) => [r.i, ...LAY.dirs[r.i], r.tp[0]]);
 document.querySelectorAll("canvas[data-study]").forEach((cv) => {
-const id = +cv.dataset.study, me = G.find((g) => g[0] === id), N = (LAY.near || {})[id] || []; if (!me) return;
+const id = +cv.dataset.study, me = G.find((g) => g[0] === id), N = [...new Set([...((LAY.near || {})[id] || []), ...Object.keys(LAY.near || {}).filter((k) => (LAY.near[k] || []).includes(id)).map(Number)])]; if (!me) return;
 const x = cv.getContext("2d"); let W = 0, H = 0, on = false;
 const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); };
 const lon0 = Math.atan2(me[1], me[3]), lat0 = Math.asin(me[2]);
