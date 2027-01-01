@@ -362,7 +362,7 @@
   const views = () => (over ? cams.map((r, i) => [r, q(`#znOver .${"ab"[i]} .ice`)]) : [[feed, q("#znFeed .ice")]]), under = (e) => { const v = views().find(([, c]) => c === e.target); return v && v[0].near(e.clientX, e.clientY); };
   q("#znGame").addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; const x = e.target.classList.contains("ice") ? under(e) : null; views().forEach(([r, c]) => { r.hover(x && c === e.target ? x : null); c.style.cursor = x && c === e.target ? "pointer" : ""; }); });
   addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!q("#znSet").hidden) { settings(false); q("#znGear").focus(); } else if (picked) { picked = null; card(); } else if (tv) television(false); else if (one) go(on); else if (on) go(0); });
-  addEventListener("hashchange", () => go(+location.hash.slice(1) || 0));
+  addEventListener("hashchange", () => { const h = location.hash.slice(1); if (/^\d*$/.test(h)) go(+h); });   // a toolkit's link is for zone-tools.js
   document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else if (Date.now() - when > 1e4) poll(); else next(); });
   let sized = 0; addEventListener("resize", () => { clearTimeout(sized); sized = setTimeout(() => { stage(); draw(); settings(); }, 120); });
   if (window.opener || window.name === "goaliezone" || !matchMedia("(hover:hover)").matches) q("#znPop").hidden = true;

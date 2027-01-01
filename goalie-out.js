@@ -16,8 +16,9 @@ window.GRP_OUT = (stage, { teams, art, number, open }) => {
     const m = p - wide < 17 || Math.abs(p - TODAY) < 24; if (!m) wide = p;
     ticks += `<span class="${m ? "m" : ""}" style="left:${p}%">${d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" })}</span>`;
   }
+  const due = (back) => !back ? "No date yet" : back >= NEXT ? "Next season" : ms(back) <= now ? "Any day" : day(back);
   const row = ([id, name, club, status, since, back, early], i) => {
-    const far = back >= NEXT, none = !back, a = x(since), when = none ? "No date yet" : far ? "Next season" : ms(back) <= now ? "Any day" : day(back);
+    const far = back >= NEXT, none = !back, a = x(since), when = due(back);
     const e = far ? 100 : none ? TODAY : Math.max(TODAY + .6, x(back)), cut = name.lastIndexOf(" ") + 1, tag = open ? "button" : "div";
     return `<li><${tag} ${open ? `type="button" data-i="${i}"` : ""} class="rb-r" style="--c:${METAL[club][0]}">${sweater(club, id)}<span class="nm"><b><span class="fn">${h(name.slice(0, cut))}</span>${h(name.slice(cut))}</b><small>${club}<span class="fn">, ${h(status)}</span></small></span>
       <span class="tk"><i class="gone${early ? " f" : ""}" style="left:${a}%;width:${TODAY - a}%" title="Out since ${early ? "before " : ""}${day(since)}"></i><i class="now"></i>${none ? "" : `<i class="road" style="width:${e - TODAY}%;animation-delay:${i * 60}ms"></i>`}${none || far ? "" : `<i class="end" style="left:${e}%"></i>`}<em${e > 78 ? ` class="far"` : ""} style="left:${e}%">${when}</em></span></${tag}></li>`;
@@ -27,5 +28,5 @@ window.GRP_OUT = (stage, { teams, art, number, open }) => {
     stage.innerHTML = `<div class="tm-head"><div><small>NHL</small><h3>Injury Tracker</h3></div></div>` + (D.goalies.length ? `<div class="rb"><div class="rb-r rb-ax" aria-hidden="true"><span></span><span></span><span class="tk">${ticks}<span class="n" style="left:${TODAY}%">Today</span></span></div><ul>${D.goalies.map(row).join("")}</ul></div>` : `<p class="rb-none">No goalies are out today.</p>`);
   };
   stage.addEventListener("click", (e) => { const b = e.target.closest(".rb-r[data-i]"); if (b && open) { const g = D.goalies[+b.dataset.i]; open(g[0], g[1], g[2]); } });
-  return { open: show };
+  return { open: show, back: due };
 };

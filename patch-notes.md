@@ -20,6 +20,8 @@
 - **Fonts:** all of GoalieZone now uses the same two, down from seven.
 - **Menu:** the toolkits are now in this order: Depth Charts, Scoring Maps, Season Oracle, Super Grids.
 - **My Vault:** Games is greyed out for now while we work on it.
+- **Share** now works on Depth Charts, Scoring Maps and the Season Oracle, in the same three sizes. Every picture wears your own frame.
+- **Depth Charts** has one clean frame, a thin line in the club's color. The frames picker is gone from there; your own frame lives in Settings and on everything you share.
 
 ## v0.66.0 · 31 December 2026
 

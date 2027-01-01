@@ -143,4 +143,13 @@ function frame(now) {
   if (over) { const q = flat(along(over, 0)); if (q) { const w = pop.offsetWidth, h = pop.offsetHeight; pop.style.transform = `translate(${Math.round(q[0] + 22 + w > W - (wide ? 225 : 10) ? q[0] - w - 22 : q[0] + 22)}px,${Math.round(Math.max(70, Math.min(H - h - 110, q[1] - h - 12)))}px)`; } }
 }
 show(); if (R) { size(); requestAnimationFrame(frame); }
+// for its Share picture (zone-share.js): the words, and the rink as it stands now drawn at any size. The screen's own size is put back before the next frame
+const still_ = (w, h) => {
+  const c = document.createElement("canvas"); c.width = w; c.height = h; if (!R) return c; const was_ = wide; wide = true; R.setPixelRatio(1); R.setSize(w, h, false); eye.fov = Math.max(40, Math.min(66, 2 * 180 / PI * Math.atan(.5 * h / w))); eye.aspect = w / h; eye.clearViewOffset(); eye.updateProjectionMatrix(); aim(performance.now());
+  const k = w / 1000, us = [rays, hot, glow].map((m) => m.material.uniforms), ws = us.map((u) => u.W.value); us.forEach((u, i) => { u.res.value.set(w, h); u.W.value = ws[i] * Math.max(1, k); }); us[0].grow.value = 1; R.render(sc, eye); c.getContext("2d").drawImage(cv, 0, 0);
+  const at_ = over && (() => { v3.copy(along(over, 0)).project(eye); return [(v3.x + 1) / 2 * w, (1 - v3.y) / 2 * h]; })(); us.forEach((u, i) => { u.W.value = ws[i]; }); wide = was_; size(); c.goal = at_; return c;
+};
+(window.GZ_SHARE ||= {})["scoring-maps"] = () => { const g = GM.goalies[goalie()], name = (v) => (STR.find((s) => s[0] === v) || [])[1];
+  return { kind: "maps", title: g ? lastName(g[1]) : "All Goalies", team: g ? g[2].split(",").pop().trim() : "", season: GM.season, date: GM.asOf, str: at.str === "all" ? "" : name(at.str), nums: [...sec.querySelectorAll("#smNums div")].map((d) => [d.querySelector("dd").textContent, d.querySelector("dt").textContent]),
+    types: [...sec.querySelectorAll("#smTypes button")].map((b) => ({ name: b.querySelector("span").textContent, n: b.querySelector("em").textContent, color: getComputedStyle(sec).getPropertyValue(b.dataset.ty).trim(), off: !!at.type && b.dataset.ty !== at.type })), goal: over ? [...pop.children].map((e) => e.textContent) : null, draw: still_ }; };
 window.SCORING_MAP = { at, goals: () => goals, spot: (s) => flat(along(s, 0)), cam };   // for checks

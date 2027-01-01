@@ -31,7 +31,7 @@ for rel in sorted(needed):
         (OUT / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, OUT / rel)
 shutil.copytree(ROOT / "nhl/img", OUT / "nhl/img")
-for d in ("flags", "skins", "vendor/three"):
+for d in ("flags", "vendor/three"):
     shutil.copytree(ROOT / d, OUT / d)
 for f in (ROOT / "fonts").glob("*"):
     if re.search(r"goaliezone|rajdhani|geist", f.name):
