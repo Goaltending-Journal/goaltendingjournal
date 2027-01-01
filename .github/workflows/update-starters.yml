@@ -1,22 +1,35 @@
-# Reads today's projected starting goalies again in the afternoon, once most clubs have named theirs, for the NHL Goalie Zone (starters-data.js).
-# The morning read is part of "Update goalie stats". Needs the PUCKAPI_KEY secret; build_starters.py skips a read it doesn't need.
-# GitHub often starts scheduled jobs hours late, so this one is set early.
+# Reads today's projected starting goalies twice a day for the NHL Goalie Zone (starters-data.js): after 16:00 UTC (11:00 AM Eastern) and after 21:00 UTC, once most clubs have named theirs.
+# Needs the PUCKAPI_KEY secret; build_starters.py skips a read it doesn't need.
+# GitHub starts scheduled jobs hours late, so this is asked every hour and tools/due.py lets the two reads through.
 name: Update projected starters
 
 on:
   schedule:
-    - cron: "13 17 * * *"
+    - cron: "43 8-22 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
-concurrency:
-  group: update-goalie-stats
-  cancel-in-progress: false
-
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.ask.outputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: ask
+        run: python3 tools/due.py 16:00 21:00 --file starters-data.js >> "$GITHUB_OUTPUT"
+
   starters:
+    needs: due
+    if: github.event_name == 'workflow_dispatch' || needs.due.outputs.due == 'true'
+    concurrency:
+      group: update-goalie-stats
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
