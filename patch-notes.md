@@ -11,6 +11,15 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.69.0 · 31 December 2026
+
+- **Stats 101** moved to GoalieZone, as the last tab in Goalie Radar. Click SV% or GSAx next to a goalie and it opens at the lesson that explains it.
+- **The NHL Goalie Zone page** is gone. Everything for the NHL now lives on [GoalieZone.tv](https://goaliezone.tv/), one click away in the top menu, and old links take you there.
+
+## v0.68.1 · 31 December 2026
+
+- **My Vault** feels more like a collection. Frames are numbered, and the one on show tilts as you move. **Coming Soon** opens a wall of six on the way: Analyzer, Signal, Scope, First Deck, Hull and Legends.
+
 ## v0.68.0 · 31 December 2026
 
 - **Goalie Radar** is a new view in GoalieZone. Daily Moves, the Injury Tracker and UFA Watch now have their own home in the menu instead of sitting inside Depth Charts. Super Grids joins them as the **Stats Grid**.

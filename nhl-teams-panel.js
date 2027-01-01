@@ -282,15 +282,18 @@
   const ufa = () => { box.innerHTML = `<div class="tm-ufa">${["AHL", "ECHL"].map((L, j) => { const l = UFA.filter((x) => x.league === L);
     return l.length ? `<h4><i style="--c:${j ? "var(--t-bio)" : "var(--t-vis)"}"></i>${L}</h4><ul>${l.map((x) => `<li><b>${esc(short(x.name, UFA.map((u) => u.name)))}</b><span>${esc(x.team)} · <button type="button" data-c="${esc(x.club)}">${esc(x.club)}</button></span></li>`).join("")}</ul>` : ""; }).join("")}</div>`; };
   const home = $("#dtSec"), wall = window.SUPER_GRID && SUPER_GRID.rows.length && $("#sgSec"); if (wall && document.documentElement.classList.contains("inzone")) home.append(wall);   // super-grid.js fills it
-  const TABS = [wire && ["Daily Moves", wire.open], road && ["Injury Tracker", road.open], UFA.length && ["UFA Watch", ufa], wall && ["Stats Grid", () => dispatchEvent(new Event("resize"))]].filter(Boolean);
+  const learn = $("#nstSec"); if (learn && document.documentElement.classList.contains("inzone")) home.append(learn);   // Stats 101 (Goldy, 2026-12-31: "a nice little onboarder"); goalie-stats-101.js fills it
+  const TABS = [wire && ["Daily Moves", wire.open], road && ["Injury Tracker", road.open], UFA.length && ["UFA Watch", ufa], wall && ["Stats Grid", () => dispatchEvent(new Event("resize"))], learn && ["Stats 101", () => dispatchEvent(new Event("resize"))]].filter(Boolean);
   let tab = 0;
-  const turn = (i) => { tab = i; if (wire) wire.stop(); home.classList.toggle("grid", TABS[i][0] === "Stats Grid"); scrollTo(0, 0); [...tabs.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i)); TABS[i][1](); };
+  const turn = (i) => { tab = i; if (wire) wire.stop(); home.classList.toggle("grid", TABS[i][0] === "Stats Grid"); home.classList.toggle("learn", TABS[i][0] === "Stats 101"); parent.document.getElementById("zone")?.classList.toggle("lesson", document.getElementById("dtSec").classList.contains("learn")); scrollTo(0, 0); [...tabs.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i)); TABS[i][1](); };
   tabs.innerHTML = TABS.map(([n]) => `<button type="button">${n}</button>`).join("");
   tabs.addEventListener("click", (e) => { const i = [...tabs.children].indexOf(e.target.closest("button")); if (i >= 0) turn(i); });
   box.addEventListener("click", (e) => { const b = e.target.closest("button[data-c]"); if (b) views.club(b.dataset.c); });
-  window.GRP_RADAR = (name) => { const i = TABS.findIndex((x) => x[0] === name); if (i >= 0) turn(i); };
+  // a lesson's id opens Stats 101 right there, once its charts have taken their size
+  window.GRP_RADAR = (name, lesson) => { const i = TABS.findIndex((x) => x[0] === name); if (i < 0) return; if (i !== tab) turn(i); if (lesson && window.STATS_101) setTimeout(() => lesson === "s1-primer" ? scrollTo(0, 0) : STATS_101.jump(lesson), 250); };
+  home.addEventListener("click", (e) => { const a = e.target.closest("a[data-go]"); if (a) { e.preventDefault(); parent.location.hash = a.hash; } });
   if (TABS.length) turn(0);
-  if (new URLSearchParams(location.search).get("tab") === "grid") GRP_RADAR("Stats Grid");
+  const ask = new URLSearchParams(location.search); if (ask.get("tab")) addEventListener("load", () => GRP_RADAR(ask.get("tab"), ask.get("lesson")));
   // the daily job's own date, the older of the two feeds, so a missed day shows (Goldy, 2026-12-29: show that we update daily)
   const day = [WIRE, OUT].filter(Boolean).map((x) => x.asOf).sort()[0];
   if (day) for (const says of [$("#tmDay"), $("#dtDay")]) { says.innerHTML = `Updated daily &middot; <b>${new Date(day + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })}</b>`; says.hidden = false; }
@@ -305,6 +308,7 @@
     const title = (TABS[tab] || [])[0], short = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
     if (title === "Daily Moves") return { kind: "list", title, date: WIRE.asOf, rows: WIRE.moves.slice(-60).reverse().map(([d, c, k, n, id, o]) => ({ team: c, no: number(id), name: n, say: wire.say(k, o), end: short(d) })) };
     if (title === "Injury Tracker") return { kind: "list", title, date: OUT.asOf, rows: OUT.goalies.map(([id, n, c, s, , back]) => ({ team: c, no: number(id), name: n, say: s, end: road.back(back) })) };
+    if (title === "Stats 101") return null;   // lessons, nothing to picture
     if (title === "Stats Grid") return { ...SUPER_GRID.top(), kind: "list", title, credit: "Data: Natural Stat Trick" };
     return { kind: "list", title, date: day || T.defenceAsOf, rows: UFA.map((u) => ({ team: u.club, no: "", name: u.name, say: u.team, end: u.league })) };
   };
