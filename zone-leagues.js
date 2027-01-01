@@ -32,14 +32,14 @@
     },
     async game(read, g) { const { over, plays } = await read(`/shl/game/${uuid(g.id)}`); return SHL.turn(over, plays, g); },
     turn(over, plays, g) {
-      const list = (plays || []).filter((e) => e.type !== "period" && e.period && secs(e.time) != null).map((e) => ({ ...e, s: (e.period - 1) * 1200 + secs(e.time), home: +((e.eventTeam || {}).place === "home") })).sort((a, b) => a.s - b.s || a.eventId - b.eventId);
+      // the shootout's period is the word "shootout", not a number: it says how the game ended and counts for nobody's numbers
+      const so = (plays || []).some((e) => e.period === "shootout"), list = (plays || []).filter((e) => e.type !== "period" && Number.isInteger(e.period) && secs(e.time) != null).map((e) => ({ ...e, s: (e.period - 1) * 1200 + secs(e.time), home: +((e.eventTeam || {}).place === "home") })).sort((a, b) => a.s - b.s || a.eventId - b.eventId);
       const goalies = {}, shots = [], goals = [], net = [null, null], team = (i) => (i ? g.home : g.away), keeps = list.filter((e) => e.type === "goalkeeper" && e.player);
       keeps.forEach((e) => { goalies[e.player.playerId] = { id: +e.player.playerId, name: name(e.player), no: e.player.jerseyToday || "", team: team(e.home) }; });
       [0, 1].forEach((i) => { const f = keeps.find((e) => e.home === i); if (f && f.isEntering) net[i] = +f.player.playerId; });   // a shot can share its second with the goalie's own start
       list.forEach((e) => {
         if (e.type === "goalkeeper" && e.player) { const id = +e.player.playerId; if (e.isEntering) net[e.home] = id; else if (net[e.home] === id) net[e.home] = null; return; }
         if (e.type !== "goal" && e.type !== "shot") return; const goal = e.type === "goal", by = name(e.player || {});
-        if (e.period > 4 && e.isPenaltyShot) return;   // the shootout counts for nobody's numbers
         if (goal) goals.push({ s: e.s, home: e.home, by, open: !!e.isEmptyNetGoal }); else if (!(e.goalSection > 0)) return;
         // on a goal the players on the ice are listed, and the goalie is the one of them we know
         const own = net[1 - e.home], saw = goal && (e.nep || []).find((p) => goalies[p.playerId]), id = e.isEmptyNetGoal ? null : saw ? +saw.playerId : own; if (!id) return;
@@ -47,8 +47,8 @@
         if (X != null && Y != null) Object.assign(s, { x: between(X, OUT), y: Math.sign(Y) * Math.min(42, between(Math.abs(Y), ACROSS)), ft: Math.hypot(X, Y) / FT });
         shots.push(s);
       });
-      const t = (over || {}).time || {}, p = t.period || (list.length ? list[list.length - 1].period : 1), gone = secs(t.periodTime), done = g.state === "OFF" || /ended|final/i.test((over || {}).state || ""), len = p < 4 || gone > 300 ? 1200 : 300, left = gone == null ? null : Math.max(0, len - gone);
-      const rest = !done && ((plays || []).some((e) => e.type === "period" && e.period === p && e.finished) || left === 0);
+      const t = (over || {}).time || {}, p = so ? 5 : Number.isInteger(t.period) ? t.period : (list.length ? list[list.length - 1].period : 1), gone = secs(t.periodTime), done = g.state === "OFF" || /ended|final/i.test((over || {}).state || ""), len = p < 4 || gone > 300 ? 1200 : 300, left = gone == null ? null : Math.max(0, len - gone);
+      const rest = !done && !so && ((plays || []).some((e) => e.type === "period" && e.period === p && e.finished) || left === 0);
       const up = { state: done ? "OFF" : "LIVE", period: p, type: p > 4 ? "SO" : p > 3 ? "OT" : "REG", break: rest, clock: left == null ? "" : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`, shots: shots.length };
       if (!over && !list.length) return { g: done ? {} : { state: Date.now() - Date.parse(g.start) < 9e5 ? "FUT" : g.state }, r: { goalies, shots, goals } };   // the puck hasn't dropped
       if (done && g.last === "REG" && p > 3) up.last = p > 4 ? "SO" : "OT"; if (over && over.homeGoals != null) { up.hs = over.homeGoals; up.as = over.awayGoals; }
