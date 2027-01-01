@@ -5,6 +5,8 @@
 
 ## January 1, 2027
 
+- **Clean view:** every game now wears the Base frame, with the goalies' headshots inside.
+- **A window into every game:** each game's own goals, big saves and alerts roll along the bottom of its frame, over the Game Pulse: every shot of the game, goals in red.
 - **Latest:** goals, big saves, wins, shutouts and every Goalie Alert, newest first, on the right.
 - **Patch Notes:** you're reading them.
 - **A new day starts at 8:00 AM Eastern.** Last night's games stay in the calendar.
