@@ -1,0 +1,32 @@
+# GoalieZone accounts, a Cloudflare Worker at accounts.goaliezone.tv. Cloudflare builds it from this folder on every merge to main.
+# Nothing in here is secret: a database ID only works inside the Cloudflare account that owns it.
+name = "goaliezone-accounts"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "accounts.goaliezone.tv"
+custom_domain = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "goaliezone-members"
+database_id = "00000000-0000-0000-0000-000000000000" # Goldy's real ID goes here before the merge
+
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["hello@goaliezone.tv"]
+
+# 10 tries a minute from one connection; the address itself is never stored
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "7001"
+simple = { limit = 10, period = 60 }
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[vars]
+GRP = "https://script.google.com/macros/s/AKfycbyqFNNdja7caGS2RfZEq7BG3YZuu5VEaWabJatW25zLhJOvhdnhh-8HD6jIpmPtzbZYBg/exec" # the GRP sign-up script (not a secret, see join-submit.js)
