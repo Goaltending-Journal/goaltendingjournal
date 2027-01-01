@@ -50,9 +50,11 @@ page = re.sub(r'<link rel="canonical"[^>]*>\n?', '', page)
 page = re.sub(r'(<meta name="description"[^>]*>\n)', rf'\g<1><link rel="canonical" href="{SITE}">\n', page, count=1)
 page = re.sub(r'(<meta property="og:url" content=")[^"]*', rf'\g<1>{SITE}', page)
 # search and link-preview tags for goaliezone.tv (the GRP site's SEO lives in apply_seo_tags.py)
-desc = re.search(r'<meta name="description" content="([^"]*)"', page)
-desc = desc.group(1) if desc else "Every NHL goalie in net tonight, live."
-title = re.search(r"<title>([^<]*)</title>", page).group(1)
+# goaliezone.tv's own title and description (Goldy, 2027-01-01: "B is perfect, don't want it to lead with NHL")
+title = "GoalieZone.tv · Live NHL Goalie Tracker"
+desc = "Every NHL goalie in net tonight: saves, Goals Saved Above Expected and every shot as it happens."
+page = re.sub(r"<title>[^<]*</title>", f"<title>{title}</title>", page, count=1)
+page = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', page, count=1)
 IMG = SITE + "nhl/img/share-card.jpg"
 tags = f"""<meta property="og:type" content="website">
 <meta property="og:site_name" content="GoalieZone.tv">
