@@ -23,6 +23,7 @@
         <button type="button" data-cam="clean" aria-label="Clean" title="Clean"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 6h2L9 7.5h6L16.5 6h2L21 8.5v7L18.5 18h-13L3 15.5v-7z"/></svg></button>
         <button type="button" data-cam="feed" aria-label="Scout" title="Scout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 11l6-3v8l-6-3"/></svg></button>
         <button type="button" data-cam="over" aria-label="Overhead" title="Overhead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8a5 5 0 0 1 5 5v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2a5 5 0 0 1 5-5zM12 6v12"/></svg></button></div><div id="znTools">
+        <button type="button" id="znSend" data-share aria-label="Share" title="Share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 8L12 3.500 16.500 8M5 12v8h14v-8"/></svg></button>
         <button type="button" id="znReplay" aria-label="Replay the night" title="Replay the night" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M6.5 3v4h4"/></svg></button>
         <button type="button" id="znTV" aria-label="TV mode" title="TV mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
         <button type="button" id="znPop" aria-label="Open in its own window" title="Open in its own window"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M11 6H4v14h14v-7"/></svg></button>
@@ -38,19 +39,20 @@
         <div id="znOne"></div>
       </section>
       <div id="znWall"></div>
-      <button type="button" id="znMoment" role="status" hidden></button>
-      <section id="znPlay" aria-label="Mini Games" hidden></section>
+      <button type="button" id="znMoment" role="status" hidden></button><button type="button" id="znBrag" data-share="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 8L12 3.500 16.500 8M5 12v8h14v-8"/></svg>Share</button>
+      <section id="znPlay" aria-label="My Vault" hidden></section>
       <aside id="znSide" aria-label="Every goalie tonight"><div id="znAlerts" aria-live="polite" hidden></div>
         <div id="znStats"><p id="znLate" hidden>Catching up</p><div class="v" id="znRank"></div><div class="v" id="znSaves"></div><div class="v" id="znHeat"></div><div id="znTurn" role="group" aria-label="Lists"></div></div></aside>
     </main>
     <!-- the other DataViz toolkits (Goldy, 2026-12-30), in a new tab so the game stays on -->
-    <nav id="znMore" aria-label="More from NHL DataViz"><a href="../goalies.html#tmSec" target="_blank" rel="noopener" title="Depth Charts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.500c0 4.400-3 7.400-7 9-4-1.600-7-4.600-7-9V6zM9 11.500h6M9 14.500h6"/></svg><span>Depth Charts</span></a><a href="../goalies.html#orSec" target="_blank" rel="noopener" title="Season Oracle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12a8.500 8.500 0 1 0 17 0a8.500 8.500 0 1 0-17 0zM8.400 12a3.600 8.500 0 1 0 7.200 0a3.600 8.500 0 1 0-7.200 0zM3.500 12h17"/></svg><span>Season Oracle</span></a><button type="button" id="znMini" aria-pressed="false" title="Mini Games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M9.5 8l6.5 4-6.5 4z"/></svg><span>Mini Games</span></button>
+    <nav id="znMore" aria-label="More from NHL DataViz"><a href="../goalies.html#tmSec" target="_blank" rel="noopener" title="Depth Charts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.500c0 4.400-3 7.400-7 9-4-1.600-7-4.600-7-9V6zM9 11.500h6M9 14.500h6"/></svg><span>Depth Charts</span></a><a href="../goalies.html#orSec" target="_blank" rel="noopener" title="Season Oracle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12a8.500 8.500 0 1 0 17 0a8.500 8.500 0 1 0-17 0zM8.400 12a3.600 8.500 0 1 0 7.200 0a3.600 8.500 0 1 0-7.200 0zM3.500 12h17"/></svg><span>Season Oracle</span></a><button type="button" id="znMini" aria-pressed="false" title="My Vault"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500h16v14H4zM7 18.500v2M17 18.500v2M8.500 11.500a3.500 3.500 0 1 0 7 0a3.500 3.500 0 1 0-7 0zM12 8v-1.500M12 16.500V15M8.500 11.500H7M17 11.500h-1.500"/></svg><span>My Vault</span></button>
       <a id="znBuilt" href="https://ko-fi.com/goldydev30" target="_blank" rel="noopener" title="Tip jar on Ko-Fi"><b>Built by GoldyDev</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17"/><path class="st" d="M8 6.5c-1-1.3 1-2 0-3.5M12.5 6.5c-1-1.3 1-2 0-3.5"/></svg></a></nav>
   </div>
-  <section id="znSet" aria-label="Settings" hidden><button type="button" id="znShut" aria-label="Close settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Frame</h2><div id="znSkins"></div><h2>Favorite Team</h2><div id="znClubs"></div><h2>Goalie Alerts</h2><a id="znSign" href="../join.html?for=goaliezone-alerts" target="_blank" rel="noopener"><b>Sign up for email alerts</b><small>Coming soon. Shutouts, goalie goals, first NHL starts and more.</small></a></section>
+  <section id="znSet" aria-label="Settings" hidden><button type="button" id="znShut" aria-label="Close settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Frame</h2><div id="znSkins"></div><h2>Favorite Team</h2><div id="znClubs"></div><h2>Goalie Alerts</h2><!-- sign-up is off for now (Goldy, 2026-12-31); it was a link to ../join.html?for=goaliezone-alerts --><div id="znSign"><b>Email alerts</b><small>Coming soon. Shutouts, goalie goals, first NHL starts and more.</small></div></section>
   <canvas id="znFrame" aria-hidden="true"></canvas>
   <div id="znGleam" aria-hidden="true"><div><p><i></i></p><b></b><b></b><b></b><b></b><b></b><b></b></div><div><p><i></i></p><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
-</div></div>
+</div>
+<section id="znShare" role="dialog" aria-modal="true" aria-label="Share" hidden></section></div>
 <script src="../goalies-data.js"></script>
 <script src="../goalie-moves-data.js"></script>
 <script src="../workload-data.js"></script>
@@ -64,5 +66,6 @@
 <script src="../zone-rink.js"></script>
 <script src="../zone.js"></script>
 <script src="../zone-games.js"></script>
+<script src="../zone-share.js"></script>
 </body>
 </html>

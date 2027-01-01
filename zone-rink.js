@@ -5,6 +5,7 @@
    with a third color C, one club's own frame: A all round and C at the middle.
    ZONE_ARENA.ice(canvas, camera, { calm }) puts the shots on the ice. It returns show(shots, fresh, cut, tones(away, home)) for the game now, each shot in the color of the club that took it, again(shot) to fly one in
    once more, hold(shot) to keep one marked, near(x, y) for the shot under a point, spot(shot) for where it stands, and draw().
+   A canvas that isn't on the page (a shared picture, zone-share.js) carries its size as canvas.size = [w, h].
    Cameras: feed (the TV camera), over (straight down on one end), tile (small, on the wall) and plan (the whole sheet from straight above, on the wall).
    A shot is { key, home: 1 if the home goalie faced it, x, y in feet from center ice, xg: 0 to 1, goal }. The away goalie guards the left end. */
 window.ZONE_ARENA = (() => {
@@ -71,8 +72,8 @@ window.ZONE_ARENA = (() => {
   // the corners and the middle piece of a frame keep their shape; only the plain runs between them stretch. Cuts are in the art's own pixels
   const CUT = { signal: [[0, 392, 398, 736, 742, 1134], [0, 560, 566, 880, 886, 1068]], other: [[0, 300, 306, 828, 834, 1134], [0, 540, 546, 800, 806, 1068]] };
   async function frame(cv, skin, x, y, w, h, s, A, B, C) {
-    const id = cv.id_ = [skin, x, y, w, h, s, A, B, C, cv.clientWidth, cv.clientHeight].join(), metal = await img(skin + "-m"), light = await img(skin + "-l"), side = skin === "deck" ? await Promise.all(["m", "l"].map((q) => img("deck-side-" + q))) : []; if (!metal || !light || cv.id_ !== id || !cv.clientWidth) return;
-    const [xs, ys] = CUT[skin] || CUT.other, R = Math.min(2, (window.devicePixelRatio || 1) * 1.25), k = 1.5, c = cv.getContext("2d"); cv.width = cv.clientWidth * R; cv.height = cv.clientHeight * R;
+    const [cw, ch] = cv.size || [cv.clientWidth, cv.clientHeight], id = cv.id_ = [skin, x, y, w, h, s, A, B, C, cw, ch].join(), metal = await img(skin + "-m"), light = await img(skin + "-l"), side = skin === "deck" ? await Promise.all(["m", "l"].map((q) => img("deck-side-" + q))) : []; if (!metal || !light || cv.id_ !== id || !cw) return;
+    const [xs, ys] = CUT[skin] || CUT.other, R = cv.size ? 1 : Math.min(2, (window.devicePixelRatio || 1) * 1.25), k = 1.5, c = cv.getContext("2d"); cv.width = cw * R; cv.height = ch * R;
     const tw = w + 92 * s, th = h + 168 * s, fix = [xs[1] * s, (xs[3] - xs[2]) * s, (xs[5] - xs[4]) * s], gap = (tw - fix[0] - fix[1] - fix[2]) / 2, foot = (ys[5] - ys[4]) * s, room = th - ys[1] * s - foot;
     const X = [0, fix[0], fix[0] + gap, fix[0] + gap + fix[1], tw - fix[2], tw], Y = [0, ys[1] * s, ys[1] * s + room * .02, ys[1] * s + room * .98, th - foot, th]; if (room < 0) Y[1] = Y[2] = Y[3] = Y[4] = th - foot;
     const put = (im, t) => { for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { const end = room < 0 && !j ? (th - foot) / s : ys[j + 1]; if (X[i + 1] > X[i] && Y[j + 1] > Y[j]) t.drawImage(im, xs[i] * k, ys[j] * k, (xs[i + 1] - xs[i]) * k, (end - ys[j]) * k, (x - 46 * s + X[i]) * R, (y - 112 * s + Y[j]) * R, (X[i + 1] - X[i]) * R + .6, (Y[j + 1] - Y[j]) * R + .6); } };
@@ -102,11 +103,11 @@ window.ZONE_ARENA = (() => {
       c.font = `600 ${Math.max(15, w / (over ? 26 : 56))}px Rajdhani, sans-serif`; c.textAlign = "center"; c.fillStyle = `rgba(255,255,255,${a})`; c.shadowColor = "#000"; c.shadowBlur = 8; c.fillText(Math.round(s.xg * 100) + "%", Math.max(26, Math.min(w - 26, u)), v - 8); c.shadowBlur = 0;
     }
     function paint(t) {
-      raf = 0; w = cv.clientWidth; h = cv.clientHeight; if (!w || !now) return;
-      const d = Math.min(2.4, (window.devicePixelRatio || 1) * Math.max(1, cv.getBoundingClientRect().width / w)), W = Math.round(w * d), H = Math.round(h * d); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      raf = 0; [w, h] = cv.size || [cv.clientWidth, cv.clientHeight]; if (!w || !now) return;
+      const d = cv.size ? 1 : Math.min(2.4, (window.devicePixelRatio || 1) * Math.max(1, cv.getBoundingClientRect().width / w)), W = Math.round(w * d), H = Math.round(h * d); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
       c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); const S = now, n = S.length, busy = new Set(fly.map((f) => f.s.key)), mark = held && S.find((s) => s.key === held);
       S.forEach((s, i) => busy.has(s.key) || shot(s, s === mark || s === over_ ? 1 : s.goal ? .95 : mini ? .75 : Math.max(.62, .95 - (n - 1 - i) * .045)));
-      if (n && !mini && !fly.length) { lock(mark || S[n - 1], mark ? 1 : .9); if (over_ && over_ !== mark && S.includes(over_)) lock(over_, 1); }
+      if (n && !mini && !fly.length && (mark || !cv.size)) { lock(mark || S[n - 1], mark ? 1 : .9); if (over_ && over_ !== mark && S.includes(over_)) lock(over_, 1); }
       c.globalCompositeOperation = "lighter";
       for (const f of fly) {
         f.p = (t - f.t) / 650; if (f.p < 0) continue; const [X, Y] = at(f.s), e = end(f.s), C = rgb(f.s); shot(f.s, .95, Math.min(1, f.p * 2)); lock(f.s, Math.min(1, f.p * 3));
@@ -118,6 +119,7 @@ window.ZONE_ARENA = (() => {
     const draw = () => { if (!raf) raf = requestAnimationFrame(paint); };
     if (document.fonts) document.fonts.ready.then(draw);
     return {
+      still(shots, colors, key) { now = shots; tint = colors; held = key; paint(0); return cv; },   // drawn at once, for a shared picture
       draw, show(shots, fresh, cut, colors) { now = shots; if (colors) tint = colors; if (cut) fly = []; if (fresh && !calm && !mini) fresh.slice(-3).forEach((s, i) => fly.push({ s, t: performance.now() + i * 300 })); draw(); },
       again(s) { if (!calm) fly = [{ s, t: performance.now() }]; draw(); }, hold(key) { if (held !== key) { held = key; draw(); } }, hover(s) { if (over_ !== s) { over_ = s; draw(); } },
       spot(s) { w = cv.clientWidth; h = cv.clientHeight; const [x, y] = P(...at(s)); return [x, y]; },
