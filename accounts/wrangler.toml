@@ -13,7 +13,7 @@ custom_domain = true
 [[d1_databases]]
 binding = "DB"
 database_name = "goaliezone-members"
-database_id = "00000000-0000-0000-0000-000000000000" # Goldy's real ID goes here before the merge
+database_id = "444a8b0c-74ee-4ae7-9036-1fc9a1d5719d"
 
 [[send_email]]
 name = "EMAIL"
