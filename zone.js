@@ -4,13 +4,14 @@
    If the feed is down the relay's backup (PuckAPI) still gives saves and goals against. The arena and frame are zone-rink.js, the look is zone.css, the jerseys goalie-jersey.js.
    The address keeps the game and the day on screen: /nhl/?date=2026-12-29#2026020640; #replay starts the latest night again. */
 (async () => {
-  const HERE = document.currentScript.src, RELAY = "https://live-goalie-zone.goalieresearch.workers.dev", SCALE = (window.IMPACT || {}).scale || 1, HUGE = .2, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const HERE = document.currentScript.src, RELAY = "https://live-goalie-zone.goalieresearch.workers.dev", SCALE = (window.ZONE_LEAGUE || window.IMPACT || {}).scale || 1, HUGE = .2, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const q = (s, e = document) => e.querySelector(s), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), sum = (a, f) => a.reduce((n, x) => n + f(x), 0);
   const json = (f) => fetch(new URL(f, HERE)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), read = async (p) => { const r = await fetch(RELAY + p, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
   const root = q("#zone"), set = (e, html) => { if (e.was !== html) { e.innerHTML = html; e.was = html; return true; } };
   const LG = window.ZONE_LEAGUE;   // another league than the NHL, with its own reader (zone-leagues.js); null on the NHL
+  const PLAIN = LG && !LG.model;   // no expected goals for this league: Save Percentage stands in for GSAx
   let model, TEAMS, NUMS;
-  try { [model, { teams: TEAMS }, { numbers: NUMS }] = await Promise.all([json("data/impact/xg-trees.json"), json("team-colours.json"), json("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} }))]); }
+  try { [model, { teams: TEAMS }, { numbers: NUMS }] = await Promise.all([json(LG ? LG.model || "data/impact/xg-trees.json" : "data/impact/xg-trees.json"), json("team-colours.json"), json("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} }))]); }
   catch (e) { q("#znState").textContent = "The page didn't load fully. Reload to try again."; return; }
   if (LG) TEAMS = Object.fromEntries(Object.entries(LG.clubs).map(([k, [name, primary, secondary]]) => [k, { name, primary, secondary }]));
   const M = LG ? { ...GRP_SKIN.metal, ...Object.fromEntries(Object.entries(LG.clubs).map(([k, c]) => [k, [c[3], c[3] === c[2] ? c[1] : c[2]]])) } : GRP_SKIN.metal, col = (t) => (M[t] || M.UFA)[0], paint = (t) => M[t] || M.UFA, BIOS = (window.GOALIE_MOVES || {}).bios || {}, byId = new Map(((window.GOALIE_DATA || {}).goalies || []).map((g) => [g.id, g]));
@@ -28,7 +29,7 @@
   const BELL = LG ? null : window.GOALIE_ALERTS, FIRSTS = window.GOALIE_FIRSTS || {};   // which moments are worth an alert: goalie-alerts.js
 
   /* ---------- reading ---------- */
-  const ready = (r, id) => { r.shots.forEach((s, i) => { s.key = `${id}-${s.s}-${s.g}-${i}`; s.game = id; if (s.x != null && !LG) s.xg = LIVE_READ.xg(s, model) * SCALE; }); return r; };
+  const ready = (r, id) => { r.shots.forEach((s, i) => { s.key = `${id}-${s.s}-${s.g}-${i}`; s.game = id; if (s.x != null && !PLAIN && (!LG || s.f)) s.xg = (LG ? LIVE_READ.trees(s.f, model) : LIVE_READ.xg(s, model)) * SCALE; }); return r; };
   async function poll() {
     if (busy || re) return; busy = true; clearTimeout(timer);
     try {
@@ -90,7 +91,7 @@
   function look(g) {
     const r = re || off ? g.read || { goalies: {}, shots: [], goals: [] } : plays.get(g.id) || { goalies: {}, shots: [], goals: [] }, by = new Map(); r.shots.forEach((s) => { if (!by.has(s.g)) by.set(s.g, []); by.get(s.g).push(s); });
     const goalie = (id, s, team) => { const xs = s.filter((x) => x.x != null), x = xs.some((z) => z.xg != null) ? sum(xs, (z) => z.xg) : null, ga = sum(s, (z) => z.goal), p = r.goalies[id] || {}; let run = 0; for (let i = s.length; i-- && !s[i].goal;) run++;
-      return { id, name: p.name || (byId.get(id) || {}).name || "", no: p.no || number(id), team, s, sa: s.length, ga, sv: s.length - ga, x, up: x != null ? x - sum(xs, (z) => z.goal) : null, run, g }; };
+      return { id, name: p.name || (byId.get(id) || {}).name || "", no: p.no || number(id), team, s, sa: s.length, ga, sv: s.length - ga, x, up: x != null ? x - sum(xs.filter((z) => z.xg != null), (z) => z.goal) : null, run, g }; };
     let all = [...by].map(([id, s]) => goalie(id, s, s[0].home ? g.home : g.away));
     if (!re && !off && spare && r.spare) all = r.spare.map((b) => ({ ...goalie(b.id, [], b.team), name: b.name, sa: b.saves + b.ga, sv: b.saves, ga: b.ga, x: null, run: null }));
     const side = (home) => { const s = r.shots.filter((x) => x.home === home).pop(), team = home ? g.home : g.away, me = s && all.find((x) => x.id === s.g) || all.filter((x) => x.team === team).pop(); if (me) return me; const p = start(g, home); return p ? goalie(p.id, [], team).name ? goalie(p.id, [], team) : { ...goalie(p.id, [], team), name: p.name } : { ...goalie(0, [], team), name: "" }; };
@@ -107,7 +108,7 @@
   const line = (x) => { const now = Math.max(0, ...N.find((n) => n.id === x.g.id).shots.map((s) => s.s)), e = Math.max(3600, now + 1), goals = x.s.filter((s) => s.goal && s.x != null); return `<div class="tl"><svg viewBox="0 0 480 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 29.5H480" stroke="#ffffff40"/><path d="${[1200, 2400, 3600].filter((p) => p < e).map((p) => `M${p / e * 480} 24V30`).join("")}" stroke="#ffffff80"/><path d="M0 29.5H${now / e * 480}" stroke="#fff"/>${x.s.map((s) => `<path d="M${(s.s / e * 480).toFixed(1)} 28V${(24 - Math.min(.5, s.xg ?? .02) * 46).toFixed(1)}" stroke="var(${s.goal ? "--ga" : "--sv"})" stroke-width="${s.goal ? 4 : 2.4}"/>`).join("")}</svg>${goals.map((s) => `<button type="button" data-s="${s.key}" data-of="${x.g.id}" style="left:${(s.s / e * 100).toFixed(2)}%" aria-label="Goal, ${h(short(s.by))}, ${at(s)}"></button>`).join("")}</div>`; };
   // a stat's name opens its lesson in Stats 101 (zone-tools.js)
   const learn = (id, t, full) => `<button type="button" class="zn-l" data-learn="${id}" title="What is ${full}?" aria-label="${t}: what is ${full}?">${t}</button>`, GSAX = learn("gsax", "GSAx", "Goals Saved Above Expected");
-  const who = (x, k) => `<div class="zn-w ${k}" style="--k:${col(x.team)}"><button type="button" class="me" data-p="${x.id}"${x.s.length ? "" : " disabled"}><span class="j">${big(x, k)}</span><span class="n"><i>${h(x.no)}</i>${h(x.name ? short(x.name) : kit(x.team).name)}</span><strong>${x.sv}</strong></button><div class="k"><p><b>${pct(x.sv, x.sa)}</b>${learn("save-pct", "SV%", "Save Percentage")}</p>${LG ? `<p><b>${x.ga}</b><span title="Goals Against">GA</span></p>` : `<p><b class="${tone(x.up)}">${sg(x.up)}</b>${GSAX}</p>`}</div>${line(x)}</div>`;
+  const who = (x, k) => `<div class="zn-w ${k}" style="--k:${col(x.team)}"><button type="button" class="me" data-p="${x.id}"${x.s.length ? "" : " disabled"}><span class="j">${big(x, k)}</span><span class="n"><i>${h(x.no)}</i>${h(x.name ? short(x.name) : kit(x.team).name)}</span><strong>${x.sv}</strong></button><div class="k"><p><b>${pct(x.sv, x.sa)}</b>${learn("save-pct", "SV%", "Save Percentage")}</p>${PLAIN ? `<p><b>${x.ga}</b><span title="Goals Against">GA</span></p>` : `<p><b class="${tone(x.up)}">${sg(x.up)}</b>${GSAX}</p>`}</div>${line(x)}</div>`;
   const time = (g) => { const [p, ...r] = status(g).split(/,? /); return DONE(g) ? [r[0] || "", "Final"] : g.break ? ["End of", status(g).slice(7)] : r.length ? [p, r.join(" ")] : ["", p]; };
   const bug = (n) => { const [p, t] = time(n.g), c = (ab, v) => `<div class="c" style="--k:${col(ab)}"><span>${ab}</span><b>${v}</b></div>`; return `<div id="znBug">${c(n.away, n.g.as)}<div class="t"><small>${p}</small><b>${t}</b></div>${c(n.home, n.g.hs)}</div>`; };
   const season = (id) => { const s = (byId.get(id) || {}).seasons || {}, y = Object.keys(s).sort().pop(), x = y && s[y]; return x && y === SEASON ? x : null; }, SEASON = [...byId.values()].flatMap((g) => Object.keys(g.seasons || {})).sort().pop();
@@ -138,7 +139,7 @@
 
   /* ---------- the lists beside the wall ---------- */
   const last = short;
-  const rank = (G) => `<h2>${LG ? "Save Percentage" : GSAX}</h2>` + (LG ? G.filter((x) => x.sa).sort((a, b) => b.sv / b.sa - a.sv / a.sa || b.sv - a.sv) : G).map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(last(x.name))}</b><strong class="${tone(x.up)}">${LG ? pct(x.sv, x.sa) : sg(x.up)}</strong></button>`).join("");
+  const rank = (G) => `<h2>${PLAIN ? "Save Percentage" : GSAX}</h2>` + (PLAIN ? G.filter((x) => x.sa).sort((a, b) => b.sv / b.sa - a.sv / a.sa || b.sv - a.sv) : G).map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(last(x.name))}</b><strong class="${tone(x.up)}">${PLAIN ? pct(x.sv, x.sa) : sg(x.up)}</strong></button>`).join("");
   const top = (B) => (B.length ? "<h2>Best Saves<small>Odds</small></h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(last(x.who.name))}</b><strong>${chance(x)}</strong></button>`).join("");
   function hot(G, live) {
     const zero = G.filter((x) => x.sa >= 10 && !x.ga && x.run != null).sort((x, y) => y.sv - x.sv).slice(0, 2), fit = G.filter((x) => ON(x.g) || !live), roll = fit.filter((x) => x.run >= 5).sort((x, y) => y.run - x.run)[0];
@@ -186,7 +187,7 @@
     const n = big && star ? N.find((y) => y.id === star.n) : N.find((y) => y.id === on), goalie = big ? star && star.g : n && one && n.all.find((x) => x.id === one), x = n && !goalie && picked && n.shots.find((y) => y.key === picked), night = [...N].sort((a, b) => heat(b) - heat(a)), at_ = re ? re.date : off ? off.date : day;
     return { kind: !N.length ? "" : !n ? "night" : goalie ? "goalie" : !ON(n.g) && !DONE(n.g) ? "soon" : x ? "shot" : "game", cam: !n && clean ? "clean" : over ? "over" : "feed", n, goalie, x, title: big && star ? star.title : "", games: N, night, live: N.some((y) => ON(y.g)), date: at_ ? new Date(at_ + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "", stamp: at_ };
   };
-  window.ZONE_WORDS = { feet, plain: !!LG, short, last: (x) => last(x), sg, tone, pct, chance, at, status, clock, on: ON, done: DONE, col, paint, kit, number, start, season, kind: (t) => kind(t), names: (x) => names(x), high: (g) => g.s.filter((x) => x.xg >= .15).length }; root.dispatchEvent(new Event("words"));
+  window.ZONE_WORDS = { feet, plain: !!PLAIN, short, last: (x) => last(x), sg, tone, pct, chance, at, status, clock, on: ON, done: DONE, col, paint, kit, number, start, season, kind: (t) => kind(t), names: (x) => names(x), high: (g) => g.s.filter((x) => x.xg >= .15).length }; root.dispatchEvent(new Event("words"));
 
   function draw() {
     const list = off ? off.games : games; N = (re ? replayed() : list).map(look); if (on && (when || off) && !N.some((n) => n.id === on)) { on = 0; one = 0; }
@@ -333,11 +334,11 @@
   function solo(g, n) {
     const s = g.s.filter((x) => x.x != null), end = Math.max(3600, ...g.s.map((x) => x.s + 60));
     const dots = s.map((x, i) => { const c = `var(${x.goal ? "--ga" : "--sv"})`, now = i === s.length - 1; return `<circle cx="${x.y + SHEET.W}" cy="${Math.max(1.4, x.x - SHEET.L + 75)}" r="${.75 + Math.min(1.7, x.xg * 5)}" fill="${c}" fill-opacity="${now || x.goal ? 1 : .5}"${now ? ' stroke="#fff" stroke-width=".35"' : ""}/>`; }).join("");
-    const st = [[g.sv, "Saves"], [g.ga, "Goals Against"], ...(LG ? [[g.sa, "Shots Against"]] : [[pct(g.sv, g.sa), "Save Percentage"], [g.x == null ? "–" : g.x.toFixed(1), "Expected Goals Against"]]), [g.run ?? "–", "Saves in a row"], ...(LG ? [] : [[s.filter((x) => x.xg >= .15).length, "High Quality shots"]])];
-    set(q("#znOne"), `<div class="l"><svg viewBox="0 0 ${SHEET.W * 2} 75" role="img" aria-label="Where ${h(g.name)}'s shots came from">${HALF}${dots}</svg><p class="zn-k"><i class="sv"></i>Save<i class="ga"></i>Goal${LG ? "" : "<span>Bigger dot, harder chance</span>"}</p></div>
+    const st = [[g.sv, "Saves"], [g.ga, "Goals Against"], ...(PLAIN ? [[g.sa, "Shots Against"]] : [[pct(g.sv, g.sa), "Save Percentage"], [g.x == null ? "–" : g.x.toFixed(1), "Expected Goals Against"]]), [g.run ?? "–", "Saves in a row"], ...(PLAIN ? [] : [[s.filter((x) => x.xg >= .15).length, "High Quality shots"]])];
+    set(q("#znOne"), `<div class="l"><svg viewBox="0 0 ${SHEET.W * 2} 75" role="img" aria-label="Where ${h(g.name)}'s shots came from">${HALF}${dots}</svg><p class="zn-k"><i class="sv"></i>Save<i class="ga"></i>Goal${PLAIN ? "" : "<span>Bigger dot, harder chance</span>"}</p></div>
       <div class="r"><div class="hd"><span class="j">${big(g, "one")}</span><div><h2>${h(short(g.name))}</h2><p>${n.away} ${n.g.as}, ${n.home} ${n.g.hs}, ${status(n.g)}</p><button type="button" class="zn-b" data-g="${n.id}">Back to the game</button><button type="button" class="zn-b sh" data-share>Share</button></div></div>
-      <p class="up">${LG ? `<strong>${pct(g.sv, g.sa)}</strong>Save Percentage` : `<strong class="${tone(g.up)}">${sg(g.up)}</strong>Goals Saved Above Expected`}</p><dl>${st.map(([a, b]) => `<div><dd>${a}</dd><dt>${b}</dt></div>`).join("")}</dl>
-      <svg class="pulse" viewBox="0 0 600 70" preserveAspectRatio="none" role="img" aria-label="Every shot through the game${LG ? "" : ", taller for a harder chance"}"><path d="M0 69H600${[1200, 2400, 3600].filter((p) => p < end).map((p) => `M${(p / end) * 600} 0V70`).join("")}" stroke="#3b494f" vector-effect="non-scaling-stroke"/>${g.s.map((x) => `<path d="M${(x.s / end) * 600} 69V${69 - Math.max(3, Math.min(1, (x.xg ?? .02) / .4) * 66)}" stroke="var(${x.goal ? "--ga" : "--sv"})" stroke-width="${x.goal ? 4 : 2.4}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>
+      <p class="up">${PLAIN ? `<strong>${pct(g.sv, g.sa)}</strong>Save Percentage` : `<strong class="${tone(g.up)}">${sg(g.up)}</strong>Goals Saved Above Expected`}</p><dl>${st.map(([a, b]) => `<div><dd>${a}</dd><dt>${b}</dt></div>`).join("")}</dl>
+      <svg class="pulse" viewBox="0 0 600 70" preserveAspectRatio="none" role="img" aria-label="Every shot through the game${PLAIN ? "" : ", taller for a harder chance"}"><path d="M0 69H600${[1200, 2400, 3600].filter((p) => p < end).map((p) => `M${(p / end) * 600} 0V70`).join("")}" stroke="#3b494f" vector-effect="non-scaling-stroke"/>${g.s.map((x) => `<path d="M${(x.s / end) * 600} 69V${69 - Math.max(3, Math.min(1, (x.xg ?? .02) / .4) * 66)}" stroke="var(${x.goal ? "--ga" : "--sv"})" stroke-width="${x.goal ? 4 : 2.4}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>
       ${g.ga ? `<ol>${g.s.filter((x) => x.goal).map((x) => `<li><span>${at(x)}</span><b>${h(short(x.by))}</b>${x.xg == null ? "" : `<span>${chance(x)}</span>`}${x.clip ? `<a href="${h(x.clip)}" target="_blank" rel="noopener" aria-label="Watch ${h(x.by)}'s goal on NHL.com">Watch</a>` : ""}</li>`).join("")}</ol>` : ""}</div>`);
   }
 

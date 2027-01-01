@@ -3,7 +3,8 @@
    HIDDEN while LIVE is false: open the page once with ?leagues to see the switch in that browser, and with ?leagues=off to put it away.
    A reader has:  night(read)     the day on screen: { day, games: [{ id, state, start, away, home, as, hs, last }] }
                   game(read, g)   one game: { g: what changed about the game, r: { goalies, shots, goals } }
-   No expected goals here yet: the NHL's model doesn't fit another league, so without `model` the page shows Save Percentage where it would show GSAx. */
+   The NHL's expected goals model doesn't fit another league, so each one names its own: `model` is the file and s.f on a shot holds its facts, in the file's order.
+   A league without `model` shows Save Percentage where the NHL has GSAx. */
 (() => {
   const LIVE = false, KEY = "goaliezone-league", box = document.getElementById("znRail"), ask = new URLSearchParams(location.search);
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* private windows start on the NHL */ } return null; };
@@ -17,7 +18,9 @@
   const FT = 3.048, GOAL = 260 / FT;
   const secs = (t) => { const m = /^(\d+):(\d+)$/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; }, name = (p) => `${p.firstName || ""} ${p.familyName || ""}`.trim();
   const SHL = {
-    name: "SHL", full: "Swedish Hockey League",
+    name: "SHL", full: "Swedish Hockey League", model: "data/impact/shl-xg-trees.json",   // trained on 1,281 SHL games, 2023-24 on; its `meta` says what each fact is
+    // goals for every expected goal this season: 936 on 873.4, 189 games to 30 December 2026. With it a season's GSAx adds up to zero, as the NHL's scale does. Work it out again now and then
+    scale: 1.072,
     // [name, sweater, trim, its color on a dark page]. Hex values from teamcolorcodes.com; Brynäs's gold is from its logo (logotyp.us). Djurgården (blue, yellow) and Björklöven (green, yellow): no published hex found, so the shade was picked to fit the colors
     clubs: { BIF: ["Brynäs", "#000000", "#F3C644", "#F3C644"], DIF: ["Djurgården", "#1B3F8B", "#FFD200", "#4F7FDB"], FBK: ["Färjestad", "#009B5E", "#FFD121", "#00B46E"], FHC: ["Frölunda", "#00573F", "#C8102E", "#1E9A74"], HV71: ["HV71", "#0C2950", "#FCD213", "#FCD213"], IFB: ["Björklöven", "#00703C", "#FFD200", "#21A562"], LHC: ["Linköping", "#003690", "#B4C9E8", "#5B8BE8"], LHF: ["Luleå", "#1D1D1B", "#E30613", "#E30613"], MIF: ["Malmö", "#000000", "#ED1C24", "#ED1C24"],
       "ÖRE": ["Örebro", "#000000", "#ED1737", "#F0465E"], RBK: ["Rögle", "#118235", "#F8B30A", "#25A84F"], SKE: ["Skellefteå", "#000000", "#FFC323", "#FFC323"], TIK: ["Timrå", "#EB2B2E", "#264FA6", "#EB2B2E"], VLH: ["Växjö", "#013A80", "#F37835", "#F37835"] },
@@ -36,13 +39,32 @@
       const goalies = {}, shots = [], goals = [], net = [null, null], team = (i) => (i ? g.home : g.away), keeps = list.filter((e) => e.type === "goalkeeper" && e.player);
       keeps.forEach((e) => { goalies[e.player.playerId] = { id: +e.player.playerId, name: name(e.player), no: e.player.jerseyToday || "", team: team(e.home) }; });
       [0, 1].forEach((i) => { const f = keeps.find((e) => e.home === i); if (f && f.isEntering) net[i] = +f.player.playerId; });   // a shot can share its second with the goalie's own start
+      /* The model's facts about a shot, in feet from the middle of the goal line. They are worked out the way its training did it, shortcuts included, or the model would be read wrong:
+         5 skaters a side less the penalties running (overtime too), never under 3, one more for a pulled goalie; a power-play goal ends the oldest minor, a 2 + 2 whole; penalties with the same start and end cancel.
+         `pre` is the shot or goal before, by either team, on goal or not. A penalty shot, and a goal from a spot already used (a stand-in), get no chance */
+      const box = [[], []], score = [0, 0], out = [false, false], used = new Set(); let pre = null;
+      const on = (t) => [0, 1].map((h) => Math.max(3, 5 - box[h].filter((p) => p.a <= t && t < p.b && !box[1 - h].some((q) => q.a === p.a && q.b === p.b)).length) + out[h]);
+      const facts = (e, sk) => {
+        const X = e.locationX, Y = e.locationY, x = X / FT, y = Y / FT, h = e.home, near = pre && pre.period === e.period, gap = near ? e.s - pre.s : NaN, same = +!!(pre && pre.home === h), own = same && pre.locationX != null, px = own ? pre.locationX / FT : NaN, py = own ? pre.locationY / FT : NaN, soon = gap <= 10;
+        return Float32Array.from([x, y, Math.max(Math.hypot(X, Y) / FT, .5), (X > 0 ? Math.atan2(Math.abs(Y), X) : Math.PI / 2 + Math.atan2(-X, Math.max(Math.abs(Y), .1))) * 180 / Math.PI, +(X < 0), sk[h], sk[1 - h], Math.max(-3, Math.min(3, score[h] - score[1 - h])), Math.min(e.period, 4), secs(e.time),
+          +(same && gap <= 3), gap, near ? Math.hypot(px - x, py - y) : NaN, same, +(soon && pre.type === "shot"), +(soon && pre.type === "goal"), 0, +!soon, px, py]);
+      };
+      // one shot or goal: its facts, then what it changes for the next
+      const look = (e) => {
+        const sk = on(e.s), h = e.home, goal = e.type === "goal", at = e.locationX + "," + e.locationY; let f = null;
+        if (e.locationX != null && e.locationY != null && !e.isPenaltyShot && !e.isEmptyNetGoal && !out[1 - h] && !(goal && used.has(at))) { f = facts(e, sk); if (goal) used.add(at); }
+        if (goal) { score[h]++; const p = box[1 - h].filter((q) => q.minor && q.a <= e.s && e.s < q.b).sort((c, d) => c.a - d.a)[0]; if (p && sk[h] > sk[1 - h]) p.b = e.s; }
+        pre = e; return f;
+      };
       list.forEach((e) => {
+        if (e.type === "penalty") { const v = e.variant || {}, n = (k) => +v[k] || 0, hard = n("majorTime") + n("mPTime"), min = n("minorTime") + n("doubleMinorTime") + n("benchTime") + hard; if (min) box[e.home].push({ a: e.s, b: e.s + min * 60, minor: !hard }); return; }
+        if (e.type === "goalkeeper") { const t = secs(e.time); if (e.isEntering) out[e.home] = false; else if (e.isEntering === false && e.player && net[e.home] === +e.player.playerId && t && t < 1200 && !(e.period > 2 && t >= 1195)) out[e.home] = true; }   // the goalies also "leave" as a period ends
         if (e.type === "goalkeeper" && e.player) { const id = +e.player.playerId; if (e.isEntering) net[e.home] = id; else if (net[e.home] === id) net[e.home] = null; return; }
-        if (e.type !== "goal" && e.type !== "shot") return; const goal = e.type === "goal", by = name(e.player || {});
-        if (goal) goals.push({ s: e.s, home: e.home, by, open: !!e.isEmptyNetGoal }); else if (!(e.goalSection > 0)) return;
+        if (e.type !== "goal" && e.type !== "shot") return; const scored = e.type === "goal", by = name(e.player || {}), f = look(e);
+        if (scored) goals.push({ s: e.s, home: e.home, by, open: !!e.isEmptyNetGoal }); else if (!(e.goalSection > 0)) return;
         // on a goal the players on the ice are listed, and the goalie is the one of them we know
-        const own = net[1 - e.home], saw = goal && (e.nep || []).find((p) => goalies[p.playerId]), id = e.isEmptyNetGoal ? null : saw ? +saw.playerId : own; if (!id) return;
-        const s = { g: id, p: e.period, s: e.s, goal: +goal, home: 1 - e.home, x: null, by, t: "", xg: null }, X = e.locationX, Y = e.locationY;
+        const own = net[1 - e.home], saw = scored && (e.nep || []).find((p) => goalies[p.playerId]), id = e.isEmptyNetGoal ? null : saw ? +saw.playerId : own; if (!id) return;
+        const s = { g: id, p: e.period, s: e.s, goal: +scored, home: 1 - e.home, x: null, by, t: "", xg: null, f }, X = e.locationX, Y = e.locationY;
         if (X != null && Y != null) Object.assign(s, { x: GOAL - X / FT, y: Y / FT, ft: Math.hypot(X, Y) / FT });
         shots.push(s);
       });

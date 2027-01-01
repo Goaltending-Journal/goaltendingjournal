@@ -42,9 +42,12 @@
     const dx = 89 - s.x, [gap, px, py, same, kind] = s.pre, no = (v, f) => (v == null ? NaN : f(v)), move = no(px, () => Math.hypot(px - s.x, py - s.y));
     const row = Float32Array.from([s.x, Math.abs(s.y), Math.hypot(dx, s.y), Math.atan2(Math.abs(s.y), dx) * 180 / Math.PI, s.sh, s.df, Math.max(-3, Math.min(3, s.sd)), Math.min(s.p, 4), s.s % 1200, s.reb, s.rush, s.cross,
       ...TYPES.map((t) => +(s.t === t)), no(gap, (g) => Math.min(g, 60)), move, no(gap, (g) => move / Math.max(g, 1)), no(px, (v) => v), no(py, (v) => (s.y >= 0 ? v : -v)), no(same, (v) => v), ...KINDS.map((k) => +(kind === k))]);
+    return trees(row, m);
+  }
+  const trees = (row, m) => {   // any model of this shape; another league brings its own facts and trees (zone-leagues.js)
     let z = m.base;
     for (let t of m.trees) { while (typeof t === "object") { const v = row[t[0]]; t = (v !== v ? t[4] : v < t[1]) ? t[2] : t[3]; } z += t; }
     return 1 / (1 + Math.exp(-z));
-  }
-  root.LIVE_READ = { game, xg };
+  };
+  root.LIVE_READ = { game, xg, trees };
 })(globalThis);
