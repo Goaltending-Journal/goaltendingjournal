@@ -49,7 +49,7 @@
       if (LG) await league(); else {
       const j = await read("/score");
       const game = (g) => ({ id: g.id, state: g.gameState, start: g.startTimeUTC, away: g.awayTeam.abbrev, home: g.homeTeam.abbrev, as: g.awayTeam.score || 0, hs: g.homeTeam.score || 0, shots: (g.awayTeam.sog || 0) + (g.homeTeam.sog || 0),
-        period: g.period || (g.periodDescriptor || {}).number, type: (g.periodDescriptor || {}).periodType, clock: (g.clock || {}).timeRemaining, break: (g.clock || {}).inIntermission, last: (g.gameOutcome || {}).lastPeriodType, sit: g.situation });
+        period: g.period || (g.periodDescriptor || {}).number, type: (g.periodDescriptor || {}).periodType, clock: (g.clock || {}).timeRemaining, break: (g.clock || {}).inIntermission, last: (g.gameOutcome || {}).lastPeriodType, sit: g.situation, threeMinRecap: g.threeMinRecap, condensedGame: g.condensedGame });
       let now = j.currentDate, list = (j.games || []).filter((g) => g.gameType !== 1 && TEAMS[g.awayTeam.abbrev] && TEAMS[g.homeTeam.abbrev]).map(game);
       // the NHL's feed stays on last night until about midday, so from 8:00 AM Eastern the new day's games come from the schedule, and any that have started are read one by one
       const turned = hockeyDay(); if (now < turned && !list.some(ON) && turned <= ENDS[ENDS.length - 1]) {
@@ -311,21 +311,33 @@
   const own = (n, g) => { const end = Math.max(3600, n.g.period > 3 ? 3900 : 0, ...n.shots.map((x) => x.s + 20)), now = ON(n.g) ? Math.max(0, ...n.shots.map((x) => x.s)) : end;
     return `<svg viewBox="0 0 ${end} 20" preserveAspectRatio="none" shape-rendering="crispEdges"><path d="M0 20H${end}${[1200, 2400, 3600].filter((x) => x < end).map((x) => `M${x} 0V20`).join("")}" stroke="#7fa3ae60" vector-effect="non-scaling-stroke"/>${n.shots.filter((x) => !!x.home === (g.team === n.home)).map((x) => `<path d="M${x.s} 20V${x.goal ? 0 : 20 - 5 - Math.min(1, (x.xg ?? .02) / .3) * 13}" stroke="var(--${x.goal ? "ga" : "sv"})"${x.g === g.id ? "" : ' opacity=".35"'} stroke-width="${x.goal ? 4 : 2}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>`; };
   function duo(t, n, soon, p, c) {
-    const e = t.e; if (!t.duo) { t.duo = [{}, {}]; e.innerHTML = '<span class="tag"></span>' + DUO; e.querySelectorAll(".bx").forEach((b, i) => { b.innerHTML = BXI; b.style.setProperty("--k", col(i ? n.home : n.away)); t.duo[i].e = b; }); }
+    const e = t.e; if (!t.duo) { t.duo = [{}, {}]; e.innerHTML = '<span class="tag"></span>' + DUO + '<button type="button" class="go"></button>'; e.querySelectorAll(".bx").forEach((b, i) => { b.innerHTML = BXI; b.style.setProperty("--k", col(i ? n.home : n.away)); t.duo[i].e = b; }); }
     [n.a, n.b].forEach((g, i) => { const b = t.duo[i].e, s = start(n.g, i); set(q(".pc", b), face(g, n.g.start)); set(q(".nm", b), `<b>${g.name ? h(short(g.name)) : kit(g.team).name}</b>${soon ? `<small>${s ? (s.sure ? "Confirmed" : "Expected") : "TBD"}</small>` : ""}`); });
     // the score the way a broadcast shows it: club, goals, the clock, goals, club
     const fin = DONE(n.g), side = (i) => { const a = i ? n.g.hs : n.g.as, b = i ? n.g.as : n.g.hs, v = soon ? "" : `<strong>${a}</strong>`, u = `<u style="--k:${col(i ? n.home : n.away)}">${i ? n.home : n.away}</u>`; return `<span class="sd${fin && a < b ? " lo" : ""}">${i ? v + u : u + v}</span>`; };
     set(q(".m", e), `${side(0)}<small>${soon ? `${clock(n.g.start)}${other(n.g.start) ? `<i>${other(n.g.start)}</i>` : ""}` : `${p} ${c}`}</small>${side(1)}`); e.classList.toggle("lv", ON(n.g));
-    if (!soon && !q(".hl", e)) e.insertAdjacentHTML("beforeend", '<span class="hl"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg>Highlights</span>');
+    const go_ = q(".go", e); go_.dataset.g = n.id; go_.setAttribute("aria-label", `${n.away} ${soon ? "" : n.g.as}, ${n.home} ${soon ? clock(n.g.start) : `${n.g.hs}, ${p} ${c}`}, ${[n.a, n.b].map((g) => g.name).filter(Boolean).join(" and ")}`);
+    if (!soon && !q(".hl", e)) e.insertAdjacentHTML("beforeend", `<button type="button" class="hl" data-reel="${n.id}">${PLAY}Highlights</button>`);
   }
-  // the game's highlights, over its two boxes: every goal opens its video on NHL.com, every big save its place on the ice
-  function reel(e) {
-    const n = N.find((x) => x.id === +e.dataset.g), old = q(".rl", e); if (old) { old.remove(); e.classList.remove("rld"); return; }
-    const l = n.shots.filter((x) => x.goal || x.xg >= HUGE).sort((a, b) => b.goal - a.goal || b.xg - a.xg), o = document.createElement("span"); o.className = "rl"; e.classList.add("rld");
-    o.innerHTML = `<span class="rh"><b>Highlights</b><span class="x">Close</span></span><span class="rg">${l.slice(0, 8).map((x) => { const g = n.all.find((y) => y.id === x.g) || {}; return `<span class="ri" style="--k:var(${x.goal ? "--ga" : "--sv"})"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg><b>${h(short(x.goal ? x.by || "" : g.name || ""))}</b><small>${x.goal ? "Goal" : "Big Save"}</small><i>${when__(x.s)}</i></span>`; }).join("")}</span>`; e.append(o);
+  /* Highlights (Goldy, 2027-01-01: "a Highlights tab on the frame itself", "Official links plus fan finds"): the goals, the NHL's recap and condensed game, and the saves members found and Goldy approved (zone-highlights.js). Links only, each opens on its own site */
+  const reel = document.createElement("section"); reel.id = "znReel"; reel.hidden = true; let reeled = null;
+  const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>', clip = (url, b, kind, note, k) => `<a class="ri" href="${h(url)}" target="_blank" rel="noopener" style="--k:var(${k})">${PLAY}<b>${b}</b><small>${kind}</small><i>${note}</i></a>`;
+  const shutReel = (back) => { if (reel.hidden) return; reel.hidden = true; const t = tiles.get(reeled), b = t && q(".hl", t.e); reeled = null; if (back && b) b.focus(); };
+  async function openReel(id) {
+    const n = N.find((x) => x.id === id), t = tiles.get(id); if (!n || !t) return; reeled = id; const HL = window.ZONE_HIGHLIGHTS, W = q("#znWall"), e = t.e;
+    const film = HL ? HL.film(n.g) : {}, goals = n.shots.filter((x) => x.goal && x.clip), on_ = (x) => `P${Math.min(4, Math.floor(Math.max(0, x.s - 1) / 1200) + 1)}`.replace("P4", "OT"), list = (saves) => [film.recap && clip(film.recap, "Recap", "", "NHL.com", "--sv"), film.condensed && clip(film.condensed, "Condensed Game", "", "", "--sv"), ...goals.map((x) => clip(x.clip, h(short(x.by) || (x.home ? n.away : n.home)), "Goal", on_(x), "--ga")), ...saves.map((x) => clip(x.url, h(short((n.all.find((g) => g.id === +x.goalie) || {}).name || "Save")), "Save", h(x.site), "--sv"))].filter(Boolean).join("") || "<p>No videos yet</p>";
+    reel.innerHTML = `<div class="rh"><b>Highlights</b>${HL && HL.send ? '<button type="button" data-send>Send a Save</button>' : ""}<button type="button" data-close>Close</button></div><div class="rg">${list([])}</div>`; reel.setAttribute("aria-label", `Highlights, ${n.away} at ${n.home}`); W.append(reel); reel.hidden = false;
+    // as big as the game's window, and never too small to read on a busy night
+    const w = Math.min(W.clientWidth - 16, Math.max(e.offsetWidth, phone ? 0 : 480)), t_ = Math.max(e.offsetHeight, phone ? 250 : 270); reel.style.cssText = `width:${w}px;height:${t_}px;left:${Math.max(8, Math.min(W.clientWidth - w - 8, e.offsetLeft + (e.offsetWidth - w) / 2))}px;top:${Math.max(8, phone ? e.offsetTop : Math.min(W.scrollHeight - t_ - 8, e.offsetTop + (e.offsetHeight - t_) / 2))}px`;
+    q("[data-close]", reel).focus({ preventScroll: true }); if (HL) { const l = await HL.saves(id); if (l.length && reeled === id && q(".rg", reel)) q(".rg", reel).innerHTML = list(l); }
   }
-  const when__ = (s) => `P${Math.min(4, Math.floor(Math.max(0, s - 1) / 1200) + 1)}`.replace("P4", "OT");
-  root.addEventListener("click", (v) => { const a = v.target.closest(".hl,.rl .x"); if (!a) return; v.stopPropagation(); v.preventDefault(); reel(a.closest(".zn-t")); }, true);
+  function sendSave() {
+    const n = N.find((x) => x.id === reeled), A = window.ZONE_ACCOUNT, box = q(".rg,form", reel); if (!n || !box) return; if (!A || !A.member()) { shutReel(); return A && A.join(); }
+    const f = document.createElement("form"); f.innerHTML = `<label>Link to the video<input name="url" type="url" required placeholder="https://"></label><label>Goalie<select name="goalie">${n.all.filter((g) => g.name).map((g) => `<option value="${g.id}">${h(short(g.name))}</option>`).join("")}</select></label><label class="ck"><input name="own" type="checkbox">This is my own video</label><button>Send</button><p role="status">Use links from the NHL, a team, a league or a broadcaster, or your own video. <a href="mailto:hello@goaliezone.tv?subject=Report%20a%20Link">Report a Link</a></p>`; box.replaceWith(f); f.url.focus({ preventScroll: true });
+    f.onsubmit = async (e) => { e.preventDefault(); const b = q("button", f), p = q("p", f); b.disabled = true; try { p.textContent = await window.ZONE_HIGHLIGHTS.send({ url: f.url.value.trim(), game: n.id, goalie: +f.goalie.value, own: f.own.checked }); f.url.value = ""; } catch (x) { p.textContent = x.message; } b.disabled = false; };
+  }
+  root.addEventListener("click", (v) => { const b = v.target.closest(".hl"); if (b) { v.stopPropagation(); return openReel(+b.dataset.reel); } if (v.target.closest("#znReel")) { if (v.target.closest("[data-close]")) shutReel(true); else if (v.target.closest("[data-send]")) sendSave(); else if (v.target.closest("a")) return; v.stopPropagation(); } else shutReel(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !reel.hidden) { e.stopImmediatePropagation(); shutReel(true); } }, true);
   function tickers(l) {
     if (BOX) { tiles.forEach((t, id) => { const n = N.find((x) => x.id === id); if (!n || !t.duo) return; [n.a, n.b].forEach((g, i) => {
       const d = t.duo[i], box = q(".tk", d.e), wide = box.clientWidth, on_ = ON(n.g) || DONE(n.g); d.e.classList.toggle("tks", on_); if (!on_ || !wide) return;
@@ -368,7 +380,7 @@
     const box = q("#znWall"), cam = clean ? "clean" : over ? "plan" : "tile"; if (box.dataset.cam !== cam) { box.dataset.cam = cam; tiles.forEach((t) => t.e.remove()); tiles.clear(); } if (!N.length) { if (!on) { tiles.forEach((t) => t.e.remove()); tiles.clear(); } return; }
     N.forEach((n, i) => {
       let t = tiles.get(n.id);
-      if (!t) { const e = document.createElement("button"); e.type = "button"; e.className = "zn-t"; e.dataset.g = n.id; e.style.setProperty("--a", col(n.away)); e.style.setProperty("--b", col(n.home)); e.innerHTML = (FACES && clean ? '<canvas class="fr" aria-hidden="true"></canvas>' : "") + '<span class="glow"></span><span class="tag"></span><span class="h"></span><span class="pic"><span class="art"><canvas class="bg" aria-hidden="true"></canvas><canvas class="ice" aria-hidden="true"></canvas></span></span><span class="up"></span>' + (FACES && clean ? '<span class="tk" aria-hidden="true"></span>' : ""); t = { e, r: clean ? null : A.ice(q(".ice", e), cam, { calm }) }; tiles.set(n.id, t); }
+      if (!t) { const e = document.createElement(BOX && clean ? "div" : "button"); if (e.type) e.type = "button"; e.className = "zn-t"; e.dataset.g = n.id; e.style.setProperty("--a", col(n.away)); e.style.setProperty("--b", col(n.home)); e.innerHTML = (FACES && clean ? '<canvas class="fr" aria-hidden="true"></canvas>' : "") + '<span class="glow"></span><span class="tag"></span><span class="h"></span><span class="pic"><span class="art"><canvas class="bg" aria-hidden="true"></canvas><canvas class="ice" aria-hidden="true"></canvas></span></span><span class="up"></span>' + (FACES && clean ? '<span class="tk" aria-hidden="true"></span>' : ""); t = { e, r: clean ? null : A.ice(q(".ice", e), cam, { calm }) }; tiles.set(n.id, t); }
       if (box.children[i] !== t.e) box.insertBefore(t.e, box.children[i] || null);
       const soon = !ON(n.g) && !DONE(n.g), [p, c] = soon ? ["", ""] : time(n.g); t.e.classList.toggle("soon", soon);
       if (BOX && clean) { duo(t, n, soon, p, c); return; }
@@ -379,6 +391,7 @@
       set(q(".up", t.e), soon || clean ? worn(n.a, 0) + worn(n.b, 1) : ""); t.lit = [soon ? 0 : DONE(n.g) ? Math.max(3, n.g.period || 3) : n.g.period || 1, Math.max(3, n.g.period || 3)].map((x) => Math.min(x, 4)).concat(!soon && !DONE(n.g) && !n.g.break); if (!soon && !clean) { A.dress(q(".bg", t.e), cam, { a: ICE, b: ICE, home: paint(n.home) }); t.r.show(n.shots, fresh.get(n.id), false, tones(n)); }
     });
     tiles.forEach((t, id) => { if (!N.some((n) => n.id === id)) { t.e.remove(); tiles.delete(id); } });
+    if (reeled && !tiles.has(reeled)) shutReel();
     // columns that fill the space with room between the panels, then the biggest sheet that fits under the names
     const gap = phone ? 12 : N.length > 12 ? 18 : 26, bw = box.clientWidth - gap * 2, bh = box.clientHeight - gap * 2, low = phone ? (clean ? 186 : 176) : FACES && clean ? 112 : 146;
     const fit = (c) => { const r = Math.ceil(N.length / c), w = (bw - gap * (c - 1)) / c, t = Math.max(low, phone ? 0 : Math.min((bh - gap * (r - 1)) / r, w * (clean ? .66 : .78))); return { c, r, w, t, art: (clean ? Math.min(w, t * 1.7) : Math.min(w * (over ? .92 : .95), (t - (phone ? 74 : 100) - (over ? 10 : 0)) / (over ? 1 / ZONE_ARENA.sheet.plan : .3))) * (!phone && r * (low + gap) > bh + gap + 1 ? .5 : 1) }; };
@@ -465,7 +478,7 @@
   const go = (id, p = 0) => { if (id !== on || p) picked = null; on = id; one = p; tvAt = Date.now() + 3e4; keepAddress(); draw(); if (phone) q("#znIn").scrollTo({ top: 0 }); };
   root.addEventListener("click", (e) => {
     // the NHL's video opens in a small window over the game; without one (phones) the link opens as usual
-    const a = e.target.closest("#znShot a,#znOne li a"); if (a && !phone) { const w = window.open(a.href, "goalieclip", "popup,width=1080,height=720"); if (w) { w.opener = null; e.preventDefault(); } return; }
+    const a = e.target.closest("#znShot a,#znOne li a,#znReel .ri"); if (a && !phone) { const w = window.open(a.href, "goalieclip", "popup,width=1080,height=720"); if (w) { w.opener = null; e.preventDefault(); } return; }
     if (!q("#znSet").hidden && !e.target.closest("#znSet,#znGear")) settings(false);
     const b = e.target.closest("button"); if (!b) { const x = e.target.classList.contains("ice") && under(e); if (x) open(x); else if (!e.target.closest("#znShot")) { picked = null; card(); } return; }
     if (b.id === "znShut") { settings(false); return q("#znGear").focus(); } if (b.id === "znGear") return settings(q("#znSet").hidden); if ("club" in b.dataset) return choose({ team: b.dataset.club });
