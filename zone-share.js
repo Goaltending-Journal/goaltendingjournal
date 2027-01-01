@@ -95,14 +95,14 @@
       }
     },
   };
-  let logo = null; const mark = () => logo || (logo = (() => { const s = document.querySelector("#znAll svg").cloneNode(true); s.setAttribute("xmlns", "http://www.w3.org/2000/svg"); s.setAttribute("width", 1160); s.setAttribute("height", 523); s.setAttribute("fill", "#fff"); s.querySelector(".s").setAttribute("style", "fill:none;stroke:#fff;stroke-width:84"); s.querySelector(".g").setAttribute("fill", SV); return load(new XMLSerializer().serializeToString(s)); })());
+  let logo = null; const mark = () => logo || (logo = (() => { const s = document.querySelector("#znAll svg").cloneNode(true); s.setAttribute("xmlns", "http://www.w3.org/2000/svg"); const [, , vw, vh] = s.getAttribute("viewBox").split(" "); s.setAttribute("width", 1160); s.setAttribute("height", 1160 * vh / vw); s.setAttribute("fill", "#fff"); s.querySelector(".s").setAttribute("style", "fill:none;stroke:#fff"); s.querySelector(".g").setAttribute("fill", SV); return load(new XMLSerializer().serializeToString(s)); })());
 
   async function picture(d, size) {
-    const [, w, h, x, y, iw, ih, s] = SIZES[size], out = canvas(w, h), wide = size === "wide", pad = wide ? 26 : 30, lw = wide ? 150 : 178; await Promise.all([document.fonts.load(`700 60px Zone`), document.fonts.load("600 30px Rajdhani")]).catch(() => {});
+    const [, w, h, x, y, iw, ih, s] = SIZES[size], out = canvas(w, h), wide = size === "wide", pad = wide ? 26 : 30, lw = wide ? 138 : 178, ly = wide ? 22 : 26; await Promise.all([document.fonts.load(`700 60px Zone`), document.fonts.load("600 30px Rajdhani")]).catch(() => {});
     c = out.getContext("2d"); c.fillStyle = "#020405"; c.fillRect(0, 0, w, h); c.fillStyle = "#04080a"; c.fillRect(x, y, iw, ih);
     const top = wide ? 96 : 122, foot = wide ? 44 : 56, I = { x: x + pad, y: y + top, w: iw - 2 * pad, h: ih - top - foot, wide, tall: size === "story" }; Object.assign(I, { r: I.x + I.w, b: I.y + I.h, cx: x + iw / 2 });
     c.save(); c.beginPath(); c.rect(x, y, iw, ih); c.clip(); await DRAW[d.kind](d, I);
-    const m = await mark(); if (m) c.drawImage(m, x + pad, y + 26, lw, lw * 2614 / 5797); label(d.date, x + iw - pad, y + 26 + lw * .27, wide ? 28 : 34, { a: "right", k: "#dfe8ea" }); say("GOALIEZONE.TV", I.cx, y + ih - (wide ? 16 : 20), wide ? 24 : 30, { a: "center", k: "#dfe8ea" }); c.restore();
+    const m = await mark(); if (m) c.drawImage(m, x + pad, y + ly, lw, lw * m.height / m.width); label(d.date, x + iw - pad, y + 26 + lw * .27, wide ? 28 : 34, { a: "right", k: "#dfe8ea" }); say("GOALIEZONE.TV", I.cx, y + ih - (wide ? 16 : 20), wide ? 24 : 30, { a: "center", k: "#dfe8ea" }); c.restore();
     // the frame, in the favorite team's colors, or the clubs on the ice
     const me = ZONE_MINE, own = me.metal(), n = d.n, f = canvas(w, h); await A.frame(f, me.skins[0][0], x, y, iw, ih, s, ...(own ? [own[0], own[0], own[1]] : n ? [W.col(n.away), W.col(n.home)] : [me.neutral, me.neutral])); c.drawImage(f, 0, 0);
     return new Promise((r) => out.toBlob(r, "image/png"));

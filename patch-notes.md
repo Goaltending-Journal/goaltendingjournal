@@ -14,6 +14,7 @@
 ## v0.65.1 · 31 December 2026
 
 - **GoalieZone** shows last names only, in capitals, everywhere.
+- **GoalieZone** has a new logo, on the page, the Share pictures and the browser tab.
 
 ## v0.65.0 · 31 December 2026
 
