@@ -18,7 +18,7 @@ MAIN = "https://www.goalieresearch.com/" if GRP_LIVE else "https://goaltending-j
 page = (ROOT / "nhl/index.html").read_text()
 # every local file the page loads ("../x" from nhl/), plus what the scripts fetch at run time
 needed = set(re.findall(r'(?:src|href)="\.\./([^"#?]+\.(?:js|css|png|ico|svg|json))"', page))
-needed |= {"team-colours.json", "data/depth/goalie-numbers.json", "data/impact/xg-trees.json", "data/depth/minor-colours.json", "data/minors/numbers.json", "goalie-careers-data.js", "scoring-maps.js", "photos/dataviz/primer.jpg", "nhl/patch-notes.md"}
+needed |= {"team-colours.json", "data/depth/goalie-numbers.json", "data/impact/xg-trees.json", "data/impact/shl-xg-trees.json", "data/depth/minor-colours.json", "data/minors/numbers.json", "goalie-careers-data.js", "scoring-maps.js", "photos/dataviz/primer.jpg", "nhl/patch-notes.md"}
 
 # Depth Charts, the Season Oracle, Super Grids and Scoring Maps: goalies.html, shown inside the page by zone-tools.js, with its own files and what its scripts fetch
 tools = (ROOT / "goalies.html").read_text()

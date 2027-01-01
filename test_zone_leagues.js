@@ -21,6 +21,14 @@ assert.equal(shl.turn({ state: "GameEnded", time: { period: 4, periodTime: "02:1
 const end = shl.turn({ state: "GameEnded", time: { period: 4, periodTime: "00:00" } }, [...plays, ...SO], G); assert.equal(end.g.last, "SO"); assert.equal(end.r.shots.length, r.shots.length, "shootout shots are left out"); assert.equal(end.r.goals.length, r.goals.length);
 assert.equal(shl.turn({ state: "Ongoing", time: { period: 4, periodTime: "05:00" } }, [...plays, ...SO], G).g.type, "SO");
 console.log("The made-up game reads right");
+// the expected goals: three shots with the answers the training gave, then the facts the reader works out for the made-up game
+require("./live-read.js"); const model = JSON.parse(fs.readFileSync(__dirname + "/" + shl.model)), odds = (f) => LIVE_READ.trees(Float32Array.from(f), model), _ = NaN;
+[[[19.685, 0, 19.685, 0, 0, 5, 5, 0, 2, 600, 0, 20, _, 0, 0, 0, 0, 1, _, _], .1841], [[59.055, -22.966, 63.364, 21.251, 0, 5, 5, 0, 2, 600, 0, 20, _, 0, 0, 0, 0, 1, _, _], .0131], [[8.202, -3.281, 8.834, 21.801, 0, 5, 4, 0, 2, 600, 1, 2, 42.175, 1, 1, 0, 0, 0, 49.213, 6.562], .425]].forEach(([f, p]) => assert(Math.abs(odds(f) - p) < 1e-4, `${odds(f)} is not ${p}`));
+const pk = [ev("penalty", 1, "06:00", "away", { variant: { minorTime: "2" } }), shot(1, "06:30", "home", 2, 50, 10), shot(1, "06:32", "home", 2, 20, -10), ev("goal", 1, "06:40", "home", { player: P(50), goalSection: 1, locationX: 30, locationY: 5 }), shot(1, "06:50", "home", 2), ev("shot", 1, "07:00", "home", { player: P(50), goalSection: 3, locationX: 40, locationY: 0, isPenaltyShot: true })];
+const facts = shl.turn(null, [...plays.slice(0, 2), ...pk], G).r.shots.map((s) => s.f && Object.fromEntries(model.names.map((n, i) => [n, s.f[i]])));
+assert.deepEqual(facts.slice(0, 4).map((f) => [f.sh, f.df, f.sd, f.reb, f.k_shot, f.k_goal]), [[5, 4, 0, 0, 0, 0], [5, 4, 0, 1, 1, 0], [5, 4, 0, 0, 1, 0], [5, 5, 1, 0, 0, 1]], "a power play, a rebound, and the goal that ends it");
+assert(Math.abs(facts[1].move - Math.hypot(30, 20) / 3.048) < 1e-4); assert.equal(facts[4], null, "a penalty shot gets no chance");
+console.log("The expected goals read right");
 const [a, b] = process.argv.slice(2);
 if (a && b) {
   const pl = JSON.parse(fs.readFileSync(a)), box = JSON.parse(fs.readFileSync(b)), x = shl.turn(null, pl, { ...G, state: "OFF" }).r; let n = 0;

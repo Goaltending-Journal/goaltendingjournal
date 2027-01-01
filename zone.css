@@ -229,7 +229,7 @@ h1,h2,p,dl,dd{margin:0}i{font-style:normal}abbr{text-decoration:none}b,strong{fo
 :is(#znBar,#znMore) :is([aria-pressed=true],[aria-expanded=true],.on)>svg{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--sv) 60%,#0000))}:is(#znBar button,#znMore :is(button,a))>svg{transition:filter .35s}@media (hover:hover) and (prefers-reduced-motion:no-preference){:is(#znBar,#znMore) :is(button,a):hover{transition:color .25s .4s}}
 /* the league switch (zone-leagues.js, hidden until it goes live): plain words under the logo, the chosen one underlined like the views. Depth Charts and the other toolkits are NHL only */
 #znLeague{flex:none;display:flex;gap:16px;padding:0 18px 8px}#znLeague button{padding:4px 0;font-size:15px;font-weight:600;letter-spacing:.03em;color:#a9bcc2;border-bottom:2px solid #0000}#znLeague button:hover{color:#fff}#znLeague [aria-pressed=true]{color:#fff;border-color:var(--sv)}
-#zone[data-league] #znMore{display:none}#zone[data-league] #znRail{padding-bottom:0!important}#zone[data-league] #znOne .up strong{color:#fff}
+#zone[data-league] #znMore{display:none}#zone[data-league] #znRail{padding-bottom:0!important}#zone[data-league] #znOne .up strong:not([class]){color:#fff}
 .ph #znLeague{padding:0 14px 6px;gap:20px}.ph #znLeague button{min-height:40px}
 /* the SHL sheet from above: 60 x 30 m, corners 8.5 m */
 #zone[data-league=shl] #znWall[data-cam=plan] .art{aspect-ratio:202.85/105.43;clip-path:inset(2.1% .9% round 14.5%/27.9%)}
