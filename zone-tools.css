@@ -1,0 +1,20 @@
+/* goalies.html?zone: Depth Charts and the Season Oracle as they look inside GoalieZone (zone-tools.js). Everything here is scoped to .inzone. */
+.inzone,.inzone body{background:#04080b!important}.inzone body::before,.inzone body::after{display:none}
+.inzone :is(.topbar,.lid,.grail,.site-foot,.night-sky,.skip){display:none!important}
+.inzone body{margin:0;padding:0;min-height:0}
+.inzone .wrap{max-width:none;margin:0;padding:0;gap:0}
+.inzone .gframe{display:block}
+.inzone{scrollbar-width:thin;scrollbar-color:#ffffff2e transparent}
+/* the club frames keep their whole glow: 40px of it sits outside the panel */
+.inzone #tmSec{max-width:1240px;margin-inline:auto;padding:26px 46px 52px}
+/* the Season Oracle fills the stage, so the whole frame shows without scrolling */
+.inzone #orSec.on{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto;gap:14px 24px;height:100vh;padding:24px 34px 16px}
+.inzone #orSec .go{grid-area:1/1/2/3;margin:0;min-width:0}
+.inzone #orSec .go-stage{height:100%}
+.inzone #orSec .go-src{grid-area:2/1;margin:0 2px}
+.inzone #orSec .sec-h{grid-area:2/2;margin:0 2px;border:0;padding:0}.inzone #orSec .sec-h h2{display:none}
+/* a picked goalie's numbers shrink a little so the whole panel fits beside the galaxy, and scroll on a very short screen */
+.inzone .go:not(.nar) .go-dash{zoom:.84;top:92px;right:44px;max-height:calc((100vh - 190px)/.84);overflow:hidden auto;scrollbar-width:none}
+/* where the whole panel cannot fit, the ladder of neighbors steps aside (the globe already shows it) */
+@media (max-height:800px){.inzone .go:not(.nar) .go-dash :is(.go-lad,h4:has(+.go-lad)){display:none}}
+@media (max-width:760px){.inzone #tmSec{padding:18px 16px 40px}.inzone #orSec.on{padding:14px 12px 10px;gap:8px}.inzone #orSec :is(.go-src,.sec-h){grid-column:1/3}.inzone #orSec .sec-h{grid-row:3}}

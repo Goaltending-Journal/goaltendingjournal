@@ -29,7 +29,7 @@ const gm = {
   dots: store.get("gm:dots", true), hidden: store.get("gm:hidden", false),
   dim: store.get("gm:dim","3d"), cam: "point"
 };
-if(gm.dim!=="3d") gm.dim="2d";
+if(gm.dim!=="3d"||document.documentElement.classList.contains("inzone")) gm.dim="2d";   // inzone: never shown in GoalieZone, so skip the 3D download
 if(!GM_VIEWS.some(v=>v[0]===gm.view)) gm.view="goals";
 if(!GM_STR.some(v=>v[0]===gm.str)) gm.str="all";
 
@@ -373,6 +373,7 @@ $("#dzGoalie").addEventListener("change",e=>{ nst.id=e.target.value; store.set("
 ["#nstSec","#dzSec"].forEach(sel=>$(sel).addEventListener("mouseleave",hideTip));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",renderNst);
 (async function loadNst(){
+  if(document.documentElement.classList.contains("inzone")) return;   // only Advanced Stats 101 needs these files, and GoalieZone does not show it
   try{
     const S = await fetch(NST_DIR+"summary.json",{cache:"no-cache"}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); });
     nst.summary=S;

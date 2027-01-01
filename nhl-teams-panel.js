@@ -295,5 +295,6 @@
   // the daily job's own date, the older of the two feeds behind these charts, so a missed day shows (Goldy, 2026-12-29: show that we update daily)
   const day = [window.GOALIE_WIRE, window.GOALIE_OUT].filter(Boolean).map((x) => x.asOf).sort()[0], says = document.getElementById("tmDay");
   if (day && says) { says.innerHTML = `Updated daily &middot; <b>${new Date(day + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })}</b>`; says.hidden = false; }
-  select("ANA");   // always opens on Anaheim (Goldy, 2026-12-29)
+  // always opens on Anaheim (Goldy, 2026-12-29); inside GoalieZone it opens on the visitor's favorite team, if they picked one (zone-tools.js)
+  const fan = new URLSearchParams(location.search).get("club"); select(TEAMS[fan] ? fan : "ANA"); window.GRP_CLUB = (c) => { if (TEAMS[c]) select(c); };
 })();

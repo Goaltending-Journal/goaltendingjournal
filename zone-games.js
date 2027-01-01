@@ -40,6 +40,7 @@
     clearInterval(tick); tick = 0; if (go) document.getElementById("znAll").click();
     box.hidden = !go; root.toggleAttribute("data-play", go); mini.setAttribute("aria-pressed", go); if (go) { enter(room); box.scrollIntoView({ block: "nearest" }); }
   }
+  root.addEventListener("tool", () => { if (!box.hidden) open(false); });   // Depth Charts or the Season Oracle opened (zone-tools.js)
   root.addEventListener("mine", redraw); let wait = 0; addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(redraw, 150); });
   // tapping counts on the way down, so a fast hand never loses one; the keyboard still works through click
   box.addEventListener("pointerdown", (e) => { const b = e.target.closest("[data-n]"); if (b && e.button === 0) tap(b); });

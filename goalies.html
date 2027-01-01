@@ -19,6 +19,10 @@
 <link rel="stylesheet" href="dossier-frame.css">
 <link rel="stylesheet" href="nhl-oracle.css">
 <script>if(location.hash==="#lvSec")location.replace("nhl/")</script><!-- the Goalie Zone has its own page (Goldy, 2026-12-30) -->
+<script>/* goalies.html?zone is the same page shown inside GoalieZone (zone-tools.js): only the open toolkit, no menu, header or footer (zone-tools.css) */
+if(new URLSearchParams(location.search).has("zone")){const d=document.documentElement;d.classList.add("inzone");d.dataset.always="dark";
+  // GoalieZone scales its whole stage to the screen; the globe draws at that size too, so it stays sharp
+  try{const s=parent!==window&&parent.document.getElementById("znStage"),r=()=>parent.devicePixelRatio*(s.getBoundingClientRect().width/s.offsetWidth||1);if(s)Object.defineProperty(window,"devicePixelRatio",{get:r,configurable:true})}catch(e){}}</script>
 <script src="theme.js"></script>
 <script src="page-lid.js" defer></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -702,6 +706,7 @@ tbody tr:last-child td{border-bottom:0}
 </style>
 
 <link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="zone-tools.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1466,7 +1471,7 @@ addEventListener("themechange",()=>{ renderAll(); if(typeof renderGoalMap==="fun
     const t=document.getElementById(a.getAttribute("href").slice(1)); const s=t&&t.closest("#gviews>section");
     if(s&&s.id!==cur){ show(s.id,false); requestAnimationFrame(()=>t.scrollIntoView()); } });
   addEventListener("hashchange",()=>{ const id=location.hash.slice(1); if(id!==cur) show(id,false); });   // Back returns to the view before
-  show(location.hash.slice(1),false);   // Start Here opens first, as on Toolkits (Goldy, 2026-12-24)
+  show(new URLSearchParams(location.search).get("zone")||location.hash.slice(1),false);   // ?zone= names the one GoalieZone shows; Start Here opens first, as on Toolkits (Goldy, 2026-12-24)
   const part=location.hash.length>1&&document.getElementById(location.hash.slice(1));   // a link to a part of a toolkit, such as #impSec
   if(part&&part.id!==cur&&part.closest("#gviews")) addEventListener("load",()=>setTimeout(()=>part.scrollIntoView(),300));
 })();
