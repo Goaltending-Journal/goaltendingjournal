@@ -5,6 +5,7 @@
      /game/<id>        one game's plays
      /shl/night        the SHL's last and next game days, from shl.se
      /shl/game/<id>    one SHL game: its clock and score, and its plays
+     /shl/feed/<path>  the few other shl.se answers the page may need, unchanged
      /backup/<ids>     up to 7 games, comma separated: score, clock state and each goalie's saves only */
 const NHL = "https://api-web.nhle.com/v1", SITES = ["https://goaltending-journal.github.io", "https://www.goalieresearch.com", "https://goalieresearch.com",
   "https://goaliezone.tv", "https://www.goaliezone.tv", "https://goaliezone.pages.dev"];
@@ -29,6 +30,10 @@ async function shl(path, seconds) {
   const t = (await r.text()).trim(); if (!t) return "null";   // a game that hasn't started answers with nothing
   JSON.parse(t); return t;
 }
+// shl.se wants the season on show for its game days. Its directory names it, but it is a big file, so it is read once an hour
+const season = () => keep("shl-season", 3600, async () => { const l = JSON.parse(await shl("/statistics-v2/layout-info", 3600)), d = ((Array.isArray(l) ? l[0] : l) || {}).ssgtDefaultValue, id = (x) => (x || {}).uuid; if (!d || !d.ssgtUuid) throw new Error("no SHL season"); return { ssgt: d.ssgtUuid, season: id(d.season), series: id(d.series), type: id(d.gameType) }; });
+// one of the two may be missing at either end of a season
+const night = async () => { const s = await season(), [last, next] = await Promise.allSettled(["last", "next"].map((w) => shl(`/sports-v2/${w}-game-day?seasonSeriesGameType=${s.ssgt}`, 20))), v = (x) => (x.status === "fulfilled" ? x.value : "null"); if (last.status !== "fulfilled" && next.status !== "fulfilled") throw last.reason; return `{"season":${JSON.stringify(s)},"last":${v(last)},"next":${v(next)}}`; };
 const pair = async (a, x, b, y) => { const [m, n] = await Promise.all([x, y]); return `{"${a}":${m},"${b}":${n}}`; };
 async function backup(ids, key) {
   if (!key) throw new Error("no backup key");
@@ -50,7 +55,8 @@ export default {
       let m;
       if (path === "/score") return say(200, await keep(path, 8, () => nhl("/score/now", 8)));
       if ((m = /^\/game\/(20\d{8})$/.exec(path))) return say(200, await keep(path, 8, () => nhl(`/gamecenter/${m[1]}/play-by-play`, 8)));
-      if (path === "/shl/night") return say(200, await keep(path, 20, () => pair("last", shl("/sports-v2/last-game-day", 20), "next", shl("/sports-v2/next-game-day", 20))));
+      if (path === "/shl/night") return say(200, await keep(path, 20, () => night()));
+      if ((m = /^\/shl\/feed(\/(?:sports-v2\/(?:last-game-day|next-game-day|game-schedule|game-info\/[a-z0-9]{10})|gameday\/(?:boxscore|game-info|team-stats)\/[a-z0-9]{10}))$/.exec(path))) { const ask = new URL(req.url).search; return ask.length > 300 ? say(404, '{"error":"Not here"}') : say(200, await keep(path + ask, 20, () => shl(m[1] + ask, 20))); }
       if ((m = /^\/shl\/game\/([a-z0-9]{10})$/.exec(path))) return say(200, await keep(path, 8, () => pair("over", shl(`/gameday/game-overview/${m[1]}`, 8), "plays", shl(`/gameday/play-by-play/${m[1]}`, 8))));
       if ((m = /^\/backup\/(20\d{8}(?:,20\d{8}){0,6})$/.exec(path))) return say(200, await keep(path, 25, () => backup(m[1].split(","), env.PUCKAPI_KEY)));
       return say(404, '{"error":"Not here"}');
