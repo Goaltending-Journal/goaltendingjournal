@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.67.2 · 31 December 2026
+
+- **GoalieZone** has a bigger GRP mark at the top right. Click it for a first look at what is coming from The Goaltending Research Project.
+
 ## v0.67.1 · 31 December 2026
 
 - **GoalieZone updates** now show up right away. Before, a browser could mix the new page with files it had saved earlier, which left Scoring Maps and the other toolkits blank for returning visitors.
