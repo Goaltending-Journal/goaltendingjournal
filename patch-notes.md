@@ -13,7 +13,7 @@
 
 ## v0.69.4 · 1 January 2027
 
-- GoalieZone has Latest Alerts on the right, and its own Patch Notes in the bottom right corner. GoalieZone changes are listed there from now on.
+- GoalieZone shows the latest goals, big saves, wins and shutouts on the right, and has its own Patch Notes in the bottom right corner. GoalieZone changes are listed there from now on.
 
 ## v0.69.3 · 1 January 2027
 

@@ -5,7 +5,7 @@
 
 ## January 1, 2027
 
-- **Latest Alerts:** goals, big saves, wins, shutouts and every Goalie Alert, newest first, on the right.
+- **Latest:** goals, big saves, wins, shutouts and every Goalie Alert, newest first, on the right.
 - **Patch Notes:** you're reading them.
 - **A new day starts at 8:00 AM Eastern.** Last night's games stay in the calendar.
 

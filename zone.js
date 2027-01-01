@@ -129,7 +129,7 @@
   /* ---------- the lists beside the wall ---------- */
   const last = short;
   const rank = (G) => `<h2>${GSAX}</h2>` + G.map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(last(x.name))}</b><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("");
-  const top = (B) => (B.length ? "<h2>Best Saves<small>Goal odds</small></h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(last(x.who.name))}</b><strong>${chance(x)}</strong></button>`).join("");
+  const top = (B) => (B.length ? "<h2>Best Saves<small>Odds</small></h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(last(x.who.name))}</b><strong>${chance(x)}</strong></button>`).join("");
   function hot(G, live) {
     const zero = G.filter((x) => x.sa >= 10 && !x.ga && x.run != null).sort((x, y) => y.sv - x.sv).slice(0, 2), fit = G.filter((x) => ON(x.g) || !live), roll = fit.filter((x) => x.run >= 5).sort((x, y) => y.run - x.run)[0];
     const siege = fit.filter((x) => ON(x.g) && x.s.length).map((x) => { const end = Math.max(...N.find((n) => n.g === x.g).shots.map((s) => s.s)); return [x, x.s.filter((s) => s.s > end - 600).length]; }).filter((x) => x[1] >= 5).sort((x, y) => y[1] - x[1])[0];
@@ -211,7 +211,7 @@
       if (show !== "duel") { feed.show([], null, true); seenGame = ""; }
     }
     const look_ = [on, over, show, W, H, phone, n && n.away].join(); if (look_ !== laid) { laid = look_; lay(); frames(n); }
-    q("#znSide").hidden = !N.length; card(); wall(n ? [] : N, fresh);
+    q("#znSide").hidden = false; card(); wall(n ? [] : N, fresh);
     set(q("#znRank"), rank(G)); set(q("#znSaves"), top(best)); set(q("#znHeat"), heatHtml(hot(G, live))); q("#znLate").hidden = !spare || !!re || !!off; alerts(); turn(0);
     const every = [...fresh.values()].flat(), logo = q("#znAll"), beat = every.some((x) => x.goal) ? "goal" : (n ? fresh.get(n.id) : every.length && every) ? "save" : "";   // the logo: red for a goal in any game, green for a shot on screen
     if (beat && !(beat === "save" && logo.classList.contains("goal"))) { logo.classList.remove("save"); run(logo, beat); clearTimeout(rest); rest = setTimeout(() => logo.classList.remove("save", "goal"), 3000); }
@@ -274,7 +274,7 @@
     const box = q("#znLog"), key = re ? "re" : off ? off.date : day, first = key !== logDay || !when; if (key !== logDay) { logDay = key; stamps.clear(); more = ""; } const now = Date.now();
     const l = N.flatMap(happened).filter((x) => !up.has(x.id.slice(`${x.n.id}-`.length))); l.forEach((x) => { x.fresh = !stamps.has(x.id) && !first; if (!stamps.has(x.id)) stamps.set(x.id, first ? Math.min(now, Date.parse(x.n.g.start) + 6e5 + x.s * 1900 + Math.min(3, Math.floor(x.s / 1200)) * 111e4) : now); });
     l.sort((a, b) => (re ? b.s - a.s : stamps.get(b.id) - stamps.get(a.id) || b.s - a.s)); const all = more === "log", keep = all ? l : l.slice(0, Math.max(3, SHORT - q("#znAlerts").childElementCount)), soon = N.filter((n) => !ON(n.g) && !DONE(n.g)).map((n) => n.g.start).sort()[0];
-    set(box, keep.map((x) => `<button type="button" class="zn-s${x.fresh ? " new" : ""}" ${x.to} style="--k:${x.c}"><b>${h(x.name)}</b><strong>${x.note}</strong><small>${x.kind}</small></button>`).join("") || (q("#znAlerts").hidden ? `<p>${soon ? `Starts ${clock(soon)}` : "None yet"}</p>` : "")); more_(q("#znLogMore"), "log", l.length, keep.length);
+    set(box, keep.map((x) => `<button type="button" class="zn-s${x.fresh ? " new" : ""}" ${x.to} style="--k:${x.c}"><b>${h(x.name)}</b><strong>${x.note}</strong><small>${x.kind}</small></button>`).join("") || (q("#znAlerts").hidden ? `<p>${soon ? `Starts ${clock(soon)}` : N.length ? "None yet" : "No games"}</p>` : "")); more_(q("#znLogMore"), "log", l.length, keep.length);
   }
   const more_ = (b, k, n, shown) => { const open = more === k; b.hidden = !open && n <= shown; b.setAttribute("aria-expanded", open); set(b, open ? "Show Less" : `Show All ${n}`); };
   let page = 0, turnAt = Date.now();
@@ -400,7 +400,7 @@
     else if (p) go(of ? +of : on, +p); else if (g != null) go(+g);
   });
   // the glimmer (Goldy, 2026-12-31): a streak of light runs across an icon when you point at it and when you turn it on. A white copy of the icon shows through a moving slit (zone.css)
-  const ICONS = "#znBar button,#znMore :is(button,a),#znDays [data-step]", glimmer = (b) => { const i = b && !calm && b.querySelector(":scope>svg"); if (!i) return; b.querySelectorAll(".gl").forEach((x) => x.remove()); const g = document.createElement("i"), r = i.getBoundingClientRect(), o = b.getBoundingClientRect(); g.className = "gl"; g.append(i.cloneNode(true)); g.style.cssText = `left:${(r.left - o.left) / K}px;top:${(r.top - o.top) / K}px`; g.addEventListener("animationend", () => g.remove()); b.append(g); };
+  const ICONS = "#znBar button,#znMore button,#znEnd :is(button,a),#znDays [data-step]", glimmer = (b) => { const i = b && !calm && b.querySelector(":scope>svg"); if (!i) return; b.querySelectorAll(".gl").forEach((x) => x.remove()); const g = document.createElement("i"), r = i.getBoundingClientRect(), o = b.getBoundingClientRect(); g.className = "gl"; g.append(i.cloneNode(true)); g.style.cssText = `left:${(r.left - o.left) / K}px;top:${(r.top - o.top) / K}px`; g.addEventListener("animationend", () => g.remove()); b.append(g); };
   root.addEventListener("pointerover", (e) => { const b = e.pointerType !== "touch" && e.target.closest(ICONS); if (b && !b.contains(e.relatedTarget)) glimmer(b); });
   root.addEventListener("click", (e) => { const b = e.target.closest(ICONS); if (b) requestAnimationFrame(() => glimmer(b.isConnected ? b : null)); });
   const views = () => (over ? cams.map((r, i) => [r, q(`#znOver .${"ab"[i]} .ice`)]) : [[feed, q("#znFeed .ice")]]), under = (e) => { const v = views().find(([, c]) => c === e.target); return v && v[0].near(e.clientX, e.clientY); };
