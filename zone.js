@@ -364,6 +364,12 @@
   addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!q("#znSet").hidden) { settings(false); q("#znGear").focus(); } else if (picked) { picked = null; card(); } else if (tv) television(false); else if (one) go(on); else if (on) go(0); });
   addEventListener("hashchange", () => { const h = location.hash.slice(1); if (/^\d*$/.test(h)) go(+h); });   // a toolkit's link is for zone-tools.js
   document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else if (Date.now() - when > 1e4) poll(); else next(); });
+  // the GRP mark is a button until the GRP site is live (tools/build_goaliezone.py), and opens its picture over everything
+  const grp = q("#znGRP"), promo = document.getElementById("znPromo");
+  if (grp.tagName === "BUTTON") {
+    grp.onclick = () => promo.showModal(); promo.onclick = () => promo.close();
+    addEventListener("keydown", (e) => { if (promo.open && e.key === "Escape") e.stopImmediatePropagation(); }, true); // Escape closes only the picture
+  }
   let sized = 0; addEventListener("resize", () => { clearTimeout(sized); sized = setTimeout(() => { stage(); draw(); settings(); }, 120); });
   if (window.opener || window.name === "goaliezone" || !matchMedia("(hover:hover)").matches) q("#znPop").hidden = true;
   const again = location.hash === "#replay", asked = new URLSearchParams(location.search).get("date"), game = on; stage(); draw(); await poll(); if (again) return replay();

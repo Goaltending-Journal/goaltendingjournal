@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist-goaliezone"
 SITE = "https://goaliezone.tv/"
 # Flip to True once https://www.goalieresearch.com is live (Goldy, 2026-12-31): until then the
-# GRP icon top right is greyed out and not a link, and the other GRP links use the github.io address.
+# GRP icon top right opens a "Coming soon" picture instead of the site, and the other GRP links use the github.io address.
 GRP_LIVE = False
 MAIN = "https://www.goalieresearch.com/" if GRP_LIVE else "https://goaltending-journal.github.io/goaltendingjournal/"
 
@@ -38,19 +38,14 @@ for f in (ROOT / "fonts").glob("*"):
         (OUT / "fonts").mkdir(exist_ok=True); shutil.copy2(f, OUT / "fonts" / f.name)
 
 # the page moves from /nhl/ to the root of goaliezone.tv
-page = page.replace('src="img/', 'src="nhl/img/').replace('href="img/', 'href="nhl/img/')
+page = page.replace('src="img/', 'src="nhl/img/').replace('href="img/', 'href="nhl/img/').replace('srcset="img/', 'srcset="nhl/img/')
 # links to GRP pages go to the main site; local assets lose their "../"
 page = re.sub(r'href="\.\./([^"]+\.html[^"]*)"', lambda m: f'href="{MAIN}{m.group(1)}"', page)
 page = page.replace('"../', '"')
 if not GRP_LIVE:
-    # every link to the GRP site (the GRP icon) loses its href and turns grey,
-    # unclickable mark; the alerts sign-up (znSign) keeps working
-    def grey(m):
-        attrs = re.sub(r'\s(href|target|rel)="[^"]*"', "", m.group(1))
-        attrs = re.sub(r'\stitle="([^"]*)"', r' title="\1 (coming soon)"', attrs)
-        return f'<a{attrs} class="off" aria-disabled="true">{m.group(2)}</a>'  # an <a> with no href is no longer a link
-    page = re.sub(r'<a((?![^>]*id="znSign")[^>]*href="' + re.escape(MAIN) + r'[^"]*"[^>]*)>(.*?)</a>', grey, page, flags=re.S)
-    page = page.replace("</head>", "<style>#zone .off{filter:grayscale(1);opacity:.4;cursor:default;pointer-events:none}</style>\n</head>", 1)
+    # the GRP icon is a button that opens the "Coming soon" picture (#znPromo, zone.js); the alerts sign-up (znSign) keeps working
+    page, n = re.subn(r'<a id="znGRP" href="[^"]*"([^>]*)>(.*?)</a>', r'<button type="button" id="znGRP" aria-haspopup="dialog"\1>\2</button>', page, flags=re.S)
+    assert n == 1, "the GRP icon was not found in nhl/index.html"
 page = re.sub(r'<link rel="canonical"[^>]*>\n?', '', page)
 page = re.sub(r'(<meta name="description"[^>]*>\n)', rf'\g<1><link rel="canonical" href="{SITE}">\n', page, count=1)
 page = re.sub(r'(<meta property="og:url" content=")[^"]*', rf'\g<1>{SITE}', page)
