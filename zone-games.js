@@ -1,5 +1,5 @@
 /* My Vault (Goldy, 2026-12-31: "where we'll host each user's Frames, Achievements, and collectibles"), opened at the top right of the NHL GoalieZone. No accounts yet, so everything stays on this device.
-   Three rooms: Frames (Base is yours; Signal and Scope are coming soon), Jerseys (your favorite team's is the first), and Games ("INSIDE the Vault"). Games and Badges are greyed out:
+   Three rooms: Frames (Base is owned; Signal and Scope are locked; the last slot, Coming Soon, is for the frames Goldy picks to show next), Jerseys (your favorite team's is the first), and Games ("INSIDE the Vault"). Games and Badges are greyed out:
    Goldy (2026-12-31) wants Games greyed out and the Concentration Grid hidden for now, and will share the idea for Badges. To bring Games back, take it out of SOON.
    Concentration Grid (Goldy, 2026-12-30: something for goalies to do before the puck drops): 00 to 99 in a shuffled square, as many as you can tap in order in 60 seconds. The best score stays on this device. */
 (() => {
@@ -22,12 +22,14 @@
   /* ---------- the three rooms ---------- */
   const me = () => window.ZONE_MINE, ROOMS = { frames: "Frames", jerseys: "Jerseys", games: "Games", badges: "Badges" }, SOON = ["games", "badges"]; let room = "frames", skin = 0;
   // a frame wears the favorite team's colors, or the ice blue; one that isn't out yet stays gray
-  const paint = (cv, i, s) => { const m = me(), own = !i && m.metal(), pad = 60 * s + 2; ZONE_ARENA.frame(cv, m.skins[i][0], pad, 112 * s, cv.clientWidth - 2 * pad, cv.clientHeight - 170 * s, s, ...(own ? [own[0], own[0], own[1]] : [m.neutral, m.neutral])); };
+  const paint = (cv, i, s) => { const m = me(), own = !i && m.metal(), pad = 60 * s + 2; ZONE_ARENA.frame(cv, (m.skins[i] || [i])[0], pad, 112 * s, cv.clientWidth - 2 * pad, cv.clientHeight - 170 * s, s, ...(own ? [own[0], own[0], own[1]] : [m.neutral, m.neutral])); };
   const DRAW = {
     frames(e) {
-      const m = me(), tag = (i) => (i ? "Coming soon" : "Yours");
-      e.innerHTML = `<div class="fv"><div class="big${skin ? " soon" : ""}" data-k="${m.skins[skin][0]}"><canvas aria-hidden="true"></canvas><p><b>${m.skins[skin][1]}</b><small>${tag(skin)}</small></p></div><div class="row">${m.skins.map(([k, t], i) => `<button type="button" data-f="${i}" data-k="${k}" class="${i ? "soon" : ""}" aria-pressed="${i === skin}" aria-label="${t}, ${tag(i)}"><canvas aria-hidden="true"></canvas><b>${t}</b></button>`).join("")}</div></div>`;
-      const phone = root.classList.contains("ph"); paint(e.querySelector(".big canvas"), skin, phone ? .3 : .62); e.querySelectorAll(".row canvas").forEach((c, i) => paint(c, i, phone ? .12 : .17));
+      const m = me(), n = m.skins.length, soon = skin === n, tag = (i) => (i ? "Locked" : "Currently Owned"), no = (i) => `<i>${i < n ? String(i + 1).padStart(2, "0") : "?"}</i>`;
+      // frames on their way, far off and unnamed: plain outlines only, so nothing private shows before Goldy picks it
+      const pipe = (k) => `<span class="pipe" aria-hidden="true">${"<s></s>".repeat(k)}</span>`;
+      e.innerHTML = `<div class="fv"><div class="big${skin ? " soon" : ""}${soon && m.next.length ? " up" : ""}" data-k="${soon ? "" : m.skins[skin][0]}">${soon ? (m.next.length ? "" : pipe(6)) : '<canvas aria-hidden="true"></canvas>'}<p><b>${soon ? "Coming Soon" : m.skins[skin][1]}</b>${soon ? "" : `<small>${tag(skin)}</small>`}</p>${soon && m.next.length ? `<div class="wall">${m.next.map(([k, t]) => `<div data-k="${k}"><canvas aria-hidden="true"></canvas><b>${t}</b></div>`).join("")}</div>` : ""}</div><div class="row">${[...m.skins, ["", "Coming Soon"]].map(([k, t], i) => `<button type="button" data-f="${i}" data-k="${k}" class="${i ? "soon" : ""}" aria-pressed="${i === skin}" aria-label="${t}${i < n ? ", " + tag(i) : ""}">${k ? '<canvas aria-hidden="true"></canvas>' : pipe(3)}<b>${no(i)}${t}</b></button>`).join("")}</div></div>`;
+      const phone = root.classList.contains("ph"); if (!soon) paint(e.querySelector(".big canvas"), skin, phone ? .3 : .62); e.querySelectorAll(".wall canvas").forEach((c, i) => paint(c, m.next[i][0], phone ? .12 : .22)); e.querySelectorAll(".row canvas").forEach((c, i) => paint(c, i, phone ? .12 : .17));
     },
     // your first jersey is your favorite team's: picking one here is the same choice as in Settings (zone.js answers data-club)
     jerseys(e) {
@@ -35,6 +37,11 @@
     },
     games(e) { e.innerHTML = `<div class="cg"><div class="b"></div><div class="s"><h3>Concentration Grid</h3><div class="nx"><small></small><b></b></div><div class="tm"><small>Seconds</small><b></b></div><div class="bs"><small>Your best</small><b></b></div><button type="button" class="go"></button></div></div>`; deal(); },
   };
+  // the piece on show turns a little toward the pointer, like something held up to the light
+  if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) box.addEventListener("pointermove", (e) => {
+    const b = q(".fv .big"); if (!b) return; const r = q(".fv").getBoundingClientRect(), f = (v) => Math.max(-.5, Math.min(.5, v));
+    b.style.setProperty("--ry", f((e.clientX - r.left) / r.width - .5) * 9 + "deg"); b.style.setProperty("--rx", f((e.clientY - r.top) / r.height - .5) * -7 + "deg");
+  });
   const enter = (r) => { clearInterval(tick); tick = 0; room = r; box.innerHTML = `<div class="pl-t"><h2>My Vault</h2><div role="group" aria-label="My Vault">${Object.entries(ROOMS).map(([k, t]) => SOON.includes(k) ? `<button type="button" disabled title="Coming soon" aria-label="${t}, coming soon">${t}</button>` : `<button type="button" data-room="${k}" aria-pressed="${k === r}">${t}</button>`).join("")}</div></div><div class="rm" data-r="${r}"></div>`; DRAW[r](q(".rm")); };
   const redraw = () => { if (!box.hidden && room !== "games") DRAW[room](q(".rm")); };
   function open(go) {
