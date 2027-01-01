@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.67.1 · 31 December 2026
+
+- **GoalieZone updates** now show up right away. Before, a browser could mix the new page with files it had saved earlier, which left Scoring Maps and the other toolkits blank for returning visitors.
+
 ## v0.67.0 · 31 December 2026
 
 - **Scoring Maps** in GoalieZone has a new look: every goal this season is a streak of light from where it was shot into the net, colored by shot type, on a live 3D rink you can turn.
