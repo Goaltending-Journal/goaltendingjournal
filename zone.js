@@ -294,23 +294,32 @@
   function log(up) {
     const box = q("#znLog"), key = re ? "re" : off ? off.date : day, first = key !== logDay || !when; if (key !== logDay) { logDay = key; stamps.clear(); more = ""; } const now = Date.now();
     const l = N.flatMap(happened).filter((x) => !up.has(x.id.slice(`${x.n.id}-`.length))); l.forEach((x) => { x.fresh = !stamps.has(x.id) && !first; if (!stamps.has(x.id)) stamps.set(x.id, first ? Math.min(now, Date.parse(x.n.g.start) + 6e5 + x.s * 1900 + Math.min(3, Math.floor(x.s / 1200)) * 111e4) : now); });
-    l.sort((a, b) => (re ? b.s - a.s : stamps.get(b.id) - stamps.get(a.id) || b.s - a.s)); const all = more === "log"; ticker(l, soon_()); const keep = all ? l : l.slice(0, Math.max(3, SHORT - q("#znAlerts").childElementCount)), soon = (soon_()[0] || { g: {} }).g.start;
+    l.sort((a, b) => (re ? b.s - a.s : stamps.get(b.id) - stamps.get(a.id) || b.s - a.s)); const all = more === "log"; tickers(l); const keep = all ? l : l.slice(0, Math.max(3, SHORT - q("#znAlerts").childElementCount)), soon = N.filter((n) => !ON(n.g) && !DONE(n.g)).map((n) => n.g.start).sort()[0];
     set(box, keep.map((x) => `<button type="button" class="zn-s${x.fresh ? " new" : ""}" ${x.to} style="--k:${x.c}"><b>${h(x.name)}</b><strong>${x.note}</strong><small>${x.kind}</small></button>`).join("") || (q("#znAlerts").hidden ? `<p>${soon ? `Starts ${kick(soon)}` : N.length ? "None yet" : "No games"}</p>` : "")); more_(q("#znLogMore"), "log", l.length, keep.length);
   }
-  const soon_ = () => N.filter((n) => !ON(n.g) && !DONE(n.g)).sort((a, b) => (a.g.start < b.g.start ? -1 : 1));
-  /* Clean's HUD scroller (Goldy, 2027-01-01: "a HUD scroller with the latest activity on it"): the same list as Latest, newest first, sliding along the bottom; the start times before the first puck drop.
-     It waits under the mouse or a key press, each item opens its shot, goalie or game, and a new one starts it over with a flash */
-  let slide = null, led = "";
-  function ticker(l, next) {
-    const box = q("#znTick"); if (!box) return; const rail = q(".run_", box), list = l.length ? l.slice(0, 24) : next.map((n) => ({ id: "", c: "var(--sv)", kind: kick(n.g.start), name: [n.a, n.b].map((x, i) => (x.name ? short(x.name) : [n.away, n.home][i])).join(" – "), to: `data-g="${n.id}"` }));
-    const gone = box.hidden; box.hidden = !list.length; if (gone !== box.hidden && clean && !on) wall(N, new Map()); if (box.hidden) return;
-    const one = (x, copy) => `<button type="button" ${x.to} style="--k:${x.c}"${copy ? ' tabindex="-1" aria-hidden="true"' : ""}><small>${x.kind}</small><b>${h(x.name)}</b>${x.n ? `<i>${x.n.away} ${x.n.g.as}–${x.n.g.hs} ${x.n.home}</i>` : ""}</button>`, row = list.map((x) => one(x)).join("");
-    const fresh = list[0].id !== led, was = slide && !fresh ? slide.currentTime * .055 : 0, wide = box.clientWidth; if (!wide || (rail.dataset.w === String(wide) && rail.row === row)) return; rail.row = row; rail.dataset.w = wide;
-    if (fresh && led && list[0].fresh) run(box, "new"); led = list[0].id; if (slide) slide.cancel(); slide = null; rail.innerHTML = row; if (calm) return;
-    const w = rail.scrollWidth, n = Math.ceil(q(".win", box).clientWidth / w); rail.innerHTML = row + list.map((x) => one(x, 1)).join("").repeat(n);
-    slide = rail.animate([{ transform: "none" }, { transform: `translateX(${-w}px)` }], { duration: w / .055, iterations: Infinity }); slide.currentTime = was / .055; if (box.matches(":hover,:focus-within")) slide.pause();
+  /* Clean's HUD scroller, one inside every game's frame (Goldy, 2027-01-01: "the hud scroller should be for each individual game", "not a door but a window"): that game's own activity, newest first, then each goalie's saves so far.
+     It waits under the mouse, and a new moment starts it over with a flash. The Latest list on the right has the same moments as buttons, so a screen reader skips these */
+  const TICK = +(new URLSearchParams(location.search).get("tick") || 1); // three versions for Goldy to pick from: 1 Ribbon, 2 One at a Time, 3 Game Pulse
+  function pulse(n) {
+    const end = Math.max(3600, n.g.period > 3 ? 3900 : 0, ...n.shots.map((x) => x.s + 20));
+    return `<svg viewBox="0 0 ${end} 20" preserveAspectRatio="none"><path d="M0 10H${end}${[1200, 2400, 3600].filter((x) => x < end).map((x) => `M${x} 3V17`).join("")}" stroke="#7fa3ae80" vector-effect="non-scaling-stroke"/>${n.shots.map((x) => `<path d="M${x.s} 10v${(x.home ? 1 : -1) * (x.goal ? 10 : 2 + Math.min(1, (x.xg ?? .02) / .3) * 7)}" stroke="var(--${x.goal ? "ga" : "sv"})" stroke-width="${x.goal ? 3 : 1.6}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>`;
   }
-  if (FACES) { q("#znWall").insertAdjacentHTML("beforebegin", '<section id="znTick" aria-label="Latest activity" hidden><h2>Latest</h2><div class="win"><div class="run_"></div></div></section>'); for (const [e, f] of [["mouseenter", "pause"], ["focusin", "pause"], ["mouseleave", "play"], ["focusout", "play"]]) q("#znTick").addEventListener(e, () => slide && slide[f]()); }
+  function tickers(l) { root.dataset.tick = TICK;
+    tiles.forEach((t, id) => {
+      const box = q(".tk", t.e), n = N.find((x) => x.id === id); if (!box || !n) return; const mine = l.filter((x) => x.n.id === id), sv = ON(n.g) || DONE(n.g) ? n.all.filter((g) => g.name && g.sa).map((g) => ({ id: "", c: "var(--fog)", kind: "Saves", name: short(g.name), note: `${g.sv} of ${g.sa}`, to: `data-p="${g.id}" data-of="${id}"` })) : [];
+      const list = mine.slice(0, 12).concat(sv); t.e.classList.toggle("tks", !!list.length); if (!list.length) { box.innerHTML = t.row = ""; return; }
+      const rail = box.firstChild || box.appendChild(document.createElement("span")), row = list.map((x) => `<span ${x.to} style="--k:${x.c}"><small>${x.kind}</small><b>${h(x.name)}</b><i>${x.note}</i></span>`).join(""), wide = box.clientWidth; if (!wide || (t.row === row && t.wide === wide)) return;
+      const fresh = list[0].id !== t.led, was = t.slide && !fresh ? t.slide.currentTime : 0; if (fresh && mine[0] && mine[0].fresh) run(box, "new"); t.row = row; t.wide = wide; t.led = list[0].id; if (t.slide) t.slide.cancel(); t.slide = null; rail.innerHTML = row; if (calm) return;
+      if (TICK === 3) { let g = q("svg", box); if (g) g.remove(); box.insertAdjacentHTML("beforeend", pulse(n)); }
+      if (TICK > 1) {
+        // one moment at a time: each holds, then the next slides up; the games take turns so the wall never jumps all at once
+        const m = list.length, hold = 3600, k = []; rail.innerHTML = row + row.slice(0, row.indexOf("</span>") + 7); if (m < 2) return; for (let i = 0; i < m; i++) k.push({ transform: `translateY(${(-i * 100) / (m + 1)}%)`, offset: i / m }, { transform: `translateY(${(-i * 100) / (m + 1)}%)`, offset: (i + .88) / m, easing: "cubic-bezier(.6,0,.2,1)" }); k.push({ transform: `translateY(${(-m * 100) / (m + 1)}%)`, offset: 1 });
+        t.slide = rail.animate(k, { duration: m * hold, iterations: Infinity }); t.slide.currentTime = was || (N.indexOf(n) * 790) % 2800; if (t.e.matches(":hover,:focus-visible")) t.slide.pause(); return;
+      }
+      const w = rail.scrollWidth; rail.innerHTML = row.repeat(1 + Math.ceil(wide / w)); t.slide = rail.animate([{ transform: "none" }, { transform: `translateX(${-w}px)` }], { duration: w / .03, iterations: Infinity }); t.slide.currentTime = was; if (t.e.matches(":hover,:focus-visible")) t.slide.pause();
+    });
+  }
+  if (FACES) for (const [e, f] of [["mouseover", "pause"], ["focusin", "pause"], ["mouseout", "play"], ["focusout", "play"]]) q("#znWall").addEventListener(e, (v) => { const b = v.target.closest(".zn-t"), t = b && !b.contains(v.relatedTarget) && [...tiles.values()].find((x) => x.e === b); if (t && t.slide) t.slide[f](); });
   const more_ = (b, k, n, shown) => { const open = more === k; b.hidden = !open && n <= shown; b.setAttribute("aria-expanded", open); set(b, open ? "Show Less" : `Show All ${n}`); };
   let page = 0, turnAt = Date.now();
   function turn(step, to) {
@@ -336,7 +345,7 @@
     const box = q("#znWall"), cam = clean ? "clean" : over ? "plan" : "tile"; if (box.dataset.cam !== cam) { box.dataset.cam = cam; tiles.forEach((t) => t.e.remove()); tiles.clear(); } if (!N.length) { if (!on) { tiles.forEach((t) => t.e.remove()); tiles.clear(); } return; }
     N.forEach((n, i) => {
       let t = tiles.get(n.id);
-      if (!t) { const e = document.createElement("button"); e.type = "button"; e.className = "zn-t"; e.dataset.g = n.id; e.style.setProperty("--a", col(n.away)); e.style.setProperty("--b", col(n.home)); e.innerHTML = (FACES && clean ? '<canvas class="fr" aria-hidden="true"></canvas>' : "") + '<span class="glow"></span><span class="tag"></span><span class="h"></span><span class="pic"><span class="art"><canvas class="bg" aria-hidden="true"></canvas><canvas class="ice" aria-hidden="true"></canvas></span></span><span class="up"></span>'; t = { e, r: clean ? null : A.ice(q(".ice", e), cam, { calm }) }; tiles.set(n.id, t); }
+      if (!t) { const e = document.createElement("button"); e.type = "button"; e.className = "zn-t"; e.dataset.g = n.id; e.style.setProperty("--a", col(n.away)); e.style.setProperty("--b", col(n.home)); e.innerHTML = (FACES && clean ? '<canvas class="fr" aria-hidden="true"></canvas>' : "") + '<span class="glow"></span><span class="tag"></span><span class="h"></span><span class="pic"><span class="art"><canvas class="bg" aria-hidden="true"></canvas><canvas class="ice" aria-hidden="true"></canvas></span></span><span class="up"></span>' + (FACES && clean ? '<span class="tk" aria-hidden="true"></span>' : ""); t = { e, r: clean ? null : A.ice(q(".ice", e), cam, { calm }) }; tiles.set(n.id, t); }
       if (box.children[i] !== t.e) box.insertBefore(t.e, box.children[i] || null);
       const soon = !ON(n.g) && !DONE(n.g), [p, c] = soon ? ["", ""] : time(n.g); t.e.classList.toggle("soon", soon);
       const one = (x, i) => { const s = start(n.g, i); return `<span><b>${x.name ? h(short(x.name)).replace(/^\S\. /, "<u>$&</u>") : x.team}</b>${clean ? (FACES && soon && s ? `<small>${due(s)}</small>` : "") : soon ? `<small>${due(s)}</small>` : `<strong>${x.sv}</strong>`}</span>`; }, due = (s) => (s ? (s.sure ? "Confirmed" : "Expected") : LG ? "" : "TBD");
