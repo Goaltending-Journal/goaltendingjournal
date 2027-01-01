@@ -12,14 +12,14 @@ const typeOf = (s) => { const k = SHOT_TOK[GM.shotTypes[s[5]]]; return TYPES.som
 const STR = [["all", "All"], ["0", "5v5"], ["1", "Power Play"], ["2", "Short-Handed"]], CAMS = [["net", "Behind the Net"], ["point", "Blue Line"]];
 const at = { id: store.get("gm:goalie", ""), str: store.get("gm:str", "all"), cam: store.get("gm:cam", "net"), type: "" };
 if (!STR.some((s) => s[0] === at.str)) at.str = "all"; if (!CAMS.some((c) => c[0] === at.cam)) at.cam = "net";
-const feet = (s) => Math.hypot(89 - s[1], s[2]), lastName = (n) => n.split(" ").slice(1).join(" ") || n;
+const feet = (s) => Math.hypot(89 - s[1], s[2]), lastName = GRP_JERSEY.last, who = (g) => GRP_JERSEY.short(g[1], GM.goalies.map((x) => x[1]));
 const goalie = () => GM.goalies.findIndex((g) => String(g[0]) === at.id);
 
 /* ---- words around the rink ---- */
 const faced = new Set(GM.shots.map((s) => s[0])), list = GM.goalies.map((g, i) => [i, g]).filter(([i]) => faced.has(i)).sort((a, b) => lastName(a[1][1]).localeCompare(lastName(b[1][1])));
 if (!list.some(([, g]) => String(g[0]) === at.id)) at.id = "";
 sec.innerHTML = `<h2>Scoring Maps</h2><canvas id="smIce" role="img"></canvas><i class="sm-v"></i>
-  <div id="smWho"><label><b></b><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2l8 8 8-8"/></svg><select id="gmGoalie" aria-label="Goalie"><option value="">All Goalies</option>${list.map(([, g]) => `<option value="${g[0]}">${esc(lastName(g[1]))}, ${esc(g[1].split(" ")[0])} · ${esc(g[2])}</option>`).join("")}</select></label><button type="button" id="smPro" hidden>Profile</button></div>
+  <div id="smWho"><label><b></b><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2l8 8 8-8"/></svg><select id="gmGoalie" aria-label="Goalie"><option value="">All Goalies</option>${list.map(([, g]) => `<option value="${g[0]}">${esc(who(g))} · ${esc(g[2])}</option>`).join("")}</select></label><button type="button" id="smPro" hidden>Profile</button></div>
   <div id="smSet"><div role="group" aria-label="Camera" data-k="cam">${CAMS.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join("")}</div><div role="group" aria-label="Situation" data-k="str">${STR.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join("")}</div></div>
   <div id="smTypes" role="group" aria-label="Show one shot type"></div><dl id="smNums"></dl><div id="smPop" role="status" hidden></div>`;
 const cv = $("#smIce"), pop = $("#smPop");
@@ -100,7 +100,7 @@ function show(grow = true) {
   const gi = goalie(), g = GM.goalies[gi], base = GM.shots.filter((s) => (gi < 0 || s[0] === gi) && (at.str === "all" || s[4] === +at.str)), all = base.filter((s) => s[3]), count = {}; all.forEach((s) => { const k = typeOf(s); count[k] = (count[k] || 0) + 1; });
   if (at.type && !count[at.type]) at.type = ""; const shots = at.type ? base.filter((s) => typeOf(s) === at.type) : base; goals = at.type ? all.filter((s) => typeOf(s) === at.type) : all;
   const n = shots.length, m = goals.length, far = goals.map(feet), top = Math.max(1, ...Object.values(count));
-  $("#smWho b").textContent = g ? lastName(g[1]) : "All Goalies"; $("#gmGoalie").value = at.id; $("#smPro").hidden = !(g && byId.has(g[0]));
+  $("#smWho b").textContent = g ? who(g) : "All Goalies"; $("#gmGoalie").value = at.id; $("#smPro").hidden = !(g && byId.has(g[0]));
   sec.querySelectorAll("#smSet button").forEach((b) => b.setAttribute("aria-pressed", at[b.parentElement.dataset.k] === b.dataset.v));
   const was = document.activeElement?.dataset.ty; $("#smTypes").innerHTML = TYPES.filter(([k]) => count[k]).sort((a, b) => (b[0] !== "--gs-other") - (a[0] !== "--gs-other") || count[b[0]] - count[a[0]]).map(([k, t]) => `<button type="button" data-ty="${k}" aria-pressed="${at.type === k}" style="--c:var(${k});--w:${(100 * count[k] / top).toFixed(1)}%"><span>${t}</span><em>${count[k].toLocaleString()}</em><u></u></button>`).join(""); $("#smTypes").classList.toggle("one", !!at.type); if (was) sec.querySelector(`[data-ty="${was}"]`)?.focus();
   $("#smNums").innerHTML = [[n.toLocaleString(), "Shots"], [m.toLocaleString(), "Goals"], [n ? fmtSv(1 - m / n) : "–", "Save %"], [m ? Math.round(100 * far.filter((d) => d <= 20).length / m) + "%" : "–", "Goals inside 20\u00a0ft"], [m ? Math.round(far.reduce((a, b) => a + b, 0) / m) + " ft" : "–", "Average goal"]].map(([v, t]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join("");
@@ -151,6 +151,6 @@ const still_ = (w, h) => {
   const at_ = over && (() => { v3.copy(along(over, 0)).project(eye); return [(v3.x + 1) / 2 * w, (1 - v3.y) / 2 * h]; })(); us.forEach((u, i) => { u.W.value = ws[i]; }); wide = was_; size(); c.goal = at_; return c;
 };
 (window.GZ_SHARE ||= {})["scoring-maps"] = () => { const g = GM.goalies[goalie()], name = (v) => (STR.find((s) => s[0] === v) || [])[1];
-  return { kind: "maps", title: g ? lastName(g[1]) : "All Goalies", team: g ? g[2].split(",").pop().trim() : "", season: GM.season, date: GM.asOf, str: at.str === "all" ? "" : name(at.str), nums: [...sec.querySelectorAll("#smNums div")].map((d) => [d.querySelector("dd").textContent, d.querySelector("dt").textContent]),
+  return { kind: "maps", title: g ? who(g) : "All Goalies", team: g ? g[2].split(",").pop().trim() : "", season: GM.season, date: GM.asOf, str: at.str === "all" ? "" : name(at.str), nums: [...sec.querySelectorAll("#smNums div")].map((d) => [d.querySelector("dd").textContent, d.querySelector("dt").textContent]),
     types: [...sec.querySelectorAll("#smTypes button")].map((b) => ({ name: b.querySelector("span").textContent, n: b.querySelector("em").textContent, color: getComputedStyle(sec).getPropertyValue(b.dataset.ty).trim(), off: !!at.type && b.dataset.ty !== at.type })), goal: over ? [...pop.children].map((e) => e.textContent) : null, draw: still_ }; };
 window.SCORING_MAP = { at, goals: () => goals, spot: (s) => flat(along(s, 0)), cam };   // for checks

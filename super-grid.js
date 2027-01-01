@@ -1,4 +1,4 @@
-/* Super Grid on goalies.html (#sgSec): every goalie and every number the site holds, in one table.
+/* The Stats Grid (#sgSec, a tab of Goalie Radar; Super Grids until 2026-12-31): every goalie and every number the site holds, in one table.
    Data: super-grid-data.js (build_super_grid.py). Uses the page's own helpers ($, esc, store, fmtSv, signed, segBtns, last, byId,
    openGoalie, showTip, hideTip). Colors are league ranks: goalies under `minSA` shots, and save percentages on fewer than `minN`
    shots, keep their number but get no rank or color. */
@@ -6,12 +6,12 @@
   const D = window.SUPER_GRID, sec = $("#sgSec"); if (!sec) return;
   if (!D || !D.rows.length) { sec.hidden = true; return; }
   const COLS = D.cols.map((c, i) => ({ ...c, i })), GROUPS = [...new Set(COLS.map((c) => c.g))], at = Object.fromEntries(COLS.map((c) => [c.k, c.i]));
-  const ROWS = D.rows.map(([id, name, team, v]) => ({ id, name, team, v }));
+  const ROWS = D.rows.map(([id, name, team, v]) => ({ id, name, team, v, who: GRP_JERSEY.short(name, D.rows.map((r) => r[1])) }));
   const st = { group: store.get("sg:group", "All"), wall: store.get("sg:wall", true), pins: store.get("sg:pins", []), sort: { i: at.war, dir: -1 }, q: "", team: "", min: 0 };
   if (st.group !== "All" && !GROUPS.includes(st.group)) st.group = "All";
 
   /* ---------- league ranks: 1 is best ---------- */
-  const val = (r, c) => c < 0 ? r[c === -1 ? "name" : "team"] : r.v[c];
+  const val = (r, c) => c < 0 ? r[c === -1 ? "who" : "team"] : r.v[c];
   for (const c of COLS) {
     c.rank = new Map(); c.of = 0; if (!c.b) continue;
     const pool = ROWS.filter((r) => r.v[c.i] != null && r.v[at.sa] >= D.minSA && (!c.c || r.v[at[c.c]] >= D.minN));
@@ -30,7 +30,7 @@
   function list() {
     const q = st.q.trim().toLowerCase(), { i, dir } = st.sort;
     const rows = ROWS.filter((r) => st.pins.includes(r.id) || ((!q || r.name.toLowerCase().includes(q) || r.team.toLowerCase().includes(q)) && (!st.team || r.team === st.team) && (r.v[at.sa] || 0) >= st.min));
-    const by = (a, b) => { const A = val(a, i), B = val(b, i); return A == null ? (B == null ? 0 : 1) : B == null ? -1 : (typeof A === "string" ? A.localeCompare(B) : A - B) * dir || a.name.localeCompare(b.name); };
+    const by = (a, b) => { const A = val(a, i), B = val(b, i); return A == null ? (B == null ? 0 : 1) : B == null ? -1 : (typeof A === "string" ? A.localeCompare(B) : A - B) * dir || a.who.localeCompare(b.who); };
     return rows.sort((a, b) => st.pins.includes(b.id) - st.pins.includes(a.id) || by(a, b));
   }
   const cell = (r, c) => {
@@ -50,7 +50,7 @@
     table.tHead.innerHTML = `<tr class="sg-g"><td></td>${gs.map(([g, n]) => `<th colspan="${n}" scope="colgroup"${st.wall && n * 16 < g.length * 7 ? ' aria-label="' + g + '"' : ""}><span>${st.wall && n * 16 < g.length * 7 ? "" : g}</span></th>`).join("")}</tr>
       <tr class="sg-c"><th scope="col"${sortAttr(-1)}><button type="button" data-s="-1">Goalie</button></th>${cols.map((c) => `<th scope="col" data-c="${c.i}"${first.has(c) ? ' class="f"' : ""}${sortAttr(c.i)}><button type="button" data-s="${c.i}" aria-label="${esc(c.n)}">${esc(c.t)}</button></th>`).join("")}</tr>`;
     let n = 0;
-    table.tBodies[0].innerHTML = rows.map((r) => { const pin = st.pins.includes(r.id); return `<tr data-id="${r.id ?? ""}"${pin ? ' class="pin"' : ""}><th scope="row"><i>${pin ? "" : ++n}</i><button type="button" data-open="${r.id ?? ""}">${esc(r.name)}</button><small>${esc(r.team)}</small></th>${cols.map((c) => cell(r, c)).join("")}</tr>`; }).join("")
+    table.tBodies[0].innerHTML = rows.map((r) => { const pin = st.pins.includes(r.id); return `<tr data-id="${r.id ?? ""}"${pin ? ' class="pin"' : ""}><th scope="row"><i>${pin ? "" : ++n}</i><button type="button" data-open="${r.id ?? ""}">${esc(r.who)}</button><small>${esc(r.team)}</small></th>${cols.map((c) => cell(r, c)).join("")}</tr>`; }).join("")
       || `<tr><td class="sg-none" colspan="${cols.length + 1}">No goalies match.</td></tr>`;
     $("#sgGroups").innerHTML = ["All", ...GROUPS.filter((g) => !st.wall || COLS.some((c) => c.g === g && c.b && c.of >= 25))].map((g) => `<button type="button" data-g="${g}" aria-pressed="${g === st.group}">${g}</button>`).join("");
     $("#sgView").innerHTML = segBtns([["wall", "Heat Wall"], ["grid", "Numbers"]], st.wall ? "wall" : "grid");
@@ -76,14 +76,16 @@
   $("#sgTeam").addEventListener("change", (e) => { st.team = e.target.value; draw(); });
   $("#sgMin").addEventListener("change", (e) => { st.min = +e.target.value; draw(); });
 
-  /* ---------- hover: the full name, the rank and the shots behind it ---------- */
+  /* ---------- hover: the name, the rank and the shots behind it ---------- */
   table.addEventListener("mousemove", (e) => {
     const c = COLS[e.target.closest("[data-c]")?.dataset.c]; if (!c) return hideTip();
-    const tr = e.target.closest("tbody tr"), r = tr && ROWS.find((x) => String(x.id ?? "") === tr.dataset.id && x.name === tr.querySelector("button").textContent);
+    const tr = e.target.closest("tbody tr"), r = tr && ROWS.find((x) => String(x.id ?? "") === tr.dataset.id && x.who === tr.querySelector("button").textContent);
     if (!r) return showTip(e, `<b>${esc(c.n)}</b>${c.b ? "Click to sort, best first" : "Click to sort"}`);
     const k = c.rank.get(r), n = c.c && r.v[at[c.c]];
-    showTip(e, `<b>${esc(r.name)}</b>${esc(c.n)}: ${txt(c, r.v[c.i])}${k ? `<br>${ord(k)} of ${c.of}` : ""}${n != null && n !== false && c.c ? `${k ? " · " : "<br>"}${n} shot${n === 1 ? "" : "s"}` : ""}`);
+    showTip(e, `<b>${esc(r.who)}</b>${esc(c.n)}: ${txt(c, r.v[c.i])}${k ? `<br>${ord(k)} of ${c.of}` : ""}${n != null && n !== false && c.c ? `${k ? " · " : "<br>"}${n} shot${n === 1 ? "" : "s"}` : ""}`);
   });
   table.addEventListener("mouseleave", hideTip);
+  // for the Share picture: the goalies on top by the stat the table is sorted by
+  D.top = () => { const c = COLS[st.sort.i] || COLS[at.war], num = (r) => (window.GRP_NUMBER ? GRP_NUMBER(r.id) : ""); return { date: D.asOf, rows: list().filter((r) => r.v[c.i] != null).slice(0, 60).map((r) => ({ team: r.team, no: num(r), name: r.name, say: c.n, end: txt(c, r.v[c.i]) })) }; };
   draw();
 })();

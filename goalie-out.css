@@ -7,9 +7,6 @@ button.rb-r{cursor:pointer}
 button.rb-r:hover b{color:var(--gold)}
 .rb-r:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .rb-jy{display:block;width:100%;overflow:visible}
-.rb-jy text{font:700 19px/1 var(--f-display);letter-spacing:-.03em;paint-order:stroke;stroke-width:2px;stroke-linejoin:round}
-.rb-jy .ol{fill:none;stroke:#fff;stroke-opacity:.4}
-:root[data-theme="light"] .rb-jy .ol{stroke:#0d1211}
 .rb .nm b{display:block;font:600 17px/1.2 var(--f-display)}
 .rb .nm small{display:block;font-size:13px;line-height:1.4;color:var(--fog)}
 .rb .tk{position:relative;display:block;height:100%}

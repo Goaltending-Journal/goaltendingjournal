@@ -29,6 +29,7 @@ window.GRP_WIRE = (stage, { teams, art, number, farm, club: goClub, open: profil
     G.push(g);
   });
   W.moves.forEach(([d, club, kind, name, id, other, game], i) => { if (at(d) >= 0) BOARD.push({ d: at(d), club, kind, name, id, other, game, key: i }); });
+  const all = [...new Set(W.moves.map((m) => m[3]))], nm = (n) => GRP_JERSEY.short(n, all);
   const where = (g, d) => { let p = g.path[0]; for (const q of g.path) { if (q.d > d) break; p = q; } return p; };
   const SAY = { up: (o) => (o ? `From ${o}` : "Called up"), down: (o) => (o ? `To ${o}` : "Sent down"), claim: (o) => (o ? `Off waivers from ${o}` : "Off waivers"), trade: (o) => (o ? `Trade with ${o}` : "Trade"), sign: () => "Signed" };
   const DID = { up: "called up", down: "sent down", claim: "claimed", trade: "traded", sign: "signed" };
@@ -66,7 +67,7 @@ window.GRP_WIRE = (stage, { teams, art, number, farm, club: goClub, open: profil
     const old = new Set(flaps.split(",")); flaps = key;
     $("#gwBoard").innerHTML = `<div class="gw-r gw-h"><span>Date</span><span>Club</span><span></span><span>Goalie</span><span class="mv">Move</span><span class="rc">AHL record</span><span class="sv">AHL Save %</span></div>`
       + l.map((m, i) => { const [rec, sv] = ahl(m.id, m.name), a = { up: "↑", down: "↓" }[m.kind] || "→";
-        return `<div class="gw-r${old.has(String(m.key)) || !old.size ? "" : " in"}" style="--c:${METAL[m.club][0]};--i:${i}"><span>${label(m.d)}</span><b>${m.club}</b><i class="${m.kind}" aria-hidden="true">${a}</i><button type="button" data-n="${m.key}">${h(m.name)}</button><span class="mv">${h(m.game ? (m.kind === "up" ? "In net in the NHL" : `In net for ${m.other}`) : SAY[m.kind](m.other))}</span><span class="rc">${rec}</span><span class="sv">${sv}</span></div>`; }).join("");
+        return `<div class="gw-r${old.has(String(m.key)) || !old.size ? "" : " in"}" style="--c:${METAL[m.club][0]};--i:${i}"><span>${label(m.d)}</span><b>${m.club}</b><i class="${m.kind}" aria-hidden="true">${a}</i><button type="button" data-n="${m.key}">${h(nm(m.name))}</button><span class="mv">${h(m.game ? (m.kind === "up" ? "In net in the NHL" : `In net for ${m.other}`) : SAY[m.kind](m.other))}</span><span class="rc">${rec}</span><span class="sv">${sv}</span></div>`; }).join("");
   }
   function set(d) { cur = d; const n = Math.floor(d), r = $("#gwDay"); r.value = n; r.setAttribute("aria-valuetext", label(n)); $("#gwDate").textContent = label(n); ride(n); board(n); }
   function stop() { cancelAnimationFrame(raf); raf = 0; const b = $("#gwPlay"); if (b) b.textContent = "Play"; }
@@ -79,7 +80,7 @@ window.GRP_WIRE = (stage, { teams, art, number, farm, club: goClub, open: profil
   const REST = "Point at a sweater to see who it is";
   function who(el) { const g = el && G[+el.dataset.g]; if (!g) { $("#gwWho").textContent = REST; return; }
     const d = Math.floor(cur), e = g.ev.filter((x) => x.d <= d && x.d >= 0).pop(), [rec, sv] = ahl(g.id, g.name);
-    $("#gwWho").innerHTML = `<b>${h(g.name)}</b> ${[e && `${e.game ? (e.kind === "up" ? "back in the NHL" : "back in the AHL") : DID[e.kind]} ${label(e.d)}`, rec && `${rec} in the AHL`, sv && `${sv} Save %`].filter(Boolean).join(", ")}`; }
+    $("#gwWho").innerHTML = `<b>${h(nm(g.name))}</b> ${[e && `${e.game ? (e.kind === "up" ? "back in the NHL" : "back in the AHL") : DID[e.kind]} ${label(e.d)}`, rec && `${rec} in the AHL`, sv && `${sv} Save %`].filter(Boolean).join(", ")}`; }
 
   function open() {
     per = 0; flaps = ""; 

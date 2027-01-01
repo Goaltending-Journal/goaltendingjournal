@@ -203,7 +203,7 @@ const flagOf = (nat) => { const n = NATIONS[nat]; return n ? `<img class="flag" 
     G = { club, g: { ...g, id }, gi: gi >= 0 && GMAP.daily[gi].length ? gi : -1 };
     const nums = s ? [[s.gp, "Games"], [`${s.w}-${s.l}-${s.otl}`, "Record"], [fmtSv(s.svp), "Save %"], [fmtGaa(s.gaa), "GAA"], ...(h ? [[plus(h.gsax), "GSAx"]] : [])] : [];
     box.style.setProperty("--p", (TEAMS[club] || ["", "#33465e"])[1]);
-    box.innerHTML = `<header class="gf-h"><button class="close" id="drClose" aria-label="Close profile">×</button><small>${esc((TEAMS[club] || [club])[0])}</small><h2 id="drName">${esc(g.name)}</h2><div class="gf-id">${g.ebug ? "Emergency backup · No. 00" : flagOf(g.nat || b[1])}</div>${g.ebug ? "" : deal(g.name)}
+    box.innerHTML = `<header class="gf-h"><button class="close" id="drClose" aria-label="Close profile">×</button><small>${esc((TEAMS[club] || [club])[0])}</small><h2 id="drName">${esc(document.documentElement.classList.contains("inzone") ? GRP_JERSEY.last(g.name) : g.name)}</h2><div class="gf-id">${g.ebug ? "Emergency backup · No. 00" : flagOf(g.nat || b[1])}</div>${g.ebug ? "" : deal(g.name)}
         ${nums.length ? `<dl class="gf-n">${nums.map(([v, l]) => `<div><dd>${v}</dd><dt>${l}</dt></div>`).join("")}</dl>` : ""}</header>
       ${G.gi >= 0 ? `<div class="gf-tabs" role="tablist" aria-label="Goalie profile">${TABS.map(([k, t]) => `<button type="button" role="tab" id="gf-${k}" data-tab="${k}" aria-controls="gfBody">${t}</button>`).join("")}</div>` : ""}
       <div class="gf-b" id="gfBody"${G.gi >= 0 ? ` role="tabpanel"` : ""}></div>`;

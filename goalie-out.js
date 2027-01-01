@@ -19,8 +19,8 @@ window.GRP_OUT = (stage, { teams, art, number, open }) => {
   const due = (back) => !back ? "No date yet" : back >= NEXT ? "Next season" : ms(back) <= now ? "Any day" : day(back);
   const row = ([id, name, club, status, since, back, early], i) => {
     const far = back >= NEXT, none = !back, a = x(since), when = due(back);
-    const e = far ? 100 : none ? TODAY : Math.max(TODAY + .6, x(back)), cut = name.lastIndexOf(" ") + 1, tag = open ? "button" : "div";
-    return `<li><${tag} ${open ? `type="button" data-i="${i}"` : ""} class="rb-r" style="--c:${METAL[club][0]}">${sweater(club, id)}<span class="nm"><b><span class="fn">${h(name.slice(0, cut))}</span>${h(name.slice(cut))}</b><small>${club}<span class="fn">, ${h(status)}</span></small></span>
+    const e = far ? 100 : none ? TODAY : Math.max(TODAY + .6, x(back)), tag = open ? "button" : "div";
+    return `<li><${tag} ${open ? `type="button" data-i="${i}"` : ""} class="rb-r" style="--c:${METAL[club][0]}">${sweater(club, id)}<span class="nm"><b>${h(GRP_JERSEY.short(name, D.goalies.map((g) => g[1])))}</b><small>${club}<span class="fn">, ${h(status)}</span></small></span>
       <span class="tk"><i class="gone${early ? " f" : ""}" style="left:${a}%;width:${TODAY - a}%" title="Out since ${early ? "before " : ""}${day(since)}"></i><i class="now"></i>${none ? "" : `<i class="road" style="width:${e - TODAY}%;animation-delay:${i * 60}ms"></i>`}${none || far ? "" : `<i class="end" style="left:${e}%"></i>`}<em${e > 78 ? ` class="far"` : ""} style="left:${e}%">${when}</em></span></${tag}></li>`;
   };
   const show = () => {
