@@ -14,6 +14,7 @@
 ## v0.69.1 · 1 January 2027
 
 - Clean-up: removed 13 files nothing on either site used any more (old GoalieZone layout pictures, the old homepage globe script and five unused photos). Nothing you can see changes.
+- About, Ethics and Standards 10.3: the line about charging for Virtual Conferences is gone for now.
 
 ## v0.69.0 · 31 December 2026
 
