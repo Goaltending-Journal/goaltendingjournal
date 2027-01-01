@@ -10,6 +10,7 @@
    A shot is { key, home: 1 if the home goalie faced it, x, y in feet from center ice, xg: 0 to 1, goal }. The away goalie guards the left end. */
 window.ZONE_ARENA = (() => {
   const HERE = new URL("nhl/img/", document.currentScript.src), kept = {};
+  // these files are asked for by name parts (cam + "-base", cam + "-a"), so a search for "feed-base.webp" finds nothing: they are all in use
   const img = (n) => kept[n] || (kept[n] = new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { delete kept[n]; r(null); }; i.src = new URL(n + ".webp", HERE); }));
   // where each Blender camera stands: clip = m · (x, y, z, 1)
   const CAM = {
