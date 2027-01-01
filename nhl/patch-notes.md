@@ -8,6 +8,7 @@
 - **Latest:** goals, big saves, wins, shutouts and every Goalie Alert, newest first, on the right.
 - **Patch Notes:** you're reading them.
 - **A new day starts at 8:00 AM Eastern.** Last night's games stay in the calendar.
+- **Join the GoalieZone for free:** an account saves your Vault on every device and puts your name and number on your jersey, ready to save as your PFP.
 
 ## December 31, 2026
 
