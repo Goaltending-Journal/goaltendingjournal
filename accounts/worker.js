@@ -5,6 +5,8 @@
      POST /enter    {token}                        the link: signs in, and makes the account when it came from /join
      GET  /me   POST /me {name, no, team, jersey, news, journal}   GET /me/data
      POST /sign-out   POST /delete {grp}
+     GET  /saves?game=<NHL game>   POST /saves {url, game, goalie, own}   saves members found (Goldy, 2027-01-01): a link only, never a video, and nobody sees it until Goldy approves it
+     POST /review {token}   POST /review/set {token, id, show}            Goldy's page, opened from an email to hello@goaliezone.tv
      GET  /grp/<id>   for the GRP script only: one waiting change, under an ID nobody can guess
    Links and sign-ins are stored as hashes, so a copy of the database signs nobody in. /join and /sign-in always give the same answer: nobody can test who has an account. */
 const SITES = ["https://goaliezone.tv", "https://www.goaliezone.tv"], MIN = 60e3, DAY = 864e5, LINK = 15 * MIN, STAY = 90 * DAY, PER_EMAIL = 3, PER_DAY = 1000;
@@ -17,6 +19,11 @@ const TABLES = [
   "CREATE TABLE IF NOT EXISTS sessions (hash TEXT PRIMARY KEY, member TEXT NOT NULL, ends INTEGER NOT NULL)",
   "CREATE INDEX IF NOT EXISTS sessions_member ON sessions (member)",
   "CREATE TABLE IF NOT EXISTS outbox (member TEXT PRIMARY KEY, id TEXT NOT NULL UNIQUE, made INTEGER NOT NULL, gone TEXT)",   // one row per member: what the GRP hasn't heard yet
+  "CREATE TABLE IF NOT EXISTS saves (id TEXT PRIMARY KEY, url TEXT NOT NULL, site TEXT NOT NULL, game INTEGER NOT NULL, goalie INTEGER NOT NULL, own INTEGER NOT NULL, member TEXT, made INTEGER NOT NULL, state TEXT NOT NULL, decided INTEGER, told INTEGER NOT NULL DEFAULT 0, UNIQUE (url, game, goalie))",   // state: new, yes or no
+  "CREATE INDEX IF NOT EXISTS saves_game ON saves (game, state)",
+  "CREATE INDEX IF NOT EXISTS saves_member ON saves (member, made)",
+  "CREATE INDEX IF NOT EXISTS saves_state ON saves (state, decided)",
+  "CREATE TABLE IF NOT EXISTS reviews (hash TEXT PRIMARY KEY, made INTEGER NOT NULL, ends INTEGER NOT NULL)",
 ];
 let ready;
 const tables = (env) => (ready ||= env.DB.batch(TABLES.map((t) => env.DB.prepare(t))).catch((e) => { ready = null; throw e; }));
@@ -37,6 +44,32 @@ async function who(req, env) {
   return m && { ...m, token: t[1], session: h };
 }
 const must = async (req, env) => { const m = await who(req, env); if (!m) throw new Bad(401, "signed-out"); return m; };
+
+/* ---------- saves members found. Each link is rebuilt from the parts we know, so nothing else can ride along ---------- */
+const A_DAY = 5, DECLINED = 5, WAITING = 200, REVIEW = 14 * DAY;
+const SITE = [
+  [/^(?:www\.|m\.)?youtube\.com$/, (u) => { const v = u.pathname === "/watch" ? u.searchParams.get("v") : (u.pathname.match(/^\/(?:shorts|live)\/([^/]+)\/?$/) || [])[1]; return /^[\w-]{11}$/.test(v || "") && ["YouTube", `https://www.youtube.com/watch?v=${v}`]; }],
+  [/^youtu\.be$/, (u) => { const m = u.pathname.match(/^\/([\w-]{11})\/?$/); return m && ["YouTube", `https://www.youtube.com/watch?v=${m[1]}`]; }],
+  [/^(?:www\.|mobile\.|m\.)?(?:x|twitter)\.com$/, (u) => { const m = u.pathname.match(/^\/(\w{1,15})\/status\/(\d{5,20})(?:\/|$)/); return m && ["X", `https://x.com/${m[1]}/status/${m[2]}`]; }],
+  [/^(?:www\.)?instagram\.com$/, (u) => { const m = u.pathname.match(/^\/(?:[\w.]{1,30}\/)?(p|reels?)\/([\w-]{5,40})\/?$/); return m && ["Instagram", `https://www.instagram.com/${m[1] === "p" ? "p" : "reel"}/${m[2]}/`]; }],
+  [/^(?:www\.|m\.)?tiktok\.com$/, (u) => { const m = u.pathname.match(/^\/@([\w.]{1,30})\/video\/(\d{5,25})\/?$/), s = u.pathname.match(/^\/t\/(\w{5,20})\/?$/); return m ? ["TikTok", `https://www.tiktok.com/@${m[1]}/video/${m[2]}`] : s && ["TikTok", `https://www.tiktok.com/t/${s[1]}/`]; }],
+  [/^v[mt]\.tiktok\.com$/, (u) => { const m = u.pathname.match(/^\/(\w{5,20})\/?$/); return m && ["TikTok", `https://${u.hostname}/${m[1]}/`]; }],
+  [/^(?:www\.)?nhl\.com$/, (u) => { const m = u.pathname.match(/^\/(?:[\w-]+\/){0,2}video\/(?:[\w-]+\/)*[\w-]*\d{6,}\/?$/); return m && ["NHL.com", `https://www.nhl.com${u.pathname.replace(/\/$/, "")}`]; }],
+];
+function clip(x) {
+  let u; try { u = new URL(String(x ?? "").trim().replace(/^(?!https?:)/i, "https://")); } catch (e) { throw new Bad(400, "link"); }
+  const s = u.href.length <= 600 && !u.port && !u.username && !u.password && SITE.find(([h]) => h.test(u.hostname)), r = s && s[1](u); if (!r) throw new Bad(400, "link"); return r;
+}
+const whole = (x, re) => { if (!re.test(String(x ?? ""))) throw new Bad(400, "game"); return +x; }, GAME = /^20\d{8}$/, GOALIE = /^8\d{6}$/;
+async function goldy(env, b) { if (!(/^[0-9a-f]{64}$/.test(b.token) && await sql(env, "SELECT 1 FROM reviews WHERE hash = ? AND ends > ?", await hash(b.token), Date.now()).first())) throw new Bad(410, "old-link"); }
+async function askGoldy(env) {   // one email for everything that came in, an hour apart at the most
+  const now = Date.now(), { results } = await sql(env, "SELECT id FROM saves WHERE state = 'new' AND told = 0 LIMIT 50").all(); if (!results.length) return;
+  if (await sql(env, "SELECT 1 FROM reviews WHERE made > ?", now - 60 * MIN).first()) return;
+  const token = secret(), n = results.length, title = n === 1 ? "A new save to review" : `${n} new saves to review`, url = `${env.DEV || SITES[0]}/#review=${token}`, text = "GoalieZone members sent links to saves. Nothing shows on the site until you approve it.", small = "This link works for 14 days. Please don't forward it: anyone who has it can approve and remove saves.";
+  await sql(env, "INSERT INTO reviews (hash, made, ends) VALUES (?, ?, ?)", await hash(token), now, now + REVIEW).run();
+  await env.EMAIL.send({ to: env.REVIEW, from: { email: "hello@goaliezone.tv", name: "GoalieZone" }, subject: title, html: letter(title, text, "Review Saves", url, small), text: `${title}\n\n${text}\n\nReview Saves: ${url}\n\n${small}` });
+  await env.DB.batch(results.map((x) => sql(env, "UPDATE saves SET told = 1 WHERE id = ?", x.id)));
+}
 
 /* ---------- emails ---------- */
 const letter = (title, text, button, url, small) => `<!doctype html><html><body style="margin:0;background:#04080b"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#04080b"><tr><td align="center" style="padding:44px 20px">
@@ -94,11 +127,28 @@ const ROUTES = {
     await env.DB.batch([sql(env, "UPDATE members SET name = ?, no = ?, team = ?, jersey = ?, news = ?, journal = ? WHERE id = ?", x.name, x.no, x.team, x.jersey, x.news, x.journal, m.id), waiting(env, m.id)]);
     return { ok: true, member: view(x) };
   },
-  async "GET /me/data"(req, env) { const m = await must(req, env); return { "What this is": "Everything GoalieZone keeps about your account", ...view(m), "account id": m.id, joined: new Date(m.joined).toISOString(), "signed up at": m.source }; },
+  async "GET /me/data"(req, env) { const m = await must(req, env); const { results } = await sql(env, "SELECT url, game, goalie, own, made, state FROM saves WHERE member = ? ORDER BY made", m.id).all();
+    return { "What this is": "Everything GoalieZone keeps about your account", ...view(m), "account id": m.id, joined: new Date(m.joined).toISOString(), "signed up at": m.source, "saves you sent": results.map((x) => ({ link: x.url, game: x.game, goalie: x.goalie, "your own video": !!x.own, sent: new Date(x.made).toISOString(), status: { new: "waiting", yes: "on GoalieZone", no: "not used" }[x.state] })) }; },
+  async "GET /saves"(req, env) {
+    const { results } = await sql(env, "SELECT id, url, site, goalie FROM saves WHERE game = ? AND state = 'yes' ORDER BY made", whole(new URL(req.url).searchParams.get("game"), GAME)).all(); return { ok: true, saves: results };
+  },
+  async "POST /saves"(req, env, ctx, b) {
+    const m = await must(req, env), now = Date.now(), [site, url] = clip(b.url), game = whole(b.game, GAME), goalie = whole(b.goalie, GOALIE);
+    const n = await sql(env, "SELECT (SELECT COUNT(*) FROM saves WHERE member = ? AND made > ?) AS today, (SELECT COUNT(*) FROM saves WHERE member = ? AND state = 'no' AND decided > ?) AS no_, (SELECT COUNT(*) FROM saves WHERE state = 'new') AS waiting", m.id, now - DAY, m.id, now - 30 * DAY).first();
+    if (n.no_ >= DECLINED) throw new Bad(403, "paused"); if (n.today >= A_DAY) throw new Bad(429, "enough"); if (n.waiting >= WAITING) throw new Bad(503, "full");
+    const r = await sql(env, "INSERT INTO saves (id, url, site, game, goalie, own, member, made, state) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'new') ON CONFLICT DO NOTHING", crypto.randomUUID(), url, site, game, goalie, +(b.own === true), m.id, now).run();
+    return { ok: true, have: !r.meta.changes };   // someone already sent this one
+  },
+  async "POST /review"(req, env, ctx, b) {
+    await goldy(env, b); const get = (state, order, n) => sql(env, `SELECT id, url, site, game, goalie, own, made FROM saves WHERE state = ? ORDER BY ${order} LIMIT ${n}`, state).all();
+    const [a, c] = await Promise.all([get("new", "made", WAITING), get("yes", "decided DESC", 50)]); return { ok: true, waiting: a.results, shown: c.results };
+  },
+  async "POST /review/set"(req, env, ctx, b) { await goldy(env, b); const r = await sql(env, "UPDATE saves SET state = ?, decided = ? WHERE id = ?", b.show === true ? "yes" : "no", Date.now(), String(b.id ?? "")).run(); if (!r.meta.changes) throw new Bad(404, "nothing"); return { ok: true }; },
   async "POST /sign-out"(req, env) { const m = await who(req, env); if (m) await sql(env, "DELETE FROM sessions WHERE hash = ?", m.session).run(); return { body: { ok: true }, cookie: cookie("", 0) }; },
   async "POST /delete"(req, env, ctx, b) {
     const m = await must(req, env);
     await env.DB.batch([sql(env, "DELETE FROM sessions WHERE member = ?", m.id), sql(env, "DELETE FROM links WHERE email = ?", m.email), sql(env, "DELETE FROM members WHERE id = ?", m.id),
+      sql(env, "DELETE FROM saves WHERE member = ? AND state = 'new'", m.id), sql(env, "UPDATE saves SET member = NULL WHERE member = ?", m.id),   // an approved link stays, with nothing that says who sent it
       waiting(env, m.id, JSON.stringify({ email: m.email, grp: b.grp === true }))]);   // kept only until the GRP has heard, then it goes too
     return { body: { ok: true }, cookie: cookie("", 0) };
   },
@@ -130,14 +180,15 @@ export default {
       if (!site) return say({ ok: false, error: "site" }, 403);   // only our own pages, which also stops other sites from acting for a member
       if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...head, "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" } });
       const key = `${req.method} ${url.pathname}`, run = Object.hasOwn(ROUTES, key) && ROUTES[key]; if (!run) return say({ ok: false, error: "nothing" }, 404);
-      if (["POST /join", "POST /sign-in", "POST /enter"].includes(key) && !(await env.LIMIT.limit({ key: req.headers.get("CF-Connecting-IP") || "local" })).success) throw new Bad(429, "slow");
+      if (["POST /join", "POST /sign-in", "POST /enter", "POST /saves", "POST /review"].includes(key) && !(await env.LIMIT.limit({ key: req.headers.get("CF-Connecting-IP") || "local" })).success) throw new Bad(429, "slow");
       let b = {}; if (req.method === "POST") { const t = await req.text(); if (t.length > 4000) throw new Bad(413, "size"); try { b = JSON.parse(t || "{}"); } catch (e) { throw new Bad(400, "json"); } if (!b || typeof b !== "object") throw new Bad(400, "json"); }
       await tables(env); const r = await run(req, env, ctx, b, site); return r.body ? say(r.body, 200, r.cookie) : say(r);
     } catch (e) { if (e instanceof Bad) return say({ ok: false, error: e.message }, e.status); console.error(e.stack || e); return say({ ok: false, error: "failed" }, 500); }
   },
   async scheduled(c, env) {
     await tables(env); const now = Date.now();
-    await env.DB.batch([sql(env, "DELETE FROM links WHERE made < ?", now - DAY), sql(env, "DELETE FROM sessions WHERE ends < ?", now)]);
+    await env.DB.batch([sql(env, "DELETE FROM links WHERE made < ?", now - DAY), sql(env, "DELETE FROM sessions WHERE ends < ?", now), sql(env, "DELETE FROM reviews WHERE ends < ?", now)]);
+    await askGoldy(env).catch((e) => console.error("review email not sent:", e.message));
     await tell(env);
   },
 };
