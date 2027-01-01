@@ -36,6 +36,19 @@ assert.equal(men([shot(4, "01:00", "home", 2), pen(4, "01:10", "away", { minorTi
 const sums = totals(plays, G, 0); assert.deepEqual(Object.values(sums).map((t) => [t[2], t[3]]), [[2, 1], [1, 0], [1, 0]]);
 const year = JSON.parse(fs.readFileSync(__dirname + "/" + shl.gsax)); assert(year.goalies.every((t) => t.length === 7) && Math.abs(year.goalies.reduce((a, t) => a + t[6], 0)) < 60, "a season's GSAx adds up to about zero");
 console.log("The season GSAx reads right");
+// the calendar: which day is on screen, by the clock in Sweden
+const days = async () => {
+  const RealDate = Date, at = (iso) => { ctx.Date = vm.runInNewContext(`(D, t) => class extends D { constructor(...a) { a.length ? super(...a) : super(t); } static now() { return t; } }`)(RealDate, RealDate.parse(iso)); };
+  const one = (id, start, state) => ({ uuid: id, startDateTime: start, state, homeTeamInfo: { code: "HV71", score: 1 }, awayTeamInfo: { code: "BIF", score: 2 } }), feed = (last, next) => async () => ({ last: last && { date: last[1].slice(0, 10), games: [one(...last)] }, next: next && { date: next[1].slice(0, 10), games: [one(...next)] } });
+  const A = ["aaaaaaaaaa", "2026-12-30T18:00:00Z", "post-game"], B = ["aaaaaaaaab", "2027-01-02T17:00:00Z", "pre-game"];
+  at("2026-12-31T05:00:00Z"); assert.equal(shl.today(), "2026-12-30", "6:00 AM in Sweden is still last night"); assert.equal((await shl.night(feed(A, B))).day, "2026-12-30");
+  at("2026-12-31T07:00:00Z"); assert.equal(shl.today(), "2026-12-31", "8:00 AM is a new day"); const n = await shl.night(feed(A, B)); assert.equal(n.day, "2027-01-02", "a day without games opens on the next ones"); assert.equal(n.games[0].state, "FUT"); assert.equal(n.days["2026-12-30"][0].as, 2);
+  at("2027-04-01T12:00:00Z"); assert.equal((await shl.night(feed(A, null))).day, "2026-12-30", "after the last game, its day stays");
+  at("2026-07-01T05:59:00Z"); assert.equal(shl.today(), "2026-06-30"); at("2026-07-01T06:00:00Z"); assert.equal(shl.today(), "2026-07-01", "summer time moves the turn by an hour"); delete ctx.Date;
+  const cal = JSON.parse(fs.readFileSync(__dirname + "/" + shl.schedule)).days; Object.entries(cal).forEach(([d, l]) => l.forEach((g) => { assert.equal(new Date(g[3]).toLocaleDateString("en-CA", { timeZone: shl.zone }), d); assert(shl.clubs[g[1]] && shl.clubs[g[2]], `${g[1]} or ${g[2]} is not a club we know`); }));
+  console.log("The calendar reads right");
+};
+days().catch((e) => { console.error(e); process.exit(1); });
 const [a, b] = process.argv.slice(2);
 if (a && b) {
   const pl = JSON.parse(fs.readFileSync(a)), box = JSON.parse(fs.readFileSync(b)), x = shl.turn(null, pl, { ...G, state: "OFF" }).r; let n = 0;

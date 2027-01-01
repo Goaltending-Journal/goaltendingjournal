@@ -1,7 +1,8 @@
 /* More leagues on the GoalieZone (Goldy, 2027-01-01: "SHL first for sure"). NHL is the page as it always was; picking another league reloads the page with that
    league's own reader below, which turns its feed into the same shots and goalies that live-read.js gives for the NHL.
    HIDDEN while LIVE is false: open the page once with ?leagues to see the switch in that browser, and with ?leagues=off to put it away.
-   A reader has:  night(read)     the day on screen: { day, games: [{ id, state, start, away, home, as, hs, last }] }
+   A reader has:  zone, today()   the league's own time zone and the day it is there; the days of `schedule` (build_shl_gsax.js) fill the calendar
+                  night(read)     the day on screen, and any other day it read: { day, games: [{ id, state, start, away, home, as, hs, last }], days }
                   game(read, g)   one game: { g: what changed about the game, r: { goalies, shots, goals } }
    Other leagues show Save Percentage where the NHL has GSAx for a shot or a game. The SHL has season GSAx only: a list on the right, from `gsax`, with its `note` (Goldy, 2027-01-01) */
 (() => {
@@ -17,19 +18,21 @@
   const FT = 3.048, GOAL = 260 / FT;
   const secs = (t) => { const m = /^(\d+):(\d+)$/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; }, name = (p) => `${p.firstName || ""} ${p.familyName || ""}`.trim();
   const SHL = {
-    name: "SHL", full: "Swedish Hockey League",
+    num, name: "SHL", full: "Swedish Hockey League",
     // season GSAx, worked out once a day by build_shl_gsax.js with the SHL's own expected goals model. No chances for single shots or games: shl.se now records many saves right at the crease, which makes those unreliable
     gsax: "data/impact/shl-season.json", note: "The SHL changed how it records shots in September 2026. Compare this season only.",
     // [name, sweater, trim, its color on a dark page]. Hex values from teamcolorcodes.com; Brynäs's gold is from its logo (logotyp.us). Djurgården (blue, yellow) and Björklöven (green, yellow): no published hex found, so the shade was picked to fit the colors
     clubs: { BIF: ["Brynäs", "#000000", "#F3C644", "#F3C644"], DIF: ["Djurgården", "#1B3F8B", "#FFD200", "#4F7FDB"], FBK: ["Färjestad", "#009B5E", "#FFD121", "#00B46E"], FHC: ["Frölunda", "#00573F", "#C8102E", "#1E9A74"], HV71: ["HV71", "#0C2950", "#FCD213", "#FCD213"], IFB: ["Björklöven", "#00703C", "#FFD200", "#21A562"], LHC: ["Linköping", "#003690", "#B4C9E8", "#5B8BE8"], LHF: ["Luleå", "#1D1D1B", "#E30613", "#E30613"], MIF: ["Malmö", "#000000", "#ED1C24", "#ED1C24"],
       "ÖRE": ["Örebro", "#000000", "#ED1737", "#F0465E"], RBK: ["Rögle", "#118235", "#F8B30A", "#25A84F"], SKE: ["Skellefteå", "#000000", "#FFC323", "#FFC323"], TIK: ["Timrå", "#EB2B2E", "#264FA6", "#EB2B2E"], VLH: ["Växjö", "#013A80", "#F37835", "#F37835"] },
+    // a game belongs to its Swedish day, and a new day starts at 8:00 AM there (midnight in Denver), so the evening's results stay up. The zone's name takes care of summer time: the gap to North America isn't always the same
+    schedule: "data/impact/shl-schedule.json", zone: "Europe/Stockholm", today: () => new Date(Date.now() - 288e5).toLocaleDateString("en-CA", { timeZone: SHL.zone }),
     async night(read) {
-      const { last, next } = await read("/shl/night"), now = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Stockholm" }), days = [last, next].filter((d) => d && d.date && (d.games || []).length);
-      // today's games, finished or not; on a day without any, the last ones played
-      const on = days.filter((d) => d.date === now), pick = on.length ? on : days.slice(0, 1), seen = new Map();
-      pick.forEach((d) => d.games.forEach((x) => { const id = num(x.uuid), a = x.awayTeamInfo || {}, h = x.homeTeamInfo || {}, code = (t) => (t.names || {}).code || t.code; if (!id || !code(a) || !code(h)) return;
-        const done = /^post/.test(x.state), soon = !done && Date.parse(x.startDateTime) > Date.now(); seen.set(id, { id, state: done ? "OFF" : soon ? "FUT" : "LIVE", start: x.startDateTime, away: code(a), home: code(h), as: +a.score || 0, hs: +h.score || 0, shots: 0, period: done ? 3 : 1, last: x.shootout ? "SO" : x.overtime ? "OT" : "REG" }); }));
-      return { day: pick.length ? pick[0].date : now, games: [...seen.values()].sort((a, b) => (a.start < b.start ? -1 : 1)) };
+      const { last, next } = await read("/shl/night"), now = SHL.today(), days = [last, next].filter((d) => d && d.date && (d.games || []).length);
+      // today's games, finished or not. On a day without any, the next ones; after the season, the last ones played
+      const show = days.some((d) => d.date === now) ? now : ((days.find((d) => d.date > now) || days[0] || {}).date || now), by = {};
+      days.forEach((d) => { const seen = by[d.date] = by[d.date] || new Map(); d.games.forEach((x) => { const id = num(x.uuid), a = x.awayTeamInfo || {}, h = x.homeTeamInfo || {}, code = (t) => (t.names || {}).code || t.code; if (!id || !code(a) || !code(h)) return;
+        const done = /^post/.test(x.state), soon = !done && Date.parse(x.startDateTime) > Date.now(); seen.set(id, { id, state: done ? "OFF" : soon ? "FUT" : "LIVE", start: x.startDateTime, away: code(a), home: code(h), as: +a.score || 0, hs: +h.score || 0, shots: 0, period: done ? 3 : 1, last: x.shootout ? "SO" : x.overtime ? "OT" : "REG" }); }); });
+      const all = Object.fromEntries(Object.entries(by).map(([d, m]) => [d, [...m.values()].sort((a, b) => (a.start < b.start ? -1 : 1))])); return { day: show, games: all[show] || [], days: all };
     },
     async game(read, g) { const { over, plays } = await read(`/shl/game/${uuid(g.id)}`); return SHL.turn(over, plays, g); },
     turn(over, plays, g) {
