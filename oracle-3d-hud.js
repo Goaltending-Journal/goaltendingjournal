@@ -21,8 +21,9 @@ function showCard(s) {
   stage.style.setProperty("--rc", O.colour(s.tp[0]));
   const href = hrefOf(s), tags = s.tp.map((k) => `<span style="--c:${O.colour(k)}">${esc(NAME[k])}</span>`).join("");
   const open = href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">Open study ↗</a>` : "";
-  const rel = (s.near || []).slice(0, 3).map((t) => `<button class="rl" data-s="${O.studies.indexOf(t)}" style="--c:${O.colour(t.tp[0])}"><em>${esc(t.yl)}</em>${esc(short(t.t))}</button>`).join("");
-  card.innerHTML = `<div class="lt-y"><small>${esc(NAME[s.tp[0]])}</small><b>${s.y}</b></div><div class="lt-b"><h3>${esc(s.t)}</h3><div class="by">${esc(s.a)}${s.j ? " · " + esc(s.j) : ""}</div><div class="tg">${tags}${open}</div>${rel ? `<div class="rel"><span class="rh">Related</span>${rel}</div>` : ""}</div>`;
+  const btn = (t) => `<button class="rl" data-s="${O.studies.indexOf(t)}" style="--c:${O.colour(t.tp[0])}"><em>${esc(t.yl)}</em>${esc(short(t.t))}</button>`;
+  const rel = (s.near || []).slice(0, 3).map(btn).join(""), also = (s.also || []).slice(0, 4).map(btn).join("");
+  card.innerHTML = `<div class="lt-y"><small>${esc(NAME[s.tp[0]])}</small><b>${s.y}</b></div><div class="lt-b"><h3>${esc(s.t)}</h3><div class="by">${esc(s.a)}${s.j ? " · " + esc(s.j) : ""}</div><div class="tg">${tags}${open}</div>${rel ? `<div class="rel"><span class="rh">Related</span>${rel}</div>` : ""}${also ? `<div class="rel"><span class="rh">Also related</span>${also}</div>` : ""}</div>`;
   card.classList.add("on"); ret.classList.remove("on"); void ret.offsetWidth; ret.classList.add("on");
 }
 card.addEventListener("click", (e) => { const b = e.target.closest(".rl"); if (b) O.select(O.studies[+b.dataset.s]); });

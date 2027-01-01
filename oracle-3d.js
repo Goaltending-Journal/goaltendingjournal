@@ -49,6 +49,10 @@ const SEM = !!(LAY && LAY.dirs);
 if (SEM) {
   studies.forEach((s) => { const d = LAY.dirs[String(s.id)]; if (d) { s.dir = V(d[0], d[1], d[2]).normalize(); s.pos = s.dir.clone().multiplyScalar(s.h); } });
   studies.forEach((s) => { s.near = ((LAY.near || {})[String(s.id)] || []).map((i) => byId[String(i)]).filter(Boolean); });
+  // Two-way links (Goldy, 2027-01-01): a study also lists every study that names it among its closest matches.
+  studies.forEach((s) => { s.also = []; });
+  studies.forEach((s) => s.near.forEach((t) => { if (!t.near.includes(s) && !t.also.includes(s)) t.also.push(s); }));
+  studies.forEach((s) => s.also.sort((a, b) => a.near.indexOf(s) - b.near.indexOf(s) || b.y - a.y)); // closest first, then newest
   REG.forEach((R) => {
     const mine = studies.filter((s) => s.tp[0] === R.k); if (!mine.length) return;
     const c = mine.reduce((v, s) => v.add(s.dir), V(0, 0, 0)).normalize(); R.c = c; [R.t1, R.t2] = basis(c);
@@ -163,7 +167,7 @@ function paint() {
   const bc = beads.geometry.attributes.aCol.array, ba = beads.geometry.attributes.aAlpha.array, bs = beads.geometry.attributes.aSize.array;
   studies.forEach((s, i) => {
     const c = colour[KI[s.tp[0]]], on = visible(s), me = S.sel === s || S.hover === s;
-    const rel = SEM && focus && focus.near && focus.near.includes(s); bc.set([c.r, c.g, c.b], i * 3); ba[i] = on || rel ? 1 : 0.09; bs[i] = me ? 0.17 : rel ? 0.12 : 0.085;
+    const rel = SEM && focus && ((focus.near && focus.near.includes(s)) || (focus.also && focus.also.includes(s))); bc.set([c.r, c.g, c.b], i * 3); ba[i] = on || rel ? 1 : 0.09; bs[i] = me ? 0.17 : rel ? 0.12 : 0.085;
   });
   const lc = lights.geometry.attributes.aCol.array, la = lights.geometry.attributes.aAlpha.array;
   people.forEach((p, i) => { const c = colour[KI[p.k]]; lc.set([c.r, c.g, c.b], i * 3); la[i] = S.hotTopic && S.hotTopic !== p.k ? 0.12 : 0.55; });
