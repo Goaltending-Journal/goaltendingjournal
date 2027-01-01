@@ -54,6 +54,28 @@ if not GRP_LIVE:
 page = re.sub(r'<link rel="canonical"[^>]*>\n?', '', page)
 page = re.sub(r'(<meta name="description"[^>]*>\n)', rf'\g<1><link rel="canonical" href="{SITE}">\n', page, count=1)
 page = re.sub(r'(<meta property="og:url" content=")[^"]*', rf'\g<1>{SITE}', page)
+# search and link-preview tags for goaliezone.tv (the GRP site's SEO lives in apply_seo_tags.py)
+desc = re.search(r'<meta name="description" content="([^"]*)"', page)
+desc = desc.group(1) if desc else "Every NHL goalie in net tonight, live."
+title = re.search(r"<title>([^<]*)</title>", page).group(1)
+IMG = SITE + "nhl/img/share-card.jpg"
+tags = f"""<meta property="og:type" content="website">
+<meta property="og:site_name" content="GoalieZone.tv">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{SITE}">
+<meta property="og:image" content="{IMG}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GoalieZone logo over a hockey rink">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{IMG}">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebApplication","name":"GoalieZone.tv","alternateName":"NHL Goalie Zone","url":"{SITE}","description":"{desc}","applicationCategory":"SportsApplication","operatingSystem":"Any","isAccessibleForFree":true,"image":"{IMG}","publisher":{{"@type":"Organization","name":"The Goaltending Research Project","url":"https://www.goalieresearch.com/"}}}}</script>
+"""
+if 'property="og:' not in page:
+    page = page.replace('<link rel="canonical"', tags + '<link rel="canonical"', 1)
 (OUT / "index.html").write_text(page)
 
 # the GRP menu, header, footer and every other toolkit's links stay on the GRP site; opened on its own, this page goes to the GoalieZone
