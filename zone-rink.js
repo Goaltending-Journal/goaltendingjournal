@@ -9,16 +9,22 @@
    Cameras: feed (the TV camera), over (straight down on one end), tile (small, on the wall) and plan (the whole sheet from straight above, on the wall).
    A shot is { key, home: 1 if the home goalie faced it, x, y in feet from center ice, xg: 0 to 1, goal }. The away goalie guards the left end. */
 window.ZONE_ARENA = (() => {
+  // the sheet, in feet from center ice: half length, half width, corner radius, goal line, top of the boards, center circle. NHL Rules 1.2 to 1.9.
+  // SHL: 60 x 30 m, corners 8.5 m, goal line 4 m out, boards 110 cm, circle 4.5 m (Svenska Ishockeyförbundet, Regelbok Anläggningar 2026/2027).
+  // Each rink has its own renders: the SHL's pictures are nhl/img/shl-*.webp
+  const SHEETS = { nhl: { L: 100, W: 42.5, R: 28, goal: 89, top: 3.5, mid: 15, pre: "" }, shl: { L: 98.425, W: 49.213, R: 27.887, goal: 85.302, top: 3.609, mid: 14.764, pre: "shl-" } };
+  const LEAGUE = (window.ZONE_LEAGUE || {}).key, S = SHEETS[LEAGUE] || SHEETS.nhl, CX = S.L - S.R, CY = S.W - S.R;
   const HERE = new URL("nhl/img/", document.currentScript.src), kept = {};
   // these files are asked for by name parts (cam + "-base", cam + "-a"), so a search for "feed-base.webp" finds nothing: they are all in use
-  const img = (n) => kept[n] || (kept[n] = new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { delete kept[n]; r(null); }; i.src = new URL(n + ".webp", HERE); }));
+  const img = (n) => kept[n] || (kept[n] = new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { delete kept[n]; r(null); }; i.src = new URL((/^(feed|over|tile)-/.test(n) ? S.pre : "") + n + ".webp", HERE); }));
   // where each Blender camera stands: clip = m · (x, y, z, 1)
   const CAM = {
     feed: [[3.66795707, 0, 0, 0], [0, 3.04116368, 5.76821661, -84.52430725], [0, 0.88458556, -0.46637803, 436.41378784]],
-    over: [[0, 2.01754379, 0, 0], [-1.61403513, 0, 0, 93.61403656], [0, 0, -1, 92]],
+    over: S === SHEETS.shl ? [[0, 2.01754379, 0, 0], [-1.61403513, 0, 0, 107.01054382], [0, 0, -1, 105.5]] : [[0, 2.01754379, 0, 0], [-1.61403513, 0, 0, 93.61403656], [0, 0, -1, 92]],   // it stands higher over the wider SHL sheet
     tile: [[3.03259516, 0, 0, 0], [0, 3.43376231, 4.18751431, .00016526], [0, .77326775, -.63407964, 323.30328369]],
   };
-  const eye = (cam) => { if (cam === "plan") return (x, y, z, w, h) => [(x + 103) / 206 * w, (46 - y) / 92 * h, .003]; const [X, Y, D] = CAM[cam], dot = (m, x, y, z) => m[0] * x + m[1] * y + m[2] * z + m[3]; return (x, y, z, w, h) => { const d = dot(D, x, y, z); return [(dot(X, x, y, z) / d + 1) / 2 * w, (1 - dot(Y, x, y, z) / d) / 2 * h, 1 / d]; }; };
+  const PL = S.L + 3, PH = S.W + 3.5;   // the plan shows 3 ft past each end and 3.5 ft past each side
+  const eye = (cam) => { if (cam === "plan") return (x, y, z, w, h) => [(x / PL + 1) / 2 * w, (1 - y / PH) / 2 * h, .003]; const [X, Y, D] = CAM[cam], dot = (m, x, y, z) => m[0] * x + m[1] * y + m[2] * z + m[3]; return (x, y, z, w, h) => { const d = dot(D, x, y, z); return [(dot(X, x, y, z) / d + 1) / 2 * w, (1 - dot(Y, x, y, z) / d) / 2 * h, 1 / d]; }; };
   const hex = (k) => (k.length < 5 ? "#" + [...k.slice(1)].map((x) => x + x).join("") : k);
   const round = (cx, cy, r, a = 0, b = Math.PI * 2, n = 48) => Array.from({ length: n + 1 }, (_, i) => [cx + r * Math.cos(a + (b - a) * i / n), cy + r * Math.sin(a + (b - a) * i / n)]);
   // the two clubs' colors for their shots, as light on dark ice: dark colors are lifted, and when the two look alike the away club takes its second color, or white
@@ -26,12 +32,13 @@ window.ZONE_ARENA = (() => {
     const rgb = (k) => [1, 3, 5].map((i) => parseInt(hex(k).slice(i, i + 2), 16)), lum = (v) => v[0] * .3 + v[1] * .59 + v[2] * .11, lift = (k) => { let v = rgb(k); for (let i = 0; i < 12 && lum(v) < 140; i++) v = v.map((x) => x + (255 - x) * .1); return v.map(Math.round); };
     const apart = (p, q) => { const m = (p[0] + q[0]) / 2; return Math.sqrt((2 + m / 256) * (p[0] - q[0]) ** 2 + 4 * (p[1] - q[1]) ** 2 + (2 + (255 - m) / 256) * (p[2] - q[2]) ** 2); }, B = lift(b1), A = [a1, a2, "#ffffff", "#ffd23f"].map(lift).find((k) => apart(k, B) > 150); return [A, B].map((v) => v.join());
   };
-  const Q = Math.PI / 2, wall = (o) => [...round(72, 14.5, 28 + o, 0, Q, 16), ...round(-72, 14.5, 28 + o, Q, 2 * Q, 16), ...round(-72, -14.5, 28 + o, 2 * Q, 3 * Q, 16), ...round(72, -14.5, 28 + o, 3 * Q, 4 * Q, 16)];
+  if (S.pre) document.querySelectorAll(".art img").forEach((i) => { i.src = i.src.replace(/(feed|over)-goal/, S.pre + "$1-goal"); });   // the goal lamps stand in the page itself
+  const Q = Math.PI / 2, wall = (o) => [...round(CX, CY, S.R + o, 0, Q, 16), ...round(-CX, CY, S.R + o, Q, 2 * Q, 16), ...round(-CX, -CY, S.R + o, 2 * Q, 3 * Q, 16), ...round(CX, -CY, S.R + o, 3 * Q, 4 * Q, 16)];
 
   // the whole sheet from straight above: the overhead picture of one end, turned both ways, with each club's light on its goalie's end
   async function plan(cv, id, { a, b, home }) {
     const ends = ["a", "b"].map((k) => { const e = document.createElement("canvas"); return dress(e, "over", { a: "", b: k === "a" ? a : b, home }).then(() => e); }), [L, R] = await Promise.all(ends); if (cv.id_ !== id) return; if (!L.id_ || !R.id_) { cv.id_ = ""; return; }
-    const k = 5, w = cv.width = 206 * k, h = cv.height = 92 * k, c = cv.getContext("2d"), long = 115 * k, tall = 91.2 * k;
+    const k = 5, w = cv.width = Math.round(PL * 2 * k), h = cv.height = Math.round(PH * 2 * k), c = cv.getContext("2d"), [long, tall] = S === SHEETS.shl ? [131.66 * k, 104.58 * k] : [115 * k, 91.2 * k];
     [[L, 1], [R, -1]].forEach(([e, s]) => { c.setTransform(1, 0, 0, 1, w / 2, h / 2); c.rotate(s * Math.PI / 2); c.drawImage(e, -tall / 2, 0, tall, long); }); c.setTransform(1, 0, 0, 1, 0, 0);
   }
 
@@ -44,8 +51,8 @@ window.ZONE_ARENA = (() => {
     x.font = `700 ${104 * Math.min(1, (560 - m) / x.measureText(t).width)}px Zone, sans-serif`; const a = (600 - m - x.measureText(t).width) / 2; if (m) x.drawImage(i, a, 8, 104, 104); x.fillText(t, a + m, 66); return o;
   }
   async function dashers(c, P, w, h) {
-    await document.fonts.load("700 60px Zone").catch(() => {}); const art = await Promise.all(ZONE_ARENA.boards.map(sign)), R = 28, far = (s) => { const d = Math.abs(s) - 72, a = Math.max(0, d) / R, x = d < 0 ? s : Math.sign(s) * (72 + R * Math.sin(a)); return [x, d < 0 ? 42.5 : 14.5 + R * Math.cos(a)]; };
-    return () => { for (let i = -8; i < 8; i++) { const e = art[(i + 800) % art.length], n = i < -6 || i > 5 ? 12 : 1; for (let j = 0; j < n; j++) {   // a slice at a time where the boards curve
+    await document.fonts.load("700 60px Zone").catch(() => {}); const art = await Promise.all(ZONE_ARENA.boards.map(sign)), R = S.R, far = (s) => { const d = Math.abs(s) - CX, a = Math.max(0, d) / R, x = d < 0 ? s : Math.sign(s) * (CX + R * Math.sin(a)); return [x, d < 0 ? S.W : CY + R * Math.cos(a)]; };
+    return () => { for (let i = -8; i < 8; i++) { const e = art[(i + 800) % art.length], n = Math.abs(i + .5) * LONG + 6 > CX ? 12 : 1; for (let j = 0; j < n; j++) {   // a slice at a time where the boards curve
       const s = (i + j / n) * LONG + (j ? 0 : .07), t = (i + (j + 1) / n) * LONG - (j === n - 1 ? .07 : 0), [a, b] = P(...far(s), 3.1, w, h), [u, v] = P(...far(t), 3.1, w, h), [p, q] = P(...far(s), .9, w, h), k = 600 / n;
       c.setTransform((u - a) / k, (v - b) / k, (p - a) / 120, (q - b) / 120, a, b); c.drawImage(e, j * k, 0, k, 120, 0, 0, k + (j < n - 1 ? k * .04 : 0), 120); } } c.setTransform(1, 0, 0, 1, 0, 0); };
   }
@@ -59,9 +66,9 @@ window.ZONE_ARENA = (() => {
     // the home club's paint: center ice in its two colors and its stripe along the foot of the boards. The lines and creases stay as the NHL paints them
     const path = (p, z = 0) => { c.beginPath(); p.forEach(([x, y], i) => { const [u, v] = P(x, y, z, w, h); i ? c.lineTo(u, v) : c.moveTo(u, v); }); c.closePath(); };
     const band = (r0, r1, k, o) => { path(round(0, 0, r1)); if (r0) round(0, 0, r0).reverse().forEach(([x, y], i) => { const [u, v] = P(x, y, 0, w, h); i ? c.lineTo(u, v) : c.moveTo(u, v); }); c.globalAlpha = o; c.fillStyle = k; c.fill(); };
-    c.globalCompositeOperation = "screen"; band(0, 14.7, hex(H1), .62); band(11.6, 12.8, hex(H2), .7); band(6.2, 6.7, hex(H2), .7); c.globalCompositeOperation = "source-over";
-    const cap = [...round(72, -14.5, 28, -.27, 0, 6), ...round(72, 14.5, 28, 0, Q, 16), ...round(-72, 14.5, 28, Q, 2 * Q, 16), ...round(-72, -14.5, 28, 2 * Q, 2 * Q + .27, 6)];
-    c.strokeStyle = hex(H1); if (cam === "feed") { c.globalAlpha = .6; c.lineWidth = w / 1100; c.beginPath(); cap.forEach(([x, y], i) => { const [u, v] = P(x, y, 3.5, w, h); i ? c.lineTo(u, v) : c.moveTo(u, v); }); }   // Scout: a hairline along the cap of the boards
+    c.globalCompositeOperation = "screen"; band(0, S.mid - .3, hex(H1), .62); band(11.6, 12.8, hex(H2), .7); band(6.2, 6.7, hex(H2), .7); c.globalCompositeOperation = "source-over";
+    const cap = [...round(CX, -CY, S.R, -.27, 0, 6), ...round(CX, CY, S.R, 0, Q, 16), ...round(-CX, CY, S.R, Q, 2 * Q, 16), ...round(-CX, -CY, S.R, 2 * Q, 2 * Q + .27, 6)];
+    c.strokeStyle = hex(H1); if (cam === "feed") { c.globalAlpha = .6; c.lineWidth = w / 1100; c.beginPath(); cap.forEach(([x, y], i) => { const [u, v] = P(x, y, S.top, w, h); i ? c.lineTo(u, v) : c.moveTo(u, v); }); }   // Scout: a hairline along the cap of the boards
     else { c.globalAlpha = .95; c.lineWidth = w / (cam === "over" ? 190 : 230); path(wall(.2), .3); } c.stroke(); c.globalAlpha = 1;
     for (const [l, k] of lights) {
       if (!l) continue; const o = document.createElement("canvas"); o.width = w; o.height = h; const x = o.getContext("2d"); x.drawImage(l, 0, 0); x.globalCompositeOperation = "multiply"; if (cam === "feed" && k === hex(a)) { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(.3, hex(H1)); g.addColorStop(.42, k); x.fillStyle = g; } else x.fillStyle = k; x.fillRect(0, 0, w, h);   // the building is all the home club's; the away club's light falls only on its goalie's end
@@ -87,7 +94,7 @@ window.ZONE_ARENA = (() => {
 
   function ice(cv, cam, { calm }) {
     const c = cv.getContext("2d"), eyed = eye(cam), over = cam === "over", mini = cam === "tile" || cam === "plan", flat = cam === "plan"; let w = 0, h = 0, now = null, fly = [], raf = 0, held = null, over_ = null, tint = ["95,240,200", "95,240,200"];
-    const P = (x, y, z = 0) => eyed(x, y, z, w, h), at = (s) => (over || s.home ? [s.x, s.y] : [-s.x, -s.y]), end = (s) => (over || s.home ? 89 : -89), rgb = (s) => tint[s.home ? 0 : 1], tall = (s) => (over ? .8 + s.xg * 9 : 2 + s.xg * 26);
+    const P = (x, y, z = 0) => eyed(x, y, z, w, h), at = (s) => (over || s.home ? [s.x, s.y] : [-s.x, -s.y]), end = (s) => (over || s.home ? S.goal : -S.goal), rgb = (s) => tint[s.home ? 0 : 1], tall = (s) => (over ? .8 + s.xg * 9 : 2 + s.xg * 26);
     const ring = (x, y, r) => { c.beginPath(); round(x, y, r, 0, 6.2832, 32).forEach((p, i) => { const [u, v] = P(...p); i ? c.lineTo(u, v) : c.moveTo(u, v); }); };
     // a mark on the ice and a column of light, taller the likelier the shot was to score
     function shot(s, a, k = 1) {
@@ -132,5 +139,5 @@ window.ZONE_ARENA = (() => {
       },
     };
   }
-  return { dress, frame, ice, tones, img, boards: BOARDS };
+  return { dress, frame, ice, tones, img, boards: BOARDS, sheet: { ...S, plan: PL / PH } };
 })();
