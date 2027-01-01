@@ -17,7 +17,7 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 | `workshops.html` | GRP Workshops: the monthly virtual design sprint, laid out like a live stream. `reviews.html` forwards here. |
 | `stream/` | `sessions.js` holds the Workshop dates. `next.html` is the looping "Next Workshop Stream" screen and `overlay.html` the camera overlays; both load in OBS as Browser Sources (1920 x 1080). |
 | `conference.html` | Forwards to Workshops, where the Virtual Conference is marked as coming soon. |
-| `goalies.html` | NHL Goalie Zone (NHLZONE in the menu): leaders, heat map, visualizers, Impact GSAx and NHL Depth Charts. |
+| `goalies.html` | The toolkits shown inside GoalieZone (Depth Charts, Goalie Radar with Stats 101, Scoring Maps, Season Oracle). Opened by itself it sends you to goaliezone.tv. |
 | `about.html` | About: Welcome to the GRP, Mission & Purpose, ethics, the Patch Notes tab (`patch-notes.md`). |
 
 Shared by every page: `site-nav.css` (top bar and every colour), `theme.js` (light/dark switch), `page-lid.js` (page title plates and night sky), `topics.js` (the nine topics and their colours), and the favicon files.

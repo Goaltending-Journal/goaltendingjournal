@@ -110,8 +110,8 @@
 .topbar nav a { position: relative; display: block; padding-block: 19px; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 0.15s ease; }
 .topbar nav a:hover { color: var(--fg); text-decoration: none; }
 .topbar nav a[aria-current] { color: var(--fg); }
-/* NHLDATA in two shades: gold NHL, then the menu color (Goldy, 2026-12-29) */
-.topbar nav .nhl { color: var(--nhl, #8a6f37); }
+/* GoalieZone is its own site: a small gold TV, opens in a new tab (Goldy, 2026-12-31) */
+.topbar nav .gz svg { width: 15px; height: 15px; margin-right: 7px; vertical-align: -2.5px; fill: none; stroke: var(--nhl, #8a6f37); stroke-width: 1.8; }
 .topbar nav a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0.12em; bottom: -1px; height: 2px; background: var(--accent); }
 .topbar a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .skip { position: absolute; left: 16px; top: -48px; z-index: 40; background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 3px; font: 500 14px var(--sans); text-decoration: none; }

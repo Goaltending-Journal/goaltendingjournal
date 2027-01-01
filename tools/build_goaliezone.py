@@ -18,7 +18,7 @@ MAIN = "https://www.goalieresearch.com/" if GRP_LIVE else "https://goaltending-j
 page = (ROOT / "nhl/index.html").read_text()
 # every local file the page loads ("../x" from nhl/), plus what the scripts fetch at run time
 needed = set(re.findall(r'(?:src|href)="\.\./([^"#?]+\.(?:js|css|png|ico|svg|json))"', page))
-needed |= {"team-colours.json", "data/depth/goalie-numbers.json", "data/impact/xg-trees.json", "data/depth/minor-colours.json", "data/minors/numbers.json", "goalie-careers-data.js", "scoring-maps.js"}
+needed |= {"team-colours.json", "data/depth/goalie-numbers.json", "data/impact/xg-trees.json", "data/depth/minor-colours.json", "data/minors/numbers.json", "goalie-careers-data.js", "scoring-maps.js", "photos/dataviz/primer.jpg"}
 
 # Depth Charts, the Season Oracle, Super Grids and Scoring Maps: goalies.html, shown inside the page by zone-tools.js, with its own files and what its scripts fetch
 tools = (ROOT / "goalies.html").read_text()
@@ -75,19 +75,11 @@ if 'property="og:' not in page:
     page = page.replace('<link rel="canonical"', tags + '<link rel="canonical"', 1)
 (OUT / "index.html").write_text(page)
 
-# the GRP menu, header, footer and every other toolkit's links stay on the GRP site; opened on its own, this page goes to the GoalieZone
-tools = re.sub(r'<header class="topbar">.*?</header>|<header class="lid.*?</header>|<footer class="site-foot">.*?</footer>', "", tools, flags=re.S)
-for sid in ("stSec", "gzSec", "dvSec", "bdcSec", "subSec"):   # a section and everything nested in it
-    start = tools.index(f'<section id="{sid}"'); depth = 0
-    for m in re.finditer(r"<(/?)section\b", tools[start:]):
-        depth += -1 if m.group(1) else 1
-        if not depth:
-            tools = tools[:start] + tools[start + m.end() + 1:]; break
+# links to GRP pages come out of the toolkits; opened on its own, this page goes to the GoalieZone
 tools = re.sub(r'\shref="(?:\.\./)?[\w./-]*(?:\.html|nhl/)[^"]*"', "", tools)
 tools = re.sub(r'<link rel="(?:canonical|icon|apple-touch-icon)"[^>]*>\n?|<meta property="og:[^>]*>\n?', "", tools)
 tools = re.sub(r'<link [^>]*fonts\.g(?:oogleapis|static)\.com[^>]*>\n?', "", tools)   # GoalieZone has its own two fonts (zone-tools.css)
-tools = re.sub(r'<img [^>]*src="photos/[^>]*>', "", tools)
-tools = tools.replace("<head>", '<head>\n<meta name="robots" content="noindex">\n<script>if(parent===window)location.replace("./#depth-charts")</script>', 1)
+tools = tools.replace("<head>", '<head>\n<script>if(parent===window)location.replace("./#depth-charts")</script>', 1)
 (OUT / "goalies.html").write_text(tools)
 
 # Browsers keep .js, .css and .json files for hours (Cloudflare sends max-age=14400) but always ask for the page again, so after an update

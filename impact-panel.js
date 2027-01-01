@@ -21,7 +21,7 @@
     $("#impTbl thead").innerHTML = `<tr><th class="l" scope="col">Goalie</th>${D.situations.map(([k, n]) => `<th scope="col" title="${esc(n)}">${SHORT[k] || esc(n)}</th>`).join("")}<th scope="col" class="tot">GSAx</th><th scope="col" class="tot">Impact GSAx</th></tr>`;
     $("#impTbl tbody").innerHTML = rows.length ? rows.map((g) => {
       const [id, name, team, , , gsax, imp, cells] = g, known = byId.has(id);
-      const who = known ? `<button type="button" class="imp-who" data-id="${id}">${esc(name)}</button>` : esc(name);
+      const who = known ? `<button type="button" class="imp-who" data-id="${id}">${esc(last(name))}</button>` : esc(last(name));
       return `<tr><th class="l" scope="row">${who}<small>${esc(team)}</small></th>${cells.map(([s, ga, xg], i) => {
         const d = xg - ga, bg = s ? fill(d) : "transparent";
         return `<td class="cell" data-g="${id}" data-i="${i}" style="background:${bg};color:${s ? ink(bg) : "var(--mute)"}">${s ? signed(d) : "–"}</td>`;
@@ -36,7 +36,7 @@
   tbl.addEventListener("pointermove", (e) => {
     const td = e.target.closest("td.cell"); if (!td) return hideTip();
     const g = D.goalies.find((r) => r[0] === +td.dataset.g), [s, ga, xg] = g[7][+td.dataset.i];
-    showTip(e, `<b>${esc(g[1])}</b>${esc(D.situations[+td.dataset.i][1])}<br>${s} shots · ${ga} goals · ${xg.toFixed(1)} expected<br>${signed(xg - ga)} saved above expected`);
+    showTip(e, `<b>${esc(last(g[1]))}</b>${esc(D.situations[+td.dataset.i][1])}<br>${s} shots · ${ga} goals · ${xg.toFixed(1)} expected<br>${signed(xg - ga)} saved above expected`);
   });
   tbl.addEventListener("pointerleave", hideTip);
   addEventListener("themechange", render);

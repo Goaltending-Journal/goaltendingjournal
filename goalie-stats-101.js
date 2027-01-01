@@ -1,4 +1,4 @@
-/* Advanced Stats 101 on goalies.html (#nstSec): one followed goalie runs through every lesson. Each lesson opens with
+/* Stats 101, the last tab of Goalie Radar on GoalieZone (#nstSec on goalies.html; Advanced Stats 101 on the GRP site until 2026-12-31): one followed goalie runs through every lesson. Each lesson opens with
    that goalie's own sum, and every chart on the page marks them in gold. Clicking a goalie in any chart follows them.
    Data: oracle-hud-data.js (Natural Stat Trick, all situations), impact-data.js and goalies-uncertainty-data.js. The charts
    for GSAA, GSAx, Impact GSAx, save % ranges, workload and save % against GAA keep their own scripts; they ask followed()
@@ -77,24 +77,29 @@
   /* The Basics: the two goalies with nearly the same save % and the widest gap in GSAx, 300+ shots each */
   const pool = KN.filter((g) => g.sa >= 300), svp = (g) => 1 - g.ga / g.sa; let pair = null;
   for (const a of pool) for (const b of pool) if (a.gsax > 1 && b.gsax < -1 && Math.abs(svp(a) - svp(b)) <= .002 && (!pair || a.gsax - b.gsax > pair[0].gsax - pair[1].gsax)) pair = [a, b];
-  if (pair) $("#s1-pair").textContent = `This season, ${pair.map((g) => `${g.n} (${fmtSv(svp(g))})`).join(" and ")} have nearly the same Save %. Once shot quality counts, ${last(pair[0].n)} has saved ${one(pair[0].gsax)} goals more than expected, and ${last(pair[1].n)} has allowed ${one(-pair[1].gsax)} more than expected.`;
+  if (pair) $("#s1-pair").textContent = `This season, ${pair.map((g) => `${last(g.n)} (${fmtSv(svp(g))})`).join(" and ")} have nearly the same Save %. Once shot quality counts, ${last(pair[0].n)} has saved ${one(pair[0].gsax)} goals more than expected, and ${last(pair[1].n)} has allowed ${one(-pair[1].gsax)} more than expected.`;
   const pick = $("#s1Goalie");
-  pick.innerHTML = [...ALL].sort((a, b) => last(a.n).localeCompare(last(b.n))).map((g) => `<option value="${g.id}">${esc(g.n)} · ${esc(g.t)}</option>`).join("");
+  pick.innerHTML = [...ALL].sort((a, b) => last(a.n).localeCompare(last(b.n))).map((g) => `<option value="${g.id}">${esc(GRP_JERSEY.short(g.n, ALL.map((x) => x.n)))} · ${esc(g.t)}</option>`).join("");
   pick.addEventListener("change", () => follow(+pick.value));
   $("#s1Open").addEventListener("click", () => openGoalie(api.id));
   if (D.gpw) $("#s1-gpw").textContent = `This season, about ${D.gpw.toFixed(1)} goals are worth one win.`;
   sec.addEventListener("mousemove", (e) => {
     const c = e.target.closest('[data-k="hd"],[data-k="war"]'); if (!c) return; const g = find(+c.dataset.id);
-    showTip(e, `<b>${esc(g.n)}</b>${esc(g.t)} · ${g.gp} GP · ${g.sa} shots<br>` + (c.dataset.k === "hd" ? `High danger ${fmtSv(g.hd)} on ${g.hdn} · everything else ${fmtSv(rest(g))}` : `WAR ${sg(g.war, 2)} · GSAx ${sg(g.gsax)}`));
+    showTip(e, `<b>${esc(last(g.n))}</b>${esc(g.t)} · ${g.gp} GP · ${g.sa} shots<br>` + (c.dataset.k === "hd" ? `High danger ${fmtSv(g.hd)} on ${g.hdn} · everything else ${fmtSv(rest(g))}` : `WAR ${sg(g.war, 2)} · GSAx ${sg(g.gsax)}`));
   });
+
+  // jumps scroll this page alone: a plain # link would also push GoalieZone's own page up on a phone
+  api.jump = (id) => { const l = document.getElementById(id); if (l) scrollTo(0, l.getBoundingClientRect().top + scrollY - $(".s1-follow").offsetHeight - 4); };
+  sec.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#"]:not([data-go])'); if (a) { e.preventDefault(); api.jump(a.hash.slice(1)); } });
 
   /* ---------- lesson names in the bar ---------- */
   const less = [...sec.querySelectorAll(".s1-l")];
   const NAMES = ["Primer", "GSAA", "Shot Quality", "GSAx", "WAR", "Impact", "Sample Size", "Basics"];
   $("#s1Nav").innerHTML = less.map((l, i) => `<li><a href="#${l.id}">${NAMES[i]}</a></li>`).join("");
   const links = [...sec.querySelectorAll("#s1Nav a")];
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a, i) => a.toggleAttribute("aria-current", less[i] === e.target)); const on = links.find((a) => a.hasAttribute("aria-current")), ol = $("#s1Nav"); if (on && ol.scrollWidth > ol.clientWidth) ol.scrollLeft = on.offsetLeft - (ol.clientWidth - on.offsetWidth) / 2; }), { rootMargin: "-30% 0px -65% 0px" });
-  less.forEach((l) => io.observe(l));
+  // the lesson under the bar is lit, by scroll position in this page (an observer would measure from GoalieZone's own window)
+  const light = () => { const bar = $(".s1-follow").getBoundingClientRect(); if (!bar.height) return; const y = bar.bottom + 40, at = Math.max(0, less.findLastIndex((l) => l.getBoundingClientRect().top <= y)); if (links[at].hasAttribute("aria-current")) return; links.forEach((a, i) => a.toggleAttribute("aria-current", i === at)); const ol = $("#s1Nav"); ol.scrollLeft = links[at].offsetLeft - (ol.clientWidth - links[at].offsetWidth) / 2; };
+  addEventListener("scroll", light, { passive: true }); new ResizeObserver(light).observe(sec);
 
   let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { hdPlot(); warBars(); }, 150); });
   render(); dispatchEvent(new Event("stats101"));
