@@ -10,7 +10,7 @@ A static website: plain HTML and JavaScript that any web host can serve, with no
 | `research.html` | The Oracles page: the Master Oracle (`constellation.js`), the Evidence Oracle table, the Researcher Network Map and Heatmap, and the Coaching Oracle tab (`coaching-oracle.js`). |
 | `toolkits.html` | Toolkits: Start Here, Research 101, Fields of Study, Monthly Journal (`monthly-brief.js`, `monthly-brief-view.js`, `monthly-journal.css`, issues in `monthly-brief/`), Research Map, Practice Design, Tracking Model Guide and Glossary. Base styles in `learn.css`. |
 | `briefs.html` | GRP Briefs: our breakdowns of research papers and studies. Styles in `study-feature.css`. |
-| `gaze-behaviors.html` | The first GRP Brief, "Foundational Study: Origins of the Quiet Eye in Goaltending" (Panchuk & Vickers 2006). |
+| `gaze-behaviors.html` | The first GRP Brief, "The Origins of the Quiet Eye in Goaltending" (Panchuk & Vickers 2006). |
 | `glove-positioning.html` | Forwards old links to GRP Briefs. |
 | `join.html` | Free sign-up form. `join-submit.js` sends it to the private sign-up Google Sheet through an Apps Script web app. |
 | `unsubscribe.html` | Opened by the Unsubscribe link in GRP emails (`?u=` member code). Uses `join-submit.js`. |
