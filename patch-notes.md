@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.65.1 · 31 December 2026
+
+- **GoalieZone** shows last names only, in capitals, everywhere.
+
 ## v0.65.0 · 31 December 2026
 
 - **My Vault** opens at the bottom left of GoalieZone. It starts with your Frames, your first Jersey and Games. Badges are coming soon.

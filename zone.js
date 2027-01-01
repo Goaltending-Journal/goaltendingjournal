@@ -12,7 +12,7 @@
   try { [model, { teams: TEAMS }, { numbers: NUMS }] = await Promise.all([json("data/impact/xg-trees.json"), json("team-colours.json"), json("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} }))]); }
   catch (e) { q("#znState").textContent = "The page didn't load fully. Reload to try again."; return; }
   const M = GRP_SKIN.metal, col = (t) => (M[t] || M.UFA)[0], paint = (t) => M[t] || M.UFA, BIOS = (window.GOALIE_MOVES || {}).bios || {}, byId = new Map(((window.GOALIE_DATA || {}).goalies || []).map((g) => [g.id, g]));
-  const number = (id) => (BIOS[id] || [])[2] || NUMS[id] || "", kit = (t) => TEAMS[t] || { primary: "#33444a", secondary: "#ffffff" }, short = (n) => { const p = String(n).split(" "); return p.length > 1 ? `${p[0][0]}. ${p.slice(1).join(" ")}` : n; };   // J. Oettinger (Goldy, 2026-12-30)
+  const number = (id) => (BIOS[id] || [])[2] || NUMS[id] || "", kit = (t) => TEAMS[t] || { primary: "#33444a", secondary: "#ffffff" }, sur = (n) => (String(n).split(" ").slice(1).join(" ") || String(n)).toUpperCase(), short = (n) => (N.some((g) => g.all.some((x) => x.name !== n && x.name.includes(" ") && sur(x.name) === sur(n))) ? `${n[0]}. ` : "") + sur(n);   // OETTINGER: last names in capitals everywhere (Goldy, 2026-12-31), with an initial only when a goalie tonight shares it
   const drawn = new Map(), big = (g, slot) => { const k = [slot, g.team, g.no, g.name].join("|"); if (!drawn.has(k)) drawn.set(k, GRP_JERSEY.jersey(kit(g.team), g.no, g.name)); return drawn.get(k); };   // one drawing per goalie and place: a copy would lose its shape when the first is hidden
 
   let games = [], day = "", when = 0, fails = 0, spare = false, timer = 0, busy = false, re = null;   // re: Replay the Night
@@ -113,8 +113,7 @@
   const open = (x, fly) => { picked = x.key; if (fly) { view(x).again(x); if (!calm) setTimeout(() => say(x), 650); } card(); };
 
   /* ---------- the lists beside the wall ---------- */
-  // last names only (Goldy, 2026-12-30), unless two goalies tonight share one
-  const last = (n) => { const l = short(n).replace(/^\S+\. /, ""); return N.some((g) => g.all.some((x) => x.name !== n && short(x.name).replace(/^\S+\. /, "") === l)) ? short(n) : l; };
+  const last = short;
   const rank = (G) => '<h2><abbr title="Goals Saved Above Expected">GSAx</abbr></h2>' + G.map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(last(x.name))}</b><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("");
   const top = (B) => (B.length ? "<h2>Best Saves<small>Chance of a goal</small></h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(last(x.who.name))}</b><strong>${chance(x)}</strong></button>`).join("");
   function hot(G, live) {
