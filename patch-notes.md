@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.69.5 · 1 January 2027
+
+- Ethics & Standards 11.1 and Credits now name GoalieZone as the place that shows NHL.com headshots.
+
 ## v0.69.4 · 1 January 2027
 
 - GoalieZone shows the latest goals, big saves, wins and shutouts on the right, and has its own Patch Notes in the bottom right corner. GoalieZone changes are listed there from now on.
