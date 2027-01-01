@@ -15,7 +15,7 @@
       const t = team(), w = view.contentWindow; if (!view.src) view.src = `${view.dataset.src}=${id}${t ? `&club=${t}` : ""}`; else if (w.grjShowView) w.grjShowView(id);
       address(k);
     } else if (location.hash.slice(1) === was) address("");
-    box.hidden = !k; root.toggleAttribute("data-tool", !!k); btns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.tool === k));
+    box.hidden = !k; if (k) root.dataset.tool = k; else delete root.dataset.tool; btns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.tool === k));
     if (k && root.classList.contains("ph")) document.getElementById("znIn").scrollTo({ top: 0 });
   }
   // a game, a camera, the logo, the Vault or TV mode takes the stage back

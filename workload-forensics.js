@@ -76,7 +76,10 @@ window.GRP_WORK = (el) => {
   };
   el.addEventListener("pointermove", move); el.addEventListener("pointerdown", move);
   el.addEventListener("pointerleave", () => { hideTip(); if (el.classList.contains("held")) { el.classList.remove("held"); set(N); } });
-  return { axis, cell, last: (name) => { const l = (D.minors || {})[name]; return l && l.length ? l[l.length - 1][0] : ""; }, team: (name) => { const l = (D.minors || {})[name]; return l && l.length ? `${l[l.length - 1][0]}:${l[l.length - 1][2]}` : ""; },
+  // one goalie's line for a Share picture: the last-14-days load through the season and a dot a game, each from 0 to 1
+  const track = (id, name) => { const g = games(id, name), v = load(g), css = getComputedStyle(el); return g.length ? { v: v.map((s) => s / top), g: g.map((x) => ({ x: x[0] / N, y: v[x[0]] / top, start: !!x[3], color: css.getPropertyValue(COL[x[2]].slice(4, -1)).trim() })) } : null; };
+  const months = () => { const m = []; for (let d = new Date(S0); +d <= S0 + N * DAY; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) if (d.getUTCDate() < 20) m.push([(+d - S0) / DAY / N, d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" })]); return m; };
+  return { axis, cell, track, months, last: (name) => { const l = (D.minors || {})[name]; return l && l.length ? l[l.length - 1][0] : ""; }, team: (name) => { const l = (D.minors || {})[name]; return l && l.length ? `${l[l.length - 1][0]}:${l[l.length - 1][2]}` : ""; },
     start() { on = true; seen = false; bind(); io.disconnect(); io.observe(el.querySelector(".tm-tl")); },
     stop() { on = false; cancelAnimationFrame(raf); io.disconnect(); el.classList.remove("done", "held"); } };
 };

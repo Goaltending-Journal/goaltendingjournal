@@ -98,5 +98,5 @@ window.GRP_WIRE = (stage, { teams, body, art, number, farm, open: profile }) => 
   stage.addEventListener("input", (e) => { if (e.target.id === "gwDay") { stop(); set(+e.target.value); } });
   ["pointerover", "focusin"].forEach((t) => stage.addEventListener(t, (e) => { if (mine()) { const j = e.target.closest(".gw-j"); if (j) who(j); else if (e.target.closest("#gwLift")) who(null); } }));
   new ResizeObserver(() => { if (mine() && stage.clientWidth) shafts(); }).observe(stage);
-  return { open, stop };
+  return { open, stop, say: (k, o) => SAY[k](o) };
 };

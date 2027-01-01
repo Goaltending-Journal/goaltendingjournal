@@ -69,7 +69,7 @@
     for (let i = 0; i < BN; i++) { bead.pos.array.set(rung(i / (BN - 1)).toArray(), i * 3); bead.size.array[i] = .024; }
     const soft = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); [[0, 1], [.3, .36], [.65, .08], [1, 0]].forEach(([p, a]) => g.addColorStop(p, `rgba(255,255,255,${a})`)); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c); })();
     const haze = new T.Sprite(new T.SpriteMaterial({ ...add, map: soft, color: "#2a8a72", opacity: .2 })); haze.scale.setScalar(3.6); haze.renderOrder = -2; S.add(haze);
-    const hc = $("hud"), hx = hc.getContext("2d"), GR = .96;
+    const hc = $("hud"), GR = .96; let hx = hc.getContext("2d");
 
     // ---------- turning ----------
     const level = () => { const f = V(0, 0, 1).applyQuaternion(q.clone().invert()); return new T.Quaternion().setFromEuler(new T.Euler(TILT, -Math.atan2(f.x, f.z), 0)); };
@@ -218,6 +218,17 @@
     const bare = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     q0.addEventListener("input", () => { const v = bare(q0.value.trim()); const m = v ? G.map((g, i) => [g, i]).filter(([g]) => bare(g.n + " " + g.t).includes(v)).slice(0, 7) : [];
       res.innerHTML = !v ? "" : m.map(([g, i]) => `<button type="button" data-i="${i}">${esc(g.n)}<small>${esc(g.t)}</small></button>`).join("") || "<p>No NHL games this season</p>"; });
+
+    // for its Share picture (zone-share.js): the words, and the globe or the goalie's season of shots drawn at any size
+    const pen = (w, fn) => { const c = document.createElement("canvas"); c.width = c.height = w; const was = hx, big = wide; hx = c.getContext("2d"); wide = false; try { fn(c); } finally { hx = was; wide = big; } return c; };
+    const globe = (w) => pen(w, () => { R.setPixelRatio(1); R.setSize(w, w, false); cam.aspect = 1; cam.fov = 27 / 1.42; cam.clearViewOffset(); cam.updateProjectionMatrix(); U.px.value = w / 2 / Math.tan(cam.fov * Math.PI / 360); R.render(S, cam); hx.drawImage(cv, 0, 0); R.setPixelRatio(Math.min(2, devicePixelRatio)); size(); });
+    (window.GZ_SHARE ||= {})["season-oracle"] = () => {
+      const base = { date: D.asOf, season: String(D.season).replace(/^(\d{4})\d\d(\d\d)$/, "$1-$2"), credit: "Data: Natural Stat Trick" }, g = G[sel];
+      if (!g) return { ...base, kind: "oracle", title: L[lens][2], note: L[lens][3] ? "Most to least" : "Best to worst", rows: order(lens).slice(0, 10).map((i) => ({ rank: rank[lens][i], name: G[i].n, team: G[i].t, value: L[lens][1](G[i][lens]), color: tone(i, lens) })), draw: globe };
+      const row = (k) => ({ name: L[k][2], value: L[k][1](g[k]), rank: g.rk && g[k] != null ? ord(rank[k][sel]) + (L[k][3] ? " most" : "") : "", color: L[k][3] ? "#dfe8ea" : tone(sel, k), at: g[k] == null ? null : spread(k, g[k]) });
+      return { ...base, kind: "season", name: g.n, id: g.id, team: g.t, note: `${g.gp} GP${g.rec ? ", " + g.rec : ""}`, main: [sg(g.gsaa), tone(sel, "gsaa"), g.rk ? `${ord(rank.gsaa[sel])} of ${KN}` : "Not ranked yet"], two: [["gsax", "Above Expected"], ["gsar", "Above Replacement"], ["war", "WAR"]].map(([k, t]) => [sg(g[k]), t, g.rk ? ord(rank[k][sel]) : ""]), rows: ["hd", "md", "ld", "sa60", "xps", "reb"].map(row), draw: (w) => pen(w, () => galaxy(w / 2, w / 2, w * .15, w / 2, 1, 0)) };
+    };
+    const spread = (k, v) => { const a = sorted[k], f = (x) => Math.max(0, Math.min(1, (x - a[0]) / (a[a.length - 1] - a[0] || 1))); return { all: a.map(f), me: f(v) }; };
 
     bar(); foot.innerHTML = movers(); size(); addEventListener("resize", size); new ResizeObserver(() => { if (root.clientWidth !== seen) { seen = root.clientWidth; size(); } }).observe(root); let seen = 0;
     requestAnimationFrame(frame); light(() => state);

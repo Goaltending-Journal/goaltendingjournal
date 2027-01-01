@@ -18,8 +18,7 @@ MAIN = "https://www.goalieresearch.com/" if GRP_LIVE else "https://goaltending-j
 page = (ROOT / "nhl/index.html").read_text()
 # every local file the page loads ("../x" from nhl/), plus what the scripts fetch at run time
 needed = set(re.findall(r'(?:src|href)="\.\./([^"#?]+\.(?:js|css|png|ico|svg|json))"', page))
-needed |= {"team-colours.json", "data/depth/goalie-numbers.json", "data/impact/xg-trees.json", "data/depth/minor-colours.json", "data/minors/numbers.json", "goalie-careers-data.js", "goal-map-3d.js"}
-needed |= {str(f.relative_to(ROOT)) for f in (ROOT / "data/nst").glob("*") if f.is_file()}
+needed |= {"team-colours.json", "data/depth/goalie-numbers.json", "data/impact/xg-trees.json", "data/depth/minor-colours.json", "data/minors/numbers.json", "goalie-careers-data.js", "scoring-maps.js"}
 
 # Depth Charts, the Season Oracle, Super Grids and Scoring Maps: goalies.html, shown inside the page by zone-tools.js, with its own files and what its scripts fetch
 tools = (ROOT / "goalies.html").read_text()
@@ -32,7 +31,7 @@ for rel in sorted(needed):
         (OUT / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, OUT / rel)
 shutil.copytree(ROOT / "nhl/img", OUT / "nhl/img")
-for d in ("flags", "skins", "vendor/three"):
+for d in ("flags", "vendor/three"):
     shutil.copytree(ROOT / d, OUT / d)
 for f in (ROOT / "fonts").glob("*"):
     if re.search(r"goaliezone|rajdhani|geist", f.name):
@@ -67,6 +66,7 @@ for sid in ("stSec", "gzSec", "dvSec", "bdcSec", "subSec"):   # a section and ev
             tools = tools[:start] + tools[start + m.end() + 1:]; break
 tools = re.sub(r'\shref="(?:\.\./)?[\w./-]*(?:\.html|nhl/)[^"]*"', "", tools)
 tools = re.sub(r'<link rel="(?:canonical|icon|apple-touch-icon)"[^>]*>\n?|<meta property="og:[^>]*>\n?', "", tools)
+tools = re.sub(r'<link [^>]*fonts\.g(?:oogleapis|static)\.com[^>]*>\n?', "", tools)   # GoalieZone has its own two fonts (zone-tools.css)
 tools = re.sub(r'<img [^>]*src="photos/[^>]*>', "", tools)
 tools = tools.replace("<head>", '<head>\n<meta name="robots" content="noindex">\n<script>if(parent===window)location.replace("./#depth-charts")</script>', 1)
 (OUT / "goalies.html").write_text(tools)

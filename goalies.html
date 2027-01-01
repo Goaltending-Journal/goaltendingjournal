@@ -27,7 +27,6 @@ if(new URLSearchParams(location.search).has("zone")){const d=document.documentEl
   try{const s=parent!==window&&parent.document.getElementById("znStage"),r=()=>parent.devicePixelRatio*(s.getBoundingClientRect().width/s.offsetWidth||1);if(s)Object.defineProperty(window,"devicePixelRatio",{get:r,configurable:true})}catch(e){}}</script>
 <script src="theme.js"></script>
 <script src="page-lid.js" defer></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="stylesheet" href="goalie-stats-101.css">
 <link rel="stylesheet" href="super-grid.css">
 <link rel="stylesheet" href="goalie-wire.css">
@@ -174,8 +173,6 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .note{color:var(--mute);font-size:12px}
 
 /* NHL Depth Charts, layout "B Contract Timeline" (Goldy, 2026-12-22): one strip of slanted team-colour tiles A to Z plus UFA Watch, then one frame per club with a contract timeline */
-.gm-dz{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
-.gm-dz .sec-h h3{margin:0;font:600 20px var(--display)}
 .tm-t{position:relative;aspect-ratio:5/4;padding:0;border:0;cursor:pointer;transform:skewX(-10deg);overflow:hidden;isolation:isolate;
   background:radial-gradient(120% 90% at 30% 15%,color-mix(in srgb,var(--p) 100%,#fff 12%),var(--p) 45%,color-mix(in srgb,var(--p) 45%,#000) 100%);
   box-shadow:0 10px 18px -8px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.06);
@@ -189,7 +186,7 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-t:hover,.tm-t:focus-visible{transform:skewX(-10deg) translateY(-2px);outline:none;box-shadow:0 14px 24px -10px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.2)}
 .tm-t.on{z-index:3;transform:skewX(-10deg) translateY(-3px) scale(1.07);box-shadow:0 0 0 2px #e6cb8e,0 0 20px 1px color-mix(in srgb,#c9a45c 45%,transparent),0 18px 30px -12px rgba(0,0,0,.9)}
 /* Team Defense under the stage: one frame in the club's colours, with Rank beads and the support map (Goldy, 2026-12-22) */
-/* both frames wear the open club's colors and the chosen skin: dossier-frame.js */
+/* every panel wears a thin line in the open club's color: dossier-frame.js */
 .tm-fr+.tm-fr{margin-top:68px}.tm-fr:has(>[hidden]){display:none}
 .tm-adv{overflow:hidden;background:var(--bg)}
 .tm-dh{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap;padding:18px 24px 16px;
@@ -285,14 +282,6 @@ h2{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.0
 .tm-ufa-t.new span::before{content:"";position:absolute;top:5px;right:3px;width:6px;height:6px;border-radius:50%;background:#3ddc97;color:#3ddc97;animation:tm-day 2.6s ease-out infinite}
 @keyframes tm-day{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 60%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
 @media (prefers-reduced-motion:reduce){.tm-day::before,.tm-ufa-t.new span::before{animation:none}}
-.tm-skins{display:flex;align-items:center;gap:22px;margin-left:auto}
-.tm-skins button,.tm-skins .soon{display:flex;align-items:center;gap:9px;margin:0;padding:4px 0 6px;border:0;border-bottom:2px solid transparent;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit}
-.tm-skins button{cursor:pointer}.tm-skins button:hover{color:var(--chalk)}.tm-skins button[aria-pressed="true"]{color:var(--gold);border-color:currentColor}.tm-skins .soons{display:flex;gap:22px;padding-left:22px;border-left:1px solid var(--rule)}.tm-skins .soon{position:relative;cursor:default;color:color-mix(in srgb,currentColor 55%,transparent)}
-/* a grayscaled look at a skin that is not out yet */
-.tm-skins .peek{position:absolute;z-index:30;top:100%;right:0;width:440px;padding:0 0 14px;background:#101010;border:1px solid rgba(255,255,255,.16);text-align:center;color:#a9b4b1;opacity:0;visibility:hidden;transition:opacity .2s}.tm-skins .peek img{display:block;width:100%;height:auto}.tm-skins .peek i{font-style:normal}
-.tm-skins .soon:hover .peek,.tm-skins .soon:focus .peek{opacity:1;visibility:visible}
-.tm-skins svg{width:30px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}.tm-skins .f{fill:currentColor}
-@media (max-width:620px){.tm-skins{position:relative;flex-wrap:wrap;margin:0;width:100%;justify-content:space-between;gap:8px;letter-spacing:.08em}.tm-skins .soons{width:100%;padding:0;border:0;justify-content:space-between}.tm-skins .soon{position:static}.tm-skins .peek{left:0;right:0;margin:auto;width:min(340px,100%)}.tm-skins svg,.tm-skins>span:first-child{display:none}}
 .tm-grid{display:grid;grid-template-columns:repeat(54,minmax(0,1fr));gap:8px 7px;margin:4px 0 36px;padding:0 4px}
 .tm-grid .tm-t{grid-column:span 3}
 .tm-grid .tm-t span{font:600 clamp(13px,1.15vw,16px)/1 var(--f-data);letter-spacing:.08em;text-indent:.08em}
@@ -579,17 +568,6 @@ tbody tr:last-child td{border-bottom:0}
 @media (prefers-reduced-motion:reduce){.drawer,.gf-c .gm,.gf-c .mine{animation:none}}
 @media (max-width:520px){.gf-h,.gf-b{padding-left:18px;padding-right:18px}.gf-tabs{padding:0 18px}.gf-rank{gap:20px 18px}.gf-rank strong{font-size:26px}.gf-n{gap:14px 22px}.gf-n dd{font-size:21px}.gf-rest{gap:8px}.gf-rest b{font-size:19px}.gf-c text{font-size:13px}.gf-c .now{font-size:15px}.gf-path th,.gf-path td{padding:7px 4px}.gf-path th{letter-spacing:.04em}.gf-path th:nth-child(4),.gf-path td:nth-child(4){display:none}.gf-path td:nth-child(2){white-space:normal;overflow-wrap:anywhere;min-width:96px}.gf-div li,.gf-dots li,.gf-stops li{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:10px}.gf-b li small{display:block;margin-left:0}}
 
-/* heat map cards: controls on top, the rink and its table side by side */
-.zone-card{margin-top:14px;background:var(--boards);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:18px}
-.zone-top{display:flex;gap:14px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.zone-top .field{background:var(--ice)}
-.zone-top .stats{display:flex;gap:8px;flex-wrap:wrap;flex:1;justify-content:center}
-.zone-top .stats .kv{background:var(--ice);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:92px}
-.zone-top .stats .kv b{font-size:22px}
-.zone-top .stats .kv span{display:block;margin-top:3px;font-size:9px}
-.zone-top .stats .who{padding-right:6px}
-.zone-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
-.zone-grid.nomap{grid-template-columns:1fr}
 .rink svg{display:block;width:100%;height:auto;overflow:visible}
 .rink .zc{stroke:var(--boards);stroke-width:.8;cursor:default;transition:opacity .15s,filter .15s}
 .rink .zc:hover,.rink .zc.on{filter:brightness(1.06) saturate(1.15);stroke:var(--crease);stroke-width:.7}
@@ -601,18 +579,7 @@ tbody tr:last-child td{border-bottom:0}
 .zlegend .ends{display:flex;justify-content:space-between;gap:8px}
 .zlegend .ends span:nth-child(2){text-align:center}
 .zlegend > span{color:var(--mute)}
-.ztbl{min-width:0;background:var(--ice)}
-.ztbl .mini th{padding:10px 12px;font-size:10px;border-bottom:1px solid var(--line)}
-.ztbl .mini td{padding:9px 12px;font-size:13px}
-.ztbl .mini td.l{font-weight:600}
-.ztbl tbody tr{cursor:default;transition:background .12s}
-.ztbl tbody tr:nth-child(even){background:color-mix(in srgb,var(--boards) 55%,transparent)}
-.ztbl tbody tr.on{background:var(--crease-dim)}
-.ztbl tbody tr.on td{color:var(--crease)}
-.ztbl tbody tr.on td.good{color:var(--good)} .ztbl tbody tr.on td.bad{color:var(--bad)}
-.ztbl td.l i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:10px;vertical-align:-2px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--chalk) 12%,transparent)}
-@media (max-width:960px){ .zone-grid{grid-template-columns:1fr} .rink{max-width:420px;margin-inline:auto;width:100%} .zone-top .stats{justify-content:flex-start} }
-@media (max-width:520px){ .zone-card{padding:12px} .ztbl .mini th,.ztbl .mini td{padding:8px 6px} .ztbl td.l i{margin-right:6px} .zone-top .stats{flex-basis:100%} .zone-top .stats .kv{min-width:0;flex:1 1 40%} }
+@media (max-width:960px){ .rink{max-width:420px;margin-inline:auto;width:100%} }
 
 /* goals heat map (goalies-advanced.js) */
 .rink .gdots.big .gd{stroke:var(--ice);stroke-width:.22}
@@ -620,47 +587,11 @@ tbody tr:last-child td{border-bottom:0}
 .orb{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:0;flex:none}
 .rink .zlegend svg{display:inline-block;width:10px;height:10px}
 .rink .gd:hover{r:1.6}
-.zone-grid.is3d{grid-template-columns:minmax(0,1fr)}
-.zone-grid.is3d .rink{max-width:none}
-.zone-grid.is3d .gm-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 /* Broadcast Steel goal colours (Goldy 2026-12-16), brighter on the dark ground, deeper on light ice */
 #gmSec,#tmHeat,#drawer{--gs-wrist:#34424a;--gs-snap:#0284c7;--gs-slap:#6d28d9;--gs-back:#c79a00;--gs-tip:#15803d;--gs-wrap:#d1249a;--gs-other:#8a949a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#gmSec,#tmHeat,#drawer){--gs-wrist:#fff;--gs-snap:#2fb4ff;--gs-slap:#9d6bff;--gs-back:#ffd91a;--gs-tip:#2fdc6e;--gs-wrap:#ff6fd0;--gs-other:#8d989e}}
 :root[data-theme="dark"] :is(#gmSec,#tmHeat,#drawer){--gs-wrist:#fff;--gs-snap:#2fb4ff;--gs-slap:#9d6bff;--gs-back:#ffd91a;--gs-tip:#2fdc6e;--gs-wrap:#ff6fd0;--gs-other:#8d989e}
-/* 3D heat map HUD: score bug, lock-on reticle, lower third (goal-map-3d.js) */
-.gm3d-host{position:relative}
-.gm3d-bug{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;font:700 12px var(--f-data);pointer-events:none;z-index:2}
-.gm3d-bug span{padding:5px 10px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);color:var(--chalk)}
-.gm3d-bug span:first-child{background:var(--crease);color:var(--on-accent);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
-.gm3d-ret{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:none;display:none;z-index:2;--g:var(--warn);background:linear-gradient(var(--g),var(--g)) 0 0/9px 2px,linear-gradient(var(--g),var(--g)) 0 0/2px 9px,linear-gradient(var(--g),var(--g)) 100% 0/9px 2px,linear-gradient(var(--g),var(--g)) 100% 0/2px 9px,linear-gradient(var(--g),var(--g)) 0 100%/9px 2px,linear-gradient(var(--g),var(--g)) 0 100%/2px 9px,linear-gradient(var(--g),var(--g)) 100% 100%/9px 2px,linear-gradient(var(--g),var(--g)) 100% 100%/2px 9px;background-repeat:no-repeat}
-.gm3d-ret.on{display:block;animation:gmLock .45s ease-out}
-@keyframes gmLock{from{transform:scale(2.2);opacity:0}}
-.gm3d-lt{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:center;opacity:0;transform:translateY(14px);transition:.35s;pointer-events:none;z-index:2}
-.gm3d-lt.on{opacity:1;transform:none}
-.gm3d-lt>div{display:flex;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);max-width:100%}
-.gm3d-lt .ty{background:var(--c);color:#0d1211;font:800 14px var(--display);padding:8px 18px;display:grid;place-items:center;text-transform:uppercase;letter-spacing:.03em}
-.gm3d-lt .nm{background:color-mix(in srgb,#0d1211 92%,transparent);color:#e9f0ee;padding:7px 22px}
-.gm3d-lt .nm b{display:block;font:600 clamp(17px,2.2vw,24px)/1.1 var(--display);text-transform:uppercase}
-.gm3d-lt .nm span{display:block;font:500 12px var(--f-data);color:#9fb0ad}
-@media (prefers-reduced-motion:reduce){.gm3d-ret,.gm3d-lt{animation:none;transition:none}}
-.gm3d-canvas{display:block;border-radius:12px;touch-action:none;cursor:grab}
-.gm3d-canvas:active{cursor:grabbing}
-.gm3d-msg{margin:0;padding:80px 16px;text-align:center;color:var(--fog);font-size:14px}
-.gm-end{display:flex;gap:10px;align-items:center;margin-left:auto;column-gap:20px}
-.gm-stats .stats{justify-content:flex-start}
-.gm-stats .stats .kv{flex:1 1 120px}
-.gm-bar{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
-.gm-bar:has(#gm3dViews[hidden]){justify-content:flex-end}
-.gm-bar:has(#gm3dViews[hidden]):has(#gmDotsLbl[hidden]){display:none}
 .rink text[font-size="3"]{font-family:var(--f-body);font-weight:600}
-.gm-side{display:flex;flex-direction:column;gap:16px;min-width:0}
-.gm-side .bar i{background:var(--z-hi);opacity:.85}
-.gm-types h4{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fog)}
-.tyrow{display:grid;grid-template-columns:136px minmax(0,1fr) 36px;align-items:center;gap:10px;font-size:13px;padding:3px 0}
-.tyrow span{display:flex;align-items:center;min-width:0}
-.tyrow .tybar{display:block;height:8px;border-radius:4px;background:var(--c);box-shadow:0 0 8px color-mix(in srgb,var(--c) 60%,transparent);min-width:2px}
-.tyrow b{text-align:right;font-family:var(--f-data);font-weight:500}
-#gmGoalie,#dzGoalie{max-width:250px}
 /* Impact GSAx heatmap */
 .imp-key{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:11px;color:var(--mute)}
 .imp-key i{width:90px;height:8px;border-radius:4px}
@@ -681,10 +612,7 @@ tbody tr:last-child td{border-bottom:0}
 @media (max-width:520px){ #impTbl{min-width:640px} #impTbl th.l{width:130px} .imp-key{margin-left:0} }
 
 /* Natural Stat Trick section */
-#dzCard .dz-rink{max-width:380px;width:100%;margin-inline:auto}
-#dzCard .field{background:var(--ice)}
 .chart circle.sel{stroke-width:2}
-@media (max-width:520px){ .gm-side .bar i{display:none} .gm-side .mini th,.gm-side .mini td{padding:8px 6px} .tyrow{grid-template-columns:90px minmax(0,1fr) 30px} #gmGoalie,#dzGoalie{max-width:180px} }
 
 /* Big Data Cup (Goldy, 2026-11-24): our own synopsis of Stathletes' competition page, no logos */
 .bdc{display:grid;gap:14px;margin-top:16px;max-width:860px}
@@ -780,12 +708,12 @@ tbody tr:last-child td{border-bottom:0}
     </ul></div>
     <div class="gzi"><h3>Season</h3><ul>
         <li><a href="https://goaliezone.tv/#depth-charts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9 11.5h6M9 14.5h6"/></svg><b>Depth Charts</b><span>Every club's goalies, contracts and goaltending staff, plus how its team defense holds up.</span></a></li>
+        <li><a href="https://goaliezone.tv/#scoring-maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20V6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V20"/><circle cx="9" cy="11" r="1.600"/><circle cx="15" cy="15.5" r="1.600"/></svg><b>Scoring Maps</b><span>Every goal as a streak of light into the net, for the whole league or one goalie, from two cameras.</span></a></li>
         <li><a href="https://goaliezone.tv/#season-oracle" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg><b>Season Oracle</b><span>Every goalie on one globe. Pick a name to see their season at a glance.</span></a></li>
         <li><a href="https://goaliezone.tv/#super-grids" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.500h17v15h-17zM3.500 9.500h17M3.500 14.500h17M9 4.500v15M15 4.500v15"/></svg><b>Super Grids</b><span>Every number we track for every goalie, in one table you can sort and compare.</span></a></li>
-        <li><a href="https://goaliezone.tv/#scoring-maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20V6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V20"/><circle cx="9" cy="11" r="1.600"/><circle cx="15" cy="15.5" r="1.600"/></svg><b>Scoring Maps</b><span>Where goals are scored from, for the whole league or one goalie, in 2D or 3D.</span></a></li>
     </ul></div>
     <div class="gzi"><h3>Yours</h3><ul>
-        <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500h16v14H4zM7 18.500v2M17 18.500v2M8.500 11.500a3.500 3.500 0 1 0 7 0a3.500 3.500 0 1 0-7 0zM12 8v-1.500M12 16.500V15M8.500 11.500H7M17 11.500h-1.500"/></svg><b>My Vault</b><span>Your frames, jerseys and games in one place.</span></a></li>
+        <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500h16v14H4zM7 18.500v2M17 18.500v2M8.500 11.500a3.500 3.500 0 1 0 7 0a3.500 3.500 0 1 0-7 0zM12 8v-1.500M12 16.500V15M8.500 11.500H7M17 11.500h-1.500"/></svg><b>My Vault</b><span>Your frames and jerseys in one place.</span></a></li>
         <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5h17v14h-17zM6.500 8h11v8h-11z"/></svg><b>Frames</b><span>Pick a favorite team and GoalieZone wears its colors.</span></a></li>
         <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 8L12 3.500 16.500 8M5 12v8h14v-8"/></svg><b>Share</b><span>Turn any view into a finished picture inside your own frame.</span></a></li>
     </ul></div>
@@ -819,52 +747,15 @@ tbody tr:last-child td{border-bottom:0}
 
   <!-- NHL Depth Charts (Team Dossiers 2026-12-22 to 2026-12-25; Goldy, 2026-11-26; layout "B Contract Timeline" 2026-12-22): clubs A to Z, each club's goalies on a contract timeline, its goaltending staff and EBUG, then its 5v5 Team Defense and scoring heat map; nhl-teams-panel.js -->
   <section id="tmSec" aria-label="Depth Charts">
-    <!-- Frame skins (Goldy, 2026-12-29): one design dresses all 32 clubs; three base frames, then a new one each month. dossier-frame.js -->
-    <div class="tm-bar"><p class="tm-day" id="tmDay" hidden></p>
-    <div class="tm-skins" id="tmSkins" role="group" aria-label="Frames"><span>Frames</span>
-      <button type="button" data-skin="bracket" aria-pressed="false"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 4H33V21H3Z" stroke-width=".9"/><path d="M2 10V3H13M34 10V3H23M2 16V22H9M34 16V22H27"/></svg>Bracket</button>
-      <button type="button" data-skin="edge" aria-pressed="true"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 5V21H33V5" stroke-width=".9"/><path class="f" d="M2 5 12 2.4H24L34 5Z"/></svg>Edge</button>
-      <button type="button" data-skin="seam" aria-pressed="false"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M2 3H34V22H2ZM5.5 6.5H30.5V18.5H5.5Z" stroke-width=".9"/></svg>Seam</button>
-      <!-- finished skins that are not out yet, in grayscale (Goldy, 2026-12-30); rollover, tap or Tab shows the whole frame -->
-      <span class="soons"><span class="soon" tabindex="0" role="img" aria-label="Deck frame, coming soon"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 6H33V21H3Z" stroke-width=".9"/><path d="M2 12V6L7 3H29L34 6V12M12 3h12"/></svg>Deck<span class="peek"><img src="skins/soon-deck.webp" width="680" height="640" alt="" loading="lazy"><i>Coming soon</i></span></span><span class="soon" tabindex="0" role="img" aria-label="Signal frame, coming soon"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 6H33V21H3Z" stroke-width=".9"/><path d="M2 14V6H12L15 3H21L24 6H34V14"/></svg>Signal<span class="peek"><img src="skins/soon-signal.webp" width="680" height="669" alt="" loading="lazy"><i>Coming soon</i></span></span><span class="soon" tabindex="0" role="img" aria-label="Scope frame, coming soon"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 4H33V21H3Z" stroke-width=".9"/><path d="M3 8h4M3 12.5h6M3 17h4M33 8h-4M33 12.5h-6M33 17h-4"/></svg>Scope<span class="peek"><img src="skins/soon-scope.webp" width="680" height="689" alt="" loading="lazy"><i>Coming soon</i></span></span></span></div></div>
+    <div class="tm-bar"><p class="tm-day" id="tmDay" hidden></p></div>
     <div class="tm-grid" id="tmGrid" role="group" aria-label="Clubs"></div>
     <div class="dos tm-fr"><div class="tm-stage" id="tmStage" aria-live="polite"></div></div>
     <div class="dos tm-fr"><div class="tm-adv" id="tmAdv" hidden></div></div>
     <div class="dos tm-fr"><div class="tm-adv" id="tmHeat" hidden></div></div>
   </section>
 
-  <section id="gmSec">
-    <div class="sec-h"><h2>Scoring Maps</h2><span class="note" id="gmNote"></span></div>
-    <div class="zone-card">
-    <div class="zone-top">
-      <div class="field"><label for="gmGoalie">Goalie</label><select id="gmGoalie"><option value="">All goalies (league)</option></select></div>
-      <div class="seg" role="group" aria-label="Show" id="gmView"></div>
-      <div class="seg" role="group" aria-label="Strength" id="gmStr"></div>
-      <div class="gm-end"><div class="seg" role="group" aria-label="Map style" id="gmDim"></div><button class="hidebtn" id="gmHide" type="button">Hide map</button></div>
-    </div>
-    <div class="zone-top gm-stats"><div class="stats" id="gmStats"></div></div>
-    <div class="zone-grid" id="gmGrid">
-      <div class="rink" id="gmMapWrap">
-        <div class="gm-bar"><div class="seg" role="group" aria-label="Camera" id="gm3dViews" hidden></div><label class="switch" for="gmDots" id="gmDotsLbl"><input type="checkbox" id="gmDots"> Each goal</label></div>
-        <div id="c-goalmap"></div>
-        <div class="zlegend" id="gmLegend"></div>
-      </div>
-      <div class="gm-side">
-        <div class="tbl-wrap ztbl"><table class="mini" id="gmTbl"><thead></thead><tbody></tbody></table></div>
-        <div class="gm-types"><h4>How the goals went in</h4><div id="gmTypes"></div></div>
-      </div>
-    </div>
-    </div>
-    <div class="gm-dz" id="dzSec">
-    <div class="sec-h"><div class="sec-l"><h3>Danger zones</h3><div class="seg" role="group" aria-label="Situation" id="dzStr"></div></div><span class="note">Save % on high-, medium- and low-danger shots, as Natural Stat Trick grades them.</span></div>
-    <div class="panel" id="dzCard" style="margin-top:14px">
-        <div class="panel-h"><div class="filters"><div class="field"><label for="dzGoalie">Goalie</label><select id="dzGoalie"></select></div></div><button class="hidebtn" id="dzHide" type="button">Hide map</button></div>
-        <div id="dzWho"></div>
-        <div class="rink dz-rink" id="dzMapWrap"><div id="c-danger"></div><div class="zlegend" id="dzLegend"></div></div>
-        <div class="tbl-wrap ztbl"><table class="mini" id="dzTbl"><thead></thead><tbody></tbody></table></div>
-      </div>
-  </div>
-  </section>
+  <!-- Scoring Maps: filled by scoring-maps.js, styled in zone-tools.css (it only shows inside GoalieZone) -->
+  <section id="gmSec"></section>
 
   <!-- Advanced Stats 101 (Goldy, 2026-12-27; was Advanced Stats): seven lessons that build on each other, all following one goalie, then who publishes what. No frames. goalie-stats-101.js/.css; the older charts keep their own scripts and ids, so old links (#lbSec, #gsaxSec, #impSec, #scatterSec, #nstTbl) still land here -->
   <section id="nstSec" class="s1" aria-labelledby="h-s1">
@@ -980,7 +871,7 @@ tbody tr:last-child td{border-bottom:0}
       </dl>
       <p class="s1-go"><a href="https://goaliezone.tv/#season-oracle" target="_blank" rel="noopener">See every stat for one goalie in the Season Oracle →</a></p>
       <p class="s1-go"><a href="https://goaliezone.tv/#super-grids" target="_blank" rel="noopener">Compare every goalie in Super Grids →</a></p>
-      <p class="s1-cap" id="nstNote"></p>
+      <p class="s1-cap">Data courtesy of <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a></p>
     </div>
   </section>
 

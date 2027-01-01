@@ -75,7 +75,7 @@
     return t ? svg(MINOR[t], (MNUM[name] || {})[t] || "", MINOR[t].name) : "";
   }
 
-  let cur = null;
+  let cur = null, sheetOf = {};
   function select(c) {
     cur = c;
     tiles.forEach((b) => { const on = b.dataset.c === c; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
@@ -99,7 +99,7 @@
     const at = (r) => { const m = /\(([^()]*)\)$/.exec(r.now || ""); return lane(m ? m[1] : ""); };
     const row_ = (r, o) => { const who = person(r, c); return { n: r.name, id: r.id, who, w: people.push(who) - 1, ...o }; };
     people = [];
-    const G = {
+    const G = sheetOf = {
       "NHL": list.map((x) => row_(x, { top: true })),
       "AHL": rest.filter((r) => down(r) === "AHL").map((r) => row_(r, { low: "AHL" })),
       "ECHL": rest.filter((r) => down(r) === "ECHL").map((r) => row_(r, { low: "ECHL" })),
@@ -284,7 +284,7 @@
     const u = e.target.closest("button[data-c]"); if (u) { select(u.dataset.c); stage.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
     const p = e.target.closest("button[data-w]"); if (p) { const w = people[+p.dataset.w]; openGoalie(w.id, w); }
   });
-  frames = [GRP_SKIN(stage.parentElement, { over: () => grid.querySelector(".tm-t.on") })];
+  frames = [GRP_SKIN(stage.parentElement)];
   for (const el of [adv, hbox]) if (el) frames.push(GRP_SKIN(el.parentElement));
   // Daily Moves (Goldy, 2026-12-28): every club's call-ups and assignments; goalie-wire.js
   const views = { teams: TEAMS, body: BODY, art, number, farm: (c, name) => { const t = farm(c, "AHL"); return t ? { ...MINOR[t], n: (MNUM[name] || {})[t] || "" } : null; },
@@ -295,6 +295,16 @@
   // the daily job's own date, the older of the two feeds behind these charts, so a missed day shows (Goldy, 2026-12-29: show that we update daily)
   const day = [window.GOALIE_WIRE, window.GOALIE_OUT].filter(Boolean).map((x) => x.asOf).sort()[0], says = document.getElementById("tmDay");
   if (day && says) { says.innerHTML = `Updated daily &middot; <b>${new Date(day + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })}</b>`; says.hidden = false; }
+  // what the open page says, for its Share picture (zone-share.js)
+  (window.GZ_SHARE ||= {})["depth-charts"] = () => {
+    const date = day || T.defenceAsOf, out = window.GOALIE_OUT, wired = window.GOALIE_WIRE, short = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    if (cur === "MOVES") return { kind: "list", title: "Daily Moves", date: wired.asOf, rows: wired.moves.slice(-60).reverse().map(([d, c, k, n, id, o]) => ({ team: c, no: number(id), name: n, say: wire.say(k, o), end: short(d) })) };
+    if (cur === "OUT") return { kind: "list", title: "Injury Tracker", date: out.asOf, rows: out.goalies.map(([id, n, c, s, , back]) => ({ team: c, no: number(id), name: n, say: s, end: road.back(back) })) };
+    if (cur === "UFA") return { kind: "list", title: "UFA Watch", date, rows: (T.ufa || []).map((u) => ({ team: u.club, no: "", name: u.name, say: u.team, end: u.league })) };
+    const aff = affiliates(cur), line = (g) => (work ? work.track(g.who.id, g.n) : null);
+    const low = (L) => sheetOf[L].map((g) => { const at = work && work.team(g.n), t = at && at.startsWith(L + ":") && MINOR[at] ? at : farm(cur, L), k = MINOR[t]; return { name: g.n, no: (MNUM[g.n] || {})[t] || "", kit: k || TEAMS[cur], league: L, say: (k && k.name) || aff[L] || "", line: line(g) }; });
+    return { kind: "depth", team: cur, title: (TEAMS[cur] || {}).name || cur, note: `${divOf[cur].name} Division`, date, months: work ? work.months() : [], rows: [...sheetOf.NHL.map((g) => ({ name: g.n, id: g.who.id, no: number(g.who.id), team: cur, league: "NHL", line: line(g) })), ...low("AHL"), ...low("ECHL")], pros: [...sheetOf.Europe, ...sheetOf["College / Juniors"]].map((g) => g.n) };
+  };
   // always opens on Anaheim (Goldy, 2026-12-29); inside GoalieZone it opens on the visitor's favorite team, if they picked one (zone-tools.js)
   const fan = new URLSearchParams(location.search).get("club"); select(TEAMS[fan] ? fan : "ANA"); window.GRP_CLUB = (c) => { if (TEAMS[c]) select(c); };
 })();

@@ -1,28 +1,7 @@
-/* The NHL Depth Charts' frame and its skins, placed by dossier-frame.js. --metal and --mark are the open club's colors; light mode darkens them. */
+/* The Depth Charts' frame: one thin line in the open club's color, a little stronger along the top (Goldy, 2026-12-31: "very clean basic frames" here; the visitor's own frame goes on the Share pictures). dossier-frame.js sets --metal. */
 @property --metal{syntax:"<color>";inherits:true;initial-value:#d9b872}
-@property --mark{syntax:"<color>";inherits:true;initial-value:#fff3cd}
-.dos{position:relative;isolation:isolate;--k:var(--metal);--glow:.5;transition:--metal .35s,--mark .35s}
-[data-theme="light"] .dos{--k:color-mix(in oklab,var(--metal),#000 22%);--glow:.3}
-.dos .tm-stage,.dos .tm-adv{background:radial-gradient(130% 1050px at 0 0,color-mix(in srgb,var(--k) 20%,transparent),color-mix(in srgb,var(--k) 8%,transparent) 45%,transparent),var(--bg)}
-[data-theme="light"] .dos .tm-stage,[data-theme="light"] .dos .tm-adv{background:radial-gradient(130% 1050px at 0 0,color-mix(in srgb,var(--k) 13%,transparent),color-mix(in srgb,var(--k) 5%,transparent) 45%,transparent),var(--bg)}
-/* the skins; Edge is the one a first visit sees */
-#tmSec{--tint:url(skins/edge-tint.webp);--shade:url(skins/edge-shade.webp);--rise:-4px}
-#tmSec[data-skin="bracket"]{--tint:url(skins/bracket-tint.webp);--shade:url(skins/bracket-shade.webp);--rise:-1px}
-#tmSec[data-skin="seam"]{--tint:url(skins/seam-tint.webp);--shade:url(skins/seam-shade.webp);--rise:-4px}
-.dos-frame{position:absolute;inset:0;z-index:6;pointer-events:none}
-/* the soft light that fades down from the top */
-.dos-frame::before{content:"";position:absolute;inset:-5px -5px auto;height:min(60%,520px);border:10px solid var(--k);border-bottom:0;filter:blur(9px);opacity:var(--glow);-webkit-mask:linear-gradient(#000,transparent) 50% 0/calc(100% + 80px) 100% no-repeat;mask:linear-gradient(#000,transparent)}
-/* eight pieces of a 1122 x 980 picture (40px of it is glow outside the panel): the corners keep their size, the runs between them stretch */
-.dos-cut{position:absolute;inset:-40px;display:grid;grid-template:200px minmax(0,1fr) 180px/minmax(0,240px) minmax(0,1fr) minmax(0,240px)}
-.dos-cut i{position:relative;--sx:1122px;--sy:980px;--px:0%;--py:0%}
-.dos-cut i::before,.dos-cut i::after{content:"";position:absolute;inset:0}
-.dos-cut i::before{background:var(--k);-webkit-mask:var(--tint) var(--px) var(--py)/var(--sx) var(--sy) no-repeat;mask:var(--tint) var(--px) var(--py)/var(--sx) var(--sy) no-repeat}
-.dos-cut i::after{background:var(--shade) var(--px) var(--py)/var(--sx) var(--sy) no-repeat}
-.dos-cut i:nth-child(2),.dos-cut i:nth-child(7){--sx:174.7664%;--px:50%}
-.dos-cut i:nth-child(3),.dos-cut i:nth-child(5),.dos-cut i:nth-child(8){--px:100%}
-.dos-cut i:nth-child(4),.dos-cut i:nth-child(5){--sy:163.3333%;--py:52.6316%}
-.dos-cut i:nth-child(5){grid-column:3}
-.dos-cut i:nth-child(n+6){--py:100%}
-.dos-spot{position:absolute;top:var(--rise);left:0;width:150px;height:36px;transform:translate(-50%,-50%);transition:left .4s cubic-bezier(.2,.8,.2,1);background:radial-gradient(32% 1.6px at 50% 50%,#fff 30%,transparent),radial-gradient(42% 14% at 50% 50%,color-mix(in oklab,var(--k),#fff 35%),transparent),radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--k) 55%,transparent),transparent)}
-.dos-glint{position:absolute;top:calc(var(--rise) - 2px);left:0;width:16%;height:5px;opacity:0;background:radial-gradient(50% 50% at 50% 50%,#fff,color-mix(in oklab,var(--k),#fff 45%) 35%,transparent);filter:drop-shadow(0 0 8px var(--k)) drop-shadow(0 0 18px var(--k))}
-@media (prefers-reduced-motion:reduce){.dos,.dos-spot{transition:none}}
+.dos{position:relative;isolation:isolate;--k:var(--metal);transition:--metal .35s}
+.dos::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;border:1px solid color-mix(in srgb,var(--k) 42%,transparent);border-top:2px solid var(--k)}
+.dos:has(>[hidden])::after{display:none}
+.dos .tm-stage,.dos .tm-adv{background:radial-gradient(130% 900px at 0 0,color-mix(in srgb,var(--k) 13%,transparent),color-mix(in srgb,var(--k) 4%,transparent) 45%,transparent),var(--bg)}
+@media (prefers-reduced-motion:reduce){.dos{transition:none}}
