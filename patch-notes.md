@@ -11,6 +11,11 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.69.1 · 1 January 2027
+
+- Clean-up: removed 13 files nothing on either site used any more (old GoalieZone layout pictures, the old homepage globe script and five unused photos). Nothing you can see changes.
+- About, Ethics and Standards 10.3: the line about charging for Virtual Conferences is gone for now.
+
 ## v0.69.0 · 31 December 2026
 
 - **Stats 101** moved to GoalieZone, as the last tab in Goalie Radar. Click SV% or GSAx next to a goalie and it opens at the lesson that explains it.
