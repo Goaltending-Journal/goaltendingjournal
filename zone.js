@@ -141,7 +141,9 @@
   }
 
   /* ---------- Settings: the frame, and a favorite team whose colors it wears (Goldy, 2026-12-30). Everyone gets Base for now; Signal and Scope are teased. Only frames Goldy has picked to show go in SKINS: every other frame stays private, out of this public repo. The team is kept on this device ---------- */
-  const SKINS = [["deck", "Base"], ["signal", "Signal"], ["scopelock", "Scope"]], NEXT = [],   // NEXT: [art name, label], the five or six frames Goldy picks for Coming Soon in My Vault; empty shows the tunnel
+  const SKINS = [["deck", "Base"], ["signal", "Signal"], ["scopelock", "Scope"]], 
+    // Coming Soon in My Vault, Goldy's picks: a third entry is the club whose colors a live frame wears; the others are pictures, img/next-<name>.webp
+    NEXT = [["analyzer", "Analyzer"], ["signal", "Signal", "ANA"], ["scopelock", "Scope", "COL"], ["deck-first", "First Deck"], ["hull", "Hull"], ["legends", "Legends"]],
     CLUBS = "ANA Anaheim Ducks|BOS Boston Bruins|BUF Buffalo Sabres|CAR Carolina Hurricanes|CBJ Columbus Blue Jackets|CGY Calgary Flames|CHI Chicago Blackhawks|COL Colorado Avalanche|DAL Dallas Stars|DET Detroit Red Wings|EDM Edmonton Oilers|FLA Florida Panthers|LAK Los Angeles Kings|MIN Minnesota Wild|MTL Montreal Canadiens|NJD New Jersey Devils|NSH Nashville Predators|NYI New York Islanders|NYR New York Rangers|OTT Ottawa Senators|PHI Philadelphia Flyers|PIT Pittsburgh Penguins|SEA Seattle Kraken|SJS San Jose Sharks|STL St. Louis Blues|TBL Tampa Bay Lightning|TOR Toronto Maple Leafs|UTA Utah Mammoth|VAN Vancouver Canucks|VGK Vegas Golden Knights|WPG Winnipeg Jets|WSH Washington Capitals".split("|").map((x) => [x.slice(0, 3), x.slice(4)]);
   let mine = {}; try { mine = JSON.parse(localStorage.getItem("goaliezone")) || {}; } catch (e) { /* private windows start fresh */ }
   delete mine.skin; if (!CLUBS.some(([k]) => k === mine.team)) delete mine.team;
@@ -153,7 +155,7 @@
     e.querySelectorAll("[data-club]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.club === (mine.team || "")));
   }
   const choose = (x) => { mine = { ...mine, ...x }; if (!mine.team) delete mine.team; try { localStorage.setItem("goaliezone", JSON.stringify(mine)); } catch (e) { /* it still holds for this visit */ } laid = ""; draw(); settings(); root.dispatchEvent(new Event("mine")); };
-  window.ZONE_MINE = { skins: SKINS, next: NEXT, clubs: CLUBS, team: () => mine.team, metal: () => M[mine.team], neutral: NEUTRAL, kit };   // My Vault (zone-games.js)
+  window.ZONE_MINE = { skins: SKINS.slice(0, 1), next: NEXT, art: new URL("nhl/img/", HERE).href, clubs: CLUBS, team: () => mine.team, metal: (k) => M[k || mine.team], neutral: NEUTRAL, kit };   // My Vault (zone-games.js)
   // what is on screen, for the Share pictures (zone-share.js). big: the goalie of the moment filling the screen
   let star = null;
   window.ZONE_NOW = (big) => {

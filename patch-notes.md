@@ -13,7 +13,7 @@
 
 ## v0.68.1 · 31 December 2026
 
-- **My Vault** feels more like a collection. Every frame has a number, the one on show tilts as you move, and a new **Coming Soon** slot is waiting for what is next.
+- **My Vault** feels more like a collection. Frames are numbered, and the one on show tilts as you move. **Coming Soon** opens a wall of six on the way: Analyzer, Signal, Scope, First Deck, Hull and Legends.
 
 ## v0.68.0 · 31 December 2026
 
