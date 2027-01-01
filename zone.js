@@ -8,28 +8,31 @@
   const q = (s, e = document) => e.querySelector(s), h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), sum = (a, f) => a.reduce((n, x) => n + f(x), 0);
   const json = (f) => fetch(new URL(f, HERE)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), read = async (p) => { const r = await fetch(RELAY + p, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
   const root = q("#zone"), set = (e, html) => { if (e.was !== html) { e.innerHTML = html; e.was = html; return true; } };
+  const LG = window.ZONE_LEAGUE;   // another league than the NHL, with its own reader (zone-leagues.js); null on the NHL
   let model, TEAMS, NUMS;
   try { [model, { teams: TEAMS }, { numbers: NUMS }] = await Promise.all([json("data/impact/xg-trees.json"), json("team-colours.json"), json("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} }))]); }
   catch (e) { q("#znState").textContent = "The page didn't load fully. Reload to try again."; return; }
-  const M = GRP_SKIN.metal, col = (t) => (M[t] || M.UFA)[0], paint = (t) => M[t] || M.UFA, BIOS = (window.GOALIE_MOVES || {}).bios || {}, byId = new Map(((window.GOALIE_DATA || {}).goalies || []).map((g) => [g.id, g]));
+  if (LG) TEAMS = Object.fromEntries(Object.entries(LG.clubs).map(([k, [name, primary, secondary]]) => [k, { name, primary, secondary }]));
+  const M = LG ? { ...GRP_SKIN.metal, ...Object.fromEntries(Object.entries(LG.clubs).map(([k, c]) => [k, [c[3], c[3] === c[2] ? c[1] : c[2]]])) } : GRP_SKIN.metal, col = (t) => (M[t] || M.UFA)[0], paint = (t) => M[t] || M.UFA, BIOS = (window.GOALIE_MOVES || {}).bios || {}, byId = new Map(((window.GOALIE_DATA || {}).goalies || []).map((g) => [g.id, g]));
   const number = (id) => (BIOS[id] || [])[2] || NUMS[id] || "", kit = (t) => TEAMS[t] || { primary: "#33444a", secondary: "#ffffff" }, short = (n) => GRP_JERSEY.short(n, N.flatMap((g) => g.all.map((x) => x.name)));   // OETTINGER: last names in capitals everywhere (Goldy, 2026-12-31), with an initial only when a goalie tonight shares it
   const drawn = new Map(), big = (g, slot) => { const k = [slot, g.team, g.no, g.name].join("|"); if (!drawn.has(k)) drawn.set(k, GRP_JERSEY.jersey(kit(g.team), g.no, g.name)); return drawn.get(k); };   // one drawing per goalie and place: a copy would lose its shape when the first is hidden
 
   let games = [], day = "", when = 0, fails = 0, spare = false, timer = 0, busy = false, re = null, off = null;   // re: Replay the Night; off: another day, picked on the calendar
   let on = +location.hash.slice(1) || 0, one = 0, tv = false, tvAt = 0, over = false, clean = true, picked = null;   // clean: the Clean view, All Games without rinks, which opens first (Goldy, 2026-12-30); on: the game open (0 = All Games); one: the goalie up close; over: the Overhead camera; picked: the shot whose card is open
   const plays = new Map(), had = new Map(), had2 = new Map();   // plays: each game's last read; had, had2: shots and score already shown
-  const sg = (v) => (v == null ? "–" : (v >= .05 ? "+" : v <= -.05 ? "−" : "") + Math.abs(v).toFixed(1)), tone = (v) => (v == null ? "" : v >= .05 ? "pos" : v <= -.05 ? "neg" : ""), pct = (sv, sa) => (sa ? (sv / sa).toFixed(3).replace(/^0/, "") : "–"), chance = (x) => Math.round(x.xg * 100) + "%";
+  const sg = (v) => (v == null ? "–" : (v >= .05 ? "+" : v <= -.05 ? "−" : "") + Math.abs(v).toFixed(1)), tone = (v) => (v == null ? "" : v >= .05 ? "pos" : v <= -.05 ? "neg" : ""), pct = (sv, sa) => (sa ? (sv / sa).toFixed(3).replace(/^0/, "") : "–"), chance = (x) => Math.round(x.xg * 100) + "%", feet = (x) => Math.round(x.ft ?? Math.hypot(89 - x.x, x.y));
   const ON = (g) => g.state === "LIVE" || g.state === "CRIT", DONE = (g) => g.state === "FINAL" || g.state === "OFF", clock = (iso) => new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   const status = (g) => DONE(g) ? `Final${g.last === "OT" ? ", OT" : g.last === "SO" ? ", SO" : ""}` : !ON(g) ? clock(g.start) : g.type === "SO" ? "Shootout" : `${g.break ? "End of " : ""}${g.type === "OT" ? "OT" : ["", "1st", "2nd", "3rd"][g.period] || "OT"}${g.break || !g.clock ? "" : ` ${g.clock.replace(/^0/, "")}`}`;
   const at = (x) => { const t = x.s - (x.p - 1) * 1200; return `${["", "1st", "2nd", "3rd"][x.p] || "OT"} ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
 
-  const BELL = window.GOALIE_ALERTS, FIRSTS = window.GOALIE_FIRSTS || {};   // which moments are worth an alert: goalie-alerts.js
+  const BELL = LG ? null : window.GOALIE_ALERTS, FIRSTS = window.GOALIE_FIRSTS || {};   // which moments are worth an alert: goalie-alerts.js
 
   /* ---------- reading ---------- */
-  const ready = (r, id) => { r.shots.forEach((s, i) => { s.key = `${id}-${s.s}-${s.g}-${i}`; s.game = id; if (s.x != null) s.xg = LIVE_READ.xg(s, model) * SCALE; }); return r; };
+  const ready = (r, id) => { r.shots.forEach((s, i) => { s.key = `${id}-${s.s}-${s.g}-${i}`; s.game = id; if (s.x != null && !LG) s.xg = LIVE_READ.xg(s, model) * SCALE; }); return r; };
   async function poll() {
     if (busy || re) return; busy = true; clearTimeout(timer);
     try {
+      if (LG) await league(); else {
       const j = await read("/score");
       const game = (g) => ({ id: g.id, state: g.gameState, start: g.startTimeUTC, away: g.awayTeam.abbrev, home: g.homeTeam.abbrev, as: g.awayTeam.score || 0, hs: g.homeTeam.score || 0, shots: (g.awayTeam.sog || 0) + (g.homeTeam.sog || 0),
         period: g.period || (g.periodDescriptor || {}).number, type: (g.periodDescriptor || {}).periodType, clock: (g.clock || {}).timeRemaining, break: (g.clock || {}).inIntermission, last: (g.gameOutcome || {}).lastPeriodType, sit: g.situation });
@@ -52,9 +55,16 @@
         if (was && was.sig === sig && (was.shots.length >= g.shots || ++was.tries > 4) && !(was.shots.some((s) => s.goal && !s.clip) && ++was.wait < 160 && was.wait % 4 === 0)) return;   // the NHL adds a goal's video a few minutes later, so look again now and then
         const p = await read(`/game/${g.id}`); plays.set(g.id, { ...ready(LIVE_READ.game(p), g.id), bell: BELL && BELL.plays(p, FIRSTS), sig, tries: was && was.sig === sig ? was.tries : 0, wait: was ? was.wait : 0 });
       }));
+      }
       fails = 0; spare = false; when = Date.now();
-    } catch (e) { fails++; if (fails > 1 && games.length) await second(); }
+    } catch (e) { fails++; if (!LG && fails > 1 && games.length) await second(); }
     busy = false; draw(); next();
+  }
+  // another league: its day, then every game that is on or done. A finished game is read once
+  async function league() {
+    const t = await LG.night(read); if (day && day !== t.day && !on) clear(); const old = new Map(games.map((g) => [g.id, g]));
+    const list = await Promise.all(t.games.map(async (g) => { const was = old.get(g.id); if (was && DONE(was) && plays.has(g.id)) return was; if (!ON(g) && !DONE(g)) return g; try { const x = await LG.game(read, g); plays.set(g.id, ready(x.r, g.id)); return { ...g, ...x.g }; } catch (e) { return was || g; } }));
+    day = t.day; games = list; for (const id of [...plays.keys()]) if (!games.some((g) => g.id === id)) plays.delete(id);
   }
   // the backup: saves and goals against only
   async function second() {
@@ -79,8 +89,8 @@
   // a game with its two goalies in net now (a, b), everyone who has played (all) and every shot with a spot on the ice
   function look(g) {
     const r = re || off ? g.read || { goalies: {}, shots: [], goals: [] } : plays.get(g.id) || { goalies: {}, shots: [], goals: [] }, by = new Map(); r.shots.forEach((s) => { if (!by.has(s.g)) by.set(s.g, []); by.get(s.g).push(s); });
-    const goalie = (id, s, team) => { const xs = s.filter((x) => x.x != null), x = sum(xs, (z) => z.xg), ga = sum(s, (z) => z.goal), p = r.goalies[id] || {}; let run = 0; for (let i = s.length; i-- && !s[i].goal;) run++;
-      return { id, name: p.name || (byId.get(id) || {}).name || "", no: p.no || number(id), team, s, sa: s.length, ga, sv: s.length - ga, x, up: xs.length ? x - sum(xs, (z) => z.goal) : null, run, g }; };
+    const goalie = (id, s, team) => { const xs = s.filter((x) => x.x != null), x = xs.some((z) => z.xg != null) ? sum(xs, (z) => z.xg) : null, ga = sum(s, (z) => z.goal), p = r.goalies[id] || {}; let run = 0; for (let i = s.length; i-- && !s[i].goal;) run++;
+      return { id, name: p.name || (byId.get(id) || {}).name || "", no: p.no || number(id), team, s, sa: s.length, ga, sv: s.length - ga, x, up: x != null ? x - sum(xs, (z) => z.goal) : null, run, g }; };
     let all = [...by].map(([id, s]) => goalie(id, s, s[0].home ? g.home : g.away));
     if (!re && !off && spare && r.spare) all = r.spare.map((b) => ({ ...goalie(b.id, [], b.team), name: b.name, sa: b.saves + b.ga, sv: b.saves, ga: b.ga, x: null, run: null }));
     const side = (home) => { const s = r.shots.filter((x) => x.home === home).pop(), team = home ? g.home : g.away, me = s && all.find((x) => x.id === s.g) || all.filter((x) => x.team === team).pop(); if (me) return me; const p = start(g, home); return p ? goalie(p.id, [], team).name ? goalie(p.id, [], team) : { ...goalie(p.id, [], team), name: p.name } : { ...goalie(0, [], team), name: "" }; };
@@ -97,7 +107,7 @@
   const line = (x) => { const now = Math.max(0, ...N.find((n) => n.id === x.g.id).shots.map((s) => s.s)), e = Math.max(3600, now + 1), goals = x.s.filter((s) => s.goal && s.x != null); return `<div class="tl"><svg viewBox="0 0 480 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 29.5H480" stroke="#ffffff40"/><path d="${[1200, 2400, 3600].filter((p) => p < e).map((p) => `M${p / e * 480} 24V30`).join("")}" stroke="#ffffff80"/><path d="M0 29.5H${now / e * 480}" stroke="#fff"/>${x.s.map((s) => `<path d="M${(s.s / e * 480).toFixed(1)} 28V${(24 - Math.min(.5, s.xg ?? .02) * 46).toFixed(1)}" stroke="var(${s.goal ? "--ga" : "--sv"})" stroke-width="${s.goal ? 4 : 2.4}"/>`).join("")}</svg>${goals.map((s) => `<button type="button" data-s="${s.key}" data-of="${x.g.id}" style="left:${(s.s / e * 100).toFixed(2)}%" aria-label="Goal, ${h(short(s.by))}, ${at(s)}"></button>`).join("")}</div>`; };
   // a stat's name opens its lesson in Stats 101 (zone-tools.js)
   const learn = (id, t, full) => `<button type="button" class="zn-l" data-learn="${id}" title="What is ${full}?" aria-label="${t}: what is ${full}?">${t}</button>`, GSAX = learn("gsax", "GSAx", "Goals Saved Above Expected");
-  const who = (x, k) => `<div class="zn-w ${k}" style="--k:${col(x.team)}"><button type="button" class="me" data-p="${x.id}"${x.s.length ? "" : " disabled"}><span class="j">${big(x, k)}</span><span class="n"><i>${h(x.no)}</i>${h(x.name ? short(x.name) : kit(x.team).name)}</span><strong>${x.sv}</strong></button><div class="k"><p><b>${pct(x.sv, x.sa)}</b>${learn("save-pct", "SV%", "Save Percentage")}</p><p><b class="${tone(x.up)}">${sg(x.up)}</b>${GSAX}</p></div>${line(x)}</div>`;
+  const who = (x, k) => `<div class="zn-w ${k}" style="--k:${col(x.team)}"><button type="button" class="me" data-p="${x.id}"${x.s.length ? "" : " disabled"}><span class="j">${big(x, k)}</span><span class="n"><i>${h(x.no)}</i>${h(x.name ? short(x.name) : kit(x.team).name)}</span><strong>${x.sv}</strong></button><div class="k"><p><b>${pct(x.sv, x.sa)}</b>${learn("save-pct", "SV%", "Save Percentage")}</p>${LG ? `<p><b>${x.ga}</b><span title="Goals Against">GA</span></p>` : `<p><b class="${tone(x.up)}">${sg(x.up)}</b>${GSAX}</p>`}</div>${line(x)}</div>`;
   const time = (g) => { const [p, ...r] = status(g).split(/,? /); return DONE(g) ? [r[0] || "", "Final"] : g.break ? ["End of", status(g).slice(7)] : r.length ? [p, r.join(" ")] : ["", p]; };
   const bug = (n) => { const [p, t] = time(n.g), c = (ab, v) => `<div class="c" style="--k:${col(ab)}"><span>${ab}</span><b>${v}</b></div>`; return `<div id="znBug">${c(n.away, n.g.as)}<div class="t"><small>${p}</small><b>${t}</b></div>${c(n.home, n.g.hs)}</div>`; };
   const season = (id) => { const s = (byId.get(id) || {}).seasons || {}, y = Object.keys(s).sort().pop(), x = y && s[y]; return x && y === SEASON ? x : null; }, SEASON = [...byId.values()].flatMap((g) => Object.keys(g.seasons || {})).sort().pop();
@@ -106,7 +116,7 @@
   const due = (g, i) => {
     const team = i ? g.home : g.away, p = start(g, i), s = p && season(p.id), x = p && ((window.IMPACT || {}).goalies || []).find((y) => y[0] === p.id);
     const five = p ? WORK.filter((y) => y[3] === p.id).sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-5).map((y) => y[4].find((z) => z[0] === p.id)).filter((z) => z && z[1]).map((z) => 1 - z[2] / z[1]) : [];
-    return `<div class="zn-due"><span class="j">${big({ team, no: p ? number(p.id) : "", name: p ? p.name : "" }, "due")}</span><b>${h(p ? short(p.name) : kit(team).name)}</b><small class="${p && p.sure ? "sure" : ""}">${!p ? "Not named yet" : p.sure ? "Confirmed" : "Expected"}</small>${s ? `<small>${s.w}-${s.l}-${s.otl}, ${s.svp.toFixed(3).replace(/^0/, "")}${x ? `, <span class="${tone(x[5])}">${sg(x[5])}</span>` : ""}</small>` : ""}${five.length ? `<svg viewBox="0 0 58 24" role="img" aria-label="Save Percentage in the last ${five.length} starts: ${five.map((v) => v.toFixed(3).replace(/^0/, "")).join(", ")}"><path d="M0 23.5H58" stroke="#4a5a60"/>${five.map((v, k) => `<path d="M${k * 12} 23h8v${-Math.max(2, Math.min(21, (v - .8) * 105)).toFixed(1)}h-8z" fill="var(${v >= .9 ? "--sv" : "--ga"})"/>`).join("")}</svg>` : ""}</div>`;
+    return `<div class="zn-due"><span class="j">${big({ team, no: p ? number(p.id) : "", name: p ? p.name : "" }, "due")}</span><b>${h(p ? short(p.name) : kit(team).name)}</b><small class="${p && p.sure ? "sure" : ""}">${!p ? LG ? "" : "Not named yet" : p.sure ? "Confirmed" : "Expected"}</small>${s ? `<small>${s.w}-${s.l}-${s.otl}, ${s.svp.toFixed(3).replace(/^0/, "")}${x ? `, <span class="${tone(x[5])}">${sg(x[5])}</span>` : ""}</small>` : ""}${five.length ? `<svg viewBox="0 0 58 24" role="img" aria-label="Save Percentage in the last ${five.length} starts: ${five.map((v) => v.toFixed(3).replace(/^0/, "")).join(", ")}"><path d="M0 23.5H58" stroke="#4a5a60"/>${five.map((v, k) => `<path d="M${k * 12} 23h8v${-Math.max(2, Math.min(21, (v - .8) * 105)).toFixed(1)}h-8z" fill="var(${v >= .9 ? "--sv" : "--ga"})"/>`).join("")}</svg>` : ""}</div>`;
   };
   let N = []; const names = (x) => { const n = N.find((y) => y.id === x.game), g = n && n.all.find((y) => y.id === x.g); return g ? g.name : ""; };
   const run = (e, c) => { e.classList.remove(c); void e.offsetWidth; e.classList.add(c); };
@@ -119,7 +129,7 @@
   function card() {
     const e = q("#znShot"), n = N.find((y) => y.id === on), x = picked && n && !one && n.shots.find((y) => y.key === picked); [feed, ...cams].forEach((r) => r.hold(x ? x.key : null)); e.hidden = !x; if (!x) { picked = null; return; }
     e.classList.toggle("red", !!x.goal);
-    set(e, `<small>${x.goal ? "Goal" : "Save"}, ${at(x)}</small><b>${h(x.goal ? short(x.by || names(x)) : short(names(x)))}</b>${x.goal || !x.by ? "" : `<span>on ${h(short(x.by))}</span>`}<span>${kind(x.t)}, ${Math.round(Math.hypot(89 - x.x, x.y))} ft${x.reb ? ", Rebound" : x.cross ? ", Cross-ice" : x.rush ? ", Rush" : ""}</span><span><i>${chance(x)}</i> chance to score</span>${x.clip ? `<a href="${h(x.clip)}" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Watch on NHL.com</a>` : ""}<button type="button" class="sh" data-share aria-label="Share this shot">Share</button><button type="button" data-shut aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`);
+    set(e, `<small>${x.goal ? "Goal" : "Save"}, ${at(x)}</small><b>${h(x.goal ? short(x.by || names(x)) : short(names(x)))}</b>${x.goal || !x.by ? "" : `<span>on ${h(short(x.by))}</span>`}<span>${kind(x.t)}, ${feet(x)} ft${x.reb ? ", Rebound" : x.cross ? ", Cross-ice" : x.rush ? ", Rush" : ""}</span>${x.xg == null ? "" : `<span><i>${chance(x)}</i> chance to score</span>`}${x.clip ? `<a href="${h(x.clip)}" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Watch on NHL.com</a>` : ""}<button type="button" class="sh" data-share aria-label="Share this shot">Share</button><button type="button" data-shut aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`);
     // beside the shot, on the side with room
     const box = q("#znGame"), pic = over ? q(`#znOver .${"ab"[side(x)]} .ice`) : q("#znFeed .ice"), k = K || 1, b = box.getBoundingClientRect(), p = pic.getBoundingClientRect(), [u, v] = view(x).spot(x), X = (p.left - b.left) / k + u, Y = (p.top - b.top) / k + v, w = e.offsetWidth, t = e.offsetHeight, W = box.clientWidth, gap = phone ? 22 : 54;
     e.style.left = Math.max(8, Math.min(W - w - 8, X + gap + w < W - 8 ? X + gap : X - gap - w)) + "px"; e.style.top = Math.max(over || phone ? 8 : 58, Math.min(box.clientHeight - t - (phone ? 8 : over ? 246 : 236), Y - t * .6)) + "px";
@@ -128,7 +138,7 @@
 
   /* ---------- the lists beside the wall ---------- */
   const last = short;
-  const rank = (G) => `<h2>${GSAX}</h2>` + G.map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(last(x.name))}</b><strong class="${tone(x.up)}">${sg(x.up)}</strong></button>`).join("");
+  const rank = (G) => `<h2>${LG ? "Save Percentage" : GSAX}</h2>` + (LG ? G.filter((x) => x.sa).sort((a, b) => b.sv / b.sa - a.sv / a.sa || b.sv - a.sv) : G).map((x, i) => `<button type="button" class="zn-r" data-p="${x.id}" data-of="${x.g.id}" style="--c:${col(x.team)}"><i>${i + 1}</i><b>${h(last(x.name))}</b><strong class="${tone(x.up)}">${LG ? pct(x.sv, x.sa) : sg(x.up)}</strong></button>`).join("");
   const top = (B) => (B.length ? "<h2>Best Saves<small>Odds</small></h2>" : "") + B.map((x) => `<button type="button" class="zn-s" data-s="${x.key}" data-of="${x.game}"><b>${h(last(x.who.name))}</b><strong>${chance(x)}</strong></button>`).join("");
   function hot(G, live) {
     const zero = G.filter((x) => x.sa >= 10 && !x.ga && x.run != null).sort((x, y) => y.sv - x.sv).slice(0, 2), fit = G.filter((x) => ON(x.g) || !live), roll = fit.filter((x) => x.run >= 5).sort((x, y) => y.run - x.run)[0];
@@ -176,11 +186,11 @@
     const n = big && star ? N.find((y) => y.id === star.n) : N.find((y) => y.id === on), goalie = big ? star && star.g : n && one && n.all.find((x) => x.id === one), x = n && !goalie && picked && n.shots.find((y) => y.key === picked), night = [...N].sort((a, b) => heat(b) - heat(a)), at_ = re ? re.date : off ? off.date : day;
     return { kind: !N.length ? "" : !n ? "night" : goalie ? "goalie" : !ON(n.g) && !DONE(n.g) ? "soon" : x ? "shot" : "game", cam: !n && clean ? "clean" : over ? "over" : "feed", n, goalie, x, title: big && star ? star.title : "", games: N, night, live: N.some((y) => ON(y.g)), date: at_ ? new Date(at_ + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "", stamp: at_ };
   };
-  window.ZONE_WORDS = { short, last: (x) => last(x), sg, tone, pct, chance, at, status, clock, on: ON, done: DONE, col, paint, kit, number, start, season, kind: (t) => kind(t), names: (x) => names(x), high: (g) => g.s.filter((x) => x.xg >= .15).length }; root.dispatchEvent(new Event("words"));
+  window.ZONE_WORDS = { feet, plain: !!LG, short, last: (x) => last(x), sg, tone, pct, chance, at, status, clock, on: ON, done: DONE, col, paint, kit, number, start, season, kind: (t) => kind(t), names: (x) => names(x), high: (g) => g.s.filter((x) => x.xg >= .15).length }; root.dispatchEvent(new Event("words"));
 
   function draw() {
     const list = off ? off.games : games; N = (re ? replayed() : list).map(look); if (on && (when || off) && !N.some((n) => n.id === on)) { on = 0; one = 0; }
-    const played = N.filter((n) => ON(n.g) || DONE(n.g)), live = N.some((n) => ON(n.g)), G = N.flatMap((n) => n.all).sort((a, b) => (b.up ?? -99) - (a.up ?? -99)), best = N.flatMap((n) => n.shots.filter((x) => !x.goal).map((x) => ({ ...x, who: n.all.find((y) => y.id === x.g) }))).filter((x) => x.who).sort((a, b) => b.xg - a.xg).filter((x, i, l) => l.findIndex((y) => y.g === x.g) === i).slice(0, 8);
+    const played = N.filter((n) => ON(n.g) || DONE(n.g)), live = N.some((n) => ON(n.g)), G = N.flatMap((n) => n.all).sort((a, b) => (b.up ?? -99) - (a.up ?? -99)), best = N.flatMap((n) => n.shots.filter((x) => !x.goal && x.xg != null).map((x) => ({ ...x, who: n.all.find((y) => y.id === x.g) }))).filter((x) => x.who).sort((a, b) => b.xg - a.xg).filter((x, i, l) => l.findIndex((y) => y.g === x.g) === i).slice(0, 8);
     // what is new since the last draw: shots per game, and goals
     const fresh = new Map(); N.forEach((n) => { const k = had.get(n.id); if (k != null && n.shots.length > k && n.shots.length - k < 14) fresh.set(n.id, n.shots.slice(k)); had.set(n.id, n.shots.length); });
     const goals = N.filter((n) => { const k = had2.get(n.id), t = n.g.as + n.g.hs, up = k != null && t > k; had2.set(n.id, t); return up; });
@@ -190,8 +200,8 @@
     const long = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
     const DOT = `<i class="dot${live && !off && !re ? " on" : ""}"></i>`;   // the GRP's glowing dot (Goldy, 2026-12-31): gold, or red and pulsing while games are on
     q("#znState").toggleAttribute("data-day", !!(re || off || when && games.length));
-    set(q("#znState"), re ? `${DOT}<b>Replay</b> ${h(long(re.date))}` : off ? `${DOT}${h(long(off.date))}${list.length ? "" : ", no games"}` : !when ? (fails ? "The scores aren't loading. Trying again shortly." : "Getting tonight's games") : !games.length ? "No NHL games today" : `${live ? `${DOT}<b>Live</b> ` : DOT}${h(long(day))}${live && now - when > 9e4 ? `, last update ${clock(when)}` : ""}`);
-    const last1 = (window.IMPACT || {}).last, rb = q("#znReplay"), word = re ? (re.t < re.end ? "Stop the replay" : off ? "Back to the final scores" : "Back to tonight") : "Replay the night"; rb.hidden = !re && (off ? !played.length : live || (!when && !fails) || !(played.length || last1)); rb.ariaLabel = rb.title = word; rb.classList.toggle("on", !!re);
+    set(q("#znState"), re ? `${DOT}<b>Replay</b> ${h(long(re.date))}` : off ? `${DOT}${h(long(off.date))}${list.length ? "" : ", no games"}` : !when ? (fails ? "The scores aren't loading. Trying again shortly." : "Getting tonight's games") : !games.length ? `No ${LG ? LG.name : "NHL"} games today` : `${live ? `${DOT}<b>Live</b> ` : DOT}${h(long(day))}${live && now - when > 9e4 ? `, last update ${clock(when)}` : ""}`);
+    const last1 = !LG && (window.IMPACT || {}).last, rb = q("#znReplay"), word = re ? (re.t < re.end ? "Stop the replay" : off ? "Back to the final scores" : "Back to tonight") : "Replay the night"; rb.hidden = !re && (off ? !played.length : live || (!when && !fails) || !(played.length || last1)); rb.ariaLabel = rb.title = word; rb.classList.toggle("on", !!re);
     const n = N.find((x) => x.id === on), v = q("#znGame"), soon = n && !ON(n.g) && !DONE(n.g), me = n && one && n.all.find((x) => x.id === one), show = soon ? "soon" : me ? "one" : "duel";
     root.dataset.view = on ? "game" : "wall"; root.dataset.cam = over && show === "duel" ? "over" : "feed"; const f = document.activeElement, keep = f && f.closest("#znGames,#znLog,#znRank,#znSaves,#znHeat,#znWall,#znDuel") && ["g", "s", "p"].map((k) => f.dataset[k] && [f.parentElement.closest("[id]").id, k, f.dataset[k]]).find(Boolean);
     root.dataset.wall = clean ? "clean" : over ? "over" : "feed"; days(); root.querySelectorAll("#znViews [data-cam]").forEach((b) => { const c = b.dataset.cam; b.hidden = show !== "duel"; b.setAttribute("aria-pressed", c === (!n && clean ? "clean" : over ? "over" : "feed")); }); q("#znAll").setAttribute("aria-pressed", !on);
@@ -297,7 +307,7 @@
       if (!t) { const e = document.createElement("button"); e.type = "button"; e.className = "zn-t"; e.dataset.g = n.id; e.style.setProperty("--a", col(n.away)); e.style.setProperty("--b", col(n.home)); e.innerHTML = '<span class="glow"></span><span class="tag"></span><span class="h"></span><span class="pic"><span class="art"><canvas class="bg" aria-hidden="true"></canvas><canvas class="ice" aria-hidden="true"></canvas></span></span><span class="up"></span>'; t = { e, r: clean ? null : A.ice(q(".ice", e), cam, { calm }) }; tiles.set(n.id, t); }
       if (box.children[i] !== t.e) box.insertBefore(t.e, box.children[i] || null);
       const soon = !ON(n.g) && !DONE(n.g), [p, c] = soon ? ["", ""] : time(n.g); t.e.classList.toggle("soon", soon);
-      const one = (x, i) => { const s = start(n.g, i); return `<span><b>${x.name ? h(short(x.name)).replace(/^\S\. /, "<u>$&</u>") : x.team}</b>${clean ? "" : soon ? `<small>${due(s)}</small>` : `<strong>${x.sv}</strong>`}</span>`; }, due = (s) => (s ? (s.sure ? "Confirmed" : "Expected") : "TBD");
+      const one = (x, i) => { const s = start(n.g, i); return `<span><b>${x.name ? h(short(x.name)).replace(/^\S\. /, "<u>$&</u>") : x.team}</b>${clean ? "" : soon ? `<small>${due(s)}</small>` : `<strong>${x.sv}</strong>`}</span>`; }, due = (s) => (s ? (s.sure ? "Confirmed" : "Expected") : LG ? "" : "TBD");
       // Clean: the two jerseys in every panel, before, during and after a game, with nothing under them once the game starts; before it, who is starting (Goldy, 2026-12-30)
       const worn = (x, i) => `<span>${big(x, "tile")}${clean && soon && (start(n.g, 0) || start(n.g, 1)) ? `<small class="k">${start(n.g, i) ? due(start(n.g, i)) : "&nbsp;"}</small>` : ""}</span>`;
       set(q(".h", t.e), `${one(n.a, 0)}<span class="m"><strong>${soon ? clock(n.g.start).replace(/ ?([AP]M)/, "<i>$1</i>") : `${n.g.as}–${n.g.hs}`}</strong><small>${soon ? "" : `${p} ${c}`}</small></span>${one(n.b, 1)}`);
@@ -319,11 +329,11 @@
   function solo(g, n) {
     const s = g.s.filter((x) => x.x != null), end = Math.max(3600, ...g.s.map((x) => x.s + 60));
     const dots = s.map((x, i) => { const c = `var(${x.goal ? "--ga" : "--sv"})`, now = i === s.length - 1; return `<circle cx="${x.y + 42.5}" cy="${Math.max(1.4, x.x - 25)}" r="${.75 + Math.min(1.7, x.xg * 5)}" fill="${c}" fill-opacity="${now || x.goal ? 1 : .5}"${now ? ' stroke="#fff" stroke-width=".35"' : ""}/>`; }).join("");
-    const st = [[g.sv, "Saves"], [g.ga, "Goals Against"], [pct(g.sv, g.sa), "Save Percentage"], [g.x == null ? "–" : g.x.toFixed(1), "Expected Goals Against"], [g.run ?? "–", "Saves in a row"], [s.filter((x) => x.xg >= .15).length, "High Quality shots"]];
-    set(q("#znOne"), `<div class="l"><svg viewBox="0 0 85 75" role="img" aria-label="Where ${h(g.name)}'s shots came from">${HALF}${dots}</svg><p class="zn-k"><i class="sv"></i>Save<i class="ga"></i>Goal<span>Bigger dot, harder chance</span></p></div>
+    const st = [[g.sv, "Saves"], [g.ga, "Goals Against"], ...(LG ? [[g.sa, "Shots Against"]] : [[pct(g.sv, g.sa), "Save Percentage"], [g.x == null ? "–" : g.x.toFixed(1), "Expected Goals Against"]]), [g.run ?? "–", "Saves in a row"], ...(LG ? [] : [[s.filter((x) => x.xg >= .15).length, "High Quality shots"]])];
+    set(q("#znOne"), `<div class="l"><svg viewBox="0 0 85 75" role="img" aria-label="Where ${h(g.name)}'s shots came from">${HALF}${dots}</svg><p class="zn-k"><i class="sv"></i>Save<i class="ga"></i>Goal${LG ? "" : "<span>Bigger dot, harder chance</span>"}</p></div>
       <div class="r"><div class="hd"><span class="j">${big(g, "one")}</span><div><h2>${h(short(g.name))}</h2><p>${n.away} ${n.g.as}, ${n.home} ${n.g.hs}, ${status(n.g)}</p><button type="button" class="zn-b" data-g="${n.id}">Back to the game</button><button type="button" class="zn-b sh" data-share>Share</button></div></div>
-      <p class="up"><strong class="${tone(g.up)}">${sg(g.up)}</strong>Goals Saved Above Expected</p><dl>${st.map(([a, b]) => `<div><dd>${a}</dd><dt>${b}</dt></div>`).join("")}</dl>
-      <svg class="pulse" viewBox="0 0 600 70" preserveAspectRatio="none" role="img" aria-label="Every shot through the game, taller for a harder chance"><path d="M0 69H600${[1200, 2400, 3600].filter((p) => p < end).map((p) => `M${(p / end) * 600} 0V70`).join("")}" stroke="#3b494f" vector-effect="non-scaling-stroke"/>${g.s.map((x) => `<path d="M${(x.s / end) * 600} 69V${69 - Math.max(3, Math.min(1, (x.xg ?? .02) / .4) * 66)}" stroke="var(${x.goal ? "--ga" : "--sv"})" stroke-width="${x.goal ? 4 : 2.4}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>
+      <p class="up">${LG ? `<strong>${pct(g.sv, g.sa)}</strong>Save Percentage` : `<strong class="${tone(g.up)}">${sg(g.up)}</strong>Goals Saved Above Expected`}</p><dl>${st.map(([a, b]) => `<div><dd>${a}</dd><dt>${b}</dt></div>`).join("")}</dl>
+      <svg class="pulse" viewBox="0 0 600 70" preserveAspectRatio="none" role="img" aria-label="Every shot through the game${LG ? "" : ", taller for a harder chance"}"><path d="M0 69H600${[1200, 2400, 3600].filter((p) => p < end).map((p) => `M${(p / end) * 600} 0V70`).join("")}" stroke="#3b494f" vector-effect="non-scaling-stroke"/>${g.s.map((x) => `<path d="M${(x.s / end) * 600} 69V${69 - Math.max(3, Math.min(1, (x.xg ?? .02) / .4) * 66)}" stroke="var(${x.goal ? "--ga" : "--sv"})" stroke-width="${x.goal ? 4 : 2.4}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>
       ${g.ga ? `<ol>${g.s.filter((x) => x.goal).map((x) => `<li><span>${at(x)}</span><b>${h(short(x.by))}</b>${x.xg == null ? "" : `<span>${chance(x)}</span>`}${x.clip ? `<a href="${h(x.clip)}" target="_blank" rel="noopener" aria-label="Watch ${h(x.by)}'s goal on NHL.com">Watch</a>` : ""}</li>`).join("")}</ol>` : ""}</div>`);
   }
 
@@ -338,7 +348,7 @@
     const b = q("#znReplay"); b.disabled = true;
     try {
       let list = (off ? off.games.filter((g) => DONE(g) && g.read).map((g) => ({ g, r: g.read })) : games.filter((g) => DONE(g) && plays.has(g.id)).map((g) => ({ g, r: plays.get(g.id) }))), date = off ? off.date : day;
-      if (!list.length && !off) { const d = Object.keys(DAYS).sort().filter((x) => x < today() && DAYS[x].some((g) => g[4] != null)).pop(), n = d && d > window.IMPACT.last.date ? { date: d, ids: DAYS[d].filter((g) => g[4] != null).map((g) => g[0]) } : window.IMPACT.last; date = n.date; list = (await Promise.all(n.ids.map((id) => read(`/game/${id}`).then((j) => ({ g: { id, away: j.awayTeam.abbrev, home: j.homeTeam.abbrev, as: j.awayTeam.score, hs: j.homeTeam.score, start: j.startTimeUTC, last: (j.gameOutcome || {}).lastPeriodType }, r: ready(LIVE_READ.game(j), id) })).catch(() => null)))).filter(Boolean); }
+      if (!list.length && !off && !LG) { const d = Object.keys(DAYS).sort().filter((x) => x < today() && DAYS[x].some((g) => g[4] != null)).pop(), n = d && d > window.IMPACT.last.date ? { date: d, ids: DAYS[d].filter((g) => g[4] != null).map((g) => g[0]) } : window.IMPACT.last; date = n.date; list = (await Promise.all(n.ids.map((id) => read(`/game/${id}`).then((j) => ({ g: { id, away: j.awayTeam.abbrev, home: j.homeTeam.abbrev, as: j.awayTeam.score, hs: j.homeTeam.score, start: j.startTimeUTC, last: (j.gameOutcome || {}).lastPeriodType }, r: ready(LIVE_READ.game(j), id) })).catch(() => null)))).filter(Boolean); }
       list = list.filter((x) => x.r.shots.length); if (!list.length) throw new Error("no games");
       list.forEach((x) => { x.g = { ...x.g, end: x.g.last && x.g.last !== "REG" ? Math.max(3660, ...x.r.shots.map((s) => s.s), ...x.r.goals.map((s) => s.s)) : 3600 }; });
       clearTimeout(timer); re = { t: 0, list, date, end: Math.max(...list.map((x) => x.g.end)) }; clear();
@@ -348,7 +358,7 @@
   }
 
   /* ---------- the calendar (Goldy, 2026-12-31): five days at a time, two back and two ahead to start, from schedule-data.js. A past night reads each game's plays when it is opened; tonight keeps its live feed ---------- */
-  const DAYS = (window.SCHEDULE || {}).days || {}, ENDS = Object.keys(DAYS).sort(), seen = new Map(); let cal = "";   // cal: the day in the middle of the strip, "" when it is closed
+  const DAYS = (!LG && (window.SCHEDULE || {}).days) || {}, ENDS = Object.keys(DAYS).sort(), seen = new Map(); let cal = "";   // cal: the day in the middle of the strip, "" when it is closed
   const shift = (d, n) => { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }, hockeyDay = () => new Date(Date.now() - 288e5).toLocaleDateString("en-CA", { timeZone: "America/New_York" }), today = () => day || hockeyDay()   /* a new day starts at 8:00 AM Eastern (Goldy, 2027-01-01) */, within = (d) => (d < ENDS[0] ? ENDS[0] : d > ENDS[ENDS.length - 1] ? ENDS[ENDS.length - 1] : d);
   const dated = (d, o) => new Date(d + "T12:00:00").toLocaleDateString("en-US", o);
   function days() {
@@ -381,7 +391,7 @@
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && tv) television(false); });
 
   /* ---------- the controls ---------- */
-  const keepAddress = () => history.replaceState(null, "", location.pathname + (off ? `?date=${off.date}` : "") + (on ? `#${on}` : ""));
+  const keepAddress = () => history.replaceState(null, "", location.pathname + (off ? `?date=${off.date}` : LG ? `?league=${LG.key}` : "") + (on ? `#${on}` : ""));
   const go = (id, p = 0) => { if (id !== on || p) picked = null; on = id; one = p; tvAt = Date.now() + 3e4; keepAddress(); draw(); if (phone) q("#znIn").scrollTo({ top: 0 }); };
   root.addEventListener("click", (e) => {
     // the NHL's video opens in a small window over the game; without one (phones) the link opens as usual
