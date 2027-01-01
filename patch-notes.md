@@ -18,6 +18,7 @@
 - **Depth Charts** in GoalieZone open on your favorite team if you picked one in Settings.
 - **Top bar** in two sets: the three views with full screen and pop-out, then Share, Settings, My Vault and the GRP. The date is back under the logo.
 - **Calendar:** a new icon beside the views opens the days. Look back at any night this season, with its final scores and every shot, or ahead at the games to come.
+- **Icons** catch a glimmer of light when you point at one or turn it on.
 - **Goalie list** on the right is slimmer, so the games get more room.
 
 ## v0.65.1 · 31 December 2026

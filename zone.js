@@ -355,6 +355,10 @@
     if (s) { const n = N.find((x) => x.id === +of), x = n && n.shots.find((y) => y.key === s); if (x) { if (on !== +of || one) go(+of); open(x, true); } }
     else if (p) go(of ? +of : on, +p); else if (g != null) go(+g);
   });
+  // the glimmer (Goldy, 2026-12-31): a streak of light runs across an icon when you point at it and when you turn it on. A white copy of the icon shows through a moving slit (zone.css)
+  const ICONS = "#znBar button,#znMore :is(button,a),#znDays [data-step]", glimmer = (b) => { const i = b && !calm && b.querySelector(":scope>svg"); if (!i) return; b.querySelectorAll(".gl").forEach((x) => x.remove()); const g = document.createElement("i"), r = i.getBoundingClientRect(), o = b.getBoundingClientRect(); g.className = "gl"; g.append(i.cloneNode(true)); g.style.cssText = `left:${(r.left - o.left) / K}px;top:${(r.top - o.top) / K}px`; g.addEventListener("animationend", () => g.remove()); b.append(g); };
+  root.addEventListener("pointerover", (e) => { const b = e.pointerType !== "touch" && e.target.closest(ICONS); if (b && !b.contains(e.relatedTarget)) glimmer(b); });
+  root.addEventListener("click", (e) => { const b = e.target.closest(ICONS); if (b) requestAnimationFrame(() => glimmer(b.isConnected ? b : null)); });
   const views = () => (over ? cams.map((r, i) => [r, q(`#znOver .${"ab"[i]} .ice`)]) : [[feed, q("#znFeed .ice")]]), under = (e) => { const v = views().find(([, c]) => c === e.target); return v && v[0].near(e.clientX, e.clientY); };
   q("#znGame").addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; const x = e.target.classList.contains("ice") ? under(e) : null; views().forEach(([r, c]) => { r.hover(x && c === e.target ? x : null); c.style.cursor = x && c === e.target ? "pointer" : ""; }); });
   addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!q("#znSet").hidden) { settings(false); q("#znGear").focus(); } else if (picked) { picked = null; card(); } else if (tv) television(false); else if (one) go(on); else if (on) go(0); });
