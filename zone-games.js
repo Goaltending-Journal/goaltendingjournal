@@ -1,5 +1,6 @@
 /* My Vault (Goldy, 2026-12-31: "where we'll host each user's Frames, Achievements, and collectibles"), opened at the top right of the NHL GoalieZone. No accounts yet, so everything stays on this device.
-   Three rooms: Frames (Base is yours; Signal and Scope are coming soon), Jerseys (your favorite team's is the first), and Games ("INSIDE the Vault"). Badges is greyed out until Goldy shares the idea.
+   Three rooms: Frames (Base is yours; Signal and Scope are coming soon), Jerseys (your favorite team's is the first), and Games ("INSIDE the Vault"). Games and Badges are greyed out:
+   Goldy (2026-12-31) wants Games greyed out and the Concentration Grid hidden for now, and will share the idea for Badges. To bring Games back, take it out of SOON.
    Concentration Grid (Goldy, 2026-12-30: something for goalies to do before the puck drops): 00 to 99 in a shuffled square, as many as you can tap in order in 60 seconds. The best score stays on this device. */
 (() => {
   const root = document.getElementById("zone"), box = document.getElementById("znPlay"), mini = document.getElementById("znMini"), SECONDS = 60, two = (n) => String(n).padStart(2, "0");
@@ -19,7 +20,7 @@
     b.classList.add("ok"); next++; if (next > 99) return over(); show(".nx b", two(next));
   }
   /* ---------- the three rooms ---------- */
-  const me = () => window.ZONE_MINE, ROOMS = { frames: "Frames", jerseys: "Jerseys", games: "Games" }; let room = "frames", skin = 0;
+  const me = () => window.ZONE_MINE, ROOMS = { frames: "Frames", jerseys: "Jerseys", games: "Games", badges: "Badges" }, SOON = ["games", "badges"]; let room = "frames", skin = 0;
   // a frame wears the favorite team's colors, or the ice blue; one that isn't out yet stays gray
   const paint = (cv, i, s) => { const m = me(), own = !i && m.metal(), pad = 60 * s + 2; ZONE_ARENA.frame(cv, m.skins[i][0], pad, 112 * s, cv.clientWidth - 2 * pad, cv.clientHeight - 170 * s, s, ...(own ? [own[0], own[0], own[1]] : [m.neutral, m.neutral])); };
   const DRAW = {
@@ -34,7 +35,7 @@
     },
     games(e) { e.innerHTML = `<div class="cg"><div class="b"></div><div class="s"><h3>Concentration Grid</h3><div class="nx"><small></small><b></b></div><div class="tm"><small>Seconds</small><b></b></div><div class="bs"><small>Your best</small><b></b></div><button type="button" class="go"></button></div></div>`; deal(); },
   };
-  const enter = (r) => { clearInterval(tick); tick = 0; room = r; box.innerHTML = `<div class="pl-t"><h2>My Vault</h2><div role="group" aria-label="My Vault">${Object.entries(ROOMS).map(([k, t]) => `<button type="button" data-room="${k}" aria-pressed="${k === r}">${t}</button>`).join("")}<button type="button" disabled title="Coming soon" aria-label="Badges, coming soon">Badges</button></div></div><div class="rm" data-r="${r}"></div>`; DRAW[r](q(".rm")); };
+  const enter = (r) => { clearInterval(tick); tick = 0; room = r; box.innerHTML = `<div class="pl-t"><h2>My Vault</h2><div role="group" aria-label="My Vault">${Object.entries(ROOMS).map(([k, t]) => SOON.includes(k) ? `<button type="button" disabled title="Coming soon" aria-label="${t}, coming soon">${t}</button>` : `<button type="button" data-room="${k}" aria-pressed="${k === r}">${t}</button>`).join("")}</div></div><div class="rm" data-r="${r}"></div>`; DRAW[r](q(".rm")); };
   const redraw = () => { if (!box.hidden && room !== "games") DRAW[room](q(".rm")); };
   function open(go) {
     clearInterval(tick); tick = 0; if (go) document.getElementById("znAll").click();

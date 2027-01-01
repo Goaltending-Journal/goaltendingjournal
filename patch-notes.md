@@ -11,6 +11,16 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.67.0 · 31 December 2026
+
+- **Scoring Maps** in GoalieZone has a new look: every goal this season is a streak of light from where it was shot into the net, colored by shot type, on a live 3D rink you can turn.
+- **Two cameras,** Behind the Net and Blue Line. Pick a goalie and the ice wears their club's colors; pick a goal to see who scored it, from how far and when.
+- **Shot types** now work as a filter, and the numbers along the bottom follow it.
+- **Heat map and danger zones** are gone from Scoring Maps, since Depth Charts already has a heat map for every club.
+- **Fonts:** all of GoalieZone now uses the same two, down from seven.
+- **Menu:** the toolkits are now in this order: Depth Charts, Scoring Maps, Season Oracle, Super Grids.
+- **My Vault:** Games is greyed out for now while we work on it.
+
 ## v0.66.0 · 31 December 2026
 
 - **Depth Charts**, the **Season Oracle**, **Super Grids** and **Scoring Maps** (new names for the Stats Super Grid and the Scoring Heat Map) now open inside GoalieZone, here and on goaliezone.tv.
