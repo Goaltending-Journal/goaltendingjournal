@@ -32,11 +32,11 @@ h1,h2,p,dl,dd{margin:0}i{font-style:normal}abbr{text-decoration:none}b,strong{fo
 
 /* the games */
 #znRail{position:absolute;left:0;top:0;bottom:0;width:180px;display:flex;flex-direction:column;border-right:1px solid #ffffff1f;background:#03070a;padding-bottom:183px}
-#znRail .top{flex:none;height:92px;padding:0 18px;display:flex;align-items:center}#znRail h1{line-height:0}#znAll{padding:4px 2px;margin:0 -2px}#zone #znAll svg{width:136px;height:auto;fill:#fff;stroke:none;overflow:visible}#znAll .g{fill:var(--sv)}#znAll .s{fill:none;stroke:#fff;stroke-width:84}#znAll:hover .s{stroke:var(--sv)}
-/* the logo's shot target locks on with each new shot and pulses red three times on a goal, anywhere in the league */
+#znRail .top{flex:none;height:92px;padding:0 18px;display:flex;align-items:center}#znRail h1{line-height:0}#znAll{padding:4px 2px;margin:0 -2px}#zone #znAll svg{width:136px;height:auto;fill:#fff;stroke:none;overflow:visible}#znAll .g{fill:var(--sv)}#znAll .s{fill:none;stroke:#fff}#znAll:hover .s{stroke:var(--sv)}
+/* the O of the logo is a shot mark: it beats with each new shot and pulses red three times on a goal, anywhere in the league */
 #znAll :is(.s,circle){transform-box:fill-box;transform-origin:center}#znAll.save .s{animation:lock .9s ease-out}#znAll.save circle{animation:hit 1.4s ease-out}
 #znAll.goal{--sv:var(--ga)}#znAll.goal .s{stroke:var(--ga);animation:beat 1s ease-in-out 3}#znAll.goal circle{animation:hit 1s ease-out 3}#znAll.goal svg{animation:lamp3 1s ease-in-out 3}
-@keyframes lock{0%{transform:scale(1.35);opacity:0}45%{transform:scale(.9);stroke:var(--sv);opacity:1}100%{transform:none}}@keyframes hit{0%{transform:scale(.4)}35%{transform:scale(1.7)}100%{transform:none}}@keyframes beat{35%{transform:scale(1.12)}}@keyframes lamp3{0%,100%{filter:none}35%{filter:drop-shadow(0 0 9px #ff1d14) drop-shadow(0 0 20px #ff1d14)}}
+@keyframes lock{0%{transform:scale(1.1)}45%{transform:scale(.95);stroke:var(--sv)}100%{transform:none}}@keyframes hit{0%{transform:scale(.4)}35%{transform:scale(1.7)}100%{transform:none}}@keyframes beat{35%{transform:scale(1.07)}}@keyframes lamp3{0%,100%{filter:none}35%{filter:drop-shadow(0 0 9px #ff1d14) drop-shadow(0 0 20px #ff1d14)}}
 /* the date sits small under the games, so the logo has the top to itself; messages stay at the top */
 #zone:not(.ph) #znState[data-day]{order:2;padding:9px 18px;font-size:12px;border-top:1px solid #ffffff14}#zone.many:not(.ph) #znState[data-day]{padding:4px 18px}#zone.ph #znState{font-size:12px}
 #zone:not(.ph,.many) #znRail .top{margin:6px 0 10px}
