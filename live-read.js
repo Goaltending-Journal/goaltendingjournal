@@ -13,7 +13,7 @@
       if (/^\d{4}$/.test(play.situationCode || "")) code = play.situationCode;
       if (per.periodType === "SO" || n == null || t == null || (kind !== "shot-on-goal" && kind !== "goal")) continue;
       const goal = kind === "goal", nh = goal ? d.homeScore ?? hs : hs, na = goal ? d.awayScore ?? as : as, own = d.eventOwnerTeamId, g = d.goalieInNetId;
-      if (goal && own != null) goals.push({ s: (n - 1) * 1200 + t, home: +(own === hid) });
+      if (goal && own != null) goals.push({ s: (n - 1) * 1200 + t, home: +(own === hid), by: who[d.scoringPlayerId] || "", open: g == null });
       if (g == null || own == null) { hs = nh; as = na; continue; }   // empty net
       const byHome = own === hid, s = { g, p: n, s: (n - 1) * 1200 + t, goal: +goal, home: +!byHome, x: null, by: who[d.shootingPlayerId || d.scoringPlayerId] || "" };
       if (goal && /^https:\/\/(www\.)?nhl\.com\//.test(d.highlightClipSharingUrl || "")) s.clip = d.highlightClipSharingUrl;
