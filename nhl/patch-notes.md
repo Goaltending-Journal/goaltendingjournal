@@ -1,0 +1,26 @@
+<!--
+  GoalieZone's own Patch Notes, opened from the bottom right of GoalieZone. Newest day at the top.
+  Format: "## January 1, 2027", then one bullet per change. **Bold** works.
+-->
+
+## January 1, 2027
+
+- **Latest Alerts:** goals, big saves, wins, shutouts and every Goalie Alert, newest first, on the right.
+- **Patch Notes:** you're reading them.
+- **A new day starts at 8:00 AM Eastern.** Last night's games stay in the calendar.
+
+## December 31, 2026
+
+- **Goalie Radar:** Daily Moves, Injury Tracker, UFA Watch, Stats Grid and Stats 101 in one place.
+- **Scoring Maps:** every goal this season as a streak of light into the net.
+- **Depth Charts** and the **Season Oracle** now open inside GoalieZone.
+- **My Vault:** your frames and your jersey, with six new frames on the way.
+- **Share:** turn any view into a finished picture inside your own frame.
+- **Calendar:** go back to any night this season, or look ahead.
+
+## December 30, 2026
+
+- **GoalieZone goes on the air.** Every goalie, every shot and every save, live.
+- **Goalie Alerts:** goalie goals, shutouts, NHL debuts, goalie changes and more, as they happen.
+- **Three views:** Clean, Scout and Overhead, on a rink in the home team's colors.
+- **Settings:** pick your favorite team and the frame wears its colors.

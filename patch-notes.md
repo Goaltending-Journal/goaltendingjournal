@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.69.4 · 1 January 2027
+
+- GoalieZone has Latest Alerts on the right, and its own Patch Notes in the bottom right corner. GoalieZone changes are listed there from now on.
+
 ## v0.69.3 · 1 January 2027
 
 - GoalieZone: a new day now starts at 8:00 AM Eastern, with that day's games and start times. Last night's games stay in the calendar.

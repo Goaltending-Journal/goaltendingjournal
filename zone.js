@@ -193,7 +193,7 @@
     set(q("#znState"), re ? `${DOT}<b>Replay</b> ${h(long(re.date))}` : off ? `${DOT}${h(long(off.date))}${list.length ? "" : ", no games"}` : !when ? (fails ? "The scores aren't loading. Trying again shortly." : "Getting tonight's games") : !games.length ? "No NHL games today" : `${live ? `${DOT}<b>Live</b> ` : DOT}${h(long(day))}${live && now - when > 9e4 ? `, last update ${clock(when)}` : ""}`);
     const last1 = (window.IMPACT || {}).last, rb = q("#znReplay"), word = re ? (re.t < re.end ? "Stop the replay" : off ? "Back to the final scores" : "Back to tonight") : "Replay the night"; rb.hidden = !re && (off ? !played.length : live || (!when && !fails) || !(played.length || last1)); rb.ariaLabel = rb.title = word; rb.classList.toggle("on", !!re);
     const n = N.find((x) => x.id === on), v = q("#znGame"), soon = n && !ON(n.g) && !DONE(n.g), me = n && one && n.all.find((x) => x.id === one), show = soon ? "soon" : me ? "one" : "duel";
-    root.dataset.view = on ? "game" : "wall"; root.dataset.cam = over && show === "duel" ? "over" : "feed"; const f = document.activeElement, keep = f && f.closest("#znGames,#znRank,#znSaves,#znHeat,#znWall,#znDuel") && ["g", "s", "p"].map((k) => f.dataset[k] && [f.parentElement.closest("[id]").id, k, f.dataset[k]]).find(Boolean);
+    root.dataset.view = on ? "game" : "wall"; root.dataset.cam = over && show === "duel" ? "over" : "feed"; const f = document.activeElement, keep = f && f.closest("#znGames,#znLog,#znRank,#znSaves,#znHeat,#znWall,#znDuel") && ["g", "s", "p"].map((k) => f.dataset[k] && [f.parentElement.closest("[id]").id, k, f.dataset[k]]).find(Boolean);
     root.dataset.wall = clean ? "clean" : over ? "over" : "feed"; days(); root.querySelectorAll("#znViews [data-cam]").forEach((b) => { const c = b.dataset.cam; b.hidden = show !== "duel"; b.setAttribute("aria-pressed", c === (!n && clean ? "clean" : over ? "over" : "feed")); }); q("#znAll").setAttribute("aria-pressed", !on);
 
     root.classList.toggle("many", N.length > 12); set(q("#znGames"), N.map(gm).join(""));
@@ -211,7 +211,7 @@
       if (show !== "duel") { feed.show([], null, true); seenGame = ""; }
     }
     const look_ = [on, over, show, W, H, phone, n && n.away].join(); if (look_ !== laid) { laid = look_; lay(); frames(n); }
-    q("#znSide").hidden = !G.length; card(); wall(n ? [] : N, fresh);
+    q("#znSide").hidden = !N.length; card(); wall(n ? [] : N, fresh);
     set(q("#znRank"), rank(G)); set(q("#znSaves"), top(best)); set(q("#znHeat"), heatHtml(hot(G, live))); q("#znLate").hidden = !spare || !!re || !!off; alerts(); turn(0);
     const every = [...fresh.values()].flat(), logo = q("#znAll"), beat = every.some((x) => x.goal) ? "goal" : (n ? fresh.get(n.id) : every.length && every) ? "save" : "";   // the logo: red for a goal in any game, green for a shot on screen
     if (beat && !(beat === "save" && logo.classList.contains("goal"))) { logo.classList.remove("save"); run(logo, beat); clearTimeout(rest); rest = setTimeout(() => logo.classList.remove("save", "goal"), 3000); }
@@ -251,20 +251,44 @@
     const fresh = l.filter((x) => !bells.has(x.id));
     fresh.reverse().forEach((x) => { const e = document.createElement("button"); e.type = "button"; e.className = "zn-a"; e.dataset.g = x.game; e.style.setProperty("--k", GLOW[x.kind] || "var(--sv)"); e.innerHTML = "<span></span><b></b><small></small>"; bells.set(x.id, e); quiet(x) ? box.append(e) : box.prepend(e); if (!first && !quiet(x)) run(e, "new"); });
     l.forEach((x) => [x.title, x.name, x.note].forEach((v, i) => { const c = bells.get(x.id).children[i]; if (c.textContent !== v) c.textContent = v; }));
-    box.hidden = !l.length;
+    box.hidden = !l.length; log(new Set(l.map((x) => x.id)));
     tiles.forEach((t, id) => { const x = l.find((y) => y.game === id), e = t.e, was = e.dataset.al || ""; if (was === (x ? x.id : "")) return; if (!x) { delete e.dataset.al; e.classList.remove("al", "ping"); return; } e.dataset.al = x.id; e.style.setProperty("--k", GLOW[x.kind] || "var(--sv)"); q(".tag", e).textContent = x.brief; e.classList.add("al"); if (!first && !quiet(x) && fresh.includes(x)) run(e, "ping"); });
   }
+  /* Latest Alerts (Goldy, 2027-01-01): goals, big saves, wins, shutouts and every alert from goalie-alerts.js, newest first. The ones happening now are the panels above it.
+     The feed gives no time of day, so a moment that was there when the page opened gets an estimate from its game's start, and a new one the time it came in */
+  const WON = "#ffc53d", stamps = new Map(), SHORT = 5; let more = "", logDay = "";
+  function happened(n) {
+    const g = n.g, r = plays.get(n.id), read = off || re ? g.read : r, bell = (read || {}).bell, out = [], add = (id, s, kind, name, note, c, to) => out.push({ id: `${n.id}-${id}`, s, kind, name, note, c, to, n }), when_ = (s) => `P${Math.min(4, Math.floor(Math.max(0, s - 1) / 1200) + 1)}`.replace("P4", "OT");
+    n.shots.forEach((x) => { const gl = n.all.find((y) => y.id === x.g); if (x.goal) add(x.key, x.s, `Goal on ${gl ? h(short(gl.name)) : ""}`, short(x.by) || (x.home ? n.away : n.home), when_(x.s), "var(--bad,#ff7168)", `data-s="${x.key}" data-of="${n.id}"`); else if (gl && x.xg >= HUGE) add(x.key, x.s, `Big Save, ${chance(x)} odds`, short(gl.name), when_(x.s), "var(--sv)", `data-s="${x.key}" data-of="${n.id}"`); });
+    ((read || {}).goals || []).filter((x) => x.open && !re).forEach((x) => add(`en${x.s}`, x.s, "Empty Net Goal", short(x.by) || (x.home ? n.home : n.away), when_(x.s), "var(--bad,#ff7168)", `data-g="${n.id}"`));
+    if (!re && bell) bell.list.forEach((a) => add(a.id, a.at ?? 0, a.title, short(a.name) || a.team, when_(a.at ?? 0), GLOW[a.kind] || "var(--sv)", `data-p="${a.goalie}" data-of="${n.id}"`));
+    if (DONE(g) && g.as !== g.hs && n.all.length) {
+      // the win goes to the one goalie that club used; when two played the feed doesn't say who gets it, so the club is named
+      const home = +(g.hs > g.as), end = Math.max(3600, ...n.shots.map((s) => s.s)) + 1, one = (i) => { const u = bell ? bell.used[i] : n.all.filter((y) => y.team === (i ? n.home : n.away)); return u.length === 1 ? n.all.find((y) => y.id === u[0].id) : null; };
+      const zero = [0, 1].filter((i) => { const x = one(i); return x && x.s.length && !x.ga && !((read || {}).goals || []).some((y) => y.home === 1 - i); }); zero.forEach((i) => { const x = one(i); add(`so${i}`, end + 1, "Shutout", short(x.name), `${x.sv} SV`, WON, `data-p="${x.id}" data-of="${n.id}"`); });
+      if (!zero.includes(home)) { const x = one(home); add("win", end, "Win", x ? short(x.name) : home ? n.home : n.away, `${Math.max(g.as, g.hs)}–${Math.min(g.as, g.hs)}`, WON, x ? `data-p="${x.id}" data-of="${n.id}"` : `data-g="${n.id}"`); }
+    }
+    return out;
+  }
+  function log(up) {
+    const box = q("#znLog"), key = re ? "re" : off ? off.date : day, first = key !== logDay || !when; if (key !== logDay) { logDay = key; stamps.clear(); more = ""; } const now = Date.now();
+    const l = N.flatMap(happened).filter((x) => !up.has(x.id.slice(`${x.n.id}-`.length))); l.forEach((x) => { x.fresh = !stamps.has(x.id) && !first; if (!stamps.has(x.id)) stamps.set(x.id, first ? Math.min(now, Date.parse(x.n.g.start) + 6e5 + x.s * 1900 + Math.min(3, Math.floor(x.s / 1200)) * 111e4) : now); });
+    l.sort((a, b) => (re ? b.s - a.s : stamps.get(b.id) - stamps.get(a.id) || b.s - a.s)); const all = more === "log", keep = all ? l : l.slice(0, Math.max(3, SHORT - q("#znAlerts").childElementCount)), soon = N.filter((n) => !ON(n.g) && !DONE(n.g)).map((n) => n.g.start).sort()[0];
+    set(box, keep.map((x) => `<button type="button" class="zn-s${x.fresh ? " new" : ""}" ${x.to} style="--k:${x.c}"><b>${h(x.name)}</b><strong>${x.note}</strong><small>${x.kind}</small></button>`).join("") || (q("#znAlerts").hidden ? `<p>${soon ? `Starts ${clock(soon)}` : "None yet"}</p>` : "")); more_(q("#znLogMore"), "log", l.length, keep.length);
+  }
+  const more_ = (b, k, n, shown) => { const open = more === k; b.hidden = !open && n <= shown; b.setAttribute("aria-expanded", open); set(b, open ? "Show Less" : `Show All ${n}`); };
   let page = 0, turnAt = Date.now();
   function turn(step, to) {
-    const V = ["#znRank", "#znSaves", "#znHeat"].map((x) => q(x)).filter((e) => e.childElementCount > 1); if (!V.length) return;
+    const V = ["#znRank", "#znSaves", "#znHeat"].map((x) => q(x)).filter((e) => e.childElementCount > 1); q("#znSide").dataset.more = more; q("#znStats").hidden = !V.length; if (!V.length) return;
     if (step || to != null) turnAt = Date.now(); page = to != null ? to : (page + step) % V.length; if (page >= V.length) page = 0;
     root.querySelectorAll("#znStats .v").forEach((e) => e.classList.toggle("on", e === V[page]));
+    const len = V[page].querySelectorAll("button:not(.zn-l)").length; q("#znSide").dataset.more = more; more_(q("#znStatMore"), "stats", len, SHORT);
     if (set(q("#znTurn"), V.length > 1 ? V.map((e, i) => `<button type="button" data-turn="${i}" aria-label="${e.querySelector("h2").firstChild.textContent}"><i></i></button>`).join("") : "") || step || to != null) q("#znTurn").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === page));
   }
   setInterval(() => {
     if (document.hidden || calm) return; const s = q("#znSide"); if (s.hidden || on) return;
     const box = q("#znAlerts"); if (box.scrollHeight > box.clientHeight + 4 && !box.matches(":hover,:focus-within")) { const f = box.firstElementChild; f.animate([{ marginTop: 0 }, { marginTop: `-${f.offsetHeight + 8}px`, opacity: 0 }], { duration: 500, easing: "ease-in-out" }).onfinish = () => box.append(f); }
-    if (q("#znStats").matches(":hover,:focus-within")) turnAt = Date.now(); else if (Date.now() - turnAt > 8000) turn(1);
+    if (more || q("#znStats").matches(":hover,:focus-within")) turnAt = Date.now(); else if (Date.now() - turnAt > 8000) turn(1);
   }, 4000);
   function wall(N, fresh) {
     const box = q("#znWall"), cam = clean ? "clean" : over ? "plan" : "tile"; if (box.dataset.cam !== cam) { box.dataset.cam = cam; tiles.forEach((t) => t.e.remove()); tiles.clear(); } if (!N.length) { if (!on) { tiles.forEach((t) => t.e.remove()); tiles.clear(); } return; }
@@ -337,7 +361,7 @@
     const mineDay = off = !d || d === today() ? null : { date: d, games: (DAYS[d] || []).filter((g) => TEAMS[g[1]] && TEAMS[g[2]]).map(([id, away, home, start, as, hs, last]) => seen.get(id) || { id, away, home, start, state: as == null ? "FUT" : "OFF", as: as || 0, hs: hs || 0, last, period: 3 }) };
     clear(); q("#znAlerts").seen = 0; draw(); if (!off) return poll();
     await Promise.all(mineDay.games.filter((g) => !g.read && (DONE(g) || Date.parse(g.start) < Date.now())).map(async (g) => {
-      try { const p = await read(`/game/${g.id}`), r = ready(LIVE_READ.game(p), g.id), o = p.periodDescriptor || {}; if (!["OFF", "FINAL"].includes(p.gameState)) return;
+      try { const p = await read(`/game/${g.id}`), r = { ...ready(LIVE_READ.game(p), g.id), bell: BELL && BELL.plays(p, FIRSTS) }, o = p.periodDescriptor || {}; if (!["OFF", "FINAL"].includes(p.gameState)) return;
         Object.assign(g, { read: r, state: "OFF", as: p.awayTeam.score ?? g.as, hs: p.homeTeam.score ?? g.hs, period: o.number || 3, last: (p.gameOutcome || {}).lastPeriodType || o.periodType || g.last }); seen.set(g.id, g); } catch (e) { /* the final score still shows; picking the day again tries again */ }
     }));
     if (off === mineDay && !re) { had.clear(); had2.clear(); draw(); }
@@ -368,6 +392,7 @@
     if (b.id === "znCal") { if (cal && !on && !root.dataset.tool && !root.dataset.play) { cal = ""; return off ? pick("") : draw(); } if (!cal) cal = within(off ? off.date : today()); return go(0); }
     if (b.dataset.day) return pick(b.dataset.day); if (b.dataset.step) { cal = within(shift(cal, +b.dataset.step)); return draw(); }
     if (b.id === "znReplay") return replay(); if (b.id === "znTV") return television(!tv);
+    if (b.dataset.more) { more = more === b.dataset.more ? "" : b.dataset.more; draw(); return turn(0, page); }
     if (b.dataset.turn) return turn(0, +b.dataset.turn); if (b.dataset.cam) { const c = b.dataset.cam; if (c === "clean") { clean = true; over = false; picked = null; if (on) return go(0); return draw(); } if (!on) clean = false; over = c === "over"; picked = null; return draw(); } if ("shut" in b.dataset) { picked = null; return card(); }
     if (b.id === "znPop") return void window.open(location.href, "goaliezone", "popup,width=1440,height=900");
     let { g, p, s, of } = b.dataset; const row = s && e.detail && b.closest(".tl"); if (row) s = [...row.querySelectorAll("button")].map((x) => { const r = x.getBoundingClientRect(); return [Math.abs(e.clientX - r.left - r.width / 2), x.dataset.s]; }).sort((x, y) => x[0] - y[0])[0][1];   // goals close together: the nearest one
@@ -389,6 +414,17 @@
     grp.onclick = () => promo.showModal(); promo.onclick = () => promo.close();
     addEventListener("keydown", (e) => { if (promo.open && e.key === "Escape") e.stopImmediatePropagation(); }, true); // Escape closes only the picture
   }
+  /* Patch Notes (Goldy, 2027-01-01): GoalieZone's own, from nhl/patch-notes.md */
+  const notes = document.getElementById("znNotes");
+  q("#znNews").onclick = async () => {
+    notes.showModal(); const box = notes.querySelector("div"); if (box.childElementCount) return;
+    try {
+      const t = await fetch(new URL("nhl/patch-notes.md", HERE), { cache: "no-cache" }).then((r) => { if (!r.ok) throw 0; return r.text(); }), bold = (s) => h(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+      box.innerHTML = t.replace(/<!--[\s\S]*?-->/g, "").split(/^## /m).slice(1).map((d) => { const [name, ...l] = d.trim().split("\n"); return `<section><h3>${h(name)}</h3><ul>${l.filter((x) => x.startsWith("- ")).map((x) => `<li>${bold(x.slice(2))}</li>`).join("")}</ul></section>`; }).join("");
+    } catch (e) { box.textContent = "The notes aren't loading. Try again in a minute."; }
+  };
+  notes.onclick = (e) => { if (e.target === notes || e.target.closest("button")) notes.close(); };
+  addEventListener("keydown", (e) => { if (notes.open && e.key === "Escape") e.stopImmediatePropagation(); }, true);
   let sized = 0; addEventListener("resize", () => { clearTimeout(sized); sized = setTimeout(() => { stage(); draw(); settings(); }, 120); });
   if (window.opener || window.name === "goaliezone" || !matchMedia("(hover:hover)").matches) q("#znPop").hidden = true;
   const again = location.hash === "#replay", asked = new URLSearchParams(location.search).get("date"), game = on; stage(); draw(); await poll(); if (again) return replay();
