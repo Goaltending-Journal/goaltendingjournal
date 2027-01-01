@@ -48,6 +48,6 @@
     const b = e.target.closest("button"); if (!b) return; if (b.dataset.n) { if (!e.detail) tap(b); } else if (b.classList.contains("go")) deal();
     else if (b.dataset.room) { enter(b.dataset.room); q(`[data-room=${room}]`).focus(); } else if (b.dataset.f) { skin = +b.dataset.f; redraw(); q(`[data-f="${skin}"]`).focus(); }
   });
-  root.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || box.contains(b) || !e.isTrusted) return; if (b === mini) open(box.hidden); else if (!box.hidden && (b.dataset.cam || b.dataset.g || b.dataset.p || b.dataset.s || b.id === "znTV" || b.id === "znReplay")) open(false); });
+  root.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || box.contains(b) || !e.isTrusted) return; if (b === mini) open(box.hidden); else if (!box.hidden && (b.dataset.cam || b.dataset.g || b.dataset.p || b.dataset.s || b.id === "znTV" || b.id === "znReplay" || b.id === "znCal")) open(false); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) open(false); });
 })();

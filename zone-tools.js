@@ -1,9 +1,9 @@
-/* Depth Charts, the Season Oracle, the Stats Super Grid and the Scoring Heat Map inside GoalieZone (Goldy, 2026-12-31: "built into GoalieZone", "keep the frames intact as much as possible").
+/* Depth Charts, the Season Oracle, Super Grids and Scoring Maps inside GoalieZone (Goldy, 2026-12-31: "built into GoalieZone", "keep the frames intact as much as possible").
    They are the same views as on goalies.html, shown in the middle of the stage by loading that page as goalies.html?zone (zone-tools.css takes away
    its menu, header and footer), so the daily numbers, the club frames and the globe stay in one place. Nothing loads until one is opened.
-   Addresses: #depth-charts, #season-oracle, #super-grid and #heat-map. */
+   Addresses: #depth-charts, #season-oracle, #super-grids and #scoring-maps. */
 (() => {
-  const root = document.getElementById("zone"), box = document.getElementById("znTool"), view = box.querySelector("iframe"), TOOLS = { "depth-charts": ["tmSec", "Depth Charts"], "season-oracle": ["orSec", "Season Oracle"], "super-grid": ["sgSec", "Stats Super Grid"], "heat-map": ["gmSec", "Scoring Heat Map"] };
+  const root = document.getElementById("zone"), box = document.getElementById("znTool"), view = box.querySelector("iframe"), TOOLS = { "depth-charts": ["tmSec", "Depth Charts"], "season-oracle": ["orSec", "Season Oracle"], "super-grids": ["sgSec", "Super Grids"], "scoring-maps": ["gmSec", "Scoring Maps"] };
   const btns = [...root.querySelectorAll("#znMore [data-tool]")]; let on = "";
   const team = () => (window.ZONE_MINE && ZONE_MINE.team()) || "";
   const address = (h) => history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
@@ -21,7 +21,7 @@
   // a game, a camera, the logo, the Vault or TV mode takes the stage back
   root.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b || !e.isTrusted) return;
-    if (b.dataset.tool) open(b.dataset.tool === on ? "" : b.dataset.tool); else if (on && (b.dataset.cam || b.dataset.g || b.dataset.p || b.dataset.s || ["znTV", "znReplay", "znMini"].includes(b.id))) open("");
+    if (b.dataset.tool) open(b.dataset.tool === on ? "" : b.dataset.tool); else if (on && (b.dataset.cam || b.dataset.g || b.dataset.p || b.dataset.s || ["znTV", "znReplay", "znMini", "znCal"].includes(b.id))) open("");
   });
   root.addEventListener("mine", () => { const w = view.src && view.contentWindow; if (team() && w && w.GRP_CLUB) w.GRP_CLUB(team()); });   // a new favorite team in Settings
   addEventListener("keydown", (e) => { if (e.key === "Escape" && on) open(""); });

@@ -1,4 +1,4 @@
-/* goalies.html?zone: Depth Charts, the Season Oracle, the Stats Super Grid and the Scoring Heat Map as they look inside GoalieZone (zone-tools.js). Everything here is scoped to .inzone. */
+/* goalies.html?zone: Depth Charts, the Season Oracle, Super Grids and Scoring Maps as they look inside GoalieZone (zone-tools.js). Everything here is scoped to .inzone. */
 .inzone,.inzone body{background:#04080b!important}.inzone body::before,.inzone body::after{display:none}
 .inzone :is(.topbar,.lid,.grail,.site-foot,.night-sky,.skip){display:none!important}
 .inzone body{margin:0;padding:0;min-height:0}

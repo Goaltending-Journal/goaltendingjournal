@@ -1,4 +1,4 @@
-/* 3D view of the Scoring Heat Map on goalies.html, drawn with three.js (loaded from jsDelivr when the 3D view is shown).
+/* 3D view of Scoring Maps on goalies.html, drawn with three.js (loaded from jsDelivr when the 3D view is shown).
    Same data and filters as the flat map: its contour steps and lines (Goldy's pick, 2026-12-22, in place of hexagon columns) are
    draped over the ice, which rises where more goals (or shots) come from, and each goal is a thin pin standing on the surface
    where it was shot from, in its Broadcast Steel shot-type colour

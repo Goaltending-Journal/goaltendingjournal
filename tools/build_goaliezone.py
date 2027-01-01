@@ -21,7 +21,7 @@ needed = set(re.findall(r'(?:src|href)="\.\./([^"#?]+\.(?:js|css|png|ico|svg|jso
 needed |= {"team-colours.json", "data/depth/goalie-numbers.json", "data/impact/xg-trees.json", "data/depth/minor-colours.json", "data/minors/numbers.json", "goalie-careers-data.js", "goal-map-3d.js"}
 needed |= {str(f.relative_to(ROOT)) for f in (ROOT / "data/nst").glob("*") if f.is_file()}
 
-# Depth Charts, the Season Oracle, the Stats Super Grid and the Scoring Heat Map: goalies.html, shown inside the page by zone-tools.js, with its own files and what its scripts fetch
+# Depth Charts, the Season Oracle, Super Grids and Scoring Maps: goalies.html, shown inside the page by zone-tools.js, with its own files and what its scripts fetch
 tools = (ROOT / "goalies.html").read_text()
 needed |= {f for f in re.findall(r'(?:src|href)="([^"#?:]+\.(?:js|css))"', tools)}
 

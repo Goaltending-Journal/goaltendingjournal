@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="dossier-frame.css">
 <link rel="stylesheet" href="nhl-oracle.css">
 <script>/* Depth Charts, the Season Oracle, the Super Grid and the heat map live on GoalieZone (Goldy, 2026-12-31), so old links to them go there. They stay in this file because GoalieZone shows them from it */
-window.GZ_MOVED=new URLSearchParams(location.search).has("zone")?{}:{lvSec:"",tmSec:"#depth-charts",orSec:"#season-oracle",sgSec:"#super-grid",gmSec:"#heat-map",dzSec:"#heat-map"};
+window.GZ_MOVED=new URLSearchParams(location.search).has("zone")?{}:{lvSec:"",tmSec:"#depth-charts",orSec:"#season-oracle",sgSec:"#super-grids",gmSec:"#scoring-maps",dzSec:"#scoring-maps"};
 if(location.hash.slice(1) in GZ_MOVED)location.replace("https://goaliezone.tv/"+GZ_MOVED[location.hash.slice(1)])</script>
 <script>/* goalies.html?zone is the same page shown inside GoalieZone (zone-tools.js): only the open toolkit, no menu, header or footer (zone-tools.css) */
 if(new URLSearchParams(location.search).has("zone")){const d=document.documentElement;d.classList.add("inzone");d.dataset.always="dark";
@@ -776,12 +776,13 @@ tbody tr:last-child td{border-bottom:0}
         <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 11l6-3v8l-6-3"/></svg><b>Scout</b><span>One game from the broadcast seats, with every shot marked on the ice.</span></a></li>
         <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8a5 5 0 0 1 5 5v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2a5 5 0 0 1 5-5zM12 6v12"/></svg><b>Overhead</b><span>Both creases from straight above, with every shot each goalie has faced.</span></a></li>
         <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a5.500 5.500 0 0 1 5.500 5.500c0 5 2 6.500 2 6.500h-15s2-1.500 2-6.500A5.500 5.500 0 0 1 12 4zM10 19.500h4"/></svg><b>Goalie Alerts</b><span>The screen lights up for goalie points, shutouts, first NHL starts and more.</span></a></li>
+        <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8.500 3.500V8M15.500 3.500V8M8 14.500h2.500M13.500 14.500H16"/></svg><b>Calendar</b><span>Look back at any night this season, or ahead at the games to come.</span></a></li>
     </ul></div>
     <div class="gzi"><h3>Season</h3><ul>
         <li><a href="https://goaliezone.tv/#depth-charts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9 11.5h6M9 14.5h6"/></svg><b>Depth Charts</b><span>Every club's goalies, contracts and goaltending staff, plus how its team defense holds up.</span></a></li>
         <li><a href="https://goaliezone.tv/#season-oracle" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg><b>Season Oracle</b><span>Every goalie on one globe. Pick a name to see their season at a glance.</span></a></li>
-        <li><a href="https://goaliezone.tv/#super-grid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.500h17v15h-17zM3.500 9.500h17M3.500 14.500h17M9 4.500v15M15 4.500v15"/></svg><b>Stats Super Grid</b><span>Every number we track for every goalie, in one table you can sort and compare.</span></a></li>
-        <li><a href="https://goaliezone.tv/#heat-map" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20V6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V20"/><circle cx="9" cy="11" r="1.600"/><circle cx="15" cy="15.5" r="1.600"/></svg><b>Scoring Heat Map</b><span>Where goals are scored from, for the whole league or one goalie, in 2D or 3D.</span></a></li>
+        <li><a href="https://goaliezone.tv/#super-grids" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.500h17v15h-17zM3.500 9.500h17M3.500 14.500h17M9 4.500v15M15 4.500v15"/></svg><b>Super Grids</b><span>Every number we track for every goalie, in one table you can sort and compare.</span></a></li>
+        <li><a href="https://goaliezone.tv/#scoring-maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20V6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V20"/><circle cx="9" cy="11" r="1.600"/><circle cx="15" cy="15.5" r="1.600"/></svg><b>Scoring Maps</b><span>Where goals are scored from, for the whole league or one goalie, in 2D or 3D.</span></a></li>
     </ul></div>
     <div class="gzi"><h3>Yours</h3><ul>
         <li><a href="https://goaliezone.tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500h16v14H4zM7 18.500v2M17 18.500v2M8.500 11.500a3.500 3.500 0 1 0 7 0a3.500 3.500 0 1 0-7 0zM12 8v-1.500M12 16.500V15M8.500 11.500H7M17 11.500h-1.500"/></svg><b>My Vault</b><span>Your frames, jerseys and games in one place.</span></a></li>
@@ -833,7 +834,7 @@ tbody tr:last-child td{border-bottom:0}
   </section>
 
   <section id="gmSec">
-    <div class="sec-h"><h2>Scoring Heat Map</h2><span class="note" id="gmNote"></span></div>
+    <div class="sec-h"><h2>Scoring Maps</h2><span class="note" id="gmNote"></span></div>
     <div class="zone-card">
     <div class="zone-top">
       <div class="field"><label for="gmGoalie">Goalie</label><select id="gmGoalie"><option value="">All goalies (league)</option></select></div>
@@ -901,7 +902,7 @@ tbody tr:last-child td{border-bottom:0}
         <div class="s1-sum" data-sum="3" aria-live="polite"></div>
         <div class="s1-dz" id="s1-dz"></div>
         <div class="viz" id="s1-hdBox"><h4>High Danger vs. Everything Else</h4><div class="chart" id="c-s1hd"></div></div>
-        <dl class="s1-use"><div><dt>What it tells you</dt><dd>Which kinds of shots a goalie handles well.</dd></div><div><dt>What it misses</dt><dd>Screens, passes and who is shooting.</dd></div><div><dt>For coaches</dt><dd>Find the level that stands out, then <a href="https://goaliezone.tv/#heat-map" target="_blank" rel="noopener">see where it happens</a> and go to the video.</dd></div></dl>
+        <dl class="s1-use"><div><dt>What it tells you</dt><dd>Which kinds of shots a goalie handles well.</dd></div><div><dt>What it misses</dt><dd>Screens, passes and who is shooting.</dd></div><div><dt>For coaches</dt><dd>Find the level that stands out, then <a href="https://goaliezone.tv/#scoring-maps" target="_blank" rel="noopener">see where it happens</a> and go to the video.</dd></div></dl>
       </div>
     </article>
     <article class="s1-l" id="gsaxSec" aria-labelledby="h-gsaxSec">
@@ -978,7 +979,7 @@ tbody tr:last-child td{border-bottom:0}
         <div><dt><a href="https://evolving-hockey.com" target="_blank" rel="noopener noreferrer">Evolving-Hockey</a></dt><dd>GSAx and dFSv%, the same idea shown as a Save %.</dd></div>
       </dl>
       <p class="s1-go"><a href="https://goaliezone.tv/#season-oracle" target="_blank" rel="noopener">See every stat for one goalie in the Season Oracle →</a></p>
-      <p class="s1-go"><a href="https://goaliezone.tv/#super-grid" target="_blank" rel="noopener">Compare every goalie in the Stats Super Grid →</a></p>
+      <p class="s1-go"><a href="https://goaliezone.tv/#super-grids" target="_blank" rel="noopener">Compare every goalie in Super Grids →</a></p>
       <p class="s1-cap" id="nstNote"></p>
     </div>
   </section>
@@ -986,10 +987,10 @@ tbody tr:last-child td{border-bottom:0}
   <!-- Super Grid (Goldy, 2026-12-27): every number for every goalie, moved out of Advanced Stats 101. super-grid.js/.css, data by build_super_grid.py -->
   <section id="sgSec" aria-labelledby="h-sg">
     <span id="s1-all"></span><span id="nstTbl"></span><!-- old links to the table in Advanced Stats 101 -->
-    <header class="sg-h"><div><h2 id="h-sg">Stats Super Grid</h2><p>Every number we track, for every goalie in the NHL this season.</p></div></header>
+    <header class="sg-h"><div><h2 id="h-sg">Super Grids</h2><p>Every number we track, for every goalie in the NHL this season.</p></div></header>
     <div id="sgGroups" role="group" aria-label="Stats to show"></div>
     <div class="sg-bar"><input id="sgQ" type="search" placeholder="Name or team" aria-label="Search goalies"><select id="sgTeam" aria-label="Team"></select><select id="sgMin" aria-label="Shots faced"></select><button type="button" id="sgClear" hidden>Clear Pins</button><div class="seg" role="group" aria-label="View" id="sgView"></div><button type="button" id="sgFull">Full Screen</button></div>
-    <div id="sgWrap" tabindex="0" role="region" aria-label="Stats Super Grid table"><table id="sgTbl"><thead></thead><tbody></tbody></table></div>
+    <div id="sgWrap" tabindex="0" role="region" aria-label="Super Grids table"><table id="sgTbl"><thead></thead><tbody></tbody></table></div>
     <p class="s1-cap" style="margin-top:12px">Data courtesy of <a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a></p>
   </section>
 
