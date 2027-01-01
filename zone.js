@@ -9,7 +9,7 @@
   const json = (f) => fetch(new URL(f, HERE)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }), read = async (p) => { const r = await fetch(RELAY + p, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
   const root = q("#zone"), set = (e, html) => { if (e.was !== html) { e.innerHTML = html; e.was = html; return true; } };
   const LG = window.ZONE_LEAGUE;   // another league than the NHL, with its own reader (zone-leagues.js); null on the NHL
-  const PLAIN = LG && !LG.model;   // no expected goals for this league: Save Percentage stands in for GSAx
+  const PLAIN = LG && !(LG.model && LG.gsax);   // no expected goals to show for this league: Save Percentage stands in for GSAx
   let model, TEAMS, NUMS;
   try { [model, { teams: TEAMS }, { numbers: NUMS }] = await Promise.all([json(LG ? LG.model || "data/impact/xg-trees.json" : "data/impact/xg-trees.json"), json("team-colours.json"), json("data/depth/goalie-numbers.json").catch(() => ({ numbers: {} }))]); }
   catch (e) { q("#znState").textContent = "The page didn't load fully. Reload to try again."; return; }

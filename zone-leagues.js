@@ -4,7 +4,7 @@
    A reader has:  night(read)     the day on screen: { day, games: [{ id, state, start, away, home, as, hs, last }] }
                   game(read, g)   one game: { g: what changed about the game, r: { goalies, shots, goals } }
    The NHL's expected goals model doesn't fit another league, so each one names its own: `model` is the file and s.f on a shot holds its facts, in the file's order.
-   A league without `model` shows Save Percentage where the NHL has GSAx. */
+   A league without `model`, or with `gsax` false, shows Save Percentage where the NHL has GSAx. */
 (() => {
   const LIVE = false, KEY = "goaliezone-league", box = document.getElementById("znRail"), ask = new URLSearchParams(location.search);
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* private windows start on the NHL */ } return null; };
@@ -21,6 +21,8 @@
     name: "SHL", full: "Swedish Hockey League", model: "data/impact/shl-xg-trees.json",   // trained on 1,281 SHL games, 2023-24 on; its `meta` says what each fact is
     // goals for every expected goal this season: 936 on 873.4, 189 games to 30 December 2026. With it a season's GSAx adds up to zero, as the NHL's scale does. Work it out again now and then
     scale: 1.072,
+    // OFF: this season's saves are plotted further out to the side than in the seasons before, and goals are not, so goalies can't be compared fairly until we know why. True shows chances and GSAx
+    gsax: false,
     // [name, sweater, trim, its color on a dark page]. Hex values from teamcolorcodes.com; Brynäs's gold is from its logo (logotyp.us). Djurgården (blue, yellow) and Björklöven (green, yellow): no published hex found, so the shade was picked to fit the colors
     clubs: { BIF: ["Brynäs", "#000000", "#F3C644", "#F3C644"], DIF: ["Djurgården", "#1B3F8B", "#FFD200", "#4F7FDB"], FBK: ["Färjestad", "#009B5E", "#FFD121", "#00B46E"], FHC: ["Frölunda", "#00573F", "#C8102E", "#1E9A74"], HV71: ["HV71", "#0C2950", "#FCD213", "#FCD213"], IFB: ["Björklöven", "#00703C", "#FFD200", "#21A562"], LHC: ["Linköping", "#003690", "#B4C9E8", "#5B8BE8"], LHF: ["Luleå", "#1D1D1B", "#E30613", "#E30613"], MIF: ["Malmö", "#000000", "#ED1C24", "#ED1C24"],
       "ÖRE": ["Örebro", "#000000", "#ED1737", "#F0465E"], RBK: ["Rögle", "#118235", "#F8B30A", "#25A84F"], SKE: ["Skellefteå", "#000000", "#FFC323", "#FFC323"], TIK: ["Timrå", "#EB2B2E", "#264FA6", "#EB2B2E"], VLH: ["Växjö", "#013A80", "#F37835", "#F37835"] },
