@@ -27,15 +27,22 @@
   const status = (g) => DONE(g) ? `Final${g.last === "OT" ? ", OT" : g.last === "SO" ? ", SO" : ""}` : !ON(g) ? kick(g.start) : g.type === "SO" ? "Shootout" : `${g.break ? "End of " : ""}${g.type === "OT" ? "OT" : ["", "1st", "2nd", "3rd"][g.period] || "OT"}${g.break || !g.clock ? "" : ` ${g.clock.replace(/^0/, "")}`}`;
   const at = (x) => { const t = x.s - (x.p - 1) * 1200; return `${["", "1st", "2nd", "3rd"][x.p] || "OT"} ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
 
-  const BELL = LG ? null : window.GOALIE_ALERTS, FIRSTS = window.GOALIE_FIRSTS || {};   // which moments are worth an alert: goalie-alerts.js
+  const BELL = window.GOALIE_ALERTS, FIRSTS = (!LG && window.GOALIE_FIRSTS) || {};   // which moments are worth an alert: goalie-alerts.js
 
-  const FACES = !LG, blank = new Set(); root.toggleAttribute("data-faces", FACES); const BOX = FACES; root.toggleAttribute("data-box", BOX);   // the one switch for the headshots and the scroller: false brings the jerseys and the Latest list back
-  // the goalies' own NHL headshots, everywhere but the Depth Charts and the Radar (Goldy, 2027-01-01); the NHL only. They stay on the NHL's own server. No picture (a call-up, an emergency goalie, a goalie new to the club, nobody named yet): the jersey, as before
-  const mug = (g, iso = (N[0] || { g: {} }).g.start) => { const d = new Date(iso || Date.now()), y = d.getUTCFullYear() - (d.getUTCMonth() < 7); return FACES ? GRP_JERSEY.mug(`${y}${y + 1}`, g.team, g.id) : ""; }, worn_ = new Map();
+  const FACES = true, blank = new Set(); root.toggleAttribute("data-faces", FACES); const BOX = FACES; root.toggleAttribute("data-box", BOX);   // the one switch for the headshots and the scroller: false brings the jerseys and the Latest list back
+  // the goalies' own NHL headshots, everywhere but the Depth Charts and the Radar (Goldy, 2027-01-01); the NHL only, another league wears its jerseys. They stay on the NHL's own server. No picture (a call-up, an emergency goalie, a goalie new to the club, nobody named yet): the jersey, as before
+  const mug = (g, iso = (N[0] || { g: {} }).g.start) => { const d = new Date(iso || Date.now()), y = d.getUTCFullYear() - (d.getUTCMonth() < 7); return FACES && !LG ? GRP_JERSEY.mug(`${y}${y + 1}`, g.team, g.id) : ""; }, worn_ = new Map();
   const head = (g, slot) => { const src = mug(g); if (!src || blank.has(src)) return big(g, slot); worn_.set(src + slot, () => big(g, slot)); return `<img class="hs" data-slot="${slot}" src="${src}" alt="${h(g.name)}" referrerpolicy="no-referrer">`; };
 
   /* ---------- reading ---------- */
   const ready = (r, id) => { r.shots.forEach((s, i) => { s.key = `${id}-${s.s}-${s.g}-${i}`; s.game = id; if (s.x != null && !LG) s.xg = LIVE_READ.xg(s, model) * SCALE; }); return r; };
+  // what goalie-alerts.js reads from the NHL's plays, from another league's own: who has been in goal, in order, and what each let in. No debuts, emergency goalies, assists or penalties: these feeds don't tell
+  const ring = (g, r) => {
+    const met = (id) => Math.min(...r.shots.filter((s) => s.g === id).map((s) => s.s)), goals = [0, 0], ga = {}, list = []; r.goals.forEach((x) => goals[x.home]++); r.shots.forEach((s) => { if (s.goal) ga[s.g] = (ga[s.g] || 0) + 1; });
+    const used = [g.away, g.home].map((t, home) => Object.values(r.goalies).filter((x) => x.team === t).map((x) => ({ ...x, home, at: met(x.id) })).sort((a, b) => a.at - b.at || 0)), add = (kind, x, at) => list.push({ id: `${g.id}-${kind}-${x.id}-${at}`, kind, title: BELL.TITLE[kind], team: x.team, goalie: x.id, name: x.name, on: true, at, left: null });
+    used.forEach((u, home) => { u.slice(1).forEach((x) => { if (x.at < 1 / 0) add("change", x, x.at); }); r.goals.filter((y) => y.home === home).forEach((y) => { const x = u.find((z) => z.name === y.by); if (x) add("goal", x, y.s); }); });
+    return { ...r, bell: BELL && { list, code: "", used, ga, goals } };
+  };
   // a new day has come
   const turnTo = (now) => {
     if (!day || day === now) return;
@@ -73,7 +80,7 @@
   // another league: its day, then every game that is on or done. A finished game is read once
   async function league() {
     const t = await LG.night(read); turnTo(t.day); const old = new Map(games.map((g) => [g.id, g]));
-    const list = await Promise.all(t.games.map(async (g) => { const was = old.get(g.id); if (was && DONE(was) && plays.has(g.id)) return was; if (!ON(g) && !DONE(g)) return g; try { const x = await LG.game(read, g); plays.set(g.id, ready(x.r, g.id)); return { ...g, ...x.g }; } catch (e) { return was || g; } }));
+    const list = await Promise.all(t.games.map(async (g) => { const was = old.get(g.id); if (was && DONE(was) && plays.has(g.id)) return was; if (!ON(g) && !DONE(g)) return g; try { const x = await LG.game(read, g); plays.set(g.id, ring(g, ready(x.r, g.id))); return { ...g, ...x.g }; } catch (e) { return was || g; } }));
     Object.entries(t.days || {}).forEach(([d, l]) => { DAYS[d] = l.map((g) => [g.id, g.away, g.home, g.start, ...(DONE(g) ? [g.as, g.hs, g.last] : [])]); });   // fresher than the daily file
     day = t.day; games = list; for (const id of [...plays.keys()]) if (!games.some((g) => g.id === id)) plays.delete(id);
   }
@@ -304,15 +311,15 @@
      It waits under the mouse, and a new moment starts it over with a flash. The Latest list on the right has the same moments as buttons, so a screen reader skips these */
   const BXI = '<span class="pc"></span><span class="nm"></span>', DUO = `<canvas class="fr" aria-hidden="true"></canvas><span class="tag"></span><span class="bx">${BXI}</span><span class="bx">${BXI}</span><span class="m"></span><span class="tk" aria-hidden="true"><span class="ro"><span></span></span><span class="ow"></span><span class="ow"></span></span><button type="button" class="go"></button>`;
   const own = (n, g) => { const end = Math.max(3600, n.g.period > 3 ? 3900 : 0, ...n.shots.map((x) => x.s + 20)), now = ON(n.g) ? Math.max(0, ...n.shots.map((x) => x.s)) : end;
-    return `<svg viewBox="0 0 ${end} 20" preserveAspectRatio="none" shape-rendering="crispEdges"><path d="${[1200, 2400, 3600].filter((x) => x < end).map((x) => `M${x} 13V20`).join("")}" stroke="#7fa3ae90" vector-effect="non-scaling-stroke"/><path d="M0 20H${end}" stroke="${col(g.team)}" stroke-width="2" vector-effect="non-scaling-stroke"/>${n.shots.filter((x) => !!x.home === (g.team === n.home)).map((x) => `<path d="M${x.s} 20V${x.goal ? 0 : 20 - 5 - Math.min(1, (x.xg ?? .02) / .3) * 13}" stroke="var(--${x.goal ? "ga" : "sv"})"${x.g === g.id ? "" : ' opacity=".35"'} stroke-width="${x.goal ? 4 : 2}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>`; };
+    return `<svg viewBox="0 0 ${end} 20" preserveAspectRatio="none" shape-rendering="crispEdges"><path d="${[1200, 2400, 3600].filter((x) => x < end).map((x) => `M${x} 13V20`).join("")}" stroke="#7fa3ae90" vector-effect="non-scaling-stroke"/><path d="M0 20H${end}" stroke="${col(g.team)}" stroke-width="2" vector-effect="non-scaling-stroke"/>${n.shots.filter((x) => !!x.home === (g.team === n.home)).map((x) => `<path d="M${x.s} 20V${x.goal ? 0 : 20 - 5 - Math.min(1, (x.xg ?? (LG ? .1 : .02)) / .3) * 13}" stroke="var(--${x.goal ? "ga" : "sv"})"${x.g === g.id ? "" : ' opacity=".35"'} stroke-width="${x.goal ? 4 : 2}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>`; };
   function duo(t, n, soon, p, c) {
     const e = t.e; if (!t.duo) { e.innerHTML = DUO; t.duo = [...e.querySelectorAll(".bx")]; t.duo.forEach((b, i) => b.style.setProperty("--k", col(i ? n.home : n.away))); }
-    [n.a, n.b].forEach((g, i) => { const b = t.duo[i], s = start(n.g, i); set(q(".pc", b), face(g, n.g.start)); set(q(".nm", b), `<b>${g.name ? h(short(g.name)) : kit(g.team).name}</b>${soon ? `<small>${s ? (s.sure ? "Confirmed" : "Expected") : "TBD"}</small>` : ""}`); });
+    [n.a, n.b].forEach((g, i) => { const b = t.duo[i], s = start(n.g, i); set(q(".pc", b), face(g, n.g.start)); set(q(".nm", b), `<b>${g.name ? h(short(g.name)) : kit(g.team).name}</b>${soon ? `<small>${s ? (s.sure ? "Confirmed" : "Expected") : LG ? "" : "TBD"}</small>` : ""}`); });
     // each club's letters over its goals, so the score reads as the game's and never as goals one goalie allowed (Goldy, 2027-01-01)
     const side = (i) => `<span><u>${i ? n.home : n.away}</u><strong>${i ? n.g.hs : n.g.as}</strong></span>`;
-    set(q(".m", e), soon ? `<span><u>${n.away}</u></span><i>@</i><span><u>${n.home}</u></span><small>${clock(n.g.start)}</small>` : `${side(0)}<i>–</i>${side(1)}<small>${p} ${c}</small>`);
+    set(q(".m", e), soon ? `<span><u>${n.away}</u></span><i>@</i><span><u>${n.home}</u></span><small>${kick(n.g.start)}</small>` : `${side(0)}<i>–</i>${side(1)}<small>${p} ${c}</small>`);
     const go_ = q(".go", e); go_.dataset.g = n.id; go_.setAttribute("aria-label", `${n.away} ${soon ? "" : n.g.as}, ${n.home} ${soon ? clock(n.g.start) : `${n.g.hs}, ${p} ${c}`}, ${[n.a, n.b].map((g) => g.name).filter(Boolean).join(" and ")}`);
-    if (!soon && !q(".hl", e)) e.insertAdjacentHTML("beforeend", `<button type="button" class="hl" data-reel="${n.id}">${PLAY}Highlights</button>`);
+    if (!soon && !LG && !q(".hl", e)) e.insertAdjacentHTML("beforeend", `<button type="button" class="hl" data-reel="${n.id}">${PLAY}Highlights</button>`);
   }
   /* Highlights (Goldy, 2027-01-01: "a Highlights tab on the frame itself", official links only since the same night): the goals, the NHL's recap and condensed game (zone-highlights.js). Links only, each opens on NHL.com */
   const reel = document.createElement("section"); reel.id = "znReel"; reel.hidden = true; let reeled = null;
@@ -358,11 +365,11 @@
     const box = q("#znAlerts"); if (box.scrollHeight > box.clientHeight + 4 && !box.matches(":hover,:focus-within")) { const f = box.firstElementChild; f.animate([{ marginTop: 0 }, { marginTop: `-${f.offsetHeight + 8}px`, opacity: 0 }], { duration: 500, easing: "ease-in-out" }).onfinish = () => box.append(f); }
     if (more || q("#znStats").matches(":hover,:focus-within")) turnAt = Date.now(); else if (Date.now() - turnAt > 8000) turn(1);
   }, 4000);
-  // Clean with the goalies' own NHL headshots, every game in the Base frame (Goldy, 2027-01-01: "player headshots instead of jerseys", "lets use the base frames for sure"; the NHL only).
+  // Clean with the goalies' own NHL headshots, every game in the Base frame (Goldy, 2027-01-01: "player headshots instead of jerseys", "lets use the base frames for sure"). Another league has the same frames with the jerseys.
   const face = (g, iso) => { const src = mug(g, iso), none = !src || blank.has(src); return `<span class="fc${none ? " js" : ""}" style="--k:${col(g.team)}">${none ? big(g, "tile") : `<img src="${src}" alt="${h(g.name)}" referrerpolicy="no-referrer">`}</span>`; };
   root.addEventListener("error", (e) => { const i = e.target; if (i.matches && i.matches(".fc img")) { blank.add(i.getAttribute("src")); wall(N, new Map()); } else if (i.matches && i.matches("img.hs")) { const src = i.getAttribute("src"); blank.add(src); i.outerHTML = worn_.get(src + i.dataset.slot)(); } }, true);
   // the game wears the Base frame, one club's color on each side, and all of it turns to an alert's color while one is on
-  const framed = (e) => { const c = q(".fr", e); if (!c || !c.clientWidth) return; const s = Math.min(.27, c.clientWidth / 1500), x = 50 * s, v = (k) => e.style.getPropertyValue(k), k = e.matches(".al") && v("--k"); e.style.setProperty("--ft", `${112 * s - 5}px`); e.style.setProperty("--fx", `${x - 3}px`); e.style.setProperty("--fb", `${58 * s - 3}px`); A.frame(c, "deck", x, 112 * s, c.clientWidth - 2 * x, c.clientHeight - 170 * s, s, k || v("--a"), k || v("--b")); };
+  const framed = (e) => { const c = q(".fr", e); if (!c || !c.clientWidth) return; const s = Math.min(.27, c.clientWidth / 1500), x = 50 * s, v = (k) => e.style.getPropertyValue(k), on = e.matches(".al") && v("--k"), k = on && (/^var/.test(on) ? getComputedStyle(e).getPropertyValue("--sv").trim() : on); e.style.setProperty("--ft", `${112 * s - 5}px`); e.style.setProperty("--fx", `${x - 3}px`); e.style.setProperty("--fb", `${58 * s - 3}px`); A.frame(c, "deck", x, 112 * s, c.clientWidth - 2 * x, c.clientHeight - 170 * s, s, k || v("--a"), k || v("--b")); };
   function wall(N, fresh) {
     const box = q("#znWall"), cam = clean ? "clean" : over ? "plan" : "tile"; if (box.dataset.cam !== cam) { box.dataset.cam = cam; tiles.forEach((t) => t.e.remove()); tiles.clear(); } if (!N.length) { if (!on) { tiles.forEach((t) => t.e.remove()); tiles.clear(); } return; }
     N.forEach((n, i) => {
@@ -440,7 +447,7 @@
     const mineDay = off = !d || d === today() ? null : { date: d, games: (DAYS[d] || []).filter((g) => TEAMS[g[1]] && TEAMS[g[2]]).map(([id, away, home, start, as, hs, last]) => seen.get(id) || { id, away, home, start, state: as == null ? "FUT" : "OFF", as: as || 0, hs: hs || 0, last, period: 3 }) };
     clear(); q("#znAlerts").seen = 0; draw(); if (!off) return poll();
     await Promise.all(mineDay.games.filter((g) => !g.read && (DONE(g) || Date.parse(g.start) < Date.now())).map(async (g) => {
-      try { if (LG) { const x = await LG.game(read, g); if (DONE({ ...g, ...x.g })) seen.set(g.id, Object.assign(g, x.g, { read: ready(x.r, g.id) })); return; }
+      try { if (LG) { const x = await LG.game(read, g); if (DONE({ ...g, ...x.g })) seen.set(g.id, Object.assign(g, x.g, { read: ring(g, ready(x.r, g.id)) })); return; }
         const p = await read(`/game/${g.id}`), r = { ...ready(LIVE_READ.game(p), g.id), bell: BELL && BELL.plays(p, FIRSTS) }, o = p.periodDescriptor || {}; if (!["OFF", "FINAL"].includes(p.gameState)) return;
         Object.assign(g, { read: r, state: "OFF", as: p.awayTeam.score ?? g.as, hs: p.homeTeam.score ?? g.hs, period: o.number || 3, last: (p.gameOutcome || {}).lastPeriodType || o.periodType || g.last }); seen.set(g.id, g); } catch (e) { /* the final score still shows; picking the day again tries again */ }
     }));
