@@ -211,7 +211,11 @@ td.fee.no { color: var(--muted); }
 .ab-tx p a { color: var(--accent); }
 /* Credits: who did what (after the AI in Design Report on Mobbin) */
 .pn-ph { display: block; width: 100%; height: auto; }
-.cr .nm { margin: 0 0 4px; font: 600 25px/1.2 var(--display); letter-spacing: -.02em; }
+.cr-names { list-style: none; margin: 18px 0 0; padding: 30px 0 12px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+#credits .ab-tx p { text-wrap: balance; }
+.cr-names b { display: block; font: 600 21px/1.25 var(--display); letter-spacing: -.02em; color: var(--chalk); }.cr-names a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.cr-names span { display: block; margin-top: 4px; font: 15.5px/1.5 var(--f-body); color: var(--fog); }
+@media (max-width: 720px) { .cr-names { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }.cr-names b { font-size: 19px; } }
 .cr dl { margin: 0; display: grid; gap: 12px; }.cr dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 2px 24px; }
 .cr dt { font: 600 16.5px/1.6 var(--f-body); }.cr dt a { color: var(--accent); }.cr dd { margin: 0; font: 16.5px/1.6 var(--f-body); color: var(--chalk); }
 /* Get Involved: one gold line to act on in each panel */
@@ -426,7 +430,7 @@ td.fee.no { color: var(--muted); }
         <button type="button" role="tab" id="srt-jr" aria-controls="srp-jr" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/gear.jpg)"></span><b>Journals</b></button>
         <button type="button" role="tab" id="srt-rp" aria-controls="srp-rp" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/reports.jpg)"></span><b>GRP Reports</b></button>
         <button type="button" role="tab" id="srt-du" aria-controls="srp-du" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/settings.jpg); filter: grayscale(1) brightness(.5)"></span><b>Data Usage</b></button>
-        <button type="button" role="tab" id="srt-cr" aria-controls="srp-cr" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/credits.jpg); --x: 60%"></span><b>Credits</b></button>
+        <button type="button" role="tab" id="srt-cr" aria-controls="srp-cr" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/credits.jpg); --x: 50%"></span><b>Credits</b></button>
       </div>
       <div class="src-panel" role="tabpanel" id="srp-kb" aria-labelledby="srt-kb" tabindex="0">
       <div class="ab-out"><h2 id="h-resources">Knowledge Base</h2><div class="ab-tx">
@@ -526,9 +530,17 @@ td.fee.no { color: var(--muted); }
         <div><h3>Data Certainty</h3><div class="ab-tx"><p>Bars in the GSAx chart show a rough 90% range, and about 1 goalie in 10 lands outside it by luck alone. Save % ranges are empirical Bayes estimates. Each goalie starts at the league rate and moves toward their own record as shots accrue. The spread comes from 65 goalies with 500+ shots in 2025-26. Read the full methodology in <a href="#ethics">Ethics and Standards</a>.</p></div></div>
         </div>
       </div>
-      <!-- Credits (Goldy, 2027-01-01; was its own About view): Trent Swanson's photos first, then where the stats and studies come from -->
+      <!-- Credits (Goldy, 2027-01-01; was its own About view): Goldy's thank-you and names first, then where the stats and studies come from -->
       <div class="src-panel" role="tabpanel" id="srp-cr" aria-labelledby="srt-cr" tabindex="0" hidden>
-        <div class="kb-r" id="credits" style="scroll-margin-top:80px"><h3>Credits</h3><div class="ab-tx cr"><p class="nm"><a href="https://trentswanson.smugmug.com/" target="_blank" rel="noopener noreferrer">Trent Swanson</a></p><p>Mountain Town Hockey. All photos on the GRP, unless noted. See the <a href="https://trentswanson.smugmug.com/MTN-Town-Hockey-Pics/The-Goalie-Guild" target="_blank" rel="noopener noreferrer">full gallery</a>.</p></div></div>
+        <div class="kb-r" id="credits" style="scroll-margin-top:80px"><h3>Credits</h3><div class="ab-tx"><p>A special thanks to everyone who participated in the 2026 Global Goaltending Retreat. Every image on the website (except where noted) is from the event in Breckenridge, CO. To all of the coaches, demo goalies, shooters, and rink staff, thank you for helping this project come&nbsp;to&nbsp;life!</p></div></div>
+        <ul class="cr-names">
+          <li><b><a href="https://trentswanson.smugmug.com/" target="_blank" rel="noopener noreferrer">Trent Swanson</a></b><span>Mountain Town Hockey</span></li>
+          <li><b>Kaeden Edstrom</b><span>Cover Image Goalie</span></li>
+          <li><b>Hannu Nykvist</b><span>GoalieHouse, Finland</span></li>
+          <li><b>Thomas Magnusson</b><span>Sweden Hockey Federation</span></li>
+          <li><b>John Lind</b><span>Sweden Hockey Federation</span></li>
+          <li><b>GFORCE</b><span>Data Engineering Wizard</span></li>
+        </ul>
         <div class="ab-rows cr">
         <div><h3>Stats</h3><dl>
           <div><dt><a href="https://www.nhl.com/stats/" target="_blank" rel="noopener noreferrer">NHL</a></dt><dd>Season totals, bios, shots, goal locations and GoalieZone headshots</dd></div>
