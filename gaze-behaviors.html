@@ -98,6 +98,9 @@ section[id],details[id]{scroll-margin-top:84px}
 .ev{font-size:14px;color:var(--fog)}
 /* Site footer: the same line on every page */
 .mo-link{font:600 18px var(--f-display);color:var(--chalk);border-bottom:2px solid #C9A45C;padding-bottom:4px}.mo-link:hover{text-decoration:none}
+/* The study's own dot in the Master Oracle, in the open space beside the text (Goldy, 2027-01-01: "put it within the brief"); study-globe.js */
+.with-globe{position:relative}.globe{display:block;position:absolute;left:calc(100% + 30px);top:0;width:290px;height:290px}.globe canvas{display:block;width:100%;height:100%}
+@media (max-width:1100px){.globe{position:static;width:min(280px,100%);height:280px;margin:18px auto}}
 .why{border-left:3px solid var(--crease);background:var(--glass);border-radius:0 8px 8px 0;padding:10px 14px;margin-top:12px}
 /* Quiet eye stopwatches (Goldy picked A1, 2026-11-26): two dials, saves vs goals, with a 5 m / 10 m switch. */
 .qe{background:var(--boards);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:14px}
@@ -168,10 +171,11 @@ section[id],details[id]{scroll-margin-top:84px}
     <p>That legendary <a href="research.html#study-12">2006 study</a> is the one we're breaking down here.</p>
   </section>
 
-  <section class="brief" id="study" aria-labelledby="h-study">
+  <section class="brief with-globe" id="study" aria-labelledby="h-study">
     <h2 id="h-study">The Study</h2>
     <p>Panchuk D, Vickers JN. Gaze behaviors of goaltenders under spatial–temporal constraints. <i>Human Movement Science</i>. 2006;25(6):733–752. <a href="https://doi.org/10.1016/j.humov.2006.07.001" target="_blank" rel="noopener">doi:10.1016/j.humov.2006.07.001</a></p>
     <p><a class="mo-link" href="research.html#study-12">View in Master Oracle →</a></p>
+    <a class="globe" href="research.html#study-12" aria-hidden="true" tabindex="-1"><canvas data-study="12"></canvas></a>
     <h3 class="sub">Why it's Foundational:</h3>
     <p>This study is truly OG and is regarded as one of the true pioneer research studies in ice hockey goaltending. It was the first-ever on-ice eye tracking study of hockey goalies and introduced the "<a href="toolkits.html#glossary">quiet eye</a>" concept to the goaltending lexicon. It's also the most cited goalie vision paper (over 200 citations) in the world, and every goalie gaze study since has built on it or tested it.</p>
     <p>More importantly, it is an underlying concept of what is universally considered one of the most crucial skills in goaltending: tracking the puck.</p>
@@ -314,5 +318,8 @@ section[id],details[id]{scroll-margin-top:84px}
 (function(){const w=document.querySelector('.where');if(!w)return;
   if('IntersectionObserver' in window){new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){w.classList.add('on');ob.disconnect();}},{threshold:.4}).observe(w);}else w.classList.add('on');})();
 </script>
+<script src="data.js"></script>
+<script src="oracle-3d-layout.js"></script>
+<script src="study-globe.js" defer></script>
 </body>
 </html>
