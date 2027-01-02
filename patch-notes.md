@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.69.7 · 1 January 2027
+
+- **Knowledge Base:** The Loop and Extreme Learning now open with the page. The separate Learning Methods tab is gone.
+
 ## v0.69.6 · 1 January 2027
 
 - **Briefs:** a cleaner page, with the title on the photo like a magazine cover.
