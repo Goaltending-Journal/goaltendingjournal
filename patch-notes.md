@@ -11,6 +11,12 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.69.6 · 1 January 2027
+
+- **Briefs:** a cleaner page, with the title on the photo like a magazine cover.
+- **The Origins of the Quiet Eye:** a new layout with a timeline, the findings as big numbers, numbered practice pointers and questions that open on a click. The small Oracle globe moved here, beside the study it points to.
+- Ethics & Standards 5.1 now says GoalieZone in place of NHL Goalie DataViz.
+
 ## v0.69.5 · 1 January 2027
 
 - Ethics & Standards 11.1 and Credits now name GoalieZone as the place that shows NHL.com headshots.

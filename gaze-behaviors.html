@@ -127,6 +127,27 @@ section[id],details[id]{scroll-margin-top:84px}
 .keys{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
 .keys li{display:flex;align-items:center;gap:6px}.keys i{width:12px;height:12px;border-radius:3px;display:inline-block}
 @media (prefers-reduced-motion: reduce){.split .seg{transition:none}}
+/* Breakouts (Goldy, 2027-01-01: "use breakout boxes or dynamic organized content to improve the flow"): headings stay in view at the left, text runs beside them, and the
+   breakouts use the page's full width. Square edges, no outlines. */
+article{gap:84px}.brief+.brief{border-top:1px solid #7fa39a59;padding-top:72px}
+.brief{max-width:none;display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:50px;font-size:17px}
+.brief>*{grid-column:2}.brief>h2{grid-column:1;grid-row:1/span 3;align-self:start;position:sticky;top:96px;margin:0;line-height:1.05}.brief>.wide{grid-column:1/-1}
+.brief .why{grid-column:1/-1;margin:0;padding:0;border:0;background:none;border-radius:0;font-size:20px;line-height:1.5;max-width:46em}
+.break{background:#16211f;padding:40px;margin:22px 0 0}:root[data-theme=light] .break{background:#e6eeeb}
+.break.duo{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:center}.brief .break .sub{font-size:26px;margin:30px 0 10px}.globe{display:block;height:320px}.globe canvas{display:block;width:100%;height:100%}
+.road{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:36px 0 0;padding:0}.road li{position:relative;padding:26px 16px 0 0;border-top:2px solid var(--line)}.road li::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--mute)}.road b{display:block;font:600 34px/1 var(--display)}.road span{display:block;margin-top:8px;color:var(--fog);font-size:15px}.road .now::before{background:var(--t-vis);box-shadow:0 0 14px var(--t-vis)}.road .now b{color:var(--t-vis)}
+.brief :is(p,li){text-wrap:pretty}.asks summary{text-wrap:balance}.brief .pic{margin:28px 0 0}.brief .pic+.findings{margin-top:36px}.pic img{border:0;border-radius:0;aspect-ratio:2/1}
+.findings.wide{list-style:none;padding:0;margin:14px 0 0;grid-template-columns:1fr 1fr;gap:44px 50px;font-size:16px}.findings li{border-top:1px solid var(--line);padding-top:22px}.num{display:block;margin-bottom:14px;font:600 64px/1 var(--display);letter-spacing:-.02em;color:var(--t-vis)}.num small{font-size:26px;letter-spacing:0}.findings li>b{display:block;margin-bottom:6px;font:600 20px/1.3 var(--display)}
+.looks{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}.looks .qe{margin:0;border:0;border-radius:0;background:#16211f;padding:32px;align-content:start}:root[data-theme=light] .looks .qe{background:#e6eeeb}.looks h3{font:600 24px/1.2 var(--display)}.split{height:84px;border-radius:0}.where .keys{display:grid;gap:10px;margin:6px 0}.where .keys b{min-width:56px;font:600 26px/1 var(--display)}.keys i{border-radius:50%}.qe-seg,.qe-seg button{border-radius:0}
+.brief .pull{font:600 clamp(30px,4vw,44px)/1.08 var(--display);letter-spacing:-.015em;margin:-6px 0 30px;text-wrap:balance}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:30px 50px}.cols p{margin:0;border-top:1px solid var(--line);padding-top:20px}
+.plan.wide{list-style:none;counter-reset:p;margin:14px 0 10px;padding:0;grid-template-columns:1fr 1fr 1fr;gap:40px 40px;font-size:16px}.plan+.pic{margin-top:44px!important}.plan li{counter-increment:p;border-top:1px solid var(--line);padding-top:20px}.plan li::before{content:counter(p);display:block;margin-bottom:10px;font:600 44px/1 var(--display);color:#C9A45C}:root[data-theme=light] .plan li::before{color:#80601f}
+.asks{margin-top:22px;border-bottom:1px solid var(--line)}.asks details{border-top:1px solid var(--line)}.asks summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;cursor:pointer;list-style:none;font:600 22px/1.3 var(--display)}.asks summary::-webkit-details-marker{display:none}.asks summary::after{content:"+";flex:none;font:400 32px/1 var(--display);color:var(--crease);transition:transform .25s}.asks [open] summary::after{transform:rotate(45deg)}.asks summary:hover{color:var(--crease)}.asks summary:focus-visible{outline:2px solid var(--crease);outline-offset:2px}.asks p{max-width:44em;margin:0;padding:0 60px 26px 0}
+.brief .break.last{font-size:19px;margin:36px 0 0}
+#src{font-size:14px}
+@media (max-width:900px){article{gap:56px}.brief+.brief{padding-top:48px}.brief{grid-template-columns:minmax(0,1fr)}.brief>*,.brief>h2{grid-column:1}.brief>h2{position:static;grid-row:auto;margin-bottom:16px}.break.duo,.looks,.cols,.findings.wide{grid-template-columns:minmax(0,1fr)}.plan.wide{grid-template-columns:1fr 1fr}.break{padding:28px 22px}.looks .qe{padding:26px 22px}.globe{height:280px}.pic img{aspect-ratio:3/2}}
+@media (max-width:600px){.plan.wide{grid-template-columns:minmax(0,1fr)}.road{grid-template-columns:1fr;border-left:2px solid var(--line);margin-left:6px}.road li{border:0;padding:0 0 22px 22px}.road li:last-child{padding-bottom:0}.road li::before{left:-7px;top:9px}.num{font-size:54px}.asks summary{font-size:19px}.asks p{padding-right:0}.brief{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.asks summary::after{transition:none}}
 </style>
 <link rel="stylesheet" href="brand.css">
 </head>
@@ -166,34 +187,40 @@ section[id],details[id]{scroll-margin-top:84px}
     <p>A free throw is a simple aiming task; the ball is thrown at a basket that never moves. Naturally, Vickers wanted to take her research to the next level by seeing if the idea held up when an object came towards the athlete. That's when she took it to volleyball players and observed them receiving serves.</p>
     <p>Finally, 10 years after her original free throw study, Vickers and <a href="research.html#researchers">Derek Panchuk</a> brought the quiet eye to the ice by asking where goalies look before a save.</p>
     <p>That legendary <a href="research.html#study-12">2006 study</a> is the one we're breaking down here.</p>
+    <ol class="road wide" aria-label="How the quiet eye reached the ice"><li><b>1992</b><span>Golf putting</span></li><li><b>1996</b><span>Basketball free throws</span></li><li><b>Then</b><span>Volleyball serves</span></li><li class="now"><b>2006</b><span>Hockey goalies</span></li></ol>
   </section>
 
   <section class="brief" id="study" aria-labelledby="h-study">
     <h2 id="h-study">The Study</h2>
+    <div class="break wide duo">
+      <div>
     <p>Panchuk D, Vickers JN. Gaze behaviors of goaltenders under spatial–temporal constraints. <i>Human Movement Science</i>. 2006;25(6):733–752. <a href="https://doi.org/10.1016/j.humov.2006.07.001" target="_blank" rel="noopener">doi:10.1016/j.humov.2006.07.001</a></p>
     <p><a class="mo-link" href="research.html#study-12">View in Master Oracle →</a></p>
     <h3 class="sub">Why it's Foundational:</h3>
     <p>This study is truly OG and is regarded as one of the true pioneer research studies in ice hockey goaltending. It was the first-ever on-ice eye tracking study of hockey goalies and introduced the "<a href="toolkits.html#glossary">quiet eye</a>" concept to the goaltending lexicon. It's also the most cited goalie vision paper (over 200 citations) in the world, and every goalie gaze study since has built on it or tested it.</p>
     <p>More importantly, it is an underlying concept of what is universally considered one of the most crucial skills in goaltending: tracking the puck.</p>
     <p>Let's dive in and see what it's all about.</p>
+      </div>
+    <a class="globe" href="research.html#study-12" aria-hidden="true" tabindex="-1"><canvas data-study="12"></canvas></a>
+    </div>
   </section>
 
   <section class="brief" id="breakdown" aria-labelledby="h-breakdown">
     <h2 id="h-breakdown">Breakdown</h2>
     <p>Eight elite university goalies, each with about 15 years of experience, wore a mobile eye tracker on the ice. Each team's best shooters took wrist shots at them from five (5) and ten (10) meters. The study measured the "quiet eye" concept Vickers had previously studied: the goalie's final steady fixation before the puck is released.</p>
-    <figure class="pic"><img src="photos/breakdowns/qe-tracking.jpg" alt="A goalie in a butterfly beside the post with eyes locked on a puck in the air" loading="lazy" width="1600" height="1067"><figcaption>Eyes on the puck. Goalie Guild Retreat photo.</figcaption></figure>
     <p>Here are some of the basic findings:</p>
-    <ul class="findings">
-      <li><b>Experts lock their gaze onto the puck and the blade.</b> About 71% of the quiet eye landed on the puck or the stick, 26% on the ice just in front of the release point, and only 2% on the shooter's body. <i class="ev">Emerging</i></li>
-      <li><b>An earlier and longer gaze equals more saves.</b> On saves, the quiet eye started earlier in the shot and lasted longer than on goals: about 950 ms versus 830 ms. Every one of the eight goalies showed a longer quiet eye on their saves. <i class="ev">Emerging</i></li>
-      <li><b>Save selections are prepared before the release.</b> The goalies started moving just 20 to 46 ms after the puck left the stick, faster than visual reaction time allows. They were reading the release, not reacting to the puck in flight. <i class="ev">Emerging</i></li>
-      <li><b>Distance didn't really decide anything.</b> Shooting from five or 10 meters changed the timing of the shot, but not whether the goalie made the save. <i class="ev">Emerging</i></li>
+    <figure class="pic wide"><img src="photos/breakdowns/qe-tracking.jpg" alt="A goalie in a butterfly beside the post with eyes locked on a puck in the air" loading="lazy" width="1600" height="1067"></figure>
+    <ul class="findings wide">
+      <li><span class="num" aria-hidden="true">71%</span><b>Experts lock their gaze onto the puck and the blade.</b> About 71% of the quiet eye landed on the puck or the stick, 26% on the ice just in front of the release point, and only 2% on the shooter's body. <i class="ev">Emerging</i></li>
+      <li><span class="num" aria-hidden="true">950 <small>ms</small></span><b>An earlier and longer gaze equals more saves.</b> On saves, the quiet eye started earlier in the shot and lasted longer than on goals: about 950 ms versus 830 ms. Every one of the eight goalies showed a longer quiet eye on their saves. <i class="ev">Emerging</i></li>
+      <li><span class="num" aria-hidden="true">20&ndash;46 <small>ms</small></span><b>Save selections are prepared before the release.</b> The goalies started moving just 20 to 46 ms after the puck left the stick, faster than visual reaction time allows. They were reading the release, not reacting to the puck in flight. <i class="ev">Emerging</i></li>
+      <li><span class="num" aria-hidden="true">5 | 10 <small>m</small></span><b>Distance didn't really decide anything.</b> Shooting from five or 10 meters changed the timing of the shot, but not whether the goalie made the save. <i class="ev">Emerging</i></li>
     </ul>
   </section>
 
   <section class="brief" id="see" aria-labelledby="h-see">
     <h2 id="h-see">Closer Look</h2>
-    <div class="qe where">
+    <div class="wide looks"><div class="qe where">
       <h3>Where the quiet eye landed</h3>
       <div class="split" role="img" aria-label="Share of the quiet eye: 71% on the puck or stick, 26% on the ice in front of the release point, 2% on the shooter's body, 1% elsewhere">
         <span class="seg s1" style="--w:71"></span><span class="seg s2" style="--w:26"></span><span class="seg s3" style="--w:2"></span><span class="seg s4" style="--w:1"></span>
@@ -219,28 +246,31 @@ section[id],details[id]{scroll-margin-top:84px}
       </div>
       <p class="src">The quiet eye: how long the goalie's eyes held still on the puck and blade before the shot. A full ring is one second. All eight goalies looked longer before their saves. Study averages from Panchuk &amp; Vickers (2006); our own drawing.</p>
     </div>
+    </div>
   </section>
 
   <section class="brief" id="takeaways" aria-labelledby="h-take">
     <h2 id="h-take">Key Takeaways</h2>
-    <p>This study is small but mighty. Only eight adult male university goalies facing one shot type (wrist shots) from two fixed distances, with no screens, passes or deflections, and a 2006-era eye tracker. It is not in-game context, but rather isolated "training" shots.</p>
+    <p class="pull">This study is small but mighty.</p>
+    <div class="cols wide"><p>Only eight adult male university goalies facing one shot type (wrist shots) from two fixed distances, with no screens, passes or deflections, and a 2006-era eye tracker. It is not in-game context, but rather isolated "training" shots.</p>
     <p>The study is mighty because the concept and pattern have held up over 20 years. A 2016 follow-up by the same group found that goalies who fixated the puck early and held it longer made more saves on unpredictable deflections (<a href="https://doi.org/10.1080/17461391.2016.1156160" target="_blank" rel="noopener">Panchuk, Vickers &amp; Hopkins</a>).</p>
     <p>Most recently, a 2026 Finnish study found elite goalies make fewer, longer fixations and hold a longer quiet eye than amateurs (<a href="https://doi.org/10.1007/s11332-026-01774-x" target="_blank" rel="noopener">Laukkanen et al.</a>). The study also found no gaze difference between saves and goals, so "experts look this way" is well supported, while "this gaze works for every shot" is still an open question.</p>
     <p>The opportunity for researchers to pursue the quiet eye in goaltending is ripe, juicy, and full of interesting areas to explore. This could include looking off the puck for visual information, scanning, and much more.</p>
+    </div>
   </section>
 
   <section class="brief" id="coaches" aria-labelledby="h-coaches">
     <h2 id="h-coaches">For Coaches</h2>
     <p>The general idea for coaches to understand about this study is the idea that goalies don't tend to focus on the shooter's body like a soccer goalkeeper reads a kicker's body. The most useful information is on the blade and the puck at its release point, and the best goalies find it early and keep their eyes quiet (stable gaze).</p>
-    <figure class="pic"><img src="photos/breakdowns/qe-release.jpg" alt="A coach about to shoot from close range while a goalie in the butterfly reads the blade and puck" loading="lazy" width="1600" height="1067"><figcaption>Reading the blade at release. Goalie Guild Retreat photo.</figcaption></figure>
     <p>Especially in today's game, a hard wrist shot from 10-15 feet can reach the net in less than a tenth of a second, which is faster than anyone can react. Saves often come from what the goalie sees and observes before the puck leaves the stick.</p>
     <p>An early, stable read sets up the save before the puck changes direction.</p>
+    <figure class="pic wide"><img src="photos/breakdowns/qe-release.jpg" alt="A coach about to shoot from close range while a goalie in the butterfly reads the blade and puck" loading="lazy" width="1600" height="1067"></figure>
   </section>
 
   <section class="brief" id="pointers" aria-labelledby="h-pointers">
     <h2 id="h-pointers">Practice Pointers</h2>
     <p class="caveat">These are suggested coaching applications from the GRP and are not associated with the study in any way.</p>
-    <ol class="plan">
+    <ol class="plan wide">
       <li>Emphasize stable head movements and solid visual attachment fundamentals when driving through shots and executing in-crease movements in practice.</li>
       <li>The eyes should lead the body, so letting goalies finish out pucks on as many plays as possible before starting the next rep will naturally help.</li>
       <li>Use motivated shooters who use deception and mask intent. Ask them to vary the release point and avoid telegraphing plays. Predictable coach-fed shots allow goalies to disengage their attention instead of reading for cues.</li>
@@ -248,18 +278,18 @@ section[id],details[id]{scroll-margin-top:84px}
       <li>Practice pass-or-shoot reads. Always try to include a defenseman, so look at 2-on-1 reps where the puck carrier decides late. They build the habit where it's hardest.</li>
       <li>Evaluate what the goalie could be seeing after reps. Get good video and ensure you're getting wide-angle shots that show as much of the surface as possible. You can always include another camera that is zoomed in tight on the goalie's face.</li>
     </ol>
-    <figure class="pic"><img src="photos/breakdowns/qe-read.jpg" alt="A goalie in the butterfly reading a shooter's stick and the puck at close range" loading="lazy" width="1600" height="1067"><figcaption>Live shooters, live reads. Goalie Guild Retreat photo.</figcaption></figure>
+    <figure class="pic wide"><img src="photos/breakdowns/qe-read.jpg" alt="A goalie in the butterfly reading a shooter's stick and the puck at close range" loading="lazy" width="1600" height="1067"></figure>
   </section>
 
   <section class="brief" id="questions" aria-labelledby="h-questions">
     <h2 id="h-questions">Burning Questions</h2>
-    <ul class="gaps">
-      <li>Can gaze training improve in-game performance? No recent controlled trial exists yet. What type of gaze training actually leads to better reads in the game?</li>
-      <li>Does the quiet eye predict single saves, given the 2006 and 2026 results disagree? What about the nature of various rinks, lighting, and other environmental factors?</li>
-      <li>How do goalies use their eyes and head through screens and traffic, on lateral passes, or in games? What about the releases they don't see? How does the body anticipate an approaching object with an indecipherable origin?</li>
-      <li>Does any of this hold for female, youth, or sledge goalies? Every study so far related to the quiet eye has only tested adult men. None have ever been tested at the NHL level, as far as we know.</li>
-      <li>Perceptual training trials are one of the GRP's key open questions for the field. We plan to discuss this during the first few <a href="workshops.html">Workshops</a>!</li>
-    </ul>
+    <div class="asks wide">
+      <details open><summary>Can gaze training improve in-game performance?</summary><p>No recent controlled trial exists yet. What type of gaze training actually leads to better reads in the game?</p></details>
+      <details><summary>Does the quiet eye predict single saves, given the 2006 and 2026 results disagree?</summary><p>What about the nature of various rinks, lighting, and other environmental factors?</p></details>
+      <details><summary>How do goalies use their eyes and head through screens and traffic, on lateral passes, or in games?</summary><p>What about the releases they don't see? How does the body anticipate an approaching object with an indecipherable origin?</p></details>
+      <details><summary>Does any of this hold for female, youth, or sledge goalies?</summary><p>Every study so far related to the quiet eye has only tested adult men. None have ever been tested at the NHL level, as far as we know.</p></details>
+    </div>
+    <p class="break wide last">Perceptual training trials are one of the GRP's key open questions for the field. We plan to discuss this during the first few <a href="workshops.html">Workshops</a>!</p>
   </section>
 
   <section class="brief" id="src" aria-labelledby="h-src">
@@ -314,5 +344,8 @@ section[id],details[id]{scroll-margin-top:84px}
 (function(){const w=document.querySelector('.where');if(!w)return;
   if('IntersectionObserver' in window){new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){w.classList.add('on');ob.disconnect();}},{threshold:.4}).observe(w);}else w.classList.add('on');})();
 </script>
+<script src="data.js"></script>
+<script src="oracle-3d-layout.js"></script>
+<script src="study-globe.js" defer></script>
 </body>
 </html>
