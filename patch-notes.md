@@ -18,6 +18,7 @@
 - **Planner:** minutes, desired outcome, constraint and a board for every drill, with a drill clock. Your plan stays in your own browser, and you can print it.
 - **TV Channel:** coaching videos in the corner of CreasePad.
 - **Workshops:** a wider page with a header photo.
+- **Menu:** About, Toolkits, Oracles, Briefs, CreasePad, GoalieZone. Workshops now opens from CreasePad and the homepage.
 
 ## v0.69.7 · 1 January 2027
 
