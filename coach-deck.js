@@ -5,7 +5,7 @@
   const ic = (d, c = "") => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, M = window.GRP_MEDIA, C = window.GRP_COACH, next = window.GRP_NEXT, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- size: one 1440px layout, scaled as a piece ---------- */
-  const fit = () => { const k = root.clientWidth / 1440, wide = innerWidth > 999; dk.style.transform = wide ? `scale(${k})` : ""; root.style.height = wide ? 983 * k + "px" : ""; };
+  const fit = () => { const k = root.clientWidth / 1440, wide = innerWidth > 999; dk.style.transform = wide ? `scale(${k})` : ""; root.style.height = wide ? 1030 * k + "px" : ""; };
   addEventListener("resize", fit); fit();
 
   /* ---------- the saved plan ---------- */
@@ -14,7 +14,7 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }, D = () => S.plan[S.cur] || S.plan[S.cur = 0], nm = (d, i) => d.n.trim() || `Drill ${i + 1}`;
 
   /* ---------- the rink, in feet: 200 by 85, NHL lines ---------- */
-  const VIEW = { half: [76.5, -6, 131, 97], full: [-19, -39.7, 222, 164.4], crease: [136, 18.07, 66, 48.87] };
+  const VIEW = { half: [75.2, -8.6, 131, 99], full: [-19, -39.7, 222, 164.4], crease: [136, 18.07, 66, 48.87] };
   const LINES = (() => {
     let o = `<g stroke="#7fe3c4" stroke-width=".06" opacity=".17" clip-path="url(#dkice)">${[...Array(39)].map((_, i) => `<path d="M${i * 5 + 5} 0V85"/>`).join("")}${[...Array(17)].map((_, i) => `<path d="M0 ${i * 5 + 2.5}H200"/>`).join("")}</g>`;
     const end = `<path stroke="#ff6b62" stroke-width=".3" d="M189 4.7V80.3"/><path d="M189 31.5L200 28.5M189 53.5L200 56.5"/><path fill="#7fe3c433" d="M189 38.5H184.5A6 6 0 0 0 184.5 46.5H189Z"/><path stroke-width=".4" d="M189 39.5H191.6Q192.6 39.7 192.6 41V44Q192.6 45.3 191.6 45.5H189Z"/>` + [20.5, 64.5].map((y) => `<circle cx="169" cy="${y}" r="15"/><circle cx="169" cy="${y}" r="1" fill="#a9f5dd"/><circle cx="120" cy="${y}" r="1" fill="#a9f5dd"/>` + [-1, 1].flatMap((a) => [-1, 1].map((b) => `<path d="M${169 + a * 6} ${y + b * .75}H${169 + a * 2}V${y + b * 3.75}M${169 + a * 2.9} ${y + b * 15}V${y + b * 17}"/>`)).join("")).join("") + `<path stroke="#62a8ff" stroke-width="1" d="M125.5 0V85"/>`;
@@ -78,7 +78,7 @@
 
   /* ---------- TV Channel ---------- */
   const tv = $(".tv"), vid = $(".tv .vid"), CH = C.channels.filter((c) => c.videos.length); let ch = 0, n = 0;
-  const cover = () => { const v = CH[ch].videos[n]; tv.classList.remove("on"); vid.innerHTML = `<button type="button" class="pl" aria-label="Play ${esc(v.title || CH[ch].name)}"><img src="${v.yt ? `https://i.ytimg.com/vi/${v.yt}/maxresdefault.jpg` : v.still}" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>`; $("img", vid).onerror = function () { this.remove(); }; $(".pl", vid).onclick = play; $(".tv .ch").innerHTML = `<b>CH ${String(ch + 1).padStart(2, "0")}</b>${esc(CH[ch].name)}`; $(".tv .now").innerHTML = `<b>${esc(v.title || CH[ch].name)}</b>${v.who ? `<span>${esc(v.who)}</span>` : ""}`; $$(".chs button").forEach((b, i) => b.setAttribute("aria-pressed", i === ch)); };
+  const cover = () => { const v = CH[ch].videos[n]; tv.classList.remove("on"); vid.innerHTML = `<button type="button" class="pl" aria-label="Play ${esc(v.title || CH[ch].name)}"><img src="${v.yt ? `https://i.ytimg.com/vi/${v.yt}/maxresdefault.jpg` : v.still}" alt=""${v.fit ? ` style="transform:${v.fit}"` : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>`; $("img", vid).onerror = function () { this.remove(); }; $(".pl", vid).onclick = play; $(".tv .ch").innerHTML = `<b>CH ${String(ch + 1).padStart(2, "0")}</b>${esc(CH[ch].name)}`; $(".tv .now").innerHTML = `<b>${esc(v.title || CH[ch].name)}</b>${v.who ? `<span>${esc(v.who)}</span>` : ""}`; $$(".chs button").forEach((b, i) => b.setAttribute("aria-pressed", i === ch)); };
   const play = () => { const v = CH[ch].videos[n]; tv.classList.add("on"); vid.innerHTML = v.yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>` : `<video src="${v.file}" poster="${v.still}" autoplay loop muted playsinline controls></video>`; if (view !== "watch" && innerWidth > 999) big(true); };
   const tune = (i) => { n = i === ch ? (n + 1) % CH[i].videos.length : 0; ch = i; cover(); if (!calm) { tv.classList.remove("tune"); void tv.offsetWidth; tv.classList.add("tune"); } };
   const big = (on) => { tv.classList.toggle("big", on); $(".px").setAttribute("aria-label", on ? "Make the TV Channel small" : "Make the TV Channel big"); $(".px").innerHTML = ic(on ? '<path d="M19 10h-5V5M14 10l6-6M5 14h5v5M10 14l-6 6"/>' : '<path d="M14 5h5v5M19 5l-6 6M10 19H5v-5M5 19l6-6"/>'); };
@@ -95,9 +95,9 @@
   $$(".eps").forEach((l) => l.innerHTML = M.episodes.map(([k, t, d, , u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer"><span class="cap">${esc(k)} · ${esc(d)}</span>${esc(t)}</a></li>`).join(""));
 
   /* ---------- the menu ---------- */
-  $$(".keys i").forEach((e, i) => e.style.backgroundPositionX = -265 * i + "px"); let view = ""; const V = ["board", "planner", "practice-design", "events", "workshops"], id = { "practice-design": "watch", workshops: "stream" };
-  const go = (v, quiet) => { view = id[v] || v; const s = view; $$(".dn button").forEach((b) => { const on = b.dataset.v === v; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $$(".keys i")[V.indexOf(b.dataset.v)].classList.toggle("on", on); }); $$("[data-in]").forEach((e) => e.hidden = !e.dataset.in.split(" ").includes(s)); big(false); tv.classList.toggle("full", s === "watch"); tv.hidden = s === "stream"; if (s === "stream" && tv.classList.contains("on")) cover(); if (s === "planner") { rows(); bar(); } if (!quiet) history.replaceState(null, "", v === "board" ? location.pathname : "#" + v); };
-  $$(".dn button").forEach((b, i) => { b.onclick = () => go(b.dataset.v); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const t = $$(".dn button")[(i + d + 5) % 5]; t.focus(); t.click(); } }; });
+  $$(".keys i").forEach((e, i) => e.style.backgroundPositionX = -220.5 * i + "px"); let view = ""; const V = ["board", "planner", "practice-design", "events", "workshops", "markup"], id = { "practice-design": "watch", workshops: "stream" };
+  const go = (v, quiet) => { view = id[v] || v; const s = view; $$(".dn button").forEach((b) => { const on = b.dataset.v === v; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $$(".keys i")[V.indexOf(b.dataset.v)].classList.toggle("on", on); }); $$("[data-in]").forEach((e) => e.hidden = !e.dataset.in.split(" ").includes(s)); big(false); tv.classList.toggle("full", s === "watch"); tv.hidden = s === "stream" || s === "markup"; if (tv.hidden && tv.classList.contains("on")) cover(); if (s === "planner") { rows(); bar(); } if (!quiet) history.replaceState(null, "", v === "board" ? location.pathname : "#" + v); };
+  $$(".dn button").forEach((b, i) => { b.onclick = () => go(b.dataset.v); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const t = $$(".dn button")[(i + d + V.length) % V.length]; t.focus(); t.click(); } }; });
   const hash = () => { const h = location.hash.slice(1); return V.includes(h) ? h : "board"; }; addEventListener("hashchange", () => go(hash(), true));
   list(); bar(); reset(); rink(S.rink in VIEW ? S.rink : "half"); go(hash(), true);
 })();
