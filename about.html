@@ -168,7 +168,7 @@ td.fee.no { color: var(--muted); }
 .views { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .views :is(button, a) { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; background: none; color: var(--fg); font: 500 14px var(--sans); text-align: left; text-decoration: none; cursor: pointer; }
 .views :is(button, a) i { --c: var(--jade-c); width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); flex: none; }
-.views [data-v="involved"] i { --c: #c9a45c; }   /* the one that asks for something: Join, Contact, Report a Bug, Tip Jar */
+.views [data-v="sign-up"] i { --c: #c9a45c; }   /* the one that asks for something */
 .views :is(button, a):hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .views button[aria-current="true"] { background: color-mix(in srgb, var(--accent) 16%, transparent); font-weight: 700; }
 .aviews { min-width: 0; }
@@ -186,7 +186,7 @@ td.fee.no { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .lid .lid-seed, .lid .lid-seed g { animation: none; } }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* One layout for every About view (Goldy picked "D3 Angled", 2026-12-24): slanted photo panels, square edges, no cards and no colour rail.
-   Pages with parts (Mission, Ethics, Knowledge Base, Get Involved): each panel is a tab; the open one widens and its text shows below (script: "About panels").
+   Pages with parts (Mission, Ethics, Knowledge Base, Support): each panel is a tab; the open one widens and its text shows below (script: "About panels").
    Patch Notes and Settings are plain rows with no photo (Goldy). Text rows below: title in the margin, text beside it. */
 .st, .rules li, .ab-go { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .st { display: flex; height: 460px; --k: 52px; --g: 6px; }
@@ -218,10 +218,10 @@ td.fee.no { color: var(--muted); }
 @media (max-width: 720px) { .cr-names { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }.cr-names b { font-size: 19px; } }
 .cr dl { margin: 0; display: grid; gap: 12px; }.cr dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 2px 24px; }
 .cr dt { font: 600 16.5px/1.6 var(--f-body); }.cr dt a { color: var(--accent); }.cr dd { margin: 0; font: 16.5px/1.6 var(--f-body); color: var(--chalk); }
-/* Get Involved: one gold line to act on in each panel */
+/* Sign Up and Support: one gold line to act on in each panel */
 .gi-go a { display: inline-flex; gap: 10px; padding-bottom: 5px; border-bottom: 2px solid #c9a45c; color: var(--chalk) !important; font: 600 20px/1.2 var(--display); text-decoration: none; }
 .gi-go i { font-style: normal; transition: transform .25s; }.gi-go a:hover i { transform: translateX(5px); }
-/* Contact form in Get Involved: same underlined fields as join.html */
+/* Contact form in Support > Help: same underlined fields as join.html */
 #contact { scroll-margin-top: 96px; }
 .cf { --gd: #c9a45c; }[data-theme=light] .cf { --gd: #8a6f37; }
 .cf[hidden] { display: none; } .cf-done { outline: 0; }
@@ -235,6 +235,21 @@ td.fee.no { color: var(--muted); }
 .cf .go:focus-visible { outline: 2px solid var(--gd); outline-offset: 6px; } .cf .go:disabled { cursor: default; opacity: .6; }
 .cf .err { margin: 12px 0 0; font-weight: 600; } .cf .err:empty { display: none; }
 .cf .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Sign Up: one photo, then the join.html form */
+.su-ph { height: 460px; background: url(photos/join.jpg) 50% 38% / cover; filter: grayscale(1); }
+.su.su { margin-top: 30px; }
+.su input[type="radio"], .su input[type="checkbox"] { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.su .who { border: 0; margin: 0 0 30px; padding: 0; } .su .who legend { padding: 0; font: 500 11px/1 var(--f-data); letter-spacing: .12em; text-transform: uppercase; color: var(--fog); }
+.su .who div { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 8px; }
+.su .who label { position: relative; padding: 8px 0; font: 500 17px/1.3 var(--f-body); color: var(--fog); }
+.su .who span { padding-bottom: 5px; border-bottom: 2px solid transparent; } .su .who label:hover span { color: var(--chalk); }
+.su .who input:checked + span { color: var(--chalk); border-color: var(--gd); } .su .who input:focus-visible + span { outline: 2px solid var(--gd); outline-offset: 5px; }
+.su .mb { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 16px; padding: 20px 0; margin-bottom: 24px; border-block: 1px solid var(--rule); }
+.su .mb svg { width: 26px; height: 26px; margin-top: 1px; overflow: visible; } .su .mb circle { fill: var(--fog); opacity: .45; transition: fill .25s, opacity .25s; }
+.su .mb input:checked + svg circle { fill: var(--gd); opacity: 1; } .su .mb input:focus-visible + svg { outline: 2px solid var(--gd); outline-offset: 4px; }
+.su .mb b { display: block; font: 600 18px/1.3 var(--display); color: var(--chalk); } .su .mb small { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: var(--fog); }
+.ab-tx .su .fine { margin: 16px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--fog); }
+@media (max-width: 720px) { .su-ph { height: 340px; } }
 .ab-tx > p:last-child { margin-bottom: 0; }
 .ab-rows { list-style: none; margin: 34px 0 0; padding: 0; border-bottom: 1px solid var(--line); }
 .ab-rows > * { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--line); }
@@ -330,7 +345,8 @@ td.fee.no { color: var(--muted); }
       <li><button type="button" data-v="ethics"><i></i>Ethics &amp; Standards</button></li>
       <li><button type="button" data-v="resources"><i></i>Knowledge Base</button></li>
       <li><button type="button" data-v="patch-notes"><i></i>Patch Notes</button></li>
-      <li><button type="button" data-v="involved"><i></i>Get Involved</button></li>
+      <li><button type="button" data-v="sign-up"><i></i>Sign Up</button></li>
+      <li><button type="button" data-v="support"><i></i>Support</button></li>
     </ul></nav></aside>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
         <symbol id="ghMark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
@@ -562,16 +578,32 @@ td.fee.no { color: var(--muted); }
       <ol class="pn ab-rows" id="pn-list"><li class="pn-empty">Loading the patch notes…</li></ol>
     </section>
 
-    <!-- Get Involved (Goldy, 2026-12-29): Join, Contact, Report a Bug and the Ko-fi tip jar in one place; Settings stays in the footer -->
-    <section class="sec" id="involved" aria-label="Get Involved">
-      <div class="st" role="tablist" aria-label="Get Involved">
-        <button type="button" role="tab" id="git-join" aria-controls="gi-join" aria-selected="true"><span class="p" style="--img: url(photos/join.jpg)"></span><b>Join</b></button>
-        <button type="button" role="tab" id="git-contact" aria-controls="gi-contact" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/contact.jpg); --x: 22%"></span><b>Contact</b></button>
-        <button type="button" role="tab" id="git-bug" aria-controls="gi-bug" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/bug.jpg); --x: 88%"></span><b>Report a Bug</b></button>
+    <!-- Sign Up and Support (Goldy, 2027-01-01): split from Get Involved. The form is the one on join.html -->
+    <section class="sec" id="sign-up" aria-labelledby="h-signup">
+      <div class="su-ph" role="img" aria-label="A goalie in a painted mask"></div>
+      <div class="ab-out"><h2 id="h-signup">Sign Up</h2><div class="ab-tx"><p>The GRP is free to use, for everyone. There is no paywall and no ads. Sign-up will always be free. Every study, brief and stat is open to read, and the code behind the site is open source on GitHub.</p>
+          <form id="join" class="cf su">
+      <label class="f"><span>First name</span><input name="first_name" maxlength="60" autocomplete="given-name" required></label>
+      <label class="f"><span>Email</span><input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+      <fieldset class="who"><legend>I'm a</legend><div><label><input type="radio" name="role" value="Coach" required><span>Coach</span></label><label><input type="radio" name="role" value="Goalie"><span>Goalie</span></label><label><input type="radio" name="role" value="Parent"><span>Parent</span></label><label><input type="radio" name="role" value="Researcher"><span>Researcher</span></label><label><input type="radio" name="role" value="Other"><span>Other</span></label></div></fieldset>
+      <div class="hp"><label>Leave this empty<input name="grp_blank" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore></label></div>
+      <label class="mb"><input type="checkbox" name="brief" value="yes"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="14.41" cy="13.00" r="0.75"/><circle cx="11.19" cy="14.65" r="0.77"/><circle cx="13.28" cy="9.85" r="0.78"/><circle cx="15.28" cy="15.97" r="0.80"/><circle cx="8.82" cy="12.26" r="0.81"/><circle cx="16.96" cy="10.48" r="0.83"/><circle cx="11.68" cy="17.92" r="0.85"/><circle cx="10.48" cy="8.14" r="0.86"/><circle cx="18.48" cy="15.00" r="0.88"/><circle cx="7.30" cy="15.35" r="0.89"/><circle cx="15.75" cy="7.13" r="0.91"/><circle cx="15.03" cy="19.47" r="0.93"/><circle cx="6.88" cy="9.45" r="0.94"/><circle cx="20.18" cy="11.42" r="0.96"/><circle cx="8.62" cy="19.23" r="0.97"/><circle cx="11.99" cy="5.19" r="0.99"/><circle cx="19.21" cy="18.24" r="1.01"/><circle cx="4.64" cy="13.35" r="1.02"/><circle cx="19.10" cy="6.93" r="1.04"/><circle cx="12.59" cy="21.82" r="1.05"/><circle cx="7.20" cy="6.05" r="1.07"/><circle cx="22.19" cy="14.24" r="1.09"/><circle cx="5.21" cy="18.42" r="1.10"/><circle cx="15.13" cy="3.54" r="1.12"/><circle cx="17.92" cy="21.59" r="1.13"/><circle cx="3.38" cy="9.93" r="1.15"/><circle cx="22.35" cy="8.68" r="1.17"/><circle cx="8.95" cy="22.68" r="1.18"/><circle cx="9.39" cy="2.95" r="1.20"/><circle cx="22.62" cy="18.05" r="1.21"/><circle cx="2.32" cy="15.82" r="1.23"/><circle cx="19.07" cy="3.56" r="1.25"/><circle cx="14.93" cy="24.24" r="1.26"/><circle cx="3.85" cy="5.91" r="1.28"/><circle cx="24.71" cy="12.03" r="1.29"/><circle cx="4.91" cy="21.75" r="1.31"/></svg><span><b>Send me the Monthly Journal</b><small>New goaltending research, once a month.</small></span></label>
+      <button class="go" type="submit"><span>Join</span> <i aria-hidden="true">→</i></button>
+      <p class="err" role="alert"></p>
+      <p class="fine">You must be 13 or older. We never sell your email, and you can unsubscribe any time.</p>
+    </form>
+          <div class="cf cf-done done" tabindex="-1" hidden><p><b>You're in.</b> Welcome to the GRP. A welcome email is on its way to you.</p><p class="gi-go"><a href="toolkits.html"><span>Start with the Toolkits</span> <i aria-hidden="true">→</i></a></p></div>
+      </div></div>
+    </section>
+
+    <!-- Support: Help (the contact form), Submit a Bug and the Ko-fi tip jar; Settings stays in the footer -->
+    <section class="sec" id="support" aria-label="Support">
+      <div class="st" role="tablist" aria-label="Support">
+        <button type="button" role="tab" id="git-contact" aria-controls="gi-contact" aria-selected="true"><span class="p" style="--img: url(photos/about/contact.jpg); --x: 22%"></span><b>Help</b></button>
+        <button type="button" role="tab" id="git-bug" aria-controls="gi-bug" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/bug.jpg); --x: 88%"></span><b>Submit a Bug</b></button>
         <button type="button" role="tab" id="git-tips" aria-controls="gi-tips" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/goldy-boards.jpg); background-position: 50% 12%"></span><b>Tip Jar</b></button>
       </div>
-      <div class="pnl" role="tabpanel" id="gi-join" aria-labelledby="git-join"><h3>Join</h3><div class="ab-tx"><p>The GRP is free to use, for everyone. There is no paywall and no ads. Sign-up will always be free. Every study, brief and stat is open to read, and the code behind the site is open source on GitHub.</p><p class="gi-go"><a href="join.html"><span>Join the GRP</span> <i aria-hidden="true">→</i></a></p></div></div>
-      <div class="pnl" role="tabpanel" id="gi-contact" aria-labelledby="git-contact" hidden><h3 id="contact">Contact</h3><div class="ab-tx">
+      <div class="pnl" role="tabpanel" id="gi-contact" aria-labelledby="git-contact"><h3 id="contact">Help</h3><div class="ab-tx">
           <!-- join-submit.js sends this to the same Apps Script as the Join form, which emails Goldy -->
           <form id="contact-form" class="cf">
             <label class="f"><span>Name</span><input name="from_name" maxlength="80" autocomplete="name" required></label>
@@ -583,7 +615,7 @@ td.fee.no { color: var(--muted); }
           </form>
           <div class="cf cf-done" id="done" tabindex="-1" hidden><p><b>Message sent.</b> Thanks for reaching out. We'll reply by email.</p></div>
       </div></div>
-      <div class="pnl" role="tabpanel" id="gi-bug" aria-labelledby="git-bug" hidden><h3>Report a Bug</h3><div class="ab-tx"><p>Something broken, or a stat that looks wrong? Tell us which page you were on and what you saw.</p><p class="gi-go"><a href="https://github.com/Goaltending-Journal/goaltendingjournal/issues/new?title=Bug%3A%20" target="_blank" rel="noopener noreferrer"><span>Report it on GitHub</span> <i aria-hidden="true">↗</i></a></p><p>No GitHub account? <a href="#contact">Send us a message</a> instead.</p></div></div>
+      <div class="pnl" role="tabpanel" id="gi-bug" aria-labelledby="git-bug" hidden><h3>Submit a Bug</h3><div class="ab-tx"><p>Something broken, or a stat that looks wrong? Tell us which page you were on and what you saw.</p><p class="gi-go"><a href="https://github.com/Goaltending-Journal/goaltendingjournal/issues/new?title=Bug%3A%20" target="_blank" rel="noopener noreferrer"><span>Report it on GitHub</span> <i aria-hidden="true">↗</i></a></p><p>No GitHub account? <a href="#contact">Send us a message</a> instead.</p></div></div>
       <div class="pnl" role="tabpanel" id="gi-tips" aria-labelledby="git-tips" hidden><h3>Tip Jar</h3><div class="ab-tx"><p>The GRP is personally built and developed by Goldy. Any tips are greatly appreciated and go a long way in keeping the project open-sourced and accessible to all.</p><p>Contributions will never impact the GRP <a href="#ethics">Ethics and Standards</a>. If you would like to contribute in another way, feel free to make a donation to <a href="https://thegoalieguild.gitbook.io/home/foundation/donate" target="_blank" rel="noopener noreferrer">The Goalie Guild</a> (a 501-c3 nonprofit) instead!</p><div class="donate-go"><a class="tip" data-kofi href="https://ko-fi.com/goldydev30" target="_blank" rel="noopener" aria-label="Leave a tip on Ko-fi" title="Leave a tip on Ko-fi">
       <svg viewBox="0 0 64 64" aria-hidden="true">
         <defs><linearGradient id="tipGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--jade-a)"/><stop offset=".5" style="stop-color:var(--jade-b)"/><stop offset="1" style="stop-color:var(--jade-c)"/></linearGradient></defs>
@@ -646,9 +678,9 @@ td.fee.no { color: var(--muted); }
     "knowledge-base": "resources", sources: "resources",
     // The GRP Primer book was retired for Welcome to the GRP (Goldy, 2026-12-16)
     primer: DEF,
-    // Support (was Donate) and Contact are panels in Get Involved (Goldy, 2026-12-29)
-    support: "involved", donate: "involved", contributions: "involved" };
-  const PART = { mission: "mp-mission", welcome: "mp-welcome", primer: "mp-welcome", support: "gi-tips", donate: "gi-tips", contributions: "gi-tips" };   // old views that are now panels
+    // Get Involved split into Sign Up and Support (Goldy, 2027-01-01); the tip jar is a panel in Support
+    involved: "support", donate: "support", contributions: "support" };
+  const PART = { mission: "mp-mission", welcome: "mp-welcome", primer: "mp-welcome", donate: "gi-tips", contributions: "gi-tips" };   // old views that are now panels
   box.classList.add("js");
   /* About panels: each strip is a tab; the open one widens and its text shows below. Arrow keys move along the strip. */
   function openTab(b, focus) {

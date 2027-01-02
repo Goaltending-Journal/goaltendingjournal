@@ -1,14 +1,16 @@
-/* Join form (join.html), Unsubscribe button (unsubscribe.html) and Contact form (about.html#contact) -> the private GRP Google Sheet, through an Apps Script web app.
+/* Join form (join.html and about.html#sign-up), Unsubscribe button (unsubscribe.html) and Contact form (about.html#contact) -> the private GRP Google Sheet, through an Apps Script web app.
    ENDPOINT is that web app's URL (it ends in /exec). It is not a secret. */
 (function () {
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbyqFNNdja7caGS2RfZEq7BG3YZuu5VEaWabJatW25zLhJOvhdnhh-8HD6jIpmPtzbZYBg/exec";
-  const join = document.getElementById("join"), contact = document.getElementById("contact-form"), form = join || contact || document.getElementById("unsub");
-  if (!form) return;
-  const done = document.getElementById("done"), err = document.getElementById("join-err");
+  // About has both the sign-up form and the contact form, so each form is wired on its own
+  for (const id of ["join", "contact-form", "unsub"]) { const f = document.getElementById(id); if (f) wire(f); }
+  function wire(form) {
+  const join = form.id === "join", contact = form.id === "contact-form";
+  const done = form.parentElement.querySelector("#done, .done") || document.getElementById("done"), err = form.querySelector(".err") || document.getElementById("join-err");
   const btn = form.querySelector('button[type="submit"]'), word = btn.querySelector("span"), idle = word.textContent;
   // From GoalieZone's Settings: the same sign-up, marked in the Sheet's Source column so alerts can go to these people first
   const alerts = join && new URLSearchParams(location.search).get("for") === "goaliezone-alerts";
-  if (alerts) document.getElementById("join-alerts").hidden = false;
+  if (alerts && document.getElementById("join-alerts")) document.getElementById("join-alerts").hidden = false;
   const busy = (on) => { btn.disabled = on; word.textContent = on ? (join ? "Joining" : contact ? "Sending" : "Unsubscribing") : idle; };
   const say = {
     email: "That email doesn't look right. Check it and try again.",
@@ -53,4 +55,5 @@
       busy(false);
     }
   });
+  }
 })();

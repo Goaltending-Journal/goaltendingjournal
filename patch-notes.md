@@ -16,6 +16,7 @@
 - **Knowledge Base:** the GRP Learning Model, one big graphic of how research moves through the GRP, with new text that opens on a click below it. The separate Learning Methods tab is gone.
 - **Credits** is now a tab in the Knowledge Base, with a thank-you to everyone at the 2026 Global Goaltending Retreat.
 - **Patch Notes:** this page has its own header picture.
+- **Sign Up** and **Support** replace Get Involved. You can sign up right on the page, and Support holds Help, Submit a Bug and the Tip Jar.
 
 ## v0.69.6 · 1 January 2027
 
