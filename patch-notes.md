@@ -13,10 +13,11 @@
 
 ## v0.70.0 · 1 January 2027
 
-- **Workshops** is now a coach's tablet, with five views along the bottom: Stream, Planner, Board, Practice Design and Events.
+- **Tactical Scanner Array:** a new page for coaches, under Scanner in the menu. Board, Planner, Practice Design, Events and Workshops in one frame.
 - **Board:** draw drills on a half rink, full rink or crease, then save the picture.
 - **Planner:** minutes, desired outcome, constraint and a board for every drill, with a drill clock. Your plan stays in your own browser, and you can print it.
-- **TV Channel:** coaching videos in the corner of the tablet.
+- **TV Channel:** coaching videos in the corner of the Scanner.
+- **Workshops:** a wider page with a header photo.
 
 ## v0.69.7 · 1 January 2027
 

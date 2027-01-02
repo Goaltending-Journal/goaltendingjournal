@@ -1,4 +1,4 @@
-// The Workshops tablet (workshops.html) reads this file. Edit it to change what the TV Channel plays and which events are listed.
+// The Tactical Scanner Array (scanner.html) reads this file. Edit it to change what the TV Channel plays and which events are listed.
 // Workshop dates are not here: they live in stream/sessions.js. The Practice Design talk and podcast episodes live in media-data.js.
 window.GRP_COACH = {
   // A channel shows only when it has at least one video. yt: the YouTube id. file: a video on this site, with its still.
