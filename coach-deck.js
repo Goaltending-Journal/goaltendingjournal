@@ -5,7 +5,7 @@
   const ic = (d, c = "") => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, M = window.GRP_MEDIA, C = window.GRP_COACH, next = window.GRP_NEXT, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- size: one 1440px layout, scaled as a piece ---------- */
-  const fit = () => { const k = root.clientWidth / 1440, wide = innerWidth > 999; dk.style.transform = wide ? `scale(${k})` : ""; root.style.height = wide ? 995 * k + "px" : ""; };
+  const fit = () => { const k = root.clientWidth / 1440, wide = innerWidth > 999; dk.style.transform = wide ? `scale(${k})` : ""; root.style.height = wide ? 983 * k + "px" : ""; };
   addEventListener("resize", fit); fit();
 
   /* ---------- the saved plan ---------- */
@@ -90,8 +90,8 @@
   $$(".eps").forEach((l) => l.innerHTML = M.episodes.map(([k, t, d, , u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer"><span class="cap">${esc(k)} · ${esc(d)}</span>${esc(t)}</a></li>`).join(""));
 
   /* ---------- the menu ---------- */
-  let view = ""; const V = ["stream", "planner", "board", "practice-design", "events"], id = { "practice-design": "watch" };
-  const go = (v, quiet) => { view = id[v] || v; const s = view; $$(".dn button").forEach((b) => { const on = b.dataset.v === v; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; }); $$("[data-in]").forEach((e) => e.hidden = !e.dataset.in.split(" ").includes(s)); big(false); tv.classList.toggle("full", s === "watch"); tv.hidden = s === "stream"; if (s === "stream" && tv.classList.contains("on")) cover(); if (s === "planner") { rows(); bar(); } if (!quiet) history.replaceState(null, "", v === "stream" ? location.pathname : "#" + v); };
+  $$(".keys i").forEach((e, i) => e.style.backgroundPositionX = -265 * i + "px"); let view = ""; const V = ["stream", "planner", "board", "practice-design", "events"], id = { "practice-design": "watch" };
+  const go = (v, quiet) => { view = id[v] || v; const s = view; $$(".dn button").forEach((b) => { const on = b.dataset.v === v; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $$(".keys i")[V.indexOf(b.dataset.v)].classList.toggle("on", on); }); $$("[data-in]").forEach((e) => e.hidden = !e.dataset.in.split(" ").includes(s)); big(false); tv.classList.toggle("full", s === "watch"); tv.hidden = s === "stream"; if (s === "stream" && tv.classList.contains("on")) cover(); if (s === "planner") { rows(); bar(); } if (!quiet) history.replaceState(null, "", v === "stream" ? location.pathname : "#" + v); };
   $$(".dn button").forEach((b, i) => { b.onclick = () => go(b.dataset.v); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const t = $$(".dn button")[(i + d + 5) % 5]; t.focus(); t.click(); } }; });
   const hash = () => { const h = location.hash.slice(1); return V.includes(h) ? h : "stream"; }; addEventListener("hashchange", () => go(hash(), true));
   list(); bar(); reset(); rink(S.rink in VIEW ? S.rink : "half"); go(hash(), true);
