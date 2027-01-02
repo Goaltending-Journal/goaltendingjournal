@@ -1,4 +1,4 @@
-/* Tactical Scanner Array (scanner.html): Board, Planner, Practice Design, Events and Workshops in one frame, with the TV Channel. Look: coach-deck.css. Content: coach-data.js, media-data.js, stream/sessions.js.
+/* IceLab (icelab.html): Board, Planner, Practice Design, Events and Workshops in one frame, with the TV Channel. Look: coach-deck.css. Content: coach-data.js, media-data.js, stream/sessions.js.
    The plan and every drawing stay in this browser (localStorage "grp-coach-1"); nothing is sent anywhere. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = $(".deck"), dk = $(".dk"), esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
