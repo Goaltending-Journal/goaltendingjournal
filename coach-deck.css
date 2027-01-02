@@ -1,4 +1,4 @@
-/* IceLab, icelab.html (Goldy, 2027-01-01): the Signal frame turned over, heavy at the bottom and thin at the top like a leg pad, with the menu resting on it.
+/* CreasePad, creasepad.html (Goldy, 2027-01-01): the Signal frame turned over, heavy at the bottom and thin at the top like a leg pad, with the menu resting on it.
    Everything inside is laid out for 1440px and scaled as one piece by coach-deck.js; under 1000px it stacks instead. */
 .deck { --jade: #7fe3c4; --ice: #a9f5dd; --gold: #c9a45c; --line: #a4c7c122; --dim: #8fa39f; position: relative; width: min(1440px, calc(100vw - 2 * clamp(16px, 4vw, 40px))); margin: 10px auto 0; color: #e9f0ee; font: 15px/1.5 var(--f-body); }
 .dk { position: relative; width: 1440px; height: 983px; transform-origin: 0 0; }

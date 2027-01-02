@@ -13,10 +13,10 @@
 
 ## v0.70.0 · 1 January 2027
 
-- **IceLab:** a new page for coaches, under IceLab in the menu. Board, Planner, Practice Design, Events and Workshops in one frame.
+- **CreasePad:** a new page for coaches, under CreasePad in the menu. Board, Planner, Practice Design, Events and Workshops in one frame.
 - **Board:** draw drills on the GoalieZone rink: half, full or crease, then save the picture.
 - **Planner:** minutes, desired outcome, constraint and a board for every drill, with a drill clock. Your plan stays in your own browser, and you can print it.
-- **TV Channel:** coaching videos in the corner of IceLab.
+- **TV Channel:** coaching videos in the corner of CreasePad.
 - **Workshops:** a wider page with a header photo.
 
 ## v0.69.7 · 1 January 2027
