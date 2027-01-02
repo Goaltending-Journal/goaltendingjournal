@@ -152,5 +152,16 @@
 #srp-kb .model{margin-top:30px}
 @media (prefers-reduced-motion:reduce){.loop .bloom g,.loop .ring-dots,#srp-kb .loop .spoke,.gh-graph .head{animation:none}.gh-graph .pl{display:none}}
 #srp-kb .ab-tx p{text-wrap:balance}
+.kb-more{margin-top:52px;border-top:1px solid var(--rule)}
+.kb-more summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;list-style:none}
+.kb-more summary::-webkit-details-marker{display:none}
+.kb-more h2{margin:0;font:600 25px/1.2 var(--display);letter-spacing:-.02em;color:var(--chalk);transition:color .2s}
+.kb-more summary::after{content:"+";font:400 28px/1 var(--display);color:var(--gold);transition:transform .25s}
+.kb-more[open] summary::after{transform:rotate(45deg)}
+.kb-more summary:hover h2{color:var(--gold)}
+.kb-more summary:focus-visible{outline:2px solid var(--crease);outline-offset:2px}
+.kb-more .ab-tx{padding:0 0 30px 228px}
+@media (max-width:720px){.kb-more .ab-tx{padding-left:0}}
+@media (prefers-reduced-motion:reduce){.kb-more summary::after{transition:none}}
 #model{margin-top:36px;scroll-margin-top:80px}
-.lm-xl{margin-top:20px}.lm-xl .kb-r{margin-bottom:34px}#srp-kb .gh-go{margin-top:60px}
+.lm-xl{margin-top:20px}.lm-xl .kb-r{margin-bottom:34px}#srp-kb .gh-go{margin-top:0}
