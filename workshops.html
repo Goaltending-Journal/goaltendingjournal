@@ -19,8 +19,7 @@
 <script src="theme.js"></script>
 <script src="page-lid.js" defer></script>
 <style>
-/* GRP Workshops as a live stream (Goldy's pick "A1 with the cameras", 2026-12-29): the looping "Next Workshop Stream" screen (stream/next.html),
-   two camera frames beside it, one short text, a Coming Soon tag and the schedule under it. The same frames are OBS overlays in stream/overlay.html. Dates live in stream/sessions.js. */
+/* GRP Workshops: the coach's tablet (coach-deck.css, coach-deck.js), with one short text under it. Dates live in stream/sessions.js. */
 :root { --gold: #c9a45c; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -33,49 +32,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; margin: 0; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* The stage: one screen, two cameras */
-.stage { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 23vw, 300px); gap: 34px; margin-top: 34px; }
-.scr { aspect-ratio: 16 / 9; background: #0d1211; }
-.scr iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; color-scheme: normal; }
-.cams { display: grid; grid-template-rows: minmax(0, 2.3fr) minmax(0, 1fr); gap: 34px; } /* the guest is the star, the host is the small one */
-.cam { min-height: 0; background: linear-gradient(135deg, #3b5d58, #14201f); }
-.cam .ph { position: absolute; inset: 0; background: var(--ph) var(--at, 50% 30%) / cover; filter: grayscale(1); }
-.cam .p { position: absolute; bottom: 0; left: 0; width: 100%; height: 78%; fill: #0d1211a0; }
-.lt { position: absolute; z-index: 2; left: 16px; bottom: 16px; max-width: calc(100% - 32px); padding: 9px 14px 10px; background: #0d1211ee; color: #e9f0ee; }
-.lt b { display: block; font: 700 14px/1.25 "GRP Wordmark", var(--display); letter-spacing: -.01em; } .lt b a { color: inherit; }
-.lt span { display: block; margin-top: 3px; font: 500 10.5px/1.4 var(--f-data); letter-spacing: .1em; text-transform: uppercase; color: #a4c7c1; }
-#host .lt { left: 12px; bottom: 12px; padding: 6px 10px 7px; } #host .lt b { font-size: 12px; } #host .lt span { margin-top: 1px; font-size: 9.5px; }
-/* the frame: a hairline with the three dots of the GRP ring logo on each corner */
-.fr { position: relative; outline: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); }
-.fr > s { position: absolute; z-index: 3; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px var(--bg); pointer-events: none; }
-.fr > s::before, .fr > s::after { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--bg); }
-.fr > s::before { top: 2px; left: 19px; } .fr > s::after { left: 2px; top: 19px; }
-.fr > s:nth-of-type(1) { left: -5px; top: -5px; } .fr > s:nth-of-type(2) { right: -5px; top: -5px; } .fr > s:nth-of-type(3) { left: -5px; bottom: -5px; } .fr > s:nth-of-type(4) { right: -5px; bottom: -5px; }
-.fr > s:nth-of-type(2)::before, .fr > s:nth-of-type(4)::before { left: -15px; } .fr > s:nth-of-type(3)::after, .fr > s:nth-of-type(4)::after { top: -15px; }
-
 /* Under the screen: what it is, the way in, and what's next */
-.under { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 23vw, 300px); gap: 34px; padding-top: 40px; }
+.under { padding-top: 40px; }
 .under h2 { font-size: 28px; margin-bottom: 10px; } .under p { margin: 0 0 18px; max-width: 62ch; }
 .joinl { display: inline-block; padding-bottom: 4px; border-bottom: 2px solid var(--gold); color: var(--fg); font: 600 17px var(--display); text-decoration: none; } .joinl:hover { color: var(--accent); }
 .soon { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 26px; font: 600 17px var(--display); }
-.sched { display: grid; gap: 12px; align-content: start; list-style: none; margin: 0; padding: 0; }
-.sched li { padding: 11px 16px 12px; border: 1px solid var(--rule); } .sched li.next { border-color: var(--gold); }
-.sched span { display: block; font: 500 12px/1.4 var(--f-data); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); } .sched .next span { color: var(--soon); }
-.sched b { display: block; margin-top: 3px; font: 600 17px/1.3 var(--display); } .sched li:not(.set) b { color: var(--muted); }
 .soon b { font: 500 12px var(--f-data); letter-spacing: .12em; text-transform: uppercase; color: var(--soon); } :root { --soon: #7d6231; } :root[data-theme="dark"] { --soon: var(--gold); }
 
-@media (max-width: 880px) {
-  .stage { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 26px; }
-  .cams { grid-template-rows: none; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 26px; } #guest { aspect-ratio: 16 / 10; }
-  .under { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 560px) {
-  .scr { aspect-ratio: 4 / 5; }
-  .cams { grid-template-columns: minmax(0, 1fr); } #host { width: 56%; aspect-ratio: 16 / 10; }
-}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 <link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="coach-deck.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -94,15 +61,57 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; l
 </header>
 
 <main id="main">
-  <div class="wrap">
-    <h1 class="vh">Workshops</h1>
-    <div class="stage">
-      <div class="fr scr"><iframe id="screen" src="stream/next.html" title="Next Workshop Stream" tabindex="-1"></iframe><s></s><s></s><s></s><s></s></div>
-      <div class="cams">
-        <div class="fr cam" id="guest"><svg class="p" viewBox="0 0 100 78" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="50" cy="28" r="17"/><path d="M10 78c0-24 18-29 40-29s40 5 40 29z"/></svg><s></s><s></s><s></s><s></s><div class="lt"><b>To be announced</b><span>Featured researcher</span></div></div>
-        <div class="fr cam" id="host"><div class="ph" style="--ph:url(photos/about/goldy-boards.jpg);--at:50% 11%"></div><s></s><s></s><s></s><s></s><div class="lt"><b>Goldy</b><span>Moderator</span></div></div>
+  <h1 class="vh">Workshops</h1>
+  <div class="deck"><div class="dk">
+    <img class="art" src="photos/workshops/tablet-metal.webp" width="1440" height="995" alt="">
+    <img class="art lit" src="photos/workshops/tablet-light.webp" width="1440" height="995" alt="">
+    <div class="sc">
+      <section class="pane st" data-in="stream" aria-label="Stream">
+        <div class="sw"><iframe id="screen" src="stream/next.html" title="Next Workshop Stream" tabindex="-1"></iframe></div>
+        <div class="cd"><div><span class="cap">Next Workshop</span><h2 data-next></h2><span class="wh" data-when></span></div><ol id="cd"></ol><a href="join.html">Join for free!</a></div>
+      </section>
+      <aside class="side" data-in="stream" aria-label="On the stream">
+        <div class="cam" id="guest"><svg class="p" viewBox="0 0 100 78" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="50" cy="28" r="17"/><path d="M10 78c0-24 18-29 40-29s40 5 40 29z"/></svg><div class="lt"><b>To be announced</b><span>Featured researcher</span></div></div>
+        <div class="cam hs"><div class="ph" style="--ph:url(photos/about/goldy-boards.jpg);--at:50% 11%"></div><div class="lt"><b>Goldy</b><span>Moderator</span></div></div>
+        <ul class="sched" aria-label="Schedule"></ul>
+      </aside>
+
+      <section class="pane pn" data-in="planner" aria-label="Planner" hidden>
+        <header><b></b><div class="bar" aria-hidden="true"></div><button type="button" id="pnprint">Print</button></header>
+        <div class="rows"></div>
+      </section>
+
+      <section class="pane bd" data-in="board" aria-label="Board" hidden>
+        <i class="swp" aria-hidden="true"></i>
+        <svg id="bdsvg" role="img" aria-label="Drawing board" preserveAspectRatio="xMidYMid meet"><g id="bdlines"></g><g id="bdink"></g></svg>
+        <div class="vw" role="group" aria-label="Rink"><button type="button" data-r="half">Half</button><button type="button" data-r="full">Full</button><button type="button" data-r="crease">Crease</button></div>
+        <div class="tl" role="group" aria-label="Drawing tools"><button type="button" data-t="pen" aria-pressed="true" aria-label="Marker" title="Marker"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></button><button type="button" data-t="skate" aria-pressed="false" aria-label="Skate" title="Skate"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19C7 8 14 16 19 6M14.500 6H19v4.500"/></svg></button><button type="button" data-t="pass" aria-pressed="false" aria-label="Pass" title="Pass"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19L19 6" stroke-dasharray="3 3"/><path d="M14 6h5v5"/></svg></button><button type="button" data-t="x" aria-pressed="false" aria-label="Player" title="Player"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" data-t="g" aria-pressed="false" aria-label="Goalie" title="Goalie"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8a6 6 0 1 0 1 5h-5"/></svg></button><button type="button" data-t="puck" aria-pressed="false" aria-label="Puck" title="Puck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6" ry="3.500" fill="currentColor"/></svg></button><button type="button" data-t="rub" aria-pressed="false" aria-label="Eraser" title="Eraser"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19l-5-5 9-9 6 6-8 8zM8.500 9.500l6 6M9 19h11"/></svg></button><em></em><button type="button" class="c" role="radio" data-c="#f4f7f6" style="--c:#f4f7f6" aria-checked="true" aria-label="White"></button><button type="button" class="c" role="radio" data-c="#7fe3c4" style="--c:#7fe3c4" aria-checked="false" aria-label="Green"></button><button type="button" class="c" role="radio" data-c="#ff6b62" style="--c:#ff6b62" aria-checked="false" aria-label="Red"></button><button type="button" class="c" role="radio" data-c="#e0b65f" style="--c:#e0b65f" aria-checked="false" aria-label="Gold"></button></div>
+        <div class="ac"><button type="button" id="bdundo">Undo</button><button type="button" id="bdclear">Clear</button><button type="button" id="bdsave">Save</button></div>
+      </section>
+
+      <aside class="side t" data-in="planner board" aria-label="Drill clock" hidden>
+        <div class="ck"><span class="cap"></span><div class="r"><span class="tm" role="timer"></span><button type="button" class="go"></button></div><div class="br"><i></i></div></div>
+        <ol class="ds"></ol>
+        <div class="nx"><span class="cap">Next Workshop</span><b data-next></b><span data-when></span></div>
+      </aside>
+
+      <section class="pane ev" data-in="events" aria-label="Events" hidden><ol></ol></section>
+      <aside class="side t" data-in="events" aria-label="Podcast" hidden><div class="hd2 cap">Podcast</div><ol class="eps"></ol></aside>
+      <section class="pane" data-in="watch" aria-label="Practice Design" hidden></section>
+      <aside class="side" data-in="watch" aria-label="Podcast" hidden><div class="hd2 cap">Podcast</div><ol class="eps"></ol></aside>
+
+      <div class="tv" role="region" aria-label="TV Channel" hidden><div class="vid"></div><div class="ch"></div><button type="button" class="px"></button><div class="chs"></div><div class="now"></div><div class="rd" aria-hidden="true"><i></i><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><path opacity=".35" d="M10 0V90M20 0V90M30 0V90M40 0V90M50 0V90M60 0V90M70 0V90M80 0V90M90 0V90M100 0V90M110 0V90M120 0V90M130 0V90M140 0V90M150 0V90M0 5H160M0 15H160M0 25H160M0 35H160M0 45H160M0 55H160M0 65H160M0 75H160M0 85H160"/><circle cx="80" cy="45" r="14"/><circle cx="80" cy="45" r="28"/><circle cx="80" cy="45" r="42"/><path stroke-width=".6" d="M80 0V90M0 45H160"/></svg></div></div>
+
+      <div class="dn" role="tablist" aria-label="Workshops">
+        <button type="button" role="tab" data-v="stream" aria-selected="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.500h18v12H3zM10 8.800v5.400l4.600-2.700zM8 20.500h8"/></svg>Stream</button>
+        <button type="button" role="tab" data-v="planner" aria-selected="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500h14v16H5zM9 2.800h6v3.400H9zM8.500 11h7M8.500 15h7"/></svg>Planner</button>
+        <button type="button" role="tab" data-v="board" aria-selected="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 6.500a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3zM12 3.500v15"/><circle cx="12" cy="11" r="2.600"/></svg>Board</button>
+        <button type="button" role="tab" data-v="practice-design" aria-selected="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.5"/></svg>Practice Design</button>
+        <button type="button" role="tab" data-v="events" aria-selected="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7"/></svg>Events</button>
       </div>
     </div>
+  </div></div>
+  <div class="wrap">
     <div class="under">
       <div>
         <h2>Monthly Workshops</h2>
@@ -110,7 +119,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; l
         <a class="joinl" href="join.html">Join for free!</a>
         <div class="soon"><b>Coming Soon:</b> Virtual Conference</div>
       </div>
-      <ul class="sched" id="sched" aria-label="Schedule"></ul>
     </div>
   </div>
 </main>
@@ -122,23 +130,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; l
 </div>
 
 <script src="stream/sessions.js"></script>
-<script>
-/* The next session's researcher, link and photo fill the big camera. The schedule shows the next three months from stream/sessions.js; months without a session say To be announced. */
-(function () {
-  const next = window.GRP_NEXT, guest = document.getElementById("guest");
-  const today = new Date(), all = window.GRP_SESSIONS, up = all.filter((s) => new Date(s.date + "T23:59:59") >= today).sort((a, b) => a.date.localeCompare(b.date));
-  const first = up.length ? new Date(up[0].date + "T12:00:00") : new Date(today.getFullYear(), today.getMonth() + 1, 1);
-  for (let k = 0; k < 3; k++) {
-    const m = new Date(first.getFullYear(), first.getMonth() + k, 1), key = m.getFullYear() + "-" + String(m.getMonth() + 1).padStart(2, "0"), s = up.find((x) => x.date.startsWith(key));
-    const li = document.createElement("li"), when = document.createElement("span"), what = document.createElement("b");
-    when.textContent = s ? window.GRP_WHEN(s) : m.toLocaleDateString("en-US", { month: "long" }); what.textContent = s && s.topic || "To be announced";
-    if (s) li.className = s === next || s.date === (next && next.date) ? "set next" : "set";
-    li.append(when, what); document.getElementById("sched").append(li);
-  }
-  if (!next) return;
-  if (next.photo) { const ph = document.createElement("div"); ph.className = "ph"; ph.style.setProperty("--ph", `url("${next.photo}")`); guest.querySelector(".p").replaceWith(ph); }
-  if (next.researcher) { const name = guest.querySelector("b"), a = document.createElement(next.link ? "a" : "span"); if (next.link) a.href = next.link; a.textContent = next.researcher; next.link ? name.replaceChildren(a) : name.textContent = next.researcher; }
-})();
-</script>
+<script src="media-data.js"></script>
+<script src="coach-data.js"></script>
+<script src="coach-deck.js"></script>
 </body>
 </html>

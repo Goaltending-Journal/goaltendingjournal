@@ -11,6 +11,13 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.70.0 · 1 January 2027
+
+- **Workshops** is now a coach's tablet, with five views along the bottom: Stream, Planner, Board, Practice Design and Events.
+- **Board:** draw drills on a half rink, full rink or crease, then save the picture.
+- **Planner:** minutes, desired outcome, constraint and a board for every drill, with a drill clock. Your plan stays in your own browser, and you can print it.
+- **TV Channel:** coaching videos in the corner of the tablet.
+
 ## v0.69.7 · 1 January 2027
 
 - **Knowledge Base:** the GRP Learning Model, one big graphic of how research moves through the GRP, with new text that opens on a click below it. The separate Learning Methods tab is gone.
