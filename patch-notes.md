@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.70.1 · 2 January 2027
+
+- **CreasePad:** a heavier base on the frame, no buttons on top of the rink in the half and full views, and a cleaner TV Channel picture.
+
 ## v0.70.0 · 1 January 2027
 
 - **CreasePad:** a new page for coaches, under CreasePad in the menu. Board, Planner, Practice Design, Events and Workshops in one frame.

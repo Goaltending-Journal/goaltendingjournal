@@ -5,7 +5,7 @@
   const ic = (d, c = "") => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, M = window.GRP_MEDIA, C = window.GRP_COACH, next = window.GRP_NEXT, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- size: one 1440px layout, scaled as a piece ---------- */
-  const fit = () => { const k = root.clientWidth / 1440, wide = innerWidth > 999; dk.style.transform = wide ? `scale(${k})` : ""; root.style.height = wide ? 983 * k + "px" : ""; };
+  const fit = () => { const k = root.clientWidth / 1440, wide = innerWidth > 999; dk.style.transform = wide ? `scale(${k})` : ""; root.style.height = wide ? 1030 * k + "px" : ""; };
   addEventListener("resize", fit); fit();
 
   /* ---------- the saved plan ---------- */
