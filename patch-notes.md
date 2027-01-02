@@ -11,6 +11,10 @@
   the first number is a big redesign, the second a new feature or page, the third a fix or wording change.
 -->
 
+## v0.69.6 · 1 January 2027
+
+- Ethics & Standards 5.1 now says GoalieZone in place of NHL Goalie DataViz.
+
 ## v0.69.5 · 1 January 2027
 
 - Ethics & Standards 11.1 and Credits now name GoalieZone as the place that shows NHL.com headshots.
