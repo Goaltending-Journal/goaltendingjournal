@@ -93,7 +93,3 @@
 #zone .za .pv p{color:#c6d2d5;text-wrap:balance}
 #zone .za .hero .fine{text-wrap:balance}
 #zone .za .ask{scroll-margin-bottom:30px}
-/* Goldy's page for the saves members send */
-#zone .za .rv{display:grid;gap:34px;max-width:900px}#zone .za .rv h2{margin-bottom:6px}
-#zone .za .sv{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
-#zone .za .sv p{display:flex;flex-wrap:wrap;gap:3px 16px;flex:1 1 320px}#zone .za .sv b{width:100%;font:700 24px/1.1 var(--big);text-transform:uppercase}#zone .za .sv span{color:#c6d2d5}#zone .za .sv a{color:var(--sv);width:100%;overflow-wrap:anywhere}

@@ -30,4 +30,3 @@ crons = ["*/10 * * * *"]
 
 [vars]
 GRP = "https://script.google.com/macros/s/AKfycbyqFNNdja7caGS2RfZEq7BG3YZuu5VEaWabJatW25zLhJOvhdnhh-8HD6jIpmPtzbZYBg/exec" # the GRP sign-up script (not a secret, see join-submit.js)
-REVIEW = "hello@goaliezone.tv" # where "new saves to review" goes; it forwards to Goldy
