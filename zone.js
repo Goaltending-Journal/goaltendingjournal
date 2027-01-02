@@ -29,7 +29,7 @@
 
   const BELL = LG ? null : window.GOALIE_ALERTS, FIRSTS = window.GOALIE_FIRSTS || {};   // which moments are worth an alert: goalie-alerts.js
 
-  const FACES = !LG, blank = new Set(); root.toggleAttribute("data-faces", FACES); const BOX = FACES && (new URLSearchParams(location.search).get("bar") || "1"); if (BOX) root.dataset.box = BOX;   // the one switch for the headshots and the scroller: false brings the jerseys and the Latest list back
+  const FACES = !LG, blank = new Set(); root.toggleAttribute("data-faces", FACES); const BOX = FACES; root.toggleAttribute("data-box", BOX);   // the one switch for the headshots and the scroller: false brings the jerseys and the Latest list back
   // the goalies' own NHL headshots, everywhere but the Depth Charts and the Radar (Goldy, 2027-01-01); the NHL only. They stay on the NHL's own server. No picture (a call-up, an emergency goalie, a goalie new to the club, nobody named yet): the jersey, as before
   const mug = (g, iso = (N[0] || { g: {} }).g.start) => { const d = new Date(iso || Date.now()), y = d.getUTCFullYear() - (d.getUTCMonth() < 7); return FACES ? GRP_JERSEY.mug(`${y}${y + 1}`, g.team, g.id) : ""; }, worn_ = new Map();
   const head = (g, slot) => { const src = mug(g); if (!src || blank.has(src)) return big(g, slot); worn_.set(src + slot, () => big(g, slot)); return `<img class="hs" data-slot="${slot}" src="${src}" alt="${h(g.name)}" referrerpolicy="no-referrer">`; };
@@ -276,7 +276,7 @@
     fresh.reverse().forEach((x) => { const e = document.createElement("button"); e.type = "button"; e.className = "zn-a"; e.dataset.g = x.game; e.style.setProperty("--k", GLOW[x.kind] || "var(--sv)"); e.innerHTML = "<span></span><b></b><small></small>"; bells.set(x.id, e); quiet(x) ? box.append(e) : box.prepend(e); if (!first && !quiet(x)) run(e, "new"); });
     l.forEach((x) => [x.title, x.name, x.note].forEach((v, i) => { const c = bells.get(x.id).children[i]; if (c.textContent !== v) c.textContent = v; }));
     box.hidden = !l.length; log(new Set(l.map((x) => x.id)));
-    tiles.forEach((t, id) => { const x = l.find((y) => y.game === id), e = t.e, was = e.dataset.al || ""; if (was === (x ? x.id : "")) return; if (!x) { delete e.dataset.al; e.classList.remove("al", "ping"); framed(e); return; } e.dataset.al = x.id; e.style.setProperty("--k", GLOW[x.kind] || "var(--sv)"); q(".tag", e).textContent = x.brief; e.classList.add("al"); framed(e); if (!first && !quiet(x) && fresh.includes(x)) run(e, "ping"); });
+    tiles.forEach((t, id) => { const x = l.find((y) => y.game === id), e = t.e, was = e.dataset.al || ""; if (was === (x ? x.id : "")) return; if (!x) { delete e.dataset.al; e.classList.remove("al", "ping"); return; } e.dataset.al = x.id; e.style.setProperty("--k", GLOW[x.kind] || "var(--sv)"); q(".tag", e).textContent = x.brief; e.classList.add("al"); if (!first && !quiet(x) && fresh.includes(x)) run(e, "ping"); });
   }
   /* Latest Alerts (Goldy, 2027-01-01): goals, big saves, wins, shutouts and every alert from goalie-alerts.js, newest first. The ones happening now are the panels above it.
      The feed gives no time of day, so a moment that was there when the page opened gets an estimate from its game's start, and a new one the time it came in */
@@ -300,22 +300,17 @@
     l.sort((a, b) => (re ? b.s - a.s : stamps.get(b.id) - stamps.get(a.id) || b.s - a.s)); const all = more === "log"; tickers(l); const keep = all ? l : l.slice(0, Math.max(3, SHORT - q("#znAlerts").childElementCount)), soon = N.filter((n) => !ON(n.g) && !DONE(n.g)).map((n) => n.g.start).sort()[0];
     set(box, keep.map((x) => `<button type="button" class="zn-s${x.fresh ? " new" : ""}" ${x.to} style="--k:${x.c}"><b>${h(x.name)}</b><strong>${x.note}</strong><small>${x.kind}</small></button>`).join("") || (q("#znAlerts").hidden ? `<p>${soon ? `Starts ${kick(soon)}` : N.length ? "None yet" : "No games"}</p>` : "")); more_(q("#znLogMore"), "log", l.length, keep.length);
   }
-  /* Clean's HUD scroller, one inside every game's frame (Goldy, 2027-01-01: "the hud scroller should be for each individual game", "not a door but a window"): Game Pulse, Goldy's pick of three: that game's own moments one at a time, newest first, then each goalie's saves so far, over every shot of the game on a line (away goalie's above it, home goalie's below, taller for a harder chance, goals in red).
+  /* Clean's HUD scroller, one window per game (Goldy, 2027-01-01: "the hud scroller should be for each individual game", "not a door but a window"), now split down the middle ("really hard to know who is who"): Game Pulse, each goalie's own moments one at a time, newest first, then the saves so far, over every shot that goalie faced (taller for a harder chance, goals in red) on the game's clock.
      It waits under the mouse, and a new moment starts it over with a flash. The Latest list on the right has the same moments as buttons, so a screen reader skips these */
-  function pulse(n) {
-    const end = Math.max(3600, n.g.period > 3 ? 3900 : 0, ...n.shots.map((x) => x.s + 20));
-    return `<svg viewBox="0 0 ${end} 20" preserveAspectRatio="none"><path d="M0 10H${end}${[1200, 2400, 3600].filter((x) => x < end).map((x) => `M${x} 3V17`).join("")}" stroke="#7fa3ae80" vector-effect="non-scaling-stroke"/>${n.shots.map((x) => `<path d="M${x.s} 10v${(x.home ? 1 : -1) * (x.goal ? 10 : 2 + Math.min(1, (x.xg ?? .02) / .3) * 7)}" stroke="var(--${x.goal ? "ga" : "sv"})" stroke-width="${x.goal ? 3 : 1.6}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>`;
-  }
-  // one box per goalie (Goldy, 2027-01-01: "individual goalie boxes"): each goalie's own moments over the shots that goalie faced, on the game's clock, so the two lines of one game still match up
   const DUO = `<span class="bx"></span><span class="bx"></span><span class="m"></span><span class="gl" aria-hidden="true"></span>`, BXI = `<span class="in"><span class="pc"></span><span class="nm"></span><span class="tk" aria-hidden="true"></span></span>`;
   const own = (n, g) => { const end = Math.max(3600, n.g.period > 3 ? 3900 : 0, ...n.shots.map((x) => x.s + 20)), now = ON(n.g) ? Math.max(0, ...n.shots.map((x) => x.s)) : end;
     return `<svg viewBox="0 0 ${end} 20" preserveAspectRatio="none" shape-rendering="crispEdges"><path d="M0 20H${end}${[1200, 2400, 3600].filter((x) => x < end).map((x) => `M${x} 0V20`).join("")}" stroke="#7fa3ae60" vector-effect="non-scaling-stroke"/>${n.shots.filter((x) => !!x.home === (g.team === n.home)).map((x) => `<path d="M${x.s} 20V${x.goal ? 0 : 20 - 5 - Math.min(1, (x.xg ?? .02) / .3) * 13}" stroke="var(--${x.goal ? "ga" : "sv"})"${x.g === g.id ? "" : ' opacity=".35"'} stroke-width="${x.goal ? 4 : 2}" vector-effect="non-scaling-stroke"/>`).join("")}</svg>`; };
   function duo(t, n, soon, p, c) {
     const e = t.e; if (!t.duo) { t.duo = [{}, {}]; e.innerHTML = '<span class="tag"></span>' + DUO + '<button type="button" class="go"></button>'; e.querySelectorAll(".bx").forEach((b, i) => { b.innerHTML = BXI; b.style.setProperty("--k", col(i ? n.home : n.away)); t.duo[i].e = b; }); }
     [n.a, n.b].forEach((g, i) => { const b = t.duo[i].e, s = start(n.g, i); set(q(".pc", b), face(g, n.g.start)); set(q(".nm", b), `<b>${g.name ? h(short(g.name)) : kit(g.team).name}</b>${soon ? `<small>${s ? (s.sure ? "Confirmed" : "Expected") : "TBD"}</small>` : ""}`); });
-    // the score the way a broadcast shows it: club, goals, the clock, goals, club
-    const fin = DONE(n.g), side = (i) => { const a = i ? n.g.hs : n.g.as, b = i ? n.g.as : n.g.hs, v = soon ? "" : `<strong>${a}</strong>`, u = `<u style="--k:${col(i ? n.home : n.away)}">${i ? n.home : n.away}</u>`; return `<span class="sd${fin && a < b ? " lo" : ""}">${i ? v + u : u + v}</span>`; };
-    set(q(".m", e), `${side(0)}<small>${soon ? `${clock(n.g.start)}${other(n.g.start) ? `<i>${other(n.g.start)}</i>` : ""}` : `${p} ${c}`}</small>${side(1)}`); e.classList.toggle("lv", ON(n.g));
+    // the score is a piece of its own over the window, the way a broadcast shows it: each club right beside its goals, the two scores side by side, then the clock (Goldy, 2027-01-01: "a separate piece", "super obvious what the score is"). It starts at the left edge, so no number lines up with a goalie and reads as goals that goalie allowed
+    const fin = DONE(n.g), side = (i) => { const a = i ? n.g.hs : n.g.as, b = i ? n.g.as : n.g.hs, v = soon ? "" : `<strong>${a}</strong>`, u = `<u>${i ? n.home : n.away}</u>`; return `<span class="sd${fin && a < b ? " lo" : ""}" style="--k:${col(i ? n.home : n.away)}">${i ? v + u : u + v}</span>`; };
+    set(q(".m", e), `${side(0)}${soon ? "" : "<i>–</i>"}${side(1)}<small>${soon ? clock(n.g.start) : `${p} ${c}`}</small>`); e.classList.toggle("lv", ON(n.g));
     const go_ = q(".go", e); go_.dataset.g = n.id; go_.setAttribute("aria-label", `${n.away} ${soon ? "" : n.g.as}, ${n.home} ${soon ? clock(n.g.start) : `${n.g.hs}, ${p} ${c}`}, ${[n.a, n.b].map((g) => g.name).filter(Boolean).join(" and ")}`);
     if (!soon && !q(".hl", e)) e.insertAdjacentHTML("beforeend", `<button type="button" class="hl" data-reel="${n.id}">${PLAY}Highlights</button>`);
   }
@@ -339,24 +334,16 @@
   root.addEventListener("click", (v) => { const b = v.target.closest(".hl"); if (b) { v.stopPropagation(); return openReel(+b.dataset.reel); } if (v.target.closest("#znReel")) { if (v.target.closest("[data-close]")) shutReel(true); else if (v.target.closest("[data-send]")) sendSave(); else if (v.target.closest("a")) return; v.stopPropagation(); } else shutReel(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !reel.hidden) { e.stopImmediatePropagation(); shutReel(true); } }, true);
   function tickers(l) {
-    if (BOX) { tiles.forEach((t, id) => { const n = N.find((x) => x.id === id); if (!n || !t.duo) return; [n.a, n.b].forEach((g, i) => {
+    if (!BOX) return;
+    tiles.forEach((t, id) => { const n = N.find((x) => x.id === id); if (!n || !t.duo) return; [n.a, n.b].forEach((g, i) => {
       const d = t.duo[i], box = q(".tk", d.e), wide = box.clientWidth, on_ = ON(n.g) || DONE(n.g); d.e.classList.toggle("tks", on_); if (!on_ || !wide) return;
       const list = l.filter((x) => x.n.id === id && x.who === g.id && x.kind !== "Win").slice(0, 8).map((x) => ({ ...x, kind: x.kind.replace(/^Goal on .*/, "Goal").replace(/(, \d+% odds)$/, "<em>$1</em>"), name: /^Goal/.test(x.kind) ? x.name : "" })); if (g.sa) list.push({ c: "var(--fog)", kind: "Saves", name: `${g.sv} of ${g.sa}`, note: "" });
       const row = (list.length ? list : [{ c: "var(--fog)", kind: DONE(n.g) ? "" : "No shots yet", name: "", note: "" }]).map((x) => `<span style="--k:${x.c}"><small>${x.kind}</small>${x.name ? `<b>${h(x.name)}</b>` : ""}<i>${x.note}</i></span>`).join(""); if (d.row === row && d.wide === wide && d.n === n.shots.length) return;
       const m = list.length, was = d.slide && d.row === row ? d.slide.currentTime : 0; if (d.row && d.row !== row) run(box, "new"); d.row = row; d.wide = wide; d.n = n.shots.length; if (d.slide) d.slide.cancel(); d.slide = null; box.innerHTML = `${own(n, g)}<span class="ro"><span>${row}${m > 1 ? row.slice(0, row.indexOf("</span>") + 7) : ""}</span></span>`; if (calm || m < 2) return;
       const k = [], hold = 3600; for (let j = 0; j < m; j++) k.push({ transform: `translateY(${(-j * 100) / (m + 1)}%)`, offset: j / m }, { transform: `translateY(${(-j * 100) / (m + 1)}%)`, offset: (j + .88) / m, easing: "cubic-bezier(.6,0,.2,1)" }); k.push({ transform: `translateY(${(-m * 100) / (m + 1)}%)`, offset: 1 });
-      d.slide = q(".ro", box).firstChild.animate(k, { duration: m * hold, iterations: Infinity }); d.slide.currentTime = was || (N.indexOf(n) * 790 + i * 1700) % 3000; }); }); return; }
-    tiles.forEach((t, id) => {
-      const box = q(".tk", t.e), n = N.find((x) => x.id === id); if (!box || !n) return; const mine = l.filter((x) => x.n.id === id), sv = ON(n.g) || DONE(n.g) ? n.all.filter((g) => g.name && g.sa).map((g) => ({ id: "", c: "var(--fog)", kind: "Saves", name: short(g.name), note: `${g.sv} of ${g.sa}`, to: `data-p="${g.id}" data-of="${id}"` })) : [];
-      const list = mine.slice(0, 12).concat(sv); t.e.classList.toggle("tks", !!list.length); if (!list.length) { box.innerHTML = t.row = ""; return; }
-      const rail = box.firstChild || box.appendChild(document.createElement("span")), row = list.map((x) => `<span ${x.to} style="--k:${x.c}"><small>${x.kind}</small><b>${h(x.name)}</b><i>${x.note}</i></span>`).join(""), wide = box.clientWidth; if (!wide || (t.row === row && t.wide === wide)) return;
-      const fresh = list[0].id !== t.led, was = t.slide && !fresh ? t.slide.currentTime : 0; if (fresh && mine[0] && mine[0].fresh) run(box, "new"); t.row = row; t.wide = wide; t.led = list[0].id; if (t.slide) t.slide.cancel(); t.slide = null; rail.innerHTML = row; const old = q("svg", box); if (old) old.remove(); box.insertAdjacentHTML("beforeend", pulse(n)); if (calm) return;
-      // one moment at a time: each holds, then the next slides up; the games take turns so the wall never jumps all at once
-      const m = list.length, hold = 3600, k = []; rail.innerHTML = row + row.slice(0, row.indexOf("</span>") + 7); if (m < 2) return; for (let i = 0; i < m; i++) k.push({ transform: `translateY(${(-i * 100) / (m + 1)}%)`, offset: i / m }, { transform: `translateY(${(-i * 100) / (m + 1)}%)`, offset: (i + .88) / m, easing: "cubic-bezier(.6,0,.2,1)" }); k.push({ transform: `translateY(${(-m * 100) / (m + 1)}%)`, offset: 1 });
-      t.slide = rail.animate(k, { duration: m * hold, iterations: Infinity }); t.slide.currentTime = was || (N.indexOf(n) * 790) % 2800; if (t.e.matches(":hover,:focus-visible")) t.slide.pause();
-    });
+      d.slide = q(".ro", box).firstChild.animate(k, { duration: m * hold, iterations: Infinity }); d.slide.currentTime = was || (N.indexOf(n) * 790 + i * 1700) % 3000; }); });
   }
-  if (FACES) for (const [e, f] of [["mouseover", "pause"], ["focusin", "pause"], ["mouseout", "play"], ["focusout", "play"]]) q("#znWall").addEventListener(e, (v) => { const b = v.target.closest(".zn-t"), t = b && !b.contains(v.relatedTarget) && [...tiles.values()].find((x) => x.e === b); if (t && t.slide) t.slide[f](); if (t && t.duo) t.duo.forEach((d) => d.slide && d.slide[f]()); });
+  if (FACES) for (const [e, f] of [["mouseover", "pause"], ["focusin", "pause"], ["mouseout", "play"], ["focusout", "play"]]) q("#znWall").addEventListener(e, (v) => { const b = v.target.closest(".zn-t"), t = b && !b.contains(v.relatedTarget) && [...tiles.values()].find((x) => x.e === b); if (t && t.duo) t.duo.forEach((d) => d.slide && d.slide[f]()); });
   const more_ = (b, k, n, shown) => { const open = more === k; b.hidden = !open && n <= shown; b.setAttribute("aria-expanded", open); set(b, open ? "Show Less" : `Show All ${n}`); };
   let page = 0, turnAt = Date.now();
   function turn(step, to) {
@@ -371,16 +358,14 @@
     const box = q("#znAlerts"); if (box.scrollHeight > box.clientHeight + 4 && !box.matches(":hover,:focus-within")) { const f = box.firstElementChild; f.animate([{ marginTop: 0 }, { marginTop: `-${f.offsetHeight + 8}px`, opacity: 0 }], { duration: 500, easing: "ease-in-out" }).onfinish = () => box.append(f); }
     if (more || q("#znStats").matches(":hover,:focus-within")) turnAt = Date.now(); else if (Date.now() - turnAt > 8000) turn(1);
   }, 4000);
-  // Clean with the goalies' own NHL headshots, every game in the Base frame (Goldy, 2027-01-01: "player headshots instead of jerseys", "lets use the base frames for sure"; the NHL only).
+  // Clean with the goalies' own NHL headshots (Goldy, 2027-01-01: "player headshots instead of jerseys"; the NHL only).
   const face = (g, iso) => { const src = mug(g, iso), none = !src || blank.has(src); return `<span class="fc${none ? " js" : ""}" style="--k:${col(g.team)}">${none ? big(g, "tile") : `<img src="${src}" alt="${h(g.name)}" referrerpolicy="no-referrer">`}</span>`; };
   root.addEventListener("error", (e) => { const i = e.target; if (i.matches && i.matches(".fc img")) { blank.add(i.getAttribute("src")); wall(N, new Map()); } else if (i.matches && i.matches("img.hs")) { const src = i.getAttribute("src"); blank.add(src); i.outerHTML = worn_.get(src + i.dataset.slot)(); } }, true);
-  // the game wears the Base frame, one club's color on each side, and all of it turns to an alert's color while one is on
-  const framed = (e) => { if (BOX && clean) return; const c = FACES && q(".fr", e); if (!c || !c.clientWidth) return; const s = Math.min(.27, c.clientWidth / 1500), x = 50 * s, v = (k) => e.style.getPropertyValue(k), k = e.matches(".al") && v("--k"); e.style.setProperty("--top", `${112 * s - 5}px`); e.style.setProperty("--in", `${112 * s - 5}px ${x - 3}px ${58 * s - 3}px`); A.frame(c, "deck", x, 112 * s, c.clientWidth - 2 * x, c.clientHeight - 170 * s, s, k || v("--a"), k || v("--b")); };
   function wall(N, fresh) {
     const box = q("#znWall"), cam = clean ? "clean" : over ? "plan" : "tile"; if (box.dataset.cam !== cam) { box.dataset.cam = cam; tiles.forEach((t) => t.e.remove()); tiles.clear(); } if (!N.length) { if (!on) { tiles.forEach((t) => t.e.remove()); tiles.clear(); } return; }
     N.forEach((n, i) => {
       let t = tiles.get(n.id);
-      if (!t) { const e = document.createElement(BOX && clean ? "div" : "button"); if (e.type) e.type = "button"; e.className = "zn-t"; e.dataset.g = n.id; e.style.setProperty("--a", col(n.away)); e.style.setProperty("--b", col(n.home)); e.innerHTML = (FACES && clean ? '<canvas class="fr" aria-hidden="true"></canvas>' : "") + '<span class="glow"></span><span class="tag"></span><span class="h"></span><span class="pic"><span class="art"><canvas class="bg" aria-hidden="true"></canvas><canvas class="ice" aria-hidden="true"></canvas></span></span><span class="up"></span>' + (FACES && clean ? '<span class="tk" aria-hidden="true"></span>' : ""); t = { e, r: clean ? null : A.ice(q(".ice", e), cam, { calm }) }; tiles.set(n.id, t); }
+      if (!t) { const e = document.createElement(BOX && clean ? "div" : "button"); if (e.type) e.type = "button"; e.className = "zn-t"; e.dataset.g = n.id; e.style.setProperty("--a", col(n.away)); e.style.setProperty("--b", col(n.home)); e.innerHTML = '<span class="glow"></span><span class="tag"></span><span class="h"></span><span class="pic"><span class="art"><canvas class="bg" aria-hidden="true"></canvas><canvas class="ice" aria-hidden="true"></canvas></span></span><span class="up"></span>'; t = { e, r: clean ? null : A.ice(q(".ice", e), cam, { calm }) }; tiles.set(n.id, t); }
       if (box.children[i] !== t.e) box.insertBefore(t.e, box.children[i] || null);
       const soon = !ON(n.g) && !DONE(n.g), [p, c] = soon ? ["", ""] : time(n.g); t.e.classList.toggle("soon", soon);
       if (BOX && clean) { duo(t, n, soon, p, c); return; }
@@ -393,11 +378,11 @@
     tiles.forEach((t, id) => { if (!N.some((n) => n.id === id)) { t.e.remove(); tiles.delete(id); } });
     if (reeled && !tiles.has(reeled)) shutReel();
     // columns that fill the space with room between the panels, then the biggest sheet that fits under the names
-    const gap = phone ? 12 : N.length > 12 ? 18 : 26, bw = box.clientWidth - gap * 2, bh = box.clientHeight - gap * 2, low = phone ? (clean ? 186 : 176) : FACES && clean ? 112 : 146;
+    const gap = phone ? (BOX && clean ? 26 : 12) : N.length > 12 ? 18 : 26, bw = box.clientWidth - gap * 2, bh = box.clientHeight - gap * 2, low = phone ? (clean ? 186 : 176) : FACES && clean ? 138 : 146;
     const fit = (c) => { const r = Math.ceil(N.length / c), w = (bw - gap * (c - 1)) / c, t = Math.max(low, phone ? 0 : Math.min((bh - gap * (r - 1)) / r, w * (clean ? .66 : .78))); return { c, r, w, t, art: (clean ? Math.min(w, t * 1.7) : Math.min(w * (over ? .92 : .95), (t - (phone ? 74 : 100) - (over ? 10 : 0)) / (over ? 1 / ZONE_ARENA.sheet.plan : .3))) * (!phone && r * (low + gap) > bh + gap + 1 ? .5 : 1) }; };
     const best = phone ? fit((clean || N.some((n) => !ON(n.g) && !DONE(n.g))) && box.clientWidth < 480 ? 1 : 2) : [1, 2, 3, 4, 5].filter((c) => c <= Math.max(2, N.length)).map(fit).sort((a, b) => b.art - a.art || a.r - b.r)[0], u = Math.min(best.w, best.t * 1.7) / 100;
     box.style.cssText = `--cols:${best.c};--gap:${gap}px;--row:${Math.floor(best.t)}px;--art:${Math.round(best.art)}px;--u:${u.toFixed(3)}px`;
-    tiles.forEach((x) => { if (x.r) x.r.draw(); framed(x.e); if (x.duo) return; const w = x.e.offsetWidth, t = x.e.offsetHeight; if (w) set(q(".glow", x.e), hud(w, t, x.e.style.getPropertyValue("--a"), x.e.style.getPropertyValue("--b"), ...x.lit)); });
+    tiles.forEach((x) => { if (x.r) x.r.draw(); if (x.duo) return; const w = x.e.offsetWidth, t = x.e.offsetHeight; if (w) set(q(".glow", x.e), hud(w, t, x.e.style.getPropertyValue("--a"), x.e.style.getPropertyValue("--b"), ...x.lit)); });
   }
 
   /* ---------- one goalie: the attacking end at its real size, in feet. NHL: 85 wide, corners 28, goal line 11 out, blue line 64 from the goal line ---------- */
