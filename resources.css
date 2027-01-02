@@ -162,5 +162,6 @@
 .kb-more .ab-tx{padding:4px 0 32px 228px}.kb-more .steps{padding-bottom:44px}
 @media (max-width:720px){.kb-more .ab-tx{padding-left:0}}
 @media (prefers-reduced-motion:reduce){.kb-more summary::after{transition:none}}
+.kb-h{margin:0;padding-top:48px;border-top:1px solid var(--rule);text-align:center;font:600 clamp(32px,5vw,50px)/1.05 var(--display);letter-spacing:-.02em;color:var(--chalk)}
 #model{margin-top:36px;scroll-margin-top:80px}
-.lm-xl{margin-top:20px}.lm-xl .kb-r{margin-bottom:34px}#srp-kb .gh-go{margin-top:0}
+.lm-xl{margin-top:52px}.lm-xl .src-lead{margin:0 0 18px}#srp-kb .gh-go{margin-top:0}
