@@ -319,6 +319,7 @@
     const side = (i) => `<span><u>${i ? n.home : n.away}</u><strong>${i ? n.g.hs : n.g.as}</strong></span>`;
     set(q(".m", e), soon ? `<span><u>${n.away}</u></span><i>@</i><span><u>${n.home}</u></span><small>${kick(n.g.start)}</small>` : `${side(0)}<i>–</i>${side(1)}<small>${p} ${c}</small>`);
     const go_ = q(".go", e); go_.dataset.g = n.id; go_.setAttribute("aria-label", `${n.away} ${soon ? "" : n.g.as}, ${n.home} ${soon ? clock(n.g.start) : `${n.g.hs}, ${p} ${c}`}, ${[n.a, n.b].map((g) => g.name).filter(Boolean).join(" and ")}`);
+    e.classList.toggle("fin", DONE(n.g));
     if (!soon && !LG && !q(".hl", e)) e.insertAdjacentHTML("beforeend", `<button type="button" class="hl" data-reel="${n.id}">${PLAY}Highlights</button>`);
   }
   /* Highlights (Goldy, 2027-01-01: "a Highlights tab on the frame itself", official links only since the same night): the goals, the NHL's recap and condensed game (zone-highlights.js). Links only, each opens on NHL.com */
