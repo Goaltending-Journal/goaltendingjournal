@@ -26,7 +26,7 @@
   // a rink from one of the cameras, filling a box; at: where the picture sits in the box. Edges melt into the dark
   async function rink(cam, n, shots, x, y, w, h, [px, py, pw], key, fade = true) {
     const ar = { feed: 16 / 9, over: .8, tile: 900 / 504, plan: A.sheet.plan }[cam], ph = pw / ar, bg = canvas(1, 1), ICE = "#b9ccd4", home = W.paint(n.home); await A.dress(bg, cam, { a: cam === "over" ? "" : ICE, b: ICE, home });
-    const o = canvas(Math.round(w), Math.round(h)), z = o.getContext("2d"), ice = canvas(1, 1); ice.size = [Math.round(pw), Math.round(ph)]; if (bg.width > 1) z.drawImage(bg, px, py, pw, ph); if (shots.length) z.drawImage(A.ice(ice, cam, { calm: true }).still(shots, A.tones(W.paint(n.away), home), key), px, py, pw, ph);
+    const o = canvas(Math.round(w), Math.round(h)), z = o.getContext("2d"), ice = canvas(1, 1); ice.size = [Math.round(pw), Math.round(ph)]; if (bg.width > 1) z.drawImage(bg, px, py, pw, ph); if (shots.length || n.fly) z.drawImage(n.fly ? A.ice(ice, cam, { calm: true }).film(shots, A.tones(W.paint(n.away), home), n.fly) : A.ice(ice, cam, { calm: true }).still(shots, A.tones(W.paint(n.away), home), key), px, py, pw, ph);
     if (fade) { z.globalCompositeOperation = "destination-in"; const g = z.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#0000"); g.addColorStop(.1, "#000"); g.addColorStop(.86, "#000"); g.addColorStop(1, "#0000"); z.fillStyle = g; z.fillRect(0, 0, w, h); if (cam !== "tile") { const m = cam === "feed" ? .06 : .025, e = z.createLinearGradient(0, 0, w, 0); e.addColorStop(0, "#0000"); e.addColorStop(m, "#000"); e.addColorStop(1 - m, "#000"); e.addColorStop(1, "#0000"); z.fillStyle = e; z.fillRect(0, 0, w, h); } }
     c.drawImage(o, x, y);
   }
@@ -68,7 +68,7 @@
     },
     async goalie(d, I) {
       const { n, goalie: g } = d, s = (g.s || []).filter((x) => x.x != null), end = g.sa ? `${n.away} ${n.g.as}, ${n.home} ${n.g.hs}, ${W.status(n.g)}` : `${n.away} at ${n.home}`, name = up(g.name ? W.short(g.name) : W.kit(g.team).name), T = d.title && up(d.title);
-      if (!s.length) { const w = I.wide ? 440 : 620, y = I.y + (I.h - w * 1.32) / 2; await jersey(g, I.cx - w / 2, y, w); if (T) say(T, I.cx, y + w * .92, w * .1, { a: "center", k: SV }); say(name, I.cx, y + w * 1.12, w * .2, { a: "center", max: I.w - 60 }); label(end, I.cx, y + w * 1.22, w * .06, { a: "center" }); return; }
+      if (!s.length && !n.fly) { const w = I.wide ? 440 : 620, y = I.y + (I.h - w * 1.32) / 2; await jersey(g, I.cx - w / 2, y, w); if (T) say(T, I.cx, y + w * .92, w * .1, { a: "center", k: SV }); say(name, I.cx, y + w * 1.12, w * .2, { a: "center", max: I.w - 60 }); label(end, I.cx, y + w * 1.22, w * .06, { a: "center" }); return; }
       const nums = [[g.sv, "Saves"], [g.ga, "Goals Against"], ...(W.plain ? [[g.sa, "Shots Against"]] : [[W.pct(g.sv, g.sa), "Save Percentage"], [g.x.toFixed(1), "Expected Goals"], [W.high(g), "High Quality"]])], head = (cx, y, w, size) => { if (T) say(T, cx, y - size, size * .42, { a: "center", k: SV }); say(name, cx, y, size, { a: "center", max: w }); label(end, cx, y + size * .45, size * .33, { a: "center", max: w }); };
       const gsax = (cx, y, size) => { say(W.plain ? W.pct(g.sv, g.sa) : W.sg(g.up), cx, y, size, { a: "center", k: W.plain ? "#fff" : color(g.up) }); label(W.plain ? "Save Percentage" : "Goals Saved Above Expected", cx, y + size * .34, size * .235, { a: "center" }); };
       if (I.wide) {
@@ -156,8 +156,10 @@
     const m = await mark(); if (m) c.drawImage(m, x + pad, y + ly, lw, lw * m.height / m.width); label(d.date, x + iw - pad, y + 26 + lw * .27, wide ? 28 : 34, { a: "right", k: "#dfe8ea" }); say("GOALIEZONE.TV", I.cx, y + ih - (wide ? 16 : 20), wide ? 24 : 30, { a: "center", k: "#dfe8ea" }); if (d.credit) label(d.credit, x + iw - pad, y + ih - (wide ? 17 : 21), wide ? 20 : 24, { a: "right" }); c.restore();
     // the frame, in the favorite team's colors, or the clubs on the ice
     const me = ZONE_MINE, own = me.metal() || (d.tool && d.team && W.paint(d.team)), n = d.n, f = canvas(w, h); await A.frame(f, me.skins[0][0], x, y, iw, ih, s, ...(own ? [own[0], own[0], own[1]] : n ? [W.col(n.away), W.col(n.home)] : [me.neutral, me.neutral])); c.drawImage(f, 0, 0);
-    return new Promise((r) => out.toBlob(r, "image/png"));
+    return d.raw ? out : new Promise((r) => out.toBlob(r, "image/png"));
   }
+
+  window.ZONE_PICTURE = (d, s) => (line_ = line_.then(() => picture({ ...d, raw: 1 }, s)));   // one picture as a canvas, for the nightly videos (tools/goalie-reel.js)
 
   /* ---------- the sheet ---------- */
   let now = null, size = "post", file = null, url = "", from = null, turn = 0, line_ = Promise.resolve();
