@@ -7,24 +7,37 @@
 # It also cross-checks the NHL totals against Natural Stat Trick (check_sources.py -> data/checks/) for the monthly dreaming pass.
 # Needs a repository secret named NST_KEY (the Natural Stat Trick access key) for that last part;
 # without it the NHL numbers still update.
-# PUCKAPI_KEY (PuckAPI) is for Daily Moves, Injury Tracker, the projected starters and the AHL and ECHL games on NHL Depth Charts; without it they keep their last data.
+# PUCKAPI_KEY (PuckAPI) is for Daily Moves, Injury Tracker and the AHL and ECHL games on NHL Depth Charts; without it they keep their last data.
 # Needs Settings > Actions > General > Workflow permissions set to "Read and write permissions".
 name: Update goalie stats
 
 on:
   schedule:
-    - cron: "0 9 * * *"   # every day at 09:00 UTC (early morning in North America, after the night's games)
+    - cron: "23 0-14 * * *"   # meant for 08:00 UTC (3:00 AM Eastern, after the night's games). GitHub starts these hours late, so it is asked every hour and tools/due.py lets one run a day through
   workflow_dispatch:       # adds a "Run workflow" button on the Actions tab
 
 permissions:
   contents: write
 
-concurrency:
-  group: update-goalie-stats
-  cancel-in-progress: false
-
 jobs:
-  update:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.ask.outputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/due.py 08:00 --commit "Update goalie stats for" >> "$GITHUB_OUTPUT"
+
+  update:   # the projected starters have their own job, update-starters.yml
+    needs: due
+    if: github.event_name == 'workflow_dispatch' || needs.due.outputs.due == 'true'
+    concurrency:
+      group: update-goalie-stats
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -98,12 +111,6 @@ jobs:
           PUCKAPI_KEY: ${{ secrets.PUCKAPI_KEY }}
         run: python3 build_goalie_out.py
 
-      - name: Read today's projected starters
-        continue-on-error: true
-        env:
-          PUCKAPI_KEY: ${{ secrets.PUCKAPI_KEY }}
-        run: python3 build_starters.py
-
       - name: Read the depth chart goalies' AHL and ECHL games
         continue-on-error: true
         env:
@@ -122,7 +129,7 @@ jobs:
         run: |
           git config user.name "goalie-stats-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in goalies-data.js goalies-uncertainty-data.js data/nst goal-map-data.js data/goal-map impact-data.js data/impact data/checks data/starts oracle-hud-data.js data/oracle goalie-moves-data.js goalie-wire-data.js goalie-out-data.js starters-data.js goalie-careers-data.js goalie-firsts-data.js data/moves nhl-teams-data.js super-grid-data.js schedule-data.js data/minors workload-data.js; do
+          for f in goalies-data.js goalies-uncertainty-data.js data/nst goal-map-data.js data/goal-map impact-data.js data/impact data/checks data/starts oracle-hud-data.js data/oracle goalie-moves-data.js goalie-wire-data.js goalie-out-data.js goalie-careers-data.js goalie-firsts-data.js data/moves nhl-teams-data.js super-grid-data.js schedule-data.js data/minors workload-data.js; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then

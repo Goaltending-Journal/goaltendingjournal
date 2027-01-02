@@ -35,7 +35,7 @@ Shared by every page: `site-nav.css` (top bar and every colour), `theme.js` (lig
 
 ## The morning stats run
 
-`.github/workflows/update-goalie-stats.yml` runs every day at 09:00 UTC and commits whatever changed. In order:
+`.github/workflows/update-goalie-stats.yml` runs once a day, as soon after 08:00 UTC as GitHub starts it (it is asked every hour; `tools/due.py` lets one run through), and commits whatever changed. In order:
 
 1. `build_goalies_data.py`: this season's goalie totals from the NHL stats feed into `goalies-data.js`.
 2. `fetch_nst.py`: Natural Stat Trick goalie and 5v5 team tables into `data/nst/`; `build_team_defence.py` puts the team rates on NHL Depth Charts (needs the `NST_KEY` secret; credit "Data courtesy of Natural Stat Trick").
