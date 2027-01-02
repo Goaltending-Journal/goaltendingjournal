@@ -5,6 +5,7 @@
 
 ## January 1, 2027
 
+- **The SHL is here:** pick SHL at the top left for the Swedish Hockey League. Live games in your own time zone, every goalie's shots on a full-size Swedish rink, the season calendar, and season GSAx for every goalie.
 - **Clean view:** every game wears the Base frame, with the goalies' headshots inside and each team's letters over its score. Every goalie now has their own line of shots, right under them.
 - **Highlights:** every game has a tab with its goals, recap and condensed game on NHL.com. Members can send in a save, too.
 - **Headshots everywhere:** Scout, each goalie's night, the matchups, the big moments and Scoring Maps now show the goalie's face. Depth Charts and Goalie Radar stay as they were.
