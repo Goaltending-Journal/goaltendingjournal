@@ -5,10 +5,11 @@
 
 ## January 1, 2027
 
-- **Clean view:** the score is now a piece of its own above each game, each team right beside its goals. Every goalie has their own half of the window, with only the shots they faced. A glimmer travels around live games.
+- **Clean view:** every game wears the Base frame, with the goalies' headshots inside and each team's letters over its score. Every goalie now has their own line of shots, right under them.
 - **Highlights:** every game has a tab with its goals, recap and condensed game on NHL.com. Members can send in a save, too.
 - **Headshots everywhere:** Scout, each goalie's night, the matchups, the big moments and Scoring Maps now show the goalie's face. Depth Charts and Goalie Radar stay as they were.
-- **A window into every game:** each goalie's own goals against, big saves and alerts roll along, over the Game Pulse: every shot they faced, goals in red.
+- **A window into every game:** each game's own goals, big saves and alerts roll along the bottom of its frame, over the Game Pulse: every shot each goalie faced, goals in red.
+- **Alerts inside the window:** a goal lights up that goalie's side in red, a big save in green, and the strip calls it.
 - **Latest:** goals, big saves, wins, shutouts and every Goalie Alert, newest first, on the right.
 - **Patch Notes:** you're reading them.
 - **A new day starts at 8:00 AM Eastern.** Last night's games stay in the calendar.
