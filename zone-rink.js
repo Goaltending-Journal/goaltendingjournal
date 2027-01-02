@@ -128,6 +128,7 @@ window.ZONE_ARENA = (() => {
     if (document.fonts) document.fonts.ready.then(draw);
     return {
       still(shots, colors, key) { now = shots; tint = colors; held = key; paint(0); return cv; },   // drawn at once, for a shared picture
+      film(shots, colors, f) { now = shots; tint = colors; fly = f.map(({ s, p }) => ({ s, t: -650 * p })); paint(0); cancelAnimationFrame(raf); raf = 0; fly = []; return cv; },   // one frame of a video: the pucks in f are p of the way to the net (tools/goalie-reel.js)
       draw, show(shots, fresh, cut, colors) { now = shots; if (colors) tint = colors; if (cut) fly = []; if (fresh && !calm && !mini) fresh.slice(-3).forEach((s, i) => fly.push({ s, t: performance.now() + i * 300 })); draw(); },
       again(s) { if (!calm) fly = [{ s, t: performance.now() }]; draw(); }, hold(key) { if (held !== key) { held = key; draw(); } }, hover(s) { if (over_ !== s) { over_ = s; draw(); } },
       spot(s) { w = cv.clientWidth; h = cv.clientHeight; const [x, y] = P(...at(s)); return [x, y]; },
