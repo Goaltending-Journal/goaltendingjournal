@@ -145,10 +145,23 @@
 .loop .bloom{overflow:visible;color:var(--gold)}
 .loop .bloom g{fill:currentColor;transform-origin:48px 48px;animation:grp-disc-spin 45s linear infinite}
 .loop .ring-dots{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:0 10;opacity:.35;transform-origin:200px 200px;animation:loop-ring 120s linear infinite reverse}
-.lp-panel .loop .spoke{stroke:var(--gold);opacity:.6;stroke-dasharray:2 6;animation:loop-flow 1.6s linear infinite}
-.lp-panel .loop .travel{fill:var(--gold);color:var(--gold);animation:none}
+#srp-kb .loop .spoke{stroke:var(--gold);opacity:.6;stroke-dasharray:2 6;animation:loop-flow 1.6s linear infinite}
+#srp-kb .loop .travel{fill:var(--gold);color:var(--gold);animation:none}
 @keyframes loop-ring{to{transform:rotate(360deg)}}
 @keyframes loop-flow{to{stroke-dashoffset:-16}}
-.lp-panel .model{margin-top:6px}
-@media (prefers-reduced-motion:reduce){.loop .bloom g,.loop .ring-dots,.lp-panel .loop .spoke,.gh-graph .head{animation:none}.gh-graph .pl{display:none}}
-.lm-xl{margin-top:44px;padding-top:34px;border-top:1px solid var(--rule)}
+#srp-kb .model{margin-top:30px}
+@media (prefers-reduced-motion:reduce){.loop .bloom g,.loop .ring-dots,#srp-kb .loop .spoke,.gh-graph .head{animation:none}.gh-graph .pl{display:none}}
+.kb-more .ab-tx p{text-wrap:balance}
+.kb-more{border-top:1px solid var(--rule)}
+.kb-more summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;list-style:none;font:600 25px/1.2 var(--display);letter-spacing:-.02em;color:var(--chalk);transition:color .2s}
+.kb-more summary::-webkit-details-marker{display:none}
+.kb-more summary::after{content:"+";font:400 28px/1 var(--display);color:var(--gold);transition:transform .25s}
+.kb-more[open] summary::after{transform:rotate(45deg)}
+.kb-more summary:hover{color:var(--gold)}
+.kb-more summary:focus-visible{outline:2px solid var(--crease);outline-offset:2px}
+.kb-more .ab-tx{padding:4px 0 32px 228px}.kb-more .steps{padding-bottom:44px}
+@media (max-width:720px){.kb-more .ab-tx{padding-left:0}}
+@media (prefers-reduced-motion:reduce){.kb-more summary::after{transition:none}}
+.kb-h{margin:0;padding-top:48px;border-top:1px solid var(--rule);text-align:center;font:600 clamp(32px,5vw,50px)/1.05 var(--display);letter-spacing:-.02em;color:var(--chalk)}
+#model{margin-top:36px;scroll-margin-top:80px}
+.lm-xl{padding:44px 0 52px;border-top:1px solid var(--rule)}.lm-xl .src-lead{margin:0 0 18px}#srp-kb .gh-go{margin-top:0}
