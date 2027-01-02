@@ -13,7 +13,8 @@
 
 ## v0.70.1 · 2 January 2027
 
-- **CreasePad:** a heavier base on the frame, no buttons on top of the rink in the half and full views, and a cleaner TV Channel picture. The Practice Design tab is now Videos, and a new CreaseCut tab opens the video app by FinnGoalie Training.
+- **CreasePad:** a heavier base on the frame, no buttons on top of the rink in the half and full views, and a cleaner TV Channel picture. The Practice Design tab is now Videos.
+- **Markup:** a new tab on CreasePad. Open your own goalie video or the practice clip, mark each drop, draw on a frame, build a wireframe and log your drop counts. Your video stays on your device.
 
 ## v0.70.0 · 1 January 2027
 
