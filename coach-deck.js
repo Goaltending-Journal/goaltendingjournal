@@ -95,7 +95,7 @@
   $$(".eps").forEach((l) => l.innerHTML = M.episodes.map(([k, t, d, , u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer"><span class="cap">${esc(k)} · ${esc(d)}</span>${esc(t)}</a></li>`).join(""));
 
   /* ---------- the menu ---------- */
-  $$(".keys i").forEach((e, i) => e.style.backgroundPositionX = -265 * i + "px"); let view = ""; const V = ["board", "planner", "practice-design", "events", "workshops"], id = { "practice-design": "watch", workshops: "stream" };
+  $$(".keys i").forEach((e, i) => e.style.backgroundPositionX = -220.5 * i + "px"); let view = ""; const V = ["board", "planner", "practice-design", "events", "workshops"], id = { "practice-design": "watch", workshops: "stream" };
   const go = (v, quiet) => { view = id[v] || v; const s = view; $$(".dn button").forEach((b) => { const on = b.dataset.v === v; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $$(".keys i")[V.indexOf(b.dataset.v)].classList.toggle("on", on); }); $$("[data-in]").forEach((e) => e.hidden = !e.dataset.in.split(" ").includes(s)); big(false); tv.classList.toggle("full", s === "watch"); tv.hidden = s === "stream"; if (s === "stream" && tv.classList.contains("on")) cover(); if (s === "planner") { rows(); bar(); } if (!quiet) history.replaceState(null, "", v === "board" ? location.pathname : "#" + v); };
   $$(".dn button").forEach((b, i) => { b.onclick = () => go(b.dataset.v); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const t = $$(".dn button")[(i + d + 5) % 5]; t.focus(); t.click(); } }; });
   const hash = () => { const h = location.hash.slice(1); return V.includes(h) ? h : "board"; }; addEventListener("hashchange", () => go(hash(), true));
