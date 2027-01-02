@@ -14,6 +14,7 @@
 ## v0.69.7 · 1 January 2027
 
 - **Knowledge Base:** the GRP Learning Model, one big graphic of how research moves through the GRP, with new text that opens on a click below it. The separate Learning Methods tab is gone.
+- **Credits** is now a tab in the Knowledge Base.
 - **Patch Notes:** this page has its own header picture.
 
 ## v0.69.6 · 1 January 2027

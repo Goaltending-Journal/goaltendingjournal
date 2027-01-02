@@ -209,10 +209,8 @@ td.fee.no { color: var(--muted); }
 .ab-t + .ab-tx { margin-top: 18px; }
 .ab-tx p { margin: 0 0 15px; font: 16.5px/1.65 var(--f-body); color: var(--chalk); }
 .ab-tx p a { color: var(--accent); }
-/* Credits: one photo, then who did what (after the AI in Design Report on Mobbin) */
+/* Credits: who did what (after the AI in Design Report on Mobbin) */
 .pn-ph { display: block; width: 100%; height: auto; }
-.cr-ph { height: 340px; margin-top: 26px; background: url(photos/about/credits.jpg) 100% 40% / cover; }
-.ab-rows.cr { margin-top: 0; }.cr > div:first-child { border-top: 0; }
 .cr .nm { margin: 0 0 4px; font: 600 25px/1.2 var(--display); letter-spacing: -.02em; }
 .cr dl { margin: 0; display: grid; gap: 12px; }.cr dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 2px 24px; }
 .cr dt { font: 600 16.5px/1.6 var(--f-body); }.cr dt a { color: var(--accent); }.cr dd { margin: 0; font: 16.5px/1.6 var(--f-body); color: var(--chalk); }
@@ -247,8 +245,7 @@ td.fee.no { color: var(--muted); }
   .st { height: 340px; --k: 26px; } #mpt-mission .p { --x: 3%; } .st b { font-size: 17px; bottom: 30px; }
   .st.many { height: 300px; --k: 18px; overflow-x: auto; } .st.many button { flex: 0 0 60px; transition: flex-basis .45s; } .st.many button[aria-selected="true"] { flex-basis: 210px; } .st.many b { font-size: 15px; }
   .pnl, .ab-out, .ab-rows > * { grid-template-columns: minmax(0, 1fr); } .ab-rows > * { padding: 20px 0; }
-  .cr-ph { height: 240px; background-position: 42% 50%; } .cr dl > div { grid-template-columns: minmax(0, 1fr); }
-}
+  }
 /* One line that links out, between two rules: GitHub on Knowledge Base, the tip jar on Support */
 .ab-go { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; margin: 44px 0 0; padding: 20px 0; border-block: 1px solid var(--gold); color: var(--fg); text-decoration: none; font: 600 21px/1.25 var(--display); }
 #support { --gold: #c9a45c; }
@@ -329,7 +326,6 @@ td.fee.no { color: var(--muted); }
       <li><button type="button" data-v="ethics"><i></i>Ethics &amp; Standards</button></li>
       <li><button type="button" data-v="resources"><i></i>Knowledge Base</button></li>
       <li><button type="button" data-v="patch-notes"><i></i>Patch Notes</button></li>
-      <li><button type="button" data-v="credits"><i></i>Credits</button></li>
       <li><button type="button" data-v="involved"><i></i>Get Involved</button></li>
     </ul></nav></aside>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -423,13 +419,14 @@ td.fee.no { color: var(--muted); }
         <linearGradient id="arcRO" gradientUnits="userSpaceOnUse" x1="60" y1="212" x2="136" y2="75"><stop offset="0" style="stop-color:var(--t-vis)"/><stop offset="1" style="stop-color:var(--t-dev)"/></linearGradient>
         <marker id="loopArrowpsy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-psy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowvis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-vis)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="loopArrowdev" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" style="stroke:var(--t-dev)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
       </defs></svg>
-      <!-- The five strips are the tabs (Goldy, 2026-12-24); they replaced the animated Spotlight menu. sources-view.js opens them -->
+      <!-- The strips are the tabs (Goldy, 2026-12-24); they replaced the animated Spotlight menu. sources-view.js opens them -->
       <div class="st kb-st" role="tablist" aria-label="Knowledge Base">
         <button type="button" role="tab" id="srt-kb" aria-controls="srp-kb" aria-selected="true"><span class="p" style="--img: url(photos/about/knowledge.jpg); --x: 22%"></span><b>Knowledge Base</b></button>
         <button type="button" role="tab" id="srt-gh" aria-controls="srp-gh" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/files.jpg); --x: 20%"></span><b>GitHub Files</b></button>
         <button type="button" role="tab" id="srt-jr" aria-controls="srp-jr" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/gear.jpg)"></span><b>Journals</b></button>
         <button type="button" role="tab" id="srt-rp" aria-controls="srp-rp" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/reports.jpg)"></span><b>GRP Reports</b></button>
         <button type="button" role="tab" id="srt-du" aria-controls="srp-du" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/settings.jpg); filter: grayscale(1) brightness(.5)"></span><b>Data Usage</b></button>
+        <button type="button" role="tab" id="srt-cr" aria-controls="srp-cr" aria-selected="false" tabindex="-1"><span class="p" style="--img: url(photos/about/credits.jpg); --x: 27%"></span><b>Credits</b></button>
       </div>
       <div class="src-panel" role="tabpanel" id="srp-kb" aria-labelledby="srt-kb" tabindex="0">
       <div class="ab-out"><h2 id="h-resources">Knowledge Base</h2><div class="ab-tx">
@@ -529,6 +526,19 @@ td.fee.no { color: var(--muted); }
         <div><h3>Data Certainty</h3><div class="ab-tx"><p>Bars in the GSAx chart show a rough 90% range, and about 1 goalie in 10 lands outside it by luck alone. Save % ranges are empirical Bayes estimates. Each goalie starts at the league rate and moves toward their own record as shots accrue. The spread comes from 65 goalies with 500+ shots in 2025-26. Read the full methodology in <a href="#ethics">Ethics and Standards</a>.</p></div></div>
         </div>
       </div>
+      <!-- Credits (Goldy, 2027-01-01; was its own About view): Trent Swanson's photos first, then where the stats and studies come from -->
+      <div class="src-panel" role="tabpanel" id="srp-cr" aria-labelledby="srt-cr" tabindex="0" hidden>
+        <div class="kb-r" id="credits" style="scroll-margin-top:80px"><h3>Credits</h3><div class="ab-tx cr"><p class="nm"><a href="https://trentswanson.smugmug.com/" target="_blank" rel="noopener noreferrer">Trent Swanson</a></p><p>Mountain Town Hockey. All photos on the GRP, unless noted. See the <a href="https://trentswanson.smugmug.com/MTN-Town-Hockey-Pics/The-Goalie-Guild" target="_blank" rel="noopener noreferrer">full gallery</a>.</p></div></div>
+        <div class="ab-rows cr">
+        <div><h3>Stats</h3><dl>
+          <div><dt><a href="https://www.nhl.com/stats/" target="_blank" rel="noopener noreferrer">NHL</a></dt><dd>Season totals, bios, shots, goal locations and GoalieZone headshots</dd></div>
+          <div><dt><a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a></dt><dd>Advanced stats, Expected Goals (xG) and danger levels</dd></div>
+          <div><dt><a href="https://puckapi.com" target="_blank" rel="noopener noreferrer">PuckAPI</a></dt><dd>Goalie moves, injuries, and AHL and ECHL games</dd></div>
+        </dl></div>
+        <div><h3>Research</h3><div class="ab-tx"><p>Every study is checked against its original record.</p></div></div>
+        <div><h3>Website</h3><div class="ab-tx"><p>Built by <a href="https://github.com/goldydev30" target="_blank" rel="noopener noreferrer">GoldyDev</a>, open source on <a href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener noreferrer">GitHub</a>.</p></div></div>
+      </div>
+      </div>
     </section>
 
     <section class="sec" id="patch-notes" aria-labelledby="h-patch">
@@ -538,22 +548,6 @@ td.fee.no { color: var(--muted); }
         <p>Every update to the GRP, newest first. The notes live in <a href="https://github.com/Goaltending-Journal/goaltendingjournal/blob/main/patch-notes.md" target="_blank" rel="noopener">patch-notes.md</a> on GitHub.</p>
       </div></div>
       <ol class="pn ab-rows" id="pn-list"><li class="pn-empty">Loading the patch notes…</li></ol>
-    </section>
-
-    <!-- Credits (Goldy, 2026-12-29): Trent Swanson's photos first, then where the stats and studies come from -->
-    <section class="sec" id="credits" aria-labelledby="h-credits">
-      <h2 class="ab-t" id="h-credits">Credits</h2>
-      <div class="cr-ph" role="img" aria-label="A coach on the ice holds up a painted goalie mask"></div>
-      <div class="ab-rows cr">
-        <div><h3>Photography</h3><div class="ab-tx"><p class="nm"><a href="https://trentswanson.smugmug.com/" target="_blank" rel="noopener noreferrer">Trent Swanson</a></p><p>Mountain Town Hockey. All photos on the GRP, unless noted. See the <a href="https://trentswanson.smugmug.com/MTN-Town-Hockey-Pics/The-Goalie-Guild" target="_blank" rel="noopener noreferrer">full gallery</a>.</p></div></div>
-        <div><h3>Stats</h3><dl>
-          <div><dt><a href="https://www.nhl.com/stats/" target="_blank" rel="noopener noreferrer">NHL</a></dt><dd>Season totals, bios, shots, goal locations and GoalieZone headshots</dd></div>
-          <div><dt><a href="https://www.naturalstattrick.com" target="_blank" rel="noopener noreferrer">Natural Stat Trick</a></dt><dd>Advanced stats, Expected Goals (xG) and danger levels</dd></div>
-          <div><dt><a href="https://puckapi.com" target="_blank" rel="noopener noreferrer">PuckAPI</a></dt><dd>Goalie moves, injuries, and AHL and ECHL games</dd></div>
-        </dl></div>
-        <div><h3>Research</h3><div class="ab-tx"><p>Every study is checked against its original record. The data files, journals and reports behind the GRP are in the <a href="#knowledge-base">Knowledge Base</a>.</p></div></div>
-        <div><h3>Website</h3><div class="ab-tx"><p>Built by <a href="https://github.com/goldydev30" target="_blank" rel="noopener noreferrer">GoldyDev</a>, open source on <a href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener noreferrer">GitHub</a>.</p></div></div>
-      </div>
     </section>
 
     <!-- Get Involved (Goldy, 2026-12-29): Join, Contact, Report a Bug and the Ko-fi tip jar in one place; Settings stays in the footer -->
