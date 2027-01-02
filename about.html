@@ -210,6 +210,7 @@ td.fee.no { color: var(--muted); }
 .ab-tx p { margin: 0 0 15px; font: 16.5px/1.65 var(--f-body); color: var(--chalk); }
 .ab-tx p a { color: var(--accent); }
 /* Credits: one photo, then who did what (after the AI in Design Report on Mobbin) */
+.pn-ph { display: block; width: 100%; height: auto; }
 .cr-ph { height: 340px; margin-top: 26px; background: url(photos/about/credits.jpg) 100% 40% / cover; }
 .ab-rows.cr { margin-top: 0; }.cr > div:first-child { border-top: 0; }
 .cr .nm { margin: 0 0 4px; font: 600 25px/1.2 var(--display); letter-spacing: -.02em; }
@@ -531,10 +532,11 @@ td.fee.no { color: var(--muted); }
     </section>
 
     <section class="sec" id="patch-notes" aria-labelledby="h-patch">
-      <h2 class="ab-t" id="h-patch">Patch Notes</h2>
-      <div class="ab-tx">
+      <!-- Goldy's 1B Patch Notes template, without the title because the heading is right below (2027-01-01) -->
+      <img class="pn-ph" src="photos/about/patch-notes.jpg" width="1544" height="920" alt="A goalie's eyes through the cage of a mask, with the GRP logo above" loading="lazy">
+      <div class="ab-out"><h2 id="h-patch">Patch Notes</h2><div class="ab-tx">
         <p>Every update to the GRP, newest first. The notes live in <a href="https://github.com/Goaltending-Journal/goaltendingjournal/blob/main/patch-notes.md" target="_blank" rel="noopener">patch-notes.md</a> on GitHub.</p>
-      </div>
+      </div></div>
       <ol class="pn ab-rows" id="pn-list"><li class="pn-empty">Loading the patch notes…</li></ol>
     </section>
 

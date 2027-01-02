@@ -14,6 +14,7 @@
 ## v0.69.7 · 1 January 2027
 
 - **Knowledge Base:** one big graphic now shows how research moves through the GRP, with new text that opens on a click below it. Our Learning Model follows. The separate Learning Methods tab is gone.
+- **Patch Notes:** this page has its own header picture.
 
 ## v0.69.6 · 1 January 2027
 
