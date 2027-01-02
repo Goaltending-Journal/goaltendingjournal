@@ -18,7 +18,7 @@
 - **Planner:** minutes, desired outcome, constraint and a board for every drill, with a drill clock. Your plan stays in your own browser, and you can print it.
 - **TV Channel:** coaching videos in the corner of CreasePad.
 - **Workshops:** a wider page with a header photo.
-- **Menu:** About, Toolkits, Oracles, Briefs, CreasePad, GoalieZone. Workshops now opens from CreasePad and the homepage.
+- **Menu:** About, Toolkits, Oracles, Briefs, Workshops, CreasePad, GoalieZone, in slightly smaller letters.
 
 ## v0.69.7 · 1 January 2027
 
@@ -84,7 +84,7 @@
 - **Shot types** now work as a filter, and the numbers along the bottom follow it.
 - **Heat map and danger zones** are gone from Scoring Maps, since Depth Charts already has a heat map for every club.
 - **Fonts:** all of GoalieZone now uses the same two, down from seven.
-- **Menu:** the toolkits are now in this order: Depth Charts, Scoring Maps, Season Oracle, Super Grids.
+- **Menu:** About, Toolkits, Oracles, Briefs, Workshops, CreasePad, GoalieZone, in slightly smaller letters.
 - **My Vault:** Games is greyed out for now while we work on it.
 - **Share** now works on Depth Charts, Scoring Maps and the Season Oracle, in the same three sizes. Every picture wears your own frame.
 - **Depth Charts** has one clean frame, a thin line in the club's color. The frames picker is gone from there; your own frame lives in Settings and on everything you share.
@@ -410,7 +410,7 @@ The enhanced Master Oracle comes to the Oracles page.
 ## v0.42.0 · 18 December 2026
 - **Briefs:** the Monthly Briefs have their own page and menu item again. Issue 1 (November 2026) is out, covering October, and the December issue is now Issue 2.
 - **Workshops:** the Virtual Conference is now a tab on the Workshops page. The January workshop, "Welcome to the GRP", is on Thursday, January 28 at 1:00 PM EST.
-- **Menu:** it now reads Toolkits, Oracles, Briefs, Workshops, NHLDVP and Mission (About is now Mission).
+- **Menu:** About, Toolkits, Oracles, Briefs, Workshops, CreasePad, GoalieZone, in slightly smaller letters.
 - **Toolkits:** the Introduction is now Start Here, laid out as a table of contents, and More Resources takes the place of Monthly Briefs.
 - **Research 101:** a new question, "How is Research Designed?", and a new visual comparing a thesis with a journal article.
 

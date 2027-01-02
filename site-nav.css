@@ -106,7 +106,7 @@
 .topbar .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .topbar .brand:hover { text-decoration: none; color: var(--accent); }
 /* Menu lettering matches the homepage's small labels (Goldy, 2026-12-24); every page with this bar loads JetBrains Mono */
-.topbar nav { display: flex; gap: 2px 24px; font: 500 12px/1.6 var(--f-data); letter-spacing: 0.12em; text-transform: uppercase; }
+.topbar nav { display: flex; gap: 2px 20px; font: 500 11px/1.75 var(--f-data); letter-spacing: 0.08em; text-transform: uppercase; }
 .topbar nav a { position: relative; display: block; padding-block: 19px; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 0.15s ease; }
 .topbar nav a:hover { color: var(--fg); text-decoration: none; }
 .topbar nav a[aria-current] { color: var(--fg); }
