@@ -14,7 +14,7 @@
 ## v0.69.6 · 1 January 2027
 
 - **Briefs:** a cleaner page, with the title on the photo like a magazine cover.
-- **The Origins of the Quiet Eye:** the small Oracle globe moved here, beside the study it points to.
+- **The Origins of the Quiet Eye:** a new layout with a timeline, the findings as big numbers, numbered practice pointers and questions that open on a click. The small Oracle globe moved here, beside the study it points to.
 - Ethics & Standards 5.1 now says GoalieZone in place of NHL Goalie DataViz.
 
 ## v0.69.5 · 1 January 2027
