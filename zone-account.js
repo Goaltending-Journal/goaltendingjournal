@@ -1,7 +1,7 @@
 /* GoalieZone accounts (Goldy, 2027-01-01): Sign Up, Sign In, Account and Privacy, drawn from the Design Agent's final screens. The service behind them is accounts/worker.js.
    GoalieZone works in full without an account. Nothing here asks the service anything until someone signs up or in, so a visitor without an account sends it nothing.
    LIVE: true shows the Account button on goaliezone.tv. False hides it again, except in a browser that has opened goaliezone.tv/?accounts.
-   Addresses: #sign-up, #sign-in, #account, #privacy, and #enter=<token> from the email. */
+   Addresses: #sign-up, #sign-in, #account, #privacy, #enter=<token> from the email, and #review=<token>, Goldy's page for the saves members send (zone-highlights.js). */
 (() => {
   const LIVE = true, TEST = location.hostname === "localhost", HOME = /^(www\.)?goaliezone\.tv$/.test(location.hostname);
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* private windows forget */ } } };
@@ -10,14 +10,14 @@
   const API = TEST ? "http://localhost:8801" : "https://accounts.goaliezone.tv", PAGES = ["sign-up", "sign-in", "account", "privacy"];
   const root = document.getElementById("zone"), box = document.getElementById("znAcc"), btn = document.getElementById("znMe"), play = document.getElementById("znPlay"), $ = (s, e = box) => e.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), Z = () => window.ZONE_MINE, J = window.GRP_JERSEY;
-  let me = null, at = "", from = "", draft = { email: "", news: false, journal: false }, asking = false, gone = false, token = "", busy = false;
+  let me = null, at = "", from = "", draft = { email: "", news: false, journal: false }, asking = false, gone = false, token = "", busy = false, pass = "", list = null; const names = {};
   btn.hidden = false;
 
   async function ask(method, path, body) {
     let r, b; try { r = await fetch(API + path, { method, credentials: "include", headers: body ? { "Content-Type": "application/json" } : {}, body: body && JSON.stringify(body) }); b = await r.json(); } catch (e) { throw new Error("failed"); }
     if (!r.ok) throw new Error(b.error || "failed"); return b;
   }
-  const SAY = { email: "That email doesn't look right. Check it and try again.", slow: "That's a lot of tries. Wait a minute, then try again.", busy: "We can't send more emails right now. Please try again later." }, say = (e) => SAY[e.message] || "Something went wrong. Please try again.";
+  const SAY = { email: "That email doesn't look right. Check it and try again.", slow: "That's a lot of tries. Wait a minute, then try again.", busy: "We can't send more emails right now. Please try again later.", link: "That link doesn't work here. Use the full link to one video on NHL.com, YouTube, X, Instagram or TikTok.", enough: "That's five today. Send more tomorrow.", full: "We have a lot of saves to look at right now. Please try again tomorrow.", paused: "Sending saves is paused on your account.", "signed-out": "Sign in to send a save." }, say = (e) => SAY[e.message] || "Something went wrong. Please try again.";
 
   /* ---------- the jersey: your name and number, and as a square picture to use anywhere ---------- */
   const worn = () => (me ? me.jersey || me.team : Z().team()) || "COL";
@@ -48,7 +48,8 @@
     // a link opened in another browser than the one that asked for it waits for a tap, so mail scanners can't use it up and nobody can be signed in to someone else's account unawares
     enter: () => hero(`<div class="tx"><h1>${busy ? "Signing you in" : "You're almost in"}</h1>${busy ? "" : '<div class="acts"><button type="button" class="go" data-do="enter">Open My Vault</button></div>'}${err}</div>`),
     account: () => `<div class="head"><h1>Account</h1><p id="znSaved" role="status"></p></div><div class="acc"><div class="l"><section><div class="two"><label class="f">Display name<input data-k="name" maxlength="14" autocomplete="off" value="${esc(me.name)}"></label><label class="f">Number<input data-k="no" maxlength="2" inputmode="numeric" autocomplete="off" value="${esc(me.no)}"></label></div><p class="fine">${esc(me.email)}</p></section><section><h2>Favorite team</h2><div class="clubs">${Z().clubs.map(([k, n]) => `<button type="button" data-club="${k}" aria-pressed="${k === me.team}" aria-label="${n}" title="${n}" style="--c:${Z().metal(k)[0]}">${k}</button>`).join("")}</div></section></div><div class="r"><section><h2>Favorite jersey</h2><div class="wear"><div class="pic">${sweater()}</div><div class="acts"><button type="button" class="lk" data-do="jersey">Change Jersey</button><button type="button" class="lk" data-do="pfp">Save as PFP</button></div></div></section></div><section><h2>Frame</h2><div class="fr"><div class="own"><canvas data-f="deck" aria-hidden="true"></canvas>Base<small>In Use</small></div><div><canvas data-f="signal" aria-hidden="true"></canvas>Signal<small>Coming Soon</small></div><div><canvas data-f="scopelock" aria-hidden="true"></canvas>Scope<small>Coming Soon</small></div></div></section><section><h2>Email me</h2>${boxes(me)}</section>${asking ? `<div class="end ask"><b>Delete your account?</b><p class="sub">This removes your GoalieZone account and everything saved in it, for good.</p><label class="c"><input type="checkbox" id="znLeave">Remove me from The Goaltending Research Project too</label><div class="acts"><button type="button" class="go" data-do="delete">Delete It</button><button type="button" class="lk" data-do="ask">Keep My Account</button></div>${err}</div>` : `<div class="end"><button type="button" data-do="data">Download My Data</button><button type="button" data-do="out">Sign Out</button><button type="button" data-to="privacy">Privacy</button><button type="button" class="del" data-do="ask">Delete Account</button>${err}</div>`}</div>`,
-    privacy: () => `<div class="head"><h1>Privacy</h1></div><div class="pv">${[["What we keep", "Your email, display name and number, favorite team, jersey, frame, Vault, email choices, and when and where you signed up."], ["Where it goes", "Your account covers GoalieZone and The Goaltending Research Project, so both can see your details. We never sell them."], ["Email", "Sign-in links, plus only what you ticked. Every other email has an unsubscribe link, and you can change your choices in Account at any time."], ["Leaving", "Download your data or delete your account whenever you like, from Account. You can leave The Goaltending Research Project at the same time."], ["Age", "You must be 13 or older to have an account."], ["No account needed", "Every game, alert and tool on GoalieZone works without one."]].map(([t, x]) => `<section><h3>${t}</h3><p>${x}</p></section>`).join("")}<p>${lk("back", "Back")}</p></div>`,
+    review: () => `<div class="head"><h1>Review Saves</h1>${err}</div>${!list ? "" : `<div class="rv">${[["Waiting", list.waiting, 1], ["On GoalieZone", list.shown, 0]].map(([t, l, w]) => `<section><h2>${t}</h2>${l.length ? l.map((x) => { const n = names[x.game] || {}; return `<div class="sv"><p><b>${esc(n[x.goalie] || (names[x.game] ? "Not a goalie in this game" : "Goalie " + x.goalie))}</b><span>${esc(n.game || "Game " + x.game)}</span><span>${esc(x.site)}${x.own ? ", says it's their own video" : ""}</span><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.url.replace(/^https:\/\/(www\.)?/, ""))}</a></p><div class="acts">${w ? `<button type="button" class="go" data-do="show" data-id="${esc(x.id)}">Approve</button>` : ""}<button type="button" class="lk" data-do="hide" data-id="${esc(x.id)}">${w ? "Decline" : "Remove"}</button></div></div>`; }).join("") : `<p class="sub">${w ? "Nothing is waiting." : "No saves yet."}</p>`}</section>`).join("")}</div>`}`,
+    privacy: () => `<div class="head"><h1>Privacy</h1></div><div class="pv">${[["What we keep", "Your email, display name and number, favorite team, jersey, frame, Vault, email choices, any saves you send, and when and where you signed up."], ["Where it goes", "Your account covers GoalieZone and The Goaltending Research Project, so both can see your details. We never sell them."], ["Email", "Sign-in links, plus only what you ticked. Every other email has an unsubscribe link, and you can change your choices in Account at any time."], ["Leaving", "Download your data or delete your account whenever you like, from Account. You can leave The Goaltending Research Project at the same time."], ["Age", "You must be 13 or older to have an account."], ["No account needed", "Every game, alert and tool on GoalieZone works without one."]].map(([t, x]) => `<section><h3>${t}</h3><p>${x}</p></section>`).join("")}<p>${lk("back", "Back")}</p></div>`,
   };
   function draw(top) {
     const y = box.scrollTop; box.innerHTML = V[at](); box.scrollTop = top ? 0 : y;
@@ -89,7 +90,13 @@
     if (busy) return; busy = true; draw();
     try { const r = await ask("POST", "/enter", { token }); busy = false; token = ""; inside(r.member); vault("frames"); } catch (e) { busy = false; if (e.message === "old-link") open("old-link"); else { draw(); wrong(e); } }
   }
+  async function review() {   // the emailed link is the only key; a name that doesn't match the game's own roster says so
+    try { list = await ask("POST", "/review", { token: pass }); } catch (e) { list = null; draw(); $(".err").textContent = e.message === "old-link" ? "This link has expired. The next review email has a new one." : say(e); return; }
+    draw(); await Promise.all([...new Set([...list.waiting, ...list.shown].map((x) => x.game))].filter((g) => !names[g]).map(async (g) => { const n = await window.ZONE_HIGHLIGHTS.roster(g).catch(() => null); if (n) names[g] = n; })); if (at === "review") draw();
+  }
+  const decide = async (b, show) => { await ask("POST", "/review/set", { token: pass, id: b.dataset.id, show }); await review(); };
   const DO = {
+    show: (b) => decide(b, true), hide: (b) => decide(b, false),
     again: () => send(store.get("goaliezone-ask") === "/join" ? "/join" : "/sign-in"), enter, pfp: (b) => pfp(b.closest(".wear,.lock").querySelector(".pic")).catch(wrong), jersey: () => vault("jerseys"),
     ask: () => { asking = !asking; draw(); if (asking) { $(".ask").scrollIntoView({ block: "nearest" }); $("#znLeave").focus(); } else $("[data-do=ask]").focus(); },
     data: async (b) => { await push(); const d = await ask("GET", "/me/data"); keep("goaliezone-my-data.json", new Blob([JSON.stringify(d, null, 2)], { type: "application/json" })); b.textContent = "Your File Is Ready"; },
@@ -112,9 +119,9 @@
   root.addEventListener("tool", () => shut());
   addEventListener("keydown", (e) => { if (e.key === "Escape" && at) { shut(); btn.focus(); } });
   let wait = 0; addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(() => { if (at === "account" && !box.contains(document.activeElement)) draw(); }, 150); });
-  const go = () => { const h = location.hash.slice(1), t = h.match(/^enter=([0-9a-f]{64})$/); if (t) { token = t[1]; address(""); open("enter"); if (store.get("goaliezone-ask")) enter(); } else if (PAGES.includes(h)) { if (h !== at) open(h); } else if (at && h) shut(); };
+  const go = () => { const h = location.hash.slice(1), t = h.match(/^enter=([0-9a-f]{64})$/), v = h.match(/^review=([0-9a-f]{64})$/); if (v) { pass = v[1]; address(""); open("review"); review(); } else if (t) { token = t[1]; address(""); open("enter"); if (store.get("goaliezone-ask")) enter(); } else if (PAGES.includes(h)) { if (h !== at) open(h); } else if (at && h) shut(); };
   window.ZONE_ACCOUNT = {
-    member: () => me,
+    member: () => me, ask, say, join: () => open("sign-up"),
     jerseys: (e) => { e.innerHTML = `<div class="za"><div class="lock"><section><div class="pic">${sweater()}</div><button type="button" class="go" data-do="pfp">Save as PFP</button></section><div class="jer">${Z().clubs.map(([k, n]) => `<button type="button" data-jersey="${k}" aria-pressed="${k === worn()}" aria-label="${n}" title="${n}"><svg class="art" viewBox="0 0 60 47" aria-hidden="true">${J.art(Z().kit(k))}</svg>${k}</button>`).join("")}</div></div></div>`; },
   };
   const start = async () => {
