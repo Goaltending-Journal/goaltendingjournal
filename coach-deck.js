@@ -32,8 +32,8 @@
   /* ---------- board ---------- */
   const svg = $("#bdsvg"), lay = $("#bdink"); let tool = "pen", color = "#f4f7f6", live = null, undo = [];
   $("#bdlines").innerHTML = LINES;
-  // rings out from the middle of the net, one every 5 feet like the squares; a soft light passes from the net outward
-  const rip = $(".rip"); rip.innerHTML = `<defs><clipPath id="dkice4"><rect width="200" height="85" rx="28"/></clipPath><linearGradient id="dkgl"><stop stop-color="#e4fff6"/><stop offset=".45" stop-color="#7fe3c4" stop-opacity=".35"/><stop offset="1" stop-color="#7fe3c4" stop-opacity=".12"/></linearGradient></defs><g clip-path="url(#dkice4)">${[...Array(38)].map((_, i) => `<circle r="${i * 5 + 5}" transform="translate(190.6 42.5) rotate(${i * 47 % 150 - 75})" style="--i:${i}"/>`).join("")}</g>`;
+  // a faint light spreads from the middle of the net and brightens the squares it passes
+  const rip = $(".rip"); rip.innerHTML = `<defs><radialGradient id="dkgl"><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="dkrip" maskUnits="userSpaceOnUse" x="-20" y="-60" width="240" height="210"><g transform="translate(190.6 42.5)"><circle r="215" fill="url(#dkgl)"/></g></mask></defs><g mask="url(#dkrip)">${LINES.match(/<g .*?<\/g>/)[0]}</g>`;
   const draw = () => { lay.innerHTML = ink(D(), S.rink).replace("</g>", "") + (live ? mark(live, wt(S.rink)) : "") + "</g>"; };
   const rink = (r) => { S.rink = r; const v = VIEW[r]; svg.setAttribute("viewBox", v.join(" ")); rip.setAttribute("viewBox", v.join(" ")); $$(".vw button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === r)); undo = []; draw(); save(); };
   const at = (e) => { const b = svg.getBoundingClientRect(), v = VIEW[S.rink], k = Math.max(v[2] / b.width, v[3] / b.height), x = v[0] + v[2] / 2 + (e.clientX - b.left - b.width / 2) * k, y = v[1] + v[3] / 2 + (e.clientY - b.top - b.height / 2) * k; return [+x.toFixed(2), +y.toFixed(2)]; };

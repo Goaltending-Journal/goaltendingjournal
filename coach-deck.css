@@ -26,7 +26,7 @@
 .sched { list-style: none; margin: 0; padding: 0; } .sched li { padding: 11px 20px 12px; border-top: 1px solid var(--line); } .sched li:first-child { border: 0; } .sched b { display: block; margin-top: 1px; font: 600 16px/1.3 var(--display); color: var(--dim); } .sched .set b { color: #e9f0ee; } .sched .set .cap { color: var(--gold); }
 /* board */
 .bd { background: radial-gradient(circle at 87% 50%, #0c2e26, #07120f 60%); overflow: hidden; } .bd > svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; } .bd .ink text { font: 700 4.6px "GRP Wordmark", var(--display); text-anchor: middle; dominant-baseline: central; } .ink { filter: drop-shadow(0 0 .8px #fff6); }
-.bd > .rip { pointer-events: none; } .rip circle { fill: none; stroke: url(#dkgl); stroke-width: .2; opacity: .2; animation: rip 8s ease-in-out calc(var(--i) * .2s - 8s) infinite; } @keyframes rip { 0%, 34%, 100% { opacity: .2; } 14% { opacity: .65; } }
+.bd > .rip { pointer-events: none; } .rip > g > g { opacity: .42; } .rip circle { animation: rip 11s linear infinite; } @keyframes rip { from { transform: scale(0); } }
 .tl, .vw { position: absolute; z-index: 2; left: 18px; display: flex; background: #07100ef2; border: 1px solid #a4c7c12e; } .vw { top: 18px; } .vw button { padding: 10px 19px; font: 600 15px var(--display); color: #a9bbb7; } .vw [aria-pressed="true"] { color: #e9f0ee; box-shadow: inset 0 -2px var(--gold); }
 .tl { top: calc(50% + 24px); transform: translateY(-50%); flex-direction: column; align-items: center; padding: 8px 6px; } .tl button { padding: 8px 9px; color: #a9bbb7; } .tl button:hover { color: #fff; } .tl [aria-pressed="true"] { background: #e9f0ee; color: #0d1211 !important; } .tl em { width: 28px; height: 1px; margin: 7px 0; background: #a4c7c133; }
 .tl .c { width: 24px; height: 24px; margin: 5px 0; padding: 0; border-radius: 50%; background: var(--c); } .tl .c[aria-checked="true"] { outline: 2px solid var(--gold); outline-offset: 3px; }
@@ -63,7 +63,7 @@
   .rw.hd { display: none; } .rw { grid-template-columns: 60px 1fr 30px; gap: 8px 14px; padding: 16px; } .rw .ar { grid-column: 1 / -1; } .rw textarea { height: 50px; } .rw .th { grid-column: 1 / -1; width: 168px; height: 124px; } .rw .rm { grid-row: 1; grid-column: 3; } .pn header { height: auto; padding: 16px; flex-wrap: wrap; } .bar { order: 5; flex: 1 0 100%; } .rows { overflow: visible; }
   .ev li > * { grid-template-columns: 1fr; gap: 3px; padding: 18px; min-height: 0; } .ev .d { font-size: 17px; } .ev li svg.i { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .rip circle, .dk > .lit, .rd i { animation: none; } .tv { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rip { display: none; } .dk > .lit, .rd i { animation: none; } .tv { transition: none; } }
 /* paper: only the plan prints */
 #paper { display: none; }
 @media print { body.pp > *:not(#paper) { display: none !important; } html:has(body.pp), body.pp { background: #fff !important; } body.pp::before, body.pp::after { display: none !important; } body.pp #paper { display: block; color: #111; font: 12px/1.45 var(--f-body); } #paper h1 { font-size: 20px; margin: 0 0 12px; color: #111; } #paper table { width: 100%; border-collapse: collapse; } #paper :is(th, td) { padding: 8px 10px 8px 0; border-bottom: 1px solid #bbb; text-align: left; vertical-align: top; } #paper tr { break-inside: avoid; } #paper svg { width: 210px; display: block; } }
