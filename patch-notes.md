@@ -13,7 +13,7 @@
 
 ## v0.69.7 · 1 January 2027
 
-- **Knowledge Base:** The Loop and Extreme Learning now open with the page. The Loop has new text. The separate Learning Methods tab is gone.
+- **Knowledge Base:** opens with one big graphic of how research moves through the GRP, with new text, then Our Learning Model. The separate Learning Methods tab is gone.
 
 ## v0.69.6 · 1 January 2027
 

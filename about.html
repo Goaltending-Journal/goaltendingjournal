@@ -105,7 +105,7 @@ a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: 
 .loop .travel { fill: var(--t-dev); color: var(--t-dev); filter: drop-shadow(0 0 6px currentColor); animation: loop-hue 9s linear infinite; }
 @keyframes loop-hue { 0%, 100% { fill: var(--t-dev); color: var(--t-dev); } 33% { fill: var(--t-psy); color: var(--t-psy); } 66% { fill: var(--t-vis); color: var(--t-vis); } }
 .loop .ring { stroke: color-mix(in srgb, var(--t-dev) 25%, var(--rule)); }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: .8fr 1fr 1.4fr; gap: 20px 32px; }
 .steps li { border-top: 2px solid var(--c); padding-top: 16px; transition: opacity 0.25s; }
 .loop .nd { transition: opacity 0.25s; }
 .model:has(.nd:nth-of-type(1):hover) li:not(:nth-child(1)), .model:has(.nd:nth-of-type(2):hover) li:not(:nth-child(2)), .model:has(.nd:nth-of-type(3):hover) li:not(:nth-child(3)),
@@ -119,8 +119,6 @@ a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: 
    a glow walks the factors in order, and pointing at a factor or a phase lights the ones that belong together. */
 .xl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 40px;align-items:center;scroll-margin-top:84px;text-align:left}
 @media (max-width:860px){.xl{grid-template-columns:minmax(0,1fr)}}
-.xl h3{margin:0 0 6px;font:600 30px/1 var(--display)}
-.xl .lead{margin:0 0 16px;font-size:15px;line-height:1.55;color:var(--fog)}
 .xl svg{display:block;width:100%;height:auto;max-height:420px}
 .xl-hex{cursor:pointer;outline:none}
 .xl-hex polygon{fill:var(--boards);stroke:var(--jade-c);stroke-width:1.5;transition:fill .25s ease,stroke .25s ease;animation:xl-lit 8.4s infinite;animation-delay:calc(var(--i)*1.2s)}
@@ -416,7 +414,7 @@ td.fee.no { color: var(--muted); }
       <!-- Knowledge Base (moved back to About under Ethics & Standards, Goldy 2026-12-11; was on Toolkits 2026-12-08 to 12-11). GitHub, Journals, GRP Reports (filled by sources-view.js) and Data Usage -->
     <section class="sec" id="resources" aria-labelledby="h-resources">
       <!-- Knowledge Base (About, under Ethics & Standards since 2026-12-11). Rebuilt 2026-12-21 (Goldy): photo card first, then the tabs:
-           GitHub files, Journals, GRP Reports (filled by sources-view.js) and Data Usage. The Loop and Extreme Learning sit in the first tab since the Learning Methods tab was dropped (Goldy, 2027-01-01) -->
+           GitHub files, Journals, GRP Reports (filled by sources-view.js) and Data Usage. The loop graphic (no heading: the picture says it) and Our Learning Model sit in the first tab since the Learning Methods tab was dropped (Goldy, 2027-01-01) -->
       <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
         <filter id="loopBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
         <linearGradient id="arcOB" gradientUnits="userSpaceOnUse" x1="259" y1="73" x2="340" y2="207"><stop offset="0" style="stop-color:var(--t-dev)"/><stop offset="1" style="stop-color:var(--t-psy)"/></linearGradient>
@@ -435,20 +433,9 @@ td.fee.no { color: var(--muted); }
       <div class="src-panel" role="tabpanel" id="srp-kb" aria-labelledby="srt-kb" tabindex="0">
       <div class="ab-out"><h2 id="h-resources">Knowledge Base</h2><div class="ab-tx">
         <p>The GRP is intentionally designed as an original and creative open-source project on GitHub. The code behind the site and the data we keep on every study are shared in a way that is meant to be novel, valued, and useful for the goaltending community.</p>
+        <p>The GRP is designed to do deep-level research that moves through an extreme learning cycle on a monthly basis. Each month, the research gains insights from the previous month that improve the next month's pass.</p>
       </div></div>
-      <a class="ab-go gh-go" id="open-source" href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener"><svg class="gh-mk" aria-hidden="true"><use href="#ghMark"/></svg><span>Open source on GitHub</span>
-          <svg class="gh-graph" viewBox="0 0 320 170" aria-hidden="true">
-            <path id="ghg-main" class="br main" d="M10 85H310"/>
-            <path id="ghg-a" class="br" style="--c:var(--t-dev)" d="M50 85C70 85 70 38 95 38H165C190 38 190 85 210 85"/>
-            <path id="ghg-b" class="br" style="--c:var(--t-psy)" d="M120 85C140 85 140 132 165 132H235C260 132 260 85 280 85"/>
-            <g class="cm main"><circle cx="20" cy="85" r="5"/><circle cx="50" cy="85" r="5"/><circle cx="120" cy="85" r="5"/><circle cx="210" cy="85" r="6"/><circle cx="280" cy="85" r="6"/><circle class="head" cx="305" cy="85" r="7"/></g>
-            <g class="cm" style="--c:var(--t-dev)"><circle cx="105" cy="38" r="4.5"/><circle cx="135" cy="38" r="4.5"/><circle cx="160" cy="38" r="4.5"/></g>
-            <g class="cm" style="--c:var(--t-psy)"><circle cx="175" cy="132" r="4.5"/><circle cx="205" cy="132" r="4.5"/><circle cx="230" cy="132" r="4.5"/></g>
-            <circle class="pl" r="3" style="--c:var(--t-dev)"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#ghg-a"/></animateMotion></circle>
-            <circle class="pl" r="3" style="--c:var(--t-psy)"><animateMotion dur="3.8s" begin="-1.6s" repeatCount="indefinite"><mpath href="#ghg-b"/></animateMotion></circle>
-            <circle class="pl" r="3.2" style="--c:var(--gold)"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#ghg-main"/></animateMotion></circle>
-          </svg></a>
-        <div id="model"><div class="kb-r"><h3>The Loop</h3><div><p class="src-lead">The GRP is designed to do deep-level research that moves through an extreme learning cycle on a monthly basis. Each month, the research gains insights from the previous month that improve the next month's pass.</p></div></div>
+        <div id="model">
       <div class="model">
         <svg class="loop" viewBox="20 20 360 380" role="img" aria-label="The GRP Star Bloom at the centre. The Oracles feed Toolkits, Toolkits lead to Workshops, and Workshops refine the Oracles.">
           <circle class="ring" cx="200" cy="200" r="140"/><circle class="ring-dots" cx="200" cy="200" r="104"/>
@@ -470,7 +457,20 @@ td.fee.no { color: var(--muted); }
         </ol>
       </div>
         </div>
+      <a class="ab-go gh-go" id="open-source" href="https://github.com/Goaltending-Journal/goaltendingjournal" target="_blank" rel="noopener"><svg class="gh-mk" aria-hidden="true"><use href="#ghMark"/></svg><span>Open source on GitHub</span>
+          <svg class="gh-graph" viewBox="0 0 320 170" aria-hidden="true">
+            <path id="ghg-main" class="br main" d="M10 85H310"/>
+            <path id="ghg-a" class="br" style="--c:var(--t-dev)" d="M50 85C70 85 70 38 95 38H165C190 38 190 85 210 85"/>
+            <path id="ghg-b" class="br" style="--c:var(--t-psy)" d="M120 85C140 85 140 132 165 132H235C260 132 260 85 280 85"/>
+            <g class="cm main"><circle cx="20" cy="85" r="5"/><circle cx="50" cy="85" r="5"/><circle cx="120" cy="85" r="5"/><circle cx="210" cy="85" r="6"/><circle cx="280" cy="85" r="6"/><circle class="head" cx="305" cy="85" r="7"/></g>
+            <g class="cm" style="--c:var(--t-dev)"><circle cx="105" cy="38" r="4.5"/><circle cx="135" cy="38" r="4.5"/><circle cx="160" cy="38" r="4.5"/></g>
+            <g class="cm" style="--c:var(--t-psy)"><circle cx="175" cy="132" r="4.5"/><circle cx="205" cy="132" r="4.5"/><circle cx="230" cy="132" r="4.5"/></g>
+            <circle class="pl" r="3" style="--c:var(--t-dev)"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#ghg-a"/></animateMotion></circle>
+            <circle class="pl" r="3" style="--c:var(--t-psy)"><animateMotion dur="3.8s" begin="-1.6s" repeatCount="indefinite"><mpath href="#ghg-b"/></animateMotion></circle>
+            <circle class="pl" r="3.2" style="--c:var(--gold)"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#ghg-main"/></animateMotion></circle>
+          </svg></a>
         <div id="coaching-design" class="lm-xl"><span id="learning-design"></span>
+      <div class="kb-r"><h3 id="h-xl">Our Learning Model</h3><p class="src-lead">Seven factors work together to catalyze, enable and sustain a culture of innovation in goalie coaching education.</p></div>
     <section class="xl" id="extreme-learning" aria-labelledby="h-xl">
       <svg id="xl-svg" viewBox="0 0 380 282" role="group" aria-label="Seven hexagons, one for each factor of an innovation culture, lighting in turn from the factors that catalyze to those that enable and sustain, with a dashed line feeding back to the start">
         <path class="xl-loop" aria-hidden="true" d="M332 140 H356 V10 H80 V44 M218 10 V44"/>
@@ -480,8 +480,6 @@ td.fee.no { color: var(--muted); }
         <text class="xl-ph" x="80" y="270">Catalyze</text><text class="xl-ph" x="184" y="270">Enable</text><text class="xl-ph" x="287" y="270">Sustain</text>
       </svg>
       <div>
-        <h3 id="h-xl">Extreme Learning</h3>
-        <p class="lead">Seven factors work together to catalyze, enable and sustain a culture of innovation in goalie coaching education.</p>
         <ul class="xl-phases" id="xl-phases" aria-label="Phases"></ul>
         <p class="cite">Goldman J, Stephens J. Extreme Learning: Designing a 21st Century Coaching Education Program through a Culture of Innovation. Unpublished proposal, 2018. Diagram redrawn by the GRP. <a href="papers/goldman-stephens-2018-extreme-learning.pdf" target="_blank" rel="noopener">Read the proposal (PDF) ↗</a></p>
       </div>
